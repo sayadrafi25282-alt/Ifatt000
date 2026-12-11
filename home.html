@@ -405,7 +405,7 @@ input.err{border-color:var(--bad)!important;box-shadow:0 0 0 3px color-mix(in sr
   <section class="sec" id="bundle">
     <div class="bundle">
       <div><h2 style="margin:0;text-align:left;color:#fff">All-Access Bundle</h2><p>Every current and future template, one lifetime payment. All-Access license included.</p></div>
-      <button class="btn" data-act="addBundle">Get it for $<span id="bundlePrice"></span> <s style="opacity:.65;font-weight:500">$149</s> <span style="background:#16a34a;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800">−20%</span></button>
+      <button class="btn" data-act="addBundle">Get it for $<span id="bundlePrice"></span> <s style="opacity:.65;font-weight:500">$164</s> <span style="background:#16a34a;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800">−20%</span></button>
     </div>
   </section>
 
@@ -475,7 +475,7 @@ input.err{border-color:var(--bad)!important;box-shadow:0 0 0 3px color-mix(in sr
 
 <script>
 /* ===== CONFIG: edit these. Empty values hide that payment method. ===== */
-const CFG={name:'UI/UX FORGE',wa:'',tg:'',mail:'',bkash:'',nagad:'',bank:'',payoneer:'',binance:'',usdt:'',cardLink:'',rate:120,bundle:149,agencyX:2.5,commission:'35%',salePct:20,saleName:'Launch Offer',coupons:{WELCOME10:10,FORGE20:20}};
+const CFG={name:'UI/UX FORGE',wa:'',tg:'',mail:'',bkash:'',nagad:'',bank:'',payoneer:'',binance:'',usdt:'',cardLink:'',rate:120,bundle:164,agencyX:2.5,commission:'35%',salePct:20,saleName:'Launch Offer',coupons:{WELCOME10:10,FORGE20:20,FOLLOW10:10}};
 
 /* ===== Supabase backend (BLS 1) ===== */
 const SB={url:'https://orsdjhqeaceukpqgzshk.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9yc2RqaHFlYWNldWtwcWd6c2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjExNjksImV4cCI6MjExMjM5NzE2OX0.21Vp9b2xSDbdlRh3Yqgc9Yd5xn2NXTH84Yo8KOCj7Fw'};
@@ -512,7 +512,7 @@ const DEF={products:SEED,cart:[],wish:[],orders:[],reviews:{},pins:null,coupon:'
 const KEY='forge_v3';
 let S;
 try{S=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=structuredClone(DEF)}
-if(S.site&&/FORGE20/.test(S.site.banner||''))S.site.banner=DEF.site.banner;S.coupon='';
+if(S.site&&/FORGE20/.test(S.site.banner||''))S.site.banner=DEF.site.banner;if(S.coupon!=='FOLLOW10')S.coupon='';
 let F={q:'',cat:'All',sort:'new',wish:false},ROLE=null,AT='dash',EDIT=null,ISOWNER=false,AUTHTAB='in',PM='card';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -537,8 +537,10 @@ const cartItems=()=>S.cart.map(c=>({...c,p:findItem(c.id)})).filter(c=>c.p);
 const listSubtotal=()=>cartItems().reduce((a,c)=>a+listUnitPrice(c)*(c.qty||1),0);
 const subtotal=()=>cartItems().reduce((a,c)=>a+unitPrice(c)*(c.qty||1),0);
 const saleSavings=()=>listSubtotal()-subtotal();
-const discountPct=()=>0;
-const totalDue=()=>subtotal();
+const followerPct=()=>S.coupon==='FOLLOW10'?CFG.coupons.FOLLOW10:0;
+const followerSavings=()=>subtotal()*followerPct()/100;
+const discountPct=()=>followerPct();
+const totalDue=()=>subtotal()-followerSavings();
 
 /* ===== RENDER ===== */
 function paint(){
@@ -609,9 +611,10 @@ function cartView(){
     <h3 style="color:var(--tx);margin:8px 0 4px">Your cart is dreaming…</h3><p>Nothing here yet. Beautiful kits await.</p>
     <button class="btn pri" data-act="drawerShop">Browse templates</button></div>`;
   $('#drawerFoot').innerHTML=items.length?`
-    <form data-form="coupon" class="grid2"><input name="c" placeholder="Launch Offer −20% already applied" value="${esc(S.coupon||'')}"><button class="btn">Apply</button></form>
+    <form data-form="coupon" class="grid2"><input name="c" placeholder="Coupon code" value="${esc(S.coupon||'')}"><button class="btn">Apply</button></form>
     <div class="line"><span>Subtotal</span><span>${money(listSubtotal())}</span></div>
     <div class="line" style="color:var(--ok)"><span>${CFG.saleName} (−${CFG.salePct}%)</span><span>−${money(saleSavings())}</span></div>
+    ${followerPct()?`<div class="line" style="color:var(--ok)"><span>Follower coupon (−${followerPct()}%)</span><span>−${money(followerSavings())}</span></div>`:''}
     <div class="line tot"><span>Total</span><span class="total-anim" id="drawerTotal">${money(totalDue())}</span></div>
     <button class="btn pri" data-act="checkout" style="padding:15px;font-size:16px">Checkout securely →</button>
     <div style="text-align:center;color:var(--mut);font-size:12px">Lifetime updates · Personal &amp; Agency licenses · 7-day faulty-file refund</div>`:'';
@@ -666,9 +669,10 @@ function checkoutPage(){
       <h3>Order summary</h3>
       ${items.map(c=>`<div class="sum-item">${c.p.img?`<img src="${esc(c.p.img)}" alt="">`:`<span class="noimg" style="width:64px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;${thumbBg(c.p.hue!==undefined?c.p:{hue:250})}">${esc(c.p.title[0])}</span>`}
         <div style="flex:1;min-width:0"><b style="font-size:14px">${esc(c.p.title)}</b><div style="color:var(--mut);font-size:12px">${licName(c)} · Qty ${c.qty||1}</div></div><b>${money(unitPrice(c)*(c.qty||1))}</b></div>`).join('')}
-      <form data-form="coupon" class="grid2"><input name="c" placeholder="Launch Offer −20% already applied" value="${esc(S.coupon||'')}"><button class="btn">Apply</button></form>
+      <form data-form="coupon" class="grid2"><input name="c" placeholder="Coupon code" value="${esc(S.coupon||'')}"><button class="btn">Apply</button></form>
       <div class="line"><span>Subtotal</span><span>${money(listSubtotal())}</span></div>
       <div class="line" style="color:var(--ok)"><span>${CFG.saleName} (−${CFG.salePct}%)</span><span>−${money(saleSavings())}</span></div>
+      ${followerPct()?`<div class="line" style="color:var(--ok)"><span>Follower coupon (−${followerPct()}%)</span><span>−${money(followerSavings())}</span></div>`:''}
       <div class="line tot"><span>Total</span><span>${money(totalDue())}</span></div>
       <div class="line" style="color:var(--mut)"><span>≈ in BDT (local methods)</span><span>৳${Math.round(totalDue()*CFG.rate).toLocaleString('en-US')}</span></div>
       <a href="#home" style="font-size:14px">← Continue shopping</a>
@@ -822,7 +826,7 @@ document.addEventListener('submit',async e=>{
     case 'news':sbInsert('forge_subscribers',{email:fd.get('email')});f.reset();toast('Subscribed!');break;
     case 'aff':sbInsert('forge_affiliates',{name:fd.get('name'),email:fd.get('email'),channel:fd.get('ch')});close();toast('Application received');break;
     case 'review':review(f.dataset.id,fd);break;
-    case 'coupon':{S.coupon='';save();toast('Launch Offer −20% already applied');break}
+    case 'coupon':{const c=(fd.get('c')||'').toString().trim().toUpperCase();if(c==='FOLLOW10'){S.coupon=c;save();toast('Follower coupon applied: extra −10%');if(location.hash==='#checkout')checkoutPage();else cartView()}else{S.coupon='';save();toast('Launch Offer −20% already applied');if(location.hash==='#checkout')checkoutPage();else cartView()}break}
     case 'order':{
       const items=cartItems();if(!items.length)return;
       const method=fd.get('method')||PM;
