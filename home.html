@@ -322,6 +322,32 @@ button.thumb{border:0;padding:0;width:100%;font:inherit;color:inherit;text-align
 <script>
 /* ===== CONFIG: edit these. Empty values hide that payment method. ===== */
 const CFG={name:'UI/UX FORGE',wa:'',tg:'',mail:'',bkash:'',nagad:'',bank:'',payoneer:'',binance:'',usdt:'',cardLink:'',rate:120,bundle:149,agencyX:2.5,commission:'35%',coupons:{WELCOME10:10,FORGE20:20}};
+
+/* ===== Supabase backend (BLS 1) ===== */
+const SB={url:'https://orsdjhqeaceukpqgzshk.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9yc2RqaHFlYWNldWtwcWd6c2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjExNjksImV4cCI6MjExMjM5NzE2OX0.21Vp9b2xSDbdlRh3Yqgc9Yd5xn2NXTH84Yo8KOCj7Fw'};
+async function sb(path,opts={}){
+  const r=await fetch(SB.url+'/rest/v1/'+path,{...opts,headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json',...(opts.headers||{})}});
+  if(!r.ok)throw new Error('supabase '+r.status);
+  return r.status===204?null:r.json();
+}
+const sbInsert=(table,row)=>sb(table,{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)}).catch(()=>{});
+async function loadRemote(){
+  try{
+    const [products,reviews]=await Promise.all([
+      sb('forge_products?select=*&active=eq.true&order=created_at.asc'),
+      sb('forge_reviews?select=*&approved=eq.true&order=created_at.desc')
+    ]);
+    if(products&&products.length){
+      S.products=products.map(p=>({id:p.id,title:p.title,cat:p.cat,sw:p.sw,price:Number(p.price),screens:p.screens,hue:p.hue,img:p.img||'',live:p.live||'',buy:'',features:Array.isArray(p.features)?p.features:[]}));
+    }
+    if(reviews){
+      const grouped={};
+      reviews.forEach(r=>{(grouped[r.product_id]=grouped[r.product_id]||[]).push({n:r.name,s:r.stars,t:r.body})});
+      S.reviews=grouped;
+    }
+    paint();
+  }catch(e){/* offline or blocked: keep local data */}
+}
 const CATS=['SaaS Dashboards','Mobile Apps','E-Commerce','Web Apps','Landing Pages','AI Tools'];
 const FEATS=['Fully auto-layout Figma components','Light & dark mode variants','Design tokens & text styles','Free Inter / Plus Jakarta fonts','Lifetime free updates'];
 const mk=(i,t,c,s,p,sc,r)=>({id:'p'+i,title:t,cat:c,sw:s,price:p,screens:sc,rating:r,hue:(i*47+210)%360,img:'',live:'https://www.figma.com/community',buy:'',features:FEATS.slice()});
@@ -437,7 +463,7 @@ function checkout(){
 
 function review(id,f){
   const n=f.get('n')?.trim()||'Anonymous',s=Number(f.get('s')),t=f.get('t').trim();if(!t)return;
-  S.reviews[id]=[{n,s,t},...(S.reviews[id]||[])];save();toast('Review posted');detail(id);grid();
+  S.reviews[id]=[{n,s,t},...(S.reviews[id]||[])];save();sbInsert('forge_reviews',{product_id:id,name:n,stars:s,body:t});toast('Review posted');detail(id);grid();
 }
 
 function affiliate(){open('Apply as affiliate',`<form data-form="aff" class="mb" style="padding:0"><label class="f">Full name<input name="name" required></label><label class="f">Email<input name="email" type="email" required></label><label class="f">Website / YouTube / social link<input name="ch" required></label><button class="btn pri">Submit application</button></form>`)}
@@ -539,10 +565,10 @@ document.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,k=f.dataset.form,fd=new FormData(f);
   switch(k){
-    case 'contact':{const m=JSON.parse(localStorage.getItem('forge_msgs')||'[]');m.push({...Object.fromEntries(fd),at:new Date().toISOString()});try{localStorage.setItem('forge_msgs',JSON.stringify(m))}catch(x){}f.reset();toast('Message sent. We will reply soon.');break}
+    case 'contact':{sbInsert('forge_messages',{name:fd.get('name'),email:fd.get('email'),body:(fd.get('type')||'')+': '+(fd.get('msg')||'')});const m=JSON.parse(localStorage.getItem('forge_msgs')||'[]');m.push({...Object.fromEntries(fd),at:new Date().toISOString()});try{localStorage.setItem('forge_msgs',JSON.stringify(m))}catch(x){}f.reset();toast('Message sent. We will reply soon.');break}
     case 'demo':{S.user={name:fd.get('n').toString().trim(),email:fd.get('e').toString().trim(),provider:f.dataset.id};save();close();acctPaint();toast('Signed in');break}
-    case 'news':f.reset();toast('Subscribed!');break;
-    case 'aff':close();toast('Application received');break;
+    case 'news':sbInsert('forge_subscribers',{email:fd.get('email')});f.reset();toast('Subscribed!');break;
+    case 'aff':sbInsert('forge_affiliates',{name:fd.get('name'),email:fd.get('email'),channel:fd.get('ch')});close();toast('Application received');break;
     case 'review':review(f.dataset.id,fd);break;
     case 'coupon':{const c=(fd.get('c')||'').toString().trim().toUpperCase();if(CFG.coupons[c]){S.coupon=c;save();toast(`Coupon applied: −${CFG.coupons[c]}%`);cartView()}else toast('Invalid coupon');break}
     case 'order':{
@@ -550,7 +576,7 @@ document.addEventListener('submit',async e=>{
       const method=fd.get('method');
       if(method!=='card'&&(!fd.get('trx')||(['bkash','nagad'].includes(method)&&!fd.get('phone'))))return toast('Enter Transaction ID'+(['bkash','nagad'].includes(method)?' and phone number':''));
       const o={id:'FRG-'+Date.now().toString(36).toUpperCase(),at:new Date().toISOString(),method,name:fd.get('name'),email:fd.get('email'),phone:fd.get('phone'),trx:fd.get('trx'),total:Math.round(totalDue()),status:'pending',items:items.map(c=>({t:c.p.title,lic:c.lic}))};
-      S.orders.push(o);S.cart=[];S.coupon='';save();paint();
+      S.orders.push(o);sbInsert('forge_orders',{id:o.id,email:o.email,name:o.name,items:o.items,total:o.total,method:o.method,txn:(o.trx||'')+(o.phone?' / '+o.phone:''),coupon:S.coupon||'',status:'pending'});S.cart=[];S.coupon='';save();paint();
       const card=method==='card'?[...new Set(items.map(c=>c.p.buy||CFG.cardLink).filter(Boolean))]:[];
       card.forEach(u=>window.open(u,'_blank','noopener'));
       open('Order received',`<p>Order <b>${o.id}</b> is <span class="st-pending">pending</span>.</p><p style="color:var(--mut)">${method==='card'?'Complete payment in the checkout tab. ':'We verify your Transaction ID and unlock your files. '}Keep this ID for reference.</p><button class="btn pri" data-act="close">Done</button>`);
@@ -647,6 +673,7 @@ function initFX(){
 }
 paint();
 initFX();
+loadRemote();
 </script>
 </body>
 </html>
