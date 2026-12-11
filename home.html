@@ -149,6 +149,15 @@ button.logo{background:none;border:0;color:inherit;font:inherit;padding:6px 0}
 input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:1px}
 button.thumb{border:0;padding:0;width:100%;font:inherit;color:inherit;text-align:left}
 .thumb.static{cursor:default}
+.gal-main{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#000}
+.gal-main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(10,12,24,.55);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+.gal-nav:hover{background:rgba(10,12,24,.85)}
+.gal-count{position:absolute;right:12px;bottom:12px;background:rgba(10,12,24,.6);color:#fff;padding:3px 10px;border-radius:99px;font-size:12px;backdrop-filter:blur(6px)}
+.gal-thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+.gal-thumbs button{flex:0 0 84px;height:54px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#000;opacity:.65}
+.gal-thumbs button.on{border-color:var(--ac,#7c6cff);opacity:1}
+.gal-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .titlebtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .titlebtn:hover{color:var(--ac2)}
 .ownerlink{background:none;border:0;color:var(--sub);cursor:pointer;font-size:13px;padding:4px 0}
@@ -338,7 +347,7 @@ async function loadRemote(){
       sb('forge_reviews?select=*&approved=eq.true&order=created_at.desc')
     ]);
     if(products&&products.length){
-      S.products=products.map(p=>({id:p.id,title:p.title,cat:p.cat,sw:p.sw,price:Number(p.price),screens:p.screens,hue:p.hue,img:p.img||'',live:p.live||'',buy:'',features:Array.isArray(p.features)?p.features:[]}));
+      S.products=products.map(p=>({id:p.id,title:p.title,cat:p.cat,sw:p.sw,price:Number(p.price),screens:p.screens,hue:p.hue,img:p.img||'',gallery:Array.isArray(p.gallery)?p.gallery:[],live:p.live||'',buy:'',features:Array.isArray(p.features)?p.features:[]}));
     }
     if(reviews){
       const grouped={};
@@ -420,7 +429,10 @@ function close(){$('#mod').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.f
 function detail(id){
   const p=findItem(id);if(!p)return;
   const r=S.reviews[p.id]||[];
-  open(p.title,`<div>${thumbStatic(p)}</div>
+  const shots=(p.gallery&&p.gallery.length?p.gallery:[p.img]).filter(Boolean);
+  const gal=shots.length?`<div class="gal"><div class="gal-main"><img id="galImg" src="${esc(shots[0])}" alt="${esc(p.title)} screenshot 1">${shots.length>1?`<button class="gal-nav" style="left:10px" data-act="galPrev" aria-label="Previous screenshot">‹</button><button class="gal-nav" style="right:10px" data-act="galNext" aria-label="Next screenshot">›</button><span class="gal-count" id="galCount">1 / ${shots.length}</span>`:''}</div>${shots.length>1?`<div class="gal-thumbs">${shots.map((g,i)=>`<button type="button" class="${i===0?'on':''}" data-act="gal" data-i="${i}" aria-label="Screenshot ${i+1}"><img src="${esc(g)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>`:thumbStatic(p);
+  window.__gal={shots,i:0};
+  open(p.title,`<div>${gal}</div>
   <div class="line"><span>${esc(p.cat)} · ${esc(p.sw)} · ${p.screens} screens</span><span class="star">${ratingLabel(p)}</span></div>
   <ul style="margin:0;padding-left:18px;color:var(--mut)">${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
   <div class="lic"><button class="on" data-act="pickLic" data-id="${esc(p.id)}" data-lic="personal">Personal<br><b>${money(p.price)}</b></button><button data-act="pickLic" data-id="${esc(p.id)}" data-lic="agency">Agency / Team<br><b>${money(p.price*CFG.agencyX)}</b></button></div>
@@ -539,6 +551,7 @@ document.addEventListener('click',async e=>{
     case 'wishonly':F.wish=!F.wish;paint();break;
     case 'wish':S.wish=S.wish.includes(id)?S.wish.filter(x=>x!==id):[...S.wish,id];paint();break;
     case 'detail':detail(id);break;
+    case 'gal':case 'galPrev':case 'galNext':{const G=window.__gal;if(!G)break;G.i=t.dataset.act==='gal'?Number(t.dataset.i):(G.i+(t.dataset.act==='galNext'?1:-1)+G.shots.length)%G.shots.length;const im=document.getElementById('galImg');if(im){im.style.opacity=0;const ni=new Image();ni.onload=()=>{im.src=G.shots[G.i];im.style.opacity=1};ni.src=G.shots[G.i]}const c=document.getElementById('galCount');if(c)c.textContent=(G.i+1)+' / '+G.shots.length;document.querySelectorAll('.gal-thumbs button').forEach((b,i)=>b.classList.toggle('on',i===G.i));break}
     case 'pickLic':{const p=findItem(id);document.querySelectorAll('.lic button').forEach(b=>b.classList.toggle('on',b===t));const add=document.getElementById('detailAdd');add.dataset.lic=t.dataset.lic;break}
     case 'add':{const lic=t.dataset.lic||'personal';if(!S.cart.some(c=>c.id===id&&c.lic===lic))S.cart.push({id,lic});paint();popCart();toast('Added to cart');break}
     case 'addBundle':if(!S.cart.some(c=>c.id==='bundle'))S.cart.push({id:'bundle',lic:'all'});paint();popCart();toast('Bundle added');cartView();break;
