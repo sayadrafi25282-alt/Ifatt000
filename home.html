@@ -60,7 +60,7 @@ label.f input,label.f select,label.f textarea{margin-top:4px}
 .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .body h3{margin:0;font-size:16px;cursor:pointer}
 .meta{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
-.price{font-weight:700;font-size:17px}
+.price{font-weight:700;font-size:17px}.was{color:var(--mut);text-decoration:line-through;font-weight:500;font-size:13px;margin-right:6px}.sale-badge{position:absolute;top:10px;right:58px;z-index:2;background:var(--ok,#16a34a);color:#fff;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}.sale-note{color:var(--ok);font-size:12px;font-weight:700}
 .row{display:flex;gap:8px;margin-top:auto;padding-top:8px}
 .row .btn{flex:1}
 .star{color:var(--warn)}
@@ -405,7 +405,7 @@ input.err{border-color:var(--bad)!important;box-shadow:0 0 0 3px color-mix(in sr
   <section class="sec" id="bundle">
     <div class="bundle">
       <div><h2 style="margin:0;text-align:left;color:#fff">All-Access Bundle</h2><p>Every current and future template, one lifetime payment. All-Access license included.</p></div>
-      <button class="btn" data-act="addBundle">Get it for $<span id="bundlePrice"></span></button>
+      <button class="btn" data-act="addBundle">Get it for $<span id="bundlePrice"></span> <s style="opacity:.65;font-weight:500">$149</s> <span style="background:#16a34a;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800">−20%</span></button>
     </div>
   </section>
 
@@ -475,7 +475,7 @@ input.err{border-color:var(--bad)!important;box-shadow:0 0 0 3px color-mix(in sr
 
 <script>
 /* ===== CONFIG: edit these. Empty values hide that payment method. ===== */
-const CFG={name:'UI/UX FORGE',wa:'',tg:'',mail:'',bkash:'',nagad:'',bank:'',payoneer:'',binance:'',usdt:'',cardLink:'',rate:120,bundle:149,agencyX:2.5,commission:'35%',coupons:{WELCOME10:10,FORGE20:20}};
+const CFG={name:'UI/UX FORGE',wa:'',tg:'',mail:'',bkash:'',nagad:'',bank:'',payoneer:'',binance:'',usdt:'',cardLink:'',rate:120,bundle:149,agencyX:2.5,commission:'35%',salePct:20,saleName:'Launch Offer',coupons:{WELCOME10:10,FORGE20:20}};
 
 /* ===== Supabase backend (BLS 1) ===== */
 const SB={url:'https://orsdjhqeaceukpqgzshk.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9yc2RqaHFlYWNldWtwcWd6c2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjExNjksImV4cCI6MjExMjM5NzE2OX0.21Vp9b2xSDbdlRh3Yqgc9Yd5xn2NXTH84Yo8KOCj7Fw'};
@@ -506,12 +506,13 @@ const CATS=['SaaS Dashboards','Mobile Apps','E-Commerce','Web Apps','Landing Pag
 const FEATS=['Fully auto-layout Figma components','Light & dark mode variants','Design tokens & text styles','Free Inter / Plus Jakarta fonts','Lifetime free updates'];
 const mk=(i,t,c,s,p,sc,r)=>({id:'p'+i,title:t,cat:c,sw:s,price:p,screens:sc,rating:r,hue:(i*47+210)%360,img:'',live:'https://www.figma.com/community',buy:'',features:FEATS.slice()});
 const SEED=[mk(1,'Nimbus SaaS Dashboard','SaaS Dashboards','Figma',69,140,4.9),mk(2,'Pulse Analytics Suite','SaaS Dashboards','Figma',79,180,4.8),mk(3,'Orbit Mobile Banking','Mobile Apps','Figma',59,120,4.9),mk(4,'Bloom Fitness App','Mobile Apps','Figma',49,95,4.7),mk(5,'Cartly E-Commerce Kit','E-Commerce','Framer',69,110,4.8),mk(6,'Atlas Web App Starter','Web Apps','Figma',64,130,4.6),mk(7,'Launchpad Landing Pages','Landing Pages','Framer',39,60,4.9),mk(8,'Sage AI Chat Interface','AI Tools','Figma',59,85,5.0)];
-const DEF={products:SEED,cart:[],wish:[],orders:[],reviews:{},pins:null,coupon:'',theme:'dark',site:{name:CFG.name,head:'Premium UI/UX Kits & Ready-Made Software Templates',sub:'Customizable, design-system-ready Figma & Framer templates for SaaS, mobile, e-commerce and AI products. Ship in days, not months.',banner:'Launch offer: use code FORGE20 for 20% off'}};
+const DEF={products:SEED,cart:[],wish:[],orders:[],reviews:{},pins:null,coupon:'',theme:'dark',site:{name:CFG.name,head:'Premium UI/UX Kits & Ready-Made Software Templates',sub:'Customizable, design-system-ready Figma & Framer templates for SaaS, mobile, e-commerce and AI products. Ship in days, not months.',banner:'Launch Offer: 20% OFF everything — applied automatically, no code needed'}};
 
 /* ===== STATE ===== */
 const KEY='forge_v3';
 let S;
 try{S=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=structuredClone(DEF)}
+if(S.site&&/FORGE20/.test(S.site.banner||''))S.site.banner=DEF.site.banner;S.coupon='';
 let F={q:'',cat:'All',sort:'new',wish:false},ROLE=null,AT='dash',EDIT=null,ISOWNER=false,AUTHTAB='in',PM='card';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -529,11 +530,15 @@ const thumbStatic=p=>`<div class="thumb static" style="${thumbBg(p)}">${p.img?`<
 /* ===== PRICING ===== */
 const bundleItem={id:'bundle',title:'All-Access Bundle',price:CFG.bundle,sw:'Lifetime',buy:''};
 const findItem=id=>id==='bundle'?bundleItem:S.products.find(p=>p.id===id);
-const unitPrice=c=>{const p=findItem(c.id);if(!p)return 0;return c.id!=='bundle'&&c.lic==='agency'?Math.round(p.price*CFG.agencyX):p.price};
+const salePrice=n=>n*(1-CFG.salePct/100);
+const listUnitPrice=c=>{const p=findItem(c.id);if(!p)return 0;return c.id!=='bundle'&&c.lic==='agency'?Math.round(p.price*CFG.agencyX):p.price};
+const unitPrice=c=>salePrice(listUnitPrice(c));
 const cartItems=()=>S.cart.map(c=>({...c,p:findItem(c.id)})).filter(c=>c.p);
+const listSubtotal=()=>cartItems().reduce((a,c)=>a+listUnitPrice(c)*(c.qty||1),0);
 const subtotal=()=>cartItems().reduce((a,c)=>a+unitPrice(c)*(c.qty||1),0);
-const discountPct=()=>CFG.coupons[S.coupon]||0;
-const totalDue=()=>subtotal()*(1-discountPct()/100);
+const saleSavings=()=>listSubtotal()-subtotal();
+const discountPct=()=>0;
+const totalDue=()=>subtotal();
 
 /* ===== RENDER ===== */
 function paint(){
@@ -545,7 +550,7 @@ function paint(){
   const mq='FIGMA<b>✦</b>FRAMER<b>✦</b>DASHBOARDS<b>✦</b>MOBILE APPS<b>✦</b>E-COMMERCE<b>✦</b>AI TOOLS<b>✦</b>LIFETIME UPDATES<b>✦</b>';$('#mq').innerHTML=mq+mq;
   $('#fname').innerHTML=esc(S.site.name).replace('FORGE','<span>FORGE</span>');
   $('#cartN').textContent=S.cart.length;
-  $('#bundlePrice').textContent=CFG.bundle;$('#comm').textContent=CFG.commission;
+  $('#bundlePrice').textContent=Math.round(salePrice(CFG.bundle));$('#comm').textContent=CFG.commission;
   $('#wishBtn').classList.toggle('on',F.wish);$('#wishBtn').setAttribute('aria-pressed',F.wish);
   const rev=S.orders.filter(o=>o.status==='approved').reduce((a,o)=>a+o.total,0);
   $('#stats').innerHTML=[[S.products.length,'Premium templates'],[S.products.reduce((a,p)=>a+p.screens,0)+'+','Working screens'],[CATS.length,'Categories'],['Lifetime','Free updates']].map(([v,l])=>`<div class="stat rv"><b>${v}</b><span>${l}</span></div>`).join('');
@@ -558,11 +563,11 @@ function grid(){
   const sorters={new:()=>0,top:(a,b)=>avg(b)-avg(a),lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price};
   const q=F.q.toLowerCase();
   const list=S.products.filter(p=>(F.cat==='All'||p.cat===F.cat)&&(p.title+p.cat+p.sw).toLowerCase().includes(q)&&(!F.wish||S.wish.includes(p.id))).sort(sorters[F.sort]);
-  $('#grid').innerHTML=list.length?list.map(p=>`<article class="card">${thumb(p)}
+  $('#grid').innerHTML=list.length?list.map(p=>`<article class="card"><span class="sale-badge">−${CFG.salePct}%</span>${thumb(p)}
     <button class="wish ${S.wish.includes(p.id)?'on':''}" data-act="wish" data-id="${esc(p.id)}" aria-pressed="${S.wish.includes(p.id)}" aria-label="${S.wish.includes(p.id)?'Remove':'Add'} ${esc(p.title)} ${S.wish.includes(p.id)?'from':'to'} wishlist">♥</button>
     <div class="body"><h3><button type="button" class="titlebtn" data-act="detail" data-id="${esc(p.id)}">${esc(p.title)}</button></h3>
     <div class="meta"><span>${esc(p.cat)} · ${esc(p.sw)}</span><span class="star">${ratingLabel(p)}</span></div>
-    <div class="meta"><span>${p.screens} screens</span><span class="price">${money(p.price)}</span></div>
+    <div class="meta"><span>${p.screens} screens<br><span class="sale-note">${CFG.saleName} −${CFG.salePct}%</span></span><span class="price"><span class="was">${money(p.price)}</span>${money(salePrice(p.price))}</span></div>
     <div class="row"><button class="btn" data-act="detail" data-id="${esc(p.id)}">Details</button><button class="btn pri" data-act="add" data-id="${esc(p.id)}" data-lic="personal">Add to cart</button></div></div></article>`).join('')
     :`<div class="empty" style="grid-column:1/-1">No templates match your search.</div>`;
 }
@@ -581,7 +586,7 @@ function detail(id){
   open(p.title,`<div>${gal}</div>
   <div class="line"><span>${esc(p.cat)} · ${esc(p.sw)} · ${p.screens} screens</span><span class="star">${ratingLabel(p)}</span></div>
   <ul style="margin:0;padding-left:18px;color:var(--mut)">${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-  <div class="lic"><button class="on" data-act="pickLic" data-id="${esc(p.id)}" data-lic="personal">Personal<br><b>${money(p.price)}</b></button><button data-act="pickLic" data-id="${esc(p.id)}" data-lic="agency">Agency / Team<br><b>${money(p.price*CFG.agencyX)}</b></button></div>
+  <div class="lic"><button class="on" data-act="pickLic" data-id="${esc(p.id)}" data-lic="personal">Personal · <span class="sale-note">${CFG.saleName} −${CFG.salePct}%</span><br><span class="was">${money(p.price)}</span><b>${money(salePrice(p.price))}</b></button><button data-act="pickLic" data-id="${esc(p.id)}" data-lic="agency">Agency / Team · <span class="sale-note">${CFG.saleName} −${CFG.salePct}%</span><br><span class="was">${money(p.price*CFG.agencyX)}</span><b>${money(salePrice(p.price*CFG.agencyX))}</b></button></div>
   <div class="row" style="padding:0"><button class="btn pri" id="detailAdd" data-act="add" data-id="${esc(p.id)}" data-lic="personal">Add to cart</button>${p.live&&!/figma\.com\/(community)?$/.test(p.live)?`<a class="btn" href="${esc(p.live)}" target="_blank" rel="noopener">Live preview</a>`:''}</div>
   <div style="border-top:1px solid var(--bd);padding-top:12px"><b>Reviews</b>
     <div style="display:grid;gap:8px;margin:8px 0;max-height:200px;overflow:auto">${r.map(x=>`<div class="rev"><b>${esc(x.n)}</b> <span class="star">★ ${x.s}</span><p style="margin:4px 0 0;color:var(--mut)">${esc(x.t)}</p></div>`).join('')||'<span style="color:var(--mut)">No reviews yet.</span>'}</div>
@@ -604,9 +609,9 @@ function cartView(){
     <h3 style="color:var(--tx);margin:8px 0 4px">Your cart is dreaming…</h3><p>Nothing here yet. Beautiful kits await.</p>
     <button class="btn pri" data-act="drawerShop">Browse templates</button></div>`;
   $('#drawerFoot').innerHTML=items.length?`
-    <form data-form="coupon" class="grid2"><input name="c" placeholder="Coupon code (try FORGE20)" value="${esc(S.coupon||'')}"><button class="btn">Apply</button></form>
-    <div class="line"><span>Subtotal</span><span>${money(subtotal())}</span></div>
-    ${discountPct()?`<div class="line" style="color:var(--ok)"><span>Coupon ${esc(S.coupon)} (−${discountPct()}%)</span><span>−${money(subtotal()*discountPct()/100)}</span></div>`:''}
+    <form data-form="coupon" class="grid2"><input name="c" placeholder="Launch Offer −20% already applied" value="${esc(S.coupon||'')}"><button class="btn">Apply</button></form>
+    <div class="line"><span>Subtotal</span><span>${money(listSubtotal())}</span></div>
+    <div class="line" style="color:var(--ok)"><span>${CFG.saleName} (−${CFG.salePct}%)</span><span>−${money(saleSavings())}</span></div>
     <div class="line tot"><span>Total</span><span class="total-anim" id="drawerTotal">${money(totalDue())}</span></div>
     <button class="btn pri" data-act="checkout" style="padding:15px;font-size:16px">Checkout securely →</button>
     <div style="text-align:center;color:var(--mut);font-size:12px">Lifetime updates · Personal &amp; Agency licenses · 7-day faulty-file refund</div>`:'';
@@ -661,9 +666,9 @@ function checkoutPage(){
       <h3>Order summary</h3>
       ${items.map(c=>`<div class="sum-item">${c.p.img?`<img src="${esc(c.p.img)}" alt="">`:`<span class="noimg" style="width:64px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;${thumbBg(c.p.hue!==undefined?c.p:{hue:250})}">${esc(c.p.title[0])}</span>`}
         <div style="flex:1;min-width:0"><b style="font-size:14px">${esc(c.p.title)}</b><div style="color:var(--mut);font-size:12px">${licName(c)} · Qty ${c.qty||1}</div></div><b>${money(unitPrice(c)*(c.qty||1))}</b></div>`).join('')}
-      <form data-form="coupon" class="grid2"><input name="c" placeholder="Coupon code" value="${esc(S.coupon||'')}"><button class="btn">Apply</button></form>
-      <div class="line"><span>Subtotal</span><span>${money(subtotal())}</span></div>
-      ${discountPct()?`<div class="line" style="color:var(--ok)"><span>Coupon ${esc(S.coupon)} (−${discountPct()}%)</span><span>−${money(subtotal()*discountPct()/100)}</span></div>`:''}
+      <form data-form="coupon" class="grid2"><input name="c" placeholder="Launch Offer −20% already applied" value="${esc(S.coupon||'')}"><button class="btn">Apply</button></form>
+      <div class="line"><span>Subtotal</span><span>${money(listSubtotal())}</span></div>
+      <div class="line" style="color:var(--ok)"><span>${CFG.saleName} (−${CFG.salePct}%)</span><span>−${money(saleSavings())}</span></div>
       <div class="line tot"><span>Total</span><span>${money(totalDue())}</span></div>
       <div class="line" style="color:var(--mut)"><span>≈ in BDT (local methods)</span><span>৳${Math.round(totalDue()*CFG.rate).toLocaleString('en-US')}</span></div>
       <a href="#home" style="font-size:14px">← Continue shopping</a>
@@ -817,7 +822,7 @@ document.addEventListener('submit',async e=>{
     case 'news':sbInsert('forge_subscribers',{email:fd.get('email')});f.reset();toast('Subscribed!');break;
     case 'aff':sbInsert('forge_affiliates',{name:fd.get('name'),email:fd.get('email'),channel:fd.get('ch')});close();toast('Application received');break;
     case 'review':review(f.dataset.id,fd);break;
-    case 'coupon':{const c=(fd.get('c')||'').toString().trim().toUpperCase();if(CFG.coupons[c]){S.coupon=c;save();toast(`Coupon applied: −${CFG.coupons[c]}%`);if(location.hash==='#checkout')checkoutPage();else cartView()}else toast('Invalid coupon');break}
+    case 'coupon':{S.coupon='';save();toast('Launch Offer −20% already applied');break}
     case 'order':{
       const items=cartItems();if(!items.length)return;
       const method=fd.get('method')||PM;
