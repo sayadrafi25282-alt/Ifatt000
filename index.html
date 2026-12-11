@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UI/UX FORGE – Premium UI/UX Kits</title>
 <meta name="claude:search" content="Dark-mode digital marketplace for Figma and Framer UI kits with search, filters, cart, wishlist, reviews, local payments, affiliate sign-up and an admin panel.">
-<meta name="description" content="Premium Figma and Framer UI/UX kits for SaaS, mobile, e-commerce and AI products. Lifetime updates and commercial licenses.">
+<meta name="description" content="Premium Figma and Framer UI/UX kits for SaaS, mobile, e-commerce and AI products. Lifetime updates, with Personal and Agency licenses.">
 <meta name="theme-color" content="#0B0D10">
 <style>
 :root{--bg:#0B0D10;--card:#13161C;--bd:rgba(255,255,255,.1);--tx:#E5E7EB;--mut:#9CA3AF;--sub:#6B7280;--soft:rgba(255,255,255,.05);--ac:#4f46e5;--ac2:#818cf8;--ok:#34d399;--bad:#f87171;--warn:#fbbf24;--grad:linear-gradient(135deg,#4f46e5,#2563eb 55%,#0ea5e9);color-scheme:dark}
@@ -327,6 +327,33 @@ input.err{border-color:var(--bad)!important;box-shadow:0 0 0 3px color-mix(in sr
 @media(max-width:860px){.co-grid{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr}.bento .box.big{grid-column:span 2}}
 @media(max-width:720px){.hero{padding:48px 0 8px}.pm-grid{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento .box.big,.bento .box.wide{grid-column:span 1}}
 @media(prefers-reduced-motion:reduce){.marquee div,.empty-cart svg{animation:none!important}}
+
+/* ===== visual polish fixes ===== */
+/* feature/bento cards: compact, content grouped at top (no tall empty gap) */
+.bento .box{min-height:148px;justify-content:flex-start;gap:8px}
+.bento .box.big{min-height:310px;justify-content:flex-end}
+#how .g3{align-items:start}
+#how .box{min-height:0;padding:22px;display:flex;flex-direction:column;align-items:flex-start}
+#how .box .num{margin-bottom:14px;flex:none}
+#how .box h3{margin:0 0 6px}
+#how .box p{margin:0}
+/* checkout: manual fields fully hidden for Card/PayPal */
+#localFields[hidden]{display:none!important}
+.pay-panel.card-note{border-style:solid;border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+/* mobile header: breathing room, logo never flush/clipped, tidy wrap */
+@media(max-width:720px){
+  header .wrap.bar{padding:10px 18px 12px;row-gap:10px;column-gap:8px}
+  .logo{order:1;flex:1 1 auto;min-width:0;padding:8px 2px;font-size:16px}
+  .bar>[data-act="cart"]{order:2;flex:0 0 auto;padding-inline:12px}
+  .swatches{order:3;flex:0 0 auto}
+  .search{order:4;flex:1 1 170px;width:auto;max-width:none}
+  .nav{order:5}
+}
+@media(max-width:400px){
+  header .wrap.bar{padding-inline:14px}
+  .logo{font-size:15px;letter-spacing:.01em}
+  .bar>[data-act="cart"]{padding-inline:10px}
+}
 </style>
 </head>
 <body>
@@ -377,7 +404,7 @@ input.err{border-color:var(--bad)!important;box-shadow:0 0 0 3px color-mix(in sr
 
   <section class="sec" id="bundle">
     <div class="bundle">
-      <div><h2 style="margin:0;text-align:left;color:#fff">All-Access Bundle</h2><p>Every current and future template, one lifetime payment. Commercial license included.</p></div>
+      <div><h2 style="margin:0;text-align:left;color:#fff">All-Access Bundle</h2><p>Every current and future template, one lifetime payment. All-Access license included.</p></div>
       <button class="btn" data-act="addBundle">Get it for $<span id="bundlePrice"></span></button>
     </div>
   </section>
@@ -582,7 +609,7 @@ function cartView(){
     ${discountPct()?`<div class="line" style="color:var(--ok)"><span>Coupon ${esc(S.coupon)} (−${discountPct()}%)</span><span>−${money(subtotal()*discountPct()/100)}</span></div>`:''}
     <div class="line tot"><span>Total</span><span class="total-anim" id="drawerTotal">${money(totalDue())}</span></div>
     <button class="btn pri" data-act="checkout" style="padding:15px;font-size:16px">Checkout securely →</button>
-    <div style="text-align:center;color:var(--mut);font-size:12px">Lifetime updates · Commercial license · 7-day faulty-file refund</div>`:'';
+    <div style="text-align:center;color:var(--mut);font-size:12px">Lifetime updates · Personal &amp; Agency licenses · 7-day faulty-file refund</div>`:'';
   d.hidden=false;requestAnimationFrame(()=>{d.classList.add('open');$('#drawerOv').classList.add('open')});
   document.body.style.overflow='hidden';
 }
@@ -599,7 +626,7 @@ const METHODS=[
  ['usdt','USDT (crypto)','TRC20 network','₮','linear-gradient(135deg,#26a17b,#0b5c46)']];
 function payInfo(m){
   const bdt='৳'+Math.round(totalDue()*CFG.rate).toLocaleString('en-US'),usd=money(totalDue());
-  return {bkash:CFG.bkash&&`Send Money to <b>bKash ${esc(CFG.bkash)}</b> · amount <b class="amt">${bdt}</b>`,nagad:CFG.nagad&&`Send Money to <b>Nagad ${esc(CFG.nagad)}</b> · amount <b class="amt">${bdt}</b>`,bank:CFG.bank&&`Transfer to <b>${esc(CFG.bank)}</b> · amount <b class="amt">${bdt}</b>`,payoneer:CFG.payoneer&&`Send via Payoneer to <b>${esc(CFG.payoneer)}</b> · amount <b class="amt">${usd}</b>`,binance:CFG.binance&&`Binance Pay ID <b>${esc(CFG.binance)}</b> · amount <b class="amt">${usd}</b> (USDT)`,usdt:CFG.usdt&&`Send USDT on <b>TRC20 only</b> to <b style="word-break:break-all">${esc(CFG.usdt)}</b> · amount <b class="amt">${usd}</b>`,card:`You will be taken to the secure card / PayPal checkout after placing the order. Total <b class="amt">${usd}</b>.`}[m];
+  return {bkash:CFG.bkash&&`Send Money to <b>bKash ${esc(CFG.bkash)}</b> · amount <b class="amt">${bdt}</b>`,nagad:CFG.nagad&&`Send Money to <b>Nagad ${esc(CFG.nagad)}</b> · amount <b class="amt">${bdt}</b>`,bank:CFG.bank&&`Transfer to <b>${esc(CFG.bank)}</b> · amount <b class="amt">${bdt}</b>`,payoneer:CFG.payoneer&&`Send via Payoneer to <b>${esc(CFG.payoneer)}</b> · amount <b class="amt">${usd}</b>`,binance:CFG.binance&&`Binance Pay ID <b>${esc(CFG.binance)}</b> · amount <b class="amt">${usd}</b> (USDT)`,usdt:CFG.usdt&&`Send USDT on <b>TRC20 only</b> to <b style="word-break:break-all">${esc(CFG.usdt)}</b> · amount <b class="amt">${usd}</b>`,card:`🔒 <b>Secure card / PayPal checkout.</b> No manual transfer or Transaction ID needed — after placing the order you'll continue to the secure payment page. Total <b class="amt">${usd}</b>.`}[m];
 }
 function checkoutPage(){
   const items=cartItems(),root=$('#coRoot');
@@ -615,13 +642,13 @@ function checkoutPage(){
         ${METHODS.map(([v,l,sub,b,bg])=>`<button type="button" class="pm ${PM===v?'on':''}" data-act="pm" data-id="${v}" role="radio" aria-checked="${PM===v}"><span class="badge" style="background:${bg}">${b}</span><span>${l}<small>${sub}</small></span><span class="radio"></span></button>`).join('')}
       </div>
       <input type="hidden" name="method" id="pmVal" value="${PM}">
-      <div class="pay-panel" id="payPanel"></div>
+      <div class="pay-panel" id="payPanel" aria-live="polite"></div>
       <h3 style="margin-top:8px">2 · Your details</h3>
       <div class="grid2">
         <label class="f">Full name<input name="name" required autocomplete="name" value="${esc(u.name||'')}" placeholder="Your name"></label>
         <label class="f">Email<input name="email" type="email" required autocomplete="email" value="${esc(u.email||'')}" placeholder="you@email.com"></label>
       </div>
-      <div id="localFields" style="display:grid;gap:14px">
+      <div id="localFields" ${PM==='card'?'hidden aria-hidden="true"':''} style="display:${PM==='card'?'none':'grid'};gap:14px">
         <div class="grid2">
           <label class="f">Your phone number<input name="phone" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
           <label class="f">Transaction ID / TX hash<input name="trx" placeholder="Paste after payment"></label>
@@ -647,8 +674,10 @@ function checkoutPage(){
 function syncPay(){
   const info=payInfo(PM),panel=$('#payPanel');if(!panel)return;
   panel.innerHTML=info||'<span style="color:var(--warn)">Not set up yet — please choose another payment method.</span>';
-  $('#localFields').style.display=PM==='card'?'none':'grid';
-  const btn=$('#placeBtn');if(btn)btn.disabled=!info;
+  panel.classList.toggle('card-note',PM==='card');
+  const local=$('#localFields');
+  if(local){local.hidden=PM==='card';local.style.display=PM==='card'?'none':'grid';local.setAttribute('aria-hidden',PM==='card');local.querySelectorAll('input').forEach(i=>i.disabled=PM==='card')}
+  const btn=$('#placeBtn');if(btn){btn.disabled=!info;btn.textContent=(PM==='card'?'Continue to secure checkout · ':'Place order · ')+money(totalDue())}
   document.querySelectorAll('.pm').forEach(b=>{b.classList.toggle('on',b.dataset.id===PM);b.setAttribute('aria-checked',b.dataset.id===PM)});
   const v=$('#pmVal');if(v)v.value=PM;
 }
