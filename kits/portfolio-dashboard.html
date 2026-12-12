@@ -234,6 +234,18 @@ body.dark .float-widget{background:rgba(255,255,255,.09)}
 .home-widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}}
 @media(min-width:861px){.home-widgets{display:contents}}
 body.reduce-motion .center-mascot svg,body.reduce-motion .home-ring,body.reduce-motion .float-widget{animation:none!important}
+
+/* DVxUI-inspired: kinetic type, cursor swarm, depth orbs, scroll rotation */
+.kinetic .kw{display:inline-block;opacity:0;transform:translateY(26px) rotateX(70deg);filter:blur(6px);animation:kwIn .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes kwIn{to{opacity:1;transform:none;filter:none}}
+.depth-orb{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;will-change:transform}
+.orb1{width:150px;height:150px;left:6%;top:12%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.9),rgba(125,211,252,.35) 55%,transparent 72%)}
+.orb2{width:90px;height:90px;right:9%;top:20%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.9),rgba(245,166,35,.4) 55%,transparent 72%)}
+.orb3{width:64px;height:64px;right:16%;bottom:16%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.9),rgba(196,181,253,.45) 55%,transparent 72%)}
+.swarm-cursor{position:absolute;z-index:7;pointer-events:none;font-size:15px;will-change:transform,opacity;filter:drop-shadow(0 4px 8px rgba(42,18,51,.25))}
+.swarm-spark{position:absolute;z-index:7;pointer-events:none;color:#f5a623;font-size:13px;will-change:transform,opacity}
+body.reduce-motion .kinetic .kw{animation:none;opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.kinetic .kw{animation:none;opacity:1;transform:none;filter:none}}
 </style>
 </head><body>
 <div class="app">
@@ -269,8 +281,9 @@ body.reduce-motion .center-mascot svg,body.reduce-motion .home-ring,body.reduce-
 <!-- 0 HOME: CENTER CRYSTAL -->
 <section class="screen" id="screen-home">
 <div class="home-stage" id="homeStage">
+<div class="depth-orb orb1" aria-hidden="true"></div><div class="depth-orb orb2" aria-hidden="true"></div><div class="depth-orb orb3" aria-hidden="true"></div>
 <div class="home-head"><span class="eyebrow">✦ FolioForge Home</span>
-<h3>Aria Rahman<br><em>designs in crystal.</em></h3>
+<h3 class="kinetic"><span class="kw" style="animation-delay:.05s">Aria</span> <span class="kw" style="animation-delay:.18s">Rahman</span><br><em><span class="kw" style="animation-delay:.34s">designs</span> <span class="kw" style="animation-delay:.48s">in</span> <span class="kw" style="animation-delay:.62s">crystal.</span></em></h3>
 <p>Product Designer &amp; Creative Developer — bezel-less 3D portfolio dashboard. The crystal in the centre is live: move your pointer, tap it for a tip.</p></div>
 <div class="home-center">
 <div class="home-ring" aria-hidden="true"></div>
@@ -911,6 +924,26 @@ const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clien
 m.style.transform=`perspective(900px) rotateY(${(x*26).toFixed(1)}deg) rotateX(${(-y*16).toFixed(1)}deg) translate(${(x*22).toFixed(1)}px,${(y*14).toFixed(1)}px)`;
 $$(".float-widget").forEach((w,i)=>{const d=(i%2? -1:1)*(8+i*3);w.style.translate=`${(x*d).toFixed(1)}px ${(y*d).toFixed(1)}px`})});
 stage.addEventListener("pointerleave",()=>{m.style.transform="";$$(".float-widget").forEach(w=>w.style.translate="")});
+/* DVxUI-inspired: cursor swarm trail + depth orbs + scroll-driven rotation */
+const swarmCols=["#38bdf8","#f5a623","#ff6b4a","#a78bfa","#34d399"];let swarmN=0,lastSwarm=0;
+stage.addEventListener("pointermove",e=>{if(reduced.matches||document.body.classList.contains("reduce-motion"))return;
+const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+$$(".depth-orb").forEach((o,i)=>{const d=(i+1)*7;o.style.transform=`translate(${((x/r.width-.5)*-d).toFixed(1)}px,${((y/r.height-.5)*-d).toFixed(1)}px)`});
+const now=performance.now();if(now-lastSwarm<90)return;lastSwarm=now;swarmN++;
+const el=document.createElement("span");el.className=swarmN%3?"swarm-spark":"swarm-cursor";
+el.textContent=swarmN%3?"✦":"➤";el.style.color=swarmCols[swarmN%swarmCols.length];
+el.style.left=x+"px";el.style.top=y+"px";stage.appendChild(el);
+el.animate([{transform:"translate(0,0) rotate(0deg) scale(1)",opacity:1},{transform:`translate(${(Math.random()*70-35).toFixed(0)}px,${(-40-Math.random()*40).toFixed(0)}px) rotate(${(Math.random()*160-80).toFixed(0)}deg) scale(.4)`,opacity:0}],{duration:950,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>el.remove();},{passive:true});
+let lastSY=window.scrollY,scrollRot=0,curRot=0,rotRaf=null;
+function rotFrame(){curRot+=(scrollRot-curRot)*.07;scrollRot*=.93;
+const svg=m.querySelector("svg");if(svg)svg.style.rotate=curRot.toFixed(1)+"deg";
+const ring=stage.querySelector(".home-ring");if(ring)ring.style.rotate=(curRot*1.6).toFixed(1)+"deg";
+if(Math.abs(scrollRot-curRot)>.05||Math.abs(curRot)>.05)rotRaf=requestAnimationFrame(rotFrame);
+else{if(svg)svg.style.rotate="";if(ring)ring.style.rotate="";rotRaf=null}}
+window.addEventListener("scroll",()=>{if(reduced.matches||document.body.classList.contains("reduce-motion"))return;
+const dy=window.scrollY-lastSY;lastSY=window.scrollY;
+scrollRot=Math.max(-38,Math.min(38,scrollRot+dy*.55));
+if(!rotRaf)rotRaf=requestAnimationFrame(rotFrame)},{passive:true});
 let hi=0;function tap(){m.classList.remove("bounce");void m.offsetWidth;m.classList.add("bounce");
 hi=(hi+1)%TIPS.length;$("#homeTip").textContent="✦ Crystal says: "+TIPS[hi]}
 m.addEventListener("click",tap);
