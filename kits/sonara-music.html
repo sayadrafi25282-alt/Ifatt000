@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonara — Music Streaming OS UI Kit</title>
+<meta name="description" content="Sonara: 18-screen music streaming UI kit — discover, album, artist, playlists, now playing with lyrics, podcasts, radio, charts, concerts, creator dashboard and mobile app.">
+<style>
+:root{--bg:#12061f;--bg2:#1d0a33;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.1);--line:rgba(255,122,89,.18);--tx:#fff6f0;--mut:#c4a8c9;--coral:#ff6b4a;--pink:#ff3d8a;--violet:#8b5cff;--teal:#2ee6c8;--gold:#ffc24b;--r:20px;--acc:var(--coral);--shadow:0 24px 60px rgba(0,0,0,.5)}
+html[data-theme=light]{--bg:#fff3ec;--bg2:#ffe3f2;--card:rgba(255,255,255,.75);--card2:#fff;--line:rgba(160,40,90,.16);--tx:#2b0f2e;--mut:#7a5578;--shadow:0 24px 50px rgba(160,40,90,.16)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font:inherit;color:var(--tx)}
+.aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(920px 540px at 8% -6%,rgba(255,61,138,.30),transparent 60%),radial-gradient(880px 560px at 96% 0%,rgba(139,92,255,.34),transparent 60%),radial-gradient(760px 620px at 55% 115%,rgba(255,107,74,.20),transparent 62%),linear-gradient(160deg,var(--bg),var(--bg2))}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+header.top{position:sticky;top:0;z-index:70;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.topbar{max-width:1320px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:950;font-size:21px;letter-spacing:-.02em}
+.logo .mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 200deg,var(--coral),var(--pink),var(--violet),var(--teal),var(--coral));box-shadow:0 10px 26px rgba(255,61,138,.4);color:#fff;font-size:17px}
+.topnav{display:flex;gap:18px;margin-left:14px;font-size:14px;color:var(--mut);font-weight:650}.topnav a:hover{color:var(--acc)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 19px;border-radius:999px;font-weight:850;font-size:14px;background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff;box-shadow:0 12px 30px rgba(255,61,138,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:8px 14px;font-size:13px}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:16px;transition:transform .2s}
+.iconbtn:hover{transform:translateY(-2px) rotate(-6deg)}
+.shell{max-width:1320px;margin:auto;display:grid;grid-template-columns:228px 1fr;gap:22px;padding:22px 22px 130px}
+aside.side{position:sticky;top:84px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;backdrop-filter:blur(14px)}
+.side h5{font-size:11px;letter-spacing:.16em;color:var(--mut);margin:14px 6px 8px;text-transform:uppercase}
+.side h5:first-child{margin-top:2px}
+.navitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:12px;font-size:14px;font-weight:650;color:var(--mut);transition:.2s}
+.navitem:hover{color:var(--tx);transform:translateX(3px)}
+.navitem.on{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 26%,transparent),color-mix(in srgb,var(--pink) 20%,transparent));color:var(--tx);border:1px solid var(--line)}
+main{min-width:0}
+.screen{display:none;animation:scr .45s cubic-bezier(.2,.9,.25,1)}
+.screen.on{display:block}
+@keyframes scr{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+h1.mega{font-size:clamp(38px,5.4vw,68px);line-height:.98;letter-spacing:-.035em;font-weight:950}
+h1.mega .grad{background:linear-gradient(92deg,var(--coral),var(--pink) 45%,var(--violet) 80%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.sec{font-size:26px;letter-spacing:-.02em;margin:30px 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2.sec small{font-size:13px;color:var(--mut);font-weight:600}
+.lead{color:var(--mut);font-size:16px;line-height:1.6;max-width:620px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(12px)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mut);transition:.2s}
+.chip:hover{transform:translateY(-2px);color:var(--tx)}.chip.on{background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff;border-color:transparent}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:850;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;padding:26px 0 6px;perspective:1200px}
+.stage{position:relative;height:400px;transform-style:preserve-3d;transition:transform .25s ease-out}
+.vinyl{position:absolute;left:50%;top:46%;width:320px;height:320px;margin:-160px;border-radius:50%;background:repeating-radial-gradient(circle,#17101f 0 3px,#241631 3px 6px);box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.08);animation:spin 14s linear infinite;transform:translateZ(30px)}
+.vinyl:before{content:"";position:absolute;inset:33%;border-radius:50%;background:conic-gradient(from 40deg,var(--coral),var(--pink),var(--violet),var(--coral));box-shadow:inset 0 0 0 6px rgba(0,0,0,.25)}
+.vinyl:after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+@keyframes spin{to{transform:translateZ(30px) rotate(360deg)}}
+.floatcard{position:absolute;background:color-mix(in srgb,var(--bg2) 62%,transparent);border:1px solid var(--line);border-radius:16px;padding:13px 16px;backdrop-filter:blur(14px);box-shadow:var(--shadow);font-size:13px}
+.fc1{left:0;top:26px;transform:translateZ(90px);animation:bob 4.5s ease-in-out infinite}
+.fc2{right:0;top:70px;transform:translateZ(110px);animation:bob 5.2s .6s ease-in-out infinite}
+.fc3{left:14px;bottom:20px;transform:translateZ(80px);animation:bob 4.8s 1.1s ease-in-out infinite}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-12px}}
+.floatcard b{font-size:17px;display:block}
+.eq{display:flex;gap:3px;align-items:flex-end;height:22px}
+.eq i{width:4px;border-radius:3px;background:linear-gradient(180deg,var(--teal),var(--pink));animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
+@keyframes eq{0%,100%{height:6px}50%{height:22px}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{font-size:26px;letter-spacing:-.02em}.stat span{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;font-weight:650}
+.art{border-radius:16px;position:relative;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;color:rgba(255,255,255,.92);font-size:44px;font-weight:950;box-shadow:inset 0 -40px 60px rgba(0,0,0,.28)}
+.art:after{content:"";position:absolute;inset:0;background:radial-gradient(220px 140px at 20% 0%,rgba(255,255,255,.35),transparent 60%)}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;transition:transform .25s;transform-style:preserve-3d;position:relative;overflow:hidden;text-align:left;width:100%}
+.tile:hover{transform:translateY(-5px)}
+.tile .glow{position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(300px 200px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 60%);pointer-events:none}
+.tile:hover .glow{opacity:1}
+.tile h4{font-size:15px;margin:11px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile p{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playfab{position:absolute;right:20px;bottom:64px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 12px 26px rgba(255,61,138,.45);opacity:0;transform:translateY(8px);transition:.25s;z-index:2}
+.tile:hover .playfab{opacity:1;transform:none}
+.row{display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:14px;transition:.2s}
+.row:hover{background:var(--card)}
+.row.on{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 18%,transparent),transparent)}
+.row .thumb{width:48px;height:48px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:900;flex:none}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{color:var(--mut);font-size:12.5px}
+.row .dur{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.heart{font-size:17px;color:var(--mut);transition:.2s}.heart.liked{color:var(--pink);transform:scale(1.15)}
+input[type=text],input[type=search],input[type=email],input[type=password],select{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 15px;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--acc)}
+input[type=range]{accent-color:var(--pink)}
+label.fl{display:block;font-size:13px;font-weight:750;color:var(--mut);margin:0 0 7px}
+.bar{height:9px;border-radius:99px;background:var(--card2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--pink),var(--violet));transition:width .6s cubic-bezier(.2,.9,.3,1)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.player{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:80;width:min(1240px,calc(100% - 28px));background:color-mix(in srgb,var(--bg2) 82%,transparent);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(20px);box-shadow:var(--shadow);padding:12px 18px}
+.player .inner{display:flex;align-items:center;gap:16px}
+.pthumb{width:54px;height:54px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:950;font-size:20px;flex:none;transition:transform .4s}
+.player.playing .pthumb{animation:spin2 7s linear infinite;border-radius:50%}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.pctrl{display:flex;align-items:center;gap:8px}
+.pbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:var(--mut);transition:.2s}
+.pbtn:hover{color:var(--tx);transform:scale(1.12)}.pbtn.on{color:var(--pink)}
+.pmain{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff;font-size:18px;display:grid;place-items:center;box-shadow:0 12px 28px rgba(255,61,138,.45);transition:transform .2s;flex:none}
+.pmain:hover{transform:scale(1.08)}.pmain:active{transform:scale(.94)}
+.seekwrap{flex:1;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.seek{flex:1;height:6px;border-radius:99px;background:var(--card2);cursor:pointer;position:relative}
+.seek i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--pink))}
+.toast{position:fixed;bottom:118px;left:50%;transform:translate(-50%,20px);z-index:120;background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff;font-weight:800;font-size:14px;padding:13px 22px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:110;background:rgba(10,2,20,.66);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal .box{width:min(440px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);animation:scr .35s}
+.lyric{font-size:21px;font-weight:800;line-height:1.5;color:var(--mut);transition:.35s;padding:5px 0}
+.lyric.on{color:var(--tx);transform:translateX(8px) scale(1.02)}
+.lyric.on span{background:linear-gradient(92deg,var(--coral),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.phone{width:262px;max-width:100%;border-radius:40px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 88%,transparent);padding:16px 16px 20px;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .3s;margin:auto}
+.phone .notch{width:86px;height:22px;border-radius:99px;background:rgba(0,0,0,.45);margin:0 auto 14px}
+.tabbar{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:19px;color:var(--mut)}
+.tabbar .on{color:var(--pink)}
+.kpi b{font-size:30px;letter-spacing:-.02em}.kpi span{color:var(--mut);font-size:13px;font-weight:650;display:block;margin-top:2px}
+.up{color:var(--teal);font-weight:800}.down{color:#ff5d73;font-weight:800}
+.switch{width:48px;height:27px;border-radius:99px;background:var(--card2);position:relative;transition:.25s;flex:none}
+.switch:after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.25s}
+.switch.on{background:linear-gradient(135deg,var(--coral),var(--pink))}.switch.on:after{left:24px}
+.setrow{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.setrow:last-child{border:none}.setrow .t{flex:1}.setrow .t b{display:block;font-size:15px}.setrow .t span{color:var(--mut);font-size:13px}
+.accdot{width:34px;height:34px;border-radius:50%;border:3px solid transparent;transition:.2s}
+.accdot.on{border-color:var(--tx);transform:scale(1.12)}
+.genre{border-radius:18px;padding:20px;min-height:118px;color:#fff;position:relative;overflow:hidden;transition:transform .25s;text-align:left;width:100%}
+.genre:hover{transform:translateY(-4px) rotate(-.5deg)}
+.genre b{font-size:19px}.genre span{display:block;font-size:12.5px;opacity:.85;margin-top:3px}
+.genre i{position:absolute;right:-8px;bottom:-18px;font-size:74px;opacity:.35;transform:rotate(18deg);font-style:normal}
+.rank{font-size:22px;font-weight:950;width:38px;text-align:center;flex:none;background:linear-gradient(180deg,var(--gold),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigart{width:230px;height:230px;border-radius:24px;display:grid;place-items:center;color:#fff;font-size:92px;font-weight:950;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .3s;flex:none}
+@media(max-width:1020px){.g5{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.stage{height:360px}}
+@media(max-width:760px){.shell{grid-template-columns:1fr;padding:14px 14px 150px}aside.side{position:static;display:flex;overflow-x:auto;gap:6px;padding:10px}aside.side h5{display:none}.navitem{white-space:nowrap;width:auto}.topnav{display:none}.g3,.g2{grid-template-columns:1fr}.g5{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.seekwrap{display:none}.player .vol{display:none}.vinyl{width:250px;height:250px;margin:-125px}.bigart{width:170px;height:170px;font-size:64px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="grain"></div>
+<header class="top"><div class="topbar">
+<a class="logo" href="#" onclick="go('home');return false"><span class="mark">♪</span>Sonara</a>
+<nav class="topnav"><a href="#" onclick="go('search');return false">Discover</a><a href="#" onclick="go('charts');return false">Charts</a><a href="#" onclick="go('concerts');return false">Concerts</a><a href="#" onclick="go('premium');return false">Premium</a></nav>
+<div class="sp"></div>
+<button class="iconbtn" onclick="toggleTheme()" title="Theme" aria-label="Toggle theme">◐</button>
+<button class="btn ghost sm" onclick="openAuth()">Sign in</button>
+<a class="btn sm" href="/">Get this kit · $70 <s style="opacity:.75">$87</s></a>
+</div></header>
+<div class="shell">
+<aside class="side" id="sidenav"></aside>
+<main id="main">
+<section class="screen on" id="scr-home">
+<div class="hero" id="hero">
+<div>
+<span class="pill">● 18 working screens · web + app + creator studio</span>
+<h1 class="mega" style="margin:16px 0">Music that<br><span class="grad">moves in 3D.</span></h1>
+<p class="lead">Sonara is a complete music streaming product — discovery, albums, playlists, synced lyrics, podcasts, radio, concerts and a creator dashboard, wrapped in a living vinyl-and-glass identity.</p>
+<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+<button class="btn" onclick="playTrack(0)">▶ Play trending</button>
+<button class="btn ghost" onclick="go('search')">Explore genres</button>
+</div>
+<div class="stats">
+<div class="stat"><b data-count="92">0</b><span>million tracks</span></div>
+<div class="stat"><b data-count="48">0</b><span>million listeners</span></div>
+<div class="stat"><b data-count="190">0</b><span>countries</span></div>
+<div class="stat"><b>4.9★</b><span>listener rating</span></div>
+</div>
+</div>
+<div class="stage" id="stage">
+<div class="vinyl"></div>
+<div class="floatcard fc1"><span class="pill">NOW PLAYING</span><b id="fcTitle">Midnight Metro</b><span style="color:var(--mut)">Nova Rey · 2.4M plays today</span><div class="eq" style="margin-top:8px"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="floatcard fc2"><b>+128%</b><span style="color:var(--mut)">streams this week</span></div>
+<div class="floatcard fc3"><b>Hi-Res Lossless</b><span style="color:var(--mut)">24-bit / 192 kHz · Spatial audio</span></div>
+</div>
+</div>
+<h2 class="sec reveal">Made for your evening <small>updated 12 min ago</small></h2>
+<div class="grid g5 reveal" id="homeTiles"></div>
+<h2 class="sec reveal">Trending now</h2>
+<div class="card reveal" style="padding:10px" id="homeTracks"></div>
+<h2 class="sec reveal">Jump back in</h2>
+<div class="grid g3 reveal">
+<button class="genre" style="background:linear-gradient(135deg,#ff6b4a,#ff3d8a)" onclick="go('playlist')"><b>Golden Hour Drive</b><span>42 songs · 2h 18m</span><i>☀</i></button>
+<button class="genre" style="background:linear-gradient(135deg,#8b5cff,#3c6bff)" onclick="go('radio')"><b>Lo-Fi Rain Radio</b><span>Live · 18.2k listening</span><i>☂</i></button>
+<button class="genre" style="background:linear-gradient(135deg,#0ea88a,#2ee6c8)" onclick="go('podcasts')"><b>The Sound Lab</b><span>New episode · 38 min</span><i>🎙</i></button>
+</div>
+</section>
+<section class="screen" id="scr-search">
+<h1 class="mega" style="font-size:44px">Search &amp; <span class="grad">browse</span></h1>
+<div style="display:flex;gap:12px;margin:22px 0 16px;flex-wrap:wrap">
+<div style="flex:1;min-width:240px"><input type="search" id="q" placeholder="Search songs, artists, albums…" oninput="renderSearch()"></div>
+<select id="qsort" style="width:190px" onchange="renderSearch()"><option value="pop">Sort: Most played</option><option value="az">Sort: A – Z</option><option value="short">Sort: Shortest</option></select>
+</div>
+<div class="chips" id="genreChips"></div>
+<h2 class="sec">Browse all</h2>
+<div class="grid g4" id="genreGrid"></div>
+<h2 class="sec">Results <small id="qcount"></small></h2>
+<div class="card" style="padding:10px" id="searchResults"></div>
+</section>
+<section class="screen" id="scr-album">
+<div style="display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap" >
+<div class="bigart tilt" style="background:linear-gradient(140deg,#ff6b4a,#ff3d8a 55%,#8b5cff)">N</div>
+<div style="flex:1;min-width:260px">
+<span class="pill">ALBUM · 2026 · HI-RES</span>
+<h1 class="mega" style="font-size:52px;margin:12px 0 8px">Neon <span class="grad">Monsoon</span></h1>
+<p class="lead"><b style="color:var(--tx)">Nova Rey</b> · 8 songs · 28 min · 84M streams</p>
+<div style="display:flex;gap:11px;margin-top:20px;flex-wrap:wrap">
+<button class="btn" onclick="playTrack(0)">▶ Play album</button>
+<button class="btn ghost" onclick="shufflePlay()">⇄ Shuffle</button>
+<button class="btn ghost" id="albumLike" onclick="toggleAlbumLike(this)">♡ Save</button>
+<button class="btn ghost" onclick="toast('Album link copied — share the monsoon 🌧')">↗ Share</button>
+</div></div></div>
+<h2 class="sec">Tracklist</h2>
+<div class="card" style="padding:10px" id="albumTracks"></div>
+<h2 class="sec">More by Nova Rey</h2>
+<div class="grid g4" id="moreAlbums"></div>
+</section>
+
+<section class="screen" id="scr-artist">
+<div class="card" style="padding:34px;background:linear-gradient(120deg,rgba(255,61,138,.28),rgba(139,92,255,.22)),var(--card)">
+<span class="pill">✓ VERIFIED ARTIST</span>
+<h1 class="mega" style="font-size:56px;margin:12px 0 6px">Nova <span class="grad">Rey</span></h1>
+<p class="lead">12.8M monthly listeners · Dhaka → Berlin · Synth-pop / alt-R&amp;B</p>
+<div style="display:flex;gap:11px;margin-top:20px;flex-wrap:wrap">
+<button class="btn" onclick="playTrack(1)">▶ Play popular</button>
+<button class="btn ghost" id="followBtn" onclick="toggleFollow(this)">+ Follow</button>
+<button class="btn ghost" onclick="go('concerts')">🎟 On tour — 6 dates</button>
+</div></div>
+<div class="stats">
+<div class="stat"><b data-count="128">0</b><span>×100k monthly listeners</span></div>
+<div class="stat"><b data-count="412">0</b><span>million total streams</span></div>
+<div class="stat"><b data-count="38">0</b><span>countries charting</span></div>
+<div class="stat"><b>9.6</b><span>fan score / 10</span></div>
+</div>
+<h2 class="sec">Popular</h2>
+<div class="card" style="padding:10px" id="artistTracks"></div>
+<h2 class="sec">Discography</h2>
+<div class="grid g4" id="disco"></div>
+<h2 class="sec">Fans also like</h2>
+<div class="grid g5" id="fansAlso"></div>
+</section>
+
+<section class="screen" id="scr-library">
+<h1 class="mega" style="font-size:44px">Your <span class="grad">library</span></h1>
+<div style="display:flex;gap:12px;margin:22px 0;flex-wrap:wrap;align-items:center">
+<div class="chips" id="libChips"></div><div class="sp"></div>
+<button class="btn sm" onclick="createPlaylist()">＋ New playlist</button>
+</div>
+<div class="grid g4" id="libGrid"></div>
+<h2 class="sec">Liked songs <small id="likedCount"></small></h2>
+<div class="card" style="padding:10px" id="likedList"></div>
+</section>
+
+<section class="screen" id="scr-playlist">
+<div style="display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap">
+<div class="bigart tilt" style="background:linear-gradient(140deg,#ffc24b,#ff6b4a 60%,#ff3d8a)">☀</div>
+<div style="flex:1;min-width:260px">
+<span class="pill">PLAYLIST · BY YOU</span>
+<h1 class="mega" style="font-size:50px;margin:12px 0 8px">Golden Hour <span class="grad">Drive</span></h1>
+<p class="lead" id="plMeta"></p>
+<div style="display:flex;gap:11px;margin-top:20px;flex-wrap:wrap">
+<button class="btn" onclick="playPlaylist()">▶ Play</button>
+<button class="btn ghost" onclick="shufflePlay()">⇄ Shuffle</button>
+<button class="btn ghost" onclick="exportPlaylist()">⤓ Export CSV</button>
+<button class="btn ghost" onclick="toast('Collaborative link copied — friends can add songs')">👥 Collaborate</button>
+</div></div></div>
+<h2 class="sec">Songs <small>use ↑ ↓ to reorder · ✕ removes</small></h2>
+<div class="card" style="padding:10px" id="plList"></div>
+<h2 class="sec">Recommended to add</h2>
+<div class="card" style="padding:10px" id="plReco"></div>
+</section>
+
+<section class="screen" id="scr-nowplaying">
+<div class="grid g2" style="align-items:start">
+<div>
+<div class="bigart tilt" id="npArt" style="width:100%;height:auto;aspect-ratio:1;font-size:150px;background:linear-gradient(140deg,#ff6b4a,#ff3d8a)">♪</div>
+<h1 style="font-size:34px;letter-spacing:-.02em;margin:22px 0 4px" id="npTitle">Midnight Metro</h1>
+<p class="lead" id="npArtist">Nova Rey · Neon Monsoon</p>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+<button class="btn sm" onclick="togglePlay()" id="npPlay">▶ Play</button>
+<button class="btn ghost sm" onclick="go('queue')">☰ Queue</button>
+<button class="btn ghost sm" onclick="toast('Added to Golden Hour Drive ☀')">＋ Playlist</button>
+<button class="btn ghost sm" onclick="toast('Sleep timer set — music fades in 30 min 🌙')">🌙 Sleep timer</button>
+</div>
+<div class="card" style="margin-top:20px">
+<label class="fl">Crossfade · <span id="xfVal">6s</span></label>
+<input type="range" min="0" max="12" value="6" style="width:100%" oninput="document.getElementById('xfVal').textContent=this.value+'s'">
+<label class="fl" style="margin-top:14px">Playback speed · <span id="spVal">1.0×</span></label>
+<input type="range" min="5" max="20" value="10" style="width:100%" oninput="document.getElementById('spVal').textContent=(this.value/10).toFixed(1)+'×'">
+</div></div>
+<div class="card" style="padding:28px">
+<span class="pill">SYNCED LYRICS</span>
+<div id="lyrics" style="margin-top:18px"></div>
+<p style="color:var(--mut);font-size:13px;margin-top:18px">Lyrics highlight in time with playback — press play and watch the chorus land.</p>
+</div></div>
+</section>
+
+<section class="screen" id="scr-queue">
+<h1 class="mega" style="font-size:44px">Play <span class="grad">queue</span></h1>
+<p class="lead" style="margin:12px 0 20px">Up next after <b style="color:var(--tx)" id="qNow"></b>. Remove anything — the queue refills from your taste profile.</p>
+<div class="card" style="padding:10px" id="queueList"></div>
+<div style="display:flex;gap:11px;margin-top:18px;flex-wrap:wrap">
+<button class="btn ghost sm" onclick="clearQueue()">Clear queue</button>
+<button class="btn ghost sm" onclick="smartShuffle()">✨ Smart shuffle refill</button>
+<button class="btn sm" onclick="toast('Queue saved as “Tonight’s Queue” playlist')">Save as playlist</button>
+</div>
+</section>
+
+<section class="screen" id="scr-podcasts">
+<h1 class="mega" style="font-size:44px">Podcasts &amp; <span class="grad">shows</span></h1>
+<div class="chips" style="margin:20px 0" id="podChips"></div>
+<div class="grid g4" id="podGrid"></div>
+<h2 class="sec">Latest episodes</h2>
+<div class="card" style="padding:10px" id="epList"></div>
+</section>
+
+<section class="screen" id="scr-radio">
+<h1 class="mega" style="font-size:44px">Live <span class="grad">radio</span></h1>
+<p class="lead" style="margin:12px 0 22px">Stations that never sleep — tap one and the player retunes instantly.</p>
+<div class="grid g3" id="radioGrid"></div>
+<h2 class="sec">Now on air</h2>
+<div class="card" id="onAir"></div>
+</section>
+
+<section class="screen" id="scr-charts">
+<h1 class="mega" style="font-size:44px">Top <span class="grad">charts</span></h1>
+<div class="chips" style="margin:20px 0" id="chartChips"></div>
+<div class="card" style="padding:10px" id="chartList"></div>
+</section>
+<section class="screen" id="scr-concerts">
+<h1 class="mega" style="font-size:44px">Concerts &amp; <span class="grad">tickets</span></h1>
+<p class="lead" style="margin:12px 0 22px">Artists you follow, near you. Pick a show, choose seats — price updates live.</p>
+<div class="grid g3" id="gigGrid"></div>
+<h2 class="sec">Book tickets</h2>
+<div class="grid g2">
+<div class="card">
+<label class="fl">Show</label><select id="gigSel" onchange="calcGig()"></select>
+<label class="fl" style="margin-top:16px">Zone</label>
+<select id="gigZone" onchange="calcGig()"><option value="1">General admission ×1.0</option><option value="1.6">Front pit ×1.6</option><option value="2.4">VIP deck ×2.4</option></select>
+<label class="fl" style="margin-top:16px">Tickets · <span id="gigQtyVal">2</span></label>
+<input type="range" id="gigQty" min="1" max="8" value="2" style="width:100%" oninput="calcGig()">
+</div>
+<div class="card kpi">
+<span>Order summary</span>
+<div id="gigSummary" style="margin:14px 0;font-size:15px;line-height:1.9"></div>
+<button class="btn" style="width:100%;justify-content:center" onclick="bookGig()">Book tickets 🎟</button>
+<p style="color:var(--mut);font-size:12.5px;margin-top:12px">Free cancellation up to 7 days before the show. Mobile entry only.</p>
+</div></div>
+</section>
+
+<section class="screen" id="scr-downloads">
+<h1 class="mega" style="font-size:44px">Downloads &amp; <span class="grad">offline</span></h1>
+<div class="grid g3" style="margin:22px 0">
+<div class="card kpi"><b id="dlCount">0</b><span>tracks downloaded</span></div>
+<div class="card kpi"><b id="dlSize">0 MB</b><span>storage used of 4 GB</span><div class="bar" style="margin-top:12px"><i id="dlBar" style="width:0%"></i></div></div>
+<div class="card kpi"><b>Lossless</b><span>download quality · 24-bit</span></div>
+</div>
+<div class="card" style="padding:10px" id="dlList"></div>
+<div style="display:flex;gap:11px;margin-top:18px;flex-wrap:wrap">
+<button class="btn sm" onclick="downloadAll()">⤓ Download liked songs</button>
+<button class="btn ghost sm" onclick="clearDownloads()">Remove all downloads</button>
+</div>
+</section>
+
+<section class="screen" id="scr-wrapped">
+<span class="pill">YOUR 2026 WRAPPED</span>
+<h1 class="mega" style="font-size:52px;margin:14px 0">You listened like<br><span class="grad">nobody else.</span></h1>
+<div class="grid g4" style="margin:24px 0">
+<div class="card kpi"><b data-count="18420">0</b><span>minutes listened</span></div>
+<div class="card kpi"><b data-count="1240">0</b><span>different songs</span></div>
+<div class="card kpi"><b data-count="214">0</b><span>artists discovered</span></div>
+<div class="card kpi"><b>Top 2%</b><span>of Nova Rey fans</span></div>
+</div>
+<div class="grid g2">
+<div class="card"><h3 style="margin-bottom:16px">Listening by month</h3><div id="monthChart"></div></div>
+<div class="card"><h3 style="margin-bottom:16px">Your sound mix</h3><div id="mixChart"></div>
+<button class="btn sm" style="margin-top:18px" onclick="toast('Wrapped story card saved — ready to share 📸')">Share my Wrapped</button></div>
+</div>
+<h2 class="sec">Your top 5</h2>
+<div class="card" style="padding:10px" id="wrappedTop"></div>
+</section>
+
+<section class="screen" id="scr-creator">
+<span class="pill">CREATOR STUDIO</span>
+<h1 class="mega" style="font-size:46px;margin:14px 0">Your music, <span class="grad">measured.</span></h1>
+<div class="grid g4" style="margin:22px 0">
+<div class="card kpi"><b>2.41M</b><span>streams · 28 days <em class="up">▲ 18%</em></span></div>
+<div class="card kpi"><b>$8,942</b><span>royalties accrued</span></div>
+<div class="card kpi"><b>486k</b><span>monthly listeners</span></div>
+<div class="card kpi"><b>3.8%</b><span>save rate <em class="up">▲ 0.4</em></span></div>
+</div>
+<div class="grid g2">
+<div class="card"><h3 style="margin-bottom:16px">Streams — last 14 days</h3><div id="streamChart"></div></div>
+<div class="card"><h3 style="margin-bottom:16px">Top cities</h3><div id="cityChart"></div></div>
+</div>
+<h2 class="sec">Releases <span class="sp"></span><button class="btn sm" onclick="exportCreator()">⤓ Export CSV</button>
+<button class="btn ghost sm" onclick="toast('Release uploader opened — WAV, FLAC or MP3 up to 500 MB')">＋ Upload release</button></h2>
+<div class="card" style="padding:6px 10px;overflow-x:auto"><table>
+<thead><tr><th>Release</th><th>Streams</th><th>Saves</th><th>Royalty</th><th>Status</th></tr></thead>
+<tbody id="releaseRows"></tbody></table></div>
+</section>
+
+<section class="screen" id="scr-premium">
+<h1 class="mega" style="font-size:46px">Go <span class="grad">Premium</span></h1>
+<p class="lead" style="margin:12px 0 24px">Lossless audio, offline downloads, zero ads, concert pre-sales. Cancel anytime.</p>
+<div class="chips" style="margin-bottom:20px">
+<button class="chip on" id="billM" onclick="setBilling('m')">Monthly</button>
+<button class="chip" id="billY" onclick="setBilling('y')">Yearly · save 17%</button>
+</div>
+<div class="grid g3" id="planGrid"></div>
+<div class="card" style="margin-top:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<div style="flex:1;min-width:240px"><b id="planSummary">Premium Individual — $11.99/month</b>
+<p style="color:var(--mut);font-size:13.5px;margin-top:4px">First 2 months free for new listeners. No charge today.</p></div>
+<button class="btn" onclick="toast('Welcome to Premium 🎧 Your 2 free months start now')">Start free trial</button>
+</div>
+</section>
+
+<section class="screen" id="scr-mobile">
+<h1 class="mega" style="font-size:44px">Sonara in your <span class="grad">pocket</span></h1>
+<p class="lead" style="margin:12px 0 26px">Three living phone screens — tap the tab bar, press play, tilt the phones with your pointer.</p>
+<div style="display:flex;gap:26px;flex-wrap:wrap;justify-content:center;perspective:1100px">
+<div class="phone tilt"><div class="notch"></div>
+<b style="font-size:19px">Good evening 🌆</b>
+<div class="grid g2" style="gap:10px;margin:16px 0" id="phoneTiles"></div>
+<b style="font-size:14px">Recently played</b><div id="phoneRecent" style="margin-top:8px"></div>
+<div class="tabbar"><span class="on">⌂</span><span>⌕</span><span>♡</span><span>☰</span></div></div>
+<div class="phone tilt"><div class="notch"></div>
+<div class="art" id="phoneArt" style="background:linear-gradient(140deg,#ff6b4a,#ff3d8a);font-size:64px">♪</div>
+<b style="display:block;margin:16px 0 2px" id="phoneTitle">Midnight Metro</b>
+<span style="color:var(--mut);font-size:13px" id="phoneArtist">Nova Rey</span>
+<div class="seek" style="margin:18px 0 8px" onclick="seekBar(event,this)"><i id="phoneSeek" style="width:0%"></i></div>
+<div style="display:flex;justify-content:center;gap:16px;align-items:center">
+<button class="pbtn" onclick="prevTrack()">⏮</button>
+<button class="pmain" onclick="togglePlay()" id="phonePlay">▶</button>
+<button class="pbtn" onclick="nextTrack()">⏭</button></div>
+<div class="tabbar"><span>⌂</span><span>⌕</span><span class="on">♪</span><span>☰</span></div></div>
+<div class="phone tilt"><div class="notch"></div>
+<b style="font-size:19px">Your library</b>
+<div id="phoneLib" style="margin-top:14px"></div>
+<button class="btn sm" style="width:100%;justify-content:center;margin-top:14px" onclick="createPlaylist()">＋ New playlist</button>
+<div class="tabbar"><span>⌂</span><span>⌕</span><span>♡</span><span class="on">☰</span></div></div>
+</div>
+</section>
+
+<section class="screen" id="scr-settings">
+<h1 class="mega" style="font-size:44px">Profile &amp; <span class="grad">settings</span></h1>
+<div class="grid g2" style="margin-top:24px;align-items:start">
+<div class="card">
+<div style="display:flex;gap:16px;align-items:center">
+<div class="pthumb" style="background:linear-gradient(135deg,var(--coral),var(--violet));width:64px;height:64px;font-size:26px">A</div>
+<div><b style="font-size:19px">Ari Listener</b><p style="color:var(--mut);font-size:13.5px">Premium · since 2024 · Dhaka</p></div></div>
+<div style="margin-top:10px">
+<div class="setrow"><div class="t"><b>Display name</b><span>Shown on shared playlists</span></div><input type="text" value="Ari Listener" style="width:180px"></div>
+<div class="setrow"><div class="t"><b>Audio quality</b><span>Streaming on Wi-Fi</span></div>
+<select style="width:180px" onchange="toast('Audio quality set to '+this.value)"><option>Lossless 24-bit</option><option>High 320 kbps</option><option>Normal 160 kbps</option><option>Data saver</option></select></div>
+<div class="setrow"><div class="t"><b>Explicit content</b><span>Allow explicit tracks</span></div><button class="switch on" onclick="flipSwitch(this,'Explicit content')"></button></div>
+<div class="setrow"><div class="t"><b>Autoplay similar</b><span>Keep playing when a playlist ends</span></div><button class="switch on" onclick="flipSwitch(this,'Autoplay')"></button></div>
+<div class="setrow"><div class="t"><b>Private session</b><span>Hide listening from friends</span></div><button class="switch" onclick="flipSwitch(this,'Private session')"></button></div>
+<div class="setrow"><div class="t"><b>New release alerts</b><span>From artists you follow</span></div><button class="switch on" onclick="flipSwitch(this,'Release alerts')"></button></div>
+</div></div>
+<div class="card">
+<h3 style="margin-bottom:14px">Appearance</h3>
+<div class="setrow"><div class="t"><b>Theme</b><span>Dark stage or daylight</span></div>
+<button class="btn ghost sm" onclick="toggleTheme()">Toggle ◐</button></div>
+<div class="setrow"><div class="t"><b>Accent colour</b><span>Paints buttons, charts &amp; glows</span></div>
+<div style="display:flex;gap:9px" id="accDots"></div></div>
+<div class="setrow"><div class="t"><b>Equalizer</b><span id="eqName">Preset: Warm</span></div>
+<select style="width:170px" onchange="document.getElementById('eqName').textContent='Preset: '+this.value;toast('Equalizer: '+this.value)"><option>Warm</option><option>Bass boost</option><option>Vocal clarity</option><option>Flat / studio</option></select></div>
+<h3 style="margin:20px 0 12px">Connected devices</h3>
+<div id="deviceList"></div>
+<button class="btn sm" style="margin-top:16px" onclick="saveSettings()">Save settings</button>
+</div></div>
+</section>
+</main></div>
+
+<div class="player" id="player"><div class="inner">
+<div class="pthumb" id="pThumb" style="background:linear-gradient(135deg,#ff6b4a,#ff3d8a)">♪</div>
+<div style="min-width:0;max-width:190px"><b id="pTitle" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Midnight Metro</b>
+<span id="pArtist" style="color:var(--mut);font-size:12.5px">Nova Rey</span></div>
+<button class="heart" id="pHeart" onclick="likeCurrent(this)">♡</button>
+<div class="pctrl">
+<button class="pbtn" id="shuffleBtn" onclick="toggleShuffle(this)" title="Shuffle">⇄</button>
+<button class="pbtn" onclick="prevTrack()">⏮</button>
+<button class="pmain" id="pPlay" onclick="togglePlay()">▶</button>
+<button class="pbtn" onclick="nextTrack()">⏭</button>
+<button class="pbtn" id="repeatBtn" onclick="toggleRepeat(this)" title="Repeat">↻</button>
+</div>
+<div class="seekwrap"><span id="tCur">0:00</span><div class="seek" onclick="seekBar(event,this)"><i id="seekFill" style="width:0%"></i></div><span id="tEnd">3:24</span></div>
+<button class="pbtn" onclick="go('nowplaying')" title="Lyrics">🎤</button>
+<button class="pbtn" onclick="go('queue')" title="Queue">☰</button>
+<span class="vol" style="display:flex;align-items:center;gap:7px">🔊<input type="range" min="0" max="100" value="72" style="width:84px" oninput="toast('Volume '+this.value+'%')"></span>
+</div></div>
+
+<div class="modal" id="authModal"><div class="box">
+<div style="display:flex;align-items:center"><h2 style="font-size:24px">Welcome to Sonara ♪</h2><div class="sp"></div>
+<button class="iconbtn" onclick="closeAuth()">✕</button></div>
+<p style="color:var(--mut);font-size:14px;margin:8px 0 20px">Sign in to sync your library across web, phone and car.</p>
+<label class="fl">Email</label><input type="email" id="authEmail" placeholder="you@example.com">
+<label class="fl" style="margin-top:14px">Password</label><input type="password" id="authPass" placeholder="••••••••">
+<button class="btn" style="width:100%;justify-content:center;margin-top:20px" onclick="doAuth()">Sign in &amp; play</button>
+<button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" onclick="toast('Magic link sent — check your inbox ✉');closeAuth()">Email me a magic link</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const GRADS=[["#ff6b4a","#ff3d8a"],["#8b5cff","#3c6bff"],["#0ea88a","#2ee6c8"],["#ffc24b","#ff6b4a"],["#ff3d8a","#8b5cff"],["#2e9bff","#2ee6c8"],["#f43f5e","#ffc24b"],["#7c3aed","#ff3d8a"],["#059669","#a3e635"],["#0ea5e9","#8b5cff"]];
+const TRACKS=[
+{t:"Midnight Metro",a:"Nova Rey",al:"Neon Monsoon",g:"Pop",d:204,p:24100000},
+{t:"Monsoon Heart",a:"Nova Rey",al:"Neon Monsoon",g:"Pop",d:187,p:19800000},
+{t:"Rickshaw Skyline",a:"Arif & The Monsoons",al:"Dhaka Nights",g:"Indie",d:221,p:12400000},
+{t:"Velvet Static",a:"Mira Sol",al:"Afterglow",g:"R&B",d:176,p:11200000},
+{t:"Golden Hour Drive",a:"The Coastals",al:"Westbound",g:"Indie",d:198,p:10800000},
+{t:"Bassline Monsoon",a:"DJ Kite",al:"Club Weather",g:"Electronic",d:164,p:9600000},
+{t:"Paper Moon Waltz",a:"June Hart",al:"Letters Unsent",g:"Jazz",d:243,p:7200000},
+{t:"Neon Rickshaw",a:"DJ Kite",al:"Club Weather",g:"Electronic",d:158,p:6900000},
+{t:"Saffron Skies",a:"Priya Anand",al:"Marigold",g:"Folk",d:212,p:6400000},
+{t:"Heart in 4/4",a:"Mira Sol",al:"Afterglow",g:"R&B",d:189,p:6100000},
+{t:"Monsoon Reprise",a:"Nova Rey",al:"Neon Monsoon",g:"Pop",d:231,p:5800000},
+{t:"Café del Rain",a:"June Hart Trio",al:"Blue Hour",g:"Jazz",d:266,p:4900000}];
+const ALBUMS=[["Neon Monsoon","Nova Rey",0],["Dhaka Nights","Arif & The Monsoons",2],["Afterglow","Mira Sol",3],["Club Weather","DJ Kite",5],["Marigold","Priya Anand",8],["Blue Hour","June Hart Trio",6],["Westbound","The Coastals",4],["Letters Unsent","June Hart",7]];
+const GENRES=[["Pop","☀","#ff6b4a,#ff3d8a"],["Electronic","⚡","#8b5cff,#3c6bff"],["Indie","🌿","#0ea88a,#2ee6c8"],["R&B","🌙","#7c3aed,#ff3d8a"],["Jazz","🎷","#b45309,#ffc24b"],["Folk","🪕","#059669,#a3e635"],["Hip-Hop","🎤","#111827,#f43f5e"],["Classical","🎻","#334155,#94a3b8"]];
+const NAV=[["LISTEN",[["home","⌂","Home"],["search","⌕","Search & browse"],["album","💿","Album"],["artist","★","Artist"],["nowplaying","🎤","Now playing · lyrics"],["queue","☰","Queue"]]],
+["YOUR MUSIC",[["library","♡","Library"],["playlist","☀","Golden Hour Drive"],["downloads","⤓","Downloads"],["wrapped","🎁","Your Wrapped"]]],
+["EXPLORE",[["podcasts","🎙","Podcasts"],["radio","📻","Live radio"],["charts","📈","Charts"],["concerts","🎟","Concerts"]]],
+["SONARA",[["creator","🎚","Creator studio"],["premium","👑","Premium"],["mobile","📱","Mobile app"],["settings","⚙","Profile & settings"]]]];
+let cur=0,playing=false,pos=0,timer=null,shuffle=false,repeat=false,genre="All";
+let liked=new Set([0,2,4]),queue=[1,3,5,6,8],playlist=[4,0,2,8,6,9],downloaded=new Set([0,1,2]);
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const grad=i=>`linear-gradient(135deg,${GRADS[i%GRADS.length][0]},${GRADS[i%GRADS.length][1]})`;
+const esc=s=>s.replace(/&/g,"&amp;");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$("scr-"+id).classList.add("on");
+document.querySelectorAll(".navitem").forEach(n=>n.classList.toggle("on",n.dataset.scr===id));
+window.scrollTo({top:0,behavior:"smooth"});countUp($("scr-"+id));revealIn($("scr-"+id))}
+function buildNav(){$("sidenav").innerHTML=NAV.map(([h,items])=>`<h5>${h}</h5>`+items.map(([id,ic,label])=>`<button class="navitem${id==="home"?" on":""}" data-scr="${id}" onclick="go('${id}')">${ic} ${label}</button>`).join("")).join("")}
+function trackRow(i,extra=""){const x=TRACKS[i];return `<div class="row${i===cur?" on":""}">
+<button class="thumb" style="background:${grad(i)}" onclick="playTrack(${i})" aria-label="Play ${esc(x.t)}">${i===cur&&playing?"❚❚":"▶"}</button>
+<div class="t"><b>${esc(x.t)}</b><span>${esc(x.a)} · ${esc(x.al)}</span></div>
+<span class="pill">${x.g}</span><span class="dur">${(x.p/1e6).toFixed(1)}M</span><span class="dur">${fmt(x.d)}</span>
+<button class="heart${liked.has(i)?" liked":""}" onclick="likeTrack(${i},this)" aria-label="Like">${liked.has(i)?"♥":"♡"}</button>${extra}</div>`}
+function tileHTML([name,artist,ti],big){return `<button class="tile tilt" onclick="go('album')"><span class="glow"></span>
+<div class="art" style="background:${grad(ti)}">${esc(name[0])}</div><span class="playfab" onclick="event.stopPropagation();playTrack(${ti})">▶</span>
+<h4>${esc(name)}</h4><p>${esc(artist)}</p></button>`}
+function renderAll(){
+$("homeTiles").innerHTML=ALBUMS.slice(0,5).map(a=>tileHTML(a)).join("");
+$("homeTracks").innerHTML=TRACKS.slice(0,6).map((_,i)=>trackRow(i)).join("");
+$("albumTracks").innerHTML=TRACKS.filter(x=>x.al==="Neon Monsoon").map(x=>trackRow(TRACKS.indexOf(x))).join("")+
+TRACKS.slice(3,8).map((_,i)=>trackRow(i+3)).join("");
+$("moreAlbums").innerHTML=ALBUMS.slice(0,4).map(a=>tileHTML(a)).join("");
+$("artistTracks").innerHTML=[0,1,10,3,9].map(i=>trackRow(i)).join("");
+$("disco").innerHTML=ALBUMS.slice(0,4).map(a=>tileHTML(a)).join("");
+$("fansAlso").innerHTML=[["Mira Sol","R&B",3],["DJ Kite","Electronic",5],["Priya Anand","Folk",8],["June Hart","Jazz",6],["The Coastals","Indie",4]]
+.map(([n,g,i])=>`<button class="tile tilt" onclick="go('artist')"><span class="glow"></span><div class="art" style="background:${grad(i)};border-radius:50%">${n[0]}</div><h4>${n}</h4><p>${g}</p></button>`).join("");
+$("genreChips").innerHTML=["All",...GENRES.map(g=>g[0])].map(g=>`<button class="chip${g===genre?" on":""}" onclick="setGenre('${g}')">${g}</button>`).join("");
+$("genreGrid").innerHTML=GENRES.map(([n,ic,c])=>`<button class="genre" style="background:linear-gradient(135deg,${c})" onclick="setGenre('${n}')"><b>${n}</b><span>${(Math.random()*40+12).toFixed(0)}k playlists</span><i>${ic}</i></button>`).join("");
+renderSearch();renderLibrary();renderPlaylist();renderQueue();renderPods();renderRadio();renderCharts("Global");renderGigs();renderDownloads();renderWrapped();renderCreator();renderPlans();renderMobile();renderSettings();updatePlayer();bindTilt()}
+function setGenre(g){genre=g;renderAll();go("search")}
+function renderSearch(){const q=($("q").value||"").toLowerCase(),sort=$("qsort").value;
+let list=TRACKS.map((x,i)=>i).filter(i=>(genre==="All"||TRACKS[i].g===genre)&&(!q||(TRACKS[i].t+" "+TRACKS[i].a+" "+TRACKS[i].al).toLowerCase().includes(q)));
+if(sort==="az")list.sort((a,b)=>TRACKS[a].t.localeCompare(TRACKS[b].t));
+else if(sort==="short")list.sort((a,b)=>TRACKS[a].d-TRACKS[b].d);
+else list.sort((a,b)=>TRACKS[b].p-TRACKS[a].p);
+$("qcount").textContent=list.length+" songs"+(genre!=="All"?" · "+genre:"");
+$("searchResults").innerHTML=list.length?list.map(i=>trackRow(i)).join(""):`<p style="padding:22px;color:var(--mut)">No songs match — try another genre or clear the search.</p>`}
+function renderLibrary(){
+$("libChips").innerHTML=["Playlists","Albums","Artists","Podcasts"].map((c,i)=>`<button class="chip${i===0?" on":""}" onclick="toast('${c} — ${i===0?playlist.length+5:i===1?ALBUMS.length:i===2?9:6} saved')">${c}</button>`).join("");
+$("libGrid").innerHTML=[["Golden Hour Drive","Playlist · "+playlist.length+" songs",4,"playlist"],["Liked Songs","Playlist · "+liked.size+" songs",0,"library"],
+...ALBUMS.slice(0,6).map(a=>[a[0],"Album · "+a[1],a[2],"album"])].map(([n,s,i,dest])=>`<button class="tile tilt" onclick="go('${dest}')"><span class="glow"></span><div class="art" style="background:${grad(i)}">${esc(n[0])}</div><h4>${esc(n)}</h4><p>${esc(s)}</p></button>`).join("");
+$("likedCount").textContent=liked.size+" songs";
+$("likedList").innerHTML=[...liked].map(i=>trackRow(i)).join("")||`<p style="padding:20px;color:var(--mut)">Tap ♡ on any song and it lands here.</p>`}
+function renderPlaylist(){const mins=Math.round(playlist.reduce((s,i)=>s+TRACKS[i].d,0)/60);
+$("plMeta").textContent=`${playlist.length} songs · ${mins} min · updated today · 1,284 saves`;
+$("plList").innerHTML=playlist.map((ti,k)=>trackRow(ti,`<button class="pbtn" onclick="movePl(${k},-1)" aria-label="Move up">↑</button><button class="pbtn" onclick="movePl(${k},1)" aria-label="Move down">↓</button><button class="pbtn" onclick="removePl(${k})" aria-label="Remove">✕</button>`)).join("")||`<p style="padding:20px;color:var(--mut)">Playlist is empty — add a recommendation below.</p>`;
+const reco=TRACKS.map((_,i)=>i).filter(i=>!playlist.includes(i)).slice(0,4);
+$("plReco").innerHTML=reco.map(i=>trackRow(i,`<button class="btn ghost sm" onclick="addPl(${i})">＋ Add</button>`)).join("")}
+function movePl(k,d){const j=k+d;if(j<0||j>=playlist.length)return;[playlist[k],playlist[j]]=[playlist[j],playlist[k]];renderPlaylist();bindTilt()}
+function removePl(k){const[n]=playlist.splice(k,1);renderPlaylist();toast("Removed “"+TRACKS[n].t+"” from playlist")}
+function addPl(i){playlist.push(i);renderPlaylist();renderLibrary();toast("Added “"+TRACKS[i].t+"” ☀")}
+function playPlaylist(){if(playlist.length)playTrack(playlist[0])}
+function createPlaylist(){toast("New playlist created — name it from your library 🎵");go("library")}
+function exportPlaylist(){downloadCSV("golden-hour-drive.csv",[["title","artist","album","duration"],...playlist.map(i=>[TRACKS[i].t,TRACKS[i].a,TRACKS[i].al,fmt(TRACKS[i].d)])]);toast("Playlist exported as CSV ⤓")}
+function downloadCSV(name,rows){const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function renderQueue(){$("qNow").textContent=TRACKS[cur].t+" — "+TRACKS[cur].a;
+$("queueList").innerHTML=queue.map((ti,k)=>trackRow(ti,`<button class="pbtn" onclick="queue.splice(${k},1);renderQueue()" aria-label="Remove from queue">✕</button>`)).join("")||`<p style="padding:20px;color:var(--mut)">Queue empty — Smart shuffle can refill it.</p>`}
+function clearQueue(){queue=[];renderQueue();toast("Queue cleared")}
+function smartShuffle(){queue=TRACKS.map((_,i)=>i).filter(i=>i!==cur).sort(()=>Math.random()-.5).slice(0,6);renderQueue();toast("✨ Queue refilled from your taste profile")}
+const PODS=[["The Sound Lab","Music science",0],["Monsoon Stories","Culture",2],["Studio Diaries","Interviews",3],["Night Drive FM","Storytelling",5],["Beat Making 101","Production",7],["Vinyl Culture","History",6],["Chart Talk","Industry",1],["Slow Mornings","Wellness",8]];
+function renderPods(){$("podChips").innerHTML=["All","Music","Culture","Production","Wellness"].map((c,i)=>`<button class="chip${i===0?" on":""}" onclick="toast('${c} podcasts')">${c}</button>`).join("");
+$("podGrid").innerHTML=PODS.map(([n,c,i])=>`<button class="tile tilt" onclick="playPod('${n}')"><span class="glow"></span><div class="art" style="background:${grad(i)}">🎙</div><span class="playfab">▶</span><h4>${n}</h4><p>${c}</p></button>`).join("");
+$("epList").innerHTML=PODS.slice(0,5).map(([n,c,i],k)=>`<div class="row"><button class="thumb" style="background:${grad(i)}" onclick="playPod('${n}')">▶</button>
+<div class="t"><b>Ep ${128-k}: ${["Why choruses stick","Rain sounds & memory","Inside a Dhaka studio","The 3am playlist","Sampling the city"][k]}</b><span>${n} · ${c}</span></div>
+<span class="dur">${34+k*6} min</span><button class="btn ghost sm" onclick="toast('Episode downloaded for offline ⤓')">⤓</button></div>`).join("")}
+function playPod(n){toast("▶ Playing "+n+" — latest episode")}
+const STATIONS=[["Lo-Fi Rain Radio","18.2k listening",1],["Dhaka Drive Time","12.6k listening",4],["Synthwave Sunset","9.4k listening",5],["Jazz Café Live","7.1k listening",6],["Monsoon Acoustic","6.8k listening",8],["Club Weather 24/7","21.3k listening",7]];
+function renderRadio(){$("radioGrid").innerHTML=STATIONS.map(([n,s,i])=>`<button class="genre" style="background:linear-gradient(135deg,${GRADS[i][0]},${GRADS[i][1]})" onclick="tuneRadio('${n}')"><b>${n}</b><span>● LIVE · ${s}</span><i>📻</i></button>`).join("");
+$("onAir").innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+<div style="flex:1;min-width:220px"><b id="onAirName">Lo-Fi Rain Radio</b><p style="color:var(--mut);font-size:13.5px">Hosted by June Hart · next: listener requests at the top of the hour</p></div>
+<button class="btn sm" onclick="toast('Request sent to the studio 🎙')">Request a song</button></div>`}
+function tuneRadio(n){const el=$("onAirName");if(el)el.textContent=n;playTrack(Math.floor(Math.random()*TRACKS.length));toast("📻 Tuned to "+n)}
+function renderCharts(region){$("chartChips").innerHTML=["Global","Bangladesh","Viral 50","Top Albums"].map(c=>`<button class="chip${c===region?" on":""}" onclick="renderCharts('${c}')">${c}</button>`).join("");
+const order=TRACKS.map((_,i)=>i).sort((a,b)=>TRACKS[b].p-TRACKS[a].p).slice(0,10);
+$("chartList").innerHTML=order.map((ti,k)=>{const x=TRACKS[ti];return `<div class="row${ti===cur?" on":""}"><span class="rank">${k+1}</span>
+<button class="thumb" style="background:${grad(ti)}" onclick="playTrack(${ti})">▶</button>
+<div class="t"><b>${esc(x.t)}</b><span>${esc(x.a)}</span></div>
+<span class="${k%3===2?"down":"up"}">${k%3===2?"▼ "+(k+1):k===0?"—":"▲ "+(k+2)}</span>
+<span class="dur">${(x.p/1e6).toFixed(1)}M plays</span>
+<button class="heart${liked.has(ti)?" liked":""}" onclick="likeTrack(${ti},this)">${liked.has(ti)?"♥":"♡"}</button></div>`}).join("")}
+const GIGS=[["Nova Rey — Neon Monsoon Tour","Dhaka · ICCB Hall",49,0],["DJ Kite — Club Weather Live","Chattogram · Radisson Bay",35,5],["Mira Sol — Afterglow Sessions","Dhaka · Aloki",42,3],["June Hart Trio — Blue Hour","Sylhet · Grand Palace",28,6],["The Coastals — Westbound","Cox's Bazar · Beach Stage",39,4],["Priya Anand — Marigold","Khulna · City Hall",24,8]];
+function renderGigs(){$("gigGrid").innerHTML=GIGS.map(([n,v,p,i],k)=>`<div class="card tilt"><div class="art" style="background:${grad(i)};aspect-ratio:16/8;font-size:40px">🎟</div>
+<h4 style="margin:14px 0 4px">${n}</h4><p style="color:var(--mut);font-size:13px">${v} · Dec ${18+k*2}, 2026</p>
+<div style="display:flex;align-items:center;margin-top:14px"><b>from $${p}</b><div class="sp"></div>
+<button class="btn sm" onclick="document.getElementById('gigSel').value=${k};calcGig();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">Tickets</button></div></div>`).join("");
+$("gigSel").innerHTML=GIGS.map(([n],k)=>`<option value="${k}">${n}</option>`).join("");calcGig()}
+function calcGig(){const g=GIGS[+$("gigSel").value||0],zone=+$("gigZone").value,qty=+$("gigQty").value;
+$("gigQtyVal").textContent=qty;const each=g[2]*zone,sub=each*qty,fee=sub*.08;
+$("gigSummary").innerHTML=`${g[0]}<br><span style="color:var(--mut)">${qty} × $${each.toFixed(2)} + booking fee $${fee.toFixed(2)}</span><br><b style="font-size:24px">Total $${(sub+fee).toFixed(2)}</b>`}
+function bookGig(){toast("🎟 Tickets booked — mobile passes are in your library")}
+function renderDownloads(){const list=[...downloaded];
+$("dlCount").textContent=list.length;$("dlSize").textContent=(list.length*28)+" MB";
+$("dlBar").style.width=Math.min(100,list.length*28/40)+"%";
+$("dlList").innerHTML=list.map(i=>trackRow(i,`<button class="pbtn" onclick="downloaded.delete(${i});renderDownloads();toast('Download removed')" aria-label="Remove download">✕</button>`)).join("")||`<p style="padding:20px;color:var(--mut)">Nothing downloaded yet — your offline shelf is empty.</p>`}
+function downloadAll(){liked.forEach(i=>downloaded.add(i));renderDownloads();toast("⤓ Liked songs downloading in lossless")}
+function clearDownloads(){downloaded.clear();renderDownloads();toast("All downloads removed")}
+function bars(el,data,unit){const max=Math.max(...data.map(d=>d[1]));
+$(el).innerHTML=data.map(([label,v])=>`<div style="display:flex;align-items:center;gap:12px;margin:9px 0"><span style="width:86px;color:var(--mut);font-size:13px;font-weight:650">${label}</span>
+<div class="bar" style="flex:1"><i style="width:${Math.round(v/max*100)}%"></i></div><b style="width:74px;text-align:right;font-size:13.5px">${v}${unit}</b></div>`).join("")}
+function renderWrapped(){bars("monthChart",[["Jan",980],["Feb",1120],["Mar",1340],["Apr",1210],["May",1560],["Jun",1890],["Jul",2140],["Aug",1980]]," min");
+bars("mixChart",[["Pop",38],["Indie",24],["Electronic",18],["R&B",12],["Jazz",8]],"%");
+$("wrappedTop").innerHTML=[0,2,4,1,5].map((ti,k)=>`<div class="row"><span class="rank">${k+1}</span>`+trackRow(ti).replace(/^<div class="row[^>]*>/,"")+"</div>").join("")}
+function renderCreator(){bars("streamChart",[["Mon",142],["Tue",158],["Wed",171],["Thu",166],["Fri",214],["Sat",248],["Sun",226]],"k");
+bars("cityChart",[["Dhaka",486],["Berlin",312],["London",268],["Toronto",194],["Sydney",141]],"k");
+$("releaseRows").innerHTML=[["Neon Monsoon (album)","1.84M","92k","$6,410","Live"],["Midnight Metro (single)","412k","31k","$1,488","Live"],["Monsoon Reprise","158k","9.4k","$572","Live"],["Untitled demo 04","—","—","—","Draft"]].map(r=>`<tr>${r.map((c,i)=>`<td>${i===4?`<span class="pill">${c}</span>`:c}</td>`).join("")}</tr>`).join("")}
+function exportCreator(){downloadCSV("sonara-creator.csv",[["release","streams","saves","royalty"],...$("releaseRows").querySelectorAll("tr")].map((tr,i)=>i===0?tr:[...tr.children].slice(0,4).map(td=>td.textContent)));toast("Creator report exported ⤓")}
+let billing="m",plan="Premium Individual";
+const PLANS=[["Free",0,0,["Ad-supported streaming","Shuffle on mobile","160 kbps audio"]],
+["Premium Individual",11.99,119,["Lossless 24-bit + spatial","Offline downloads","Zero ads, concert pre-sales","Synced lyrics & karaoke"]],
+["Premium Family",19.99,199,["6 Premium accounts","Individual Wrapped","Family mix playlist","Parental controls"]]];
+function setBilling(b){billing=b;$("billM").classList.toggle("on",b==="m");$("billY").classList.toggle("on",b==="y");renderPlans()}
+function renderPlans(){$("planGrid").innerHTML=PLANS.map(([n,m,y,feats])=>{const price=billing==="m"?m:y;
+return `<div class="card tilt" style="${n===plan?"border-color:var(--pink);box-shadow:0 18px 44px rgba(255,61,138,.28)":""}">
+<span class="pill">${n===plan?"SELECTED":n==="Free"?"FOREVER FREE":"MOST LOVED"}</span>
+<h3 style="font-size:21px;margin:12px 0 4px">${n}</h3>
+<b style="font-size:34px">$${price}</b><span style="color:var(--mut)"> / ${billing==="m"?"month":"year"}</span>
+<ul style="list-style:none;margin:16px 0;line-height:2;color:var(--mut);font-size:14px">${feats.map(f=>`<li>✓ ${f}</li>`).join("")}</ul>
+<button class="btn ${n===plan?"":"ghost"} sm" style="width:100%;justify-content:center" onclick="pickPlan('${n}')">${n===plan?"Current choice":"Choose "+(n.split(" ")[1]||"Free")}</button></div>`}).join("");
+const p=PLANS.find(x=>x[0]===plan);$("planSummary").textContent=`${plan} — $${billing==="m"?p[1]:p[2]}/${billing==="m"?"month":"year"}`}
+function pickPlan(n){plan=n;renderPlans();toast(n+" selected 👑")}
+function renderMobile(){$("phoneTiles").innerHTML=ALBUMS.slice(0,4).map(([n,a,i])=>`<button class="tile" style="padding:9px" onclick="playTrack(${i})"><div class="art" style="background:${grad(i)};font-size:26px">${n[0]}</div><h4 style="font-size:12.5px">${n}</h4><p>${a}</p></button>`).join("");
+$("phoneRecent").innerHTML=[0,2,4].map(i=>`<div class="row" style="padding:7px 4px"><button class="thumb" style="background:${grad(i)};width:38px;height:38px" onclick="playTrack(${i})">▶</button><div class="t"><b style="font-size:13px">${TRACKS[i].t}</b><span>${TRACKS[i].a}</span></div></div>`).join("");
+$("phoneLib").innerHTML=[["Golden Hour Drive",playlist.length+" songs",4],["Liked Songs",liked.size+" songs",0],["Neon Monsoon","Album",0],["Downloads",downloaded.size+" tracks",2]]
+.map(([n,s,i])=>`<div class="row" style="padding:8px 4px"><span class="thumb" style="background:${grad(i)};width:42px;height:42px">${n[0]}</span><div class="t"><b style="font-size:13.5px">${n}</b><span>${s}</span></div><span style="color:var(--mut)">›</span></div>`).join("")}
+function renderSettings(){$("accDots").innerHTML=[["#ff6b4a","Coral"],["#ff3d8a","Pink"],["#8b5cff","Violet"],["#2ee6c8","Teal"],["#ffc24b","Gold"]]
+.map(([c,n],i)=>`<button class="accdot${i===0?" on":""}" style="background:${c}" title="${n}" onclick="setAccent('${c}',this)"></button>`).join("");
+$("deviceList").innerHTML=[["📱","Pixel 9 — this phone","Connected"],["💻","MacBook Air","Idle"],["🚗","Car audio","Last seen yesterday"],["🔊","Living room speaker","Idle"]]
+.map(([ic,n,s])=>`<div class="setrow"><span style="font-size:20px">${ic}</span><div class="t"><b>${n}</b><span>${s}</span></div>
+<button class="btn ghost sm" onclick="toast('Playing on ${n} 🔊')">Play here</button></div>`).join("")}
+function setAccent(c,el){document.documentElement.style.setProperty("--acc",c);
+document.querySelectorAll(".accdot").forEach(d=>d.classList.remove("on"));el.classList.add("on");toast("Accent updated 🎨")}
+function flipSwitch(el,name){el.classList.toggle("on");toast(name+" "+(el.classList.contains("on")?"on":"off"))}
+function saveSettings(){toast("Settings saved ✓ Synced to all your devices")}
+function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";
+toast(h.dataset.theme==="dark"?"🌙 Dark stage theme":"☀ Daylight theme")}
+function toggleFollow(el){const on=el.textContent.includes("Follow");el.textContent=on?"✓ Following":"+ Follow";toast(on?"Following Nova Rey — new drops will ping you 🔔":"Unfollowed Nova Rey")}
+function toggleAlbumLike(el){const on=el.textContent.includes("♡");el.textContent=on?"♥ Saved":"♡ Save";toast(on?"Neon Monsoon saved to your library":"Removed from library")}
+function openAuth(){$("authModal").classList.add("open")}
+function closeAuth(){$("authModal").classList.remove("open")}
+function doAuth(){const e=$("authEmail").value.trim();if(!e.includes("@")){toast("Enter a valid email to continue");return}
+closeAuth();toast("Welcome back ♪ Signed in as "+e)}
+$("authModal").addEventListener("click",e=>{if(e.target.id==="authModal")closeAuth()});
+/* player */
+const LYRICS=["City lights on wet pavement,","your name in every station sign.","We were thunder, we were patient,","dancing on the midnight line.","Hold on — the metro's leaving,","but my heart stays on your time.","Neon monsoon, keep believing,","every drop of rain is mine."];
+function renderLyrics(){const line=Math.min(LYRICS.length-1,Math.floor(pos/TRACKS[cur].d*LYRICS.length));
+$("lyrics").innerHTML=LYRICS.map((l,i)=>`<div class="lyric${i===line&&playing?" on":""}"><span>${l}</span></div>`).join("")}
+function updatePlayer(){const x=TRACKS[cur];
+$("pTitle").textContent=x.t;$("pArtist").textContent=x.a+" · "+x.al;
+$("pThumb").style.background=grad(cur);$("pThumb").textContent=x.t[0];
+$("tEnd").textContent=fmt(x.d);$("tCur").textContent=fmt(pos);
+const pct=pos/x.d*100;$("seekFill").style.width=pct+"%";const ps=$("phoneSeek");if(ps)ps.style.width=pct+"%";
+$("pPlay").textContent=playing?"❚❚":"▶";$("player").classList.toggle("playing",playing);
+$("pHeart").textContent=liked.has(cur)?"♥":"♡";$("pHeart").classList.toggle("liked",liked.has(cur));
+$("npTitle").textContent=x.t;$("npArtist").textContent=x.a+" · "+x.al;
+$("npArt").style.background=grad(cur);$("npArt").textContent=x.t[0];
+$("npPlay").textContent=playing?"❚❚ Pause":"▶ Play";
+$("phoneTitle").textContent=x.t;$("phoneArtist").textContent=x.a;
+$("phoneArt").style.background=grad(cur);$("phonePlay").textContent=playing?"❚❚":"▶";
+$("fcTitle").textContent=x.t;renderLyrics()}
+function playTrack(i){cur=i;pos=0;playing=true;startTimer();updatePlayer();renderAllSoft();
+toast("▶ "+TRACKS[i].t+" — "+TRACKS[i].a)}
+function renderAllSoft(){$("homeTracks").innerHTML=TRACKS.slice(0,6).map((_,i)=>trackRow(i)).join("");renderQueue()}
+function togglePlay(){playing=!playing;if(playing)startTimer();updatePlayer();renderAllSoft()}
+function startTimer(){clearInterval(timer);timer=setInterval(()=>{if(!playing)return;pos+=1;
+if(pos>=TRACKS[cur].d){if(repeat){pos=0}else{nextTrack();return}}updatePlayer()},1000)}
+function nextTrack(){cur=shuffle?Math.floor(Math.random()*TRACKS.length):(cur+1)%TRACKS.length;pos=0;playing=true;startTimer();updatePlayer();renderAllSoft()}
+function prevTrack(){if(pos>4){pos=0}else{cur=(cur-1+TRACKS.length)%TRACKS.length;pos=0}playing=true;startTimer();updatePlayer();renderAllSoft()}
+function shufflePlay(){shuffle=true;$("shuffleBtn").classList.add("on");nextTrack();toast("⇄ Shuffle on")}
+function toggleShuffle(el){shuffle=!shuffle;el.classList.toggle("on",shuffle);toast("Shuffle "+(shuffle?"on":"off"))}
+function toggleRepeat(el){repeat=!repeat;el.classList.toggle("on",repeat);toast("Repeat "+(repeat?"on":"off"))}
+function seekBar(e,el){const r=el.getBoundingClientRect();pos=Math.round((e.clientX-r.left)/r.width*TRACKS[cur].d);updatePlayer()}
+function likeTrack(i,el){liked.has(i)?liked.delete(i):liked.add(i);
+toast(liked.has(i)?"♥ Added to Liked Songs":"Removed from Liked Songs");renderLibrary();updatePlayer();
+if(el){el.textContent=liked.has(i)?"♥":"♡";el.classList.toggle("liked",liked.has(i))}}
+function likeCurrent(el){likeTrack(cur,el)}
+/* 3D tilt + reveal + counters */
+function bindTilt(){document.querySelectorAll(".tilt").forEach(el=>{if(el._tilt)return;el._tilt=true;
+el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+el.style.transform=`perspective(800px) rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*12}deg) translateY(-4px)`;
+el.style.setProperty("--mx",x*100+"%");el.style.setProperty("--my",y*100+"%")});
+el.addEventListener("pointerleave",()=>el.style.transform="")})}
+const heroEl=$("hero"),stage=$("stage");
+heroEl.addEventListener("pointermove",e=>{const r=heroEl.getBoundingClientRect(),
+x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+stage.style.transform=`rotateY(${x*16}deg) rotateX(${-y*12}deg)`});
+heroEl.addEventListener("pointerleave",()=>stage.style.transform="");
+function revealIn(root){root.querySelectorAll(".reveal").forEach((el,i)=>setTimeout(()=>el.classList.add("in"),80*i))}
+function countUp(root){root.querySelectorAll("[data-count]").forEach(el=>{const target=+el.dataset.count;let v=0;
+const step=Math.max(1,Math.round(target/40));const iv=setInterval(()=>{v+=step;if(v>=target){v=target;clearInterval(iv)}
+el.textContent=v.toLocaleString()},28)})}
+buildNav();renderAll();countUp(document);revealIn(document);
+</script>
+</body>
+</html>

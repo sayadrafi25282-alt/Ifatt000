@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novara — News & Media OS UI Kit</title>
+<meta name="description" content="Novara is a dream-standard news and media UI kit: 20 working screens, 3D front-page hero, live wire, article reader, video, podcasts, newsletters, newsroom CMS, fact-check, paywall, analytics and a working mobile app.">
+<style>
+:root{--bg:#0a0a12;--bg2:#12101e;--panel:rgba(26,22,42,.72);--panel2:rgba(34,28,56,.92);--ink:#f7f2e9;--mut:#b8aec9;--line:rgba(244,114,182,.24);--line2:rgba(196,181,253,.14);--acc:#f43f5e;--acc2:#f59e0b;--vio:#8b5cf6;--teal:#2dd4bf;--paper:#f7f0df;--paperink:#1a1428;--rad:20px;--shadow:0 26px 64px rgba(0,0,0,.55);--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+body.light{--bg:#faf6ec;--bg2:#f3ead8;--panel:rgba(255,255,255,.86);--panel2:rgba(255,255,255,.97);--ink:#1c1430;--mut:#5c5470;--line:rgba(225,29,72,.32);--line2:rgba(90,60,160,.16);--shadow:0 24px 50px rgba(80,40,90,.16)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .4s,color .4s}
+::selection{background:var(--acc);color:#fff}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit;color:var(--ink)}
+.aurora{position:fixed;inset:0;z-index:-3;background:radial-gradient(920px 540px at 6% -8%,rgba(244,63,94,.26),transparent 60%),radial-gradient(840px 560px at 94% 2%,rgba(139,92,246,.24),transparent 60%),radial-gradient(720px 720px at 55% 114%,rgba(245,158,11,.14),transparent 62%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg))}
+.grain{position:fixed;inset:0;z-index:-2;opacity:.5;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+header.top{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line2)}
+.top-in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:24px;padding:14px 22px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:24px;letter-spacing:-.5px;font-family:var(--serif)}.logo em{font-style:italic;color:var(--acc)}
+.logo-mark{width:39px;height:39px;border-radius:11px;background:linear-gradient(135deg,#e11d48,#f59e0b);display:grid;place-items:center;color:#fff;box-shadow:0 12px 28px rgba(244,63,94,.4);transform:rotate(-5deg);font-size:19px;font-family:var(--serif);font-weight:900}
+nav.main{display:flex;gap:21px;margin-left:auto;font-size:14.5px;color:var(--mut);font-weight:600}nav.main a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14.5px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 14px 30px rgba(244,63,94,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(244,63,94,.45)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.sm{padding:8px 15px;font-size:13.5px}
+.wrap{max-width:1240px;margin:auto;padding:0 22px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 30px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);background:color-mix(in srgb,var(--panel) 70%,transparent)}
+h1{font-family:var(--serif);font-size:clamp(44px,6.2vw,78px);line-height:1.02;letter-spacing:-1.5px;margin:20px 0 16px;font-weight:900}
+h1 .grad{background:linear-gradient(92deg,var(--acc),var(--acc2) 55%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.lede{color:var(--mut);font-size:17.5px;line-height:1.65;max-width:560px}
+.hero-cta{display:flex;gap:13px;margin:28px 0 34px;flex-wrap:wrap;align-items:center}
+.price-note{font-size:13.5px;color:var(--mut)}.price-note s{opacity:.65}.price-note b{color:var(--teal);font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:600px}
+.stat{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:15px 16px;backdrop-filter:blur(12px)}
+.stat b{font-size:25px;display:block;letter-spacing:-.5px}.stat span{color:var(--mut);font-size:12.5px;font-weight:600}
+.stage{perspective:1400px;position:relative;min-height:520px}
+.paper-stack{position:absolute;inset:6% 4% auto 8%;transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
+.page{position:absolute;inset:0;background:linear-gradient(160deg,#fdf8ea,var(--paper) 60%,#eadfc4);color:var(--paperink);border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,.55);padding:26px 28px;backface-visibility:hidden}
+.page.back1{transform:translateZ(-90px) translateX(-46px) rotate(-4deg);opacity:.75}
+.page.back2{transform:translateZ(-170px) translateX(52px) rotate(5deg);opacity:.5}
+.page.front{position:relative;transform:translateZ(60px)}
+.masthead{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #1a1428;padding-bottom:10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.masthead .name{font-family:var(--serif);font-size:34px;letter-spacing:-1px;text-transform:none;font-weight:900}.masthead .name em{color:#e11d48}
+.headline{font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.08;font-weight:900;letter-spacing:-.8px;margin:16px 0 8px}
+.byline{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b5d43;font-weight:700;margin-bottom:12px}
+.cols{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.cols p{font-family:var(--serif);font-size:14.5px;line-height:1.55;color:#332a1c}
+.cols p:first-letter{font-size:38px;float:left;line-height:.85;padding:3px 7px 0 0;color:#e11d48;font-weight:900}
+.photo{height:150px;border-radius:6px;background:linear-gradient(150deg,#f43f5e,#8b5cf6 55%,#0ea5e9);position:relative;overflow:hidden}
+.photo::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:80%;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent);border-radius:50%}
+.photo span{position:absolute;left:10px;bottom:8px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;z-index:2}
+.mini-h{font-family:var(--serif);font-weight:900;font-size:16px;margin:12px 0 4px;border-top:1px solid #c9b98f;padding-top:10px}
+.mini-p{font-size:12.5px!important;color:#5c4f36!important}
+.float-card{position:absolute;z-index:5;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px 16px;backdrop-filter:blur(14px);box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
+.float-card small{display:block;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.float-card b{font-size:19px}
+.fc-live{top:2%;right:-1%}.fc-readers{bottom:16%;left:-3%;animation-delay:-1.6s}.fc-sub{bottom:-2%;right:6%;animation-delay:-3s}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f43f5e;margin-right:6px;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,63,94,.55)}70%{box-shadow:0 0 0 9px rgba(244,63,94,0)}100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.ticker{margin:26px 0 6px;border-block:1px solid var(--line);background:color-mix(in srgb,var(--panel) 65%,transparent);overflow:hidden;display:flex;align-items:stretch}
+.ticker .tag{background:linear-gradient(135deg,var(--acc),#be123c);color:#fff;font-weight:900;font-size:12px;letter-spacing:.14em;padding:11px 16px;display:flex;align-items:center;gap:7px;white-space:nowrap;z-index:2}
+.ticker-track{display:flex;gap:44px;align-items:center;padding:0 22px;white-space:nowrap;font-weight:600;font-size:14px;animation:tick 34s linear infinite;width:max-content}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:64px 0 22px;flex-wrap:wrap}
+.sec-head h2{font-family:var(--serif);font-size:clamp(30px,4vw,46px);letter-spacing:-1px;line-height:1.08}
+.sec-head h2 .grad{background:linear-gradient(92deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.sec-head p{color:var(--mut);max-width:440px;line-height:1.6}
+.app{display:grid;grid-template-columns:238px 1fr;background:var(--panel);border:1px solid var(--line2);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+.side{border-right:1px solid var(--line2);padding:20px 14px;background:color-mix(in srgb,var(--panel2) 55%,transparent)}
+.side h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:16px 10px 8px}
+.side h4:first-child{margin-top:2px}
+.snav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:var(--mut);font-weight:650;font-size:14px;padding:9px 11px;border-radius:11px;transition:.18s}
+.snav:hover{color:var(--ink);background:color-mix(in srgb,var(--acc) 10%,transparent);transform:translateX(3px)}
+.snav.on{color:#fff;background:linear-gradient(135deg,var(--acc),#c2410c);box-shadow:0 10px 22px rgba(244,63,94,.32)}
+.snav .bdg{margin-left:auto;background:var(--acc);color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px}
+.snav.on .bdg{background:rgba(255,255,255,.28)}
+.main-pane{padding:26px 28px 32px;min-height:640px;min-width:0}
+.screen{display:none}.screen.on{display:block;animation:scrIn .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes scrIn{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+.scr-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.scr-head h3{font-family:var(--serif);font-size:29px;letter-spacing:-.6px}
+.scr-head p{color:var(--mut);margin-top:4px;font-size:14.5px}
+.grid{display:grid;gap:15px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel2);border:1px solid var(--line2);border-radius:var(--rad);padding:19px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.card.tilt{transform-style:preserve-3d;will-change:transform}
+.card.tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 45%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card.tilt:hover::after{opacity:1}
+.card:hover{border-color:var(--line)}
+.card h5{font-size:15.5px;margin-bottom:5px}.card .sub{color:var(--mut);font-size:13.5px;line-height:1.55}
+.kpi b{font-size:31px;letter-spacing:-.8px;display:block}.kpi span{color:var(--mut);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+.delta{font-size:12.5px;font-weight:800}.up{color:var(--teal)}.down{color:#fb7185}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;background:transparent;color:var(--mut);transition:.18s}
+.chip:hover{color:var(--ink);border-color:var(--line)}.chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.tag2{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.tag2.amber{background:color-mix(in srgb,var(--acc2) 18%,transparent);color:var(--acc2)}
+.tag2.vio{background:color-mix(in srgb,var(--vio) 20%,transparent);color:#c4b5fd}
+.tag2.teal{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.thumb{height:128px;border-radius:14px;margin-bottom:14px;position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:auto -25% -70% -25%;height:90%;background:radial-gradient(closest-side,rgba(255,255,255,.5),transparent);border-radius:50%}
+.thumb span{position:absolute;left:12px;bottom:10px;z-index:2;color:#fff;font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.t1{background:linear-gradient(140deg,#f43f5e,#8b5cf6)}.t2{background:linear-gradient(140deg,#f59e0b,#ef4444)}.t3{background:linear-gradient(140deg,#0ea5e9,#6366f1)}.t4{background:linear-gradient(140deg,#10b981,#0ea5e9)}.t5{background:linear-gradient(140deg,#ec4899,#f59e0b)}.t6{background:linear-gradient(140deg,#7c3aed,#db2777)}
+.row{display:flex;align-items:center;gap:13px;padding:13px 4px;border-bottom:1px solid var(--line2)}
+.row:last-child{border-bottom:0}
+.ava{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;color:#fff;font-size:14px}
+.row .grow{flex:1;min-width:0}.row b{display:block;font-size:14.5px}.row small{color:var(--mut);font-size:12.5px}
+.icon-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line2);background:transparent;color:var(--mut);font-size:16px;display:grid;place-items:center;transition:.18s;flex:none}
+.icon-btn:hover{color:var(--acc);border-color:var(--line);transform:translateY(-2px)}.icon-btn.on{color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
+input.field,select.field,textarea.field{width:100%;background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line2);border-radius:13px;padding:12px 15px;font-size:14.5px;outline:none;transition:border-color .2s}
+input.field:focus,textarea.field:focus,select.field:focus{border-color:var(--acc)}
+label.lbl{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 7px}
+.switch{position:relative;width:48px;height:27px;flex:none;border:0;border-radius:999px;background:color-mix(in srgb,var(--mut) 35%,transparent);transition:.25s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.switch.on{background:linear-gradient(135deg,var(--acc),var(--acc2))}.switch.on::after{left:24px}
+.bar-track{height:9px;border-radius:99px;background:color-mix(in srgb,var(--mut) 22%,transparent);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width 1s cubic-bezier(.2,.9,.25,1)}
+.chart{display:flex;align-items:end;gap:9px;height:170px;padding-top:14px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end}
+.chart .bar{width:100%;max-width:38px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,var(--acc2),var(--acc));height:0;transition:height 1.1s cubic-bezier(.2,.9,.25,1)}
+.chart .bar:hover{filter:brightness(1.25)}
+.chart small{color:var(--mut);font-size:11px;font-weight:700}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.25,1)}
+.reveal.in{opacity:1;transform:none}
+.licence{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:70px}
+.plan{padding:28px}.plan.pop{border-color:var(--acc);background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 14%,var(--panel2)),var(--panel2))}
+.plan .amt{font-size:42px;font-weight:900;letter-spacing:-1.5px;margin:10px 0 2px}.plan .amt s{font-size:19px;color:var(--mut);font-weight:700}
+.plan ul{list-style:none;margin:18px 0 22px;display:grid;gap:10px;color:var(--mut);font-size:14.5px}
+.plan li::before{content:"✓ ";color:var(--teal);font-weight:900}
+footer{border-top:1px solid var(--line2);padding:34px 0 46px;color:var(--mut);font-size:14px}
+.foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);z-index:99;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14.5px;padding:14px 22px;border-radius:999px;box-shadow:var(--shadow);transition:transform .45s cubic-bezier(.2,.9,.25,1);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.phone-wrap{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
+.phone{width:288px;height:588px;border-radius:44px;border:10px solid #171126;background:var(--bg2);box-shadow:0 44px 90px rgba(0,0,0,.6),inset 0 0 0 1px var(--line2);overflow:hidden;position:relative;transition:transform .3s ease-out;will-change:transform}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:99px;background:#171126;z-index:5}
+.pscr{position:absolute;inset:0;padding:48px 18px 76px;overflow-y:auto;display:none;scrollbar-width:none}
+.pscr::-webkit-scrollbar{display:none}.pscr.on{display:block;animation:scrIn .4s}
+.ptabs{position:absolute;left:0;right:0;bottom:0;display:flex;background:color-mix(in srgb,var(--panel2) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line2);padding:9px 6px 14px;z-index:5}
+.ptabs button{flex:1;background:none;border:0;color:var(--mut);font-size:10.5px;font-weight:800;display:grid;gap:3px;place-items:center}
+.ptabs button span{font-size:19px}.ptabs button.on{color:var(--acc)}
+.pcard{background:var(--panel2);border:1px solid var(--line2);border-radius:17px;padding:14px;margin-bottom:12px}
+.wire-item{display:grid;grid-template-columns:64px 1fr;gap:15px;padding:15px 4px;border-bottom:1px solid var(--line2)}
+.wire-item time{font-weight:900;color:var(--acc);font-size:13.5px;padding-top:2px}
+.poll-opt{width:100%;text-align:left;background:transparent;border:1px solid var(--line2);border-radius:14px;padding:13px 15px;color:var(--ink);font-weight:700;font-size:14.5px;position:relative;overflow:hidden;margin-bottom:10px}
+.poll-opt .fill{position:absolute;inset:0;background:color-mix(in srgb,var(--acc) 20%,transparent);width:0;transition:width 1s cubic-bezier(.2,.9,.25,1)}
+.poll-opt span{position:relative;z-index:1;display:flex;justify-content:space-between}
+.reader-body{font-family:var(--serif);font-size:17.5px;line-height:1.78}
+.reader-body p{margin-bottom:17px}.reader-body p:first-of-type:first-letter{font-size:56px;float:left;line-height:.82;padding:5px 10px 0 0;color:var(--acc);font-weight:900}
+.pullquote{font-family:var(--serif);font-size:24px;font-style:italic;line-height:1.35;border-left:4px solid var(--acc);padding:6px 0 6px 20px;margin:24px 0}
+.verdict{font-family:var(--serif);font-size:26px;font-weight:900}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal .day{min-height:86px;border:1px solid var(--line2);border-radius:13px;padding:9px;font-size:12px;color:var(--mut)}
+.cal .day b{color:var(--ink);font-size:13.5px;display:block;margin-bottom:5px}
+.cal .day.today{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.cal .ev{display:block;background:color-mix(in srgb,var(--vio) 26%,transparent);color:#ddd6fe;border-radius:6px;padding:2px 6px;margin-top:4px;font-weight:700;font-size:11px}
+body.light .cal .ev{color:#5b21b6}
+@media(max-width:1020px){.hero{grid-template-columns:1fr}.stage{min-height:500px}.app{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:6px;padding:14px;border-right:0;border-bottom:1px solid var(--line2);scrollbar-width:none}.side::-webkit-scrollbar{display:none}.side h4{display:none}.snav{white-space:nowrap;width:auto}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.licence{grid-template-columns:1fr}.phone-wrap{grid-template-columns:1fr;justify-items:center}nav.main{display:none}}
+@media(max-width:860px){#editorGrid,#pushGrid{grid-template-columns:1fr!important}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.g2,.g3,.g4{grid-template-columns:1fr}.main-pane{padding:20px 16px 26px}.cols{grid-template-columns:1fr}.stage{min-height:600px}.fc-readers{left:0}.cal{grid-template-columns:repeat(2,1fr)}.top-in{gap:12px}.btn{padding:10px 15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.ticker-track{animation:none}}
+</style></head>
+<body>
+<div class="aurora"></div><div class="grain"></div>
+<header class="top"><div class="top-in">
+<a class="logo" href="#"><span class="logo-mark">N</span>Nov<em>ara</em></a>
+<nav class="main"><a href="#app">Live screens</a><a href="#app">Newsroom</a><a href="#licence">Licence</a></nav>
+<a class="btn" href="/" style="margin-left:auto">Get this kit · $70</a>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div>
+<span class="eyebrow">✦ News &amp; Media UI Kit · 20 screens</span>
+<h1>The front page,<br>reimagined in <span class="grad">living 3D.</span></h1>
+<p class="lede">Novara is a complete news &amp; media product — reader site, live wire, video &amp; podcast studio, newsroom CMS, fact-check desk, paywall and analytics — as one hybrid dashboard + app + website kit. Every screen below really works. Try it.</p>
+<div class="hero-cta">
+<a class="btn" href="#app">Explore 20 live screens ↓</a>
+<a class="btn ghost" href="#licence">See licence</a>
+<span class="price-note">Launch Offer <s>$87</s> <b>$70</b> · −20% applied</span>
+</div>
+<div class="stats">
+<div class="stat"><b><span class="count" data-to="20">0</span></b><span>working screens</span></div>
+<div class="stat"><b><span class="count" data-to="3">0</span>-in-1</b><span>site · app · CMS</span></div>
+<div class="stat"><b><span class="count" data-to="100">0</span>%</b><span>original design</span></div>
+<div class="stat"><b>3D</b><span>pointer hero + tilt</span></div>
+</div>
+</div>
+<div class="stage" id="stage" aria-label="3D front page preview">
+<div class="paper-stack" id="paperStack">
+<div class="page back2"></div><div class="page back1"></div>
+<div class="page front">
+<div class="masthead"><span>Vol. I · No. 34</span><span class="name">The Nov<em>ara</em> Post</span><span>Est. 2026</span></div>
+<div class="headline" id="heroHeadline">A city wakes to a skyline drawn in light</div>
+<div class="byline">By Amara Sen · Photography by J. Rahman · 6 min read</div>
+<div class="cols">
+<div><p>Before the first train crossed the river, the towers were already awake — windows kindling one by one like a slow constellation. Novara's correspondents spent one night inside the buildings that never sleep, and found a second city hiding inside the first.</p>
+<p>What they brought back is a story of night nurses, rooftop gardeners and the quiet engineers who keep the light on for everyone else.</p></div>
+<div><div class="photo"><span>Cover story</span></div>
+<div class="mini-h">Markets hold their breath</div><p class="mini-p">Indices steadied as the central bank signalled patience. Full analysis inside →</p>
+<div class="mini-h">The last lighthouse keeper</div><p class="mini-p">Forty-one years, one lamp, and a sea that keeps changing its mind.</p></div>
+</div>
+</div>
+</div>
+<div class="float-card fc-live"><small><span class="live-dot"></span>Live wire</small><b id="fcWire">Election desk updating…</b></div>
+<div class="float-card fc-readers"><small>Reading now</small><b><span id="fcReaders">48,210</span> readers</b></div>
+<div class="float-card fc-sub"><small>Subscribers</small><b>+2,340 this week</b></div>
+</div>
+</section>
+<div class="ticker" aria-label="Breaking news ticker"><span class="tag"><span class="live-dot"></span>BREAKING</span>
+<div style="overflow:hidden;flex:1"><div class="ticker-track" id="tickerTrack"></div></div></div>
+<div class="sec-head reveal"><div><h2>One newsroom. <span class="grad">Twenty screens.</span></h2></div>
+<p>Reader experience and newsroom operations in a single kit. Click through — bookmarks, polls, publishing, paywall and push alerts all respond for real.</p></div>
+<section class="app reveal" id="app">
+<aside class="side" id="sideNav">
+<h4>Reader</h4>
+<button class="snav on" data-scr="front">🗞️ Front Page</button>
+<button class="snav" data-scr="wire">⚡ Live Wire<span class="bdg" id="wireBdg">4</span></button>
+<button class="snav" data-scr="reader">📖 Article Reader</button>
+<button class="snav" data-scr="sections">🧭 Sections</button>
+<button class="snav" data-scr="video">🎬 Video Studio</button>
+<button class="snav" data-scr="podcasts">🎙️ Podcasts</button>
+<button class="snav" data-scr="newsletters">✉️ Newsletters</button>
+<h4>Newsroom</h4>
+<button class="snav" data-scr="authors">✍️ Authors</button>
+<button class="snav" data-scr="calendar">🗓️ Editorial Calendar</button>
+<button class="snav" data-scr="editor">🖋️ Story Editor</button>
+<button class="snav" data-scr="factcheck">🔎 Fact Check</button>
+<button class="snav" data-scr="comments">💬 Comments<span class="bdg" id="cmtBdg">3</span></button>
+<h4>Business</h4>
+<button class="snav" data-scr="paywall">🔐 Subscriptions</button>
+<button class="snav" data-scr="analytics">📈 Analytics</button>
+<button class="snav" data-scr="ads">📣 Ads &amp; Sponsors</button>
+<button class="snav" data-scr="push">🔔 Push Alerts</button>
+<button class="snav" data-scr="archive">🗄️ Archive &amp; Search</button>
+<h4>System</h4>
+<button class="snav" data-scr="settings">⚙️ Settings</button>
+<button class="snav" data-scr="auth">👤 Auth</button>
+<button class="snav" data-scr="mobile">📱 Mobile App</button>
+</aside>
+<div class="main-pane">
+
+<!-- 1 FRONT PAGE -->
+<section class="screen on" id="scr-front">
+<div class="scr-head"><div><h3>Front Page</h3><p id="frontDate">Today's edition · curated by the Novara desk</p></div>
+<div class="chips" id="frontChips"><button class="chip on" data-f="All">All</button><button class="chip" data-f="Politics">Politics</button><button class="chip" data-f="Culture">Culture</button><button class="chip" data-f="Science">Science</button><button class="chip" data-f="Sport">Sport</button></div></div>
+<div class="grid g4" style="margin-bottom:15px">
+<div class="card kpi tilt"><span>Reading now</span><b id="kpiReaders">48,210</b><span class="delta up">▲ 12.4% vs yesterday</span></div>
+<div class="card kpi tilt"><span>Stories published</span><b><span class="count" data-to="126">0</span></b><span class="delta up">▲ 18 today</span></div>
+<div class="card kpi tilt"><span>Subscribers</span><b>312k</b><span class="delta up">▲ 2,340 this week</span></div>
+<div class="card kpi tilt"><span>Avg. read time</span><b>6m 42s</b><span class="delta up">▲ 38s this week</span></div>
+</div>
+<div class="grid g3" id="frontGrid"></div>
+<div class="card" style="margin-top:15px"><h5>🗳️ Reader poll — Should the riverfront become a car-free promenade?</h5>
+<p class="sub" style="margin-bottom:14px">Vote to see live results. <span id="pollVotes">18,442 votes so far</span></p>
+<div id="pollBox"></div></div>
+</section>
+
+<!-- 2 LIVE WIRE -->
+<section class="screen" id="scr-wire">
+<div class="scr-head"><div><h3><span class="live-dot"></span>Live Wire</h3><p>Minute-by-minute coverage from the election desk</p></div>
+<button class="btn sm" id="wireRefresh">↻ Simulate update</button></div>
+<div class="grid g4" style="margin-bottom:15px">
+<div class="card kpi tilt"><span>Seats declared</span><b id="seatsDeclared">214 / 300</b><div class="bar-track" style="margin-top:9px"><div class="bar-fill" id="seatsBar"></div></div></div>
+<div class="card kpi tilt"><span>Turnout</span><b>68.4%</b><span class="delta up">▲ highest since 1998</span></div>
+<div class="card kpi tilt"><span>Watching live</span><b id="watching">92,118</b><span class="delta up">▲ climbing</span></div>
+<div class="card kpi tilt"><span>Updates</span><b id="wireCount">4</b><span class="delta">from 9 correspondents</span></div>
+</div>
+<div class="card"><div id="wireList"></div></div>
+</section>
+
+<!-- 3 READER -->
+<section class="screen" id="scr-reader">
+<div class="scr-head"><div><span class="tag2">Culture · Long read</span><h3 style="margin-top:9px" id="readerTitle">The last lighthouse keeper</h3>
+<p>By Amara Sen · 8 min read · <span id="readerProgress">0% read</span></p></div>
+<div style="display:flex;gap:8px"><button class="icon-btn" id="readerSave" title="Save">🔖</button><button class="icon-btn" id="readerLike" title="Like">♥</button><button class="icon-btn" id="readerShare" title="Share">↗</button></div></div>
+<div class="bar-track" style="margin-bottom:20px"><div class="bar-fill" id="readBar"></div></div>
+<div class="thumb t6" style="height:210px"><span>St. Brigid's Light · Photo essay</span></div>
+<div class="reader-body" id="readerBody">
+<p>For forty-one years, Elias Marr has climbed the same ninety-seven steps at dusk. The lamp he tends no longer needs tending — it is solar, automated, monitored from a control room two hundred kilometres away — yet every evening he climbs, checks the lens by hand, and writes the weather in a leather ledger his father began.</p>
+<p>The maritime authority offered him a generous retirement in spring. He declined with a politeness that left no room for a second offer. "The light is automatic," he told us, polishing brass that did not need polishing. "The keeping is not."</p>
+<div class="pullquote">"The light is automatic. The keeping is not."</div>
+<p>What Elias keeps is not really the lamp. He keeps the log of wrecks and rescues, the names of every keeper since 1874, and a small museum in the oil store that schoolchildren visit each June. When storms close the causeway, he is the island's unofficial harbourmaster, radio voice and, on one memorable night, midwife.</p>
+<p>Automation will win eventually; everyone, including Elias, knows it. But on the last evening of our visit, as the beam swept its slow circle over black water, a fishing boat flashed its lamp twice in greeting — the old signal, keeper to keeper. Elias raised his tea in reply. Some technologies retire. Some relationships refuse to.</p>
+</div>
+<div class="chips" style="margin:8px 0 18px"><span class="chip">lighthouses</span><span class="chip">coastal life</span><span class="chip">automation</span><span class="chip">long read</span></div>
+<div class="card"><h5>Keep reading</h5><div id="readerNext"></div></div>
+</section>
+
+<!-- 4 SECTIONS -->
+<section class="screen" id="scr-sections">
+<div class="scr-head"><div><h3>Sections</h3><p>Follow the desks you love — your front page reshapes itself</p></div>
+<span class="tag2 teal" id="followCount">3 following</span></div>
+<div class="grid g3" id="sectionGrid"></div>
+</section>
+
+<!-- 5 VIDEO -->
+<section class="screen" id="scr-video">
+<div class="scr-head"><div><h3>Video Studio</h3><p>Documentaries, explainers and the nightly bulletin</p></div>
+<button class="btn sm ghost" id="videoShuffle">⇄ Shuffle queue</button></div>
+<div class="card" style="padding:0;overflow:hidden;margin-bottom:15px">
+<div class="thumb t1" style="height:270px;border-radius:0;margin:0" id="videoStage"><span id="videoStageLabel">▶ Now showing</span></div>
+<div style="padding:18px 20px">
+<h5 id="videoTitle" style="font-size:19px">Inside the night city</h5>
+<p class="sub" id="videoSub">A 24-minute film with the people who keep the skyline awake.</p>
+<div class="bar-track" style="margin:15px 0 9px"><div class="bar-fill" id="videoBar"></div></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<button class="btn sm" id="videoPlay">▶ Play</button>
+<span class="sub" id="videoTime">00:00 / 24:00</span>
+<span style="margin-left:auto" class="sub">Volume</span>
+<input type="range" id="videoVol" min="0" max="100" value="70" style="width:120px;accent-color:var(--acc)">
+</div></div></div>
+<div class="grid g3" id="videoGrid"></div>
+</section>
+
+<!-- 6 PODCASTS -->
+<section class="screen" id="scr-podcasts">
+<div class="scr-head"><div><h3>Podcasts</h3><p>Novara Audio — daily briefings and slow stories</p></div>
+<span class="tag2 amber">4 shows</span></div>
+<div class="card" style="margin-bottom:15px;display:flex;gap:17px;align-items:center;flex-wrap:wrap">
+<div class="thumb t5" style="width:92px;height:92px;flex:none;margin:0"><span>🎙️</span></div>
+<div style="flex:1;min-width:220px"><h5 id="podTitle" style="font-size:18px">The Morning Ledger — Ep. 412</h5>
+<p class="sub" id="podSub">Markets, weather and one good poem. 18 minutes.</p>
+<div class="bar-track" style="margin:12px 0 7px"><div class="bar-fill" id="podBar"></div></div>
+<span class="sub" id="podTime">00:00 / 18:00 · 1.0×</span></div>
+<div style="display:flex;gap:8px;align-items:center">
+<button class="icon-btn" id="podBack" title="Back 15s">⏪</button>
+<button class="btn sm" id="podPlay">▶ Play</button>
+<button class="icon-btn" id="podFwd" title="Forward 15s">⏩</button>
+<button class="chip" id="podSpeed">1.0×</button></div>
+</div>
+<div class="grid g2" id="podGrid"></div>
+</section>
+
+<!-- 7 NEWSLETTERS -->
+<section class="screen" id="scr-newsletters">
+<div class="scr-head"><div><h3>Newsletters</h3><p>The briefings readers actually open</p></div>
+<span class="tag2 teal" id="nlCount">2 subscribed</span></div>
+<div class="grid g3" id="nlGrid" style="margin-bottom:15px"></div>
+<div class="card"><h5>📬 Get The Morning Ledger free for 30 days</h5>
+<p class="sub" style="margin-bottom:14px">One email at 6 a.m. The five stories that matter, in four minutes.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><input class="field" id="nlEmail" type="email" placeholder="you@example.com" style="flex:1;min-width:220px">
+<button class="btn" id="nlJoin">Subscribe free</button></div>
+<p class="sub" id="nlNote" style="margin-top:11px">No spam. Unsubscribe in one tap.</p></div>
+</section>
+
+<!-- 8 AUTHORS -->
+<section class="screen" id="scr-authors">
+<div class="scr-head"><div><h3>Authors &amp; Newsroom</h3><p>Correspondents, columnists and the desk editors</p></div>
+<input class="field" id="authorSearch" placeholder="Search authors…" style="max-width:250px"></div>
+<div class="grid g3" id="authorGrid"></div>
+</section>
+
+<!-- 9 CALENDAR -->
+<section class="screen" id="scr-calendar">
+<div class="scr-head"><div><h3>Editorial Calendar</h3><p>This week on the Novara desk</p></div>
+<button class="btn sm" id="calAdd">＋ Plan a story</button></div>
+<div class="card" style="margin-bottom:15px"><div class="cal" id="calGrid"></div></div>
+<div class="grid g3">
+<div class="card kpi tilt"><span>Stories planned</span><b id="calPlanned">11</b><span class="delta up">across 6 desks</span></div>
+<div class="card kpi tilt"><span>Deadlines today</span><b>3</b><span class="delta down">1 at risk</span></div>
+<div class="card kpi tilt"><span>Embargoes</span><b>2</b><span class="delta">lift Friday 09:00</span></div>
+</div>
+</section>
+
+<!-- 10 EDITOR -->
+<section class="screen" id="scr-editor">
+<div class="scr-head"><div><h3>Story Editor</h3><p>Draft, check and publish — the CMS heart of Novara</p></div>
+<span class="tag2 amber" id="editorState">Draft · autosaved</span></div>
+<div class="grid" style="grid-template-columns:1.6fr 1fr;gap:15px" id="editorGrid">
+<div class="card">
+<label class="lbl" for="edHeadline">Headline</label>
+<input class="field" id="edHeadline" value="Riverfront promenade wins council backing" style="font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:15px">
+<label class="lbl" for="edBody">Story</label>
+<textarea class="field" id="edBody" rows="9" style="line-height:1.65;resize:vertical">The city council voted late on Tuesday to turn the riverfront into a car-free promenade, ending a decade of debate. The plan, backed by 214 of 300 members in a preliminary count, would replace four traffic lanes with gardens, cycle paths and a market square.
+
+Traders welcomed the decision, while commuter groups asked for a phased timetable. Construction could begin as early as spring, with the first section opening before the summer festival.</textarea>
+<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+<button class="btn" id="edPublish">Publish story</button>
+<button class="btn ghost" id="edPreview">Preview</button>
+<button class="btn ghost" id="edSchedule">Schedule 06:00</button>
+</div>
+<div id="edPreviewBox" style="display:none;margin-top:18px;border-top:1px solid var(--line2);padding-top:16px">
+<span class="tag2">Preview</span>
+<h4 id="edPrevH" style="font-family:var(--serif);font-size:25px;margin:10px 0 8px"></h4>
+<p class="sub" id="edPrevB" style="font-size:15px"></p></div>
+</div>
+<div style="display:grid;gap:15px;align-content:start">
+<div class="card"><h5>Story health</h5>
+<div style="display:grid;gap:13px;margin-top:12px">
+<div><div style="display:flex;justify-content:space-between" class="sub"><span>Word count</span><b id="edWords" style="color:var(--ink)">0</b></div><div class="bar-track" style="margin-top:6px"><div class="bar-fill" id="edWordsBar"></div></div></div>
+<div><div style="display:flex;justify-content:space-between" class="sub"><span>Readability</span><b id="edRead" style="color:var(--ink)">—</b></div><div class="bar-track" style="margin-top:6px"><div class="bar-fill" id="edReadBar"></div></div></div>
+<div><div style="display:flex;justify-content:space-between" class="sub"><span>SEO headline</span><b id="edSeo" style="color:var(--ink)">—</b></div><div class="bar-track" style="margin-top:6px"><div class="bar-fill" id="edSeoBar"></div></div></div>
+</div></div>
+<div class="card"><label class="lbl" for="edSection">Section</label>
+<select class="field" id="edSection"><option>Politics</option><option>Culture</option><option>Science</option><option>Sport</option><option>Business</option></select>
+<label class="lbl" for="edTags" style="margin-top:14px">Tags</label>
+<input class="field" id="edTags" value="riverfront, council, city">
+<div class="row" style="margin-top:8px"><div class="grow"><b>Paywall</b><small>Subscribers only</small></div><button class="switch" id="edPaywall" aria-label="Toggle paywall"></button></div>
+<div class="row"><div class="grow"><b>Push alert</b><small>Notify app readers</small></div><button class="switch on" id="edPush" aria-label="Toggle push"></button></div>
+</div>
+</div></div>
+</section>
+
+<!-- 11 FACT CHECK -->
+<section class="screen" id="scr-factcheck">
+<div class="scr-head"><div><h3>Fact Check Desk</h3><p>Claims verified before they reach the front page</p></div>
+<span class="tag2 teal" id="fcScore">Trust score 98.2%</span></div>
+<div class="grid g2" id="fcGrid"></div>
+</section>
+
+<!-- 12 COMMENTS -->
+<section class="screen" id="scr-comments">
+<div class="scr-head"><div><h3>Comments &amp; Community</h3><p>Moderated discussion under “The last lighthouse keeper”</p></div>
+<button class="btn sm ghost" id="cmtSort">⇅ Most liked</button></div>
+<div class="card" style="margin-bottom:15px"><div id="cmtList"></div></div>
+<div class="card"><label class="lbl" for="cmtInput">Join the discussion</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><input class="field" id="cmtInput" placeholder="Share a thoughtful comment…" style="flex:1;min-width:220px">
+<button class="btn" id="cmtPost">Post comment</button></div>
+<p class="sub" style="margin-top:10px">Be kind. Comments are moderated by the Novara community desk.</p></div>
+</section>
+
+<!-- 13 PAYWALL -->
+<section class="screen" id="scr-paywall">
+<div class="scr-head"><div><h3>Subscriptions</h3><p>Reader revenue, without the dark patterns</p></div>
+<div class="chips"><button class="chip on" id="billMonthly">Monthly</button><button class="chip" id="billYearly">Yearly · save 20%</button></div></div>
+<div class="grid g3" id="planGrid" style="margin-bottom:15px"></div>
+<div class="grid g4">
+<div class="card kpi tilt"><span>Active subscribers</span><b>312,480</b><span class="delta up">▲ 2,340 this week</span></div>
+<div class="card kpi tilt"><span>Churn</span><b>1.8%</b><span class="delta up">▼ 0.3 pts</span></div>
+<div class="card kpi tilt"><span>Conversion</span><b>4.6%</b><span class="delta up">▲ paywall test B</span></div>
+<div class="card kpi tilt"><span>Gift subs</span><b>8,214</b><span class="delta up">▲ holiday push</span></div>
+</div>
+</section>
+
+<!-- 14 ANALYTICS -->
+<section class="screen" id="scr-analytics">
+<div class="scr-head"><div><h3>Audience Analytics</h3><p>What readers read, watch and pay for</p></div>
+<div class="chips" id="anChips"><button class="chip on" data-r="7">7 days</button><button class="chip" data-r="30">30 days</button><button class="chip" data-r="90">90 days</button></div></div>
+<div class="grid g4" style="margin-bottom:15px">
+<div class="card kpi tilt"><span>Page views</span><b id="anViews">18.4M</b><span class="delta up" id="anViewsD">▲ 14% vs prior</span></div>
+<div class="card kpi tilt"><span>Unique readers</span><b id="anUniq">4.2M</b><span class="delta up">▲ 9% vs prior</span></div>
+<div class="card kpi tilt"><span>Engaged minutes</span><b id="anMins">96M</b><span class="delta up">▲ 21% vs prior</span></div>
+<div class="card kpi tilt"><span>Revenue</span><b id="anRev">$486k</b><span class="delta up">▲ 11% vs prior</span></div>
+</div>
+<div class="grid g2">
+<div class="card"><h5>Traffic by day</h5><p class="sub">Millions of page views</p><div class="chart" id="anChart"></div></div>
+<div class="card"><h5>Top sections</h5><div id="anSections" style="margin-top:8px"></div>
+<button class="btn sm ghost" id="anExport" style="margin-top:14px">⬇ Export CSV</button></div>
+</div>
+</section>
+
+<!-- 15 ADS -->
+<section class="screen" id="scr-ads">
+<div class="scr-head"><div><h3>Ads &amp; Sponsors</h3><p>Campaigns that respect the reader</p></div>
+<button class="btn sm" id="adNew">＋ New campaign</button></div>
+<div class="grid g4" style="margin-bottom:15px">
+<div class="card kpi tilt"><span>Ad revenue</span><b id="adRev">$128k</b><span class="delta up">▲ 8% this month</span></div>
+<div class="card kpi tilt"><span>Fill rate</span><b>94%</b><span class="delta up">▲ premium demand</span></div>
+<div class="card kpi tilt"><span>Viewability</span><b>81%</b><span class="delta up">▲ above benchmark</span></div>
+<div class="card kpi tilt"><span>Active campaigns</span><b id="adCount">4</b><span class="delta">2 ending soon</span></div>
+</div>
+<div class="card"><div id="adList"></div></div>
+</section>
+
+<!-- 16 PUSH -->
+<section class="screen" id="scr-push">
+<div class="scr-head"><div><h3>Push Alerts</h3><p>Breaking news, sent with restraint</p></div>
+<span class="tag2 amber">2.1M devices</span></div>
+<div class="grid" style="grid-template-columns:1.5fr 1fr;gap:15px" id="pushGrid">
+<div class="card">
+<label class="lbl" for="pushTitle">Alert headline</label>
+<input class="field" id="pushTitle" value="Riverfront promenade approved" maxlength="60" style="margin-bottom:14px">
+<label class="lbl" for="pushBody">Message</label>
+<textarea class="field" id="pushBody" rows="3" maxlength="140" style="resize:vertical">Council backs the car-free riverfront plan. First section could open before the summer festival.</textarea>
+<div style="display:flex;justify-content:space-between;margin:9px 0 15px" class="sub"><span>Audience: all readers</span><span id="pushChars">0 / 140</span></div>
+<div class="chips" style="margin-bottom:17px" id="pushAud">
+<button class="chip on" data-a="All readers">All readers</button><button class="chip" data-a="Subscribers">Subscribers</button><button class="chip" data-a="Politics followers">Politics followers</button></div>
+<button class="btn" id="pushSend">Send push alert</button>
+</div>
+<div style="display:grid;gap:15px;align-content:start">
+<div class="card"><h5>📱 Lock-screen preview</h5>
+<div class="pcard" style="margin-top:13px"><small style="color:var(--mut);font-weight:800;letter-spacing:.1em">NOVARA · NOW</small>
+<b id="pushPrevT" style="display:block;margin:5px 0 3px">Riverfront promenade approved</b>
+<span class="sub" id="pushPrevB">Council backs the car-free riverfront plan.</span></div>
+<p class="sub" id="pushEst">Estimated reach: 2.1M devices · quiet hours respected</p></div>
+<div class="card"><h5>Recent alerts</h5><div id="pushHistory"></div></div>
+</div></div>
+</section>
+
+<!-- 17 ARCHIVE -->
+<section class="screen" id="scr-archive">
+<div class="scr-head"><div><h3>Archive &amp; Search</h3><p>Every Novara story since 2026, instantly findable</p></div>
+<span class="tag2 vio" id="arcCount">8 stories</span></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px">
+<input class="field" id="arcSearch" placeholder="Search headlines, authors, topics…" style="flex:1;min-width:230px">
+<div class="chips" id="arcChips"><button class="chip on" data-f="All">All</button><button class="chip" data-f="Politics">Politics</button><button class="chip" data-f="Culture">Culture</button><button class="chip" data-f="Science">Science</button><button class="chip" data-f="Sport">Sport</button></div></div>
+<div class="card"><div id="arcList"></div><p class="sub" id="arcEmpty" style="display:none;padding:18px 4px">No stories match that search yet. Try “river” or “lighthouse”.</p></div>
+</section>
+
+<!-- 18 SETTINGS -->
+<section class="screen" id="scr-settings">
+<div class="scr-head"><div><h3>Settings</h3><p>Make Novara yours — changes apply instantly</p></div></div>
+<div class="grid g2">
+<div class="card"><h5>Appearance</h5>
+<p class="sub" style="margin:6px 0 13px">Theme</p>
+<div class="chips"><button class="chip on theme-chip" data-t="dark">🌙 Newsroom dark</button><button class="chip theme-chip" data-t="light">☀️ Paper light</button></div>
+<p class="sub" style="margin:19px 0 13px">Accent colour</p>
+<div class="chips" id="accChips">
+<button class="chip on acc-chip" data-a="#f43f5e|#f59e0b">📰 Crimson press</button>
+<button class="chip acc-chip" data-a="#8b5cf6|#ec4899">🔮 Violet ink</button>
+<button class="chip acc-chip" data-a="#0ea5e9|#2dd4bf">🌊 Ocean wire</button>
+<button class="chip acc-chip" data-a="#f59e0b|#ef4444">🌅 Amber edition</button>
+<button class="chip acc-chip" data-a="#10b981|#84cc16">🌿 Verdant desk</button></div>
+<p class="sub" style="margin:19px 0 13px">Reader text size</p>
+<div class="chips" id="fontChips"><button class="chip" data-fs="16">Compact</button><button class="chip on" data-fs="17.5">Classic</button><button class="chip" data-fs="19.5">Large print</button></div>
+</div>
+<div class="card"><h5>Notifications &amp; reading</h5>
+<div id="setToggles" style="margin-top:8px"></div></div>
+</div>
+</section>
+
+<!-- 19 AUTH -->
+<section class="screen" id="scr-auth">
+<div class="scr-head"><div><h3>Welcome to Novara</h3><p>One account for site, app, podcasts and newsletters</p></div></div>
+<div class="grid g2">
+<div class="card" style="padding:28px">
+<div class="chips" style="margin-bottom:20px"><button class="chip on auth-tab" data-tab="in">Sign in</button><button class="chip auth-tab" data-tab="up">Create account</button></div>
+<label class="lbl" for="authEmail">Email</label>
+<input class="field" id="authEmail" type="email" placeholder="you@example.com" style="margin-bottom:15px">
+<label class="lbl" for="authPw">Password</label>
+<input class="field" id="authPw" type="password" placeholder="••••••••••">
+<div class="bar-track" style="margin:12px 0 7px"><div class="bar-fill" id="pwBar" style="width:8%"></div></div>
+<p class="sub" id="pwNote">Use 8+ characters with numbers and symbols.</p>
+<button class="btn" id="authBtn" style="width:100%;justify-content:center;margin-top:19px">Sign in to Novara</button>
+<button class="btn ghost" id="magicBtn" style="width:100%;justify-content:center;margin-top:11px">✉️ Email me a magic link</button>
+</div>
+<div class="card" style="padding:28px">
+<span class="tag2">Member benefits</span>
+<h4 style="font-family:var(--serif);font-size:27px;margin:13px 0 10px;line-height:1.2">Journalism worth<br>waking up for.</h4>
+<p class="sub" style="font-size:15px">Unlimited stories, ad-light reading, every newsletter and podcast, offline editions in the app — and a newsroom that answers to readers, not advertisers.</p>
+<div style="display:grid;gap:11px;margin-top:19px" class="sub">
+<span>✓ &nbsp;Unlimited articles &amp; archives</span>
+<span>✓ &nbsp;Morning Ledger + 5 more briefings</span>
+<span>✓ &nbsp;Ad-light site and app</span>
+<span>✓ &nbsp;Gift 3 articles a month</span></div>
+<button class="btn" data-goto="paywall" style="margin-top:22px">See subscription plans →</button>
+</div></div>
+</section>
+
+<!-- 20 MOBILE -->
+<section class="screen" id="scr-mobile">
+<div class="scr-head"><div><h3>Mobile App</h3><p>The Novara app — front page, wire, audio and saved stories in your pocket</p></div></div>
+<div class="phone-wrap">
+<div>
+<h4 style="font-family:var(--serif);font-size:31px;line-height:1.15;margin-bottom:13px">Your morning paper,<br><span style="color:var(--acc);font-style:italic">alive in 3D.</span></h4>
+<p class="sub" style="max-width:470px;font-size:15.5px">Move your pointer over the phone — it tilts in real 3D space. Inside: a breaking-news front page, the live wire, podcast player and your saved reading list, all working. Tap the tabs.</p>
+<div class="chips" style="margin-top:19px"><span class="chip">Offline editions</span><span class="chip">Push alerts</span><span class="chip">Audio articles</span><span class="chip">Dark &amp; paper themes</span></div>
+</div>
+<div class="phone" id="phoneTilt"><div class="notch"></div>
+<div class="pscr on" id="p-home">
+<small style="color:var(--mut);font-weight:800;letter-spacing:.13em">THE NOVARA POST</small>
+<h4 style="font-family:var(--serif);font-size:25px;line-height:1.15;margin:9px 0 13px">A city wakes to a skyline drawn in light</h4>
+<div class="thumb t1" style="height:150px"><span>Cover story · 6 min</span></div>
+<div class="pcard"><span class="tag2">Politics</span><b style="display:block;margin:8px 0 3px">Riverfront promenade wins council backing</b><span class="sub">214 of 300 members in preliminary count</span></div>
+<div class="pcard"><span class="tag2 amber">Science</span><b style="display:block;margin:8px 0 3px">The reef that learned to glow again</b><span class="sub">Marine biologists report a quiet miracle</span></div>
+<button class="btn sm" id="pSaveBtn" style="width:100%;justify-content:center">🔖 Save cover story</button>
+</div>
+<div class="pscr" id="p-wire">
+<small style="color:var(--acc);font-weight:900;letter-spacing:.13em"><span class="live-dot"></span>LIVE WIRE</small>
+<h4 style="font-family:var(--serif);font-size:24px;margin:9px 0 13px">Election night</h4>
+<div id="pWireList"></div>
+<button class="btn sm ghost" id="pWireBtn" style="width:100%;justify-content:center;margin-top:6px">↻ Check for updates</button>
+</div>
+<div class="pscr" id="p-audio">
+<small style="color:var(--mut);font-weight:800;letter-spacing:.13em">NOVARA AUDIO</small>
+<h4 style="font-family:var(--serif);font-size:24px;margin:9px 0 13px">Listen</h4>
+<div class="thumb t5" style="height:170px"><span>🎙️ The Morning Ledger</span></div>
+<b>Episode 412 — Markets &amp; one good poem</b>
+<div class="bar-track" style="margin:14px 0 8px"><div class="bar-fill" id="pPodBar"></div></div>
+<span class="sub" id="pPodTime">00:00 / 18:00</span>
+<button class="btn" id="pPodPlay" style="width:100%;justify-content:center;margin-top:15px">▶ Play episode</button>
+<div class="pcard" style="margin-top:15px"><b>Slow Stories</b><br><span class="sub">The last lighthouse keeper · 32 min</span></div>
+</div>
+<div class="pscr" id="p-saved">
+<small style="color:var(--mut);font-weight:800;letter-spacing:.13em">YOUR READING LIST</small>
+<h4 style="font-family:var(--serif);font-size:24px;margin:9px 0 13px">Saved stories</h4>
+<div id="pSavedList"></div>
+</div>
+<nav class="ptabs">
+<button class="on" data-p="p-home"><span>🗞️</span>Front</button>
+<button data-p="p-wire"><span>⚡</span>Wire</button>
+<button data-p="p-audio"><span>🎧</span>Audio</button>
+<button data-p="p-saved"><span>🔖</span>Saved</button>
+</nav>
+</div>
+</div>
+</section>
+
+</div></section>
+
+<div class="sec-head reveal" id="licence"><div><h2>Simple, honest <span class="grad">licence.</span></h2></div>
+<p>Launch Offer −20% is already applied to every price below. No fake reviews, no inflated screen counts — what you previewed is what you get.</p></div>
+<section class="licence reveal">
+<div class="card plan tilt"><span class="tag2 vio">Personal</span>
+<div class="amt">$70 <s>$87</s></div><p class="sub">Launch Offer −20% applied</p>
+<ul><li>All 20 screens, dashboard + app + website</li><li>Design file + this live HTML preview</li><li>Use in one end product</li><li>Lifetime free updates</li></ul>
+<a class="btn ghost" href="/" style="width:100%;justify-content:center">Get Personal</a></div>
+<div class="card plan pop tilt"><span class="tag2">Agency / Business · most popular</span>
+<div class="amt">$140 <s>$174</s></div><p class="sub">Launch Offer −20% applied</p>
+<ul><li>Everything in Personal</li><li><b style="color:var(--ink)">Full source code (GitHub) included</b></li><li>Use in client &amp; commercial products</li><li>Priority support</li></ul>
+<a class="btn" href="/" style="width:100%;justify-content:center">Get Agency / Business</a></div>
+<div class="card plan tilt"><span class="tag2 amber">All-Access Bundle</span>
+<div class="amt">$131 <s>$164</s></div><p class="sub">Launch Offer −20% applied</p>
+<ul><li>Every UI/UX FORGE kit, including Novara</li><li>Full source code (GitHub) included</li><li>New kits added every week</li><li>Lifetime free updates</li></ul>
+<a class="btn ghost" href="/" style="width:100%;justify-content:center">Get All-Access</a></div>
+</section>
+</main>
+<footer><div class="wrap foot-in">
+<span><b style="font-family:var(--serif)">Novara</b> — News &amp; Media OS · a UI/UX FORGE kit · 20 working screens</span>
+<span>Original design · 3D animation included · Agency licence includes source code</span>
+<a href="/" style="color:var(--acc);font-weight:800">Get this kit · $70 →</a>
+</div></footer>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
+const fmt=n=>n.toLocaleString('en-US');
+/* nav */
+function go(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));$$('.snav').forEach(b=>b.classList.toggle('on',b.dataset.scr===id));
+if(id==='analytics')drawChart(curRange);if(id==='wire'){$('#seatsBar').style.width='71%'} }
+$$('.snav').forEach(b=>b.onclick=()=>{go(b.dataset.scr);$('#app').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})});
+$$('[data-goto]').forEach(b=>b.onclick=()=>{go(b.dataset.goto);$('#app').scrollIntoView({behavior:reduced?'auto':'smooth'})});
+/* counters + reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+$$('.count').forEach(el=>{const to=+el.dataset.to;if(reduced){el.textContent=to;return}let v=0;const step=Math.max(1,Math.round(to/45));const iv=setInterval(()=>{v+=step;if(v>=to){v=to;clearInterval(iv)}el.textContent=v},28)});
+/* 3D hero */
+const stage=$('#stage'),stack=$('#paperStack');
+if(!reduced&&stage){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+stack.style.transform=`rotateY(${x*17}deg) rotateX(${(-y*13)}deg) translateZ(0)`});
+stage.addEventListener('pointerleave',()=>stack.style.transform='rotateY(-6deg) rotateX(3deg)');
+stack.style.transform='rotateY(-6deg) rotateX(3deg)'}
+/* card tilt + light */
+if(!reduced)$$('.card.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');
+c.style.transform=`perspective(800px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg) translateY(-3px)`});
+c.addEventListener('pointerleave',()=>c.style.transform='')});
+/* ticker + live numbers */
+const headlines=['Riverfront promenade wins council backing','Election desk: 214 of 300 seats declared','The reef that learned to glow again','Markets steady as central bank signals patience','The last lighthouse keeper, forty-one years on','Night city: inside the towers that never sleep'];
+$('#tickerTrack').innerHTML=[...headlines,...headlines].map(h=>`<span>◆ ${h}</span>`).join('');
+let readers=48210;setInterval(()=>{readers+=Math.round((Math.random()-.35)*260);$('#fcReaders').textContent=fmt(readers);const k=$('#kpiReaders');if(k)k.textContent=fmt(readers)},3200);
+const wireTeasers=['Election desk updating…','214 / 300 seats declared','Turnout highest since 1998','Riverfront vote: reaction live'];let wt=0;
+setInterval(()=>{wt=(wt+1)%wireTeasers.length;$('#fcWire').textContent=wireTeasers[wt]},4000);
+/* front page */
+const stories=[
+['Politics','t1','Riverfront promenade wins council backing','A decade of debate ends as the car-free plan passes its first count.','Amara Sen',6],
+['Culture','t6','The last lighthouse keeper','Forty-one years, one lamp, and a sea that keeps changing its mind.','Amara Sen',8],
+['Science','t4','The reef that learned to glow again','Marine biologists report a quiet miracle off the southern coast.','Priya Nair',5],
+['Sport','t2','Ninety-third minute, one impossible header','The underdogs complete the comeback of the season.','Tom Okafor',4],
+['Politics','t3','Inside the count: election night diaries','Nine correspondents, one long night, 300 seats.','Lena Fischer',9],
+['Culture','t5','A city wakes to a skyline drawn in light','One night inside the towers that never sleep.','J. Rahman',6]];
+const saved=new Set([1]);
+function renderFront(f='All'){const list=stories.map((s,i)=>({...s,i})).filter(s=>f==='All'||s[0]===f);
+$('#frontGrid').innerHTML=list.map(s=>`<article class="card tilt"><div class="thumb ${s[1]}"><span>${s[0]}</span></div>
+<h5 style="font-family:var(--serif);font-size:18px;line-height:1.25">${s[2]}</h5><p class="sub">${s[3]}</p>
+<div style="display:flex;align-items:center;gap:9px;margin-top:14px"><span class="sub">By ${s[4]} · ${s[5]} min</span>
+<button class="icon-btn ${saved.has(s.i)?'on':''}" data-save="${s.i}" title="Save story" style="margin-left:auto">🔖</button>
+<button class="btn sm ghost" data-read="${s.i}">Read</button></div></article>`).join('')||'<p class="sub">No stories in this section yet today.</p>';
+$$('#frontGrid [data-save]').forEach(b=>b.onclick=()=>toggleSave(+b.dataset.save,b));
+$$('#frontGrid [data-read]').forEach(b=>b.onclick=()=>openStory(+b.dataset.read));}
+function toggleSave(i,btn){if(saved.has(i)){saved.delete(i);toast('Removed from reading list')}else{saved.add(i);toast('Saved to your reading list 🔖')}
+if(btn)btn.classList.toggle('on',saved.has(i));renderSaved()}
+function openStory(i){$('#readerTitle').textContent=stories[i][2];go('reader');$('#app').scrollIntoView({behavior:reduced?'auto':'smooth'});toast('Opened “'+stories[i][2]+'”')}
+renderFront();
+$$('#frontChips .chip').forEach(c=>c.onclick=()=>{$$('#frontChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderFront(c.dataset.f)});
+$('#frontDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · curated by the Novara desk';
+/* poll */
+let poll=[['Yes — build the promenade',11240],['No — keep the road',4890],['Only on weekends',2312]],voted=false;
+function renderPoll(){$('#pollBox').innerHTML=poll.map((p,i)=>{const tot=poll.reduce((a,x)=>a+x[1],0),pc=Math.round(p[1]/tot*100);
+return `<button class="poll-opt" data-poll="${i}"><span class="fill" style="width:${voted?pc:0}%"></span><span><span>${p[0]}</span><b>${voted?pc+'%':''}</b></span></button>`}).join('');
+$$('#pollBox [data-poll]').forEach(b=>b.onclick=()=>{if(voted){toast('You already voted — thanks!');return}poll[+b.dataset.poll][1]++;voted=true;
+$('#pollVotes').textContent=fmt(poll.reduce((a,x)=>a+x[1],0))+' votes so far';renderPoll();toast('Vote counted 🗳️')})}
+renderPoll();
+/* live wire */
+let wire=[['21:42','Riverfront result confirmed','The promenade plan passes with 214 of 300 members in the preliminary count. Traders celebrate on the embankment.','Politics'],
+['21:31','Turnout highest since 1998','Officials put turnout at 68.4%, with queues still reported at three city-centre stations.','Election desk'],
+['21:18','Markets steady in late trading','Indices barely moved as the central bank signalled patience on rates.','Business'],
+['21:02','Counting begins in the north','First ballot boxes arrive under escort; results expected within the hour.','Election desk']];
+const wirePool=[['21:55','North declares first seats','The first northern seats are called, matching exit-poll expectations.','Election desk'],
+['22:07','Festival organisers welcome promenade','Summer festival team says the car-free riverfront could host the main stage.','Culture'],
+['22:19','Weather holds for counting night','Clear skies forecast until dawn — good news for outdoor count centres.','Weather']];
+let wireIdx=0;
+function renderWire(){$('#wireList').innerHTML=wire.map(w=>`<div class="wire-item"><time>${w[0]}</time><div>
+<span class="tag2">${w[3]}</span><b style="display:block;margin:7px 0 3px;font-family:var(--serif);font-size:17px">${w[1]}</b><span class="sub">${w[2]}</span></div></div>`).join('');
+$('#wireCount').textContent=wire.length;$('#wireBdg').textContent=wire.length;
+$('#pWireList').innerHTML=wire.slice(0,3).map(w=>`<div class="pcard"><small style="color:var(--acc);font-weight:900">${w[0]}</small><b style="display:block;margin:4px 0 2px">${w[1]}</b><span class="sub">${w[2]}</span></div>`).join('')}
+function addWire(){if(wireIdx>=wirePool.length){toast('Wire is fully up to date ✓');return}
+wire.unshift(wirePool[wireIdx++]);renderWire();
+const seats=214+wireIdx*17;$('#seatsDeclared').textContent=Math.min(seats,300)+' / 300';$('#seatsBar').style.width=Math.min(100,seats/300*100)+'%';
+$('#watching').textContent=fmt(92118+wireIdx*4310);toast('⚡ New wire update published')}
+renderWire();$('#wireRefresh').onclick=addWire;$('#pWireBtn').onclick=addWire;
+/* reader */
+let liked=false,readPct=0;
+$('#readerSave').classList.add('on');
+$('#readerSave').onclick=e=>{toggleSave(1,e.currentTarget)};
+$('#readerLike').onclick=e=>{liked=!liked;e.currentTarget.classList.toggle('on',liked);toast(liked?'Thanks for the love ♥':'Like removed')};
+$('#readerShare').onclick=()=>toast('Link copied — share the story ↗');
+$('#readerNext').innerHTML=[stories[0],stories[5]].map((s,i)=>`<div class="row"><div class="grow"><b style="font-family:var(--serif)">${s[2]}</b><small>${s[0]} · ${s[5]} min read</small></div><button class="btn sm ghost" data-next="${i===0?0:5}">Read</button></div>`).join('');
+$$('#readerNext [data-next]').forEach(b=>b.onclick=()=>openStory(+b.dataset.next));
+setInterval(()=>{const scr=$('#scr-reader');if(!scr.classList.contains('on')||readPct>=100)return;readPct=Math.min(100,readPct+4);
+$('#readBar').style.width=readPct+'%';$('#readerProgress').textContent=readPct+'% read'+(readPct>=100?' · finished 🎉':'')},900);
+/* sections */
+const sections=[['Politics','🏛️','t1','214k followers',true],['Culture','🎭','t6','168k followers',true],['Science','🔬','t4','142k followers',true],
+['Sport','🏆','t2','196k followers',false],['Business','📊','t3','121k followers',false],['Climate','🌍','t5','98k followers',false]];
+function renderSections(){$('#sectionGrid').innerHTML=sections.map((s,i)=>`<div class="card tilt"><div class="thumb ${s[2]}"><span>${s[1]} ${s[0]}</span></div>
+<h5>${s[0]} desk</h5><p class="sub">${s[3]} · updated hourly</p>
+<button class="btn sm ${s[4]?'':'ghost'}" data-sec="${i}" style="margin-top:14px">${s[4]?'✓ Following':'＋ Follow section'}</button></div>`).join('');
+$('#followCount').textContent=sections.filter(s=>s[4]).length+' following';
+$$('#sectionGrid [data-sec]').forEach(b=>b.onclick=()=>{const s=sections[+b.dataset.sec];s[4]=!s[4];renderSections();toast(s[4]?('Following '+s[0]+' ✓'):('Unfollowed '+s[0]))})}
+renderSections();
+/* video */
+const videos=[['Inside the night city','A 24-minute film with the people who keep the skyline awake.','t1',24],
+['How the count works','Election night, explained in seven minutes.','t3',7],
+['The reef, from above','Drone footage of the glowing recovery.','t4',12],
+['Ninety-third minute','Every angle of the impossible header.','t2',4]];
+let vid=0,vidPlaying=false,vidSec=0,vidTimer=null;
+function renderVideos(){$('#videoGrid').innerHTML=videos.map((v,i)=>`<div class="card tilt"><div class="thumb ${v[2]}"><span>▶ ${v[3]} min</span></div>
+<h5>${v[0]}</h5><p class="sub">${v[1]}</p><button class="btn sm ${i===vid?'':'ghost'}" data-vid="${i}" style="margin-top:13px">${i===vid?'● Now showing':'▶ Watch'}</button></div>`).join('');
+$$('#videoGrid [data-vid]').forEach(b=>b.onclick=()=>selectVideo(+b.dataset.vid))}
+function selectVideo(i){vid=i;vidSec=0;stopVideo();$('#videoTitle').textContent=videos[i][0];$('#videoSub').textContent=videos[i][1];
+$('#videoStage').className='thumb '+videos[i][2];$('#videoStage').style.cssText='height:270px;border-radius:0;margin:0';
+$('#videoStageLabel').textContent='▶ Ready';updateVideo();renderVideos()}
+function mmss(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function updateVideo(){const total=videos[vid][3]*60;$('#videoBar').style.width=(vidSec/total*100)+'%';$('#videoTime').textContent=mmss(vidSec)+' / '+mmss(total)}
+function stopVideo(){vidPlaying=false;clearInterval(vidTimer);$('#videoPlay').textContent='▶ Play'}
+$('#videoPlay').onclick=()=>{if(vidPlaying){stopVideo();$('#videoStageLabel').textContent='⏸ Paused';return}
+vidPlaying=true;$('#videoPlay').textContent='⏸ Pause';$('#videoStageLabel').textContent='▶ Now showing';
+vidTimer=setInterval(()=>{vidSec+=5;if(vidSec>=videos[vid][3]*60){vidSec=videos[vid][3]*60;stopVideo();toast('🎬 Finished — up next in your queue')}updateVideo()},500)};
+$('#videoVol').oninput=e=>toast('Volume '+e.target.value+'% 🔊');
+$('#videoShuffle').onclick=()=>{videos.push(videos.shift());selectVideo(0);toast('Queue shuffled ⇄')};
+renderVideos();updateVideo();
+/* podcasts */
+const pods=[['The Morning Ledger','Daily · 18 min · markets, weather, one good poem','t5',18,true],
+['Slow Stories','Weekly · 32 min · one life, told properly','t6',32,true],
+['The Count','Election special · 26 min · inside the tally rooms','t3',26,false],
+['Reef Radio','Fortnightly · 21 min · ocean science, gently','t4',21,false]];
+let podPlaying=false,podSec=0,podTimer=null,podSpeed=1;
+function renderPods(){$('#podGrid').innerHTML=pods.map((p,i)=>`<div class="card tilt"><div class="thumb ${p[2]}"><span>🎙️ ${p[3]} min</span></div>
+<h5>${p[0]}</h5><p class="sub">${p[1]}</p>
+<div style="display:flex;gap:9px;margin-top:13px"><button class="btn sm ghost" data-podplay="${i}">▶ Latest</button>
+<button class="chip ${p[4]?'on':''}" data-podsub="${i}">${p[4]?'✓ Subscribed':'＋ Subscribe'}</button></div></div>`).join('');
+$$('#podGrid [data-podsub]').forEach(b=>b.onclick=()=>{const p=pods[+b.dataset.podsub];p[4]=!p[4];renderPods();toast(p[4]?('Subscribed to '+p[0]+' 🎙️'):('Unsubscribed from '+p[0]))});
+$$('#podGrid [data-podplay]').forEach(b=>b.onclick=()=>{const p=pods[+b.dataset.podplay];$('#podTitle').textContent=p[0]+' — latest episode';$('#podSub').textContent=p[1];podSec=0;updatePod();toast('Loaded '+p[0]+' 🎧')})}
+function updatePod(){$('#podBar').style.width=(podSec/(18*60)*100)+'%';$('#podTime').textContent=mmss(podSec)+' / 18:00 · '+podSpeed.toFixed(2).replace(/0$/,'')+'×';
+$('#pPodBar').style.width=(podSec/(18*60)*100)+'%';$('#pPodTime').textContent=mmss(podSec)+' / 18:00'}
+function togglePod(){podPlaying=!podPlaying;$('#podPlay').textContent=podPlaying?'⏸ Pause':'▶ Play';$('#pPodPlay').textContent=podPlaying?'⏸ Pause episode':'▶ Play episode';
+clearInterval(podTimer);if(podPlaying)podTimer=setInterval(()=>{podSec=Math.min(18*60,podSec+Math.round(4*podSpeed));updatePod();
+if(podSec>=18*60){togglePod();toast('🎙️ Episode finished')}},500)}
+$('#podPlay').onclick=togglePod;$('#pPodPlay').onclick=togglePod;
+$('#podBack').onclick=()=>{podSec=Math.max(0,podSec-15);updatePod()};
+$('#podFwd').onclick=()=>{podSec=Math.min(18*60,podSec+15);updatePod()};
+$('#podSpeed').onclick=e=>{podSpeed=podSpeed>=2?0.75:podSpeed+0.25;e.currentTarget.textContent=podSpeed.toFixed(2).replace(/0$/,'')+'×';updatePod()};
+renderPods();updatePod();
+/* newsletters */
+const newsletters=[['The Morning Ledger','6 a.m. daily · 412k readers','t5',true],['The Long Read','Sunday · 188k readers','t6',true],
+['Climate Brief','Tue & Fri · 96k readers','t4',false],['Market Open','Weekdays · 154k readers','t3',false],
+['Culture Club','Thursday · 87k readers','t1',false],['Matchday','Weekends · 203k readers','t2',false]];
+function renderNL(){$('#nlGrid').innerHTML=newsletters.map((n,i)=>`<div class="card tilt"><div class="thumb ${n[2]}"><span>✉️ Newsletter</span></div>
+<h5>${n[0]}</h5><p class="sub">${n[1]}</p><button class="btn sm ${n[3]?'':'ghost'}" data-nl="${i}" style="margin-top:13px">${n[3]?'✓ Subscribed':'＋ Subscribe'}</button></div>`).join('');
+$('#nlCount').textContent=newsletters.filter(n=>n[3]).length+' subscribed';
+$$('#nlGrid [data-nl]').forEach(b=>b.onclick=()=>{const n=newsletters[+b.dataset.nl];n[3]=!n[3];renderNL();toast(n[3]?('Subscribed to '+n[0]+' ✉️'):('Unsubscribed from '+n[0]))})}
+renderNL();
+$('#nlJoin').onclick=()=>{const v=$('#nlEmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('#nlNote').textContent='Please enter a valid email address.';toast('That email looks incomplete ✉️');return}
+newsletters[0][3]=true;renderNL();$('#nlNote').textContent='Welcome aboard — first Morning Ledger arrives tomorrow at 6 a.m. 🎉';toast('Subscribed free for 30 days 🎉')};
+/* authors */
+const authors=[['Amara Sen','Chief correspondent','AS','#e11d48',342],['Priya Nair','Science editor','PN','#0ea5e9',218],
+['Tom Okafor','Sports writer','TO','#f59e0b',476],['Lena Fischer','Politics correspondent','LF','#8b5cf6',264],
+['J. Rahman','Photojournalist','JR','#10b981',129],['Marta Vidal','Culture critic','MV','#ec4899',301]];
+const following=new Set([0,1]);
+function renderAuthors(q=''){const list=authors.map((a,i)=>({...a,i})).filter(a=>(a[0]+a[1]).toLowerCase().includes(q.toLowerCase()));
+$('#authorGrid').innerHTML=list.map(a=>`<div class="card tilt" style="text-align:center"><div class="ava" style="background:${a[3]};width:64px;height:64px;font-size:21px;margin:4px auto 13px">${a[2]}</div>
+<h5 style="font-family:var(--serif);font-size:18px">${a[0]}</h5><p class="sub">${a[1]} · ${a[4]} stories</p>
+<button class="btn sm ${following.has(a.i)?'':'ghost'}" data-author="${a.i}" style="margin-top:14px">${following.has(a.i)?'✓ Following':'＋ Follow author'}</button></div>`).join('')
+||'<p class="sub">No authors match that search.</p>';
+$$('#authorGrid [data-author]').forEach(b=>b.onclick=()=>{const i=+b.dataset.author;following.has(i)?following.delete(i):following.add(i);renderAuthors($('#authorSearch').value);
+toast(following.has(i)?('Following '+authors[i][0]+' ✍️'):('Unfollowed '+authors[i][0]))})}
+renderAuthors();$('#authorSearch').oninput=e=>renderAuthors(e.target.value);
+/* calendar */
+const calDays=[['Mon 8',['Morning Ledger plan','Reef follow-up']],['Tue 9',['Council vote live','Podcast record']],
+['Wed 10',['Lighthouse photo edit']],['Thu 11',['Culture Club draft','Market Open special']],
+['Fri 12',['Embargo lifts 09:00','Weekend long read']],['Sat 13',['Matchday live blog']],
+['Sun 14',['Long Read publish']]];
+let planned=11;
+function renderCal(){$('#calGrid').innerHTML=calDays.map((d,i)=>`<div class="day ${i===4?'today':''}"><b>${d[0]}${i===4?' · today':''}</b>${d[1].map(e=>`<span class="ev">${e}</span>`).join('')}</div>`).join('');
+$('#calPlanned').textContent=planned}
+renderCal();
+$('#calAdd').onclick=()=>{calDays[4][1].push('New story pitch');planned++;renderCal();toast('Story planned for today 🗓️')};
+/* editor */
+function editorStats(){const body=$('#edBody').value.trim(),words=body?body.split(/\s+/).length:0;
+$('#edWords').textContent=words;$('#edWordsBar').style.width=Math.min(100,words/6)+'%';
+const sentences=Math.max(1,(body.match(/[.!?]/g)||[]).length),avg=words/sentences;
+const read=Math.max(20,Math.min(98,Math.round(105-avg*2.2)));$('#edRead').textContent=read+'/100';$('#edReadBar').style.width=read+'%';
+const h=$('#edHeadline').value.length,seo=h>=35&&h<=70?92:h<35?58:64;$('#edSeo').textContent=seo+'/100';$('#edSeoBar').style.width=seo+'%';
+$('#editorState').textContent='Draft · autosaved '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+$('#edBody').oninput=editorStats;$('#edHeadline').oninput=editorStats;editorStats();
+$('#edPreview').onclick=()=>{const box=$('#edPreviewBox');box.style.display=box.style.display==='none'?'block':'none';
+$('#edPrevH').textContent=$('#edHeadline').value;$('#edPrevB').textContent=$('#edBody').value.split('\n')[0]};
+$('#edSchedule').onclick=()=>{$('#editorState').textContent='Scheduled · tomorrow 06:00';toast('Story scheduled for 06:00 🗓️')};
+$('#edPublish').onclick=()=>{if(!$('#edHeadline').value.trim()||!$('#edBody').value.trim()){toast('Add a headline and story first 🖋️');return}
+$('#editorState').textContent='Published ✓';$('#editorState').className='tag2 teal';
+stories.unshift([$('#edSection').value,'t2',$('#edHeadline').value,$('#edBody').value.split('\n')[0].slice(0,110)+'…','You',Math.max(1,Math.round($('#edBody').value.split(/\s+/).length/200))]);
+renderFront();toast('🎉 Story published to the Front Page')};
+$$('#scr-editor .switch').forEach(s=>s.onclick=()=>{s.classList.toggle('on');toast(s.classList.contains('on')?'Enabled ✓':'Disabled')});
+/* fact check */
+const claims=[['“Turnout reached 68.4%, the highest since 1998.”','Mostly true','Official figures confirm 68.4%; 1998 reached 71.2%, so “highest in 25 years” is the accurate framing.','amber'],
+['“The promenade replaces four traffic lanes.”','True','Council plans show four lanes converted to gardens, cycle paths and market space.','teal'],
+['“The reef glow covers 40 km of coast.”','Unverified','Surveys confirm glow at three sites; the 40 km figure comes from a single unverified post.',''],
+['“The lighthouse lamp is fully automated.”','True','Solar-powered and remotely monitored since 2019 — the keeper’s role is now heritage and safety.','teal']];
+$('#fcGrid').innerHTML=claims.map((c,i)=>`<div class="card tilt"><span class="tag2 ${c[3]}">${c[1]}</span>
+<p class="verdict" style="margin:13px 0 9px;font-size:20px;line-height:1.3">${c[0]}</p><p class="sub">${c[2]}</p>
+<button class="btn sm ghost" data-fc="${i}" style="margin-top:14px">View sources</button></div>`).join('');
+$$('#fcGrid [data-fc]').forEach(b=>b.onclick=()=>toast('Sources: official records, council plans, Novara verification notes 🔎'));
+/* comments */
+let comments=[['Ruth K.','The line “the keeping is not” will stay with me all week. Beautiful piece.',214,'2h'],
+['Dev P.','Visited that lighthouse as a kid — Elias showed us the ledger. A living archive.',156,'3h'],
+['Marta V.','Automation debates usually miss the human infrastructure. This nails it.',98,'5h']];
+let cmtNewest=false;
+function renderComments(){const list=[...comments].sort((a,b)=>cmtNewest?0:b[2]-a[2]);
+$('#cmtList').innerHTML=list.map(c=>`<div class="row"><div class="ava" style="background:linear-gradient(135deg,var(--acc),var(--vio))">${c[0][0]}</div>
+<div class="grow"><b>${c[0]} <small>· ${c[3]} ago</small></b><small style="font-size:14px;color:var(--ink)">${c[1]}</small></div>
+<button class="chip" data-like="${comments.indexOf(c)}">♥ ${c[2]}</button></div>`).join('');
+$('#cmtBdg').textContent=comments.length;
+$$('#cmtList [data-like]').forEach(b=>b.onclick=()=>{comments[+b.dataset.like][2]++;renderComments()})}
+renderComments();
+$('#cmtSort').onclick=e=>{cmtNewest=!cmtNewest;e.currentTarget.textContent=cmtNewest?'⇅ Newest first':'⇅ Most liked';renderComments()};
+$('#cmtPost').onclick=()=>{const v=$('#cmtInput').value.trim();if(!v){toast('Write a comment first 💬');return}
+comments.unshift(['You',v.replace(/</g,'&lt;'),0,'now']);$('#cmtInput').value='';cmtNewest=true;$('#cmtSort').textContent='⇅ Newest first';renderComments();toast('Comment posted 💬')};
+/* paywall */
+let yearly=false;
+const plans=[['Reader',8,'Unlimited stories, ad-light reading, Morning Ledger.',false],
+['All-Access',14,'Everything, plus podcasts, archives, gift articles and offline app.',true],
+['Patron',25,'All-Access plus newsroom briefings and event invitations.',false]];
+function renderPlans(){$('#planGrid').innerHTML=plans.map((p,i)=>{const amt=yearly?Math.round(p[1]*12*.8):p[1];
+return `<div class="card plan ${p[3]?'pop':''} tilt" style="margin:0"><span class="tag2 ${p[3]?'':'vio'}">${p[0]}${p[3]?' · most popular':''}</span>
+<div class="amt">$${amt}<span style="font-size:15px;color:var(--mut);font-weight:700"> / ${yearly?'year':'month'}</span></div>
+<p class="sub">${p[2]}</p><button class="btn ${p[3]?'':'ghost'}" data-plan="${i}" style="width:100%;justify-content:center;margin-top:17px">Subscribe ${p[0]}</button></div>`}).join('');
+$$('#planGrid [data-plan]').forEach(b=>b.onclick=()=>toast('Welcome to Novara '+plans[+b.dataset.plan][0]+' 🎉 (demo checkout)'))}
+renderPlans();
+$('#billMonthly').onclick=()=>{yearly=false;$('#billMonthly').classList.add('on');$('#billYearly').classList.remove('on');renderPlans()};
+$('#billYearly').onclick=()=>{yearly=true;$('#billYearly').classList.add('on');$('#billMonthly').classList.remove('on');renderPlans();toast('Yearly billing — 20% saved 🎉')};
+/* analytics */
+let curRange=7;
+const anData={7:{v:'18.4M',u:'4.2M',m:'96M',r:'$486k',bars:[62,74,58,88,95,120,104],labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']},
+30:{v:'71.2M',u:'11.8M',m:'388M',r:'$1.92M',bars:[48,66,59,82,74,98,90],labels:['W1','W2','W3','W4','W5','W6','W7']},
+90:{v:'204M',u:'27.4M',m:'1.1B',r:'$5.61M',bars:[38,52,61,57,79,88,102],labels:['Jul','Aug','Sep','Oct','Nov','Dec','Jan']}};
+function drawChart(r){const d=anData[r];$('#anViews').textContent=d.v;$('#anUniq').textContent=d.u;$('#anMins').textContent=d.m;$('#anRev').textContent=d.r;
+const max=Math.max(...d.bars);$('#anChart').innerHTML=d.bars.map((b,i)=>`<div class="col"><div class="bar" data-h="${b/max*100}" title="${b}"></div><small>${d.labels[i]}</small></div>`).join('');
+requestAnimationFrame(()=>setTimeout(()=>$$('#anChart .bar').forEach(b=>b.style.height=b.dataset.h+'%'),40))}
+$$('#anChips .chip').forEach(c=>c.onclick=()=>{$$('#anChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');curRange=+c.dataset.r;drawChart(curRange)});
+$('#anSections').innerHTML=[['Politics',86],['Culture',72],['Sport',64],['Science',51],['Business',43]].map(s=>
+`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between" class="sub"><span>${s[0]}</span><b style="color:var(--ink)">${s[1]}%</b></div>
+<div class="bar-track" style="margin-top:6px"><div class="bar-fill" style="width:${s[1]}%"></div></div></div>`).join('');
+$('#anExport').onclick=()=>{const csv='section,share\nPolitics,86\nCulture,72\nSport,64\nScience,51\nBusiness,43';
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='novara-analytics.csv';a.click();toast('Analytics CSV downloaded ⬇')};
+drawChart(7);
+/* ads */
+let ads=[['Aurora Bank','Homepage takeover · ends Friday','$42k',true],['Terra Travel','Culture section sponsor','$31k',true],
+['Northwind Airlines','Podcast mid-roll','$27k',true],['City Bikes Co.','Matchday banner','$28k',false]];
+function renderAds(){$('#adList').innerHTML=ads.map((a,i)=>`<div class="row"><div class="ava" style="background:linear-gradient(135deg,var(--vio),var(--acc))">${a[0][0]}</div>
+<div class="grow"><b>${a[0]}</b><small>${a[1]} · ${a[2]}</small></div>
+<span class="tag2 ${a[3]?'teal':'amber'}">${a[3]?'Live':'Paused'}</span>
+<button class="switch ${a[3]?'on':''}" data-ad="${i}" aria-label="Toggle campaign"></button></div>`).join('');
+$('#adCount').textContent=ads.filter(a=>a[3]).length;
+$$('#adList [data-ad]').forEach(s=>s.onclick=()=>{const a=ads[+s.dataset.ad];a[3]=!a[3];renderAds();toast(a[0]+(a[3]?' campaign live 📣':' campaign paused'))})}
+renderAds();
+$('#adNew').onclick=()=>{ads.unshift(['New sponsor','Draft campaign · set budget','$0',false]);renderAds();toast('Draft campaign created 📣')};
+/* push */
+let pushAud='All readers';
+function pushSync(){$('#pushPrevT').textContent=$('#pushTitle').value||'Novara alert';$('#pushPrevB').textContent=$('#pushBody').value;
+$('#pushChars').textContent=$('#pushBody').value.length+' / 140'}
+$('#pushTitle').oninput=pushSync;$('#pushBody').oninput=pushSync;pushSync();
+$$('#pushAud .chip').forEach(c=>c.onclick=()=>{$$('#pushAud .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');pushAud=c.dataset.a;
+$('#pushEst').textContent='Estimated reach: '+(pushAud==='All readers'?'2.1M':pushAud==='Subscribers'?'312k':'486k')+' devices · quiet hours respected'});
+let pushHist=[['Election desk: counting begins','2.0M sent · 41% opened'],['Morning Ledger is ready','412k sent · 63% opened']];
+function renderPushHist(){$('#pushHistory').innerHTML=pushHist.map(p=>`<div class="row"><div class="grow"><b>${p[0]}</b><small>${p[1]}</small></div></div>`).join('')}
+renderPushHist();
+$('#pushSend').onclick=()=>{if(!$('#pushTitle').value.trim()){toast('Add an alert headline first 🔔');return}
+pushHist.unshift([$('#pushTitle').value,'Just sent to '+pushAud.toLowerCase()]);renderPushHist();toast('🔔 Push sent to '+pushAud)};
+/* archive */
+const archive=stories.map((s,i)=>({...s,i})).concat([
+{0:'Science',1:'t4',2:'The glacier that sings at dawn',3:'Acoustic sensors hear a mountain breathe.',4:'Priya Nair',5:7,i:6},
+{0:'Sport',1:'t2',2:'Marathon of the midnight sun',3:'Running 42 km where the sun never sets.',4:'Tom Okafor',5:5,i:7}]);
+let arcF='All';
+function renderArchive(){const q=$('#arcSearch').value.toLowerCase();
+const list=archive.filter(s=>(arcF==='All'||s[0]===arcF)&&(s[2]+s[3]+s[4]+s[0]).toLowerCase().includes(q));
+$('#arcList').innerHTML=list.map(s=>`<div class="row"><div class="thumb ${s[1]}" style="width:74px;height:54px;flex:none;margin:0"></div>
+<div class="grow"><b style="font-family:var(--serif);font-size:16px">${s[2]}</b><small>${s[0]} · By ${s[4]} · ${s[5]} min read</small></div>
+<button class="icon-btn ${saved.has(s.i)?'on':''}" data-arc-save="${s.i}" title="Save">🔖</button>
+<button class="btn sm ghost" data-arc-read="${s.i}">Read</button></div>`).join('');
+$('#arcEmpty').style.display=list.length?'none':'block';$('#arcCount').textContent=list.length+' stories';
+$$('#arcList [data-arc-save]').forEach(b=>b.onclick=()=>{toggleSave(+b.dataset.arcSave,b)});
+$$('#arcList [data-arc-read]').forEach(b=>b.onclick=()=>{const s=archive.find(x=>x.i===+b.dataset.arcRead);$('#readerTitle').textContent=s[2];go('reader')})}
+renderArchive();$('#arcSearch').oninput=renderArchive;
+$$('#arcChips .chip').forEach(c=>c.onclick=()=>{$$('#arcChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');arcF=c.dataset.f;renderArchive()});
+/* settings */
+$$('.theme-chip').forEach(c=>c.onclick=()=>{$$('.theme-chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+document.body.classList.toggle('light',c.dataset.t==='light');toast(c.dataset.t==='light'?'Paper light theme ☀️':'Newsroom dark theme 🌙')});
+$$('.acc-chip').forEach(c=>c.onclick=()=>{$$('.acc-chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+const[a,b]=c.dataset.a.split('|');document.documentElement.style.setProperty('--acc',a);document.documentElement.style.setProperty('--acc2',b);toast('Accent updated 🎨')});
+$$('#fontChips .chip').forEach(c=>c.onclick=()=>{$$('#fontChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+$('#readerBody').style.fontSize=c.dataset.fs+'px';toast('Reader text size updated 📖')});
+const setRows=[['Breaking news alerts','Push for major stories only',true],['Morning Ledger email','Daily at 6 a.m.',true],
+['Podcast downloads','Auto-download new episodes on Wi-Fi',false],['Personalised front page','Order sections by your reading',true],
+['Comments notifications','When someone replies to you',false]];
+$('#setToggles').innerHTML=setRows.map((r,i)=>`<div class="row"><div class="grow"><b>${r[0]}</b><small>${r[1]}</small></div>
+<button class="switch ${r[2]?'on':''}" data-set="${i}" aria-label="Toggle ${r[0]}"></button></div>`).join('');
+$$('#setToggles [data-set]').forEach(s=>s.onclick=()=>{s.classList.toggle('on');const r=setRows[+s.dataset.set];toast(r[0]+(s.classList.contains('on')?' on ✓':' off'))});
+/* auth */
+$$('.auth-tab').forEach(c=>c.onclick=()=>{$$('.auth-tab').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+$('#authBtn').textContent=c.dataset.tab==='in'?'Sign in to Novara':'Create my Novara account'});
+$('#authPw').oninput=e=>{const v=e.target.value;let s=0;if(v.length>=8)s+=35;if(/[0-9]/.test(v))s+=25;if(/[^A-Za-z0-9]/.test(v))s+=25;if(/[A-Z]/.test(v))s+=15;
+$('#pwBar').style.width=Math.max(8,s)+'%';$('#pwNote').textContent=s<40?'Weak — add length, numbers and symbols.':s<75?'Good — a symbol makes it great.':'Strong password 🔐'};
+$('#authBtn').onclick=()=>toast('Welcome to Novara 🗞️ (demo auth)');
+$('#magicBtn').onclick=()=>{const v=$('#authEmail').value.trim();toast(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Magic link sent to '+v+' ✉️':'Enter your email first ✉️')};
+/* mobile */
+function renderSaved(){const list=[...saved].map(i=>stories[i]||archive.find(a=>a.i===i)).filter(Boolean);
+$('#pSavedList').innerHTML=list.length?list.map(s=>`<div class="pcard"><span class="tag2">${s[0]}</span><b style="display:block;margin:8px 0 3px;font-family:var(--serif)">${s[2]}</b><span class="sub">By ${s[4]} · ${s[5]} min</span></div>`).join('')
+:'<div class="pcard"><b>Nothing saved yet</b><br><span class="sub">Tap 🔖 on any story to read it later.</span></div>'}
+renderSaved();
+$('#pSaveBtn').onclick=e=>{toggleSave(5);e.currentTarget.textContent=saved.has(5)?'✓ Saved to reading list':'🔖 Save cover story'};
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+$$('.pscr').forEach(s=>s.classList.toggle('on',s.id===b.dataset.p))});
+const ph=$('#phoneTilt');
+if(!reduced&&ph){ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ph.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${(-y*10)}deg)`});
+ph.addEventListener('pointerleave',()=>ph.style.transform='')}
+</script>
+</body></html>

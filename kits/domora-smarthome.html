@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domora — Smart Home OS UI Kit</title>
+<meta name="description" content="Domora is a dream-standard smart home UI kit: 20 working screens, 3D home hero, rooms, lights, climate, security, cameras, energy, automations, scenes and a working mobile app.">
+<style>
+:root{--bg:#050f16;--bg2:#081a24;--panel:rgba(13,38,52,.72);--panel2:rgba(17,48,66,.9);--ink:#ecfdf5;--mut:#9fc6bd;--line:rgba(46,230,168,.22);--line2:rgba(148,233,255,.13);--acc:#2ee6a8;--acc2:#22d3ee;--amb:#fbbf24;--rose:#fb7185;--rad:20px;--shadow:0 26px 64px rgba(0,0,0,.5);--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+body.light{--bg:#eefaf4;--bg2:#dff5ea;--panel:rgba(255,255,255,.85);--panel2:rgba(255,255,255,.97);--ink:#06231c;--mut:#3d6b5f;--line:rgba(4,150,105,.3);--line2:rgba(4,120,110,.14);--shadow:0 24px 50px rgba(6,80,60,.16)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .4s,color .4s}
+::selection{background:var(--acc);color:#04241a}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit;color:var(--ink)}
+.aurora{position:fixed;inset:0;z-index:-3;background:radial-gradient(920px 540px at 8% -8%,rgba(46,230,168,.24),transparent 60%),radial-gradient(840px 560px at 92% 2%,rgba(34,211,238,.2),transparent 60%),radial-gradient(720px 720px at 55% 114%,rgba(251,191,36,.12),transparent 62%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg))}
+.grain{position:fixed;inset:0;z-index:-2;opacity:.5;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+header.top{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line2)}
+.top-in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:24px;padding:14px 22px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:23px;letter-spacing:-.5px}.logo em{font-style:normal;color:var(--acc)}
+.logo-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#059669,#22d3ee);display:grid;place-items:center;color:#fff;box-shadow:0 12px 28px rgba(46,230,168,.38);transform:rotate(-5deg);font-size:19px}
+nav.main{display:flex;gap:21px;margin-left:auto;font-size:14.5px;color:var(--mut);font-weight:600}nav.main a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14.5px;background:linear-gradient(135deg,#059669,var(--acc2));color:#fff;box-shadow:0 14px 30px rgba(46,230,168,.35);transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn small{opacity:.75;text-decoration:line-through;font-weight:600}
+.hero{max-width:1240px;margin:auto;padding:64px 22px 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+h1{font-size:clamp(44px,6.2vw,78px);line-height:.98;letter-spacing:-2.5px;font-weight:900;margin:20px 0 18px}
+h1 .grad{background:linear-gradient(92deg,var(--acc),var(--acc2) 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:18px;line-height:1.65;color:var(--mut);max-width:540px}
+.hero-cta{display:flex;gap:14px;margin:28px 0 34px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;flex-wrap:wrap}.stat b{font-size:30px;letter-spacing:-1px;display:block}.stat span{font-size:13px;color:var(--mut);font-weight:600}
+.stage{perspective:1200px;position:relative;min-height:560px}
+.stage-in{position:relative;height:560px;transform-style:preserve-3d;transition:transform .35s ease-out}
+.house{position:absolute;left:50%;top:46%;width:340px;height:300px;transform:translate(-50%,-50%) translateZ(40px);transform-style:preserve-3d}
+.roof{position:absolute;left:50%;top:-6px;width:300px;height:120px;transform:translateX(-50%);background:linear-gradient(135deg,#0e3a4d,#0a5c46);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:8px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.roof:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,230,168,.35),transparent 60%)}
+.walls{position:absolute;left:50%;top:104px;width:272px;height:196px;transform:translateX(-50%);background:linear-gradient(160deg,rgba(17,60,80,.95),rgba(9,38,52,.97));border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.win{position:absolute;width:52px;height:64px;border-radius:9px;background:linear-gradient(180deg,#fde68a,#f59e0b);box-shadow:0 0 34px rgba(251,191,36,.75),inset 0 0 0 3px rgba(120,72,0,.35);transition:all .6s}
+.win:before,.win:after{content:"";position:absolute;background:rgba(120,72,0,.45)}.win:before{left:50%;top:0;width:3px;height:100%}.win:after{top:50%;left:0;height:3px;width:100%}
+.win.off{background:linear-gradient(180deg,#164e63,#0b2c3a);box-shadow:inset 0 0 0 3px rgba(148,233,255,.18)}
+.door{position:absolute;left:50%;bottom:0;width:56px;height:104px;transform:translateX(-50%);background:linear-gradient(180deg,#065f46,#04382a);border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0}
+.door i{position:absolute;right:9px;top:52px;width:9px;height:9px;border-radius:50%;background:var(--amb);box-shadow:0 0 12px var(--amb)}
+.ground{position:absolute;left:50%;bottom:-34px;width:430px;height:90px;transform:translateX(-50%) rotateX(62deg);background:radial-gradient(ellipse at center,rgba(46,230,168,.34),transparent 68%);border-radius:50%}
+.float{position:absolute;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);backdrop-filter:blur(14px);animation:bob 5.5s ease-in-out infinite;z-index:3}
+.float b{font-size:15px;display:block}.float span{font-size:12.5px;color:var(--mut)}
+.f-thermo{left:-6px;top:34px;transform:translateZ(110px)}.f-light{right:-4px;top:96px;transform:translateZ(130px);animation-delay:-1.6s}
+.f-sec{left:2px;bottom:66px;transform:translateZ(90px);animation-delay:-3s}.f-energy{right:8px;bottom:16px;transform:translateZ(120px);animation-delay:-.8s}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-13px}}
+.ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;background:conic-gradient(var(--acc) calc(var(--p,72)*1%),rgba(148,233,255,.15) 0);position:relative}
+.ring:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--panel2)}.ring b{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.pill.amber{background:color-mix(in srgb,var(--amb) 18%,transparent);color:var(--amb)}.pill.rose{background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--rose)}
+.block{max-width:1240px;margin:auto;padding:44px 22px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.4px;font-weight:900}h2 .grad{background:linear-gradient(92deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{color:var(--mut);max-width:520px;line-height:1.6}
+.shell{display:grid;grid-template-columns:228px 1fr;background:var(--panel);border:1px solid var(--line2);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.side{border-right:1px solid var(--line2);padding:20px 14px;display:flex;flex-direction:column;gap:3px;max-height:920px;overflow:auto}
+.side h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:14px 10px 6px}
+.snav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:var(--mut);font-weight:700;font-size:14px;padding:9px 11px;border-radius:12px;transition:all .2s}
+.snav:hover{color:var(--ink);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.snav.on{color:#04241a;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 22px rgba(46,230,168,.3)}
+.snav .bdg{margin-left:auto;font-size:11px;background:var(--rose);color:#fff;border-radius:999px;padding:1px 7px}
+.main-pane{padding:26px;min-height:640px}
+.screen{display:none;animation:scrIn .45s cubic-bezier(.2,.9,.25,1)}
+.screen.on{display:block}
+@keyframes scrIn{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+.scr-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.scr-head h3{font-size:26px;letter-spacing:-.8px}.scr-head p{color:var(--mut);font-size:14px;margin-top:3px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel2);border:1px solid var(--line2);border-radius:var(--rad);padding:20px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.card.tilt{transform-style:preserve-3d;will-change:transform}
+.card.tilt:after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(46,230,168,.14),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card.tilt:hover:after{opacity:1}.card:hover{border-color:var(--line)}
+.card h5{font-size:15px;margin-bottom:4px}.card .sub{font-size:13px;color:var(--mut);line-height:1.55}
+.big{font-size:36px;font-weight:900;letter-spacing:-1.2px}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 26%,transparent),color-mix(in srgb,var(--acc2) 26%,transparent));border:1px solid var(--line);margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px}.sp{flex:1}
+.tgl{width:50px;height:28px;border-radius:999px;border:1px solid var(--line);background:rgba(148,233,255,.12);position:relative;transition:all .25s;flex:none}
+.tgl:after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#cbd5e1;transition:all .25s}
+.tgl.on{background:linear-gradient(135deg,#059669,var(--acc2));border-color:transparent}.tgl.on:after{left:24px;background:#fff;box-shadow:0 0 14px rgba(46,230,168,.8)}
+input[type=range]{-webkit-appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--amb),var(--acc));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
+.chip{border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:700;font-size:13px;padding:8px 15px;border-radius:999px;transition:all .2s}
+.chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04241a;border-color:transparent}
+.search{width:100%;background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:14.5px;outline:none}
+.search:focus{border-color:var(--acc)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:150px;padding-top:10px}
+.bar{flex:1;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--acc2),#059669);min-height:6px;transition:height .8s cubic-bezier(.2,.9,.25,1);position:relative}
+.bar.amber{background:linear-gradient(180deg,var(--amb),#d97706)}
+.bar:hover{filter:brightness(1.25)}
+.meter{height:10px;border-radius:99px;background:rgba(148,233,255,.13);overflow:hidden}.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#059669,var(--acc2));transition:width .8s}
+.list{display:flex;flex-direction:column;gap:11px}
+.li{display:flex;align-items:center;gap:13px;background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:14px 16px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;background:linear-gradient(135deg,#059669,var(--acc2))}
+.cam{height:170px;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(160deg,#0b3548,#06202e 60%,#04141d);border:1px solid var(--line2)}
+.cam:before{content:"";position:absolute;inset:0;background:radial-gradient(300px 150px at 70% 20%,rgba(251,191,36,.35),transparent 60%),radial-gradient(240px 160px at 18% 85%,rgba(46,230,168,.3),transparent 60%)}
+.cam .scan{position:absolute;left:0;right:0;height:44px;background:linear-gradient(180deg,transparent,rgba(46,230,168,.16),transparent);animation:scan 3.4s ease-in-out infinite}
+@keyframes scan{0%,100%{top:-10%}50%{top:88%}}
+.cam .tag{position:absolute;top:11px;left:12px;font-size:11.5px;font-weight:800;letter-spacing:.08em;background:rgba(0,0,0,.45);color:#a7f3d0;padding:4px 10px;border-radius:999px}
+.cam .rec{position:absolute;top:11px;right:12px;font-size:11.5px;font-weight:800;color:#fda4af}.cam .rec:before{content:"● ";animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.15}}
+.cam .ts{position:absolute;bottom:11px;right:12px;font-size:11.5px;color:#bae6fd;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.4);padding:3px 9px;border-radius:8px}
+.dial{width:210px;height:210px;border-radius:50%;margin:auto;display:grid;place-items:center;position:relative;background:conic-gradient(from 210deg,var(--acc2),var(--acc) var(--dp,55%),rgba(148,233,255,.13) var(--dp,55%));transition:background .4s}
+.dial:after{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2)}
+.dial .din{position:relative;z-index:1;text-align:center}.dial .din b{font-size:52px;letter-spacing:-2px}
+.stepper{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:22px;font-weight:900;transition:all .2s}
+.stepper button:hover{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04241a;transform:scale(1.08)}
+.scene{cursor:pointer;text-align:left;color:var(--ink);width:100%}
+.scene .glow{height:86px;border-radius:14px;margin-bottom:14px;position:relative;overflow:hidden}
+.scene .glow:after{content:"";position:absolute;inset:0;background:radial-gradient(220px 90px at 50% 110%,rgba(255,255,255,.5),transparent 65%)}
+.scene.active{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 45%,transparent),var(--shadow)}
+.phone{width:290px;margin:auto;background:#0a0f14;border-radius:44px;padding:13px;box-shadow:var(--shadow),0 0 0 2px rgba(148,233,255,.2);transform-style:preserve-3d}
+.phone-scr{background:linear-gradient(180deg,var(--bg2),var(--bg));border-radius:34px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.phone-body{padding:20px 18px;flex:1}
+.ptabs{display:flex;border-top:1px solid var(--line2);background:var(--panel2)}
+.ptabs button{flex:1;background:none;border:0;padding:12px 4px;font-size:11px;font-weight:800;color:var(--mut)}
+.ptabs button.on{color:var(--acc)}
+.pscr{display:none;animation:scrIn .4s}.pscr.on{display:block}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);background:var(--panel2);border:1px solid var(--acc);color:var(--ink);font-weight:700;font-size:14.5px;padding:14px 22px;border-radius:999px;box-shadow:var(--shadow);z-index:99;transition:transform .45s cubic-bezier(.2,.9,.25,1.2);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+.lic{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.price-card{background:var(--panel);border:1px solid var(--line2);border-radius:24px;padding:30px;backdrop-filter:blur(12px)}
+.price-card.hot{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 40%,transparent),var(--shadow)}
+.price-card ul{list-style:none;margin:18px 0 24px;display:flex;flex-direction:column;gap:11px;color:var(--mut);font-size:14.5px}
+.price-card li:before{content:"✓ ";color:var(--acc);font-weight:900}
+footer{border-top:1px solid var(--line2);padding:38px 22px;text-align:center;color:var(--mut);font-size:14px}
+select.search{appearance:none}
+.kbd{font-variant-numeric:tabular-nums}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.shell{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;max-height:none;border-right:0;border-bottom:1px solid var(--line2)}.side h4{width:100%}.snav{width:auto}.g3,.g4{grid-template-columns:repeat(2,1fr)}.lic{grid-template-columns:1fr}nav.main{display:none}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.main-pane{padding:18px}.stage,.stage-in{min-height:500px;height:500px}.house{transform:translate(-50%,-50%) scale(.82)}.float{padding:10px 12px}.stats{gap:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head>
+<body>
+<div class="aurora"></div><div class="grain"></div>
+<header class="top"><div class="top-in">
+<a class="logo" href="/"><span class="logo-mark">⌂</span>Dom<em>ora</em></a>
+<nav class="main"><a href="#app">Live screens</a><a href="#app">Automations</a><a href="#licence">Licence</a></nav>
+<a class="btn" href="/" style="margin-left:auto">Get this kit · $70 <small>$87</small></a>
+</div></header>
+
+<section class="hero">
+<div>
+<span class="eyebrow">✦ Smart Home UI Kit · 20 screens</span>
+<h1>Your home,<br><span class="grad">alive with light.</span></h1>
+<p class="lede">Domora is a hybrid dashboard + app + website kit for smart-home products — rooms that glow, a thermostat you can turn, cameras that watch, energy you can see, and automations that run the house while you sleep.</p>
+<div class="hero-cta">
+<a class="btn" href="#app">Explore the live kit ↓</a>
+<a class="btn ghost" href="#licence">Launch Offer −20% · $70</a>
+</div>
+<div class="stats">
+<div class="stat"><b><span class="count" data-to="20">0</span></b><span>working screens</span></div>
+<div class="stat"><b><span class="count" data-to="48">0</span></b><span>devices in demo home</span></div>
+<div class="stat"><b><span class="count" data-to="132">0</span>+</b><span>components</span></div>
+</div>
+</div>
+<div class="stage" id="stage"><div class="stage-in" id="stageIn">
+<div class="house">
+<div class="roof"></div>
+<div class="walls">
+<div class="win" id="win1" style="left:26px;top:26px"></div>
+<div class="win" id="win2" style="right:26px;top:26px"></div>
+<div class="win" id="win3" style="left:26px;bottom:26px"></div>
+<div class="win off" id="win4" style="right:26px;bottom:26px"></div>
+<div class="door"><i></i></div>
+</div>
+<div class="ground"></div>
+</div>
+<div class="float f-thermo"><div class="row"><div class="ring" style="--p:64"><b>22°</b></div><div><b>Climate</b><span>Heating · eco mode</span></div></div></div>
+<div class="float f-light"><b>💡 Living room</b><span id="heroLight">Warm · 80% brightness</span><div style="margin-top:8px"><span class="pill amber">Scene · Evening</span></div></div>
+<div class="float f-sec"><b>🛡 Security armed</b><span>4 cameras · all doors locked</span><div style="margin-top:8px"><span class="pill">Away mode</span></div></div>
+<div class="float f-energy"><b>⚡ Solar today</b><span class="kbd">18.4 kWh generated · 62% self-used</span><div class="meter" style="margin-top:9px;width:190px"><i style="width:62%"></i></div></div>
+</div></div>
+</section>
+
+<section class="block reveal" id="app">
+<div class="sec-head"><div><h2>One home. <span class="grad">Twenty screens.</span></h2></div>
+<p>Every screen below is live — flip switches, turn the thermostat, apply scenes, build automations. This is the actual kit, not a picture of it.</p></div>
+<div class="shell">
+<aside class="side" id="sideNav">
+<h4>Home</h4>
+<button class="snav on" data-scr="overview">⌂ Overview</button>
+<button class="snav" data-scr="rooms">▦ Rooms</button>
+<button class="snav" data-scr="lights">💡 Lights</button>
+<button class="snav" data-scr="climate">🌡 Climate</button>
+<h4>Protect</h4>
+<button class="snav" data-scr="security">🛡 Security</button>
+<button class="snav" data-scr="cameras">📷 Cameras</button>
+<button class="snav" data-scr="alerts">🔔 Alerts <span class="bdg" id="alertBdg">3</span></button>
+<h4>Run</h4>
+<button class="snav" data-scr="energy">⚡ Energy</button>
+<button class="snav" data-scr="devices">🔌 Devices</button>
+<button class="snav" data-scr="automations">✦ Automations</button>
+<button class="snav" data-scr="scenes">🎬 Scenes</button>
+<button class="snav" data-scr="schedules">🗓 Schedules</button>
+<h4>Live</h4>
+<button class="snav" data-scr="media">🎵 Media</button>
+<button class="snav" data-scr="outdoor">🌿 Outdoor</button>
+<button class="snav" data-scr="family">👨‍👩‍👧 Family &amp; access</button>
+<button class="snav" data-scr="insights">📊 Insights</button>
+<h4>System</h4>
+<button class="snav" data-scr="hub">＋ Add device</button>
+<button class="snav" data-scr="settings">⚙ Settings</button>
+<button class="snav" data-scr="auth">🔐 Auth</button>
+<button class="snav" data-scr="mobile">📱 Mobile app</button>
+</aside>
+<div class="main-pane">
+
+<!-- 1 OVERVIEW -->
+<div class="screen on" id="scr-overview">
+<div class="scr-head"><div><h3>Good evening, home 🏡</h3><p id="ovSub">12 lights on · 22° inside · security armed away</p></div><span class="pill">● Hub online</span></div>
+<div class="grid g4" style="margin-bottom:16px">
+<div class="card tilt"><div class="ico">💡</div><div class="big" id="ovLights">12</div><p class="sub">lights on of 26</p></div>
+<div class="card tilt"><div class="ico">🌡</div><div class="big" id="ovTemp">22°</div><p class="sub">inside · 14° outside</p></div>
+<div class="card tilt"><div class="ico">⚡</div><div class="big">1.8<span style="font-size:18px"> kW</span></div><p class="sub">using now · solar covering 74%</p></div>
+<div class="card tilt"><div class="ico">🛡</div><div class="big" id="ovSec">Armed</div><p class="sub">doors locked · 4 cameras live</p></div>
+</div>
+<div class="grid g2">
+<div class="card"><h5>Quick scenes</h5><p class="sub" style="margin-bottom:14px">One tap reshapes the whole house — try it, the hero house reacts too.</p>
+<div class="row" style="flex-wrap:wrap;gap:9px">
+<button class="chip scene-chip" data-scene="Morning">🌅 Morning</button>
+<button class="chip scene-chip on" data-scene="Evening">🌇 Evening</button>
+<button class="chip scene-chip" data-scene="Movie">🎬 Movie</button>
+<button class="chip scene-chip" data-scene="Away">🧳 Away</button>
+<button class="chip scene-chip" data-scene="Night">🌙 Night</button>
+</div>
+<div class="meter" style="margin-top:18px"><i id="sceneMeter" style="width:66%"></i></div>
+<p class="sub" id="sceneNote" style="margin-top:9px">Evening · warm lights at 80%, blinds half, 22°</p></div>
+<div class="card"><h5>Energy today</h5><p class="sub">Solar generation vs home use, by hour</p>
+<div class="bars" id="ovBars"></div>
+<div class="row" style="margin-top:10px"><span class="pill">☀ Solar 18.4 kWh</span><span class="pill amber">⌂ Used 14.1 kWh</span><span class="sp"></span><span class="sub">Saved ≈ $3.90</span></div></div>
+</div>
+<div class="grid g3" style="margin-top:16px" id="ovRooms"></div>
+</div>
+
+<!-- 2 ROOMS -->
+<div class="screen" id="scr-rooms">
+<div class="scr-head"><div><h3>Rooms</h3><p>Tap a room card to open its controls in Lights &amp; Climate.</p></div>
+<button class="btn ghost" onclick="toast('All rooms set to Evening scene 🌇')">Apply Evening to all</button></div>
+<div class="grid g3" id="roomGrid"></div>
+</div>
+
+<!-- 3 LIGHTS -->
+<div class="screen" id="scr-lights">
+<div class="scr-head"><div><h3>Lights</h3><p>Brightness sliders drive a real glow — and the hero windows.</p></div>
+<div class="row"><button class="chip" onclick="allLights(true)">All on</button><button class="chip" onclick="allLights(false)">All off</button></div></div>
+<div class="grid g2" id="lightGrid"></div>
+</div>
+
+<!-- 4 CLIMATE -->
+<div class="screen" id="scr-climate">
+<div class="scr-head"><div><h3>Climate</h3><p>Turn the dial with the steppers — every zone follows the house target.</p></div><span class="pill" id="climMode">Heating · Eco</span></div>
+<div class="grid g2">
+<div class="card" style="text-align:center">
+<div class="dial" id="dial"><div class="din"><b id="dialTemp">22°</b><p class="sub">target · now 21.4°</p></div></div>
+<div class="stepper"><button onclick="setTemp(-1)" aria-label="Cooler">−</button><button onclick="setTemp(1)" aria-label="Warmer">＋</button></div>
+<div class="row" style="justify-content:center;margin-top:18px;flex-wrap:wrap">
+<button class="chip clim-chip" data-m="Cooling">❄ Cool</button>
+<button class="chip clim-chip on" data-m="Heating · Eco">🔥 Heat</button>
+<button class="chip clim-chip" data-m="Fan only">🌀 Fan</button>
+<button class="chip clim-chip" data-m="Off">⏻ Off</button>
+</div></div>
+<div>
+<div class="list" id="zoneList"></div>
+<div class="card" style="margin-top:16px"><h5>Air quality</h5><p class="sub" style="margin-bottom:12px">CO₂ 612 ppm · Humidity 46% · PM2.5 low</p>
+<div class="meter"><i style="width:82%"></i></div><p class="sub" style="margin-top:9px">Fresh-air vent opens automatically above 900 ppm.</p></div>
+</div>
+</div>
+</div>
+
+<!-- 5 SECURITY -->
+<div class="screen" id="scr-security">
+<div class="scr-head"><div><h3>Security</h3><p>Arm modes, locks and sensors — state stays in sync with Overview.</p></div>
+<div class="row"><button class="chip arm-chip" data-arm="Disarmed">Disarm</button><button class="chip arm-chip" data-arm="Armed · Home">Arm home</button><button class="chip arm-chip on" data-arm="Armed">Arm away</button></div></div>
+<div class="grid g3" id="lockGrid"></div>
+<div class="card" style="margin-top:16px"><h5>Sensor timeline</h5><div class="list" style="margin-top:14px">
+<div class="li"><span class="av">🚪</span><div><b>Front door locked</b><p class="sub">Auto-lock · 2 min ago</p></div><span class="sp"></span><span class="pill">OK</span></div>
+<div class="li"><span class="av">👣</span><div><b>Motion · Hallway</b><p class="sub">Pet-immune sensor · 18 min ago</p></div><span class="sp"></span><span class="pill amber">Noted</span></div>
+<div class="li"><span class="av">🪟</span><div><b>Kitchen window closed</b><p class="sub">Contact sensor · 41 min ago</p></div><span class="sp"></span><span class="pill">OK</span></div>
+</div></div>
+</div>
+
+<!-- 6 CAMERAS -->
+<div class="screen" id="scr-cameras">
+<div class="scr-head"><div><h3>Cameras</h3><p>Live-view tiles with scan sweep, recording state and running timestamps.</p></div>
+<button class="chip" id="snapBtn">📸 Snapshot all</button></div>
+<div class="grid g2" id="camGrid"></div>
+</div>
+
+<!-- 7 ENERGY -->
+<div class="screen" id="scr-energy">
+<div class="scr-head"><div><h3>Energy</h3><p>Solar, battery and grid — switch the range and watch the chart redraw.</p></div>
+<div class="row"><button class="chip en-chip on" data-r="day">Today</button><button class="chip en-chip" data-r="week">Week</button><button class="chip en-chip" data-r="month">Month</button></div></div>
+<div class="grid g4" style="margin-bottom:16px">
+<div class="card tilt"><div class="ico">☀</div><div class="big" id="enSolar">18.4</div><p class="sub">kWh solar generated</p></div>
+<div class="card tilt"><div class="ico">🔋</div><div class="big">86%</div><p class="sub">battery · 8.6 / 10 kWh</p></div>
+<div class="card tilt"><div class="ico">⌂</div><div class="big" id="enUsed">14.1</div><p class="sub">kWh home consumed</p></div>
+<div class="card tilt"><div class="ico">💸</div><div class="big" id="enSaved">$3.90</div><p class="sub">estimated saved</p></div>
+</div>
+<div class="card"><h5 id="enTitle">Generation by hour</h5><div class="bars" id="enBars" style="height:190px"></div>
+<div class="row" style="margin-top:12px"><span class="pill">Self-sufficiency 74%</span><span class="pill amber">Grid import 3.7 kWh</span><span class="sp"></span><button class="chip" onclick="toast('Energy report exported as CSV 📄')">Export CSV</button></div></div>
+</div>
+
+<!-- 8 DEVICES -->
+<div class="screen" id="scr-devices">
+<div class="scr-head"><div><h3>Devices</h3><p id="devCount">48 devices · 44 online</p></div>
+<button class="btn ghost" onclick="go('hub')">＋ Pair new</button></div>
+<input class="search" id="devSearch" placeholder="Search devices — try “lamp”, “lock”, “sensor”…" style="margin-bottom:14px">
+<div class="row" style="flex-wrap:wrap;margin-bottom:16px" id="devFilters">
+<button class="chip on" data-f="All">All</button><button class="chip" data-f="Light">Lights</button><button class="chip" data-f="Climate">Climate</button><button class="chip" data-f="Security">Security</button><button class="chip" data-f="Sensor">Sensors</button><button class="chip" data-f="Media">Media</button>
+</div>
+<div class="list" id="devList"></div>
+<p class="sub" id="devEmpty" style="display:none;text-align:center;padding:26px">No devices match — clear the search to see the whole house.</p>
+</div>
+
+<!-- 9 AUTOMATIONS -->
+<div class="screen" id="scr-automations">
+<div class="scr-head"><div><h3>Automations</h3><p>Build a rule: when this happens, the house does that.</p></div><span class="pill" id="autoCount">4 active</span></div>
+<div class="card" style="margin-bottom:16px"><h5>New automation</h5>
+<div class="grid g3" style="margin-top:14px">
+<select class="search" id="autoWhen"><option>When I arrive home</option><option>When the sun sets</option><option>When motion is detected at night</option><option>When CO₂ rises above 900 ppm</option><option>When the last person leaves</option></select>
+<select class="search" id="autoThen"><option>turn on Evening scene</option><option>lock all doors &amp; arm away</option><option>open the fresh-air vent</option><option>dim hallway to 20%</option><option>start the robot vacuum</option></select>
+<button class="btn" id="autoAdd" style="justify-content:center">Create automation ✦</button>
+</div></div>
+<div class="list" id="autoList"></div>
+</div>
+
+<!-- 10 SCENES -->
+<div class="screen" id="scr-scenes">
+<div class="scr-head"><div><h3>Scenes</h3><p>Applying a scene really changes lights, temperature and the hero house.</p></div></div>
+<div class="grid g3" id="sceneGrid"></div>
+</div>
+
+<!-- 11 SCHEDULES -->
+<div class="screen" id="scr-schedules">
+<div class="scr-head"><div><h3>Schedules</h3><p>The house on a timetable — toggle any routine.</p></div>
+<button class="btn ghost" onclick="toast('Schedule editor is part of the kit ✦')">＋ New schedule</button></div>
+<div class="list" id="schedList"></div>
+</div>
+
+<!-- 12 MEDIA -->
+<div class="screen" id="scr-media">
+<div class="scr-head"><div><h3>Media</h3><p>Whole-home audio and the living-room screen.</p></div><span class="pill">3 zones playing</span></div>
+<div class="grid g2">
+<div class="card" style="text-align:center">
+<div class="glow" style="height:150px;border-radius:16px;background:linear-gradient(135deg,#065f46,#22d3ee 60%,#fbbf24);display:grid;place-items:center;font-size:56px;margin-bottom:16px">🎵</div>
+<h5 id="trackName">Golden Hour — Lo-Fi House Mix</h5><p class="sub" id="trackSub">Living room + Kitchen · synced</p>
+<div class="meter" style="margin:16px 0 8px"><i id="trackBar" style="width:34%"></i></div>
+<p class="sub kbd"><span id="trackTime">1:12</span> / 3:30</p>
+<div class="row" style="justify-content:center;margin-top:14px">
+<button class="chip" onclick="skipTrack(-1)">⏮</button>
+<button class="btn" id="playBtn" style="min-width:118px;justify-content:center">⏸ Pause</button>
+<button class="chip" onclick="skipTrack(1)">⏭</button>
+</div></div>
+<div class="list" id="zoneAudio"></div>
+</div>
+</div>
+
+<!-- 13 OUTDOOR -->
+<div class="screen" id="scr-outdoor">
+<div class="scr-head"><div><h3>Outdoor &amp; garden</h3><p>Irrigation, porch and pool — weather-aware.</p></div><span class="pill amber">🌦 Rain expected 9 PM</span></div>
+<div class="grid g3">
+<div class="card tilt"><div class="ico">💧</div><h5>Garden irrigation</h5><p class="sub" id="irrSub">Zone A · soil moisture 38% · next run 6:00 AM</p>
+<div class="meter" style="margin:14px 0"><i id="irrBar" style="width:38%"></i></div>
+<button class="btn" id="irrBtn" style="width:100%;justify-content:center">Water now · 10 min</button></div>
+<div class="card tilt"><div class="ico">🏮</div><h5>Porch &amp; path lights</h5><p class="sub">Sunset → 11 PM, motion boost to 100%</p>
+<div class="row" style="margin-top:16px"><span class="sub">Enabled</span><span class="sp"></span><button class="tgl on" data-toast="Porch lights"></button></div>
+<div class="row" style="margin-top:12px"><span class="sub">Motion boost</span><span class="sp"></span><button class="tgl on" data-toast="Motion boost"></button></div></div>
+<div class="card tilt"><div class="ico">🏊</div><h5>Pool</h5><p class="sub">Water 27° · pump eco 6 h/day · cover closed</p>
+<div class="row" style="margin-top:16px"><span class="sub">Pump</span><span class="sp"></span><button class="tgl" data-toast="Pool pump"></button></div>
+<div class="row" style="margin-top:12px"><span class="sub">Heater</span><span class="sp"></span><button class="tgl on" data-toast="Pool heater"></button></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h5>Weather guard</h5><p class="sub" style="margin:6px 0 12px">Rain at 9 PM — tonight's irrigation is already skipped, awning will retract at 25 km/h wind.</p>
+<div class="meter"><i style="width:70%"></i></div></div>
+</div>
+
+<!-- 14 FAMILY -->
+<div class="screen" id="scr-family">
+<div class="scr-head"><div><h3>Family &amp; access</h3><p>Who can open the door — and a guest code in one tap.</p></div>
+<button class="btn" id="guestBtn">Generate guest code</button></div>
+<div class="grid g2">
+<div class="list" id="memberList"></div>
+<div>
+<div class="card" style="text-align:center"><h5>Guest access code</h5>
+<div class="big kbd" id="guestCode" style="letter-spacing:8px;margin:14px 0">— — — —</div>
+<p class="sub" id="guestNote">Valid for the front door, expires in 24 hours. Share it however you like.</p>
+<button class="chip" style="margin-top:14px" onclick="toast('Code copied to clipboard 📋')">Copy code</button></div>
+<div class="card" style="margin-top:16px"><h5>Presence</h5><p class="sub" style="margin-top:6px">2 people home · geofence radius 200 m · Away scene arms when the last phone leaves.</p>
+<div class="row" style="margin-top:14px"><span class="pill">📍 Home</span><span class="pill amber">🧳 1 away</span></div></div>
+</div>
+</div>
+</div>
+
+<!-- 15 ALERTS -->
+<div class="screen" id="scr-alerts">
+<div class="scr-head"><div><h3>Alerts</h3><p id="alertSub">3 unread</p></div>
+<button class="chip" id="alertAll">Mark all read</button></div>
+<div class="list" id="alertList"></div>
+</div>
+
+<!-- 16 INSIGHTS -->
+<div class="screen" id="scr-insights">
+<div class="scr-head"><div><h3>Insights</h3><p>What the house learned this week.</p></div><span class="pill">Home score 92 / 100</span></div>
+<div class="grid g3" style="margin-bottom:16px">
+<div class="card tilt"><div class="ico">⚡</div><div class="big">−18%</div><p class="sub">energy vs last week — eco climate did most of it</p></div>
+<div class="card tilt"><div class="ico">🌙</div><div class="big">7h 42m</div><p class="sub">average sleep, bedroom at 19° all night</p></div>
+<div class="card tilt"><div class="ico">💧</div><div class="big">−240 L</div><p class="sub">water saved by rain-aware irrigation</p></div>
+</div>
+<div class="card"><h5>Comfort vs energy, by day</h5><div class="bars" id="insBars"></div>
+<p class="sub" style="margin-top:10px">Domora suggests: pre-cool at 4 PM on solar surplus to cut evening grid use by ~12%.</p>
+<button class="btn" style="margin-top:14px" onclick="toast('Suggestion added as an automation ✦')">Accept suggestion</button></div>
+</div>
+
+<!-- 17 HUB / ADD DEVICE -->
+<div class="screen" id="scr-hub">
+<div class="scr-head"><div><h3>Add a device</h3><p>Pairing flow — pick a protocol and watch it join the house.</p></div><span class="pill">Hub v4 · Matter + Zigbee</span></div>
+<div class="grid g3" id="protoGrid">
+<button class="card tilt proto" data-p="Matter"><div class="ico">⬡</div><h5>Matter</h5><p class="sub">Scan the QR code on the device</p></button>
+<button class="card tilt proto" data-p="Zigbee"><div class="ico">🕸</div><h5>Zigbee</h5><p class="sub">Hold the device button for 5 seconds</p></button>
+<button class="card tilt proto" data-p="Wi-Fi"><div class="ico">📶</div><h5>Wi-Fi</h5><p class="sub">Join the device hotspot to begin</p></button>
+</div>
+<div class="card" style="margin-top:16px;text-align:center">
+<div class="big" id="pairIcon">⌂</div>
+<h5 id="pairTitle" style="margin-top:8px">Choose a protocol to start pairing</h5>
+<p class="sub" id="pairSub">New devices appear in Devices and Rooms automatically.</p>
+<div class="meter" style="margin:18px auto 0;max-width:420px"><i id="pairBar" style="width:0%"></i></div>
+</div>
+</div>
+
+<!-- 18 SETTINGS -->
+<div class="screen" id="scr-settings">
+<div class="scr-head"><div><h3>Settings</h3><p>Theme and accent re-skin the whole kit instantly.</p></div></div>
+<div class="grid g2">
+<div class="card"><h5>Appearance</h5><p class="sub" style="margin-bottom:14px">Dark is the signature look; light is fully supported.</p>
+<div class="row"><button class="chip theme-chip on" data-t="dark">🌙 Dark</button><button class="chip theme-chip" data-t="light">☀ Light</button></div>
+<h5 style="margin-top:22px">Accent</h5>
+<div class="row" style="margin-top:12px;flex-wrap:wrap">
+<button class="chip acc-chip on" data-a="#2ee6a8|#22d3ee">Mint</button>
+<button class="chip acc-chip" data-a="#fbbf24|#fb7185">Sunset</button>
+<button class="chip acc-chip" data-a="#a78bfa|#22d3ee">Violet</button>
+<button class="chip acc-chip" data-a="#38bdf8|#818cf8">Sky</button>
+<button class="chip acc-chip" data-a="#fb7185|#fbbf24">Rose</button>
+</div></div>
+<div class="list">
+<div class="li"><div><b>Adaptive lighting</b><p class="sub">Colour temperature follows the sun</p></div><span class="sp"></span><button class="tgl on" data-toast="Adaptive lighting"></button></div>
+<div class="li"><div><b>Presence automations</b><p class="sub">Arm Away when the last phone leaves</p></div><span class="sp"></span><button class="tgl on" data-toast="Presence automations"></button></div>
+<div class="li"><div><b>Energy saver</b><p class="sub">Shift flexible loads to solar surplus</p></div><span class="sp"></span><button class="tgl" data-toast="Energy saver"></button></div>
+<div class="li"><div><b>Local control only</b><p class="sub">Keep automations on the hub, no cloud</p></div><span class="sp"></span><button class="tgl" data-toast="Local control"></button></div>
+</div>
+</div>
+</div>
+
+<!-- 19 AUTH -->
+<div class="screen" id="scr-auth">
+<div class="scr-head"><div><h3>Welcome home</h3><p>Sign-in and create-account, with a live password strength meter.</p></div></div>
+<div class="card" style="max-width:480px;margin:auto">
+<div class="row" style="margin-bottom:18px">
+<button class="chip auth-tab on" data-tab="in" style="flex:1">Sign in</button>
+<button class="chip auth-tab" data-tab="up" style="flex:1">Create account</button>
+</div>
+<label class="sub">Email</label>
+<input class="search" style="margin:7px 0 14px" placeholder="you@home.com" type="email">
+<label class="sub">Password</label>
+<input class="search" id="pwInput" style="margin:7px 0 10px" placeholder="••••••••" type="password">
+<div class="meter"><i id="pwBar" style="width:8%"></i></div>
+<p class="sub" id="pwNote" style="margin:8px 0 16px">Use 8+ characters with numbers and symbols.</p>
+<button class="btn" id="authBtn" style="width:100%;justify-content:center">Sign in to Domora</button>
+<button class="chip" style="width:100%;margin-top:11px" onclick="toast('Magic link sent — check your inbox ✉')">Email me a magic link</button>
+</div>
+</div>
+
+<!-- 20 MOBILE -->
+<div class="screen" id="scr-mobile">
+<div class="scr-head"><div><h3>Mobile app</h3><p>The pocket remote — home, rooms, security and energy tabs, all working.</p></div></div>
+<div class="phone" id="phoneTilt"><div class="phone-scr">
+<div class="phone-body">
+<div class="pscr on" id="p-home">
+<p class="sub">Good evening</p><h3 style="font-size:24px;margin:4px 0 16px">Maple Street Home</h3>
+<div class="card" style="margin-bottom:12px"><div class="row"><div><b id="pScene">Evening scene</b><p class="sub" id="pSceneSub">Warm lights · 22°</p></div><span class="sp"></span><span class="pill">Active</span></div></div>
+<div class="grid g2" style="gap:11px">
+<div class="card"><div class="ico">💡</div><b id="pLights">12 on</b><p class="sub">Lights</p></div>
+<div class="card"><div class="ico">🌡</div><b id="pTemp">22°</b><p class="sub">Climate</p></div>
+<div class="card"><div class="ico">🛡</div><b>Armed</b><p class="sub">Security</p></div>
+<div class="card"><div class="ico">⚡</div><b>1.8 kW</b><p class="sub">Energy now</p></div>
+</div>
+<button class="btn" style="width:100%;justify-content:center;margin-top:14px" onclick="applyScene('Night')">🌙 Good night</button>
+</div>
+<div class="pscr" id="p-rooms">
+<h3 style="font-size:24px;margin-bottom:16px">Rooms</h3>
+<div class="list" id="pRoomList"></div>
+</div>
+<div class="pscr" id="p-sec">
+<h3 style="font-size:24px;margin-bottom:16px">Security</h3>
+<div class="cam" style="height:190px;margin-bottom:14px"><span class="tag">FRONT DOOR</span><span class="rec">REC</span><span class="ts cam-ts">--:--:--</span><div class="scan"></div></div>
+<div class="list">
+<div class="li"><b>Front door</b><span class="sp"></span><span class="pill">Locked</span></div>
+<div class="li"><b>Garage</b><span class="sp"></span><span class="pill">Closed</span></div>
+<div class="li"><b>Alarm</b><span class="sp"></span><span class="pill amber">Armed away</span></div>
+</div>
+</div>
+<div class="pscr" id="p-energy">
+<h3 style="font-size:24px;margin-bottom:6px">Energy</h3>
+<p class="sub">Solar today</p><div class="big">18.4 kWh</div>
+<div class="bars" id="pBars" style="height:120px"></div>
+<div class="card" style="margin-top:14px"><div class="row"><b>Battery</b><span class="sp"></span><span class="pill">86%</span></div>
+<div class="meter" style="margin-top:11px"><i style="width:86%"></i></div></div>
+</div>
+</div>
+<div class="ptabs">
+<button class="on" data-p="p-home">⌂<br>Home</button>
+<button data-p="p-rooms">▦<br>Rooms</button>
+<button data-p="p-sec">🛡<br>Security</button>
+<button data-p="p-energy">⚡<br>Energy</button>
+</div>
+</div></div>
+</div>
+
+</div></div>
+</section>
+
+<section class="block reveal" id="licence">
+<div class="sec-head"><div><h2>Own the <span class="grad">whole house.</span></h2></div>
+<p>Launch Offer −20% is already applied. Pick the licence that matches how you will ship.</p></div>
+<div class="lic">
+<div class="price-card">
+<span class="pill">Personal</span>
+<div class="big" style="margin:14px 0 2px">$70 <small style="font-size:17px;color:var(--mut);text-decoration:line-through">$87</small></div>
+<p class="sub">For one product of your own.</p>
+<ul><li>All 20 screens, dashboard + app + website</li><li>Design file + this live HTML preview</li><li>Use in one end product</li><li>Lifetime free updates</li></ul>
+<a class="btn ghost" href="/">Get Personal</a>
+</div>
+<div class="price-card hot">
+<span class="pill amber">Agency / Business · most chosen</span>
+<div class="big" style="margin:14px 0 2px">$140 <small style="font-size:17px;color:var(--mut);text-decoration:line-through">$174</small></div>
+<p class="sub">For client work and teams.</p>
+<ul><li>Everything in Personal</li><li><b>Full source code (GitHub)</b> included after payment</li><li>Unlimited end products for your clients</li><li>Lifetime free updates + priority support</li></ul>
+<a class="btn" href="/">Get Agency / Business</a>
+</div>
+</div>
+</section>
+
+<footer>Domora — Smart Home OS UI Kit · a UI/UX FORGE product · Original design, honest 20-screen count · <a href="/" style="color:var(--acc);font-weight:700">Back to the store</a></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+/* navigation */
+function go(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));$$('.snav').forEach(b=>b.classList.toggle('on',b.dataset.scr===id));$('#app').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}
+$$('.snav').forEach(b=>b.onclick=()=>go(b.dataset.scr));
+/* counters + reveal */
+$$('.count').forEach(el=>{const to=+el.dataset.to;let n=0;const iv=setInterval(()=>{n+=Math.ceil(to/36);if(n>=to){n=to;clearInterval(iv)}el.textContent=n},34)});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});
+$$('.reveal').forEach(el=>io.observe(el));
+/* 3D hero + tilt cards + phone */
+const stage=$('#stage'),stageIn=$('#stageIn');
+if(!reduced){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stageIn.style.transform=`rotateY(${x*16}deg) rotateX(${-y*12}deg)`});
+stage.addEventListener('pointerleave',()=>stageIn.style.transform='');
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.card.tilt');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`perspective(800px) rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*9}deg) translateY(-3px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card.tilt');if(c)c.style.transform=''});}
+/* generic toggles */
+document.addEventListener('click',e=>{const t=e.target.closest('.tgl[data-toast]');if(t){t.classList.toggle('on');toast(t.dataset.toast+(t.classList.contains('on')?' turned on ✓':' turned off'))}});
+/* data */
+const rooms=[['Living room','🛋',6,22,'Evening'],['Kitchen','🍳',4,21,'Cooking'],['Bedroom','🛏',3,19,'Night'],['Bathroom','🛁',2,23,'Morning'],['Office','💻',3,22,'Focus'],['Garden','🌿',4,null,'Sunset']];
+$('#ovRooms').innerHTML=rooms.slice(0,3).map(r=>`<div class="card tilt"><div class="ico">${r[1]}</div><h5>${r[0]}</h5><p class="sub">${r[2]} devices${r[3]?' · '+r[3]+'°':''} · ${r[4]}</p></div>`).join('');
+$('#roomGrid').innerHTML=rooms.map(r=>`<div class="card tilt"><div class="row"><div class="ico" style="margin:0">${r[1]}</div><span class="sp"></span><button class="tgl on room-tgl" data-room="${r[0]}"></button></div><h5 style="margin-top:14px">${r[0]}</h5><p class="sub">${r[2]} devices${r[3]?' · '+r[3]+'°':''} · scene ${r[4]}</p><div class="row" style="margin-top:14px"><button class="chip" onclick="go('lights')">Lights</button><button class="chip" onclick="go('climate')">Climate</button></div></div>`).join('');
+$('#pRoomList').innerHTML=rooms.map(r=>`<div class="li"><span>${r[1]}</span><b>${r[0]}</b><span class="sp"></span><button class="tgl on room-tgl" data-room="${r[0]}"></button></div>`).join('');
+document.addEventListener('click',e=>{const t=e.target.closest('.room-tgl');if(t){t.classList.toggle('on');toast(t.dataset.room+(t.classList.contains('on')?' powered on ✓':' powered off'))}});
+/* lights */
+const lights=[['Living room ceiling','Warm 2700K',80],['Sofa lamp','Warm 2400K',55],['Kitchen pendants','Neutral 3500K',90],['Bedroom strips','Sunset glow',40],['Office desk','Daylight 5000K',75],['Porch lanterns','Amber',65]];
+function renderLights(){$('#lightGrid').innerHTML=lights.map((l,i)=>`<div class="card"><div class="row"><div class="ico" style="margin:0;box-shadow:0 0 ${l[2]/2.4}px rgba(251,191,36,${l[2]/130})">💡</div><div><h5>${l[0]}</h5><p class="sub">${l[1]}</p></div><span class="sp"></span><b class="kbd">${l[2]}%</b></div><input type="range" min="0" max="100" value="${l[2]}" data-li="${i}" style="margin-top:16px"></div>`).join('');
+$$('#lightGrid input').forEach(r=>r.oninput=()=>{lights[+r.dataset.li][2]=+r.value;syncLights()});}
+function syncLights(){const on=lights.filter(l=>l[2]>0).length,total=Math.round(lights.reduce((a,l)=>a+l[2],0)/lights.length);
+$('#ovLights').textContent=on*2;$('#pLights').textContent=(on*2)+' on';$('#heroLight').textContent='Warm · '+lights[0][2]+'% brightness';
+['win1','win2','win3','win4'].forEach((w,i)=>$('#'+w).classList.toggle('off',lights[i][2]===0));
+$$('#lightGrid .card').forEach((c,i)=>{c.querySelector('b').textContent=lights[i][2]+'%';c.querySelector('.ico').style.boxShadow=`0 0 ${lights[i][2]/2.4}px rgba(251,191,36,${lights[i][2]/130})`;const r=c.querySelector('input');if(+r.value!==lights[i][2])r.value=lights[i][2]});
+$('#ovSub').textContent=`${on*2} lights on · ${temp}° inside · security ${armState.toLowerCase()}`}
+function allLights(on){lights.forEach(l=>l[2]=on?80:0);syncLights();toast(on?'All lights on 💡':'All lights off 🌙')}
+renderLights();
+/* climate */
+let temp=22;
+const zones=[['Living room',21.4],['Bedroom',19.2],['Office',22.1],['Bathroom floor',24.0]];
+function renderZones(){$('#zoneList').innerHTML=zones.map(z=>`<div class="li"><span class="av">🌡</span><div><b>${z[0]}</b><p class="sub">now ${z[1]}° · target ${temp}°</p></div><span class="sp"></span><span class="pill">${z[1]<temp?'Heating':'Holding'}</span></div>`).join('')}
+function setTemp(d){temp=Math.min(30,Math.max(14,temp+d));$('#dialTemp').textContent=temp+'°';$('#ovTemp').textContent=temp+'°';$('#pTemp').textContent=temp+'°';
+$('#dial').style.setProperty('--dp',((temp-14)/16*72)+'%');renderZones();syncLights();toast('House target '+temp+'° 🌡')}
+$('#dial').style.setProperty('--dp','36%');renderZones();
+$$('.clim-chip').forEach(c=>c.onclick=()=>{$$('.clim-chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');$('#climMode').textContent=c.dataset.m;toast('Climate mode · '+c.dataset.m)});
+/* scenes */
+const sceneData={Morning:{l:[70,40,95,60,85,0],t:21,note:'Morning · daylight ramp, blinds up, coffee plug on',m:52},Evening:{l:[80,55,90,40,75,65],t:22,note:'Evening · warm lights at 80%, blinds half, 22°',m:66},Movie:{l:[12,18,0,0,0,30],t:21,note:'Movie · lights low, TV bias glow, do-not-disturb',m:30},Away:{l:[0,0,0,0,0,45],t:17,note:'Away · everything off, armed, eco 17°',m:14},Night:{l:[0,8,0,10,0,20],t:19,note:'Night · hallway guide lights, doors locked, 19°',m:22}};
+const sceneCards=[['Morning','🌅','linear-gradient(135deg,#f59e0b,#fde68a)'],['Evening','🌇','linear-gradient(135deg,#fb7185,#fbbf24)'],['Movie','🎬','linear-gradient(135deg,#312e81,#7c3aed)'],['Away','🧳','linear-gradient(135deg,#0f766e,#22d3ee)'],['Night','🌙','linear-gradient(135deg,#0b2c3a,#155e75)'],['Focus','💻','linear-gradient(135deg,#059669,#2ee6a8)']];
+$('#sceneGrid').innerHTML=sceneCards.map(s=>`<button class="card tilt scene${s[0]==='Evening'?' active':''}" data-scene="${s[0]}"><div class="glow" style="background:${s[2]}"></div><h5>${s[1]} ${s[0]}</h5><p class="sub">${sceneData[s[0]]?sceneData[s[0]].note:'Office daylight, notifications muted, 22°'}</p></button>`).join('');
+function applyScene(name){const s=sceneData[name];if(!s){toast(name+' scene applied 💻');return}
+s.l.forEach((v,i)=>lights[i][2]=v);temp=s.t;$('#dialTemp').textContent=temp+'°';$('#ovTemp').textContent=temp+'°';$('#pTemp').textContent=temp+'°';renderZones();syncLights();
+$('#sceneNote').textContent=s.note;$('#sceneMeter').style.width=s.m+'%';$('#pScene').textContent=name+' scene';$('#pSceneSub').textContent=s.note.split('·')[1]||'';
+$$('.scene-chip').forEach(c=>c.classList.toggle('on',c.dataset.scene===name));
+$$('#sceneGrid .scene').forEach(c=>c.classList.toggle('active',c.dataset.scene===name));
+toast(name+' scene applied 🎬')}
+$$('.scene-chip').forEach(c=>c.onclick=()=>applyScene(c.dataset.scene));
+$$('#sceneGrid .scene').forEach(c=>c.onclick=()=>applyScene(c.dataset.scene));
+/* security */
+let armState='Armed';
+const locks=[['Front door','🔐',true],['Back door','🚪',true],['Garage','🏠',true],['Gate','🚧',false],['Safe room','🗄',true],['Bike shed','🚲',false]];
+function renderLocks(){$('#lockGrid').innerHTML=locks.map((l,i)=>`<div class="card tilt"><div class="ico">${l[1]}</div><h5>${l[0]}</h5><p class="sub">${l[2]?'Locked · auto-lock on':'Unlocked'}</p><button class="chip lock-btn" data-i="${i}" style="margin-top:13px">${l[2]?'Unlock':'Lock'}</button></div>`).join('');
+$$('.lock-btn').forEach(b=>b.onclick=()=>{const l=locks[+b.dataset.i];l[2]=!l[2];renderLocks();toast(l[0]+(l[2]?' locked 🔐':' unlocked'))})}
+renderLocks();
+$$('.arm-chip').forEach(c=>c.onclick=()=>{$$('.arm-chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');armState=c.dataset.arm;$('#ovSec').textContent=armState.replace('Armed · ','');syncLights();toast('Security · '+armState+' 🛡')});
+/* cameras */
+const cams=['FRONT DOOR','GARDEN','DRIVEWAY','NURSERY'];
+$('#camGrid').innerHTML=cams.map(c=>`<div><div class="cam"><span class="tag">${c}</span><span class="rec">REC</span><span class="ts cam-ts">--:--:--</span><div class="scan"></div></div><div class="row" style="margin-top:10px"><span class="sub">1080p · night vision · person detection</span><span class="sp"></span><button class="chip" onclick="toast('Opening ${c.toLowerCase()} live view 📷')">Watch</button></div></div>`).join('');
+setInterval(()=>{const t=new Date().toLocaleTimeString('en-GB');$$('.cam-ts').forEach(el=>el.textContent=t)},1000);
+$('#snapBtn').onclick=()=>toast('4 snapshots saved to the hub 📸');
+/* energy */
+function bars(el,data,amberFrom){el.innerHTML=data.map((v,i)=>`<div class="bar${amberFrom!==undefined&&i>=amberFrom?' amber':''}" style="height:${v}%" title="${v}"></div>`).join('')}
+bars($('#ovBars'),[8,6,10,22,38,55,72,88,96,90,74,52,34,18,10,7]);
+bars($('#pBars'),[10,24,44,68,92,84,58,30]);
+const enData={day:{d:[8,6,10,22,38,55,72,88,96,90,74,52,34,18,10,7],s:'18.4',u:'14.1',sv:'$3.90',t:'Generation by hour'},week:{d:[62,74,58,88,96,70,82],s:'112',u:'96',sv:'$24.60',t:'Generation by day'},month:{d:[55,62,48,70,78,66,84,92,74,88,96,80],s:'486',u:'412',sv:'$104',t:'Generation by week'}};
+function setEnergy(r){const e=enData[r];bars($('#enBars'),e.d);$('#enSolar').textContent=e.s;$('#enUsed').textContent=e.u;$('#enSaved').textContent=e.sv;$('#enTitle').textContent=e.t}
+setEnergy('day');
+$$('.en-chip').forEach(c=>c.onclick=()=>{$$('.en-chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');setEnergy(c.dataset.r)});
+bars($('#insBars'),[58,66,52,74,82,70,90]);
+/* devices */
+const devices=[['Ceiling light','Light','Living room',1],['Sofa lamp','Light','Living room',1],['Thermostat','Climate','Hallway',1],['Front door lock','Security','Entrance',1],['Motion sensor','Sensor','Hallway',1],['Kitchen speaker','Media','Kitchen',1],['Bedroom strips','Light','Bedroom',1],['Air purifier','Climate','Bedroom',0],['Window contact','Sensor','Kitchen',1],['TV','Media','Living room',1],['Garden camera','Security','Garden',1],['Humidity sensor','Sensor','Bathroom',0]];
+let devFilter='All';
+function renderDevices(){const q=$('#devSearch').value.toLowerCase();
+const rows=devices.filter(d=>(devFilter==='All'||d[1]===devFilter)&&(d[0]+d[1]+d[2]).toLowerCase().includes(q));
+$('#devList').innerHTML=rows.map(d=>`<div class="li"><span class="av">${{Light:'💡',Climate:'🌡',Security:'🛡',Sensor:'📡',Media:'🎵'}[d[1]]}</span><div><b>${d[0]}</b><p class="sub">${d[1]} · ${d[2]} · ${d[3]?'online':'offline'}</p></div><span class="sp"></span><span class="pill${d[3]?'':' rose'}">${d[3]?'Online':'Offline'}</span><button class="tgl${d[3]?' on':''} dev-tgl" data-name="${d[0]}"></button></div>`).join('');
+$('#devEmpty').style.display=rows.length?'none':'block';
+$$('.dev-tgl').forEach(t=>t.onclick=()=>{t.classList.toggle('on');toast(t.dataset.name+(t.classList.contains('on')?' on ✓':' off'))})}
+$('#devSearch').oninput=renderDevices;
+$$('#devFilters .chip').forEach(c=>c.onclick=()=>{$$('#devFilters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');devFilter=c.dataset.f;renderDevices()});
+renderDevices();
+/* automations */
+let autos=[['When I arrive home','turn on Evening scene',1],['When the sun sets','turn on porch & path lights',1],['When CO₂ rises above 900 ppm','open the fresh-air vent',1],['When the last person leaves','lock all doors & arm away',1],['When motion is detected at night','dim hallway to 20%',0]];
+function renderAutos(){$('#autoList').innerHTML=autos.map((a,i)=>`<div class="li"><span class="av">✦</span><div><b>${a[0]}</b><p class="sub">then ${a[1]}</p></div><span class="sp"></span><button class="tgl${a[2]?' on':''} auto-tgl" data-i="${i}"></button></div>`).join('');
+$('#autoCount').textContent=autos.filter(a=>a[2]).length+' active';
+$$('.auto-tgl').forEach(t=>t.onclick=()=>{const a=autos[+t.dataset.i];a[2]=a[2]?0:1;renderAutos();toast('Automation '+(a[2]?'enabled ✦':'paused'))})}
+renderAutos();
+$('#autoAdd').onclick=()=>{autos.unshift([$('#autoWhen').value,$('#autoThen').value,1]);renderAutos();toast('Automation created and active ✦')};
+/* schedules */
+const scheds=[['Wake up','Weekdays · 6:45 AM · blinds, light ramp, coffee',1],['Leave for work','Weekdays · 8:30 AM · eco climate, arm away',1],['Water garden','Mon/Wed/Fri · 6:00 AM · skip if rain',1],['Movie Friday','Fridays · 8:00 PM · Movie scene',0],['Good night','Daily · 11:15 PM · lock up, Night scene',1]];
+$('#schedList').innerHTML=scheds.map(s=>`<div class="li"><span class="av">🗓</span><div><b>${s[0]}</b><p class="sub">${s[1]}</p></div><span class="sp"></span><button class="tgl${s[2]?' on':''}" data-toast="${s[0]} schedule"></button></div>`).join('');
+/* media */
+const tracks=[['Golden Hour — Lo-Fi House Mix','Living room + Kitchen · synced'],['Rainy Window — Ambient Piano','Bedroom · sleep timer 30 min'],['Morning Jazz Trio','Office · focus volume']];
+let track=0,playing=true,prog=34;
+function skipTrack(d){track=(track+d+tracks.length)%tracks.length;prog=0;$('#trackName').textContent=tracks[track][0];$('#trackSub').textContent=tracks[track][1];toast('Now playing · '+tracks[track][0]+' 🎵')}
+$('#playBtn').onclick=()=>{playing=!playing;$('#playBtn').textContent=playing?'⏸ Pause':'▶ Play'};
+setInterval(()=>{if(!playing)return;prog=Math.min(100,prog+.5);$('#trackBar').style.width=prog+'%';const s=Math.round(prog/100*210);$('#trackTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
+$('#zoneAudio').innerHTML=[['Living room',70],['Kitchen',55],['Bedroom',30],['Office',0]].map(z=>`<div class="li"><span class="av">🔊</span><div style="flex:1"><b>${z[0]}</b><input type="range" min="0" max="100" value="${z[1]}" style="margin-top:8px"></div><b class="kbd">${z[1]}%</b></div>`).join('');
+$$('#zoneAudio input').forEach(r=>r.oninput=()=>r.closest('.li').querySelector('b.kbd').textContent=r.value+'%');
+/* outdoor */
+$('#irrBtn').onclick=()=>{let p=38;$('#irrBtn').disabled=true;$('#irrBtn').textContent='Watering… 💧';
+const iv=setInterval(()=>{p+=6;$('#irrBar').style.width=Math.min(92,p)+'%';$('#irrSub').textContent='Zone A · soil moisture '+Math.min(92,p)+'% · watering now';
+if(p>=92){clearInterval(iv);$('#irrBtn').disabled=false;$('#irrBtn').textContent='Water now · 10 min';$('#irrSub').textContent='Zone A · soil moisture 92% · done, next run skipped if rain';toast('Irrigation complete 🌿')}},420)};
+/* family */
+const members=[['You','Owner · all rooms','YO'],['Partner','Admin · all rooms','PA'],['Teen','Member · no locks','TE'],['Cleaner','Guest · Tuesdays 10–12','CL']];
+$('#memberList').innerHTML=members.map(m=>`<div class="li"><span class="av">${m[2]}</span><div><b>${m[0]}</b><p class="sub">${m[1]}</p></div><span class="sp"></span><button class="chip" onclick="toast('Access settings for ${m[0]} 👤')">Manage</button></div>`).join('');
+$('#guestBtn').onclick=()=>{const code=String(Math.floor(1000+Math.random()*9000));$('#guestCode').textContent=code.split('').join(' ');$('#guestNote').textContent='Valid for the front door · expires in 24 hours · one-time use after 6 PM.';toast('Guest code generated 🔑')};
+/* alerts */
+let alerts=[['🚪','Front door auto-locked','2 min ago',0],['👣','Motion in hallway (pet-immune)','18 min ago',0],['🔋','Battery full — exporting to grid','1 h ago',0],['💧','Irrigation skipped — rain forecast','3 h ago',1],['📦','Parcel detected at front door','Yesterday',1]];
+function renderAlerts(){$('#alertList').innerHTML=alerts.map((a,i)=>`<div class="li" style="opacity:${a[3]?.62:1}"><span class="av">${a[0]}</span><div><b>${a[1]}</b><p class="sub">${a[2]}</p></div><span class="sp"></span>${a[3]?'<span class="pill">Read</span>':`<button class="chip alert-read" data-i="${i}">Mark read</button>`}</div>`).join('');
+const un=alerts.filter(a=>!a[3]).length;$('#alertSub').textContent=un+' unread';$('#alertBdg').textContent=un;$('#alertBdg').style.display=un?'':'none';
+$$('.alert-read').forEach(b=>b.onclick=()=>{alerts[+b.dataset.i][3]=1;renderAlerts()})}
+renderAlerts();
+$('#alertAll').onclick=()=>{alerts.forEach(a=>a[3]=1);renderAlerts();toast('All alerts marked read ✓')};
+/* pairing */
+$$('.proto').forEach(b=>b.onclick=()=>{const p=b.dataset.p;let step=0;const steps=[['Searching…','Put the device in pairing mode'],['Device found','Domora Lamp · '+p],['Joining your home','Assigning room: Living room'],['Paired ✓','Domora Lamp is live in Devices & Rooms']];
+$('#pairIcon').textContent='📡';const iv=setInterval(()=>{$('#pairTitle').textContent=steps[step][0];$('#pairSub').textContent=steps[step][1];$('#pairBar').style.width=((step+1)*25)+'%';step++;
+if(step>=steps.length){clearInterval(iv);$('#pairIcon').textContent='✓';toast('New device paired via '+p+' 🎉')}},750)});
+/* settings */
+$$('.theme-chip').forEach(c=>c.onclick=()=>{$$('.theme-chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');document.body.classList.toggle('light',c.dataset.t==='light');toast(c.dataset.t==='light'?'Light theme ☀':'Dark theme 🌙')});
+$$('.acc-chip').forEach(c=>c.onclick=()=>{$$('.acc-chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');const[a,b]=c.dataset.a.split('|');document.documentElement.style.setProperty('--acc',a);document.documentElement.style.setProperty('--acc2',b);toast('Accent updated 🎨')});
+/* auth */
+$$('.auth-tab').forEach(c=>c.onclick=()=>{$$('.auth-tab').forEach(x=>x.classList.remove('on'));c.classList.add('on');$('#authBtn').textContent=c.dataset.tab==='in'?'Sign in to Domora':'Create my home account'});
+$('#pwInput').oninput=e=>{const v=e.target.value;let s=0;if(v.length>=8)s+=35;if(/[0-9]/.test(v))s+=25;if(/[^A-Za-z0-9]/.test(v))s+=25;if(/[A-Z]/.test(v))s+=15;
+$('#pwBar').style.width=Math.max(8,s)+'%';$('#pwNote').textContent=s<40?'Weak — add length, numbers and symbols.':s<75?'Good — a symbol makes it great.':'Strong password 🔐'};
+$('#authBtn').onclick=()=>toast('Welcome home 🏡 (demo auth)');
+/* mobile tabs */
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.pscr').forEach(s=>s.classList.toggle('on',s.id===b.dataset.p))});
+syncLights();
+/* phone 3D tilt */
+const ph=$('#phoneTilt');
+if(!reduced&&ph){ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${(-y*10)}deg)`});
+ph.addEventListener('pointerleave',()=>ph.style.transform='')}
+</script>
+</body></html>

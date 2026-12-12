@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talvio — Job Board &amp; Hiring OS UI Kit</title>
+<meta name="description" content="Talvio: 20-screen job board and hiring UI kit — overview, find jobs, job detail, apply flow, saved jobs, applications, candidate pipeline, candidate profile, companies, company page, post a job, interviews, messages, resume builder, salary insights, notifications, settings, auth, mobile app and help.">
+<style>
+:root{--bg:#070714;--bg2:#0e0e26;--card:rgba(139,124,246,.06);--card2:rgba(139,124,246,.12);--line:rgba(167,139,250,.22);--tx:#f3f1ff;--mut:#a5a3c4;--vio:#8b7cf6;--coral:#ff8a7a;--amber:#ffc46b;--mint:#5ee6b8;--cyan:#5ec8e6;--rose:#fb8fb8;--r:20px;--acc:var(--vio);--acc2:var(--coral);--shadow:0 26px 64px rgba(0,0,0,.55)}
+html[data-theme=light]{--bg:#f3f1ff;--bg2:#e4defc;--card:rgba(255,255,255,.82);--card2:#fff;--line:rgba(90,70,180,.24);--tx:#171233;--mut:#5c5782;--shadow:0 24px 52px rgba(80,60,180,.18)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:var(--tx)}
+.aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(960px 560px at 2% -8%,rgba(139,124,246,.30),transparent 60%),radial-gradient(880px 560px at 100% 0%,rgba(255,138,122,.20),transparent 60%),radial-gradient(780px 640px at 50% 118%,rgba(94,200,230,.14),transparent 62%),linear-gradient(165deg,var(--bg),var(--bg2))}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+header.top{position:sticky;top:0;z-index:70;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.topin{max-width:1280px;margin:auto;display:flex;align-items:center;gap:16px;padding:13px 22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px}
+.logomark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--vio),var(--coral));display:grid;place-items:center;color:#fff;font-size:19px;box-shadow:0 10px 26px rgba(139,124,246,.45);transform:rotate(-5deg)}
+.top nav{margin-left:auto;display:flex;gap:20px;color:var(--mut);font-size:14px;font-weight:600}.top nav a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:14px;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 12px 30px rgba(139,124,246,.35);transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card2);color:var(--tx);border:1px solid var(--line);box-shadow:none}.btn.sm{padding:8px 14px;font-size:13px;border-radius:11px}
+.wrap{max-width:1280px;margin:auto;padding:0 22px}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;padding:58px 0 42px}
+.kicker{display:inline-flex;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--coral)}
+h1{font-size:clamp(42px,6vw,76px);line-height:.98;font-weight:900;letter-spacing:-1.5px;margin:20px 0 16px;text-transform:uppercase}
+h1 .grad{background:linear-gradient(92deg,var(--vio),var(--coral) 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--mut);font-size:17.5px;line-height:1.65;max-width:540px}
+.herocta{display:flex;gap:12px;margin:26px 0 20px;flex-wrap:wrap}
+.herostats{display:flex;gap:26px;flex-wrap:wrap}.hstat b{font-size:25px;display:block}.hstat span{color:var(--mut);font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.stage{position:relative;perspective:1200px;min-height:500px}
+.ring{position:absolute;border:1.5px dashed rgba(167,139,250,.4);border-radius:50%;animation:spin 28s linear infinite}
+.ring.r1{width:440px;height:440px;right:4%;top:0}.ring.r2{width:310px;height:310px;right:15%;top:15%;animation-direction:reverse;border-color:rgba(255,138,122,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+html[data-theme=light] .glass{background:rgba(255,255,255,.85)}
+.dash{position:absolute;left:0;top:22px;width:min(440px,90%);padding:20px;transform-style:preserve-3d;will-change:transform}
+.dash h3{font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:800;background:var(--card2);border:1px solid var(--line)}
+.pill.hot{background:linear-gradient(135deg,var(--vio),var(--coral));color:#fff;border:none}.pill.mint{color:var(--mint)}.pill.amber{color:var(--amber)}.pill.coral{color:var(--coral)}
+.ministats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.ministat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px}.ministat b{font-size:20px;display:block}.ministat span{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase}
+.bars{display:flex;align-items:flex-end;gap:7px;height:84px;margin-top:8px}
+.bars i{flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--coral),var(--vio));transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.floatcard{position:absolute;padding:14px 16px;animation:floaty 5.5s ease-in-out infinite}
+.fc1{right:0;top:6px;width:205px}.fc2{right:14px;bottom:26px;width:245px;animation-delay:-2.4s}
+.matchring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;margin:8px auto;background:conic-gradient(var(--coral) 0 94%,rgba(255,255,255,.12) 94% 100%);position:relative}
+.matchring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--bg2)}.matchring b{position:relative;font-size:19px}
+.av{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+.row{display:flex;align-items:center;gap:12px}.mut{color:var(--mut)}.small{font-size:13px}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;background:var(--card)}
+.marquee div{display:flex;gap:44px;white-space:nowrap;font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:14px;color:var(--mut);animation:slide 26s linear infinite;width:max-content}
+@keyframes slide{to{transform:translateX(-50%)}}
+.app{display:grid;grid-template-columns:238px 1fr;gap:22px;padding:36px 0 10px;align-items:start}
+.side{position:sticky;top:82px;padding:16px}
+.side h4{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin:12px 8px 8px}
+.navbtn{display:flex;width:100%;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:14px;color:var(--mut);text-align:left;transition:.18s}
+.navbtn:hover{color:var(--tx);background:var(--card2);transform:translateX(3px)}
+.navbtn.on{background:linear-gradient(135deg,var(--vio),var(--coral));color:#fff;box-shadow:0 10px 24px rgba(139,124,246,.35)}
+.screen{display:none}.screen.on{display:block;animation:screenin .45s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes screenin{from{opacity:0;transform:translateY(18px) rotateX(4deg)}}
+.shead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.shead h2{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.8px}.shead p{color:var(--mut);margin-top:5px;max-width:560px;line-height:1.55}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card.tilt{transform-style:preserve-3d;will-change:transform}
+.card.tilt:after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 45%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card.tilt:hover:after{opacity:1}.card:hover{box-shadow:var(--shadow)}
+.stat b{font-size:32px;display:block}.stat span{color:var(--mut);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.delta{font-size:12.5px;font-weight:800;color:var(--mint)}
+.tag{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:12px;font-weight:700;margin:2px 3px 2px 0}
+.field{width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:var(--card);outline:none}
+.field:focus{border-color:var(--vio);box-shadow:0 0 0 3px rgba(139,124,246,.25)}
+label.fl{display:block;font-size:13px;font-weight:800;margin:0 0 7px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar .field{flex:1;min-width:180px}.toolbar select.field{flex:0 1 190px}
+.chip{padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:13px;transition:.18s}
+.chip.on{background:linear-gradient(135deg,var(--vio),var(--coral));color:#fff;border:none}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.7px;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.meter{height:9px;border-radius:99px;background:var(--card2);overflow:hidden}.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--vio),var(--coral));transition:width .8s}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(195px,1fr));gap:13px;overflow-x:auto;padding-bottom:8px}
+.kcol{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;min-height:280px}
+.kcol h4{font-size:13px;letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:11px}
+.kcard{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:11px;transition:.2s}.kcard:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:var(--shadow)}
+.switch{width:48px;height:27px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative;flex:none;transition:.2s}
+.switch:after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:var(--mut);transition:.2s}
+.switch.on{background:linear-gradient(135deg,var(--vio),var(--coral))}.switch.on:after{left:23px;background:#fff}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.phone{width:min(320px,88vw);margin:auto;border-radius:42px;border:3px solid var(--line);background:linear-gradient(170deg,var(--bg2),var(--bg));padding:20px 16px 14px;box-shadow:var(--shadow);transform:perspective(900px) rotateY(-7deg) rotateX(2deg);transition:transform .4s}
+.phone:hover{transform:perspective(900px) rotateY(0) rotateX(0)}
+.ptabs{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:11px;margin-top:14px}
+.ptab{font-size:11px;font-weight:800;color:var(--mut);display:grid;place-items:center;gap:2px}.ptab.on{color:var(--coral)}
+.pscreen{display:none;min-height:410px}.pscreen.on{display:block;animation:screenin .35s}
+.faq{border:1px solid var(--line);border-radius:16px;margin-bottom:11px;background:var(--card);overflow:hidden}
+.faq button{width:100%;display:flex;justify-content:space-between;padding:16px 18px;font-weight:800;text-align:left}
+.faq .ans{display:none;padding:0 18px 16px;color:var(--mut);line-height:1.6}.faq.open .ans{display:block}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.vis{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:99;background:linear-gradient(135deg,var(--vio),var(--coral));color:#fff;font-weight:800;padding:14px 22px;border-radius:15px;box-shadow:var(--shadow);transition:transform .4s cubic-bezier(.2,.9,.3,1.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.steps{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.step{flex:1;min-width:105px;padding:11px;border-radius:13px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:13px;color:var(--mut)}
+.step.on{color:#fff;background:linear-gradient(135deg,var(--vio),var(--coral));border:none}.step.done{color:var(--mint)}
+.chat{display:flex;flex-direction:column;gap:11px;max-height:380px;overflow:auto}
+.bubble{max-width:76%;padding:12px 15px;border-radius:17px;background:var(--card2);border:1px solid var(--line);line-height:1.5}
+.bubble.me{align-self:flex-end;background:linear-gradient(135deg,var(--vio),var(--coral));color:#fff;border:none}
+.stars button{font-size:22px;color:var(--mut)}.stars button.on{color:var(--amber)}
+.accents{display:flex;gap:10px}.swatch{width:38px;height:38px;border-radius:12px;border:2px solid transparent}.swatch.on{border-color:var(--tx);transform:scale(1.1)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:36px 0 46px;color:var(--mut)}
+.heart{font-size:19px;color:var(--mut);transition:.18s}.heart.on{color:var(--coral);transform:scale(1.2)}
+.empty{text-align:center;padding:38px 18px;color:var(--mut)}.empty .big{font-size:42px;margin-bottom:10px}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.stage{min-height:470px}.app{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:6px;padding:12px}.side h4{display:none}.navbtn{white-space:nowrap;width:auto}.g3,.g4{grid-template-columns:repeat(2,1fr)}.top nav{display:none}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.fc1{width:175px}.fc2{display:none}.dash{width:94%}.stage{min-height:440px}h1{font-size:44px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="aurora"></div><div class="grain"></div>
+<header class="top"><div class="topin">
+<a class="logo" href="/"><span class="logomark">◆</span>Talvio</a>
+<nav><a href="#app">Screens</a><a href="#app" data-go="jobs">Find jobs</a><a href="#app" data-go="pipeline">Pipeline</a><a href="#app" data-go="mobile">Mobile app</a></nav>
+<a class="btn" href="/" style="margin-left:auto">Get this kit — $70</a>
+</div></header>
+<main class="wrap">
+<section class="hero"><div>
+<span class="kicker">◆ Job Board &amp; Hiring OS · 20 screens</span>
+<h1>Find work.<br><span class="grad">Hire talent.</span><br>Feel the match.</h1>
+<p class="lede">Talvio is a complete job board and hiring platform in one dream-standard kit — job search with match scores, a candidate pipeline, interviews, messaging, a resume builder and salary insights, across dashboard, website and mobile app.</p>
+<div class="herocta"><a class="btn" href="/">Get this kit — $70 <s style="opacity:.75">$87</s></a><button class="btn ghost" data-go="jobs">Explore the screens ↓</button></div>
+<div class="herostats">
+<div class="hstat"><b data-count="20">0</b><span>Working screens</span></div>
+<div class="hstat"><b data-count="12">0</b><span>Demo jobs</span></div>
+<div class="hstat"><b><span data-count="94">0</span>%</b><span>Top match score</span></div>
+<div class="hstat"><b>3D</b><span>Motion built in</span></div>
+</div></div>
+<div class="stage" id="stage">
+<div class="ring r1"></div><div class="ring r2"></div>
+<div class="glass dash" id="dash3d">
+<h3>Hiring overview <span class="pill hot">Live demo</span></h3>
+<div class="ministats">
+<div class="ministat"><b data-count="32">0</b><span>Open roles</span></div>
+<div class="ministat"><b data-count="1248">0</b><span>Applications</span></div>
+<div class="ministat"><b>18d</b><span>Time to hire</span></div></div>
+<div class="small mut" style="font-weight:800;letter-spacing:.6px">APPLICATIONS THIS WEEK</div>
+<div class="bars"><i style="height:38%"></i><i style="height:55%;animation-delay:.08s"></i><i style="height:46%;animation-delay:.16s"></i><i style="height:72%;animation-delay:.24s"></i><i style="height:64%;animation-delay:.32s"></i><i style="height:88%;animation-delay:.4s"></i><i style="height:100%;animation-delay:.48s"></i></div>
+<div class="row" style="margin-top:14px"><span class="av" style="background:linear-gradient(135deg,var(--vio),var(--coral))">AM</span><div><b>Alex Morgan</b><div class="small mut">Senior Product Designer · Remote</div></div><span class="pill mint" style="margin-left:auto">Interview</span></div>
+</div>
+<div class="glass floatcard fc1"><div class="small mut" style="font-weight:800;text-align:center">MATCH SCORE</div><div class="matchring"><b>94%</b></div><div class="small" style="text-align:center">Skills · Salary · Location</div></div>
+<div class="glass floatcard fc2"><div class="row"><span style="font-size:22px">🗓️</span><div><b>Interview scheduled</b><div class="small mut">Tomorrow · 10:30 AM · Video call</div></div></div></div>
+</div></section></main>
+<div class="marquee"><div><span>Find Jobs ✦ Match Scores ✦ Candidate Pipeline ✦ Interviews ✦ Resume Builder ✦ Salary Insights ✦ Companies ✦ Messages ✦&nbsp;</span><span>Find Jobs ✦ Match Scores ✦ Candidate Pipeline ✦ Interviews ✦ Resume Builder ✦ Salary Insights ✦ Companies ✦ Messages ✦&nbsp;</span></div></div>
+<main class="wrap"><section class="app" id="app">
+<aside class="side glass" id="sidenav"></aside><div id="screens"></div></section>
+<section class="reveal" style="padding:44px 0 6px"><div class="card tilt" style="padding:34px;text-align:center">
+<h2 style="font-size:clamp(28px,4vw,42px);font-weight:900">One kit. <span style="background:linear-gradient(92deg,var(--vio),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent">Every hiring screen.</span></h2>
+<p class="mut" style="max-width:620px;margin:14px auto 22px;line-height:1.65">20 honest working screens with 3D pointer hero, card tilt with light tracking, floating glass, animated charts and micro-interactions. Personal licence for your own project — Agency/Business licence includes the full source code (GitHub).</p>
+<a class="btn" href="/">Get this kit — $70 <s style="opacity:.75">$87</s> · Launch Offer −20%</a>
+</div></section></main>
+<footer><div class="wrap row" style="flex-wrap:wrap;gap:18px"><a class="logo" href="/"><span class="logomark">◆</span>Talvio</a><span class="small">Job Board &amp; Hiring OS UI Kit · UI/UX FORGE</span><span class="small" style="margin-left:auto">Agency/Business licence includes source code (GitHub) · Lifetime free updates</span></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+const NAV=[['Candidate','overview','🏠','Overview'],['','jobs','🔍','Find Jobs'],['','jobdetail','💼','Job Detail'],['','apply','✍️','Apply Flow'],['','saved','🔖','Saved Jobs'],['','applications','📨','My Applications'],['Employer','pipeline','🧭','Candidate Pipeline'],['','candidate','👤','Candidate Profile'],['','companies','🏢','Companies'],['','company','🌐','Company Page'],['','postjob','➕','Post a Job'],['Together','interviews','🗓️','Interviews'],['','messages','💬','Messages'],['','resume','📄','Resume Builder'],['','salary','💰','Salary Insights'],['','notifications','🔔','Notifications'],['System','settings','⚙️','Settings'],['','auth','🔐','Auth'],['','mobile','📱','Mobile App'],['','help','❓','Help & Empty States']];
+const HUES=['linear-gradient(135deg,#8b7cf6,#ff8a7a)','linear-gradient(135deg,#5ec8e6,#8b7cf6)','linear-gradient(135deg,#ffc46b,#ff8a7a)','linear-gradient(135deg,#5ee6b8,#5ec8e6)','linear-gradient(135deg,#fb8fb8,#8b7cf6)','linear-gradient(135deg,#ff8a7a,#ffc46b)'];
+let jobs=[
+{id:1,title:'Senior Product Designer',co:'Nova Labs',loc:'Remote',type:'Full-time',cat:'Design',sal:145,match:94,tags:['Figma','Design Systems','UX Research'],posted:'2d ago',apps:86,hot:1},
+{id:2,title:'Backend Engineer',co:'LayerLabs',loc:'San Francisco',type:'Full-time',cat:'Engineering',sal:168,match:91,tags:['Node.js','PostgreSQL','APIs'],posted:'5h ago',apps:132,hot:1},
+{id:3,title:'UX Researcher',co:'PixelCo',loc:'Remote',type:'Contract',cat:'Design',sal:128,match:89,tags:['Interviews','Usability','Synthesis'],posted:'1d ago',apps:47},
+{id:4,title:'Frontend Developer',co:'Aurora Health',loc:'Dhaka',type:'Hybrid',cat:'Engineering',sal:96,match:87,tags:['React','TypeScript','CSS'],posted:'3d ago',apps:210},
+{id:5,title:'Data Analyst',co:'FinEdge',loc:'New York',type:'Full-time',cat:'Data',sal:118,match:85,tags:['SQL','Python','Dashboards'],posted:'6h ago',apps:74},
+{id:6,title:'Product Manager',co:'Nova Labs',loc:'Remote',type:'Full-time',cat:'Product',sal:152,match:83,tags:['Roadmaps','Discovery','Metrics'],posted:'4d ago',apps:98},
+{id:7,title:'Motion Designer',co:'Studio Kite',loc:'Berlin',type:'Contract',cat:'Design',sal:88,match:81,tags:['After Effects','3D','Lottie'],posted:'2d ago',apps:39},
+{id:8,title:'DevOps Engineer',co:'CloudNest',loc:'Remote',type:'Full-time',cat:'Engineering',sal:158,match:80,tags:['AWS','Kubernetes','CI/CD'],posted:'1w ago',apps:61},
+{id:9,title:'Marketing Lead',co:'Bloomly',loc:'London',type:'Hybrid',cat:'Marketing',sal:104,match:78,tags:['SEO','Content','Campaigns'],posted:'3d ago',apps:55},
+{id:10,title:'ML Engineer',co:'Synthex AI',loc:'Remote',type:'Full-time',cat:'Data',sal:185,match:77,tags:['PyTorch','LLMs','MLOps'],posted:'8h ago',apps:143,hot:1},
+{id:11,title:'Customer Success Manager',co:'HelpHive',loc:'Toronto',type:'Full-time',cat:'Support',sal:82,match:75,tags:['Onboarding','Retention','CRM'],posted:'5d ago',apps:33},
+{id:12,title:'QA Engineer',co:'LayerLabs',loc:'Dhaka',type:'Hybrid',cat:'Engineering',sal:74,match:73,tags:['Playwright','Automation','APIs'],posted:'2d ago',apps:44}];
+let saved=new Set([1,3]),applied=new Set([2]);
+let currentJob=jobs[0];
+const jobCard=j=>`<article class="card tilt">
+<div class="row"><span class="av" style="background:${HUES[j.id%6]}">${esc(j.co.slice(0,2).toUpperCase())}</span>
+<div style="min-width:0"><b>${esc(j.title)}</b><div class="small mut">${esc(j.co)} · ${esc(j.loc)} · ${esc(j.type)}</div></div>
+<button class="heart ${saved.has(j.id)?'on':''}" data-save="${j.id}" aria-label="Save job" style="margin-left:auto">${saved.has(j.id)?'♥':'♡'}</button></div>
+<div style="margin:13px 0 9px">${j.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+<div class="row" style="flex-wrap:wrap"><b>$${j.sal}k<span class="mut small">/yr</span></b><span class="pill ${j.match>=90?'mint':j.match>=82?'amber':'coral'}">${j.match}% match</span>${j.hot?'<span class="pill hot">🔥 Hot</span>':''}<span class="small mut">${j.posted} · ${j.apps} applicants</span></div>
+<div class="row" style="margin-top:15px"><button class="btn sm" data-openjob="${j.id}">View job</button><button class="btn sm ghost" data-applyjob="${j.id}">${applied.has(j.id)?'✓ Applied':'Apply now'}</button></div></article>`;
+function head(t,p,extra=''){return `<div class="shead"><div><h2>${t}</h2><p>${p}</p></div>${extra}</div>`}
+const screens={};
+screens.overview=()=>head('Good morning, Alex 👋','Your job hunt and hiring at a glance — matches, pipeline health and what needs you today.','<button class="btn" data-go="jobs">Find matching jobs</button>')+`
+<div class="grid g4">
+${[['94%','Top match score','▲ 3% this week'],['12','Demo jobs to explore','▲ 4 new 85%+ matches'],['7','Active applications','2 in interview stage'],['3','Interviews this week','Next: tomorrow 10:30']].map(s=>`<div class="card tilt stat"><span>${s[1]}</span><b>${s[0]}</b><div class="delta">${s[2]}</div></div>`).join('')}
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3 style="margin-bottom:6px">Application funnel</h3><p class="small mut" style="margin-bottom:14px">Where your applications stand right now.</p>
+${[['Applied',7,100],['Screening',5,71],['Interview',3,43],['Offer',1,14]].map(f=>`<div class="row" style="margin-bottom:12px"><span style="width:96px" class="small"><b>${f[0]}</b></span><div class="meter" style="flex:1"><i style="width:${f[2]}%"></i></div><b>${f[1]}</b></div>`).join('')}
+<button class="btn sm ghost" data-go="applications">Track applications →</button></div>
+<div class="card"><h3 style="margin-bottom:12px">Best matches for you</h3>
+${jobs.slice(0,3).map(j=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="av" style="background:${HUES[j.id%6]}">${esc(j.co.slice(0,2).toUpperCase())}</span><div><b>${esc(j.title)}</b><div class="small mut">${esc(j.co)} · $${j.sal}k/yr</div></div><span class="pill mint" style="margin-left:auto">${j.match}%</span></div>`).join('')}
+<button class="btn sm" data-go="jobs" style="margin-top:14px">See all 12 jobs</button></div>
+</div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card tilt"><div style="font-size:30px">🧭</div><h3 style="margin:9px 0 6px">Employer pipeline</h3><p class="mut small" style="line-height:1.6">Move candidates from Applied to Hired with one tap per stage.</p><button class="btn sm ghost" data-go="pipeline" style="margin-top:12px">Open pipeline</button></div>
+<div class="card tilt"><div style="font-size:30px">📄</div><h3 style="margin:9px 0 6px">Resume strength 86%</h3><div class="meter" style="margin:10px 0"><i style="width:86%"></i></div><p class="mut small">Add two quantified achievements to pass 90%.</p><button class="btn sm ghost" data-go="resume" style="margin-top:12px">Improve resume</button></div>
+<div class="card tilt"><div style="font-size:30px">💰</div><h3 style="margin:9px 0 6px">Salary check</h3><p class="mut small" style="line-height:1.6">Senior Product Designers earn a median of $145k in this demo data.</p><button class="btn sm ghost" data-go="salary" style="margin-top:12px">View insights</button></div>
+</div>`;
+screens.jobs=()=>head('Find jobs 🔍','Search 12 demo roles with live filters — every card shows salary, match score and applicant count honestly.','<span class="pill hot" id="jobcount"></span>')+`
+<div class="toolbar"><input class="field" id="jq" placeholder="Search title, company or skill…">
+<select class="field" id="jcat"><option>All categories</option>${[...new Set(jobs.map(j=>j.cat))].map(c=>`<option>${c}</option>`).join('')}</select>
+<select class="field" id="jloc"><option>All locations</option>${[...new Set(jobs.map(j=>j.loc))].map(c=>`<option>${c}</option>`).join('')}</select>
+<select class="field" id="jsort"><option value="match">Best match</option><option value="sal">Highest salary</option><option value="apps">Most applicants</option></select></div>
+<div class="toolbar" id="jchips">${['All','Remote','Full-time','Hybrid','Contract'].map((c,i)=>`<button class="chip ${i?'':'on'}" data-jtype="${c}">${c}</button>`).join('')}</div>
+<div class="grid g2" id="jobgrid"></div>`;
+let jtype='All';
+function renderJobs(){const q=($('#jq')?.value||'').toLowerCase(),cat=$('#jcat')?.value,loc=$('#jloc')?.value,sort=$('#jsort')?.value||'match';
+let list=jobs.filter(j=>(!q||(j.title+j.co+j.tags.join(' ')).toLowerCase().includes(q))&&(cat==='All categories'||!cat||j.cat===cat)&&(loc==='All locations'||!loc||j.loc===loc)&&(jtype==='All'||j.type===jtype||j.loc===jtype));
+list.sort((a,b)=>sort==='sal'?b.sal-a.sal:sort==='apps'?b.apps-a.apps:b.match-a.match);
+$('#jobgrid').innerHTML=list.length?list.map(jobCard).join(''):`<div class="card empty" style="grid-column:1/-1"><div class="big">🔍</div><b>No jobs match those filters</b><p class="small" style="margin-top:6px">Try clearing the search or choosing another category.</p></div>`;
+$('#jobcount').textContent=list.length+' of '+jobs.length+' jobs';bindTilt()}
+screens.jobdetail=()=>{const j=currentJob;return head(esc(j.title),esc(j.co)+' · '+esc(j.loc)+' · '+esc(j.type)+' · Posted '+j.posted,`<span class="pill mint" style="font-size:14px;padding:8px 14px">${j.match}% match for you</span>`)+`
+<div class="grid" style="grid-template-columns:1.6fr 1fr">
+<div class="card"><h3>About the role</h3><p class="mut" style="line-height:1.75;margin:11px 0">Join ${esc(j.co)} to own meaningful work end to end. You will partner with product, engineering and design, ship weekly, and measure what you ship. This is demo copy inside the kit — replace it with your real job description.</p>
+<h3 style="margin:18px 0 9px">What you will do</h3>${['Own projects from discovery to launch','Work in a small, senior, remote-friendly team','Present work and decisions to stakeholders','Mentor teammates and raise the quality bar'].map(x=>`<p class="mut" style="padding:6px 0">◆&nbsp; ${x}</p>`).join('')}
+<h3 style="margin:18px 0 9px">Skills</h3>${j.tags.concat(['Communication','Ownership']).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+<div>
+<div class="card tilt" style="margin-bottom:16px"><span class="av" style="background:${HUES[j.id%6]};width:54px;height:54px;font-size:19px">${esc(j.co.slice(0,2).toUpperCase())}</span>
+<h3 style="margin:12px 0 4px">${esc(j.co)}</h3><p class="small mut">Product company · 51–200 people · Hiring now</p>
+<div class="ministats" style="grid-template-columns:1fr 1fr"><div class="ministat"><b>$${j.sal}k</b><span>Salary / year</span></div><div class="ministat"><b>${j.apps}</b><span>Applicants</span></div></div>
+<button class="btn" data-applyjob="${j.id}" style="width:100%;justify-content:center">${applied.has(j.id)?'✓ Application sent':'Apply for this job'}</button>
+<button class="btn ghost" data-save="${j.id}" style="width:100%;justify-content:center;margin-top:10px">${saved.has(j.id)?'♥ Saved':'♡ Save for later'}</button>
+<button class="btn ghost" data-go="company" style="width:100%;justify-content:center;margin-top:10px">View company page</button></div>
+<div class="card"><h3 style="margin-bottom:11px">Why you match</h3>${[['Skills overlap',92],['Salary fit',88],['Location fit',j.loc==='Remote'?100:76],['Experience level',90]].map(m=>`<div class="row" style="margin-bottom:11px"><span class="small" style="width:128px"><b>${m[0]}</b></span><div class="meter" style="flex:1"><i style="width:${m[1]}%"></i></div><b class="small">${m[1]}%</b></div>`).join('')}</div>
+</div></div>`};
+let applyStep=1;
+screens.apply=()=>{const j=currentJob;const steps=['Your details','Resume','Questions','Review'];
+let body='';
+if(applyStep===1)body=`<div class="grid g2"><div><label class="fl">Full name</label><input class="field" id="ap-name" value="Alex Morgan"></div><div><label class="fl">Email</label><input class="field" id="ap-email" value="alex@example.com"></div><div><label class="fl">Phone</label><input class="field" value="+880 1XXX-XXXXXX"></div><div><label class="fl">Portfolio / LinkedIn</label><input class="field" placeholder="https://…"></div></div>`;
+else if(applyStep===2)body=`<div class="card" style="text-align:center;padding:34px"><div style="font-size:40px">📄</div><b>Alex-Morgan-Resume.pdf</b><p class="small mut" style="margin:7px 0 15px">Uploaded · Resume strength 86% · Parsed 14 skills</p><button class="btn sm ghost" onclick="toast('📄 Demo: file picker would open here')">Replace file</button> <button class="btn sm" data-go="resume">Edit in Resume Builder</button></div>`;
+else if(applyStep===3)body=`<label class="fl">Why are you a great fit for ${esc(j.title)}?</label><textarea class="field" rows="4" id="ap-why">I have shipped similar work for 5+ years and love measurable outcomes…</textarea><div class="grid g2" style="margin-top:15px"><div><label class="fl">Notice period</label><select class="field"><option>Immediately</option><option>2 weeks</option><option selected>1 month</option></select></div><div><label class="fl">Expected salary ($k/yr)</label><input class="field" type="number" value="${j.sal}"></div></div>`;
+else body=`<div class="card"><h3>Review before sending</h3>${[['Role',j.title+' at '+j.co],['Name','Alex Morgan'],['Resume','Alex-Morgan-Resume.pdf (86% strength)'],['Match score',j.match+'%']].map(r=>`<div class="toggle-row"><span class="mut small">${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}<p class="small mut" style="margin-top:13px">The employer sees your profile, resume and answers. No fake urgency, no hidden steps.</p></div>`;
+return head('Apply — '+esc(j.title),'A calm 4-step application for '+esc(j.co)+'. Progress is always visible, nothing is asked twice.')+`
+<div class="steps">${steps.map((s,i)=>`<div class="step ${applyStep===i+1?'on':applyStep>i+1?'done':''}">${applyStep>i+1?'✓ ':''}${i+1}. ${s}</div>`).join('')}</div>
+${body}
+<div class="row" style="margin-top:20px;justify-content:space-between"><button class="btn ghost" id="ap-back" ${applyStep===1?'disabled style="opacity:.4"':''}>← Back</button>
+${applyStep<4?'<button class="btn" id="ap-next">Continue →</button>':'<button class="btn" id="ap-send">Send application 🚀</button>'}</div>`};
+screens.saved=()=>head('Saved jobs 🔖','Roles you bookmarked — apply before they close, or remove them with the heart.')+
+(saved.size?`<div class="grid g2">${jobs.filter(j=>saved.has(j.id)).map(jobCard).join('')}</div>`
+:`<div class="card empty"><div class="big">🔖</div><b>No saved jobs yet</b><p class="small" style="margin:7px 0 16px">Tap the heart on any job card and it will wait for you here.</p><button class="btn" data-go="jobs">Browse jobs</button></div>`);
+let myApps=[{job:2,stage:'Interview',date:'Applied 6 days ago',next:'Panel interview tomorrow 10:30'},{job:1,stage:'Screening',date:'Applied 2 days ago',next:'Recruiter review'},{job:5,stage:'Applied',date:'Applied yesterday',next:'Awaiting review'},{job:9,stage:'Offer',date:'Applied 3 weeks ago',next:'Offer expires Friday'}];
+screens.applications=()=>head('My applications 📨','Every application, its stage and the next step — no black hole.')+`
+<div class="card" style="overflow-x:auto"><table><tr><th>Role</th><th>Company</th><th>Stage</th><th>Next step</th><th></th></tr>
+${myApps.map(a=>{const j=jobs.find(x=>x.id===a.job);const stages=['Applied','Screening','Interview','Offer'];const idx=stages.indexOf(a.stage);
+return `<tr><td><b>${esc(j.title)}</b><div class="small mut">${a.date}</div></td><td>${esc(j.co)}</td>
+<td><span class="pill ${a.stage==='Offer'?'hot':a.stage==='Interview'?'mint':'amber'}">${a.stage}</span><div class="meter" style="width:110px;margin-top:7px"><i style="width:${(idx+1)*25}%"></i></div></td>
+<td class="small">${a.next}</td><td><button class="btn sm ghost" data-openjob="${j.id}">View</button></td></tr>`}).join('')}
+</table></div>
+<div class="card tilt" style="margin-top:16px"><div class="row"><span style="font-size:28px">🎉</span><div><b>Offer received — Marketing Lead at Bloomly</b><div class="small mut">Compare it against salary insights before you decide.</div></div><button class="btn sm" data-go="salary" style="margin-left:auto">Check salary</button></div></div>`;
+const STAGES=['Applied','Screening','Interview','Offer','Hired'];
+let candidates=[
+{name:'Alex Morgan',role:'Sr Product Designer',match:94,stage:2,exp:'5 yrs',loc:'Remote',stars:5},
+{name:'Jordan Lee',role:'Backend Engineer',match:91,stage:1,exp:'6 yrs',loc:'SF',stars:4},
+{name:'Riley Chen',role:'UX Researcher',match:89,stage:2,exp:'4 yrs',loc:'Remote',stars:5},
+{name:'Morgan Patel',role:'Product Manager',match:87,stage:3,exp:'7 yrs',loc:'Remote',stars:4},
+{name:'Casey Wu',role:'Frontend Developer',match:85,stage:4,exp:'5 yrs',loc:'Dhaka',stars:5},
+{name:'Sam Rivera',role:'Data Analyst',match:82,stage:0,exp:'3 yrs',loc:'NYC',stars:3},
+{name:'Nia Brooks',role:'Motion Designer',match:80,stage:1,exp:'4 yrs',loc:'Berlin',stars:4},
+{name:'Omar Farouk',role:'ML Engineer',match:90,stage:0,exp:'6 yrs',loc:'Remote',stars:5},
+{name:'Tara Nguyen',role:'DevOps Engineer',match:78,stage:0,exp:'5 yrs',loc:'Remote',stars:3},
+{name:'Leo Martins',role:'Marketing Lead',match:76,stage:3,exp:'8 yrs',loc:'London',stars:4}];
+screens.pipeline=()=>head('Candidate pipeline 🧭','Employer view: move candidates through stages with the arrow on each card. Counts update live.','<button class="btn" data-go="postjob">+ Post a job</button>')+`
+<div class="grid g4" style="margin-bottom:16px">${[['10','Candidates in pipeline'],['3','Interviews this week'],['2','Offers out'],['18 days','Median time to hire']].map(s=>`<div class="card stat"><span>${s[1]}</span><b>${s[0]}</b></div>`).join('')}</div>
+<div class="kanban" id="kanban"></div>`;
+function renderPipeline(){$('#kanban').innerHTML=STAGES.map((st,si)=>{const list=candidates.filter(c=>c.stage===si);
+return `<div class="kcol"><h4>${st}<span class="pill">${list.length}</span></h4>
+${list.length?list.map(c=>{const i=candidates.indexOf(c);return `<div class="kcard">
+<div class="row"><span class="av" style="background:${HUES[i%6]}">${c.name.split(' ').map(w=>w[0]).join('')}</span><div style="min-width:0"><b class="small">${c.name}</b><div class="small mut">${c.role}</div></div></div>
+<div class="row" style="margin-top:10px"><span class="pill ${c.match>=90?'mint':'amber'}">${c.match}% match</span><span class="small mut">${c.exp} · ${c.loc}</span></div>
+<div class="row" style="margin-top:11px"><button class="btn sm ghost" data-cand="${i}">Profile</button>
+${si<4?`<button class="btn sm" data-advance="${i}" style="margin-left:auto">→ ${STAGES[si+1]}</button>`:'<span class="pill mint" style="margin-left:auto">🎉 Hired</span>'}</div></div>`}).join(''):'<p class="small mut" style="text-align:center;padding:22px 0">No candidates here yet</p>'}
+</div>`}).join('')}
+let currentCand=candidates[0];
+screens.candidate=()=>{const c=currentCand;return head(c.name,c.role+' · '+c.exp+' experience · '+c.loc,'<span class="pill mint" style="font-size:14px;padding:8px 14px">'+c.match+'% match</span>')+`
+<div class="grid" style="grid-template-columns:1.6fr 1fr">
+<div class="card"><h3>About</h3><p class="mut" style="line-height:1.75;margin:11px 0">Senior practitioner with a portfolio of shipped, measured work. Strong communicator, calm under deadlines, and looking for a team where quality is a habit — demo profile copy for the kit.</p>
+<h3 style="margin:16px 0 9px">Experience</h3>
+${[['Senior role','Nova Labs','2022 — Present'],['Mid-level role','PixelCo','2019 — 2022'],['Junior role','Studio Kite','2017 — 2019']].map(e=>`<div class="toggle-row"><div><b>${e[0]}</b><div class="small mut">${e[1]}</div></div><span class="small mut">${e[2]}</span></div>`).join('')}
+<h3 style="margin:16px 0 9px">Skills</h3>${['Design Systems','Figma','Prototyping','UX Research','Accessibility','Mentoring'].map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+<div>
+<div class="card tilt" style="margin-bottom:16px;text-align:center"><span class="av" style="background:${HUES[0]};width:64px;height:64px;font-size:22px;margin:auto">${c.name.split(' ').map(w=>w[0]).join('')}</span>
+<h3 style="margin:12px 0 3px">${c.name}</h3><p class="small mut">Stage: <b>${STAGES[c.stage]}</b></p>
+<div class="stars" id="candstars" style="margin:12px 0">${[1,2,3,4,5].map(n=>`<button data-star="${n}" class="${n<=c.stars?'on':''}" aria-label="${n} stars">★</button>`).join('')}</div>
+<button class="btn" data-go="messages" style="width:100%;justify-content:center">Message candidate</button>
+<button class="btn ghost" data-go="interviews" style="width:100%;justify-content:center;margin-top:10px">Schedule interview</button></div>
+<div class="card"><h3 style="margin-bottom:11px">Match breakdown</h3>${[['Skills',94],['Experience',90],['Location',100],['Salary fit',86]].map(m=>`<div class="row" style="margin-bottom:11px"><span class="small" style="width:104px"><b>${m[0]}</b></span><div class="meter" style="flex:1"><i style="width:${m[1]}%"></i></div><b class="small">${m[1]}%</b></div>`).join('')}</div>
+</div></div>`};
+let companies=[
+{name:'Nova Labs',ind:'Product SaaS',size:'51–200',loc:'Remote-first',open:6,rating:'4.8'},
+{name:'LayerLabs',ind:'Developer Tools',size:'201–500',loc:'San Francisco',open:9,rating:'4.6'},
+{name:'PixelCo',ind:'Design Studio',size:'11–50',loc:'Remote',open:3,rating:'4.9'},
+{name:'Aurora Health',ind:'HealthTech',size:'501–1000',loc:'Dhaka',open:12,rating:'4.5'},
+{name:'FinEdge',ind:'Fintech',size:'201–500',loc:'New York',open:5,rating:'4.4'},
+{name:'Synthex AI',ind:'Artificial Intelligence',size:'51–200',loc:'Remote',open:8,rating:'4.7'}];
+let followed=new Set(['Nova Labs']);
+screens.companies=()=>head('Companies 🏢','Follow companies to hear about new roles first. Ratings are demo data in this kit.')+`
+<div class="toolbar"><input class="field" id="cq" placeholder="Search companies or industries…"></div>
+<div class="grid g3" id="cogrid"></div>`;
+function renderCompanies(){const q=($('#cq')?.value||'').toLowerCase();
+const list=companies.filter(c=>(c.name+c.ind+c.loc).toLowerCase().includes(q));
+$('#cogrid').innerHTML=list.length?list.map((c,i)=>`<div class="card tilt">
+<span class="av" style="background:${HUES[i%6]};width:52px;height:52px;font-size:18px">${esc(c.name.slice(0,2).toUpperCase())}</span>
+<h3 style="margin:13px 0 4px">${esc(c.name)}</h3><p class="small mut">${esc(c.ind)} · ${c.size} people<br>${esc(c.loc)}</p>
+<div class="row" style="margin:13px 0"><span class="pill amber">★ ${c.rating}</span><span class="pill mint">${c.open} open roles</span></div>
+<div class="row"><button class="btn sm" data-go="company">View page</button>
+<button class="btn sm ghost" data-follow="${esc(c.name)}">${followed.has(c.name)?'✓ Following':'+ Follow'}</button></div></div>`).join('')
+:`<div class="card empty" style="grid-column:1/-1"><div class="big">🏢</div><b>No companies match</b><p class="small" style="margin-top:6px">Try another name or industry.</p></div>`;bindTilt()}
+screens.company=()=>head('Nova Labs','Product SaaS · Remote-first · 51–200 people · ★ 4.8 demo rating','<button class="btn" data-follow="Nova Labs">'+(followed.has('Nova Labs')?'✓ Following':'+ Follow company')+'</button>')+`
+<div class="card tilt" style="padding:30px;margin-bottom:16px;background:linear-gradient(135deg,rgba(139,124,246,.28),rgba(255,138,122,.18))">
+<h3 style="font-size:26px">We build tools teams actually love.</h3>
+<p class="mut" style="line-height:1.7;margin-top:10px;max-width:640px">Remote-first, async by default, generous learning budget and a real four-day summer week. Demo company story — replace with your own culture, perks and photos.</p>
+<div style="margin-top:15px">${['Remote-first','Health cover','Learning budget','Equity','Flexible hours','Annual retreat'].map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+<h3 style="margin-bottom:13px">Open roles at Nova Labs</h3>
+<div class="grid g2">${jobs.filter(j=>j.co==='Nova Labs').map(jobCard).join('')}</div>
+<div class="grid g3" style="margin-top:16px">${[['4.8','Demo rating'],['92%','Would recommend'],['18 days','Avg. time to hire']].map(s=>`<div class="card stat"><span>${s[1]}</span><b>${s[0]}</b></div>`).join('')}</div>`;
+screens.postjob=()=>head('Post a job ➕','Employer flow with a live preview — publish and the role appears in Find Jobs instantly.')+`
+<div class="grid" style="grid-template-columns:1.25fr 1fr">
+<div class="card">
+<div style="margin-bottom:14px"><label class="fl">Job title</label><input class="field" id="pj-title" value="Senior Product Designer"></div>
+<div class="grid g2">
+<div><label class="fl">Company</label><input class="field" id="pj-co" value="Nova Labs"></div>
+<div><label class="fl">Location</label><input class="field" id="pj-loc" value="Remote"></div>
+<div><label class="fl">Category</label><select class="field" id="pj-cat"><option>Design</option><option>Engineering</option><option>Product</option><option>Data</option><option>Marketing</option><option>Support</option></select></div>
+<div><label class="fl">Type</label><select class="field" id="pj-type"><option>Full-time</option><option>Hybrid</option><option>Contract</option></select></div>
+<div><label class="fl">Salary ($k / year)</label><input class="field" id="pj-sal" type="number" value="145"></div>
+<div><label class="fl">Skills (comma separated)</label><input class="field" id="pj-tags" value="Figma, Design Systems"></div>
+</div>
+<div style="margin-top:14px"><label class="fl">Description</label><textarea class="field" rows="3">Own design end to end with a senior, remote-friendly team.</textarea></div>
+<div class="toggle-row"><div><b>Feature this job</b><div class="small mut">Show a 🔥 Hot badge in search results</div></div><button class="switch on" data-switch aria-label="Feature job"></button></div>
+<button class="btn" id="pj-publish" style="margin-top:16px">Publish job 🚀</button>
+</div>
+<div><h3 style="margin-bottom:12px">Live preview</h3><div id="pj-preview"></div>
+<div class="card" style="margin-top:16px"><h3>Posting tips</h3>${['Show the salary — matched applications rise sharply','Name 3–5 real skills, not 20','Say where and how the team works'].map(t=>`<p class="mut small" style="padding:7px 0;line-height:1.55">◆&nbsp; ${t}</p>`).join('')}</div></div>
+</div>`;
+function pjPreview(){const j={id:99,title:$('#pj-title').value||'Untitled role',co:$('#pj-co').value||'Your company',loc:$('#pj-loc').value||'Remote',type:$('#pj-type').value,sal:+$('#pj-sal').value||0,match:90,tags:$('#pj-tags').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4),posted:'Just now',apps:0,hot:1};
+$('#pj-preview').innerHTML=jobCard(j);$$('#pj-preview button').forEach(b=>{b.removeAttribute('data-save');b.removeAttribute('data-openjob');b.removeAttribute('data-applyjob');b.onclick=()=>toast('👀 This is a live preview — publish to make it real')});bindTilt()}
+let interviews=[
+{who:'Alex Morgan',role:'Sr Product Designer',when:'Tomorrow · 10:30 AM',kind:'Video call',status:'Confirmed'},
+{who:'Riley Chen',role:'UX Researcher',when:'Tomorrow · 2:00 PM',kind:'Portfolio review',status:'Confirmed'},
+{who:'Jordan Lee',role:'Backend Engineer',when:'Thu · 11:00 AM',kind:'Technical panel',status:'Awaiting reply'},
+{who:'Morgan Patel',role:'Product Manager',when:'Fri · 4:30 PM',kind:'Final round',status:'Confirmed'}];
+screens.interviews=()=>head('Interviews 🗓️','Upcoming interviews with confirm and reschedule actions.','<button class="btn" id="iv-add">+ Schedule interview</button>')+`
+<div class="grid g2" id="ivgrid"></div>`;
+function renderInterviews(){$('#ivgrid').innerHTML=interviews.map((v,i)=>`<div class="card tilt">
+<div class="row"><span class="av" style="background:${HUES[i%6]}">${v.who.split(' ').map(w=>w[0]).join('')}</span>
+<div><b>${v.who}</b><div class="small mut">${v.role}</div></div>
+<span class="pill ${v.status==='Confirmed'?'mint':'amber'}" style="margin-left:auto">${v.status}</span></div>
+<p style="margin:15px 0" class="mut">🗓️ ${v.when}<br>📹 ${v.kind}</p>
+<div class="row"><button class="btn sm" data-ivconfirm="${i}">${v.status==='Confirmed'?'✓ Confirmed':'Confirm'}</button>
+<button class="btn sm ghost" data-ivresched="${i}">Reschedule</button>
+<button class="btn sm ghost" data-go="messages">Message</button></div></div>`).join('');bindTilt()}
+let chatMsgs=[{me:0,t:'Hi Alex! Your portfolio stood out — especially the design-system case study.'},{me:1,t:'Thank you! That project cut our UI build time by 40%. Happy to walk through it.'},{me:0,t:'Perfect. Panel interview tomorrow at 10:30 AM, video call. Anything you need from us?'},{me:1,t:'Just the panel names if possible. Looking forward to it!'}];
+screens.messages=()=>head('Messages 💬','Candidate and employer messaging in one calm thread.')+`
+<div class="grid" style="grid-template-columns:290px 1fr">
+<div class="card" style="padding:13px">${[['Nova Labs','Panel interview tomorrow…','2'],['LayerLabs','Thanks for applying!',''],['PixelCo','Your research portfolio…','1']].map((m,i)=>`<button class="navbtn ${i?'':'on'}" style="margin-bottom:6px"><span class="av" style="background:${HUES[i%6]};width:36px;height:36px;font-size:13px">${m[0].slice(0,2).toUpperCase()}</span><span style="min-width:0"><b class="small">${m[0]}</b><br><span class="small" style="opacity:.75">${m[1]}</span></span>${m[2]?`<span class="pill hot" style="margin-left:auto">${m[2]}</span>`:''}</button>`).join('')}</div>
+<div class="card"><div class="row" style="margin-bottom:15px"><span class="av" style="background:${HUES[0]}">NL</span><div><b>Nova Labs — Hiring Team</b><div class="small" style="color:var(--mint)">● Online now</div></div></div>
+<div class="chat" id="chatbox"></div>
+<div class="row" style="margin-top:15px"><input class="field" id="chatin" placeholder="Write a message…" style="flex:1"><button class="btn" id="chatsend">Send ➤</button></div></div>
+</div>`;
+function renderChat(){$('#chatbox').innerHTML=chatMsgs.map(m=>`<div class="bubble ${m.me?'me':''}">${esc(m.t)}</div>`).join('');$('#chatbox').scrollTop=9999}
+let resumeSkills=['Figma','Design Systems','UX Research','Prototyping'];
+screens.resume=()=>head('Resume builder 📄','Edit on the left, watch the resume update live on the right. Strength score included.')+`
+<div class="grid g2">
+<div class="card">
+<div style="margin-bottom:13px"><label class="fl">Full name</label><input class="field" id="rs-name" value="Alex Morgan"></div>
+<div style="margin-bottom:13px"><label class="fl">Headline</label><input class="field" id="rs-head" value="Senior Product Designer · 5 yrs"></div>
+<div style="margin-bottom:13px"><label class="fl">Summary</label><textarea class="field" id="rs-sum" rows="3">Designer who ships measurable product outcomes — design systems, research and delightful interfaces.</textarea></div>
+<label class="fl">Skills</label><div id="rs-skilltags" style="margin-bottom:10px"></div>
+<div class="row"><input class="field" id="rs-newskill" placeholder="Add a skill…" style="flex:1"><button class="btn sm" id="rs-addskill">+ Add</button></div>
+<div style="margin-top:18px"><div class="row" style="justify-content:space-between"><b>Resume strength</b><b id="rs-score">86%</b></div>
+<div class="meter" style="margin-top:9px"><i id="rs-meter" style="width:86%"></i></div>
+<p class="small mut" style="margin-top:9px">Tip: quantified achievements and 6+ skills push you past 90%.</p></div>
+<button class="btn" style="margin-top:16px" onclick="toast('⬇️ Demo: PDF export would download here')">Download PDF</button>
+</div>
+<div class="card tilt" id="rs-preview"></div>
+</div>`;
+function renderResume(){const name=$('#rs-name').value,head2=$('#rs-head').value,sum=$('#rs-sum').value;
+$('#rs-skilltags').innerHTML=resumeSkills.map((s,i)=>`<span class="tag">${esc(s)} <button data-rmskill="${i}" aria-label="Remove skill" style="color:var(--coral);font-weight:900">×</button></span>`).join('');
+const score=Math.min(98,62+resumeSkills.length*4+(sum.length>60?8:0));
+$('#rs-score').textContent=score+'%';$('#rs-meter').style.width=score+'%';
+$('#rs-preview').innerHTML=`<div class="row"><span class="av" style="background:${HUES[0]};width:56px;height:56px;font-size:20px">${esc(name.split(' ').map(w=>w[0]).join('').slice(0,2)||'AM')}</span><div><h3 style="font-size:22px">${esc(name)||'Your name'}</h3><p class="small mut">${esc(head2)}</p></div><span class="pill mint" style="margin-left:auto">${score}%</span></div>
+<p class="mut" style="line-height:1.7;margin:16px 0">${esc(sum)}</p>
+<h4 style="margin-bottom:9px">Experience</h4>${[['Senior Product Designer','Nova Labs · 2022—Present','Led design system used by 4 product squads'],['Product Designer','PixelCo · 2019—2022','Shipped onboarding that lifted activation 23%']].map(e=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>${e[0]}</b><div class="small mut">${e[1]}</div><div class="small" style="margin-top:3px">${e[2]}</div></div>`).join('')}
+<h4 style="margin:15px 0 9px">Skills</h4>${resumeSkills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}`}
+const SALARY={'Product Designer':[95,128,145,172],'Backend Engineer':[110,142,168,198],'Data Analyst':[78,102,118,141],'Product Manager':[105,134,152,184],'Frontend Developer':[82,108,126,152]};
+screens.salary=()=>head('Salary insights 💰','Demo market data by role — median, range and where an offer sits.')+`
+<div class="toolbar" id="salchips">${Object.keys(SALARY).map((r,i)=>`<button class="chip ${i?'':'on'}" data-salrole="${r}">${r}</button>`).join('')}</div>
+<div class="card" id="salbox"></div>`;
+function renderSalary(role){const d=SALARY[role];const labels=['25th percentile','Median','75th percentile','Top 10%'];
+$('#salbox').innerHTML=`<h3 style="margin-bottom:5px">${role}</h3><p class="small mut" style="margin-bottom:18px">Annual base salary, demo dataset · Updated this month</p>
+${d.map((v,i)=>`<div class="row" style="margin-bottom:15px"><span class="small" style="width:140px"><b>${labels[i]}</b></span><div class="meter" style="flex:1;height:15px"><i style="width:${v/2.1}%"></i></div><b style="width:64px;text-align:right">$${v}k</b></div>`).join('')}
+<div class="card tilt" style="margin-top:8px"><div class="row"><span style="font-size:27px">💡</span><p class="mut" style="line-height:1.6">An offer at the <b style="color:var(--tx)">75th percentile ($${d[2]}k)</b> beats three quarters of the market for ${role}s. Negotiate with data, not hope.</p></div></div>`}
+let notifs=[
+{icon:'🗓️',t:'Interview tomorrow 10:30 AM',s:'Nova Labs · Senior Product Designer · Video call',read:0},
+{icon:'🎯',t:'New 94% match found',s:'Senior Product Designer at Nova Labs matches your skills',read:0},
+{icon:'💬',t:'Nova Labs replied',s:'“Panel interview tomorrow at 10:30 AM…”',read:0},
+{icon:'🎉',t:'Offer received',s:'Marketing Lead at Bloomly — expires Friday',read:1},
+{icon:'🔖',t:'Saved job closing soon',s:'UX Researcher at PixelCo closes in 2 days',read:1}];
+screens.notifications=()=>head('Notifications 🔔','Matches, replies, interviews and offers — mark them read as you go.','<button class="btn ghost" id="nt-all">Mark all read</button>')+`
+<div class="grid" id="ntlist"></div>`;
+function renderNotifs(){$('#ntlist').innerHTML=notifs.map((n,i)=>`<div class="card" style="${n.read?'opacity:.62':''}"><div class="row"><span style="font-size:26px">${n.icon}</span><div><b>${n.t}</b><div class="small mut">${n.s}</div></div>
+${n.read?'<span class="pill" style="margin-left:auto">Read</span>':`<button class="btn sm" data-ntread="${i}" style="margin-left:auto">Mark read</button>`}</div></div>`).join('')}
+screens.settings=()=>head('Settings ⚙️','Theme, accent colour and job-alert preferences — changes apply instantly.')+`
+<div class="grid g2">
+<div class="card"><h3 style="margin-bottom:13px">Appearance</h3>
+<div class="toggle-row"><div><b>Light theme</b><div class="small mut">Switch the whole kit to light mode</div></div><button class="switch" id="set-theme" aria-label="Light theme"></button></div>
+<label class="fl" style="margin-top:16px">Accent colour</label>
+<div class="accents">${[['#8b7cf6','#ff8a7a'],['#5ec8e6','#8b7cf6'],['#5ee6b8','#5ec8e6'],['#ffc46b','#ff8a7a'],['#fb8fb8','#8b7cf6']].map((a,i)=>`<button class="swatch ${i?'':'on'}" data-accent="${a[0]}|${a[1]}" style="background:linear-gradient(135deg,${a[0]},${a[1]})" aria-label="Accent ${i+1}"></button>`).join('')}</div>
+<p class="small mut" style="margin-top:14px;line-height:1.6">Buttons, gradients and highlights follow your accent everywhere.</p></div>
+<div class="card"><h3 style="margin-bottom:6px">Job alerts & privacy</h3>
+${[['Daily match digest','New 85%+ matches every morning',1],['Interview reminders','1 hour before each interview',1],['Company follow alerts','New roles from followed companies',0],['Public profile','Employers can find you in search',1],['Salary visibility','Show expected salary to employers',0]].map(t=>`<div class="toggle-row"><div><b>${t[0]}</b><div class="small mut">${t[1]}</div></div><button class="switch ${t[2]?'on':''}" data-switch aria-label="${t[0]}"></button></div>`).join('')}
+<button class="btn" style="margin-top:16px" onclick="toast('✅ Settings saved')">Save settings</button></div>
+</div>`;
+screens.auth=()=>head('Welcome to Talvio 🔐','Sign in or create an account — candidate and employer in one place.')+`
+<div class="card tilt" style="max-width:480px;margin:auto;padding:30px">
+<div style="text-align:center;margin-bottom:20px"><span class="logomark" style="width:56px;height:56px;font-size:27px;margin:auto;display:grid">◆</span>
+<h3 style="font-size:23px;margin-top:13px" id="auth-title">Sign in</h3><p class="small mut">Find work. Hire talent. Feel the match.</p></div>
+<div class="toolbar" style="justify-content:center"><button class="chip on" id="auth-in">Sign in</button><button class="chip" id="auth-up">Create account</button></div>
+<div id="auth-name" style="display:none;margin-bottom:13px"><label class="fl">Full name</label><input class="field" placeholder="Alex Morgan"></div>
+<div style="margin-bottom:13px"><label class="fl">Email</label><input class="field" type="email" placeholder="you@example.com"></div>
+<div style="margin-bottom:8px"><label class="fl">Password</label><input class="field" id="auth-pass" type="password" placeholder="••••••••"></div>
+<div class="meter"><i id="auth-meter" style="width:0%"></i></div><p class="small mut" id="auth-strength" style="margin:8px 0 16px">Password strength: —</p>
+<button class="btn" id="auth-go" style="width:100%;justify-content:center">Sign in →</button>
+<p class="small mut" style="text-align:center;margin-top:15px">Demo auth screen — wire it to your own backend.</p></div>`;
+screens.mobile=()=>head('Mobile app 📱','The pocket job board — home, jobs, saved and profile tabs, all working. Tap the tabs.')+`
+<div class="phone">
+<div class="pscreen on" data-ps="home">
+<div class="row" style="justify-content:space-between"><b style="font-size:19px">Talvio ◆</b><span>🔔</span></div>
+<input class="field" placeholder="🔍 Search jobs, companies, skills…" style="margin:15px 0">
+<div class="card" style="background:linear-gradient(135deg,rgba(139,124,246,.4),rgba(255,138,122,.3));padding:17px">
+<span class="pill hot">Featured · 94% match</span><h3 style="margin:11px 0 4px">Senior Product Designer</h3>
+<p class="small mut">Nova Labs · Remote · $145k/yr</p>
+<button class="btn sm" data-applyjob="1" style="margin-top:13px">${applied.has(1)?'✓ Applied':'Apply in 1 tap'}</button></div>
+<h4 style="margin:17px 0 10px">Recommended for you</h4>
+${jobs.slice(1,4).map(j=>`<div class="card" style="padding:13px;margin-bottom:10px"><div class="row"><span class="av" style="background:${HUES[j.id%6]};width:36px;height:36px;font-size:13px">${esc(j.co.slice(0,2).toUpperCase())}</span><div style="min-width:0"><b class="small">${esc(j.title)}</b><div class="small mut">${esc(j.co)} · $${j.sal}k</div></div><span class="pill mint" style="margin-left:auto">${j.match}%</span></div></div>`).join('')}
+</div>
+<div class="pscreen" data-ps="jobs"><b style="font-size:19px">Jobs near you</b>
+<div style="margin-top:15px">${jobs.slice(0,5).map(j=>`<div class="card" style="padding:13px;margin-bottom:10px"><b class="small">${esc(j.title)}</b><div class="small mut">${esc(j.co)} · ${esc(j.loc)} · $${j.sal}k/yr</div><div class="row" style="margin-top:9px"><span class="pill amber">${j.match}% match</span><button class="btn sm ghost" data-openjob="${j.id}" style="margin-left:auto">View</button></div></div>`).join('')}</div></div>
+<div class="pscreen" data-ps="saved"><b style="font-size:19px">Saved jobs 🔖</b>
+<div style="margin-top:15px">${saved.size?jobs.filter(j=>saved.has(j.id)).map(j=>`<div class="card" style="padding:13px;margin-bottom:10px"><b class="small">${esc(j.title)}</b><div class="small mut">${esc(j.co)} · $${j.sal}k/yr</div></div>`).join(''):'<p class="mut small">Nothing saved yet — tap ♥ on a job.</p>'}</div></div>
+<div class="pscreen" data-ps="profile"><div style="text-align:center;padding-top:12px"><span class="av" style="background:${HUES[0]};width:66px;height:66px;font-size:23px;margin:auto">AM</span>
+<h3 style="margin:13px 0 3px">Alex Morgan</h3><p class="small mut">Senior Product Designer · Remote</p>
+<span class="pill mint" style="margin-top:11px">Resume strength 86%</span></div>
+${[['📨','My applications','7 active'],['🗓️','Interviews','3 this week'],['💬','Messages','2 unread'],['⚙️','Settings','']].map(r=>`<div class="toggle-row"><span>${r[0]} <b class="small">${r[1]}</b></span><span class="small mut">${r[2]} ›</span></div>`).join('')}</div>
+<div class="ptabs">${[['home','🏠','Home'],['jobs','💼','Jobs'],['saved','🔖','Saved'],['profile','👤','Profile']].map((t,i)=>`<button class="ptab ${i?'':'on'}" data-ptab="${t[0]}"><span style="font-size:19px">${t[1]}</span>${t[2]}</button>`).join('')}</div>
+</div>
+<p class="mut small" style="text-align:center;margin-top:17px">Hover the phone — it straightens from its 3D tilt. Reduced-motion is respected.</p>`;
+screens.help=()=>head('Help & empty states ❓','FAQs, support and the honest empty states every real product needs.')+`
+<div class="grid g2"><div>
+${[['How does the match score work?','It blends skills overlap, salary fit, location and experience level. Every job detail page shows the breakdown — no mystery numbers.'],
+['Is applying really free for candidates?','Yes. Candidates never pay to apply, save jobs or message employers in this product model.'],
+['What does the Agency licence include?','The full source code (GitHub) plus everything in the Personal licence, for client and agency work.'],
+['Can I use Talvio for my own job board?','Yes — that is exactly what it is for. Swap the demo data for your API and brand.']].map(f=>`<div class="faq"><button>${f[0]}<span>＋</span></button><div class="ans">${f[1]}</div></div>`).join('')}
+</div><div>
+<div class="card empty" style="margin-bottom:16px"><div class="big">📭</div><b>No applications yet</b><p class="small" style="margin:7px 0 15px">When you apply, tracking appears here instantly.</p><button class="btn sm" data-go="jobs">Find your first job</button></div>
+<div class="card tilt"><h3>Still stuck?</h3><p class="mut small" style="line-height:1.65;margin:9px 0 14px">Message support and a human replies within one business day (demo copy).</p><button class="btn sm" data-go="messages">Contact support</button></div>
+</div></div>`;
+/* ---------- engine ---------- */
+$('#sidenav').innerHTML=NAV.map(n=>(n[0]?`<h4>${n[0]}</h4>`:'')+`<button class="navbtn" data-nav="${n[1]}"><span>${n[2]}</span>${n[3]}</button>`).join('');
+$('#screens').innerHTML=NAV.map(n=>`<section class="screen" id="scr-${n[1]}"></section>`).join('');
+let cur='overview';
+function show(id){cur=id;const el=$('#scr-'+id);el.innerHTML=screens[id]();
+$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+$$('.navbtn').forEach(b=>b.classList.toggle('on',b.dataset.nav===id));
+if(id==='jobs'){renderJobs();['jq','jcat','jloc','jsort'].forEach(x=>$('#'+x).addEventListener('input',renderJobs))}
+if(id==='pipeline')renderPipeline();
+if(id==='companies'){renderCompanies();$('#cq').addEventListener('input',renderCompanies)}
+if(id==='interviews')renderInterviews();
+if(id==='messages'){renderChat();const send=()=>{const v=$('#chatin').value.trim();if(!v)return;chatMsgs.push({me:1,t:v});$('#chatin').value='';renderChat();setTimeout(()=>{chatMsgs.push({me:0,t:'Thanks Alex — noted! We will confirm the panel names shortly.'});if(cur==='messages')renderChat()},900)};
+$('#chatsend').onclick=send;$('#chatin').addEventListener('keydown',e=>{if(e.key==='Enter')send()})}
+if(id==='resume'){renderResume();['rs-name','rs-head','rs-sum'].forEach(x=>$('#'+x).addEventListener('input',renderResume));
+$('#rs-addskill').onclick=()=>{const v=$('#rs-newskill').value.trim();if(v){resumeSkills.push(v);$('#rs-newskill').value='';renderResume();toast('✅ Skill added: '+v)}}}
+if(id==='salary')renderSalary('Product Designer');
+if(id==='notifications'){renderNotifs();$('#nt-all').onclick=()=>{notifs.forEach(n=>n.read=1);renderNotifs();toast('🔔 All notifications marked read')}}
+if(id==='postjob'){pjPreview();['pj-title','pj-co','pj-loc','pj-type','pj-sal','pj-tags'].forEach(x=>$('#'+x).addEventListener('input',pjPreview));
+$('#pj-publish').onclick=()=>{const j={id:Date.now(),title:$('#pj-title').value||'Untitled role',co:$('#pj-co').value||'Your company',loc:$('#pj-loc').value||'Remote',type:$('#pj-type').value,cat:$('#pj-cat').value,sal:+$('#pj-sal').value||0,match:90,tags:$('#pj-tags').value.split(',').map(s=>s.trim()).filter(Boolean),posted:'Just now',apps:0,hot:1};
+jobs.unshift(j);toast('🚀 Published: '+j.title+' — now live in Find Jobs');show('jobs');$('#app').scrollIntoView({behavior:'smooth'})}}
+if(id==='apply'){const nx=$('#ap-next'),bk=$('#ap-back'),sd=$('#ap-send');
+if(nx)nx.onclick=()=>{applyStep++;show('apply')};
+if(bk&&applyStep>1)bk.onclick=()=>{applyStep--;show('apply')};
+if(sd)sd.onclick=()=>{applied.add(currentJob.id);if(!myApps.some(a=>a.job===currentJob.id))myApps.unshift({job:currentJob.id,stage:'Applied',date:'Applied just now',next:'Awaiting recruiter review'});
+applyStep=1;toast('🎉 Application sent to '+currentJob.co+'!');show('applications')}}
+if(id==='auth'){const setMode=up=>{$('#auth-in').classList.toggle('on',!up);$('#auth-up').classList.toggle('on',up);
+$('#auth-name').style.display=up?'block':'none';$('#auth-title').textContent=up?'Create account':'Sign in';$('#auth-go').textContent=up?'Create account →':'Sign in →'};
+$('#auth-in').onclick=()=>setMode(0);$('#auth-up').onclick=()=>setMode(1);
+$('#auth-pass').addEventListener('input',e=>{const v=e.target.value;let s=0;if(v.length>=6)s++;if(v.length>=10)s++;if(/[A-Z]/.test(v)&&/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+$('#auth-meter').style.width=(s*25)+'%';$('#auth-strength').textContent='Password strength: '+['—','Weak','Fair','Good','Strong'][s]});
+$('#auth-go').onclick=()=>{toast('👋 Welcome to Talvio! (demo)');show('overview')}}
+if(id==='settings'){$('#set-theme').onclick=e=>{const light=document.documentElement.dataset.theme!=='light';
+document.documentElement.dataset.theme=light?'light':'dark';e.currentTarget.classList.toggle('on',light);toast(light?'☀️ Light theme on':'🌙 Dark theme on')}}
+bindTilt()}
+document.addEventListener('click',e=>{
+const nav=e.target.closest('[data-nav]');if(nav){show(nav.dataset.nav);return}
+const go=e.target.closest('[data-go]');if(go){show(go.dataset.go);$('#app').scrollIntoView({behavior:'smooth'});return}
+const sv=e.target.closest('[data-save]');if(sv){const id=+sv.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);
+toast(saved.has(id)?'🔖 Job saved':'Removed from saved');show(cur);return}
+const oj=e.target.closest('[data-openjob]');if(oj){currentJob=jobs.find(j=>j.id===+oj.dataset.openjob)||jobs[0];show('jobdetail');$('#app').scrollIntoView({behavior:'smooth'});return}
+const aj=e.target.closest('[data-applyjob]');if(aj){currentJob=jobs.find(j=>j.id===+aj.dataset.applyjob)||jobs[0];
+if(applied.has(currentJob.id)){toast('✓ You already applied to this role');show('applications')}else{applyStep=1;show('apply');$('#app').scrollIntoView({behavior:'smooth'})}return}
+const jt=e.target.closest('[data-jtype]');if(jt){jtype=jt.dataset.jtype;$$('#jchips .chip').forEach(c=>c.classList.toggle('on',c===jt));renderJobs();return}
+const adv=e.target.closest('[data-advance]');if(adv){const c=candidates[+adv.dataset.advance];c.stage=Math.min(4,c.stage+1);
+toast('🧭 '+c.name+' moved to '+STAGES[c.stage]);renderPipeline();return}
+const cd=e.target.closest('[data-cand]');if(cd){currentCand=candidates[+cd.dataset.cand];show('candidate');return}
+const st=e.target.closest('[data-star]');if(st){currentCand.stars=+st.dataset.star;show('candidate');toast('★ Rated '+currentCand.stars+' stars');return}
+const fo=e.target.closest('[data-follow]');if(fo){const n=fo.dataset.follow;followed.has(n)?followed.delete(n):followed.add(n);
+toast(followed.has(n)?'🏢 Following '+n:'Unfollowed '+n);show(cur);return}
+const ic=e.target.closest('[data-ivconfirm]');if(ic){interviews[+ic.dataset.ivconfirm].status='Confirmed';renderInterviews();toast('🗓️ Interview confirmed');return}
+const ir=e.target.closest('[data-ivresched]');if(ir){interviews[+ir.dataset.ivresched].when='Rescheduled · Fri 11:00 AM';interviews[+ir.dataset.ivresched].status='Awaiting reply';renderInterviews();toast('🗓️ Reschedule proposed for Fri 11:00 AM');return}
+if(e.target.id==='iv-add'){interviews.unshift({who:'Omar Farouk',role:'ML Engineer',when:'Mon · 9:30 AM',kind:'Video call',status:'Awaiting reply'});renderInterviews();toast('🗓️ Interview scheduled with Omar Farouk');return}
+const sr=e.target.closest('[data-salrole]');if(sr){$$('#salchips .chip').forEach(c=>c.classList.toggle('on',c===sr));renderSalary(sr.dataset.salrole);return}
+const nt=e.target.closest('[data-ntread]');if(nt){notifs[+nt.dataset.ntread].read=1;renderNotifs();return}
+const rm=e.target.closest('[data-rmskill]');if(rm){resumeSkills.splice(+rm.dataset.rmskill,1);renderResume();return}
+const sw=e.target.closest('[data-switch]');if(sw){sw.classList.toggle('on');return}
+const ac=e.target.closest('[data-accent]');if(ac){const[a,b]=ac.dataset.accent.split('|');document.documentElement.style.setProperty('--acc',a);document.documentElement.style.setProperty('--acc2',b);
+$$('.swatch').forEach(s=>s.classList.toggle('on',s===ac));toast('🎨 Accent colour updated');return}
+const pt=e.target.closest('[data-ptab]');if(pt){$$('.ptab').forEach(t=>t.classList.toggle('on',t===pt));
+$$('.pscreen').forEach(s=>s.classList.toggle('on',s.dataset.ps===pt.dataset.ptab));return}
+const fq=e.target.closest('.faq button');if(fq){fq.parentElement.classList.toggle('open');return}
+});
+/* 3D hero + tilt + counters + reveal */
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced){const stage=$('#stage'),dash=$('#dash3d');
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+dash.style.transform=`rotateY(${x*16}deg) rotateX(${-y*13}deg) translateZ(24px)`;
+$$('.floatcard').forEach((c,i)=>{c.style.translate=`${x*(14+i*12)}px ${y*(10+i*9)}px`})});
+stage.addEventListener('pointerleave',()=>{dash.style.transform='';$$('.floatcard').forEach(c=>c.style.translate='')})}
+function bindTilt(){if(reduced)return;$$('.card.tilt').forEach(card=>{if(card.dataset.tilt)return;card.dataset.tilt=1;
+card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');
+card.style.transform=`perspective(850px) rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*9}deg) translateY(-3px)`});
+card.addEventListener('pointerleave',()=>card.style.transform='')})}
+$$('[data-count]').forEach(el=>{const target=+el.dataset.count;if(reduced){el.textContent=target.toLocaleString();return}
+let v=0;const step=Math.max(1,Math.round(target/46));const iv=setInterval(()=>{v+=step;if(v>=target){v=target;clearInterval(iv)}el.textContent=v.toLocaleString()},28)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+show('overview');
+</script></body></html>

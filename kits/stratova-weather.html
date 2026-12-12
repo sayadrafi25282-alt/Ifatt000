@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stratova — Weather &amp; Climate OS UI Kit</title>
+<meta name="description" content="Stratova is a dream-standard weather and climate UI kit: 20 working screens, a pointer-responsive 3D storm globe, hourly and 14-day forecasts, radar, severe alerts, air quality, marine, aviation, agriculture, ski, climate history, widgets, API and a working mobile app.">
+<style>
+:root{--bg:#050b1d;--bg2:#0a1430;--panel:rgba(16,28,58,.66);--panel2:rgba(22,38,76,.92);--ink:#eef5ff;--mut:#a9bde0;--line:rgba(56,189,248,.30);--line2:rgba(148,184,255,.15);--acc:#22d3ee;--acc2:#8b5cf6;--acc3:#f59e0b;--good:#34d399;--warn:#fbbf24;--bad:#fb7185;--rad:20px;--shadow:0 26px 64px rgba(0,0,10,.55);--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+body.light{--bg:#eaf2fd;--bg2:#dbe9fb;--panel:rgba(255,255,255,.82);--panel2:rgba(255,255,255,.97);--ink:#0d1b38;--mut:#46587e;--line:rgba(2,132,199,.35);--line2:rgba(30,64,175,.16);--shadow:0 24px 50px rgba(30,60,120,.18)}
+body[data-accent="violet"]{--acc:#a78bfa;--acc2:#ec4899}
+body[data-accent="amber"]{--acc:#f59e0b;--acc2:#ef4444}
+body[data-accent="mint"]{--acc:#34d399;--acc2:#22d3ee}
+body[data-accent="rose"]{--acc:#fb7185;--acc2:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .4s,color .4s}
+::selection{background:var(--acc);color:#04101f}a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit;color:var(--ink)}
+.aurora{position:fixed;inset:0;z-index:-3;background:radial-gradient(980px 560px at 4% -10%,rgba(34,211,238,.30),transparent 60%),radial-gradient(900px 600px at 96% 0%,rgba(139,92,246,.30),transparent 60%),radial-gradient(760px 720px at 52% 116%,rgba(245,158,11,.16),transparent 62%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg))}
+.grain{position:fixed;inset:0;z-index:-2;opacity:.55;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+header.top{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line2)}
+.top-in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:22px;padding:13px 22px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:25px;letter-spacing:-.6px}
+.logo em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-mark{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#a5f3fc,#22d3ee 34%,#6366f1 68%,#1e1b4b);display:grid;place-items:center;color:#fff;box-shadow:0 12px 30px rgba(34,211,238,.45),inset -6px -8px 16px rgba(0,0,40,.5);font-size:18px}
+nav.main{display:flex;gap:20px;margin-left:auto;font-size:14.5px;color:var(--mut);font-weight:600}
+nav.main a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14.5px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 14px 32px rgba(56,130,246,.38);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 19px 40px rgba(56,130,246,.48)}.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:8px 15px;font-size:13.5px}.btn s{opacity:.75;font-weight:600}
+.wrap{max-width:1280px;margin:auto;padding:0 22px}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;padding:58px 0 26px;position:relative}
+#rainCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+h1{font-size:clamp(44px,6.4vw,82px);line-height:.98;letter-spacing:-2.4px;font-weight:900;margin:18px 0 16px}
+h1 .grad{background:linear-gradient(92deg,var(--acc),var(--acc2) 55%,var(--acc3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .thin{display:block;font-weight:300;letter-spacing:-1.6px}
+.lede{font-size:18px;line-height:1.65;color:var(--mut);max-width:560px}
+.hero-cta{display:flex;gap:13px;flex-wrap:wrap;margin:26px 0 20px}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap}
+.hero-stats b{font-size:27px;display:block;letter-spacing:-.6px}
+.hero-stats span{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.scene{perspective:1200px;min-height:520px;position:relative}
+.stage{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.orb{position:absolute;left:50%;top:47%;width:330px;height:330px;margin:-165px 0 0 -165px;border-radius:50%;transform:translateZ(0);background:radial-gradient(circle at 30% 24%,rgba(224,242,254,.95),rgba(56,189,248,.75) 30%,rgba(99,102,241,.72) 58%,rgba(30,27,75,.96) 88%);box-shadow:0 50px 110px rgba(37,99,235,.5),inset -42px -52px 90px rgba(2,6,40,.75),inset 22px 26px 60px rgba(255,255,255,.35);overflow:hidden}
+.orb::before{content:"";position:absolute;inset:-18%;background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.5) 16%,transparent 24%,transparent 40%,rgba(255,255,255,.38) 46%,transparent 55%,transparent 72%,rgba(165,243,252,.55) 79%,transparent 88%);border-radius:50%;animation:swirl 26s linear infinite}
+.orb::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px dashed rgba(255,255,255,.35);box-shadow:inset 0 0 60px rgba(34,211,238,.35)}
+@keyframes swirl{to{transform:rotate(360deg)}}
+.ring{position:absolute;left:50%;top:47%;border:1px solid rgba(125,211,252,.4);border-radius:50%;transform:translate(-50%,-50%) rotateX(72deg)}
+.ring.r1{width:460px;height:460px}.ring.r2{width:560px;height:560px;border-color:rgba(167,139,250,.3)}
+.orb-temp{position:absolute;left:50%;top:47%;transform:translate(-50%,-58%) translateZ(90px);text-align:center;color:#fff;text-shadow:0 8px 34px rgba(0,20,60,.6);z-index:3}
+.orb-temp b{font-size:104px;font-weight:900;letter-spacing:-5px;line-height:.9;display:block}
+.orb-temp span{font-size:15px;font-weight:700;letter-spacing:.06em}
+.float-card{position:absolute;z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;backdrop-filter:blur(14px);box-shadow:var(--shadow);min-width:168px;animation:bob 5.5s ease-in-out infinite}
+.float-card small{display:block;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}
+.float-card b{font-size:21px;letter-spacing:-.4px}
+.float-card p{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.45}
+.fc-a{left:-6px;top:34px;transform:translateZ(120px)}
+.fc-b{right:-4px;top:96px;transform:translateZ(80px);animation-delay:-1.6s}
+.fc-c{left:16px;bottom:38px;transform:translateZ(150px);animation-delay:-3s}
+.fc-d{right:22px;bottom:6px;transform:translateZ(60px);animation-delay:-.8s}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-11px}}
+.mini-bars{display:flex;gap:4px;align-items:flex-end;height:34px;margin-top:8px}
+.mini-bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--acc),var(--acc2));min-height:5px;transition:height .6s}
+.citybar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 22px}
+.citybar .lbl{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+.chip{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;transition:all .2s}
+.chip:hover{border-color:var(--acc);transform:translateY(-1px)}
+.chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(56,130,246,.4)}
+.unit-toggle{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.unit-toggle button{border:0;background:transparent;color:var(--mut);padding:9px 17px;font-weight:800;font-size:14px}
+.unit-toggle button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:start;padding-bottom:30px}
+.side{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line2);border-radius:22px;padding:14px;backdrop-filter:blur(14px)}
+.side h3{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);padding:6px 10px 10px}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:var(--mut);padding:9.5px 11px;border-radius:12px;font-size:14px;font-weight:650;transition:all .18s;white-space:nowrap}
+.side button i{font-style:normal;width:22px;text-align:center;flex:none}
+.side button:hover{color:var(--ink);background:color-mix(in srgb,var(--acc) 12%,transparent);transform:translateX(3px)}
+.side button.on{color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 24px rgba(56,130,246,.35)}
+.screen{display:none}
+.screen.on{display:block;animation:scrIn .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes scrIn{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+.scr-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:4px 0 18px}
+.scr-head h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-1.2px;font-weight:900}
+.scr-head p{color:var(--mut);font-size:15px;max-width:620px;line-height:1.55}
+.scr-head .sp{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--rad);padding:20px;backdrop-filter:blur(12px);position:relative;overflow:hidden}
+.card h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:12px;font-weight:800}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out,border-color .25s;will-change:transform}
+.tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(125,211,252,.20),transparent 55%);opacity:0;transition:opacity .25s;pointer-events:none}
+.tilt:hover{border-color:var(--line)}.tilt:hover::after{opacity:1}
+.kpi b{font-size:40px;letter-spacing:-1.4px;display:block;line-height:1}
+.kpi span{color:var(--mut);font-size:13px;display:block;margin-top:7px;line-height:1.5}
+.kpi .ic{font-size:21px;float:right}
+.big-temp{font-size:clamp(76px,9vw,128px);font-weight:900;letter-spacing:-5px;line-height:.92;background:linear-gradient(120deg,var(--ink),var(--acc) 70%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cond{font-size:20px;font-weight:800;margin-top:6px}
+.mut{color:var(--mut)}.small{font-size:13px;line-height:1.55}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;border:1px solid var(--line2)}
+.pill.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.pill.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.pill.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.pill.acc{color:var(--acc);border-color:var(--line)}
+.bar{height:9px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));transition:width .8s cubic-bezier(.2,.9,.25,1)}
+.rowline{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14.5px}
+.rowline:last-child{border-bottom:0}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--mut);padding:7px 14px;border-radius:999px;font-weight:750;font-size:13.5px;transition:all .18s}
+.seg button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.field{margin-bottom:14px}.field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line2);border-radius:13px;padding:12px 14px;font-size:15px;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.toggle{position:relative;width:48px;height:27px;flex:none;border:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 16%,transparent);transition:background .25s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .25s;box-shadow:0 3px 9px rgba(0,0,0,.35)}
+.toggle.on{background:linear-gradient(135deg,var(--acc),var(--acc2))}.toggle.on::after{left:24px}
+.switch-row{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.switch-row:last-child{border-bottom:0}
+.switch-row div{flex:1}.switch-row b{font-size:15px}.switch-row p{color:var(--mut);font-size:13px;margin-top:2px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--mut);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line2)}
+td{padding:11px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.day-row{cursor:pointer;transition:background .18s}.day-row:hover td{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.day-detail{display:none}.day-detail.open{display:table-row}
+.day-detail td{background:color-mix(in srgb,var(--acc) 7%,transparent);font-size:13.5px;color:var(--mut);line-height:1.65}
+.temp-range{display:flex;align-items:center;gap:8px;min-width:150px}
+.temp-range .bar{flex:1}
+svg.chart{width:100%;height:auto;display:block}
+.readout{font-size:14px;font-weight:700;min-height:22px}
+.radar-wrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:radial-gradient(600px 340px at 50% 55%,#123a6e,#071633 70%)}
+.radar-wrap canvas{width:100%;display:block}
+.alert-card{border-left:5px solid var(--warn)}
+.alert-card.sev-extreme{border-left-color:var(--bad)}
+.alert-card.sev-moderate{border-left-color:var(--acc)}
+.alert-card.done{opacity:.45}
+.gauge-wrap{display:grid;place-items:center;padding:6px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);font-weight:650}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.moon{width:118px;height:118px;border-radius:50%;margin:8px auto;position:relative;background:radial-gradient(circle at 36% 34%,#fefce8,#fde68a 55%,#b45309 130%);box-shadow:0 0 54px rgba(253,224,71,.45),inset -18px -14px 34px rgba(120,53,15,.45);overflow:hidden}
+.moon i{position:absolute;inset:0;border-radius:50%;background:#0a1430;transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+.phone-zone{display:grid;grid-template-columns:1fr auto;gap:34px;align-items:center}
+.phone{width:300px;height:610px;border-radius:46px;border:11px solid #0b1226;background:linear-gradient(180deg,#0b1d42,#07122c);box-shadow:0 60px 110px rgba(0,0,20,.6),inset 0 0 0 2px rgba(125,211,252,.25);position:relative;overflow:hidden;color:#eef5ff;transform-style:preserve-3d}
+.phone::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:24px;border-radius:99px;background:#0b1226;z-index:5}
+.ph-body{position:absolute;inset:0;padding:48px 20px 84px;overflow-y:auto;scrollbar-width:none}
+.ph-body::-webkit-scrollbar{display:none}
+.ph-scr{display:none}.ph-scr.on{display:block;animation:scrIn .4s}
+.ph-tabs{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(13,27,58,.88);border:1px solid rgba(125,211,252,.3);border-radius:22px;padding:7px;backdrop-filter:blur(12px);z-index:6}
+.ph-tabs button{border:0;background:transparent;color:#a9bde0;font-size:11px;font-weight:800;padding:8px 2px;border-radius:15px}
+.ph-tabs button span{display:block;font-size:17px;margin-bottom:2px}
+.ph-tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.ph-card{background:rgba(255,255,255,.09);border:1px solid rgba(148,184,255,.22);border-radius:18px;padding:15px;margin-top:12px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.25,1)}
+.reveal.in{opacity:1;transform:none}
+.marquee{overflow:hidden;border-block:1px solid var(--line2);padding:15px 0;margin:26px 0 6px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-in{display:flex;gap:44px;width:max-content;animation:mq 30s linear infinite;font-weight:850;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--mut)}
+.marquee-in b{color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+footer{border-top:1px solid var(--line2);margin-top:44px;padding:38px 0 46px;color:var(--mut);font-size:14px;line-height:1.7}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h5{color:var(--ink);font-size:14px;margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:99;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:13px 22px;font-weight:750;font-size:14.5px;box-shadow:var(--shadow);transition:transform .45s cubic-bezier(.2,.9,.25,1.2);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.accent-dot{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .2s}
+.accent-dot:hover{transform:scale(1.12)}.accent-dot.on{border-color:var(--ink)}
+code.inline{background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid var(--line2);border-radius:8px;padding:2px 8px;font-size:13px;word-break:break-all}
+pre.code{background:#050d24;color:#bae6fd;border:1px solid var(--line2);border-radius:16px;padding:17px;font-size:13px;line-height:1.65;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.strength{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.strength i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s,background .35s}
+@media(max-width:1020px){.hero{grid-template-columns:1fr;padding-top:40px}.scene{min-height:470px}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}nav.main{display:none}}
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side{position:static;display:flex;overflow-x:auto;gap:6px;padding:10px;scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}.side h3{display:none}
+.side button{width:auto;flex:none;padding:9px 14px}.side button:hover{transform:none}
+.phone-zone{grid-template-columns:1fr;justify-items:center}
+.foot-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+.g2,.g3,.g4{grid-template-columns:1fr}
+.wrap{padding:0 15px}.top-in{padding:12px 15px;gap:12px}
+.logo{font-size:21px}.btn{padding:10px 15px;font-size:13.5px}
+.scene{min-height:430px}.orb{width:250px;height:250px;margin:-125px 0 0 -125px}
+.orb-temp b{font-size:76px}.ring.r1{width:340px;height:340px}.ring.r2{width:420px;height:420px}
+.float-card{min-width:132px;padding:11px 13px}.float-card b{font-size:17px}
+.fc-a{left:0;top:6px}.fc-b{right:0;top:64px}.fc-c{left:0;bottom:64px}.fc-d{right:0;bottom:0}
+.unit-toggle{margin-left:0}.big-temp{letter-spacing:-3px}
+table{font-size:13.5px}.temp-range{min-width:104px}
+.phone{width:min(300px,88vw);height:580px}
+.hero-stats{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.marquee-in{animation:none}
+}
+</style></head>
+<body data-accent="cyan">
+<div class="aurora"></div><div class="grain"></div>
+<header class="top"><div class="top-in">
+<a class="logo" href="#top"><span class="logo-mark">◐</span>Strat<em>ova</em></a>
+<nav class="main"><a href="#app">Screens</a><a href="#app" data-jump="radar">Radar</a><a href="#app" data-jump="alerts">Alerts</a><a href="#app" data-jump="api">API</a><a href="#app" data-jump="mobile">Mobile app</a></nav>
+<a class="btn" href="/" style="margin-left:auto">Get this kit — $70 <s>$87</s></a>
+</div></header>
+
+<main class="wrap" id="top">
+<section class="hero" id="heroSec">
+<canvas id="rainCv" aria-hidden="true"></canvas>
+<div>
+<span class="eyebrow">☁ Weather &amp; Climate OS · UI Kit</span>
+<h1>The sky,<span class="thin">engineered</span><span class="grad">beautifully.</span></h1>
+<p class="lede">Stratova is a hybrid dashboard, app and website kit for weather products — live-feeling forecasts, radar, severe alerts, air quality, marine, aviation, agriculture, ski and climate history, wrapped in a storm-glass identity with real 3D motion.</p>
+<div class="hero-cta">
+<a class="btn" href="/">Get this kit — $70 <s>$87</s></a>
+<button class="btn ghost" id="heroExplore">Explore 20 working screens ↓</button>
+</div>
+<div class="hero-stats">
+<div><b><span data-count="20">0</span></b><span>Working screens</span></div>
+<div><b><span data-count="5">0</span></b><span>Live cities</span></div>
+<div><b><span data-count="14">0</span>-day</b><span>Outlook</span></div>
+<div><b>3D</b><span>Motion system</span></div>
+</div>
+</div>
+<div class="scene" id="scene" aria-label="3D weather globe preview">
+<div class="stage" id="stage">
+<div class="ring r2"></div><div class="ring r1"></div>
+<div class="orb"></div>
+<div class="orb-temp"><b id="orbTemp">31°</b><span id="orbCity">Dhaka · Thunderstorm risk</span></div>
+<div class="float-card fc-a"><small>Next 6 hours</small><b id="fcHourly">31° → 28°</b><div class="mini-bars" id="fcBars"></div><p>Rain chance peaks at 70%</p></div>
+<div class="float-card fc-b"><small>⚠ Active alert</small><b id="fcAlert">Heat advisory</b><p id="fcAlertSub">Feels like 36° until 17:00</p></div>
+<div class="float-card fc-c"><small>Air quality</small><b id="fcAqi">AQI 168</b><p id="fcAqiSub">Unhealthy · PM2.5 dominant</p></div>
+<div class="float-card fc-d"><small>Wind</small><b id="fcWind">14 km/h SE</b><p id="fcWindSub">Gusts to 32 km/h</p></div>
+</div></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-in" id="mq"></div></div>
+
+<div class="citybar" id="citybar">
+<span class="lbl">Live city</span>
+<span id="cityChips" style="display:contents"></span>
+<div class="unit-toggle" role="group" aria-label="Temperature unit">
+<button id="unitC" class="on">°C</button><button id="unitF">°F</button>
+</div></div>
+<section class="app" id="app">
+<aside class="side" id="sideNav"><h3>20 working screens</h3></aside>
+<div id="screens">
+
+<!-- 1 TODAY -->
+<section class="screen on" data-screen="today">
+<div class="scr-head"><div><h2>Today</h2><p id="todaySub">Your sky at a glance — conditions, comfort and what changes next.</p></div>
+<div class="sp"><button class="btn ghost sm" id="todayRefresh">↻ Refresh</button><button class="btn sm" data-jump="hourly">Hourly →</button></div></div>
+<div class="grid g2">
+<div class="card tilt"><h4 id="todayCityLbl">Dhaka, Bangladesh</h4>
+<div class="big-temp" id="todayTemp">31°</div>
+<div class="cond" id="todayCond">Humid, thunderstorm risk</div>
+<p class="mut small" id="todayFeels" style="margin-top:6px"></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px" id="todayPills"></div></div>
+<div class="card"><h4>Next 8 hours</h4><div id="todayHours"></div>
+<button class="btn ghost sm" data-jump="hourly" style="margin-top:12px">Full hourly chart</button></div>
+</div>
+<div class="grid g4" style="margin-top:16px" id="todayKpis"></div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card tilt"><h4>☀ Sun path</h4><svg class="chart" viewBox="0 0 300 130" id="todaySunSvg"></svg><p class="small mut" id="todaySunTxt"></p></div>
+<div class="card tilt"><h4>💧 Precipitation</h4><b style="font-size:34px" id="todayRain">—</b><p class="small mut" id="todayRainTxt" style="margin-top:6px"></p><div class="bar" style="margin-top:12px"><i id="todayRainBar"></i></div></div>
+<div class="card tilt"><h4>🧭 Wind compass</h4><div id="todayCompass" style="display:grid;place-items:center"></div><p class="small mut" id="todayWindTxt" style="text-align:center"></p></div>
+</div>
+</section>
+
+<!-- 2 HOURLY -->
+<section class="screen" data-screen="hourly">
+<div class="scr-head"><div><h2>Hourly forecast</h2><p>48 hours of temperature, rain and wind. Switch the metric, hover the curve.</p></div>
+<div class="sp"><div class="seg" id="hourlySeg">
+<button data-metric="temp" class="on">Temperature</button><button data-metric="rain">Rain %</button><button data-metric="wind">Wind</button>
+</div></div></div>
+<div class="card"><div class="readout" id="hourlyReadout">Hover the curve to inspect an hour.</div>
+<svg class="chart" id="hourlySvg" viewBox="0 0 960 340" role="img" aria-label="Hourly chart"></svg>
+<div class="legend" style="margin-top:8px"><span><i style="background:var(--acc)"></i><span id="hourlyLegend">Temperature curve</span></span><span><i style="background:var(--acc3)"></i>Now marker</span></div></div>
+<div class="grid g4" style="margin-top:16px" id="hourlyKpis"></div>
+<div class="card" style="margin-top:16px"><h4>Hour by hour</h4><div style="overflow-x:auto"><table><thead><tr><th>Time</th><th>Condition</th><th>Temp</th><th>Rain</th><th>Wind</th><th>Humidity</th></tr></thead><tbody id="hourlyRows"></tbody></table></div></div>
+</section>
+
+<!-- 3 14-DAY -->
+<section class="screen" data-screen="outlook">
+<div class="scr-head"><div><h2>14-day outlook</h2><p>Two weeks ahead with temperature ranges. Tap any day to expand the detail.</p></div>
+<div class="sp"><button class="btn ghost sm" id="outlookWarm">Warmest day</button><button class="btn ghost sm" id="outlookWet">Wettest day</button></div></div>
+<div class="card"><div style="overflow-x:auto"><table><thead><tr><th>Day</th><th>Condition</th><th>Rain</th><th>Low — High</th><th></th></tr></thead><tbody id="outlookRows"></tbody></table></div></div>
+<div class="grid g3" style="margin-top:16px" id="outlookKpis"></div>
+</section>
+
+<!-- 4 RADAR -->
+<section class="screen" data-screen="radar">
+<div class="scr-head"><div><h2>Radar &amp; maps</h2><p>Animated precipitation radar with layer toggles and a time scrubber.</p></div>
+<div class="sp"><button class="btn sm" id="radarPlay">⏸ Pause</button></div></div>
+<div class="card">
+<div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+<div class="seg" id="radarLayers">
+<button data-layer="rain" class="on">🌧 Rain</button><button data-layer="clouds" class="on">☁ Clouds</button><button data-layer="wind">💨 Wind</button><button data-layer="lightning">⚡ Lightning</button>
+</div><span class="pill acc" id="radarTime">Now</span><span class="mut small" id="radarNote"></span></div>
+<div class="radar-wrap"><canvas id="radarCv" width="960" height="440"></canvas></div>
+<div style="display:flex;gap:14px;align-items:center;margin-top:14px"><span class="small mut">−2h</span><input type="range" id="radarScrub" min="0" max="24" value="12" aria-label="Radar time scrubber"><span class="small mut">+2h</span></div>
+<div class="legend" style="margin-top:12px"><span><i style="background:#38bdf8"></i>Light</span><span><i style="background:#34d399"></i>Moderate</span><span><i style="background:#fbbf24"></i>Heavy</span><span><i style="background:#fb7185"></i>Intense</span></div>
+</div>
+<div class="grid g3" style="margin-top:16px" id="radarKpis"></div>
+</section>
+
+<!-- 5 ALERTS -->
+<section class="screen" data-screen="alerts">
+<div class="scr-head"><div><h2>Severe alerts</h2><p>Official-style warnings for the selected city. Acknowledge, snooze or filter by severity.</p></div>
+<div class="sp"><div class="seg" id="alertFilter">
+<button data-sev="all" class="on">All</button><button data-sev="extreme">Extreme</button><button data-sev="severe">Severe</button><button data-sev="moderate">Moderate</button>
+</div></div></div>
+<div class="grid g3" id="alertKpis"></div>
+<div class="grid g2" style="margin-top:16px" id="alertList"></div>
+<div class="card" style="margin-top:16px"><h4>Alert delivery</h4>
+<div class="switch-row"><div><b>Push notifications</b><p>Extreme and severe warnings, instantly.</p></div><button class="toggle on" data-pref="push" aria-label="Toggle push notifications"></button></div>
+<div class="switch-row"><div><b>Email digest</b><p>A calm summary every morning at 07:00.</p></div><button class="toggle" data-pref="emailDigest" aria-label="Toggle email digest"></button></div>
+<div class="switch-row"><div><b>Quiet hours</b><p>Moderate alerts wait until 07:00.</p></div><button class="toggle on" data-pref="quiet" aria-label="Toggle quiet hours"></button></div>
+</div>
+</section>
+
+<!-- 6 AIR QUALITY -->
+<section class="screen" data-screen="air">
+<div class="scr-head"><div><h2>Air quality &amp; pollen</h2><p>What you are breathing right now, pollutant by pollutant.</p></div>
+<div class="sp"><button class="btn ghost sm" id="aqiAdviceBtn">Health advice</button></div></div>
+<div class="grid g2">
+<div class="card tilt"><h4>Air quality index</h4><div class="gauge-wrap" id="aqiGauge"></div>
+<p style="text-align:center"><b id="aqiLabel" style="font-size:20px"></b></p>
+<p class="small mut" id="aqiAdvice" style="text-align:center;margin-top:6px"></p></div>
+<div class="card"><h4>Pollutants (µg/m³)</h4><div id="pollutantList"></div></div>
+</div>
+<div class="grid g3" style="margin-top:16px" id="pollenCards"></div>
+<div class="card" style="margin-top:16px"><h4>Pollen alerts</h4>
+<div class="switch-row"><div><b>Grass pollen</b><p>Notify when grass pollen rises above moderate.</p></div><button class="toggle on" data-pollen="grass" aria-label="Toggle grass pollen alerts"></button></div>
+<div class="switch-row"><div><b>Tree pollen</b><p>Birch, oak and olive seasons.</p></div><button class="toggle" data-pollen="tree" aria-label="Toggle tree pollen alerts"></button></div>
+<div class="switch-row"><div><b>Dust &amp; mould</b><p>Desert dust intrusions and mould spores.</p></div><button class="toggle" data-pollen="dust" aria-label="Toggle dust alerts"></button></div>
+</div>
+</section>
+
+<!-- 7 SUN & MOON -->
+<section class="screen" data-screen="sunmoon">
+<div class="scr-head"><div><h2>Sun &amp; Moon</h2><p>Golden hour, twilight and the lunar cycle for photographers and stargazers.</p></div>
+<div class="sp"><button class="btn ghost sm" id="sunAnimate">▶ Animate sun path</button></div></div>
+<div class="grid g2">
+<div class="card"><h4>Sun arc</h4><svg class="chart" viewBox="0 0 460 230" id="sunSvg"></svg>
+<div class="grid g3" style="gap:10px;margin-top:8px" id="sunTimes"></div></div>
+<div class="card tilt"><h4>Moon phase</h4><div class="moon"><i id="moonShadow"></i></div>
+<p style="text-align:center"><b id="moonName" style="font-size:19px"></b><br><span class="mut small" id="moonMeta"></span></p>
+<div class="field" style="margin-top:16px"><label for="moonRange">Days from new moon</label>
+<input type="range" id="moonRange" min="0" max="29" value="11"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center" id="moonPresets"></div></div>
+</div>
+<div class="grid g4" style="margin-top:16px" id="sunKpis"></div>
+</section>
+
+<!-- 8 MARINE -->
+<section class="screen" data-screen="marine">
+<div class="scr-head"><div><h2>Marine &amp; coast</h2><p>Tides, swell and sea conditions for sailors, surfers and harbour teams.</p></div>
+<div class="sp"><div class="seg" id="marineSeg"><button data-m="tide" class="on">Tide height</button><button data-m="swell">Swell</button></div></div></div>
+<div class="card"><div class="readout" id="marineReadout"></div>
+<svg class="chart" id="marineSvg" viewBox="0 0 960 300" role="img" aria-label="Tide chart"></svg></div>
+<div class="grid g4" style="margin-top:16px" id="marineKpis"></div>
+<div class="grid g3" style="margin-top:16px" id="swellCards"></div>
+</section>
+
+<!-- 9 AVIATION -->
+<section class="screen" data-screen="aviation">
+<div class="scr-head"><div><h2>Aviation weather</h2><p>METAR decoding and runway wind components for pilots and dispatchers.</p></div>
+<div class="sp"><button class="btn ghost sm" id="metarRefresh">↻ New METAR</button></div></div>
+<div class="card"><h4>Live METAR</h4><pre class="code" id="metarRaw"></pre>
+<div class="grid g4" style="margin-top:16px" id="metarDecoded"></div></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h4>Runway wind calculator</h4>
+<div class="field"><label for="rwyHeading">Runway heading (°)</label><input type="number" id="rwyHeading" value="140" min="0" max="360"></div>
+<div class="field"><label for="rwyWindDir">Wind direction (°)</label><input type="number" id="rwyWindDir" value="180" min="0" max="360"></div>
+<div class="field"><label for="rwyWindSpd">Wind speed (kt)</label><input type="number" id="rwyWindSpd" value="18" min="0" max="80"></div>
+<button class="btn" id="rwyCalc">Calculate components</button>
+<p class="readout" id="rwyOut" style="margin-top:14px"></p></div>
+<div class="card"><h4>Flight category</h4><div id="flightCat"></div>
+<div class="switch-row" style="margin-top:8px"><div><b>TAF change alerts</b><p>Notify when the forecast category changes.</p></div><button class="toggle on" data-pref="taf" aria-label="Toggle TAF alerts"></button></div>
+<button class="btn ghost sm" id="tafBtn" style="margin-top:12px">Show TAF summary</button>
+<p class="small mut" id="tafOut" style="margin-top:10px"></p></div>
+</div>
+</section>
+
+<!-- 10 AGRICULTURE -->
+<section class="screen" data-screen="agri">
+<div class="scr-head"><div><h2>Agriculture</h2><p>Soil moisture, growing degree days and an irrigation planner that does the maths.</p></div>
+<div class="sp"><span class="pill acc" id="agriSeason"></span></div></div>
+<div class="grid g4" id="agriKpis"></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h4>Soil moisture by depth</h4><div id="soilList"></div>
+<p class="small mut" style="margin-top:10px" id="soilNote"></p></div>
+<div class="card"><h4>Irrigation planner</h4>
+<div class="field"><label for="irrCrop">Crop</label><select id="irrCrop">
+<option value="1.05">Rice (paddy)</option><option value="0.85">Maize</option><option value="0.75">Wheat</option><option value="0.65">Vegetables</option><option value="0.55">Orchards</option></select></div>
+<div class="field"><label for="irrArea">Field area (hectares)</label><input type="number" id="irrArea" value="4" min="0.1" step="0.1"></div>
+<div class="field"><label for="irrDays">Days to cover</label><input type="number" id="irrDays" value="5" min="1" max="30"></div>
+<button class="btn" id="irrCalc">Compute water needed</button>
+<p class="readout" id="irrOut" style="margin-top:14px"></p></div>
+</div>
+<div class="card" style="margin-top:16px"><h4>7-day field outlook</h4><div style="overflow-x:auto"><table><thead><tr><th>Day</th><th>Rain</th><th>Evapotranspiration</th><th>Spray window</th><th>Frost risk</th></tr></thead><tbody id="agriRows"></tbody></table></div></div>
+</section>
+
+<!-- 11 MOUNTAIN & SKI -->
+<section class="screen" data-screen="ski">
+<div class="scr-head"><div><h2>Mountain &amp; ski</h2><p>Snow depth, lift status and avalanche outlook across partner resorts.</p></div>
+<div class="sp"><div class="seg" id="skiSort"><button data-s="snow" class="on">Deepest snow</button><button data-s="fresh">Fresh snow</button><button data-s="lifts">Lifts open</button></div></div></div>
+<div class="grid g3" id="skiCards"></div>
+<div class="card" style="margin-top:16px"><h4>Avalanche bulletin</h4><div id="avalancheList"></div></div>
+</section>
+
+<!-- 12 CLIMATE HISTORY -->
+<section class="screen" data-screen="climate">
+<div class="scr-head"><div><h2>Climate history</h2><p>Decades of records for the selected city — warming trend and extremes.</p></div>
+<div class="sp"><div class="seg" id="climateRange">
+<button data-y="10">10 yrs</button><button data-y="30" class="on">30 yrs</button><button data-y="60">60 yrs</button>
+</div></div></div>
+<div class="card"><div class="readout" id="climateReadout"></div>
+<svg class="chart" id="climateSvg" viewBox="0 0 960 320" role="img" aria-label="Climate anomaly chart"></svg>
+<div class="legend"><span><i style="background:var(--acc)"></i>Annual mean temperature</span><span><i style="background:var(--acc3)"></i>Trend</span></div></div>
+<div class="grid g4" style="margin-top:16px" id="climateKpis"></div>
+<div class="card" style="margin-top:16px"><h4>Records on file</h4><div id="climateRecords"></div></div>
+</section>
+
+<!-- 13 MY LOCATIONS -->
+<section class="screen" data-screen="locations">
+<div class="scr-head"><div><h2>My locations</h2><p>Search, add, favourite and remove the places you watch.</p></div>
+<div class="sp"><span class="pill acc" id="locCount"></span></div></div>
+<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap">
+<div class="field" style="flex:1;min-width:200px;margin:0"><label for="locSearch">Search saved locations</label><input id="locSearch" placeholder="Type to filter…"></div>
+<div class="field" style="flex:1;min-width:200px;margin:0"><label for="locAdd">Add a place</label><input id="locAdd" placeholder="e.g. Cox's Bazar"></div>
+<button class="btn" id="locAddBtn" style="align-self:flex-end">＋ Add</button></div></div>
+<div class="grid g3" style="margin-top:16px" id="locGrid"></div>
+<p class="mut small" id="locEmpty" style="margin-top:14px;display:none">No locations match that search yet.</p>
+</section>
+
+<!-- 14 WIDGET BUILDER -->
+<section class="screen" data-screen="widget">
+<div class="scr-head"><div><h2>Widget builder</h2><p>Design an embeddable weather widget and copy the snippet.</p></div></div>
+<div class="grid g2">
+<div class="card"><h4>Options</h4>
+<div class="field"><label>Size</label><div class="seg" id="wSize"><button data-v="compact">Compact</button><button data-v="standard" class="on">Standard</button><button data-v="wide">Wide</button></div></div>
+<div class="field"><label>Theme</label><div class="seg" id="wTheme"><button data-v="storm" class="on">Storm</button><button data-v="aurora">Aurora</button><button data-v="paper">Paper</button></div></div>
+<div class="field"><label>Metric</label><div class="seg" id="wMetric"><button data-v="temp" class="on">Temperature</button><button data-v="aqi">Air quality</button><button data-v="rain">Rain</button></div></div>
+<div class="switch-row"><div><b>Show hourly strip</b><p>Six mini hours under the main reading.</p></div><button class="toggle on" id="wHourly" aria-label="Toggle hourly strip"></button></div>
+<button class="btn" id="wCopy" style="margin-top:14px">⧉ Copy embed code</button></div>
+<div class="card"><h4>Live preview</h4><div id="wPreview" style="display:grid;place-items:center;padding:14px 0"></div>
+<pre class="code" id="wCode" style="margin-top:8px"></pre></div>
+</div>
+</section>
+
+<!-- 15 DEVELOPER API -->
+<section class="screen" data-screen="api">
+<div class="scr-head"><div><h2>Developer API</h2><p>Keys, usage and endpoints for building on Stratova data.</p></div>
+<div class="sp"><button class="btn sm" id="apiGen">＋ Generate key</button></div></div>
+<div class="grid g4" id="apiKpis"></div>
+<div class="card" style="margin-top:16px"><h4>API keys</h4><div id="apiKeys"></div></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h4>Usage this month</h4><div id="apiUsage"></div></div>
+<div class="card"><h4>Popular endpoints</h4><div id="apiEndpoints"></div>
+<button class="btn ghost sm" id="apiTry" style="margin-top:12px">▶ Try a live request</button>
+<pre class="code" id="apiOut" style="margin-top:12px;display:none"></pre></div>
+</div>
+</section>
+
+<!-- 16 STATION NETWORK -->
+<section class="screen" data-screen="stations">
+<div class="scr-head"><div><h2>Station network</h2><p>Ground stations feeding the model — search, filter and register your own.</p></div>
+<div class="sp"><div class="seg" id="stationFilter"><button data-f="all" class="on">All</button><button data-f="online">Online</button><button data-f="degraded">Degraded</button><button data-f="offline">Offline</button></div></div></div>
+<div class="grid g2">
+<div class="card"><div class="field"><label for="stationSearch">Search stations</label><input id="stationSearch" placeholder="Name or ID…"></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Station</th><th>Status</th><th>Battery</th><th>Last report</th></tr></thead><tbody id="stationRows"></tbody></table></div></div>
+<div class="card"><h4>Register a station</h4>
+<div class="field"><label for="stName">Station name</label><input id="stName" placeholder="e.g. Rooftop — Mirpur"></div>
+<div class="field"><label for="stLat">Latitude (−90 to 90)</label><input id="stLat" type="number" step="0.0001" placeholder="23.8103"></div>
+<div class="field"><label for="stLon">Longitude (−180 to 180)</label><input id="stLon" type="number" step="0.0001" placeholder="90.4125"></div>
+<div class="field"><label for="stType">Sensor pack</label><select id="stType"><option>Standard (temp / rain / wind)</option><option>Pro (+ solar &amp; UV)</option><option>Air quality</option><option>Soil &amp; leaf wetness</option></select></div>
+<button class="btn" id="stAdd">Register station</button>
+<p class="small" id="stMsg" style="margin-top:11px"></p></div>
+</div>
+</section>
+
+<!-- 17 REPORTS -->
+<section class="screen" data-screen="reports">
+<div class="scr-head"><div><h2>Reports &amp; export</h2><p>Build a data report for the selected city and download it as a real CSV.</p></div></div>
+<div class="grid g2">
+<div class="card"><h4>Report options</h4>
+<div class="field"><label for="repType">Report type</label><select id="repType">
+<option value="hourly">Hourly forecast (48h)</option><option value="daily">14-day outlook</option><option value="alerts">Active alerts</option><option value="climate">Climate history (30 yrs)</option></select></div>
+<div class="field"><label for="repFrom">From</label><input type="date" id="repFrom"></div>
+<div class="field"><label for="repTo">To</label><input type="date" id="repTo"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="repPreview">Preview rows</button>
+<button class="btn" id="repDownload">⬇ Download CSV</button></div>
+<p class="small mut" id="repMsg" style="margin-top:11px"></p></div>
+<div class="card"><h4>Preview</h4><div style="overflow:auto;max-height:380px"><table><thead id="repHead"></thead><tbody id="repBody"></tbody></table></div></div>
+</div>
+<div class="grid g3" style="margin-top:16px" id="repKpis"></div>
+</section>
+
+<!-- 18 SETTINGS -->
+<section class="screen" data-screen="settings">
+<div class="scr-head"><div><h2>Settings</h2><p>Theme, accent, units and notifications — applied instantly across every screen.</p></div></div>
+<div class="grid g2">
+<div class="card"><h4>Appearance</h4>
+<div class="switch-row"><div><b>Light theme</b><p>Paper-sky surfaces for bright rooms.</p></div><button class="toggle" id="setLight" aria-label="Toggle light theme"></button></div>
+<div class="field" style="margin-top:16px"><label>Accent colour</label>
+<div style="display:flex;gap:12px" id="accentRow">
+<button class="accent-dot on" data-accent="cyan" style="background:linear-gradient(135deg,#22d3ee,#8b5cf6)" aria-label="Cyan accent"></button>
+<button class="accent-dot" data-accent="violet" style="background:linear-gradient(135deg,#a78bfa,#ec4899)" aria-label="Violet accent"></button>
+<button class="accent-dot" data-accent="amber" style="background:linear-gradient(135deg,#f59e0b,#ef4444)" aria-label="Amber accent"></button>
+<button class="accent-dot" data-accent="mint" style="background:linear-gradient(135deg,#34d399,#22d3ee)" aria-label="Mint accent"></button>
+<button class="accent-dot" data-accent="rose" style="background:linear-gradient(135deg,#fb7185,#f59e0b)" aria-label="Rose accent"></button>
+</div></div>
+<div class="switch-row"><div><b>Reduce motion</b><p>Calms tilt, particles and transitions.</p></div><button class="toggle" id="setMotion" aria-label="Toggle reduced motion"></button></div></div>
+<div class="card"><h4>Units &amp; alerts</h4>
+<div class="field"><label>Temperature</label><div class="seg" id="setUnit"><button data-v="C" class="on">Celsius °C</button><button data-v="F">Fahrenheit °F</button></div></div>
+<div class="field"><label>Wind speed</label><div class="seg" id="setWind"><button data-v="kmh" class="on">km/h</button><button data-v="mph">mph</button><button data-v="ms">m/s</button><button data-v="kt">knots</button></div></div>
+<div class="switch-row"><div><b>Severe weather push</b><p>Extreme warnings bypass quiet hours.</p></div><button class="toggle on" data-pref="severePush" aria-label="Toggle severe push"></button></div>
+<div class="switch-row"><div><b>Rain starting soon</b><p>A nudge 30 minutes before rain arrives.</p></div><button class="toggle on" data-pref="rainSoon" aria-label="Toggle rain soon"></button></div>
+<div class="switch-row"><div><b>Daily briefing</b><p>Your sky, summarised at 07:00.</p></div><button class="toggle" data-pref="briefing" aria-label="Toggle daily briefing"></button></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h4>Data &amp; privacy</h4>
+<div class="switch-row"><div><b>Share anonymous station data</b><p>Helps sharpen neighbourhood forecasts.</p></div><button class="toggle on" data-pref="shareData" aria-label="Toggle data sharing"></button></div>
+<button class="btn ghost sm" id="setExport" style="margin-top:12px">Export my settings (JSON)</button>
+<button class="btn ghost sm" id="setReset" style="margin-top:12px">Reset to defaults</button></div>
+</section>
+
+<!-- 19 AUTH -->
+<section class="screen" data-screen="auth">
+<div class="scr-head"><div><h2>Account</h2><p>Sign in to sync locations, alerts and API keys across devices.</p></div></div>
+<div class="grid g2">
+<div class="card tilt"><div class="seg" id="authTabs" style="margin-bottom:18px">
+<button data-t="in" class="on">Sign in</button><button data-t="up">Create account</button></div>
+<div class="field" id="authNameWrap" style="display:none"><label for="authName">Full name</label><input id="authName" placeholder="Your name" autocomplete="name"></div>
+<div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+<div class="field"><label for="authPass">Password</label><input id="authPass" type="password" placeholder="••••••••" autocomplete="current-password">
+<div class="strength" style="margin-top:9px"><i id="passBar"></i></div><p class="small mut" id="passHint" style="margin-top:6px">Use 8+ characters with a mix of cases and numbers.</p></div>
+<button class="btn" id="authSubmit" style="width:100%;justify-content:center">Sign in</button>
+<button class="btn ghost" id="authMagic" style="width:100%;justify-content:center;margin-top:10px">✉ Email me a magic link</button>
+<p class="small" id="authMsg" style="margin-top:12px;text-align:center"></p></div>
+<div class="card"><h4>Why an account?</h4><div id="authPerks"></div>
+<div class="switch-row" style="margin-top:6px"><div><b>Stay signed in</b><p>On this device for 30 days.</p></div><button class="toggle on" data-pref="stayIn" aria-label="Toggle stay signed in"></button></div></div>
+</div>
+</section>
+
+<!-- 20 MOBILE APP -->
+<section class="screen" data-screen="mobile">
+<div class="scr-head"><div><h2>Mobile app</h2><p>The companion app — tilt the phone, switch tabs, it stays in sync with the city and unit you picked.</p></div></div>
+<div class="phone-zone">
+<div>
+<div class="grid g2" id="mobilePerks"></div>
+<div class="card" style="margin-top:16px"><h4>Try it</h4>
+<p class="small mut" style="line-height:1.65">Move your pointer over the phone for a 3D tilt with light tracking. The four tabs — Today, Hourly, Radar and Alerts — are fully working and follow the live city switcher and °C/°F toggle above.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+<button class="btn sm" id="phCityNext">Next city →</button>
+<button class="btn ghost sm" id="phUnitFlip">Flip °C / °F</button></div></div>
+</div>
+<div class="phone tilt" id="phone">
+<div class="ph-body">
+<div class="ph-scr on" data-ph="today" id="phToday"></div>
+<div class="ph-scr" data-ph="hourly" id="phHourly"></div>
+<div class="ph-scr" data-ph="radar" id="phRadar"></div>
+<div class="ph-scr" data-ph="alerts" id="phAlerts"></div>
+</div>
+<div class="ph-tabs" id="phTabs">
+<button data-ph="today" class="on"><span>◐</span>Today</button>
+<button data-ph="hourly"><span>∿</span>Hourly</button>
+<button data-ph="radar"><span>◎</span>Radar</button>
+<button data-ph="alerts"><span>⚠</span>Alerts</button>
+</div></div>
+</div>
+</section>
+
+</div></section>
+
+<section class="reveal" style="margin-top:34px">
+<div class="card tilt" style="padding:34px;text-align:center">
+<h2 style="font-size:clamp(28px,4vw,44px);letter-spacing:-1.2px;font-weight:900">Ship a weather product that feels like <span style="background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));-webkit-background-clip:text;background-clip:text;color:transparent">the sky itself.</span></h2>
+<p class="mut" style="max-width:640px;margin:14px auto 22px;line-height:1.65">20 working screens, a mandatory-3D motion system, five live cities, honest screen counts and original design throughout. Launch Offer −20% is applied automatically.</p>
+<a class="btn" href="/">Get this kit — $70 <s>$87</s></a>
+<p class="small mut" style="margin-top:14px">Personal licence for one product · Agency/Business licence includes the full source code (GitHub) · Lifetime free updates</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="foot-grid">
+<div><a class="logo" href="#top" style="margin-bottom:12px"><span class="logo-mark">◐</span>Strat<em>ova</em></a>
+<p>Weather &amp; Climate OS UI Kit — part of the UI/UX FORGE collection. Original design, honest screen counts, no placeholder screens.</p></div>
+<div><h5>Licence</h5><p>Personal licence covers one end product. The Agency/Business licence includes the full source code file (GitHub) after payment verification. Lifetime free updates on every licence.</p></div>
+<div><h5>Inside</h5><p>20 working screens · 3D storm globe · radar · alerts · air quality · marine · aviation · agriculture · ski · climate · widgets · API · mobile app.</p>
+<p style="margin-top:10px"><a class="btn ghost sm" href="/">Get this kit — $70 <s>$87</s></a></p></div>
+</div></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REDUCED0=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const state={city:"dhaka",unit:"C",windUnit:"kmh",hourlyMetric:"temp",alertSev:"all",marineMetric:"tide",climateYears:30,skiSort:"snow",stationFilter:"all",reduced:REDUCED0,authTab:"in",widget:{size:"standard",theme:"storm",metric:"temp",hourly:true}};
+const CITIES={
+dhaka:{name:"Dhaka",country:"Bangladesh",temp:31,feels:36,hi:33,lo:27,cond:"Humid, thunderstorm risk",icon:"⛈",humidity:78,wind:14,windDir:"SE",windDeg:135,gust:32,pressure:1006,uv:7,aqi:168,rainMm:18,rainChance:70,sunrise:"06:12",sunset:"17:24",daylight:"11h 12m",seaTemp:29,tideAmp:2.4,soil:64,et0:4.6,station:"VGHS",lat:23.81,seed:7,pollen:{grass:3,tree:2,dust:4},
+alerts:[{sev:"severe",title:"Heat advisory",body:"Feels-like temperatures near 38° through the afternoon. Hydrate and limit midday exertion.",until:"Today 17:00"},{sev:"moderate",title:"Thunderstorm watch",body:"Scattered storms after 15:00 with gusts to 45 km/h and brief downpours.",until:"Today 21:00"},{sev:"moderate",title:"Air quality alert",body:"PM2.5 is unhealthy for sensitive groups. Consider a mask outdoors.",until:"Tomorrow 09:00"}],
+records:[["Hottest day","42.8°","14 Apr 2023"],["Wettest day","341 mm","28 Jul 2009"],["Coldest night","5.6°","3 Feb 1968"],["Strongest gust","148 km/h","29 Apr 1991"]]},
+reykjavik:{name:"Reykjavík",country:"Iceland",temp:4,feels:-1,hi:6,lo:1,cond:"Windy, passing showers",icon:"🌦",humidity:71,wind:38,windDir:"NE",windDeg:45,gust:64,pressure:998,uv:1,aqi:18,rainMm:6,rainChance:55,sunrise:"09:48",sunset:"16:02",daylight:"6h 14m",seaTemp:6,tideAmp:3.9,soil:48,et0:0.7,station:"BIRK",lat:64.15,seed:13,pollen:{grass:1,tree:1,dust:1},
+alerts:[{sev:"severe",title:"Gale warning",body:"Northeasterly gales 65–80 km/h on exposed coasts. Secure loose objects.",until:"Tonight 23:00"},{sev:"moderate",title:"Icy roads",body:"Black ice likely on shaded routes before sunrise.",until:"Tomorrow 08:00"}],
+records:[["Hottest day","26.2°","30 Jul 2008"],["Wettest day","52 mm","19 Oct 2019"],["Coldest night","−24.5°","21 Jan 1918"],["Strongest gust","185 km/h","3 Feb 1991"]]},
+singapore:{name:"Singapore",country:"Singapore",temp:30,feels:35,hi:32,lo:26,cond:"Tropical downpours",icon:"🌧",humidity:86,wind:11,windDir:"S",windDeg:180,gust:26,pressure:1009,uv:9,aqi:54,rainMm:24,rainChance:80,sunrise:"06:58",sunset:"18:57",daylight:"11h 59m",seaTemp:30,tideAmp:2.1,soil:81,et0:4.9,station:"WSSS",lat:1.35,seed:21,pollen:{grass:2,tree:3,dust:1},
+alerts:[{sev:"moderate",title:"Flash flood watch",body:"Intense afternoon cells may flood low-lying roads for 1–2 hours.",until:"Today 19:00"},{sev:"moderate",title:"Lightning risk",body:"Frequent cloud-to-ground strikes during storms. Stay indoors.",until:"Today 20:00"}],
+records:[["Hottest day","37.0°","13 May 2023"],["Wettest day","512 mm","2 Dec 1978"],["Coldest night","19.4°","14 Feb 1989"],["Strongest gust","144 km/h","12 Jun 2014"]]},
+denver:{name:"Denver",country:"United States",temp:18,feels:17,hi:23,lo:9,cond:"Sunny, dry mountain air",icon:"☀",humidity:24,wind:19,windDir:"W",windDeg:270,gust:41,pressure:1018,uv:6,aqi:42,rainMm:0,rainChance:5,sunrise:"06:44",sunset:"16:58",daylight:"10h 14m",seaTemp:12,tideAmp:0.4,soil:31,et0:3.8,station:"KDEN",lat:39.86,seed:31,pollen:{grass:2,tree:4,dust:2},
+alerts:[{sev:"moderate",title:"Red flag conditions",body:"Low humidity and gusty west winds raise fire danger on the plains.",until:"Today 18:00"},{sev:"extreme",title:"High wind warning (foothills)",body:"Downslope gusts to 110 km/h in the Front Range foothills overnight.",until:"Tomorrow 06:00"}],
+records:[["Hottest day","40.6°","25 Jun 2012"],["Wettest day","74 mm","12 Sep 2013"],["Coldest night","−34.4°","9 Jan 1875"],["Strongest gust","169 km/h","18 Jan 2021"]]},
+capetown:{name:"Cape Town",country:"South Africa",temp:21,feels:21,hi:24,lo:15,cond:"Fresh southeaster, clear",icon:"🌤",humidity:58,wind:27,windDir:"SE",windDeg:135,gust:52,pressure:1021,uv:7,aqi:29,rainMm:1,rainChance:10,sunrise:"05:38",sunset:"19:41",daylight:"14h 03m",seaTemp:17,tideAmp:1.6,soil:39,et0:4.2,station:"FACT",lat:-33.97,seed:43,pollen:{grass:4,tree:3,dust:2},
+alerts:[{sev:"moderate",title:"Strong wind advisory",body:"The Cape Doctor blows 50–65 km/h this afternoon; small craft caution.",until:"Today 20:00"},{sev:"severe",title:"Fire danger index: very high",body:"Hot, dry southeaster. No open flames near fynbos or mountainside.",until:"Tomorrow 18:00"}],
+records:[["Hottest day","42.4°","3 Mar 2015"],["Wettest day","168 mm","12 Jul 2024"],["Coldest night","−0.2°","20 Jun 1967"],["Strongest gust","161 km/h","7 Apr 2017"]]}
+};
+const SCREENS=[["today","◐","Today"],["hourly","∿","Hourly forecast"],["outlook","▦","14-day outlook"],["radar","◎","Radar & maps"],["alerts","⚠","Severe alerts"],["air","≋","Air quality & pollen"],["sunmoon","☀","Sun & Moon"],["marine","〜","Marine & coast"],["aviation","✈","Aviation"],["agri","🌱","Agriculture"],["ski","⛷","Mountain & ski"],["climate","↗","Climate history"],["locations","⌖","My locations"],["widget","▣","Widget builder"],["api","{ }","Developer API"],["stations","📡","Station network"],["reports","⬇","Reports & export"],["settings","⚙","Settings"],["auth","◉","Account"],["mobile","▯","Mobile app"]];
+const city=()=>CITIES[state.city];
+const rnd=n=>{const x=Math.sin(n*127.1+city().seed*311.7)*43758.5453;return x-Math.floor(x)};
+const T=(c,d=0)=>{const v=state.unit==="C"?c:c*9/5+32;return v.toFixed(d)+"°"};
+const W=kmh=>{const u=state.windUnit;if(u==="mph")return Math.round(kmh*.621)+" mph";if(u==="ms")return (kmh/3.6).toFixed(1)+" m/s";if(u==="kt")return Math.round(kmh*.54)+" kt";return Math.round(kmh)+" km/h"};
+let toastTimer;function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function animateCount(el,target,suffix=""){if(state.reduced){el.textContent=target+suffix;return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(target*(1-Math.pow(1-p,3)))+suffix;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function kpi(ic,label,value,sub){return `<div class="card kpi tilt"><span class="ic">${ic}</span><h4>${label}</h4><b>${value}</b><span>${sub}</span></div>`}
+function hourlyData(){const c=city(),now=new Date().getHours(),out=[];
+for(let i=0;i<48;i++){const h=(now+i)%24;const curve=Math.sin((h-9)/24*Math.PI*2)*.5+.5;
+const temp=c.lo+(c.hi-c.lo)*curve+(rnd(i+3)-.5)*1.6;
+const rain=Math.max(0,Math.min(95,Math.round(c.rainChance*(0.45+rnd(i+40)*0.9)*(h>13&&h<20?1.25:0.8))));
+const wind=Math.max(2,Math.round(c.wind*(0.6+rnd(i+80)*0.9)));
+out.push({i,h,label:(i===0?"Now":String(h).padStart(2,"0")+":00"),day:i>=24-(now%24)&&now+i>=24?"Tomorrow":"Today",temp,rain,wind,hum:Math.max(15,Math.min(98,Math.round(c.humidity+(rnd(i+120)-.5)*18))),
+cond:rain>65?"⛈ Storms":rain>40?"🌧 Rain":rain>18?"🌦 Showers":curve>.72?"☀ Sunny":curve>.4?"🌤 Fair":"🌙 Clear"})}
+return out}
+function dailyData(){const c=city(),days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],out=[],today=new Date();
+for(let i=0;i<14;i++){const d=new Date(today);d.setDate(today.getDate()+i);
+const hi=c.hi+Math.round((rnd(i+200)-.45)*5),lo=c.lo+Math.round((rnd(i+240)-.5)*4);
+const rain=Math.max(0,Math.min(95,Math.round(c.rainChance*(0.3+rnd(i+280)*1.15))));
+out.push({i,name:i===0?"Today":days[d.getDay()],date:d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}),hi,lo,rain,
+cond:rain>60?"⛈ Thunderstorms":rain>38?"🌧 Rain":rain>16?"🌦 Showers":hi>c.hi+1?"☀ Sunny":"🌤 Mostly fair",
+wind:Math.round(c.wind*(0.6+rnd(i+320)*0.9)),uv:Math.max(0,Math.round(c.uv*(0.5+rnd(i+360))))})}
+return out}
+
+/* ---------- chrome: sidebar, cities, units, marquee ---------- */
+$("#sideNav").insertAdjacentHTML("beforeend",SCREENS.map(([id,ic,n])=>`<button data-go="${id}" class="${id==="today"?"on":""}"><i>${ic}</i>${n}</button>`).join(""));
+function go(id){$$(".screen").forEach(s=>s.classList.toggle("on",s.dataset.screen===id));
+$$("#sideNav button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+if(id==="radar")startRadar();const el=document.querySelector(`[data-screen="${id}"]`);if(el)el.scrollIntoView({behavior:state.reduced?"auto":"smooth",block:"start"})}
+document.addEventListener("click",e=>{
+const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+const j=e.target.closest("[data-jump]");if(j){e.preventDefault();go(j.dataset.jump)}});
+$("#cityChips").innerHTML=Object.entries(CITIES).map(([k,c])=>`<button class="chip ${k===state.city?"on":""}" data-city="${k}">${c.icon} ${c.name}</button>`).join("");
+$("#cityChips").addEventListener("click",e=>{const b=e.target.closest("[data-city]");if(!b)return;state.city=b.dataset.city;
+$$("#cityChips .chip").forEach(x=>x.classList.toggle("on",x===b));renderAll();toast(`Now showing ${city().name}, ${city().country}`)});
+function setUnit(u){state.unit=u;$("#unitC").classList.toggle("on",u==="C");$("#unitF").classList.toggle("on",u==="F");
+$$("#setUnit button").forEach(b=>b.classList.toggle("on",b.dataset.v===u));renderAll()}
+$("#unitC").onclick=()=>setUnit("C");$("#unitF").onclick=()=>setUnit("F");
+$("#heroExplore").onclick=()=>$("#app").scrollIntoView({behavior:state.reduced?"auto":"smooth"});
+const MQ=["Radar","Severe alerts","Air quality","14-day outlook","Marine","Aviation METAR","Agriculture","Ski & avalanche","Climate history","Widget builder","Developer API","Station network"];
+$("#mq").innerHTML=[...MQ,...MQ].map(m=>`<span><b>✦</b> ${m}</span>`).join("");
+
+/* ---------- hero 3D, tilt, rain ---------- */
+const stage=$("#stage"),scene=$("#scene");
+scene.addEventListener("pointermove",e=>{if(state.reduced)return;const r=scene.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+stage.style.transform=`rotateY(${x*16}deg) rotateX(${-y*13}deg)`});
+scene.addEventListener("pointerleave",()=>stage.style.transform="");
+document.addEventListener("pointermove",e=>{const el=e.target.closest(".tilt");if(!el||state.reduced)return;
+const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+el.style.setProperty("--mx",(x*100)+"%");el.style.setProperty("--my",(y*100)+"%");
+const max=el.id==="phone"?11:6;el.style.transform=`perspective(900px) rotateY(${(x-.5)*max*2}deg) rotateX(${(.5-y)*max*2}deg)`});
+document.addEventListener("pointerout",e=>{const el=e.target.closest(".tilt");if(el&&!el.contains(e.relatedTarget))el.style.transform=""});
+(function rain(){const cv=$("#rainCv"),ctx=cv.getContext("2d");let drops=[];
+function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
+drops=Array.from({length:Math.min(130,cv.width/9)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,l:9+Math.random()*15,s:7+Math.random()*9}))}
+size();addEventListener("resize",size);
+(function loop(){requestAnimationFrame(loop);ctx.clearRect(0,0,cv.width,cv.height);
+if(state.reduced)return;ctx.strokeStyle="rgba(147,211,252,.5)";ctx.lineWidth=1.1;ctx.beginPath();
+for(const d of drops){ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-2,d.y+d.l);d.y+=d.s;d.x-=1.2;
+if(d.y>cv.height){d.y=-20;d.x=Math.random()*cv.width}}ctx.stroke()})()})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.15});
+$$(".reveal").forEach(el=>io.observe(el));
+$$("[data-count]").forEach(el=>animateCount(el,+el.dataset.count));
+
+/* ---------- renderers ---------- */
+function renderHero(){const c=city(),h=hourlyData();
+$("#orbTemp").textContent=T(c.temp);$("#orbCity").textContent=`${c.name} · ${c.cond}`;
+$("#fcHourly").textContent=`${T(h[0].temp)} → ${T(h[6].temp)}`;
+$("#fcBars").innerHTML=h.slice(0,8).map(x=>`<i style="height:${18+x.rain*.16}px" title="${x.label} ${x.rain}%"></i>`).join("");
+const a=c.alerts[0];$("#fcAlert").textContent=a?a.title:"No alerts";$("#fcAlertSub").textContent=a?`Until ${a.until.toLowerCase()}`:"All clear for now";
+$("#fcAqi").textContent="AQI "+c.aqi;$("#fcAqiSub").textContent=aqiInfo(c.aqi).label+" · PM2.5 dominant";
+$("#fcWind").textContent=W(c.wind)+" "+c.windDir;$("#fcWindSub").textContent="Gusts to "+W(c.gust)}
+function sunArcSVG(w,h,frac){const cx=w/2,cy=h-18,r=Math.min(w/2-26,h-36);
+const a=Math.PI*(1-frac),x=cx+Math.cos(a)*r,y=cy-Math.sin(a)*r;
+return `<path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="rgba(251,191,36,.55)" stroke-width="2.5" stroke-dasharray="5 6"/>
+<line x1="8" y1="${cy}" x2="${w-8}" y2="${cy}" stroke="rgba(148,184,255,.35)"/>
+<circle cx="${x}" cy="${y}" r="15" fill="#fbbf24" opacity=".28"/><circle cx="${x}" cy="${y}" r="8.5" fill="#f59e0b"/>
+<text x="${cx-r}" y="${cy+16}" fill="currentColor" font-size="11" text-anchor="middle">Sunrise</text>
+<text x="${cx+r}" y="${cy+16}" fill="currentColor" font-size="11" text-anchor="middle">Sunset</text>`}
+function renderToday(){const c=city(),h=hourlyData();
+$("#todayCityLbl").textContent=`${c.name}, ${c.country} · ${c.icon}`;
+$("#todayTemp").textContent=T(c.temp);$("#todayCond").textContent=c.cond;
+$("#todayFeels").textContent=`Feels like ${T(c.feels)} · High ${T(c.hi)} · Low ${T(c.lo)} · Updated just now`;
+$("#todayPills").innerHTML=[`<span class="pill acc">💧 Rain ${c.rainChance}%</span>`,`<span class="pill">UV ${c.uv} ${c.uv>=8?"very high":c.uv>=5?"high":c.uv>=3?"moderate":"low"}</span>`,`<span class="pill ${c.aqi>150?"bad":c.aqi>100?"warn":"good"}">AQI ${c.aqi}</span>`,`<span class="pill ${c.alerts.some(a=>a.sev!=="moderate")?"warn":"good"}">⚠ ${c.alerts.length} active alert${c.alerts.length===1?"":"s"}</span>`].join("");
+$("#todayHours").innerHTML=h.slice(0,8).map(x=>`<div class="rowline"><span style="width:52px" class="mut">${x.label}</span><span style="flex:1">${x.cond}</span><b>${T(x.temp)}</b><span class="pill ${x.rain>50?"warn":"acc"}">💧 ${x.rain}%</span></div>`).join("");
+$("#todayKpis").innerHTML=kpi("💧","Humidity",c.humidity+"%",c.humidity>75?"Muggy — dew point is high":c.humidity<35?"Dry air, stay hydrated":"Comfortable range")
++kpi("🧭","Wind",W(c.wind),`From the ${c.windDir} · gusts ${W(c.gust)}`)
++kpi("◐","Pressure",c.pressure+" hPa",c.pressure<1005?"Falling — unsettled weather":c.pressure>1018?"High — settled and calm":"Steady")
++kpi("☀","UV index",c.uv,c.uv>=8?"Protection essential":c.uv>=5?"Seek shade at midday":"Low risk today");
+$("#todaySunSvg").innerHTML=sunArcSVG(300,130,.62);
+$("#todaySunTxt").textContent=`Sunrise ${c.sunrise} · Sunset ${c.sunset} · Daylight ${c.daylight}`;
+$("#todayRain").textContent=c.rainMm+" mm";
+$("#todayRainTxt").textContent=c.rainMm===0?"No rain expected in the next 24 hours.":`Expected in the next 24 hours, peaking this ${c.rainChance>60?"afternoon":"evening"}.`;
+$("#todayRainBar").style.width=Math.min(100,c.rainMm*3.4)+"%";
+const a=(c.windDeg-90)*Math.PI/180;
+$("#todayCompass").innerHTML=`<svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="52" fill="none" stroke="rgba(148,184,255,.35)"/><circle cx="59" cy="59" r="36" fill="none" stroke="rgba(148,184,255,.18)"/>
+<text x="59" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">N</text><text x="59" y="108" text-anchor="middle" fill="currentColor" font-size="12">S</text><text x="104" y="63" text-anchor="middle" fill="currentColor" font-size="12">E</text><text x="14" y="63" text-anchor="middle" fill="currentColor" font-size="12">W</text>
+<line x1="59" y1="59" x2="${59+Math.cos(a)*40}" y2="${59+Math.sin(a)*40}" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="59" cy="59" r="5" fill="var(--acc2)"/></svg>`;
+$("#todayWindTxt").textContent=`${W(c.wind)} from ${c.windDir} (${c.windDeg}°)`}
+$("#todayRefresh").onclick=()=>{renderAll();toast("Conditions refreshed for "+city().name)};
+
+function lineChart(svg,pts,{color="var(--acc)",fill=true,fmt=v=>v}={}){const Wd=960,H=340,P=44;
+const min=Math.min(...pts.map(p=>p.v)),max=Math.max(...pts.map(p=>p.v)),span=(max-min)||1;
+const X=i=>P+i*(Wd-2*P)/(pts.length-1),Y=v=>H-46-((v-min)/span)*(H-110);
+const path=pts.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.v).toFixed(1)).join(" ");
+svg.setAttribute("viewBox",`0 0 ${Wd} ${H}`);
+svg.innerHTML=`<defs><linearGradient id="lg${svg.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".38"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs>
+${[0,.25,.5,.75,1].map(f=>{const v=min+span*f,y=Y(v);return `<line x1="${P}" y1="${y}" x2="${Wd-P}" y2="${y}" stroke="rgba(148,184,255,.16)"/><text x="${P-8}" y="${y+4}" text-anchor="end" fill="currentColor" opacity=".65" font-size="12">${fmt(v)}</text>`}).join("")}
+${fill?`<path d="${path} L ${X(pts.length-1)} ${H-46} L ${X(0)} ${H-46} Z" fill="url(#lg${svg.id})"/>`:""}
+<path d="${path}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>
+${pts.map((p,i)=>i%4===0?`<text x="${X(i)}" y="${H-18}" text-anchor="middle" fill="currentColor" opacity=".65" font-size="12">${p.label}</text>`:"").join("")}
+<circle cx="${X(0)}" cy="${Y(pts[0].v)}" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+${pts.map((p,i)=>`<circle class="pt" data-i="${i}" cx="${X(i)}" cy="${Y(p.v)}" r="13" fill="transparent" style="cursor:pointer"/>`).join("")}`;
+return{pts}}
+function renderHourly(){const h=hourlyData(),m=state.hourlyMetric;
+const conf={temp:{v:x=>state.unit==="C"?x.temp:x.temp*9/5+32,fmt:v=>Math.round(v)+"°",legend:"Temperature curve",read:x=>`${x.label} · ${x.cond} · ${T(x.temp)} (feels ${T(x.temp+2)})`},
+rain:{v:x=>x.rain,fmt:v=>Math.round(v)+"%",legend:"Rain probability",read:x=>`${x.label} · ${x.rain}% chance of rain · ${x.cond}`},
+wind:{v:x=>x.wind,fmt:v=>Math.round(v),legend:"Wind speed (km/h)",read:x=>`${x.label} · wind ${W(x.wind)} · humidity ${x.hum}%`}}[m];
+$("#hourlyLegend").textContent=conf.legend;
+lineChart($("#hourlySvg"),h.map(x=>({v:conf.v(x),label:x.label})),{fmt:conf.fmt});
+$$("#hourlySvg .pt").forEach(pt=>{const show=()=>{$("#hourlyReadout").textContent=conf.read(h[+pt.dataset.i])};
+pt.addEventListener("pointerenter",show);pt.addEventListener("click",show)});
+const warm=h.reduce((a,b)=>b.temp>a.temp?b:a),wet=h.reduce((a,b)=>b.rain>a.rain?b:a),windy=h.reduce((a,b)=>b.wind>a.wind?b:a);
+$("#hourlyKpis").innerHTML=kpi("🌡","Warmest hour",T(warm.temp),`At ${warm.label} · ${warm.cond}`)
++kpi("🌧","Wettest hour",wet.rain+"%",`Rain chance peaks at ${wet.label}`)
++kpi("💨","Windiest hour",W(windy.wind),`At ${windy.label}`)
++kpi("◐","48h range",T(Math.min(...h.map(x=>x.temp)))+" – "+T(Math.max(...h.map(x=>x.temp))),"Across the next two days");
+$("#hourlyRows").innerHTML=h.slice(0,24).map(x=>`<tr><td><b>${x.label}</b></td><td>${x.cond}</td><td>${T(x.temp)}</td><td>${x.rain}%</td><td>${W(x.wind)}</td><td>${x.hum}%</td></tr>`).join("")}
+$("#hourlySeg").addEventListener("click",e=>{const b=e.target.closest("[data-metric]");if(!b)return;
+state.hourlyMetric=b.dataset.metric;$$("#hourlySeg button").forEach(x=>x.classList.toggle("on",x===b));renderHourly()});
+
+function renderOutlook(){const d=dailyData(),allLo=Math.min(...d.map(x=>x.lo)),allHi=Math.max(...d.map(x=>x.hi)),span=(allHi-allLo)||1;
+$("#outlookRows").innerHTML=d.map(x=>`<tr class="day-row" data-day="${x.i}"><td><b>${x.name}</b><br><span class="mut small">${x.date}</span></td><td>${x.cond}</td>
+<td><span class="pill ${x.rain>50?"warn":"acc"}">💧 ${x.rain}%</span></td>
+<td><div class="temp-range"><span>${T(x.lo)}</span><div class="bar"><i style="margin-left:${(x.lo-allLo)/span*100}%;width:${(x.hi-x.lo)/span*100}%"></i></div><b>${T(x.hi)}</b></div></td>
+<td class="mut">▾</td></tr>
+<tr class="day-detail" id="dayDet${x.i}"><td colspan="5">${x.name} ${x.date}: ${x.cond.toLowerCase()} with a high of ${T(x.hi)} and low of ${T(x.lo)}. Wind around ${W(x.wind)}, UV index ${x.uv}, rain chance ${x.rain}%. ${x.rain>50?"Pack waterproofs and allow extra travel time.":x.uv>=6?"Sun protection recommended at midday.":"A comfortable day for being outdoors."}</td></tr>`).join("");
+$$("#outlookRows .day-row").forEach(r=>r.onclick=()=>$("#dayDet"+r.dataset.day).classList.toggle("open"));
+const avgHi=d.reduce((s,x)=>s+x.hi,0)/14,wetDays=d.filter(x=>x.rain>40).length;
+$("#outlookKpis").innerHTML=kpi("🌡","Average high",T(avgHi,1),"Across the next 14 days")
++kpi("🌧","Wet days",wetDays+" of 14","Days with rain chance above 40%")
++kpi("☀","Best day",d.reduce((a,b)=>b.rain<a.rain?b:a).name,"Lowest rain chance in the outlook")}
+$("#outlookWarm").onclick=()=>{const d=dailyData(),w=d.reduce((a,b)=>b.hi>a.hi?b:a);toast(`Warmest: ${w.name} ${w.date} at ${T(w.hi)}`);$("#dayDet"+w.i).classList.add("open")};
+$("#outlookWet").onclick=()=>{const d=dailyData(),w=d.reduce((a,b)=>b.rain>a.rain?b:a);toast(`Wettest: ${w.name} ${w.date} — ${w.rain}% rain chance`);$("#dayDet"+w.i).classList.add("open")};
+
+/* radar */
+const radar={playing:true,t:12,layers:{rain:true,clouds:true,wind:false,lightning:false},raf:0,blobs:[]};
+for(let i=0;i<26;i++)radar.blobs.push({x:Math.random(),y:Math.random(),r:.05+Math.random()*.13,s:.0006+Math.random()*.0016,hue:Math.random()});
+function drawRadar(){const cv=$("#radarCv"),ctx=cv.getContext("2d"),Wd=cv.width,H=cv.height,c=city();
+ctx.clearRect(0,0,Wd,H);
+ctx.strokeStyle="rgba(125,211,252,.16)";ctx.lineWidth=1;
+for(let i=1;i<8;i++){ctx.beginPath();ctx.moveTo(Wd*i/8,0);ctx.lineTo(Wd*i/8,H);ctx.stroke();ctx.beginPath();ctx.moveTo(0,H*i/8);ctx.lineTo(Wd,H*i/8);ctx.stroke()}
+ctx.strokeStyle="rgba(125,211,252,.35)";[70,140,210].forEach(r=>{ctx.beginPath();ctx.arc(Wd/2,H/2,r,0,7);ctx.stroke()});
+const off=(radar.t-12)/12;
+if(radar.layers.clouds)for(const b of radar.blobs){const x=((b.x+off*.06+b.s*radar.t*8)%1.2-.1)*Wd,y=b.y*H;
+const g=ctx.createRadialGradient(x,y,0,x,y,b.r*Wd*1.5);g.addColorStop(0,"rgba(226,232,240,.30)");g.addColorStop(1,"rgba(226,232,240,0)");
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,b.r*Wd*1.5,0,7);ctx.fill()}
+if(radar.layers.rain)for(const b of radar.blobs){const x=((b.x+off*.1+b.s*radar.t*14)%1.2-.1)*Wd,y=(b.y+Math.sin(radar.t/3+b.hue*9)*.012)*H;
+const col=b.hue>.82?"251,113,133":b.hue>.6?"251,191,36":b.hue>.35?"52,211,153":"56,189,248";
+const g=ctx.createRadialGradient(x,y,0,x,y,b.r*Wd);g.addColorStop(0,`rgba(${col},.75)`);g.addColorStop(1,`rgba(${col},0)`);
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,b.r*Wd,0,7);ctx.fill()}
+if(radar.layers.wind){ctx.strokeStyle="rgba(165,243,252,.75)";ctx.lineWidth=2;
+for(let i=0;i<42;i++){const x=((i*137+radar.t*46)%Wd),y=(i*89)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+34,y-9);ctx.lineTo(x+27,y-15);ctx.stroke()}}
+if(radar.layers.lightning){ctx.fillStyle="#fde047";ctx.font="22px sans-serif";
+for(let i=0;i<7;i++){if(Math.sin(radar.t*2.2+i*7.3)>.55)ctx.fillText("⚡",((i*173+radar.t*20)%Wd),60+(i*61)%(H-110))}}
+ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(Wd/2,H/2,6,0,7);ctx.fill();
+ctx.font="800 17px sans-serif";ctx.fillText(c.name,Wd/2+14,H/2-10);
+ctx.font="600 13px sans-serif";ctx.fillStyle="rgba(226,240,255,.85)";ctx.fillText(`${T(c.temp)} · ${c.cond}`,Wd/2+14,H/2+12)}
+function startRadar(){cancelAnimationFrame(radar.raf);let last=0;
+const loop=ts=>{if(!document.querySelector('[data-screen="radar"]').classList.contains("on"))return;
+if(radar.playing&&!state.reduced&&ts-last>90){last=ts;radar.t=(radar.t+.12)%25;$("#radarScrub").value=radar.t;syncRadarLabel()}
+drawRadar();radar.raf=requestAnimationFrame(loop)};radar.raf=requestAnimationFrame(loop)}
+function syncRadarLabel(){const mins=Math.round((radar.t-12)*10);
+$("#radarTime").textContent=mins===0?"Now":(mins<0?`${-mins} min ago`:`In ${mins} min`);
+$("#radarNote").textContent=radar.t<12?"Observed radar":radar.t>12?"Nowcast projection":"Latest scan"}
+$("#radarPlay").onclick=e=>{radar.playing=!radar.playing;e.target.textContent=radar.playing?"⏸ Pause":"▶ Play";toast(radar.playing?"Radar playing":"Radar paused")};
+$("#radarScrub").addEventListener("input",e=>{radar.t=+e.target.value;syncRadarLabel();drawRadar()});
+$("#radarLayers").addEventListener("click",e=>{const b=e.target.closest("[data-layer]");if(!b)return;
+radar.layers[b.dataset.layer]=!radar.layers[b.dataset.layer];b.classList.toggle("on",radar.layers[b.dataset.layer]);drawRadar()});
+function renderRadarKpis(){const c=city();
+$("#radarKpis").innerHTML=kpi("🌧","Rain rate now",(c.rainMm/6).toFixed(1)+" mm/h",c.rainMm?"Cells tracking from the "+c.windDir:"No echoes over "+c.name)
++kpi("◎","Coverage","120 km","Composite of 6 radar sites")
++kpi("⚡","Lightning","30 min","Strike data refreshed every minute");syncRadarLabel();drawRadar()}
+
+/* alerts */
+const alertState={};
+function renderAlerts(){const c=city(),list=c.alerts.map((a,i)=>({...a,id:state.city+i,st:alertState[state.city+i]||"active"}));
+const shown=list.filter(a=>state.alertSev==="all"||a.sev===state.alertSev);
+$("#alertKpis").innerHTML=kpi("⚠","Active alerts",list.filter(a=>a.st==="active").length,"For "+c.name+" right now")
++kpi("🔴","Extreme / severe",list.filter(a=>a.sev!=="moderate").length,"Highest priority warnings")
++kpi("✓","Handled",list.filter(a=>a.st!=="active").length,"Acknowledged or snoozed by you");
+$("#alertList").innerHTML=shown.length?shown.map(a=>`<div class="card alert-card sev-${a.sev} ${a.st!=="active"?"done":""}">
+<div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><span class="pill ${a.sev==="extreme"?"bad":a.sev==="severe"?"warn":"acc"}">${a.sev.toUpperCase()}</span>
+<b style="font-size:18px">${a.title}</b><span class="mut small" style="margin-left:auto">Until ${a.until}</span></div>
+<p class="small mut" style="margin:11px 0;line-height:1.65">${a.body}</p>
+${a.st==="active"?`<div style="display:flex;gap:9px"><button class="btn sm" data-ack="${a.id}">✓ Acknowledge</button><button class="btn ghost sm" data-snooze="${a.id}">Snooze 1h</button></div>`
+:`<span class="pill good">${a.st==="ack"?"✓ Acknowledged":"💤 Snoozed for 1 hour"}</span> <button class="btn ghost sm" data-reset="${a.id}">Undo</button>`}</div>`).join("")
+:`<div class="card"><b>No ${state.alertSev} alerts</b><p class="mut small" style="margin-top:6px">Nothing at this severity level for ${c.name}.</p></div>`;
+$$("#alertList [data-ack]").forEach(b=>b.onclick=()=>{alertState[b.dataset.ack]="ack";renderAlerts();toast("Alert acknowledged")});
+$$("#alertList [data-snooze]").forEach(b=>b.onclick=()=>{alertState[b.dataset.snooze]="snooze";renderAlerts();toast("Snoozed — we will remind you in 1 hour")});
+$$("#alertList [data-reset]").forEach(b=>b.onclick=()=>{delete alertState[b.dataset.reset];renderAlerts()})}
+$("#alertFilter").addEventListener("click",e=>{const b=e.target.closest("[data-sev]");if(!b)return;
+state.alertSev=b.dataset.sev;$$("#alertFilter button").forEach(x=>x.classList.toggle("on",x===b));renderAlerts()});
+
+/* air quality */
+function aqiInfo(a){return a<=50?{label:"Good",col:"#34d399",advice:"Air is clean — perfect for outdoor exercise."}
+:a<=100?{label:"Moderate",col:"#a3e635",advice:"Acceptable; unusually sensitive people should take it easy."}
+:a<=150?{label:"Unhealthy for sensitive groups",col:"#fbbf24",advice:"Sensitive groups should shorten outdoor exertion."}
+:a<=200?{label:"Unhealthy",col:"#fb923c",advice:"Everyone may feel effects — mask up outdoors, keep windows closed."}
+:{label:"Very unhealthy",col:"#fb7185",advice:"Avoid outdoor exertion; run an air purifier indoors."}}
+function renderAir(){const c=city(),info=aqiInfo(c.aqi),frac=Math.min(1,c.aqi/300),a=Math.PI*(1-frac);
+$("#aqiGauge").innerHTML=`<svg width="280" height="168" viewBox="0 0 280 168">
+<path d="M 30 150 A 110 110 0 0 1 250 150" fill="none" stroke="rgba(148,184,255,.2)" stroke-width="17" stroke-linecap="round"/>
+<path d="M 30 150 A 110 110 0 0 1 ${140+Math.cos(a)*110} ${150-Math.sin(a)*110}" fill="none" stroke="${info.col}" stroke-width="17" stroke-linecap="round"/>
+<text x="140" y="128" text-anchor="middle" font-size="52" font-weight="900" fill="currentColor">${c.aqi}</text>
+<text x="140" y="152" text-anchor="middle" font-size="13" fill="currentColor" opacity=".65">US AQI · ${c.name}</text></svg>`;
+$("#aqiLabel").textContent=info.label;$("#aqiLabel").style.color=info.col;$("#aqiAdvice").textContent=info.advice;
+const pol=[["PM2.5",Math.round(c.aqi*.62),75],["PM10",Math.round(c.aqi*.95),150],["Ozone O₃",Math.round(38+c.uv*7),180],["NO₂",Math.round(c.aqi*.34),200],["SO₂",Math.round(c.aqi*.12),350],["CO",Math.round(c.aqi*.2),10000]];
+$("#pollutantList").innerHTML=pol.map(([n,v,lim])=>`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${n}</b><span class="mut">${v} / ${lim}</span></div>
+<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,v/lim*100)}%"></i></div></div>`).join("");
+const lvl=["None","Low","Moderate","High","Very high"];
+$("#pollenCards").innerHTML=[["🌾","Grass pollen",c.pollen.grass],["🌳","Tree pollen",c.pollen.tree],["🌫","Dust & mould",c.pollen.dust]]
+.map(([ic,n,v])=>`<div class="card tilt"><span class="ic" style="font-size:24px">${ic}</span><h4 style="margin-top:10px">${n}</h4>
+<b style="font-size:27px">${lvl[v]}</b><div class="bar" style="margin-top:11px"><i style="width:${v*25}%"></i></div>
+<p class="small mut" style="margin-top:9px">${v>=3?"Antihistamine weather — keep windows shut at dawn.":v>=2?"Noticeable for hay-fever sufferers.":"Barely a sniffle expected."}</p></div>`).join("")}
+$("#aqiAdviceBtn").onclick=()=>toast(aqiInfo(city().aqi).advice);
+$$("[data-pollen]").forEach(t=>t.onclick=()=>{t.classList.toggle("on");toast(`${t.dataset.pollen} pollen alerts ${t.classList.contains("on")?"on":"off"}`)});
+
+/* sun & moon */
+let sunFrac=.62,sunAnim=0;
+function renderSunMoon(){const c=city();
+$("#sunSvg").innerHTML=sunArcSVG(460,230,sunFrac);
+$("#sunTimes").innerHTML=[["🌅 Sunrise",c.sunrise],["🌇 Sunset",c.sunset],["☀ Daylight",c.daylight]]
+.map(([n,v])=>`<div style="text-align:center"><div class="mut small">${n}</div><b style="font-size:19px">${v}</b></div>`).join("");
+$("#sunKpis").innerHTML=kpi("🌄","Golden hour","17:02","Warm light until sunset "+c.sunset)
++kpi("🔭","Civil twilight","30 min","After sunset, before true dark")
++kpi("☀","Solar noon","11:48","Sun highest, shadows shortest")
++kpi("🌌","Stargazing",c.aqi<60?"Excellent":"Fair",c.humidity>70?"Humidity softens the view":"Clear, dry air tonight");
+setMoon(+$("#moonRange").value)}
+function setMoon(day){const names=[[0,"New moon"],[1,"Waxing crescent"],[7,"First quarter"],[8,"Waxing gibbous"],[14,"Full moon"],[15,"Waning gibbous"],[21,"Last quarter"],[22,"Waning crescent"],[29,"New moon"]];
+let name="Waxing crescent";for(const[d,n]of names)if(day>=d)name=n;
+const illum=Math.round((1-Math.cos(day/29.5*Math.PI*2))/2*100);
+$("#moonName").textContent=name;$("#moonMeta").textContent=`Day ${day} of the cycle · ${illum}% illuminated`;
+const sh=$("#moonShadow");const x=day<=14?-(1-day/14)*118:(day-14)/15*118;
+sh.style.transform=`translateX(${x}px)`;sh.style.opacity=day===14||day===0?.0:.92}
+$("#moonRange").addEventListener("input",e=>setMoon(+e.target.value));
+$("#moonPresets").innerHTML=[[0,"New"],[7,"First quarter"],[14,"Full"],[21,"Last quarter"]]
+.map(([d,n])=>`<button class="chip" data-moon="${d}">${n}</button>`).join("");
+$("#moonPresets").addEventListener("click",e=>{const b=e.target.closest("[data-moon]");if(!b)return;
+$("#moonRange").value=b.dataset.moon;setMoon(+b.dataset.moon);toast("Moon phase preview updated")});
+$("#sunAnimate").onclick=e=>{if(state.reduced){toast("Reduced motion is on — sun path stays still");return}
+cancelAnimationFrame(sunAnim);const t0=performance.now();e.target.textContent="☀ Animating…";
+const step=t=>{const p=Math.min(1,(t-t0)/2600);sunFrac=.04+p*.92;$("#sunSvg").innerHTML=sunArcSVG(460,230,sunFrac);
+if(p<1)sunAnim=requestAnimationFrame(step);else{e.target.textContent="▶ Animate sun path";sunFrac=.62;setTimeout(renderSunMoon,900)}};
+sunAnim=requestAnimationFrame(step)};
+
+/* marine */
+function renderMarine(){const c=city(),m=state.marineMetric,pts=[];
+for(let i=0;i<25;i++){const tide=c.tideAmp*Math.sin(i/24*Math.PI*4-1.2);
+pts.push({v:m==="tide"?tide:Math.max(.2,(1.4+Math.sin(i/5)*.7)*(c.tideAmp/2)),label:String(i).padStart(2,"0")+":00"})}
+lineChart($("#marineSvg"),pts,{fmt:v=>v.toFixed(1)+"m"});
+const hi=Math.max(...pts.map(p=>p.v)),lo=Math.min(...pts.map(p=>p.v));
+$("#marineReadout").textContent=m==="tide"?`Tide range today: ${lo.toFixed(1)} m to ${hi.toFixed(1)} m near ${c.name}.`:`Swell peaks at ${hi.toFixed(1)} m this afternoon.`;
+$$("#marineSvg .pt").forEach(pt=>pt.addEventListener("pointerenter",()=>{const p=pts[+pt.dataset.i];
+$("#marineReadout").textContent=`${p.label} · ${m==="tide"?"tide height":"swell"} ${p.v.toFixed(2)} m`}));
+$("#marineKpis").innerHTML=kpi("🌊","Sea temperature",T(c.seaTemp),c.seaTemp>=24?"Warm — swim all day":c.seaTemp>=16?"Brisk, wetsuit optional":"Cold — full wetsuit advised")
++kpi("〜","Tide range",(hi-lo).toFixed(1)+" m","Spring–neap cycle mid-range")
++kpi("💨","Sea breeze",W(c.wind),`Onshore from the ${c.windDir} this afternoon`)
++kpi("⚓","Harbour state",c.gust>45?"Caution":"Open",c.gust>45?"Gusts may delay small craft":"No restrictions in force");
+$("#swellCards").innerHTML=[["Primary swell",(1.2+c.tideAmp*.3).toFixed(1)+" m","Period 9 s · from the "+c.windDir],
+["Wind waves",(c.wind/38).toFixed(1)+" m","Choppy near the headland"],
+["Surf rating",c.tideAmp>2?"★★★★☆":"★★★☆☆",c.tideAmp>2?"Clean faces at dawn patrol":"Fun for longboards"]].map(([n,v,s])=>
+`<div class="card tilt"><h4>${n}</h4><b style="font-size:31px">${v}</b><p class="small mut" style="margin-top:7px">${s}</p></div>`).join("")}
+$("#marineSeg").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;
+state.marineMetric=b.dataset.m;$$("#marineSeg button").forEach(x=>x.classList.toggle("on",x===b));renderMarine()});
+
+/* aviation */
+let metarSeed=0;
+function renderAviation(){const c=city();metarSeed++;
+const vis=c.rainChance>60?4000:c.humidity>80?7000:9999;
+const cloud=c.rainChance>60?"BKN018CB":c.rainChance>25?"SCT035 BKN060":"FEW045";
+const dew=Math.round(c.temp-(100-c.humidity)/5);
+const now=new Date(),hh=String(now.getUTCHours()).padStart(2,"0"),mm=String(now.getUTCMinutes()).padStart(2,"0");
+$("#metarRaw").textContent=`${c.station} ${String(now.getUTCDate()).padStart(2,"0")}${hh}${mm}Z ${String(c.windDeg).padStart(3,"0")}${String(Math.round(c.wind*.54)).padStart(2,"0")}G${String(Math.round(c.gust*.54)).padStart(2,"0")}KT ${vis===9999?"9999":String(vis).padStart(4,"0")} ${c.rainChance>60?"TSRA":c.rainChance>25?"-RA":"NSW"} ${cloud} ${String(c.temp).padStart(2,"0")}/${String(dew).padStart(2,"0")} Q${c.pressure} NOSIG`;
+const cat=vis>=8000&&c.rainChance<40?["VFR","Visual flight rules","var(--good)"]:vis>=5000?["MVFR","Marginal VFR","var(--warn)"]:["IFR","Instrument flight rules","var(--bad)"];
+$("#metarDecoded").innerHTML=kpi("💨","Wind",`${c.windDeg}° / ${Math.round(c.wind*.54)} kt`,`Gusts ${Math.round(c.gust*.54)} kt`)
++kpi("👁","Visibility",vis===9999?"10 km+":(vis/1000)+" km",vis<5000?"Reduced in precipitation":"Good for visual approaches")
++kpi("☁","Cloud",cloud.includes("CB")?"Cumulonimbus":cloud.includes("BKN")?"Broken layer":"Scattered",cloud)
++kpi("🌡","Temp / dew",`${c.temp}° / ${dew}°`,"Spread "+(c.temp-dew)+"°");
+$("#flightCat").innerHTML=`<b style="font-size:38px;color:${cat[2]}">${cat[0]}</b><p class="mut small" style="margin-top:5px">${cat[1]} at ${c.station} (${c.name}). Density altitude ${Math.round(1200+(c.temp-15)*120)} ft.</p>`;
+$("#rwyWindDir").value=c.windDeg;$("#rwyWindSpd").value=Math.round(c.wind*.54);calcRunway()}
+function calcRunway(){const hdg=+$("#rwyHeading").value||0,dir=+$("#rwyWindDir").value||0,spd=+$("#rwyWindSpd").value||0;
+const rad=(dir-hdg)*Math.PI/180,head=Math.round(spd*Math.cos(rad)),cross=Math.round(spd*Math.sin(rad));
+$("#rwyOut").innerHTML=`Headwind <b>${head} kt</b> · Crosswind <b>${Math.abs(cross)} kt</b> from the ${cross>=0?"right":"left"}${head<0?' · <span style="color:var(--bad)">tailwind — consider the reciprocal runway</span>':Math.abs(cross)>15?' · <span style="color:var(--warn)">strong crosswind, check limits</span>':' · <span style="color:var(--good)">within typical limits</span>'}`}
+$("#rwyCalc").onclick=calcRunway;
+$("#metarRefresh").onclick=()=>{renderAviation();toast("Fresh METAR pulled for "+city().station)};
+$("#tafBtn").onclick=()=>{const c=city();$("#tafOut").textContent=`TAF ${c.station}: ${c.cond} continuing, wind ${c.windDeg}° at ${Math.round(c.wind*.54)} kt, becoming ${c.rainChance>40?"showers with temporary visibility drops":"fair with light winds"} by evening. No significant change expected overnight.`};
+
+/* agriculture */
+function renderAgri(){const c=city(),d=dailyData();
+$("#agriSeason").textContent=c.temp>26?"Monsoon / wet season":c.temp<8?"Winter dormancy":"Growing season";
+$("#agriKpis").innerHTML=kpi("🌱","Soil moisture",c.soil+"%",c.soil>70?"Saturated — hold irrigation":c.soil<40?"Dry — irrigation advised":"Healthy root-zone moisture")
++kpi("☀","Evapotranspiration",c.et0+" mm/day","Reference crop water use (ET₀)")
++kpi("🌡","Growing degree days",Math.max(0,Math.round((c.hi+c.lo)/2-10))+" /day","Base 10° accumulation")
++kpi("💧","Rain next 7 days",Math.round(d.slice(0,7).reduce((s,x)=>s+x.rain,0)/9)+" mm","Forecast total for "+c.name);
+$("#soilList").innerHTML=[["Topsoil 0–10 cm",c.soil],["Root zone 10–40 cm",Math.max(8,c.soil-9)],["Deep 40–100 cm",Math.max(8,c.soil-17)]]
+.map(([n,v])=>`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${n}</b><span class="mut">${v}%</span></div><div class="bar" style="margin-top:6px"><i style="width:${v}%"></i></div></div>`).join("");
+$("#soilNote").textContent=c.soil>70?"Fields near saturation — watch for waterlogging and fungal pressure.":c.soil<40?"Moisture deficit building — schedule irrigation within 48 hours.":"Moisture is in the comfort band for most crops.";
+$("#agriRows").innerHTML=d.slice(0,7).map(x=>`<tr><td><b>${x.name}</b> <span class="mut">${x.date}</span></td><td>${Math.round(x.rain/9)} mm (${x.rain}%)</td>
+<td>${(c.et0*(0.8+x.uv/18)).toFixed(1)} mm</td><td>${x.wind>30?'<span class="pill warn">Too windy</span>':x.rain>45?'<span class="pill warn">Rain likely</span>':'<span class="pill good">Good window</span>'}</td>
+<td>${x.lo<=2?'<span class="pill bad">High</span>':x.lo<=6?'<span class="pill warn">Watch</span>':'<span class="pill good">None</span>'}</td></tr>`).join("")}
+$("#irrCalc").onclick=()=>{const c=city(),kc=+$("#irrCrop").value,area=Math.max(.1,+$("#irrArea").value||1),days=Math.max(1,+$("#irrDays").value||1);
+const need=Math.max(0,c.et0*kc*days-Math.round(dailyData().slice(0,days).reduce((s,x)=>s+x.rain,0)/9));
+const litres=Math.round(need*area*10000);
+$("#irrOut").innerHTML=need<=0?`Forecast rain covers the next ${days} days — <b>no irrigation needed</b>.`
+:`Apply <b>${need.toFixed(1)} mm</b> over ${days} days ≈ <b>${litres.toLocaleString()} litres</b> for ${area} ha (${(litres/1000).toFixed(1)} m³).`;
+toast("Irrigation plan computed")};
+
+/* ski */
+const RESORTS=[{n:"Zermatt",c:"Switzerland",snow:182,fresh:14,lifts:48,total:52,temp:-6,ava:2},
+{n:"Niseko United",c:"Japan",snow:240,fresh:22,lifts:27,total:30,temp:-8,ava:2},
+{n:"Whistler Blackcomb",c:"Canada",snow:165,fresh:9,lifts:35,total:37,temp:-4,ava:3},
+{n:"Chamonix",c:"France",snow:148,fresh:6,lifts:41,total:49,temp:-7,ava:3},
+{n:"Queenstown — Remarkables",c:"New Zealand",snow:96,fresh:3,lifts:11,total:12,temp:-2,ava:1},
+{n:"Gulmarg",c:"India",snow:210,fresh:18,lifts:8,total:10,temp:-9,ava:4}];
+function renderSki(){const key={snow:"snow",fresh:"fresh",lifts:"lifts"}[state.skiSort];
+const list=[...RESORTS].sort((a,b)=>b[key]-a[key]);
+$("#skiCards").innerHTML=list.map(r=>`<div class="card tilt"><div style="display:flex;justify-content:space-between;align-items:start">
+<div><b style="font-size:19px">${r.n}</b><p class="mut small">${r.c}</p></div><span class="pill ${r.ava>=3?"warn":"good"}">Avalanche ${r.ava}/5</span></div>
+<div style="display:flex;gap:20px;margin-top:16px"><div><b style="font-size:32px">${r.snow} cm</b><p class="mut small">Base depth</p></div>
+<div><b style="font-size:32px">+${r.fresh} cm</b><p class="mut small">Fresh 24h</p></div>
+<div><b style="font-size:32px">${T(r.temp)}</b><p class="mut small">Summit</p></div></div>
+<div class="bar" style="margin-top:15px"><i style="width:${r.lifts/r.total*100}%"></i></div>
+<p class="small mut" style="margin-top:8px">🚡 ${r.lifts}/${r.total} lifts open</p>
+<button class="btn ghost sm" data-resort="${esc(r.n)}" style="margin-top:11px">View piste map</button></div>`).join("");
+$$("#skiCards [data-resort]").forEach(b=>b.onclick=()=>toast(`Piste map for ${b.dataset.resort} — ${RESORTS.find(r=>r.n===b.dataset.resort).lifts} lifts spinning`));
+$("#avalancheList").innerHTML=RESORTS.filter(r=>r.ava>=3).map(r=>`<div class="rowline"><span class="pill ${r.ava>=4?"bad":"warn"}">Level ${r.ava}</span><b>${r.n}</b><span class="mut" style="flex:1">${r.ava>=4?"High danger — avoid steep wind-loaded slopes; guided terrain only.":"Considerable danger on north aspects above 2,400 m."}</span></div>`).join("")}
+$("#skiSort").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;
+state.skiSort=b.dataset.s;$$("#skiSort button").forEach(x=>x.classList.toggle("on",x===b));renderSki()});
+
+/* climate */
+function climateData(years){const c=city(),out=[],nowY=new Date().getFullYear();
+for(let i=years-1;i>=0;i--){const y=nowY-i;const warm=(years-i)/years*.9;
+out.push({year:y,temp:+( (c.hi+c.lo)/2-2.2+warm+(rnd(y)-.5)*1.1 ).toFixed(2)})}return out}
+function renderClimate(){const yrs=state.climateYears,data=climateData(yrs),c=city();
+const pts=data.map(d=>({v:state.unit==="C"?d.temp:d.temp*9/5+32,label:String(d.year)}));
+lineChart($("#climateSvg"),pts,{fmt:v=>v.toFixed(0)+"°"});
+const first=data.slice(0,5).reduce((s,d)=>s+d.temp,0)/5,last=data.slice(-5).reduce((s,d)=>s+d.temp,0)/5,anom=last-first;
+$("#climateReadout").innerHTML=`${c.name} warmed by <b style="color:var(--acc3)">${anom>=0?"+":""}${anom.toFixed(2)}°C</b> over ${yrs} years (first vs last 5-year mean).`;
+$$("#climateSvg .pt").forEach(pt=>pt.addEventListener("pointerenter",()=>{const d=data[+pt.dataset.i];
+$("#climateReadout").textContent=`${d.year} · annual mean ${T(d.temp,1)} in ${c.name}`}));
+$("#climateKpis").innerHTML=kpi("↗","Warming trend","+"+anom.toFixed(2)+"°C",`Over the last ${yrs} years`)
++kpi("🌡","Latest year mean",T(data[data.length-1].temp,1),String(data[data.length-1].year)+" annual average")
++kpi("🔥","Heat days / yr",Math.round(18+yrs*.35),"Days above the 90th percentile")
++kpi("🌧","Rain intensity","+"+Math.round(yrs*.28)+"%","Heaviest-day rainfall change");
+$("#climateRecords").innerHTML=c.records.map(([n,v,d])=>`<div class="rowline"><b style="flex:1">${n}</b><b>${v}</b><span class="mut">${d}</span></div>`).join("")}
+$("#climateRange").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b)return;
+state.climateYears=+b.dataset.y;$$("#climateRange button").forEach(x=>x.classList.toggle("on",x===b));renderClimate()});
+
+/* locations */
+let locations=[{n:"Dhaka",c:"Bangladesh",t:31,cond:"⛈ Storms",fav:true},{n:"Cox's Bazar",c:"Bangladesh",t:29,cond:"🌦 Showers",fav:true},
+{n:"Reykjavík",c:"Iceland",t:4,cond:"🌦 Showers",fav:false},{n:"Singapore",c:"Singapore",t:30,cond:"🌧 Rain",fav:false},
+{n:"Denver",c:"United States",t:18,cond:"☀ Sunny",fav:false},{n:"Cape Town",c:"South Africa",t:21,cond:"🌤 Fair",fav:true}];
+function renderLocations(){const q=($("#locSearch").value||"").toLowerCase();
+const list=locations.filter(l=>l.n.toLowerCase().includes(q)||l.c.toLowerCase().includes(q));
+$("#locCount").textContent=locations.length+" saved · "+locations.filter(l=>l.fav).length+" favourites";
+$("#locEmpty").style.display=list.length?"none":"block";
+$("#locGrid").innerHTML=list.map(l=>{const i=locations.indexOf(l);return `<div class="card tilt">
+<div style="display:flex;align-items:start;gap:8px"><div style="flex:1"><b style="font-size:19px">${esc(l.n)}</b><p class="mut small">${esc(l.c)}</p></div>
+<button class="chip" data-fav="${i}" aria-label="Toggle favourite" style="padding:6px 11px">${l.fav?"★":"☆"}</button></div>
+<b style="font-size:44px;letter-spacing:-1.5px;display:block;margin-top:12px">${T(l.t)}</b>
+<p class="mut small">${esc(l.cond)}</p>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost sm" data-openloc="${i}">Open forecast</button>
+<button class="btn ghost sm" data-rmloc="${i}">Remove</button></div></div>`}).join("");
+$$("#locGrid [data-fav]").forEach(b=>b.onclick=()=>{const l=locations[+b.dataset.fav];l.fav=!l.fav;renderLocations();toast(l.fav?`${l.n} pinned as favourite`:`${l.n} unpinned`)});
+$$("#locGrid [data-rmloc]").forEach(b=>b.onclick=()=>{const[l]=locations.splice(+b.dataset.rmloc,1);renderLocations();toast(`${l.n} removed`)});
+$$("#locGrid [data-openloc]").forEach(b=>b.onclick=()=>{const l=locations[+b.dataset.openloc];
+const key=Object.keys(CITIES).find(k=>CITIES[k].name===l.n);
+if(key){state.city=key;$$("#cityChips .chip").forEach(x=>x.classList.toggle("on",x.dataset.city===key));renderAll();go("today")}
+else toast(`Forecast for ${l.n}: ${T(l.t)}, ${l.cond}`)})}
+$("#locSearch").addEventListener("input",renderLocations);
+$("#locAddBtn").onclick=()=>{const v=$("#locAdd").value.trim();if(v.length<2){toast("Type a place name first");return}
+if(locations.some(l=>l.n.toLowerCase()===v.toLowerCase())){toast(v+" is already saved");return}
+locations.unshift({n:v,c:"Saved place",t:Math.round(8+rnd(v.length*7)*20),cond:"🌤 Fair",fav:false});
+$("#locAdd").value="";renderLocations();toast(v+" added to your locations")};
+$("#locAdd").addEventListener("keydown",e=>{if(e.key==="Enter")$("#locAddBtn").click()});
+
+/* widget builder */
+function renderWidget(){const c=city(),w=state.widget;
+const themes={storm:"linear-gradient(150deg,#0b1d42,#1e1b4b)",aurora:"linear-gradient(150deg,#134e4a,#312e81)",paper:"linear-gradient(150deg,#fef9c3,#fde68a)"};
+const ink=w.theme==="paper"?"#422006":"#eef5ff";
+const widths={compact:230,standard:320,wide:440};
+const main=w.metric==="temp"?T(c.temp):w.metric==="aqi"?"AQI "+c.aqi:c.rainChance+"% rain";
+const sub=w.metric==="temp"?c.cond:w.metric==="aqi"?aqiInfo(c.aqi).label:"in the next 24 hours";
+const h=hourlyData();
+$("#wPreview").innerHTML=`<div style="width:min(${widths[w.size]}px,100%);background:${themes[w.theme]};color:${ink};border-radius:22px;padding:22px;box-shadow:var(--shadow)">
+<div style="display:flex;justify-content:space-between;align-items:start"><div><b style="font-size:17px">${c.name}</b><p style="opacity:.75;font-size:12.5px">${c.country}</p></div><span style="font-size:26px">${c.icon}</span></div>
+<b style="font-size:${w.size==="compact"?42:56}px;letter-spacing:-2px;display:block;margin-top:8px">${main}</b>
+<p style="opacity:.85;font-size:13.5px">${sub}</p>
+${w.hourly?`<div style="display:flex;gap:6px;margin-top:16px">${h.slice(0,6).map(x=>`<div style="flex:1;text-align:center;background:rgba(255,255,255,.13);border-radius:11px;padding:8px 2px"><div style="font-size:10.5px;opacity:.75">${x.label}</div><b style="font-size:13.5px">${T(x.temp)}</b></div>`).join("")}</div>`:""}
+<p style="opacity:.6;font-size:11px;margin-top:14px">Powered by Stratova</p></div>`;
+$("#wCode").textContent=`<script src="https://cdn.stratova.example/widget.js"\n  data-city="${state.city}" data-size="${w.size}"\n  data-theme="${w.theme}" data-metric="${w.metric}"\n  data-hourly="${w.hourly}"><\/script>`}
+function segWire(id,key){$(id).addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;
+state.widget[key]=b.dataset.v;$$(id+" button").forEach(x=>x.classList.toggle("on",x===b));renderWidget()})}
+segWire("#wSize","size");segWire("#wTheme","theme");segWire("#wMetric","metric");
+$("#wHourly").onclick=e=>{state.widget.hourly=!state.widget.hourly;e.target.classList.toggle("on",state.widget.hourly);renderWidget()};
+$("#wCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#wCode").textContent);toast("Embed code copied to clipboard")}
+catch{toast("Copy blocked by the browser — select the code manually")}};
+
+/* API */
+let apiKeys=[{n:"Production — web",k:"stv_live_9f2Kx7Qp",calls:48210},{n:"Mobile app",k:"stv_live_m41Bd8Zs",calls:31540}];
+function renderApi(){const total=apiKeys.reduce((s,k)=>s+k.calls,0);
+$("#apiKpis").innerHTML=kpi("🔑","Active keys",apiKeys.length,"Revoke any time, instantly")
++kpi("↗","Calls this month",total.toLocaleString(),"Across all keys")
++kpi("◐","Quota used",Math.round(total/2000)+"%","Of 200,000 monthly calls")
++kpi("⚡","Median latency","84 ms","Edge-cached forecasts");
+$("#apiKeys").innerHTML=apiKeys.length?apiKeys.map((k,i)=>`<div class="rowline" style="flex-wrap:wrap"><b style="min-width:170px">${esc(k.n)}</b>
+<code class="inline">${k.k}••••••••</code><span class="mut small">${k.calls.toLocaleString()} calls</span>
+<span style="margin-left:auto;display:flex;gap:8px"><button class="btn ghost sm" data-copykey="${i}">⧉ Copy</button>
+<button class="btn ghost sm" data-revoke="${i}">Revoke</button></span></div>`).join("")
+:`<p class="mut small">No keys yet — generate one to start building.</p>`;
+$$("#apiKeys [data-copykey]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(apiKeys[+b.dataset.copykey].k);toast("API key copied")}catch{toast("Copy blocked by the browser")}});
+$$("#apiKeys [data-revoke]").forEach(b=>b.onclick=()=>{const[k]=apiKeys.splice(+b.dataset.revoke,1);renderApi();toast(`Key "${k.n}" revoked`)});
+$("#apiUsage").innerHTML=[["Forecast",62],["Radar tiles",21],["Alerts",9],["Climate archive",8]]
+.map(([n,v])=>`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${n}</b><span class="mut">${v}%</span></div><div class="bar" style="margin-top:6px"><i style="width:${v}%"></i></div></div>`).join("");
+$("#apiEndpoints").innerHTML=[["GET","/v1/forecast?city=dhaka"],["GET","/v1/radar/tiles/{z}/{x}/{y}"],["GET","/v1/alerts?lat=23.81&lon=90.41"],["POST","/v1/widgets"]]
+.map(([m,p])=>`<div class="rowline"><span class="pill ${m==="GET"?"acc":"warn"}">${m}</span><code class="inline">${p}</code></div>`).join("")}
+$("#apiGen").onclick=()=>{const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+let s="";for(let i=0;i<8;i++)s+=chars[Math.floor(Math.random()*chars.length)];
+apiKeys.unshift({n:"Key "+(apiKeys.length+1),k:"stv_live_"+s,calls:0});renderApi();toast("New API key generated — copy it somewhere safe")};
+$("#apiTry").onclick=()=>{const c=city(),out=$("#apiOut");out.style.display="block";
+out.textContent=JSON.stringify({city:c.name,temp_c:c.temp,condition:c.cond,wind_kmh:c.wind,aqi:c.aqi,alerts:c.alerts.length,updated:"just now"},null,2);
+toast("Live request returned 200 OK")};
+
+/* stations */
+let stations=[{n:"Mirpur Rooftop",id:"ST-101",st:"online",bat:92,last:"2 min ago"},
+{n:"Uttara Lake",id:"ST-102",st:"online",bat:87,last:"4 min ago"},
+{n:"Old Town Gauge",id:"ST-103",st:"degraded",bat:31,last:"38 min ago"},
+{n:"Harbour Mast",id:"ST-104",st:"online",bat:98,last:"1 min ago"},
+{n:"Hillcrest Farm",id:"ST-105",st:"offline",bat:0,last:"2 days ago"},
+{n:"University Quad",id:"ST-106",st:"online",bat:76,last:"6 min ago"}];
+function renderStations(){const q=($("#stationSearch").value||"").toLowerCase();
+const list=stations.filter(s=>(state.stationFilter==="all"||s.st===state.stationFilter)&&(s.n.toLowerCase().includes(q)||s.id.toLowerCase().includes(q)));
+$("#stationRows").innerHTML=list.length?list.map(s=>`<tr><td><b>${esc(s.n)}</b><br><span class="mut small">${s.id}</span></td>
+<td><span class="pill ${s.st==="online"?"good":s.st==="degraded"?"warn":"bad"}">● ${s.st}</span></td>
+<td>${s.bat}%</td><td class="mut">${s.last}</td></tr>`).join("")
+:`<tr><td colspan="4" class="mut">No stations match.</td></tr>`}
+$("#stationSearch").addEventListener("input",renderStations);
+$("#stationFilter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;
+state.stationFilter=b.dataset.f;$$("#stationFilter button").forEach(x=>x.classList.toggle("on",x===b));renderStations()});
+$("#stAdd").onclick=()=>{const n=$("#stName").value.trim(),lat=parseFloat($("#stLat").value),lon=parseFloat($("#stLon").value),msg=$("#stMsg");
+const fail=t=>{msg.innerHTML=`<span style="color:var(--bad)">${t}</span>`};
+if(n.length<3)return fail("Give the station a name (3+ characters).");
+if(isNaN(lat)||lat<-90||lat>90)return fail("Latitude must be between −90 and 90.");
+if(isNaN(lon)||lon<-180||lon>180)return fail("Longitude must be between −180 and 180.");
+stations.unshift({n,id:"ST-"+(107+stations.length),st:"online",bat:100,last:"just now"});
+msg.innerHTML=`<span style="color:var(--good)">✓ ${esc(n)} registered at ${lat}, ${lon} (${esc($("#stType").value)}).</span>`;
+$("#stName").value="";renderStations();toast("Station registered and reporting")};
+
+/* reports */
+function reportRows(){const type=$("#repType").value,c=city();
+if(type==="hourly")return{head:["Hour","Condition","Temp C","Rain %","Wind km/h","Humidity %"],
+rows:hourlyData().map(x=>[x.label,x.cond.replace(/^\S+ /,""),x.temp.toFixed(1),x.rain,x.wind,x.hum])};
+if(type==="daily")return{head:["Day","Date","Condition","Low C","High C","Rain %","Wind km/h"],
+rows:dailyData().map(x=>[x.name,x.date,x.cond.replace(/^\S+ /,""),x.lo,x.hi,x.rain,x.wind])};
+if(type==="alerts")return{head:["Severity","Title","Until","Detail"],rows:c.alerts.map(a=>[a.sev,a.title,a.until,a.body])};
+return{head:["Year","Annual mean C","City"],rows:climateData(30).map(d=>[d.year,d.temp,c.name])}}
+function renderReportPreview(){const{head,rows}=reportRows();
+$("#repHead").innerHTML="<tr>"+head.map(h=>`<th>${h}</th>`).join("")+"</tr>";
+$("#repBody").innerHTML=rows.slice(0,12).map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("");
+$("#repMsg").textContent=`${rows.length} rows ready for ${city().name}${rows.length>12?" (showing first 12)":""}.`;
+$("#repKpis").innerHTML=kpi("▦","Rows",rows.length,"In this report")
++kpi("⌖","City",city().name,city().country)
++kpi("⬇","Format","CSV","Opens in Sheets or Excel")}
+$("#repPreview").onclick=()=>{renderReportPreview();toast("Preview updated")};
+$("#repType").addEventListener("change",renderReportPreview);
+$("#repDownload").onclick=()=>{const from=$("#repFrom").value,to=$("#repTo").value;
+if(from&&to&&from>to){$("#repMsg").innerHTML='<span style="color:var(--bad)">Start date must be before the end date.</span>';return}
+const{head,rows}=reportRows();
+const csv=[head,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+a.download=`stratova-${state.city}-${$("#repType").value}.csv`;a.click();URL.revokeObjectURL(a.href);
+toast("CSV downloaded — "+rows.length+" rows")};
+
+/* settings + prefs */
+$$("[data-pref]").forEach(t=>t.onclick=()=>{t.classList.toggle("on");toast("Preference saved")});
+$("#setLight").onclick=e=>{document.body.classList.toggle("light");e.target.classList.toggle("on",document.body.classList.contains("light"));
+toast(document.body.classList.contains("light")?"Light theme on":"Storm theme on")};
+$("#accentRow").addEventListener("click",e=>{const b=e.target.closest("[data-accent]");if(!b)return;
+document.body.dataset.accent=b.dataset.accent;$$("#accentRow .accent-dot").forEach(x=>x.classList.toggle("on",x===b));
+toast("Accent colour updated")});
+$("#setMotion").onclick=e=>{state.reduced=!state.reduced;e.target.classList.toggle("on",state.reduced);
+toast(state.reduced?"Reduced motion on — tilt and rain calmed":"Full motion restored")};
+$("#setUnit").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)setUnit(b.dataset.v)});
+$("#setWind").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;
+state.windUnit=b.dataset.v;$$("#setWind button").forEach(x=>x.classList.toggle("on",x===b));renderAll();toast("Wind unit updated")});
+$("#setExport").onclick=()=>{const data={city:state.city,unit:state.unit,windUnit:state.windUnit,accent:document.body.dataset.accent,light:document.body.classList.contains("light")};
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+a.download="stratova-settings.json";a.click();URL.revokeObjectURL(a.href);toast("Settings exported as JSON")};
+$("#setReset").onclick=()=>{document.body.classList.remove("light");document.body.dataset.accent="cyan";
+$$("#accentRow .accent-dot").forEach(x=>x.classList.toggle("on",x.dataset.accent==="cyan"));
+$("#setLight").classList.remove("on");state.windUnit="kmh";
+$$("#setWind button").forEach(x=>x.classList.toggle("on",x.dataset.v==="kmh"));setUnit("C");toast("Settings reset to defaults")};
+
+/* auth */
+$("#authPerks").innerHTML=[["⌖","Synced locations","Your places follow you to every device."],
+["⚠","Smarter alerts","Warnings tuned to the places you actually are."],
+["🔑","API keys","Build widgets and apps on Stratova data."],
+["▣","Saved widgets","Your embeds, editable in one place."]]
+.map(([ic,n,s])=>`<div class="rowline"><span style="font-size:20px">${ic}</span><div><b>${n}</b><p class="mut small">${s}</p></div></div>`).join("");
+$("#authTabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;
+state.authTab=b.dataset.t;$$("#authTabs button").forEach(x=>x.classList.toggle("on",x===b));
+$("#authNameWrap").style.display=state.authTab==="up"?"block":"none";
+$("#authSubmit").textContent=state.authTab==="up"?"Create account":"Sign in";$("#authMsg").textContent=""});
+$("#authPass").addEventListener("input",e=>{const v=e.target.value;let s=0;
+if(v.length>=8)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+const bar=$("#passBar");bar.style.width=(s*25)+"%";
+bar.style.background=["#fb7185","#fb923c","#fbbf24","#a3e635","#34d399"][s];
+$("#passHint").textContent=["Too weak — keep going.","Weak — add length and variety.","Fair — a symbol would help.","Good password.","Excellent password."][s]});
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+$("#authSubmit").onclick=()=>{const email=$("#authEmail").value.trim(),pass=$("#authPass").value,msg=$("#authMsg");
+const fail=t=>msg.innerHTML=`<span style="color:var(--bad)">${t}</span>`;
+if(state.authTab==="up"&&$("#authName").value.trim().length<2)return fail("Please add your name.");
+if(!emailOk(email))return fail("That email does not look right.");
+if(pass.length<8)return fail("Password needs at least 8 characters.");
+msg.innerHTML=`<span style="color:var(--good)">✓ ${state.authTab==="up"?"Account created":"Welcome back"} — signed in as ${esc(email)}. Locations and alerts are syncing.</span>`;
+toast(state.authTab==="up"?"Account created":"Signed in successfully")};
+$("#authMagic").onclick=()=>{const email=$("#authEmail").value.trim(),msg=$("#authMsg");
+if(!emailOk(email)){msg.innerHTML='<span style="color:var(--bad)">Enter your email first, then request a magic link.</span>';return}
+msg.innerHTML=`<span style="color:var(--good)">✉ Magic link sent to ${esc(email)} — it expires in 15 minutes.</span>`;toast("Magic link sent")};
+
+/* mobile app */
+$("#mobilePerks").innerHTML=[["◐","Live sync","City, unit and alerts match the dashboard instantly."],
+["◎","Pocket radar","The same animated radar, sized for one hand."],
+["⚠","Alert inbox","Acknowledge warnings without opening the app."],
+["▣","Home widgets","Glanceable temperature, AQI and rain widgets."]]
+.map(([ic,n,s])=>`<div class="card tilt"><span style="font-size:23px">${ic}</span><h4 style="margin-top:10px">${n}</h4><p class="small mut" style="line-height:1.6">${s}</p></div>`).join("");
+function renderPhone(){const c=city(),h=hourlyData();
+$("#phToday").innerHTML=`<p style="opacity:.75;font-size:13px;font-weight:700">${c.name}, ${c.country}</p>
+<b style="font-size:88px;letter-spacing:-4px;line-height:1;display:block;margin-top:6px">${T(c.temp)}</b>
+<p style="font-weight:800;font-size:17px">${c.icon} ${c.cond}</p>
+<p style="opacity:.75;font-size:13px;margin-top:4px">Feels ${T(c.feels)} · H ${T(c.hi)} · L ${T(c.lo)}</p>
+<div class="ph-card"><div style="display:flex;gap:6px">${h.slice(0,5).map(x=>`<div style="flex:1;text-align:center"><div style="font-size:10.5px;opacity:.7">${x.label}</div><div>${x.cond.split(" ")[0]}</div><b>${T(x.temp)}</b></div>`).join("")}</div></div>
+<div class="ph-card"><b>AQI ${c.aqi}</b> <span style="opacity:.75">· ${aqiInfo(c.aqi).label}</span><br><span style="opacity:.75;font-size:13px">Wind ${W(c.wind)} ${c.windDir} · Humidity ${c.humidity}%</span></div>
+<div class="ph-card"><b>☀ ${c.sunrise} → ${c.sunset}</b><br><span style="opacity:.75;font-size:13px">Daylight ${c.daylight} · UV ${c.uv}</span></div>`;
+$("#phHourly").innerHTML=`<b style="font-size:22px">Hourly</b><p style="opacity:.75;font-size:13px;margin-bottom:6px">${c.name} · next 12 hours</p>`+
+h.slice(0,12).map(x=>`<div class="ph-card" style="display:flex;align-items:center;gap:10px;padding:12px 15px"><span style="width:46px;opacity:.75">${x.label}</span><span style="flex:1">${x.cond}</span><span style="opacity:.8">💧${x.rain}%</span><b>${T(x.temp)}</b></div>`).join("");
+$("#phRadar").innerHTML=`<b style="font-size:22px">Radar</b><p style="opacity:.75;font-size:13px">${c.name} · rain cells tracking ${c.windDir}</p>
+<div class="ph-card" style="height:300px;position:relative;overflow:hidden;background:radial-gradient(220px 220px at 50% 55%,#155e8a,#071633)">
+${[60,110,160].map(r=>`<div style="position:absolute;left:50%;top:55%;width:${r*2}px;height:${r*2}px;margin:${-r}px;border:1px solid rgba(125,211,252,.35);border-radius:50%"></div>`).join("")}
+${radar.blobs.slice(0,10).map(b=>`<div style="position:absolute;left:${b.x*86}%;top:${b.y*82}%;width:${b.r*340}px;height:${b.r*340}px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.75),transparent 70%)"></div>`).join("")}
+<div style="position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);text-align:center"><div style="width:11px;height:11px;background:#fff;border-radius:50%;margin:auto"></div><b style="font-size:13px">${c.name} ${T(c.temp)}</b></div></div>
+<button class="btn sm" id="phRadarBtn" style="width:100%;justify-content:center;margin-top:14px">Open full radar</button>`;
+$("#phAlerts").innerHTML=`<b style="font-size:22px">Alerts</b><p style="opacity:.75;font-size:13px;margin-bottom:6px">${c.alerts.length} active for ${c.name}</p>`+
+(c.alerts.length?c.alerts.map(a=>`<div class="ph-card" style="border-left:4px solid ${a.sev==="extreme"?"#fb7185":a.sev==="severe"?"#fbbf24":"#38bdf8"}">
+<span style="font-size:11px;font-weight:900;letter-spacing:.1em;opacity:.8">${a.sev.toUpperCase()}</span>
+<b style="display:block;margin:4px 0">${a.title}</b><span style="opacity:.8;font-size:13px;line-height:1.55">${a.body}</span>
+<p style="opacity:.65;font-size:12px;margin-top:7px">Until ${a.until}</p></div>`).join("")
+:`<div class="ph-card">All clear — no active alerts.</div>`);
+const rb=$("#phRadarBtn");if(rb)rb.onclick=()=>go("radar")}
+$("#phTabs").addEventListener("click",e=>{const b=e.target.closest("[data-ph]");if(!b)return;
+$$("#phTabs button").forEach(x=>x.classList.toggle("on",x===b));
+$$(".ph-scr").forEach(s=>s.classList.toggle("on",s.dataset.ph===b.dataset.ph))});
+$("#phCityNext").onclick=()=>{const keys=Object.keys(CITIES);
+state.city=keys[(keys.indexOf(state.city)+1)%keys.length];
+$$("#cityChips .chip").forEach(x=>x.classList.toggle("on",x.dataset.city===state.city));
+renderAll();toast("Phone now showing "+city().name)};
+$("#phUnitFlip").onclick=()=>{setUnit(state.unit==="C"?"F":"C");toast("Unit flipped to °"+state.unit)};
+
+/* init */
+function renderAll(){renderHero();renderToday();renderHourly();renderOutlook();renderRadarKpis();
+renderAlerts();renderAir();renderSunMoon();renderMarine();renderAviation();renderAgri();
+renderSki();renderClimate();renderLocations();renderWidget();renderApi();renderStations();
+renderReportPreview();renderPhone()}
+const todayISO=new Date().toISOString().slice(0,10);
+$("#repFrom").value=todayISO;$("#repTo").value=todayISO;
+if(state.reduced)$("#setMotion").classList.add("on");
+renderAll();
+</script>
+</body></html>

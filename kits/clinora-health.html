@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinora — Healthcare &amp; Clinic OS UI Kit</title>
+<meta name="description" content="Clinora: 18-screen healthcare & clinic UI kit — patient app, doctor booking, telemedicine, pharmacy, lab reports and clinic admin.">
+<style>
+:root{--bg:#04141a;--bg2:#07222b;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--line:rgba(140,255,220,.16);--tx:#eafff8;--mut:#9fc6bd;--acc:#2ee6b8;--acc2:#37b6ff;--coral:#ff7a6b;--amber:#ffc24b;--violet:#9b7bff;--r:20px;--shadow:0 24px 60px rgba(0,0,0,.45)}
+html[data-theme="light"]{--bg:#eefaf6;--bg2:#dff3ec;--card:rgba(255,255,255,.75);--card2:#ffffff;--line:rgba(6,90,70,.14);--tx:#0a2e28;--mut:#4d7269;--shadow:0 24px 50px rgba(10,80,65,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:var(--tx)}
+.aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 520px at 12% -6%,rgba(46,230,184,.30),transparent 60%),radial-gradient(820px 520px at 92% 4%,rgba(55,182,255,.26),transparent 60%),radial-gradient(760px 620px at 55% 112%,rgba(155,123,255,.22),transparent 62%),linear-gradient(160deg,var(--bg),var(--bg2))}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:16px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;letter-spacing:-.02em}
+.logo .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 26px rgba(46,230,184,.4);font-size:19px;color:#03251d}
+.topnav{display:flex;gap:20px;margin-left:18px;font-size:14px;color:var(--mut);font-weight:600}
+.topnav a:hover{color:var(--acc)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#03251d;box-shadow:0 12px 30px rgba(46,230,184,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 18px 38px rgba(46,230,184,.45)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:9px 15px;font-size:13px}
+.btn.coral{background:linear-gradient(135deg,var(--coral),#ffb199);color:#3d0f08}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:17px;transition:transform .2s}
+.iconbtn:hover{transform:translateY(-2px)}
+.hero{padding:64px 0 30px;display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(44px,6.2vw,78px);line-height:.98;letter-spacing:-.035em;font-weight:950;margin:20px 0 18px}
+h1 .grad{background:linear-gradient(92deg,var(--acc),var(--acc2) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .word{display:inline-block;animation:rise .8s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes rise{from{opacity:0;transform:translateY(34px) rotateX(50deg)}to{opacity:1;transform:none}}
+.lede{font-size:17.5px;line-height:1.65;color:var(--mut);max-width:540px}
+.herocta{display:flex;gap:12px;margin:28px 0 30px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;flex-wrap:wrap}
+.stat b{font-size:29px;letter-spacing:-.02em;display:block}
+.stat span{font-size:12.5px;color:var(--mut);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.stage{perspective:1400px;position:relative;min-height:520px}
+.tilt{transform-style:preserve-3d;transition:transform .35s ease-out;position:relative}
+.dashmock{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:22px;backdrop-filter:blur(14px);transform:translateZ(30px)}
+.dashmock .row{display:flex;justify-content:space-between;align-items:center}
+.mut{color:var(--mut)} .small{font-size:13px}
+.pill{display:inline-flex;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(46,230,184,.16);color:var(--acc);border:1px solid rgba(46,230,184,.35)}
+.pill.coral{background:rgba(255,122,107,.15);color:var(--coral);border-color:rgba(255,122,107,.4)}
+.pill.blue{background:rgba(55,182,255,.15);color:var(--acc2);border-color:rgba(55,182,255,.4)}
+.pill.amber{background:rgba(255,194,75,.15);color:var(--amber);border-color:rgba(255,194,75,.4)}
+.ecg{width:100%;height:86px;margin:14px 0 6px}
+.ecg path{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:ecgdraw 3.2s ease forwards infinite}
+@keyframes ecgdraw{0%{stroke-dashoffset:900}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-900}}
+.vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.vital{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}
+.vital b{font-size:21px;display:block}
+.floatcard{position:absolute;background:linear-gradient(155deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);backdrop-filter:blur(14px);animation:floaty 5.5s ease-in-out infinite;z-index:3}
+@keyframes floaty{0%,100%{transform:translateY(0) translateZ(90px)}50%{transform:translateY(-14px) translateZ(90px)}}
+.fc1{top:-16px;right:-8px}.fc2{bottom:26px;left:-30px;animation-delay:1.4s}.fc3{bottom:-18px;right:36px;animation-delay:2.6s}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;background:linear-gradient(135deg,var(--acc2),var(--violet))}
+.av2{background:linear-gradient(135deg,var(--coral),var(--amber))}.av3{background:linear-gradient(135deg,var(--acc),#0e9f7a)}.av4{background:linear-gradient(135deg,var(--violet),#ff6bd6)}
+.shell{margin:44px auto 10px;background:color-mix(in srgb,var(--bg2) 55%,transparent);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(10px)}
+.shellhead{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.shellbody{display:grid;grid-template-columns:238px 1fr;min-height:640px}
+aside.side{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:3px}
+.side h5{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:16px 10px 7px}
+.navbtn{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:13px;font-size:14px;font-weight:650;color:var(--mut);text-align:left;width:100%;transition:all .2s}
+.navbtn:hover{background:var(--card);color:var(--tx);transform:translateX(3px)}
+.navbtn.on{background:linear-gradient(135deg,rgba(46,230,184,.22),rgba(55,182,255,.18));color:var(--tx);border:1px solid var(--line)}
+.navbtn .bdg{margin-left:auto;background:var(--coral);color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px}
+main.view{padding:26px 28px 34px;min-width:0}
+.screen{display:none}
+.screen.on{display:block;animation:screenin .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes screenin{from{opacity:0;transform:translateY(18px) rotateX(4deg)}to{opacity:1;transform:none}}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.shead h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;font-weight:920}
+.shead p{color:var(--mut);margin-top:5px;font-size:14.5px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:transform .25s,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.card.hoverable:hover{box-shadow:var(--shadow)}
+.card h3{font-size:17px;letter-spacing:-.01em}
+.kpi b{font-size:32px;letter-spacing:-.03em;display:block;margin:6px 0 2px}
+.ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;margin:0 auto;background:conic-gradient(var(--acc) calc(var(--p)*1%),rgba(127,180,168,.18) 0)}
+.ring i{width:92px;height:92px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-style:normal;font-weight:950;font-size:26px}
+.bar{height:9px;border-radius:99px;background:rgba(127,180,168,.2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .8s cubic-bezier(.2,.9,.3,1)}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.searchbar .grow{flex:1;min-width:200px;position:relative}
+input[type=text],input[type=search],select,textarea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,230,184,.22)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:750;color:var(--mut);transition:all .2s}
+.chip:hover{transform:translateY(-2px);color:var(--tx)}
+.chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#03251d;border-color:transparent}
+.doc{display:flex;flex-direction:column;gap:12px}
+.doc .top{display:flex;gap:13px;align-items:center}
+.doc .avatar{width:56px;height:56px;font-size:19px;border-radius:18px}
+.stars{color:var(--amber);letter-spacing:2px;font-size:13px}
+.slotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.slot{padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;text-align:center;transition:all .18s}
+.slot:hover:not(:disabled){transform:translateY(-3px);border-color:var(--acc)}
+.slot.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#03251d}
+.slot:disabled{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.daypick{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.day{min-width:74px;padding:13px 6px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:center;transition:all .18s}
+.day b{display:block;font-size:19px}.day span{font-size:11.5px;color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.day.on{background:linear-gradient(160deg,var(--acc),var(--acc2));color:#03251d}.day.on span{color:#06473a}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.timeline{display:flex;flex-direction:column}
+.tl{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.tl:last-child{border-bottom:none}
+.tl .dot{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;background:rgba(46,230,184,.15);border:1px solid var(--line);font-size:17px}
+.chatbox{display:flex;flex-direction:column;gap:11px;max-height:380px;overflow-y:auto;padding-right:4px}
+.msg{max-width:74%;padding:12px 16px;border-radius:19px;font-size:14.5px;line-height:1.5;animation:screenin .35s both}
+.msg.them{background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#03251d;font-weight:600;border-bottom-right-radius:6px;align-self:flex-end}
+.video{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,#0b3b46,#123a63 60%,#2a2a72);min-height:380px;display:grid;place-items:center;border:1px solid var(--line)}
+.video .bigav{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:52px;font-weight:950;color:#fff;background:linear-gradient(135deg,var(--acc2),var(--violet));box-shadow:0 0 0 14px rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.4);animation:floaty 6s ease-in-out infinite}
+.selfview{position:absolute;right:16px;bottom:16px;width:128px;height:92px;border-radius:16px;background:linear-gradient(140deg,#134e4a,#0e7490);display:grid;place-items:center;font-size:30px;border:2px solid rgba(255,255,255,.35)}
+.callbar{display:flex;gap:12px;justify-content:center;margin-top:18px}
+.callbtn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:var(--card2);border:1px solid var(--line);transition:all .2s}
+.callbtn:hover{transform:translateY(-3px) scale(1.06)}
+.callbtn.end{background:var(--coral);color:#fff;width:74px;border-radius:999px}
+.callbtn.off{background:rgba(255,122,107,.25);color:var(--coral)}
+.phone{width:262px;margin:0 auto;border-radius:42px;border:3px solid color-mix(in srgb,var(--tx) 22%,transparent);background:linear-gradient(170deg,var(--bg2),var(--bg));padding:20px 17px 24px;box-shadow:var(--shadow);transform-style:preserve-3d}
+.notch{width:96px;height:22px;border-radius:99px;background:rgba(0,0,0,.55);margin:0 auto 16px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:linear-gradient(135deg,var(--acc),var(--acc2));color:#03251d;font-weight:850;padding:15px 24px;border-radius:999px;box-shadow:0 20px 44px rgba(0,0,0,.4);z-index:99;transition:transform .45s cubic-bezier(.2,.9,.3,1.25);font-size:14.5px;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1)}
+.reveal.in{opacity:1;transform:none}
+footer{padding:56px 0 44px;margin-top:56px;border-top:1px solid var(--line)}
+.priceband{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;background:linear-gradient(130deg,rgba(46,230,184,.16),rgba(55,182,255,.12),rgba(155,123,255,.14));border:1px solid var(--line);border-radius:28px;padding:32px}
+.qty{display:inline-flex;align-items:center;gap:12px}
+.qty button{width:30px;height:30px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-weight:900}
+.switch{position:relative;width:52px;height:29px;border-radius:99px;background:rgba(127,180,168,.35);transition:background .25s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:transform .25s}
+.switch.on{background:var(--acc)}.switch.on::after{transform:translateX(23px)}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:none}
+.swatches{display:flex;gap:10px}
+.swatch{width:34px;height:34px;border-radius:50%;border:3px solid transparent;transition:transform .2s}
+.swatch:hover{transform:scale(1.15)}.swatch.on{border-color:var(--tx)}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.stage{min-height:0}.shellbody{grid-template-columns:1fr}aside.side{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line);padding:12px}aside.side h5{display:none}.navbtn{white-space:nowrap;width:auto}.g3,.g4{grid-template-columns:repeat(2,1fr)}.topnav{display:none}.fc2{left:0}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.vitals{grid-template-columns:1fr 1fr 1fr}main.view{padding:20px 16px 28px}.floatcard{display:none}h1{font-size:44px}.stats{gap:20px}}
+@media(max-width:820px){#bookGrid,#teleGrid,#labGrid,#pharmGrid,#msgGrid,#adminGrid,#profGrid{grid-template-columns:1fr!important}}
+@media(max-width:600px){.shellhead .mut{display:none}.topbar .btn{padding:9px 12px;font-size:12px}.logo{font-size:18px}table{font-size:13px}td,th{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="grain"></div>
+<header class="top"><div class="wrap topbar">
+  <a class="logo" href="#"><span class="mark">✚</span>Clinora</a>
+  <nav class="topnav"><a href="#app">Live screens</a><a href="#app" data-go="doctors">Doctors</a><a href="#app" data-go="tele">Telemedicine</a><a href="#pricing">Pricing</a></nav>
+  <div class="sp"></div>
+  <button class="iconbtn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+  <a class="btn sm" href="/">Get this kit · $70 <s style="opacity:.65">$87</s></a>
+</div></header>
+
+<section class="wrap hero">
+  <div>
+    <span class="eyebrow">✚ Healthcare &amp; Clinic OS · UI Kit</span>
+    <h1><span class="word">Care</span> <span class="word" style="animation-delay:.12s">that</span><br><span class="word grad" style="animation-delay:.24s">feels alive.</span></h1>
+    <p class="lede">Clinora is a complete healthcare product in one kit — patient app, doctor booking, telemedicine, lab reports, pharmacy and a full clinic admin — wrapped in glass, aurora light and living 3D motion.</p>
+    <div class="herocta">
+      <a class="btn" href="#app">Explore 18 live screens ↓</a>
+      <a class="btn ghost" href="/">Get this kit · $70 Launch Offer</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="18">0</b><span>Working screens</span></div>
+      <div class="stat"><b data-count="9">0</b><span>Doctor profiles</span></div>
+      <div class="stat"><b data-count="3">0</b><span>Products in one</span></div>
+      <div class="stat"><b>3D</b><span>Motion system</span></div>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="tilt" id="tilt">
+      <div class="dashmock">
+        <div class="row"><div><p class="mut small">Good morning</p><h3 style="font-size:22px">Ayesha Rahman</h3></div><span class="pill">● Health score 92</span></div>
+        <svg class="ecg" viewBox="0 0 560 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 L70,48 L88,48 L100,22 L114,74 L126,48 L190,48 L208,48 L220,14 L236,80 L248,48 L320,48 L338,48 L350,24 L364,72 L376,48 L450,48 L468,48 L480,16 L496,78 L508,48 L560,48"/></svg>
+        <div class="vitals">
+          <div class="vital"><span class="mut small">♥ Heart rate</span><b>72 <small class="mut">bpm</small></b></div>
+          <div class="vital"><span class="mut small">◉ Blood pressure</span><b>118/76</b></div>
+          <div class="vital"><span class="mut small">☾ Sleep</span><b>7h 42m</b></div>
+        </div>
+        <div class="row" style="margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px">
+          <div style="display:flex;gap:12px;align-items:center"><span class="avatar av3">SH</span><div><b>Dr. Sara Hossain</b><p class="mut small">Cardiology · Today 4:30 PM · Video visit</p></div></div>
+          <button class="btn sm" data-go="tele">Join</button>
+        </div>
+      </div>
+      <div class="floatcard fc1"><span class="pill blue">Lab report ready</span><p style="margin-top:8px"><b>Lipid panel</b> <span class="mut small">· all normal ✓</span></p></div>
+      <div class="floatcard fc2"><b style="font-size:20px">💊 8:00 PM</b><p class="mut small">Metformin 500mg · after dinner</p></div>
+      <div class="floatcard fc3"><span class="pill coral">♥ 72 bpm</span><p class="mut small" style="margin-top:7px">Resting · trending down 4%</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="app">
+<div class="shell reveal">
+  <div class="shellhead">
+    <span class="dots"><i style="background:#ff7a6b"></i><i style="background:#ffc24b"></i><i style="background:#2ee6b8"></i></span>
+    <b>Clinora OS</b><span class="mut small">18 working screens — click through, everything responds</span>
+    <div class="sp"></div><span class="pill" id="screenCount">Screen 1 / 18</span>
+  </div>
+  <div class="shellbody">
+    <aside class="side" id="sideNav">
+      <h5>Patient</h5>
+      <button class="navbtn on" data-screen="overview">⌂ Overview</button>
+      <button class="navbtn" data-screen="doctors">✚ Find doctors</button>
+      <button class="navbtn" data-screen="doctor">◉ Doctor profile</button>
+      <button class="navbtn" data-screen="book">▦ Book appointment</button>
+      <button class="navbtn" data-screen="appointments">☰ My appointments<span class="bdg" id="apptBdg">3</span></button>
+      <button class="navbtn" data-screen="tele">▣ Telemedicine</button>
+      <h5>My health</h5>
+      <button class="navbtn" data-screen="records">❋ Health records</button>
+      <button class="navbtn" data-screen="labs">⚗ Lab reports</button>
+      <button class="navbtn" data-screen="rx">✎ Prescriptions</button>
+      <button class="navbtn" data-screen="pharmacy">💊 Pharmacy</button>
+      <button class="navbtn" data-screen="metrics">♥ Health metrics</button>
+      <button class="navbtn" data-screen="messages">✉ Messages<span class="bdg">2</span></button>
+      <h5>Clinic admin</h5>
+      <button class="navbtn" data-screen="admin">▤ Clinic dashboard</button>
+      <button class="navbtn" data-screen="queue">≋ Patient queue</button>
+      <button class="navbtn" data-screen="billing">৳ Billing &amp; insurance</button>
+      <button class="navbtn" data-screen="branches">⌖ Branches</button>
+      <h5>More</h5>
+      <button class="navbtn" data-screen="mobile">▯ Mobile app</button>
+      <button class="navbtn" data-screen="settings">⚙ Settings</button>
+    </aside>
+    <main class="view">
+
+    <!-- 1 OVERVIEW -->
+    <section class="screen on" id="s-overview">
+      <div class="shead"><div><h2>Good morning, Ayesha 🌿</h2><p>Your care plan is on track. One video visit and one lab review today.</p></div><button class="btn sm" data-go="book">+ Book appointment</button></div>
+      <div class="grid g4">
+        <div class="card kpi hoverable"><span class="mut small">HEALTH SCORE</span><b>92</b><span class="pill">▲ 3 this month</span></div>
+        <div class="card kpi hoverable"><span class="mut small">HEART RATE</span><b>72 <small class="mut">bpm</small></b><span class="mut small">Resting · normal</span></div>
+        <div class="card kpi hoverable"><span class="mut small">STEPS TODAY</span><b>8,412</b><div class="bar" style="margin-top:8px"><i style="width:84%"></i></div></div>
+        <div class="card kpi hoverable"><span class="mut small">WATER</span><b>1.6 <small class="mut">/ 2.5 L</small></b><button class="btn ghost sm" id="waterBtn" style="margin-top:6px">+ Add glass</button></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card"><div style="display:flex;justify-content:space-between"><h3>Next appointment</h3><span class="pill blue">Video visit</span></div>
+          <div style="display:flex;gap:14px;align-items:center;margin:16px 0"><span class="avatar av3" style="width:58px;height:58px;font-size:20px">SH</span><div><b style="font-size:18px">Dr. Sara Hossain</b><p class="mut small">Cardiologist · Today, 4:30 PM · 20 min</p></div></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" data-go="tele">Join video visit</button><button class="btn ghost sm" data-go="appointments">Reschedule</button></div>
+        </div>
+        <div class="card"><h3>Today's medicine</h3><div id="medToday" style="margin-top:12px;display:flex;flex-direction:column;gap:10px"></div></div>
+      </div>
+      <div class="grid g3" style="margin-top:16px">
+        <div class="card hoverable"><span class="pill">⚗ Lab</span><h3 style="margin:12px 0 6px">Lipid panel ready</h3><p class="mut small">Cholesterol down 11% since March. Dr. Hossain left a note.</p><button class="btn ghost sm" style="margin-top:14px" data-go="labs">View report</button></div>
+        <div class="card hoverable"><span class="pill amber">◉ Reminder</span><h3 style="margin:12px 0 6px">Annual eye check</h3><p class="mut small">Due in 12 days. Two slots open this Saturday morning.</p><button class="btn ghost sm" style="margin-top:14px" data-go="book">Book slot</button></div>
+        <div class="card hoverable"><span class="pill blue">♥ Goal</span><h3 style="margin:12px 0 6px">Sleep 7h+ streak</h3><p class="mut small">6 nights in a row. One more night unlocks the Deep Rest badge.</p><div class="bar" style="margin-top:14px"><i style="width:86%"></i></div></div>
+      </div>
+    </section>
+
+    <!-- 2 DOCTORS -->
+    <section class="screen" id="s-doctors">
+      <div class="shead"><div><h2>Find your doctor</h2><p>Verified specialists near you — real availability, transparent fees.</p></div><span class="pill" id="docCount"></span></div>
+      <div class="searchbar">
+        <div class="grow"><input type="search" id="docSearch" placeholder="Search name or specialty…  (try “cardio”)"></div>
+        <select id="docSort" style="width:auto"><option value="rating">Top rated</option><option value="feeLow">Fee: low → high</option><option value="feeHigh">Fee: high → low</option><option value="exp">Most experienced</option></select>
+      </div>
+      <div class="chips" id="specChips"></div>
+      <div class="grid g3" id="docGrid"></div>
+      <p class="mut small" id="docEmpty" style="display:none;text-align:center;padding:34px 0">No doctor matches that search yet. Try another specialty 🌿</p>
+    </section>
+
+    <!-- 3 DOCTOR PROFILE -->
+    <section class="screen" id="s-doctor">
+      <div class="shead"><div><h2>Doctor profile</h2><p>Everything a patient needs before booking.</p></div><button class="btn ghost sm" data-go="doctors">← All doctors</button></div>
+      <div id="docProfile"></div>
+    </section>
+
+    <!-- 4 BOOK -->
+    <section class="screen" id="s-book">
+      <div class="shead"><div><h2>Book appointment</h2><p id="bookSub">Pick a day and time — confirmation is instant.</p></div></div>
+      <div class="grid" style="grid-template-columns:1.55fr .85fr" id="bookGrid">
+        <div class="card">
+          <h3 style="margin-bottom:14px">Choose a day</h3>
+          <div class="daypick" id="dayPick"></div>
+          <h3 style="margin:8px 0 14px">Available times <span class="mut small" id="slotDay"></span></h3>
+          <div class="slotgrid" id="slotGrid"></div>
+          <h3 style="margin:22px 0 12px">Visit type</h3>
+          <div class="chips" id="visitType" style="margin:0">
+            <button class="chip on" data-v="Video visit">▣ Video visit</button>
+            <button class="chip" data-v="In clinic">⌂ In clinic</button>
+            <button class="chip" data-v="Home visit">⌖ Home visit</button>
+          </div>
+          <textarea id="bookNote" rows="2" placeholder="Reason for visit (optional) — e.g. follow-up on blood pressure" style="margin-top:16px"></textarea>
+        </div>
+        <div class="card" style="align-self:start">
+          <h3>Booking summary</h3>
+          <div id="bookSummary" style="margin:16px 0;display:flex;flex-direction:column;gap:11px;font-size:14.5px"></div>
+          <button class="btn" id="confirmBook" style="width:100%;justify-content:center">Confirm booking</button>
+          <p class="mut small" style="margin-top:12px;text-align:center">Free reschedule up to 2 hours before.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 APPOINTMENTS -->
+    <section class="screen" id="s-appointments">
+      <div class="shead"><div><h2>My appointments</h2><p>Upcoming visits, past consultations and follow-ups.</p></div><button class="btn sm" data-go="book">+ New booking</button></div>
+      <div class="chips" id="apptTabs">
+        <button class="chip on" data-t="upcoming">Upcoming</button>
+        <button class="chip" data-t="past">Past</button>
+        <button class="chip" data-t="cancelled">Cancelled</button>
+      </div>
+      <div id="apptList" style="display:flex;flex-direction:column;gap:14px"></div>
+    </section>
+
+    <!-- 6 TELEMEDICINE -->
+    <section class="screen" id="s-tele">
+      <div class="shead"><div><h2>Telemedicine visit</h2><p>Dr. Sara Hossain · Cardiology follow-up · <b id="callTimer">00:00</b></p></div><span class="pill coral" id="livePill">● LIVE</span></div>
+      <div class="grid" style="grid-template-columns:1.6fr .8fr" id="teleGrid">
+        <div>
+          <div class="video">
+            <div style="text-align:center"><div class="bigav">SH</div><p style="margin-top:18px;font-weight:800;font-size:19px;color:#fff">Dr. Sara Hossain</p><p style="color:#bfe9ff" class="small" id="callStatus">Connected · HD · encrypted</p></div>
+            <div class="selfview" id="selfView">🧕</div>
+            <span class="pill" style="position:absolute;top:16px;left:16px">♥ 72 bpm · live vitals</span>
+          </div>
+          <div class="callbar">
+            <button class="callbtn" id="micBtn" title="Mute">🎙</button>
+            <button class="callbtn" id="camBtn" title="Camera">🎥</button>
+            <button class="callbtn" id="shareBtn" title="Share report">⤴</button>
+            <button class="callbtn end" id="endBtn" title="End visit">✆</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card"><h3>Visit notes</h3><p class="mut small" style="margin-top:10px;line-height:1.65">BP stable at 118/76. Continue current dose. Repeat lipid panel in 3 months. Walk 30 min after dinner.</p></div>
+          <div class="card"><h3>Shared in this visit</h3>
+            <div class="tl"><span class="dot">⚗</span><div><b>Lipid panel — June</b><p class="mut small">PDF · reviewed together</p></div></div>
+            <div class="tl"><span class="dot">✎</span><div><b>Prescription updated</b><p class="mut small">Sent to pharmacy &amp; your records</p></div></div>
+          </div>
+          <button class="btn ghost" data-go="rx">View new prescription</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 RECORDS -->
+    <section class="screen" id="s-records">
+      <div class="shead"><div><h2>Health records</h2><p>Your complete medical timeline — visits, vaccines, surgeries, allergies.</p></div><button class="btn ghost sm" id="exportBtn">⤓ Export PDF</button></div>
+      <div class="grid g4" style="margin-bottom:16px">
+        <div class="card kpi"><span class="mut small">BLOOD GROUP</span><b>B+</b><span class="mut small">Verified 2023</span></div>
+        <div class="card kpi"><span class="mut small">ALLERGIES</span><b style="font-size:22px;padding-top:8px">Penicillin</b><span class="pill coral">Flagged to all doctors</span></div>
+        <div class="card kpi"><span class="mut small">CONDITIONS</span><b style="font-size:22px;padding-top:8px">Hypertension</b><span class="mut small">Managed · since 2022</span></div>
+        <div class="card kpi"><span class="mut small">VACCINES</span><b>9 / 9</b><span class="pill">Up to date ✓</span></div>
+      </div>
+      <div class="card"><h3 style="margin-bottom:6px">Timeline</h3><div class="timeline" id="recordTl"></div></div>
+    </section>
+
+    <!-- 8 LABS -->
+    <section class="screen" id="s-labs">
+      <div class="shead"><div><h2>Lab reports</h2><p>Results explained in plain language, with trends.</p></div><span class="pill">3 new results</span></div>
+      <div class="grid" style="grid-template-columns:.9fr 1.4fr" id="labGrid">
+        <div style="display:flex;flex-direction:column;gap:12px" id="labList"></div>
+        <div class="card" id="labDetail"></div>
+      </div>
+    </section>
+
+    <!-- 9 PRESCRIPTIONS -->
+    <section class="screen" id="s-rx">
+      <div class="shead"><div><h2>Prescriptions</h2><p>Active medicines, refill reminders and dosage schedule.</p></div><button class="btn sm" data-go="pharmacy">Order refills →</button></div>
+      <div class="grid g2" id="rxGrid"></div>
+    </section>
+
+    <!-- 10 PHARMACY -->
+    <section class="screen" id="s-pharmacy">
+      <div class="shead"><div><h2>Pharmacy</h2><p>Order medicine from your prescription — delivered in ~45 minutes.</p></div><span class="pill blue">Free delivery over ৳500</span></div>
+      <div class="searchbar"><div class="grow"><input type="search" id="medSearch" placeholder="Search medicine…"></div></div>
+      <div class="grid" style="grid-template-columns:1.6fr .85fr" id="pharmGrid">
+        <div class="grid g2" id="medGrid" style="align-content:start"></div>
+        <div class="card" style="align-self:start;position:sticky;top:90px">
+          <h3>Your order <span class="pill" id="cartCount">0 items</span></h3>
+          <div id="cartList" style="margin:16px 0;display:flex;flex-direction:column;gap:12px"></div>
+          <div class="bar"><i id="freeBar" style="width:0%"></i></div>
+          <p class="mut small" id="freeMsg" style="margin:9px 0 14px"></p>
+          <div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px"><span class="mut">Subtotal</span><b id="cartSub">৳0</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:14px"><span class="mut">Delivery</span><b id="cartDel">৳60</b></div>
+          <button class="btn" id="checkoutBtn" style="width:100%;justify-content:center">Place order</button>
+          <div id="orderTrack" style="display:none;margin-top:18px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 METRICS -->
+    <section class="screen" id="s-metrics">
+      <div class="shead"><div><h2>Health metrics</h2><p>Synced from your watch &amp; home devices.</p></div>
+        <div class="chips" id="metricTabs" style="margin:0">
+          <button class="chip on" data-m="heart">♥ Heart rate</button>
+          <button class="chip" data-m="bp">◉ Blood pressure</button>
+          <button class="chip" data-m="sleep">☾ Sleep</button>
+          <button class="chip" data-m="steps">👣 Steps</button>
+        </div></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><span class="mut small" id="metricLabel">RESTING HEART RATE</span><b style="font-size:36px;display:block" id="metricNow">72 bpm</b></div><span class="pill" id="metricDelta">▼ 4% vs last week</span></div>
+        <svg id="metricChart" viewBox="0 0 720 240" style="width:100%;height:240px;margin-top:14px" preserveAspectRatio="none"></svg>
+        <div style="display:flex;justify-content:space-between" class="mut small"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      </div>
+      <div class="grid g4" style="margin-top:16px">
+        <div class="card" style="text-align:center"><div class="ring" style="--p:92"><i>92</i></div><p class="mut small" style="margin-top:12px"><b style="color:var(--tx)">Health score</b><br>Excellent range</p></div>
+        <div class="card kpi"><span class="mut small">BMI</span><b>23.4</b><span class="pill">Healthy</span><div class="bar" style="margin-top:12px"><i style="width:58%"></i></div></div>
+        <div class="card kpi"><span class="mut small">SPO₂</span><b>98%</b><span class="mut small">Blood oxygen · normal</span></div>
+        <div class="card kpi"><span class="mut small">GLUCOSE (FASTING)</span><b>5.4</b><span class="mut small">mmol/L · in range</span></div>
+      </div>
+    </section>
+
+    <!-- 12 MESSAGES -->
+    <section class="screen" id="s-messages">
+      <div class="shead"><div><h2>Messages</h2><p>Chat securely with your care team.</p></div><span class="pill">● Dr. Hossain online</span></div>
+      <div class="grid" style="grid-template-columns:.75fr 1.5fr" id="msgGrid">
+        <div style="display:flex;flex-direction:column;gap:10px" id="threadList"></div>
+        <div class="card">
+          <div style="display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)"><span class="avatar av3">SH</span><div><b>Dr. Sara Hossain</b><p class="mut small">Cardiology · replies within a few hours</p></div></div>
+          <div class="chatbox" id="chatBox" style="margin:16px 0"></div>
+          <form id="chatForm" style="display:flex;gap:10px"><input type="text" id="chatInput" placeholder="Write a message…" autocomplete="off"><button class="btn sm" type="submit" style="flex:none">Send ➤</button></form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 ADMIN -->
+    <section class="screen" id="s-admin">
+      <div class="shead"><div><h2>Clinic dashboard</h2><p>Clinora Dhanmondi · today at a glance for the operations team.</p></div><span class="pill blue">Live</span></div>
+      <div class="grid g4">
+        <div class="card kpi hoverable"><span class="mut small">APPOINTMENTS TODAY</span><b data-count="148">0</b><span class="pill">▲ 12% vs yesterday</span></div>
+        <div class="card kpi hoverable"><span class="mut small">REVENUE TODAY</span><b>৳<span data-count="96400">0</span></b><span class="mut small">Consultations + pharmacy</span></div>
+        <div class="card kpi hoverable"><span class="mut small">AVG. WAIT TIME</span><b>9 <small class="mut">min</small></b><span class="pill">▼ 3 min this week</span></div>
+        <div class="card kpi hoverable"><span class="mut small">PATIENT RATING</span><b>4.9 ★</b><span class="mut small">2,314 reviews</span></div>
+      </div>
+      <div class="grid" style="grid-template-columns:1.5fr .9fr;margin-top:16px" id="adminGrid">
+        <div class="card"><h3>Appointments by hour</h3><div id="hourBars" style="display:flex;align-items:flex-end;gap:10px;height:190px;margin-top:22px"></div>
+          <div style="display:flex;justify-content:space-between" class="mut small"><span>8 AM</span><span>11 AM</span><span>2 PM</span><span>5 PM</span><span>8 PM</span></div></div>
+        <div class="card"><h3>Department load</h3><div id="deptLoad" style="margin-top:16px;display:flex;flex-direction:column;gap:16px"></div></div>
+      </div>
+      <div class="card" style="margin-top:16px;overflow-x:auto"><h3 style="margin-bottom:8px">Doctors on duty</h3>
+        <table><thead><tr><th>Doctor</th><th>Department</th><th>Patients</th><th>Status</th></tr></thead><tbody id="dutyTable"></tbody></table></div>
+    </section>
+
+    <!-- 14 QUEUE -->
+    <section class="screen" id="s-queue">
+      <div class="shead"><div><h2>Patient queue</h2><p>Front-desk board — call the next patient with one tap.</p></div><button class="btn sm" id="callNext">📣 Call next patient</button></div>
+      <div class="grid g3" id="queueCols"></div>
+    </section>
+
+    <!-- 15 BILLING -->
+    <section class="screen" id="s-billing">
+      <div class="shead"><div><h2>Billing &amp; insurance</h2><p>Invoices, claims and your health cover in one place.</p></div></div>
+      <div class="grid g3" style="margin-bottom:16px">
+        <div class="card" style="background:linear-gradient(135deg,rgba(46,230,184,.25),rgba(55,182,255,.2))"><span class="mut small">INSURANCE CARD</span><b style="font-size:21px;display:block;margin:10px 0 4px">Clinora Care Plus</b><p class="small">Member · Ayesha Rahman<br>Policy · CLN-8842-1190 · valid to Dec 2027</p></div>
+        <div class="card kpi"><span class="mut small">COVER REMAINING</span><b>৳1,84,000</b><div class="bar" style="margin-top:10px"><i style="width:74%"></i></div><span class="mut small">of ৳2,50,000 yearly</span></div>
+        <div class="card kpi"><span class="mut small">DUE NOW</span><b id="dueNow">৳1,250</b><button class="btn sm" id="payAll" style="margin-top:8px">Pay due invoice</button></div>
+      </div>
+      <div class="card" style="overflow-x:auto"><h3 style="margin-bottom:8px">Invoices</h3>
+        <table><thead><tr><th>Invoice</th><th>Service</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="invTable"></tbody></table></div>
+    </section>
+
+    <!-- 16 BRANCHES -->
+    <section class="screen" id="s-branches">
+      <div class="shead"><div><h2>Our branches</h2><p>Four clinics across the city — walk-ins welcome.</p></div></div>
+      <div class="card" style="margin-bottom:16px;background:linear-gradient(140deg,rgba(46,230,184,.14),rgba(55,182,255,.10),rgba(155,123,255,.12));position:relative;overflow:hidden;min-height:210px">
+        <svg viewBox="0 0 900 210" style="width:100%;height:210px" aria-hidden="true">
+          <path d="M0,150 C180,90 300,180 470,120 S760,60 900,110" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="8 9" opacity=".7"/>
+          <path d="M0,60 C220,120 420,30 640,90 S840,150 900,60" fill="none" stroke="var(--acc2)" stroke-width="3" stroke-dasharray="8 9" opacity=".55"/>
+        </svg>
+        <span class="pill" style="position:absolute;top:22%;left:12%">📍 Dhanmondi</span>
+        <span class="pill blue" style="position:absolute;top:52%;left:44%">📍 Uttara</span>
+        <span class="pill amber" style="position:absolute;top:26%;right:16%">📍 Mirpur</span>
+        <span class="pill coral" style="position:absolute;bottom:16%;right:34%">📍 Banani</span>
+      </div>
+      <div class="grid g4" id="branchGrid"></div>
+    </section>
+
+    <!-- 17 MOBILE -->
+    <section class="screen" id="s-mobile">
+      <div class="shead"><div><h2>Mobile app</h2><p>The same care, in your pocket — two of the phone screens.</p></div></div>
+      <div style="display:flex;gap:44px;justify-content:center;flex-wrap:wrap;padding:10px 0 6px">
+        <div class="phone tiltphone">
+          <div class="notch"></div>
+          <p class="mut small">Good morning</p><h3 style="font-size:20px;margin-bottom:14px">Ayesha 🌿</h3>
+          <div class="ring" style="--p:92;width:104px;height:104px"><i style="width:80px;height:80px;font-size:23px">92</i></div>
+          <p class="mut small" style="text-align:center;margin:10px 0 16px">Health score · excellent</p>
+          <div class="vital" style="margin-bottom:10px"><span class="mut small">Next visit</span><b style="font-size:16px">Dr. Hossain · 4:30 PM</b></div>
+          <div class="vital"><span class="mut small">Medicine</span><b style="font-size:16px">💊 Metformin · 8 PM</b></div>
+          <button class="btn sm" data-go="tele" style="width:100%;justify-content:center;margin-top:16px">Join video visit</button>
+        </div>
+        <div class="phone tiltphone">
+          <div class="notch"></div>
+          <h3 style="font-size:20px;margin-bottom:4px">Pharmacy order</h3><p class="mut small" style="margin-bottom:16px">Arriving in ~25 minutes</p>
+          <div class="timeline">
+            <div class="tl"><span class="dot">✓</span><div><b>Order confirmed</b><p class="mut small">3 items · ৳840</p></div></div>
+            <div class="tl"><span class="dot">💊</span><div><b>Packed by pharmacist</b><p class="mut small">Checked against prescription</p></div></div>
+            <div class="tl"><span class="dot">🛵</span><div><b>Out for delivery</b><p class="mut small">Rider: Tanvir · 2.1 km away</p></div></div>
+            <div class="tl"><span class="dot">⌂</span><div><b>Delivered</b><p class="mut small">Estimated 6:45 PM</p></div></div>
+          </div>
+          <button class="btn ghost sm" data-go="pharmacy" style="width:100%;justify-content:center;margin-top:8px">Track in pharmacy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 SETTINGS -->
+    <section class="screen" id="s-settings">
+      <div class="shead"><div><h2>Settings</h2><p>Profile, notifications, appearance and privacy.</p></div></div>
+      <div class="grid g2">
+        <div class="card"><h3 style="margin-bottom:6px">Profile</h3>
+          <div style="display:flex;gap:14px;align-items:center;margin:14px 0"><span class="avatar av2" style="width:62px;height:62px;font-size:22px">AR</span><div><b style="font-size:18px">Ayesha Rahman</b><p class="mut small">ayesha@example.com · B+ · Dhaka</p></div></div>
+          <label class="mut small">Full name<input type="text" value="Ayesha Rahman" style="margin:7px 0 13px"></label>
+          <label class="mut small">Phone<input type="text" value="+880 1XXX-XXXXXX" style="margin:7px 0 13px"></label>
+          <button class="btn sm" id="saveProfile">Save changes</button>
+        </div>
+        <div class="card"><h3 style="margin-bottom:6px">Preferences</h3>
+          <div class="setrow"><div><b>Medicine reminders</b><p class="mut small">Gentle nudge before each dose</p></div><button class="switch on" aria-label="Medicine reminders"></button></div>
+          <div class="setrow"><div><b>Appointment alerts</b><p class="mut small">1 day and 1 hour before</p></div><button class="switch on" aria-label="Appointment alerts"></button></div>
+          <div class="setrow"><div><b>Share records with doctors</b><p class="mut small">Only doctors you book with</p></div><button class="switch on" aria-label="Share records"></button></div>
+          <div class="setrow"><div><b>Research data sharing</b><p class="mut small">Anonymous, opt-in only</p></div><button class="switch" aria-label="Research sharing"></button></div>
+          <div class="setrow"><div><b>Accent colour</b><p class="mut small">Applies across the whole kit</p></div>
+            <div class="swatches" id="swatches">
+              <button class="swatch on" data-a="#2ee6b8" data-b="#37b6ff" style="background:linear-gradient(135deg,#2ee6b8,#37b6ff)" aria-label="Mint accent"></button>
+              <button class="swatch" data-a="#ff7a6b" data-b="#ffc24b" style="background:linear-gradient(135deg,#ff7a6b,#ffc24b)" aria-label="Coral accent"></button>
+              <button class="swatch" data-a="#9b7bff" data-b="#ff6bd6" style="background:linear-gradient(135deg,#9b7bff,#ff6bd6)" aria-label="Violet accent"></button>
+              <button class="swatch" data-a="#37b6ff" data-b="#2ee6b8" style="background:linear-gradient(135deg,#37b6ff,#2ee6b8)" aria-label="Sky accent"></button>
+            </div></div>
+          <div class="setrow"><div><b>Theme</b><p class="mut small">Dark aurora or soft light</p></div><button class="btn ghost sm" id="themeBtn2">Toggle theme ◐</button></div>
+        </div>
+      </div>
+    </section>
+
+    </main>
+  </div>
+</div>
+</section>
+
+<section class="wrap reveal" id="pricing" style="margin-top:54px">
+  <div class="priceband">
+    <div style="max-width:620px">
+      <span class="eyebrow">✚ Clinora Healthcare &amp; Clinic OS</span>
+      <h2 style="font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;margin:14px 0 10px">18 screens. One living care product.</h2>
+      <p class="mut" style="line-height:1.65">Patient app, doctor booking, telemedicine, records, labs, prescriptions, pharmacy, metrics, messaging, clinic admin, queue, billing, branches, mobile app and settings — with 3D pointer hero, card tilt, floating glass and scroll motion throughout. Agency/Business licence includes the full source code.</p>
+    </div>
+    <div style="text-align:center">
+      <p class="mut small" style="letter-spacing:.14em;font-weight:800">LAUNCH OFFER −20%</p>
+      <p style="font-size:52px;font-weight:950;letter-spacing:-.03em">$70 <s class="mut" style="font-size:26px">$87</s></p>
+      <a class="btn" href="/" style="margin-top:8px">Get this kit · $70 Launch Offer</a>
+      <p class="mut small" style="margin-top:12px">Lifetime free updates · honest 18 screens</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center">
+  <a class="logo" href="#"><span class="mark">✚</span>Clinora</a>
+  <p class="mut small">A UI/UX FORGE kit · Healthcare &amp; Clinic OS · 18 working screens · 3D motion included</p>
+  <a class="btn sm" href="/">Get this kit · $70 Launch Offer <s style="opacity:.65">$87</s></a>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3400)}
+
+/* ---------- navigation ---------- */
+const order=['overview','doctors','doctor','book','appointments','tele','records','labs','rx','pharmacy','metrics','messages','admin','queue','billing','branches','mobile','settings'];
+function go(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  $$('#sideNav .navbtn').forEach(b=>b.classList.toggle('on',b.dataset.screen===id));
+  $('#screenCount').textContent='Screen '+(order.indexOf(id)+1)+' / 18';
+  if(id==='admin')runCounters($('#s-admin'));
+  bindTilt();}
+$$('#sideNav .navbtn').forEach(b=>b.onclick=()=>go(b.dataset.screen));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);$('#app').scrollIntoView({behavior:reduced?'auto':'smooth'})}});
+
+/* ---------- theme + accent ---------- */
+function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';toast(h.dataset.theme==='dark'?'🌙 Dark aurora theme':'☀️ Soft light theme')}
+$('#themeBtn').onclick=toggleTheme;$('#themeBtn2').onclick=toggleTheme;
+$$('#swatches .swatch').forEach(s=>s.onclick=()=>{$$('#swatches .swatch').forEach(x=>x.classList.remove('on'));s.classList.add('on');
+  document.documentElement.style.setProperty('--acc',s.dataset.a);document.documentElement.style.setProperty('--acc2',s.dataset.b);toast('🎨 Accent colour updated across the kit')});
+$$('.switch').forEach(s=>s.onclick=()=>{s.classList.toggle('on');toast(s.classList.contains('on')?'✓ Preference on':'Preference off')});
+$('#saveProfile').onclick=()=>toast('✓ Profile saved');
+
+/* ---------- counters + reveal ---------- */
+function runCounters(scope){(scope||document).querySelectorAll('[data-count]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;
+  const end=+el.dataset.count;if(reduced){el.textContent=end.toLocaleString();return}
+  const t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick)})(t0)})}
+runCounters(document);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- 3D tilt ---------- */
+const stage=$('#stage'),tilt=$('#tilt');
+if(stage&&!reduced){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  tilt.style.transform=`rotateY(${x*16}deg) rotateX(${-y*13}deg)`});
+  stage.addEventListener('pointerleave',()=>tilt.style.transform='')}
+function bindTilt(){if(reduced)return;$$('.card.hoverable,.doc,.phone').forEach(c=>{if(c.dataset.tilt)return;c.dataset.tilt=1;
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(-3px)`});
+  c.addEventListener('pointerleave',()=>c.style.transform='')})}
+
+/* ---------- data ---------- */
+const doctors=[
+ {id:1,name:'Dr. Sara Hossain',spec:'Cardiology',ini:'SH',cls:'av3',rating:4.9,reviews:412,exp:14,fee:1200,next:'Today 4:30 PM',about:'Heart failure and preventive cardiology. Believes the best medicine is a plan patients actually understand.'},
+ {id:2,name:'Dr. Tanvir Ahmed',spec:'Dermatology',ini:'TA',cls:'',rating:4.8,reviews:356,exp:10,fee:1000,next:'Today 6:00 PM',about:'Skin, hair and laser specialist with a gentle, evidence-first approach to acne and pigmentation.'},
+ {id:3,name:'Dr. Nusrat Jahan',spec:'Pediatrics',ini:'NJ',cls:'av2',rating:5.0,reviews:521,exp:12,fee:900,next:'Tomorrow 10 AM',about:'Child health from newborn to teen — vaccinations, growth tracking and parent-friendly guidance.'},
+ {id:4,name:'Dr. Ariful Islam',spec:'Orthopedics',ini:'AI',cls:'av4',rating:4.7,reviews:289,exp:16,fee:1400,next:'Tomorrow 12 PM',about:'Sports injuries, joint pain and post-surgery rehab plans that get you moving again safely.'},
+ {id:5,name:'Dr. Farhana Karim',spec:'Gynecology',ini:'FK',cls:'av2',rating:4.9,reviews:468,exp:13,fee:1100,next:'Today 7:15 PM',about:'Women\u2019s health, pregnancy care and PCOS management in a judgement-free space.'},
+ {id:6,name:'Dr. Mahmudul Hasan',spec:'Neurology',ini:'MH',cls:'',rating:4.8,reviews:243,exp:18,fee:1600,next:'Thu 11 AM',about:'Migraine, epilepsy and sleep disorders. Thorough diagnostics, honest timelines.'},
+ {id:7,name:'Dr. Priya Chowdhury',spec:'Dentistry',ini:'PC',cls:'av3',rating:4.9,reviews:604,exp:9,fee:800,next:'Today 5:45 PM',about:'Painless dentistry, implants and smile design — with transparent pricing before we start.'},
+ {id:8,name:'Dr. Rezaul Karim',spec:'General Medicine',ini:'RK',cls:'av4',rating:4.7,reviews:731,exp:20,fee:700,next:'Today 3:00 PM',about:'Your first call for fever, diabetes, thyroid and everything in between. Family doctor for 20 years.'},
+ {id:9,name:'Dr. Anika Tabassum',spec:'Psychiatry',ini:'AT',cls:'av2',rating:4.9,reviews:198,exp:11,fee:1500,next:'Fri 4 PM',about:'Anxiety, depression and burnout care. Confidential, unhurried, human.'}];
+let curDoc=doctors[0],specFilter='All';
+const specs=['All',...new Set(doctors.map(d=>d.spec))];
+$('#specChips').innerHTML=specs.map(s=>`<button class="chip${s==='All'?' on':''}" data-spec="${s}">${s}</button>`).join('');
+$$('#specChips .chip').forEach(c=>c.onclick=()=>{specFilter=c.dataset.spec;$$('#specChips .chip').forEach(x=>x.classList.toggle('on',x===c));renderDoctors()});
+$('#docSearch').oninput=renderDoctors;$('#docSort').onchange=renderDoctors;
+function stars(r){return '★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r))}
+function renderDoctors(){let list=doctors.filter(d=>(specFilter==='All'||d.spec===specFilter)&&
+  (d.name+' '+d.spec).toLowerCase().includes($('#docSearch').value.toLowerCase()));
+  const s=$('#docSort').value;
+  list.sort((a,b)=>s==='feeLow'?a.fee-b.fee:s==='feeHigh'?b.fee-a.fee:s==='exp'?b.exp-a.exp:b.rating-a.rating);
+  $('#docCount').textContent=list.length+' doctors available';
+  $('#docEmpty').style.display=list.length?'none':'block';
+  $('#docGrid').innerHTML=list.map(d=>`<div class="card doc">
+    <div class="top"><span class="avatar ${d.cls}">${d.ini}</span><div><b>${d.name}</b><p class="mut small">${d.spec} · ${d.exp} yrs experience</p>
+    <p class="stars">${stars(d.rating)} <span class="mut">${d.rating} (${d.reviews})</span></p></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">Next: ${d.next}</span><b>৳${d.fee.toLocaleString()}</b></div>
+    <div style="display:flex;gap:9px"><button class="btn ghost sm" style="flex:1;justify-content:center" onclick="viewDoc(${d.id})">Profile</button>
+    <button class="btn sm" style="flex:1;justify-content:center" onclick="bookDoc(${d.id})">Book visit</button></div></div>`).join('');
+  bindTilt()}
+window.viewDoc=id=>{curDoc=doctors.find(d=>d.id===id);renderProfile();go('doctor')};
+window.bookDoc=id=>{curDoc=doctors.find(d=>d.id===id);renderBook();go('book')};
+function renderProfile(){const d=curDoc;$('#docProfile').innerHTML=`
+  <div class="grid" style="grid-template-columns:1.5fr .85fr" id="profGrid">
+   <div class="card"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+     <span class="avatar ${d.cls}" style="width:92px;height:92px;font-size:32px;border-radius:28px">${d.ini}</span>
+     <div><h3 style="font-size:27px">${d.name}</h3><p class="mut">${d.spec} · MBBS, FCPS · ${d.exp} years experience</p>
+     <p class="stars" style="margin-top:6px">${stars(d.rating)} <span class="mut">${d.rating} · ${d.reviews} patient reviews</span></p></div></div>
+     <p style="line-height:1.7;margin:20px 0" class="mut">${d.about}</p>
+     <div class="grid g3">
+       <div class="vital"><span class="mut small">Patients treated</span><b>${(d.reviews*14).toLocaleString()}+</b></div>
+       <div class="vital"><span class="mut small">Avg. wait</span><b>8 min</b></div>
+       <div class="vital"><span class="mut small">Languages</span><b style="font-size:16px;padding-top:4px">Bangla · English</b></div>
+     </div>
+     <h3 style="margin:22px 0 10px">What patients say</h3>
+     <div class="tl"><span class="dot">★</span><div><b>“Explained everything patiently.”</b><p class="mut small">Verified patient · last week</p></div></div>
+     <div class="tl"><span class="dot">★</span><div><b>“On time, thorough, kind.”</b><p class="mut small">Verified patient · last month</p></div></div>
+   </div>
+   <div class="card" style="align-self:start"><span class="pill">Next available</span>
+     <b style="font-size:24px;display:block;margin:14px 0 4px">${d.next}</b>
+     <p class="mut small">Consultation fee</p><b style="font-size:30px">৳${d.fee.toLocaleString()}</b>
+     <button class="btn" style="width:100%;justify-content:center;margin-top:18px" onclick="bookDoc(${d.id})">Book appointment</button>
+     <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" data-go="messages">Message clinic</button>
+     <p class="mut small" style="margin-top:14px;text-align:center">Free reschedule up to 2 hours before.</p></div>
+  </div>`}
+renderDoctors();renderProfile();
+
+/* ---------- booking ---------- */
+const days=[['Today','12'],['Sat','13'],['Sun','14'],['Mon','15'],['Tue','16'],['Wed','17'],['Thu','18']];
+const slots=['9:00 AM','9:40 AM','10:20 AM','11:00 AM','12:00 PM','3:00 PM','3:40 PM','4:30 PM','5:20 PM','6:00 PM','7:15 PM','8:00 PM'];
+let selDay=0,selSlot=null,visitType='Video visit';
+$('#dayPick').innerHTML=days.map((d,i)=>`<button class="day${i===0?' on':''}" data-i="${i}"><span>${d[0]}</span><b>${d[1]}</b><span>Dec</span></button>`).join('');
+$$('#dayPick .day').forEach(b=>b.onclick=()=>{selDay=+b.dataset.i;selSlot=null;$$('#dayPick .day').forEach(x=>x.classList.toggle('on',x===b));renderSlots()});
+$$('#visitType .chip').forEach(c=>c.onclick=()=>{visitType=c.dataset.v;$$('#visitType .chip').forEach(x=>x.classList.toggle('on',x===c));renderSummary()});
+function renderSlots(){$('#slotDay').textContent='· '+days[selDay][0]+' '+days[selDay][1]+' Dec';
+  $('#slotGrid').innerHTML=slots.map((s,i)=>{const taken=(i*7+selDay*3)%5===0;
+    return `<button class="slot${selSlot===s?' on':''}" ${taken?'disabled':''} onclick="pickSlot('${s}')">${s}</button>`}).join('');
+  renderSummary()}
+window.pickSlot=s=>{selSlot=s;renderSlots()};
+function renderSummary(){const d=curDoc;$('#bookSub').textContent='Booking with '+d.name+' · '+d.spec;
+  $('#bookSummary').innerHTML=`
+   <div style="display:flex;gap:12px;align-items:center"><span class="avatar ${d.cls}">${d.ini}</span><div><b>${d.name}</b><p class="mut small">${d.spec}</p></div></div>
+   <div style="display:flex;justify-content:space-between"><span class="mut">Day</span><b>${days[selDay][0]} ${days[selDay][1]} Dec</b></div>
+   <div style="display:flex;justify-content:space-between"><span class="mut">Time</span><b>${selSlot||'Pick a time →'}</b></div>
+   <div style="display:flex;justify-content:space-between"><span class="mut">Type</span><b>${visitType}</b></div>
+   <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:11px"><span class="mut">Fee</span><b style="font-size:19px">৳${d.fee.toLocaleString()}</b></div>`}
+function renderBook(){renderSlots()}
+renderBook();
+let appointments=[
+ {doc:doctors[0],when:'Today · 4:30 PM',type:'Video visit',status:'upcoming'},
+ {doc:doctors[6],when:'Sat 13 Dec · 10:00 AM',type:'In clinic',status:'upcoming'},
+ {doc:doctors[4],when:'Tue 16 Dec · 7:15 PM',type:'In clinic',status:'upcoming'},
+ {doc:doctors[7],when:'28 Nov · 3:00 PM',type:'In clinic',status:'past'},
+ {doc:doctors[1],when:'14 Nov · 6:00 PM',type:'Video visit',status:'past'},
+ {doc:doctors[3],when:'02 Nov · 12:00 PM',type:'In clinic',status:'cancelled'}];
+$('#confirmBook').onclick=()=>{if(!selSlot){toast('⏰ Please pick a time slot first');return}
+  appointments.unshift({doc:curDoc,when:days[selDay][0]+' '+days[selDay][1]+' Dec · '+selSlot,type:visitType,status:'upcoming'});
+  updateApptBadge();renderAppts('upcoming');$$('#apptTabs .chip').forEach(x=>x.classList.toggle('on',x.dataset.t==='upcoming'));
+  toast('✅ Booked! '+curDoc.name+' · '+days[selDay][0]+' '+selSlot+' ('+visitType+')');go('appointments')};
+function updateApptBadge(){$('#apptBdg').textContent=appointments.filter(a=>a.status==='upcoming').length}
+$$('#apptTabs .chip').forEach(c=>c.onclick=()=>{$$('#apptTabs .chip').forEach(x=>x.classList.toggle('on',x===c));renderAppts(c.dataset.t)});
+function renderAppts(tab){const list=appointments.filter(a=>a.status===tab);
+  $('#apptList').innerHTML=list.length?list.map(a=>{const i=appointments.indexOf(a);return `<div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <span class="avatar ${a.doc.cls}" style="width:56px;height:56px;font-size:19px;border-radius:18px">${a.doc.ini}</span>
+    <div style="flex:1;min-width:190px"><b style="font-size:17px">${a.doc.name}</b><p class="mut small">${a.doc.spec} · ${a.when} · ${a.type}</p></div>
+    <span class="pill${tab==='cancelled'?' coral':tab==='past'?' blue':''}">${tab}</span>
+    ${tab==='upcoming'?`<button class="btn sm" data-go="${a.type==='Video visit'?'tele':'book'}">${a.type==='Video visit'?'Join visit':'Reschedule'}</button>
+    <button class="btn ghost sm" onclick="cancelAppt(${i})">Cancel</button>`:''}
+    ${tab==='past'?`<button class="btn ghost sm" onclick="bookDoc(${a.doc.id})">Book again</button>`:''}
+  </div>`}).join(''):'<p class="mut" style="text-align:center;padding:30px 0">Nothing here yet 🌿</p>'}
+window.cancelAppt=i=>{appointments[i].status='cancelled';updateApptBadge();renderAppts('upcoming');toast('Appointment cancelled — no charge')};
+renderAppts('upcoming');updateApptBadge();
+
+/* ---------- overview medicine + water ---------- */
+let medsToday=[{n:'Metformin 500mg',t:'8:00 AM · after breakfast',done:true},{n:'Amlodipine 5mg',t:'9:00 AM · morning',done:true},{n:'Vitamin D3',t:'1:00 PM · with lunch',done:false},{n:'Metformin 500mg',t:'8:00 PM · after dinner',done:false}];
+function renderMedToday(){$('#medToday').innerHTML=medsToday.map((m,i)=>`<div style="display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 14px">
+  <button class="iconbtn" style="width:34px;height:34px;${m.done?'background:var(--acc);color:#03251d':''}" onclick="toggleMed(${i})" aria-label="Mark taken">${m.done?'✓':'💊'}</button>
+  <div style="flex:1"><b style="${m.done?'text-decoration:line-through;opacity:.6':''}">${m.n}</b><p class="mut small">${m.t}</p></div>
+  <span class="pill${m.done?'':' amber'}">${m.done?'Taken':'Upcoming'}</span></div>`).join('')}
+window.toggleMed=i=>{medsToday[i].done=!medsToday[i].done;renderMedToday();if(medsToday[i].done)toast('💊 '+medsToday[i].n+' marked as taken')};
+renderMedToday();
+let glasses=6;$('#waterBtn').onclick=()=>{glasses=Math.min(10,glasses+1);toast('💧 Glass added — '+(glasses*0.25).toFixed(2).replace(/0$/,'')+' L today. Keep going!')};
+
+/* ---------- telemedicine ---------- */
+let sec=0,callOn=true;setInterval(()=>{if(!callOn)return;sec++;
+  $('#callTimer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
+$('#micBtn').onclick=e=>{e.currentTarget.classList.toggle('off');toast(e.currentTarget.classList.contains('off')?'🎙 Microphone muted':'🎙 Microphone on')};
+$('#camBtn').onclick=e=>{const off=e.currentTarget.classList.toggle('off');$('#selfView').textContent=off?'🚫':'🧕';toast(off?'🎥 Camera off':'🎥 Camera on')};
+$('#shareBtn').onclick=()=>toast('⤴ Lipid panel shared with Dr. Hossain');
+$('#endBtn').onclick=()=>{callOn=false;$('#livePill').textContent='Visit ended';$('#livePill').className='pill blue';
+  $('#callStatus').textContent='Visit complete · summary sent to your records';toast('✓ Visit ended — summary & prescription saved')};
+
+/* ---------- records ---------- */
+const records=[['✚','Cardiology follow-up','Dr. Sara Hossain · BP stable, dose continued','Today'],
+ ['⚗','Lipid panel','Cholesterol 4.6 mmol/L · down 11%','08 Dec'],
+ ['💉','Influenza vaccine','Seasonal flu shot · batch verified','22 Nov'],
+ ['◉','Eye examination','Vision 6/6 both eyes · new reading glasses','30 Oct'],
+ ['✎','Prescription renewed','Metformin + Amlodipine · 90-day supply','12 Oct'],
+ ['🦷','Dental cleaning & checkup','No cavities · polish done','18 Sep'],
+ ['⚗','HbA1c test','5.9% · within target range','02 Sep']];
+$('#recordTl').innerHTML=records.map(r=>`<div class="tl"><span class="dot">${r[0]}</span>
+  <div style="flex:1"><b>${r[1]}</b><p class="mut small">${r[2]}</p></div><span class="mut small">${r[3]}</span></div>`).join('');
+$('#exportBtn').onclick=()=>toast('⤓ Health record PDF prepared — check your downloads');
+
+/* ---------- labs ---------- */
+const labs=[
+ {n:'Lipid Panel',d:'08 Dec 2026',tag:'All normal',cls:'',rows:[['Total cholesterol','4.6 mmol/L','< 5.2',88],['LDL','2.7 mmol/L','< 3.4',79],['HDL','1.4 mmol/L','> 1.0',72],['Triglycerides','1.3 mmol/L','< 1.7',76]],note:'Beautiful progress — cholesterol is down 11% since March. Keep the evening walks going. — Dr. Hossain'},
+ {n:'HbA1c (Diabetes)',d:'02 Sep 2026',tag:'In range',cls:'blue',rows:[['HbA1c','5.9 %','< 6.5',82],['Fasting glucose','5.4 mmol/L','3.9 – 5.5',90]],note:'Sugar control is steady. Repeat in 3 months with the lipid panel.'},
+ {n:'Complete Blood Count',d:'18 Aug 2026',tag:'All normal',cls:'',rows:[['Hemoglobin','13.2 g/dL','12 – 15.5',85],['WBC','6.8 ×10⁹/L','4 – 11',68],['Platelets','264 ×10⁹/L','150 – 400',60]],note:'No anemia, no infection signs. Nothing to do here.'},
+ {n:'Thyroid (TSH)',d:'25 Jul 2026',tag:'Review',cls:'amber',rows:[['TSH','4.6 mIU/L','0.4 – 4.5',96],['Free T4','14 pmol/L','9 – 19',64]],note:'TSH is a touch high. Dr. Karim suggests a recheck in 6 weeks — already scheduled.'}];
+let curLab=0;
+function renderLabs(){$('#labList').innerHTML=labs.map((l,i)=>`<button class="card" style="text-align:left;${i===curLab?'border-color:var(--acc)':''}" onclick="pickLab(${i})">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b>${l.n}</b><span class="pill ${l.cls}">${l.tag}</span></div>
+  <p class="mut small" style="margin-top:5px">${l.d} · ${l.rows.length} values</p></button>`).join('');
+  const l=labs[curLab];$('#labDetail').innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <h3 style="font-size:21px">${l.n}</h3><span class="pill ${l.cls}">${l.tag}</span></div>
+    <p class="mut small" style="margin:5px 0 16px">Collected ${l.d} · Clinora Diagnostics, Dhanmondi</p>
+    ${l.rows.map(r=>`<div style="margin-bottom:15px"><div style="display:flex;justify-content:space-between;font-size:14.5px">
+      <span>${r[0]}</span><span><b>${r[1]}</b> <span class="mut small">ref ${r[2]}</span></span></div>
+      <div class="bar" style="margin-top:7px"><i style="width:${r[3]}%"></i></div></div>`).join('')}
+    <div style="background:rgba(46,230,184,.1);border:1px solid var(--line);border-radius:15px;padding:15px;margin-top:6px">
+      <b>Doctor's note</b><p class="mut small" style="margin-top:6px;line-height:1.65">${l.note}</p></div>
+    <button class="btn ghost sm" style="margin-top:16px" onclick="toast('⤴ Report shared securely with your doctor')">Share with doctor</button>`}
+window.pickLab=i=>{curLab=i;renderLabs()};renderLabs();
+
+/* ---------- prescriptions ---------- */
+const rxs=[{n:'Metformin 500mg',d:'1 tablet · twice daily after meals',by:'Dr. Sara Hossain',left:18,total:60,icon:'💊'},
+ {n:'Amlodipine 5mg',d:'1 tablet · every morning',by:'Dr. Sara Hossain',left:24,total:30,icon:'◉'},
+ {n:'Vitamin D3 2000 IU',d:'1 capsule · with lunch',by:'Dr. Rezaul Karim',left:6,total:30,icon:'☀️'},
+ {n:'Omega-3 Fish Oil',d:'1 softgel · after dinner',by:'Dr. Rezaul Karim',left:41,total:60,icon:'🐟'}];
+$('#rxGrid').innerHTML=rxs.map(r=>`<div class="card hoverable">
+  <div style="display:flex;gap:14px;align-items:center"><span class="avatar av3" style="border-radius:16px;font-size:20px">${r.icon}</span>
+  <div style="flex:1"><b style="font-size:17px">${r.n}</b><p class="mut small">${r.d}</p><p class="mut small">Prescribed by ${r.by}</p></div>
+  ${r.left<=7?'<span class="pill coral">Refill soon</span>':'<span class="pill">Active</span>'}</div>
+  <div class="bar" style="margin:16px 0 8px"><i style="width:${Math.round(r.left/r.total*100)}%"></i></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="mut small">${r.left} of ${r.total} doses left</span>
+  <button class="btn ghost sm" data-go="pharmacy">Refill →</button></div></div>`).join('');
+
+/* ---------- pharmacy ---------- */
+const meds=[{n:'Metformin 500mg',s:'30 tablets · Square',p:180,icon:'💊',rx:true},
+ {n:'Amlodipine 5mg',s:'30 tablets · Beximco',p:240,icon:'◉',rx:true},
+ {n:'Vitamin D3 2000 IU',s:'30 capsules',p:450,icon:'☀️',rx:false},
+ {n:'Omega-3 Fish Oil',s:'60 softgels',p:690,icon:'🐟',rx:false},
+ {n:'Paracetamol 500mg',s:'20 tablets',p:60,icon:'✚',rx:false},
+ {n:'Cetirizine 10mg',s:'10 tablets · allergy',p:90,icon:'🌿',rx:false},
+ {n:'ORS Saline',s:'10 sachets',p:120,icon:'💧',rx:false},
+ {n:'Digital BP Monitor',s:'Upper arm · 2-yr warranty',p:2850,icon:'♥',rx:false}];
+let cart={0:1,2:1};
+function renderMeds(){const q=$('#medSearch').value.toLowerCase();
+  $('#medGrid').innerHTML=meds.map((m,i)=>({m,i})).filter(x=>x.m.n.toLowerCase().includes(q)).map(({m,i})=>`
+   <div class="card hoverable"><div style="display:flex;gap:13px;align-items:center">
+     <span class="avatar av3" style="border-radius:16px;font-size:20px">${m.icon}</span>
+     <div style="flex:1"><b>${m.n}</b><p class="mut small">${m.s}</p>${m.rx?'<span class="pill blue" style="margin-top:5px">Rx on file ✓</span>':''}</div></div>
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><b style="font-size:18px">৳${m.p.toLocaleString()}</b>
+     ${cart[i]?`<span class="qty"><button onclick="chgQty(${i},-1)">−</button><b>${cart[i]}</b><button onclick="chgQty(${i},1)">+</button></span>`
+              :`<button class="btn sm" onclick="chgQty(${i},1)">Add +</button>`}</div></div>`).join('')
+   ||'<p class="mut">No medicine matches that search.</p>';bindTilt()}
+window.chgQty=(i,d)=>{cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderMeds();renderCart()};
+function renderCart(){const items=Object.entries(cart);
+  const sub=items.reduce((a,[i,q])=>a+meds[i].p*q,0),del=sub===0?0:(sub>=500?0:60);
+  $('#cartCount').textContent=items.reduce((a,[,q])=>a+q,0)+' items';
+  $('#cartList').innerHTML=items.length?items.map(([i,q])=>`<div style="display:flex;justify-content:space-between;font-size:14.5px">
+    <span>${meds[i].icon} ${meds[i].n} <span class="mut">× ${q}</span></span><b>৳${(meds[i].p*q).toLocaleString()}</b></div>`).join('')
+    :'<p class="mut small">Your cart is empty — add medicine from the list.</p>';
+  $('#freeBar').style.width=Math.min(100,sub/500*100)+'%';
+  $('#freeMsg').textContent=sub>=500?'🎉 Free delivery unlocked!':'Add ৳'+(500-sub).toLocaleString()+' more for free delivery';
+  $('#cartSub').textContent='৳'+sub.toLocaleString();$('#cartDel').textContent=del===0?'FREE':'৳'+del}
+$('#medSearch').oninput=renderMeds;renderMeds();renderCart();
+$('#checkoutBtn').onclick=()=>{if(!Object.keys(cart).length){toast('🛒 Your cart is empty');return}
+  const t=$('#orderTrack');t.style.display='block';
+  t.innerHTML=`<div class="timeline">
+    <div class="tl"><span class="dot">✓</span><div><b>Order confirmed</b><p class="mut small">Pharmacist is verifying your prescription</p></div></div>
+    <div class="tl"><span class="dot">💊</span><div><b>Packing</b><p class="mut small">Sealed &amp; temperature-safe</p></div></div>
+    <div class="tl"><span class="dot">🛵</span><div><b>Out for delivery</b><p class="mut small">Estimated arrival ~45 min</p></div></div></div>`;
+  cart={};renderMeds();renderCart();toast('✅ Medicine order placed — arriving in ~45 minutes')};
+
+/* ---------- metrics chart ---------- */
+const metricData={heart:{label:'RESTING HEART RATE',now:'72 bpm',delta:'▼ 4% vs last week',data:[76,75,74,75,73,72,72],unit:'bpm'},
+ bp:{label:'SYSTOLIC BLOOD PRESSURE',now:'118 mmHg',delta:'▼ 6 vs last week',data:[126,124,122,123,120,119,118],unit:'mmHg'},
+ sleep:{label:'SLEEP DURATION',now:'7h 42m',delta:'▲ 38 min vs last week',data:[6.4,6.8,7.1,6.9,7.4,7.8,7.7],unit:'h'},
+ steps:{label:'DAILY STEPS',now:'8,412',delta:'▲ 12% vs last week',data:[5200,6100,5800,7200,8100,9400,8412],unit:'steps'}};
+function drawMetric(k){const m=metricData[k];$('#metricLabel').textContent=m.label;$('#metricNow').textContent=m.now;$('#metricDelta').textContent=m.delta;
+  const min=Math.min(...m.data),max=Math.max(...m.data),pad=(max-min)*.35||1;
+  const pts=m.data.map((v,i)=>[40+i*106,205-((v-min+pad)/(max-min+pad*2))*170]);
+  const line=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ');
+  $('#metricChart').innerHTML=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="var(--acc)" stop-opacity=".45"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
+    <path d="${line} L${pts[6][0]},235 L${pts[0][0]},235 Z" fill="url(#mg)"/>
+    <path d="${line}" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+      stroke-dasharray="1200" stroke-dashoffset="1200"><animate attributeName="stroke-dashoffset" from="1200" to="0" dur="1.1s" fill="freeze"/></path>
+    ${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="var(--bg2)" stroke="var(--acc)" stroke-width="4"/>`).join('')}`}
+$$('#metricTabs .chip').forEach(c=>c.onclick=()=>{$$('#metricTabs .chip').forEach(x=>x.classList.toggle('on',x===c));drawMetric(c.dataset.m)});
+drawMetric('heart');
+
+/* ---------- messages ---------- */
+const threads=[['SH','av3','Dr. Sara Hossain','Your lipid panel looks great 🌿','2',true],
+ ['PC','av3','Dr. Priya Chowdhury','See you Saturday for the cleaning','',false],
+ ['✚','','Clinora Pharmacy','Your refill is ready for delivery','',false],
+ ['NJ','av2','Dr. Nusrat Jahan','Vaccine card updated ✓','',false]];
+$('#threadList').innerHTML=threads.map(t=>`<button class="card" style="display:flex;gap:12px;align-items:center;text-align:left;padding:15px" onclick="toast('💬 Opening conversation with ${t[2]}')">
+  <span class="avatar ${t[1]}">${t[0]}</span><div style="flex:1;min-width:0"><b>${t[2]}</b><p class="mut small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t[3]}</p></div>
+  ${t[4]?`<span class="bdg" style="background:var(--coral);color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px">${t[4]}</span>`:''}</button>`).join('');
+let chat=[['them','Assalamu alaikum Ayesha, your lipid panel came back — cholesterol is down 11%. Lovely progress 🌿'],
+ ['me','Alhamdulillah! Should I continue the same dose?'],
+ ['them','Yes, same dose for now. We will review again at today\u2019s video visit, 4:30 PM.'],
+ ['them','Also — keep the 30-minute walk after dinner, it is clearly working.']];
+function renderChat(){$('#chatBox').innerHTML=chat.map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join('');
+  $('#chatBox').scrollTop=1e6}
+renderChat();
+$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;
+  chat.push(['me',v.replace(/</g,'&lt;')]);$('#chatInput').value='';renderChat();
+  setTimeout(()=>{chat.push(['them','Thank you for the update — I have noted it in your record. Anything else before our visit?']);renderChat()},1100)};
+
+/* ---------- admin ---------- */
+const hours=[8,14,19,16,11,9,13,18,22,17,12,7];
+$('#hourBars').innerHTML=hours.map((h,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end">
+  <span class="mut small">${h}</span><div style="width:100%;border-radius:9px 9px 4px 4px;height:${h/22*78}%;
+  background:linear-gradient(180deg,${i===8?'var(--coral)':'var(--acc)'},var(--acc2));transition:height 1s"></div></div>`).join('');
+const depts=[['Cardiology',86],['General Medicine',74],['Pediatrics',63],['Dermatology',52],['Dentistry',44]];
+$('#deptLoad').innerHTML=depts.map(d=>`<div><div style="display:flex;justify-content:space-between;font-size:14px"><span>${d[0]}</span><b>${d[1]}%</b></div>
+  <div class="bar" style="margin-top:7px"><i style="width:${d[1]}%"></i></div></div>`).join('');
+$('#dutyTable').innerHTML=doctors.slice(0,6).map((d,i)=>`<tr>
+  <td><div style="display:flex;gap:11px;align-items:center"><span class="avatar ${d.cls}" style="width:38px;height:38px;font-size:14px">${d.ini}</span><b>${d.name}</b></div></td>
+  <td class="mut">${d.spec}</td><td>${14+i*3} today</td>
+  <td><span class="pill${i===4?' amber':''}">${i===4?'On break':'In clinic'}</span></td></tr>`).join('');
+
+/* ---------- queue ---------- */
+let queue={waiting:[['Rahim Uddin','General · 10:20'],['Sharmin Akter','Cardiology · 10:40'],['Kamal Hossain','Dental · 11:00'],['Rina Begum','Pediatrics · 11:20']],
+ inroom:[['Fatema Khatun','Dr. Hossain · Room 3'],['Jamal Sheikh','Dr. Chowdhury · Room 1']],
+ done:[['Nabila Islam','Completed 9:52'],['Arif Chowdhury','Completed 10:05'],['Sumaiya Rahman','Completed 10:14']]};
+function renderQueue(){const cols=[['waiting','⏳ Waiting','amber'],['inroom','✚ In consultation',''],['done','✓ Completed','blue']];
+  $('#queueCols').innerHTML=cols.map(([k,t,cls])=>`<div class="card"><div style="display:flex;justify-content:space-between">
+    <h3>${t}</h3><span class="pill ${cls}">${queue[k].length}</span></div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:15px">
+    ${queue[k].map(p=>`<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px">
+      <b>${p[0]}</b><p class="mut small">${p[1]}</p></div>`).join('')||'<p class="mut small">Queue clear 🎉</p>'}
+    </div></div>`).join('')}
+renderQueue();
+$('#callNext').onclick=()=>{if(!queue.waiting.length){toast('🎉 Waiting queue is clear');return}
+  const p=queue.waiting.shift();queue.inroom.unshift([p[0],'Called just now · Room 2']);
+  if(queue.inroom.length>3)queue.done.unshift(queue.inroom.pop());
+  renderQueue();toast('📣 Now calling: '+p[0]+' — please go to Room 2')};
+
+/* ---------- billing ---------- */
+let invoices=[['INV-2401','Cardiology consultation','08 Dec',1200,'Paid'],
+ ['INV-2402','Lipid panel lab test','08 Dec',1450,'Paid'],
+ ['INV-2410','Pharmacy order #884','10 Dec',840,'Paid'],
+ ['INV-2415','Dental checkup (upcoming)','13 Dec',1250,'Due']];
+function renderInv(){$('#invTable').innerHTML=invoices.map((v,i)=>`<tr><td><b>${v[0]}</b></td><td class="mut">${v[1]}</td>
+  <td class="mut">${v[2]}</td><td><b>৳${v[3].toLocaleString()}</b></td>
+  <td><span class="pill${v[4]==='Due'?' coral':''}">${v[4]}</span></td>
+  <td>${v[4]==='Due'?`<button class="btn sm" onclick="payInv(${i})">Pay now</button>`
+    :`<button class="btn ghost sm" onclick="toast('⤓ Invoice ${v[0]} downloaded')">Receipt</button>`}</td></tr>`).join('');
+  const due=invoices.filter(v=>v[4]==='Due').reduce((a,v)=>a+v[3],0);
+  $('#dueNow').textContent='৳'+due.toLocaleString();
+  $('#payAll').style.display=due?'':'none'}
+window.payInv=i=>{invoices[i][4]='Paid';renderInv();toast('✅ Invoice '+invoices[i][0]+' paid — receipt sent to your email')};
+$('#payAll').onclick=()=>{invoices.forEach(v=>v[4]='Paid');renderInv();toast('✅ All invoices settled. Thank you!')};
+renderInv();
+
+/* ---------- branches ---------- */
+const branches=[['Dhanmondi','House 12, Road 5 · 8 AM – 10 PM','4.9','Main clinic · lab + pharmacy'],
+ ['Uttara','Sector 7, Rabindra Sarani · 9 AM – 9 PM','4.8','Pediatrics & vaccination'],
+ ['Mirpur','Mirpur 10 Circle · 8 AM – 10 PM','4.8','Dental & dermatology'],
+ ['Banani','Road 11, Block C · 9 AM – 11 PM','4.9','Telemedicine hub · late hours']];
+$('#branchGrid').innerHTML=branches.map(b=>`<div class="card hoverable"><span class="pill">📍 ${b[0]}</span>
+  <h3 style="margin:13px 0 6px">Clinora ${b[0]}</h3><p class="mut small" style="line-height:1.6">${b[1]}<br>${b[3]}</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px"><span class="stars">★ ${b[2]}</span>
+  <button class="btn ghost sm" data-go="book">Book here</button></div></div>`).join('');
+bindTilt();
+</script>
+</body>
+</html>
