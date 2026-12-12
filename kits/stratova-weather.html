@@ -117,6 +117,7 @@ canvas.radar{width:100%;height:340px;border-radius:14px;background:radial-gradie
 body{--lx:50%;--ly:30%}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(520px 380px at var(--lx) var(--ly),rgba(186,230,253,.16),transparent 65%);mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){.screen.on{animation:none}body:after{display:none}}
+body.light .mascot-tip{background:#fff;color:#0b1c36}body.light .ticker{color:#0b1c36}
 </style></head><body>
 <div class="sky"></div><div class="grain"></div>
 <div class="shell">
@@ -135,7 +136,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;backg
    <div class="search">⌕<input id="cmdSearch" placeholder="Search screens or cities…" aria-label="Search"><kbd>Ctrl K</kbd></div>
    <div class="unit" role="group" aria-label="Units"><button id="uC" class="on">°C</button><button id="uF">°F</button></div>
    <button class="pillbtn" id="bellBtn" aria-label="Notifications">🔔 <span id="bellN">3</span></button>
-   <button class="pillbtn" id="themeBtn" aria-label="Theme">◐</button>
+   <button class="pillbtn" id="themeBtn" title="Toggle dark / light mode" aria-label="Toggle dark and light mode">☀️ Light</button>
    <a class="pillbtn" href="/" style="font-weight:800">Get this kit · $70</a>
   </div>
   <nav class="navstrip" id="navStrip"></nav>
@@ -476,6 +477,18 @@ const eyes=document.querySelector(".mascot-eyes");
 document.addEventListener("pointermove",e=>{document.body.style.setProperty("--lx",(e.clientX/innerWidth*100)+"%");
 document.body.style.setProperty("--ly",(e.clientY/innerHeight*100)+"%");
 if(eyes){const ny=e.clientY/innerHeight-.5;eyes.style.translate=`0 ${(ny*5).toFixed(1)}px`}},{passive:true});
+})();
+</script>
+<script>/* Dark + light mode: persisted, system-aware, synced label */
+(function(){const KEY="stratova-theme";const btn=document.querySelector("#themeBtn");
+function label(){if(btn)btn.textContent=document.body.classList.contains("light")?"🌙 Dark":"☀️ Light"}
+let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+const light=saved?saved==="light":!matchMedia("(prefers-color-scheme: dark)").matches;
+document.body.classList.toggle("light",light);label();
+if(btn)btn.addEventListener("click",()=>{setTimeout(()=>{label();
+try{localStorage.setItem(KEY,document.body.classList.contains("light")?"light":"dark")}catch(e){}},0)});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="setDark"){label();
+try{localStorage.setItem(KEY,document.body.classList.contains("light")?"light":"dark")}catch(err){}}});
 })();
 </script>
 </body></html>

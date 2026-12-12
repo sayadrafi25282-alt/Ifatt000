@@ -94,6 +94,7 @@ body.dark .get-kit{background:linear-gradient(90deg,var(--accent),var(--accent2)
 .home-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 300px at var(--lx) var(--ly),rgba(255,255,255,.5),transparent 65%);mix-blend-mode:soft-light;z-index:3}
 body.reduce-motion .screen.active{animation:none}
 @media(prefers-reduced-motion:reduce){.screen.active{animation:none}.ground-shadow{display:none}}
+body.dark input,body.dark textarea,body.dark select{color:var(--text)}body.dark .tip{background:#241934;color:var(--text)}
 </style>
 <style>
 /* charts, projects, forms */
@@ -285,6 +286,7 @@ body.reduce-motion .kinetic .kw{animation:none;opacity:1;transform:none;filter:n
 <div class="hello"><small id="todayLine">Portfolio OS</small><h2 id="screenTitle">Overview</h2></div>
 <div class="searchbox">⌕ <input id="globalSearch" type="text" placeholder="Search projects…"><span class="kbd">Ctrl K</span></div>
 <button class="icon-btn" id="bellBtn" title="Notifications">🔔<span class="badge" id="bellBadge">3</span></button>
+<button class="icon-btn" id="themeBtn" title="Toggle dark / light mode" aria-label="Toggle dark and light mode">🌙</button>
 <a class="get-kit" href="/">Get this kit · $39</a>
 </header>
 <nav class="nav" id="mainNav" aria-label="Screens"></nav>
@@ -1002,6 +1004,17 @@ if(stage){const r=stage.getBoundingClientRect();stage.style.setProperty("--lx",(
 if(shadow&&!reduced.matches){const t0=performance.now();(function loop(t){const p=Math.sin((t-t0)/4200*Math.PI*2)*.5+.5;
 shadow.style.transform=`scaleX(${(1-p*.28).toFixed(3)})`;shadow.style.opacity=(.95-p*.45).toFixed(2);
 if(!document.body.classList.contains("reduce-motion"))requestAnimationFrame(loop)})(t0)}
+})();
+</script>
+<script>/* Dark + light mode: header toggle, persisted, system-aware */
+(function(){const KEY="folioforge-theme";const btn=document.querySelector("#themeBtn"),sw=document.querySelector("#themeToggle");
+function apply(dark,save){document.body.classList.toggle("dark",dark);if(btn)btn.textContent=dark?"☀️":"🌙";if(sw)sw.checked=dark;
+if(save)try{localStorage.setItem(KEY,dark?"dark":"light")}catch(e){}}
+let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+apply(saved?saved==="dark":matchMedia("(prefers-color-scheme: dark)").matches,false);
+if(btn)btn.addEventListener("click",()=>{const d=!document.body.classList.contains("dark");apply(d,true);
+if(typeof toast==="function")toast(d?"🌙 Dark mode on":"☀️ Light mode on")});
+if(sw)sw.addEventListener("change",()=>apply(sw.checked,true));
 })();
 </script>
 </body></html>
