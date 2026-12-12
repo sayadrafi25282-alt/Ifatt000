@@ -83,6 +83,17 @@ body.dark .get-kit{background:linear-gradient(90deg,var(--accent),var(--accent2)
 .kpi .num{font-family:var(--serif);font-size:38px;line-height:1;margin:8px 0 4px}
 .kpi .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
 .up{color:#16a34a;font-weight:800;font-size:12.5px}
+
+/* Minh Pham-inspired: physics, realistic light/shadow, zoom transitions, eyes follow */
+.screen.active{animation:zoomIn .55s cubic-bezier(.22,1.2,.3,1)}
+@keyframes zoomIn{from{opacity:0;transform:scale(.94) translateY(18px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.mascot.bounce svg,.center-mascot.bounce svg{animation:physBounce .85s cubic-bezier(.34,1.8,.4,1)}
+@keyframes physBounce{0%{transform:translateY(0) scale(1,1)}28%{transform:translateY(-34px) scale(.94,1.08) rotate(-4deg)}52%{transform:translateY(3px) scale(1.1,.86)}70%{transform:translateY(-16px) scale(.97,1.04) rotate(3deg)}86%{transform:translateY(1px) scale(1.04,.95)}100%{transform:none}}
+.ground-shadow{width:min(240px,52vw);height:34px;margin:-16px auto 0;border-radius:50%;background:radial-gradient(ellipse at center,rgba(3,105,161,.42),rgba(56,189,248,.18) 55%,transparent 72%);filter:blur(6px);pointer-events:none;will-change:transform,opacity}
+.home-stage{--lx:50%;--ly:42%}
+.home-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 300px at var(--lx) var(--ly),rgba(255,255,255,.5),transparent 65%);mix-blend-mode:soft-light;z-index:3}
+body.reduce-motion .screen.active{animation:none}
+@media(prefers-reduced-motion:reduce){.screen.active{animation:none}.ground-shadow{display:none}}
 </style>
 <style>
 /* charts, projects, forms */
@@ -976,4 +987,21 @@ setTimeout(()=>toast("Welcome to FolioForge — press Ctrl+K to jump anywhere"),
 </svg></div>
 <div class="tip" id="mascotTip"><b>Crystal says:</b> <span id="tipText">Lead with your strongest case study — first impressions win inquiries.</span></div>
 </div>
+
+<script>/* Minh Pham-inspired: eyes follow, synced shadow, pointer light */
+(function(){const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const stage=document.querySelector("#homeStage"),center=document.querySelector("#centerMascot");
+let shadow=null;
+if(center){shadow=document.createElement("div");shadow.className="ground-shadow";shadow.setAttribute("aria-hidden","true");center.after(shadow)}
+function eyesIn(root){return root?root.querySelectorAll('circle[fill="#1e3a5f"]'):[]}
+const eyeSets=[eyesIn(center),eyesIn(document.querySelector("#mascot"))];
+document.addEventListener("pointermove",e=>{if(reduced.matches||document.body.classList.contains("reduce-motion"))return;
+const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
+eyeSets.forEach(set=>set.forEach(c=>{c.style.transform=`translate(${(nx*5).toFixed(1)}px,${(ny*4).toFixed(1)}px)`;c.style.transition="transform .18s ease-out"}));
+if(stage){const r=stage.getBoundingClientRect();stage.style.setProperty("--lx",((e.clientX-r.left)/r.width*100)+"%");stage.style.setProperty("--ly",((e.clientY-r.top)/r.height*100)+"%")}},{passive:true});
+if(shadow&&!reduced.matches){const t0=performance.now();(function loop(t){const p=Math.sin((t-t0)/4200*Math.PI*2)*.5+.5;
+shadow.style.transform=`scaleX(${(1-p*.28).toFixed(3)})`;shadow.style.opacity=(.95-p*.45).toFixed(2);
+if(!document.body.classList.contains("reduce-motion"))requestAnimationFrame(loop)})(t0)}
+})();
+</script>
 </body></html>

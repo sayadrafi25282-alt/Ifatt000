@@ -107,6 +107,16 @@ canvas.radar{width:100%;height:340px;border-radius:14px;background:radial-gradie
 @keyframes mascotBounce{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-34px) rotate(-7deg) scale(1.05)}55%{transform:translateY(2px) scale(.96,1.04)}75%{transform:translateY(-16px) rotate(6deg)}100%{transform:translateY(0) rotate(0)}}
 @media(max-width:900px){.mascot-wrap{width:88px;right:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px))}.mascot{width:78px}.mascot-tip{right:82%;bottom:70%;width:168px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Minh Pham-inspired: physics, realistic light/shadow, zoom transitions */
+.screen.on{animation:zoomIn .55s cubic-bezier(.22,1.2,.3,1)}
+@keyframes zoomIn{from{opacity:0;transform:scale(.94) translateY(18px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.mascot.bounce{animation:physBounce .9s cubic-bezier(.34,1.8,.4,1)}
+@keyframes physBounce{0%{transform:translateY(0) scale(1,1)}28%{transform:translateY(-38px) scale(.94,1.08) rotate(-5deg)}52%{transform:translateY(3px) scale(1.1,.86)}70%{transform:translateY(-18px) scale(.97,1.04) rotate(4deg)}86%{transform:translateY(1px) scale(1.04,.95)}100%{transform:none}}
+.mascot-shadow{filter:blur(5px);background:radial-gradient(ellipse,rgba(2,60,100,.55),rgba(56,189,248,.22) 55%,transparent 72%)}
+body{--lx:50%;--ly:30%}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(520px 380px at var(--lx) var(--ly),rgba(186,230,253,.16),transparent 65%);mix-blend-mode:screen}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}body:after{display:none}}
 </style></head><body>
 <div class="sky"></div><div class="grain"></div>
 <div class="shell">
@@ -459,4 +469,13 @@ if(c&&c.id!==city.id){city=c;renderRail();go(screen);return}
 const s=SCREENS.find(s=>s[1].toLowerCase().includes(q));if(s&&s[0]!==screen)go(s[0])});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#cmdSearch").focus()}});
 renderRail();go("today");
-</script></body></html>
+</script>
+<script>/* Minh Pham-inspired: pointer light + vertical eye follow */
+(function(){const reduced=matchMedia("(prefers-reduced-motion: reduce)");if(reduced.matches)return;
+const eyes=document.querySelector(".mascot-eyes");
+document.addEventListener("pointermove",e=>{document.body.style.setProperty("--lx",(e.clientX/innerWidth*100)+"%");
+document.body.style.setProperty("--ly",(e.clientY/innerHeight*100)+"%");
+if(eyes){const ny=e.clientY/innerHeight-.5;eyes.style.translate=`0 ${(ny*5).toFixed(1)}px`}},{passive:true});
+})();
+</script>
+</body></html>
