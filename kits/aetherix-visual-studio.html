@@ -1,0 +1,553 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aetherix — AI Visual Editing Studio UI Kit</title>
+<meta name="description" content="Aetherix AI-powered visual editing studio HTML dashboard kit: metallic 3D vortex, neural relight editor, before/after slider, layers, histogram, projects, analytics and pricing. 20 screens.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden}
+:root{--acc:#ff4d2d;--acc2:#2563eb;--sky:#38bdf8}
+[data-theme=dark]{--bg:#050507;--bg2:#0a0c12;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.09);--tx:#f5f7ff;--mut:#a1a1aa;--line:rgba(255,255,255,.09);--inp:#0d1018;--shadow:0 30px 90px rgba(0,0,0,.8)}
+[data-theme=light]{--bg:#eef2f7;--bg2:#fff;--panel:rgba(255,255,255,.78);--panel2:#fff;--tx:#0b1220;--mut:#5b6b82;--line:rgba(15,40,80,.12);--inp:#fff;--shadow:0 30px 70px rgba(37,99,235,.18)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 76% 20%,rgba(29,78,216,.2),rgba(79,70,229,.07) 34%,transparent 65%),radial-gradient(circle at 8% 90%,rgba(255,77,45,.1),transparent 40%)}
+.top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:12px;padding:11px 16px;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 74%,transparent);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.22em;color:var(--acc);white-space:nowrap}.logo i{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#ff4d2d,#d9381e);display:grid;place-items:center;color:#fff;font-style:normal;box-shadow:0 0 22px rgba(255,77,45,.45)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}.nav::-webkit-scrollbar{display:none}
+.nav button{white-space:nowrap;border:0;background:transparent;color:var(--mut);padding:8px 11px;border-radius:999px;font-size:13px}
+.nav button.on{background:var(--panel2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
+.pill{border:1px solid var(--line);background:var(--panel);color:var(--tx);border-radius:999px;padding:8px 13px;font-size:13px;white-space:nowrap}
+.get{background:var(--acc);color:#fff;border-radius:6px;padding:10px 15px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 28px rgba(255,77,45,.35)}
+main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:92px 20px 110px}
+.screen{display:none}.screen.on{display:block;animation:zoom .55s cubic-bezier(.16,1,.3,1)}
+@keyframes zoom{from{opacity:0;transform:scale(.965) translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;min-height:640px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--sky);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(40px,5.4vw,66px);line-height:1.06;letter-spacing:.03em;text-transform:uppercase;margin:22px 0 0;font-weight:900}
+h1 .grad{background:linear-gradient(90deg,var(--tx),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .w{display:inline-block;opacity:0;animation:rise .8s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.lead{color:var(--mut);font-size:16px;line-height:1.65;max-width:460px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{border:0;border-radius:5px;padding:15px 26px;font-weight:800;font-size:12px;letter-spacing:.13em;text-transform:uppercase;background:var(--acc);color:#fff;box-shadow:0 10px 30px rgba(255,77,45,.35)}
+.btn.ghost{background:var(--panel);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.note{color:var(--mut);font-size:12px;margin-top:14px}
+.vortexwrap{position:relative;margin-left:-70px}.vortexwrap canvas{width:100%;height:620px;display:block;cursor:grab}
+.tele{position:absolute;bottom:22px;right:14px;display:flex;gap:10px;align-items:center;padding:10px 15px;border-radius:12px;background:color-mix(in srgb,var(--bg2) 85%,transparent);border:1px solid var(--line);font:11px ui-monospace,monospace;color:var(--mut)}
+.tele i{width:8px;height:8px;border-radius:50%;background:var(--sky);animation:pulse 1.2s infinite}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(12px);transition:transform .35s,border-color .35s}
+.card:hover{border-color:color-mix(in srgb,var(--sky) 45%,transparent)}
+.big{font-size:32px;font-weight:900}.mut{color:var(--mut)}.small{font-size:12px}
+h2{font-size:clamp(26px,3.4vw,40px);margin:8px 0}h3{margin:0 0 8px}
+.eyebrow{color:var(--acc);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--acc2) 16%,transparent);border:1px solid var(--line);margin-bottom:18px}
+.foot{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:26px;padding-top:18px;font:11px ui-monospace,monospace;color:var(--mut)}
+.shell{border-radius:20px;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.sbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);font:12px ui-monospace,monospace;color:var(--mut)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#3f3f46}
+.sbody{display:grid;grid-template-columns:190px 1fr 270px;min-height:600px}
+.tools{border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:6px}
+.tools h4,.insp h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:4px 6px 8px}
+.tool{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:transparent;color:var(--mut);padding:10px 12px;border-radius:10px;font-size:13px;text-align:left}
+.tool.on{background:var(--acc);color:#fff;box-shadow:0 4px 18px rgba(255,77,45,.35)}
+.tool kbd{font:10px ui-monospace,monospace;background:rgba(127,127,127,.18);padding:2px 6px;border-radius:5px}
+.luts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.lut{border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:9px;padding:8px 2px;font-size:10px}
+.lut.on{color:var(--tx);border-color:var(--sky)}.lut i{display:block;width:10px;height:10px;border-radius:50%;margin:0 auto 4px}
+.center{padding:18px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.viewport{position:relative;height:410px;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:ew-resize;user-select:none;touch-action:none;background:#050507}
+.layerart{position:absolute;inset:0}.layerart svg{width:100%;height:100%;display:block}
+.tag{position:absolute;top:13px;padding:5px 10px;border-radius:6px;background:rgba(0,0,0,.65);color:#e4e4e7;font:10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;pointer-events:none;z-index:3}
+.tag.r{right:13px;background:rgba(37,99,235,.85);color:#fff}.tag.l{left:13px}
+.divider{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 16px rgba(255,255,255,.9);pointer-events:none;z-index:4}
+.divider i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#0a0c12;border:2px solid #fff;display:grid;place-items:center;color:#fff;font-style:normal}
+.scan{position:absolute;inset:0;display:none;place-items:center;background:rgba(37,99,235,.12);z-index:5}
+.scan.on{display:grid}.scan span{background:#090b12;border:1px solid rgba(56,189,248,.5);color:#7dd3fc;padding:9px 16px;border-radius:999px;font:12px ui-monospace,monospace}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.sliders label{font-size:11px;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.prompt{display:flex;gap:8px;margin-top:12px;background:var(--inp);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px;align-items:center}
+.prompt input{flex:1;background:transparent;border:0;outline:0;color:var(--tx);min-width:0}
+.prompt button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:800;font-size:12px;text-transform:uppercase}
+.insp{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:20px}
+.hist{height:64px;display:flex;align-items:flex-end;gap:3px;background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px}
+.hist i{flex:1;border-radius:2px 2px 0 0;transition:height .3s}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:8px;font-size:12px}
+.lrow.off{opacity:.45}.lrow button{background:transparent;border:0;color:var(--sky);font-size:15px}
+.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.exp button,.wide{border:1px solid var(--line);background:var(--panel);color:var(--tx);border-radius:9px;padding:9px;font:11px ui-monospace,monospace}
+.wide{width:100%;background:linear-gradient(90deg,#2563eb,#4f46e5);color:#fff;border:0;font-family:inherit;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:12px}
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);padding:6px;border-radius:12px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:var(--mut);padding:9px 14px;border-radius:8px;font-size:13px}
+.tabs button.on{background:linear-gradient(90deg,rgba(37,99,235,.9),rgba(79,70,229,.9));color:#fff}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input,.toolbar select,.field input,.field select,.field textarea{background:var(--inp);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:11px 13px;outline:0}
+.toolbar input{flex:1;min-width:180px}
+.mini{border:1px solid var(--line);background:var(--panel);color:var(--tx);border-radius:10px;padding:10px 15px;font-size:13px}
+.mini.primary{background:var(--acc);color:#fff;border:0;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--sky) 18%,transparent);color:var(--sky);font-size:11px}
+.thumb{height:150px;border-radius:14px;margin-bottom:14px;position:relative;overflow:hidden}
+.progress{height:9px;border-radius:99px;background:var(--panel2);overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .4s}
+.field{display:grid;gap:7px;margin-bottom:14px;font-size:13px;color:var(--mut)}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sw{width:50px;height:28px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);position:relative;flex:none}
+.sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:.25s}
+.sw.on{background:var(--acc2)}.sw.on i{left:25px;background:#fff}
+.price{font-size:42px;font-weight:900}.plan.pop{border-color:rgba(56,189,248,.55);background:linear-gradient(180deg,color-mix(in srgb,var(--acc2) 14%,transparent),var(--panel))}
+.plan ul{list-style:none;padding:0;display:grid;gap:11px;color:var(--mut);font-size:14px}.plan li:before{content:"✓ ";color:var(--acc);font-weight:900}
+.phone{width:300px;max-width:88vw;margin:0 auto;border:10px solid #18181b;border-radius:42px;overflow:hidden;background:var(--bg2);box-shadow:var(--shadow)}
+.phone .scr{height:520px;padding:22px 18px;position:relative}
+.phone nav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:13px;border-top:1px solid var(--line);background:var(--bg2)}
+.phone nav button{background:none;border:0;color:var(--mut);font-size:18px}.phone nav button.on{color:var(--acc)}
+.tokens{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.token{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);cursor:pointer;text-align:left;color:var(--tx)}
+.token i{display:block;height:44px;border-radius:9px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:90;background:#0a0c12;color:#fff;border:1px solid rgba(56,189,248,.45);padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.spark{position:fixed;z-index:55;pointer-events:none;color:var(--sky);animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.bottomnav{display:none}
+@media(max-width:980px){.hero{grid-template-columns:1fr;min-height:0}.vortexwrap{margin:0}.vortexwrap canvas{height:420px}.sbody{grid-template-columns:1fr}.tools{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.tools h4,.luts{display:none}.tool{white-space:nowrap}.insp{border-left:0;border-top:1px solid var(--line)}.grid3,.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){main{padding:82px 14px 120px}.grid3,.grid2,.stats,.sliders{grid-template-columns:1fr}.viewport{height:300px}.get{display:none}
+.bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:65;background:color-mix(in srgb,var(--bg2) 90%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;padding:8px;justify-content:space-around}
+.bottomnav button{background:none;border:0;color:var(--mut);font-size:11px;display:grid;gap:2px;place-items:center}.bottomnav button b{font-size:18px}.bottomnav button.on{color:var(--acc)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="glow"></div>
+<header class="top">
+<a class="logo" href="#" data-go="home"><i>◉</i>AETHERIX</a>
+<nav class="nav" id="nav"></nav>
+<button class="pill" id="themeBtn" aria-label="Toggle dark light mode">☀️ Light</button>
+<a class="get" href="/">Get this kit · $70</a>
+</header>
+<main id="main"></main>
+<nav class="bottomnav" id="bnav"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let theme=localStorage.getItem('aetherix-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+function setTheme(t){theme=t;document.documentElement.dataset.theme=t;localStorage.setItem('aetherix-theme',t);$('#themeBtn').textContent=t==='dark'?'☀️ Light':'🌙 Dark';const st=$('#setTheme');if(st)st.classList.toggle('on',t==='dark')}
+$('#themeBtn').onclick=()=>setTheme(theme==='dark'?'light':'dark');
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+const SCREENS=[['home','Home'],['studio','Studio'],['scenes','Scenes'],['projects','Projects'],['assets','Assets'],['templates','Templates'],['batch','Batch'],['presets','Presets'],['exports','Exports'],['analytics','Analytics'],['pricing','Pricing'],['billing','Billing'],['team','Team'],['api','API'],['activity','Activity'],['support','Support'],['settings','Settings'],['auth','Auth'],['mobile','Mobile App'],['components','Components']];
+let cur='home';
+$('#nav').innerHTML=SCREENS.map(([id,n])=>`<button data-go="${id}">${n}</button>`).join('');
+$('#bnav').innerHTML=[['home','⌂','Home'],['studio','✦','Studio'],['projects','▦','Projects'],['analytics','◔','Stats'],['settings','⚙','Settings']].map(([id,i,n])=>`<button data-go="${id}"><b>${i}</b>${n}</button>`).join('');
+function go(id){cur=id;$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));$$('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo({top:0,behavior:reduced?'auto':'smooth'});if(id==='home')startVortex();if(id==='analytics')drawChart()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}});
+let lastSpark=0;addEventListener('pointermove',e=>{const n=Date.now();if(reduced||window.__sparkOff||n-lastSpark<90)return;lastSpark=n;const s=document.createElement('span');s.className='spark';s.textContent=Math.random()>.5?'✦':'•';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.setProperty('--dx',(Math.random()*70-35)+'px');s.style.setProperty('--dy',(-30-Math.random()*50)+'px');document.body.append(s);setTimeout(()=>s.remove(),900)});
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.tilt');if(!c||reduced)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-3px)`});
+document.addEventListener('pointerout',e=>{const c=e.target.closest('.tilt');if(c)c.style.transform=''});
+</script>
+<script>
+const SCENES=[
+{id:'cyber',name:'Cyberpunk Editorial',tag:'Neural Relight v4',prompt:'Add cobalt blue & coral rim lighting with volumetric studio haze'},
+{id:'watch',name:'Chronograph Product',tag:'Studio Specular',prompt:'Enhance brushed titanium reflections and deep obsidian backdrop'},
+{id:'arch',name:'Brutalist Pavilion',tag:'Atmosphere & 4K',prompt:'Transform overcast sky into twilight golden-blue architectural glow'}];
+function sceneSVG(id,enh){
+ const rim=enh?0.85:0;
+ if(id==='watch')return `<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="wb${enh}"><stop offset="0%" stop-color="${enh?'#0c2d57':'#2c2e33'}"/><stop offset="100%" stop-color="#050507"/></radialGradient><linearGradient id="mb${enh}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${enh?'#e2e8f0':'#71717a'}"/><stop offset="50%" stop-color="${enh?'#3b82f6':'#52525b'}"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="800" height="520" fill="url(#wb${enh})"/><rect x="335" y="30" width="130" height="460" rx="18" fill="#111827" stroke="#334155"/><circle cx="400" cy="260" r="128" fill="url(#mb${enh})"/><circle cx="400" cy="260" r="106" fill="#06080f" stroke="${enh?'#38bdf8':'#52525b'}" stroke-width="2"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${400+Math.cos(a)*82}" y1="${260+Math.sin(a)*82}" x2="${400+Math.cos(a)*95}" y2="${260+Math.sin(a)*95}" stroke="${i%3===0&&enh?'#ff4d2d':'#94a3b8'}" stroke-width="${i%3===0?3:1.5}"/>`}).join('')}<line x1="400" y1="260" x2="400" y2="192" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/><line x1="400" y1="260" x2="458" y2="232" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><line x1="400" y1="260" x2="352" y2="305" stroke="#ff4d2d" stroke-width="2"/><circle cx="400" cy="260" r="6" fill="#ff4d2d"/></svg>`;
+ if(id==='arch')return `<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk${enh}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${enh?'#091534':'#2c3038'}"/><stop offset="65%" stop-color="${enh?'#1d4ed8':'#3e434d'}"/><stop offset="100%" stop-color="${enh?'#ff4d2d':'#262930'}"/></linearGradient></defs><rect width="800" height="520" fill="url(#sk${enh})"/><circle cx="575" cy="165" r="58" fill="${enh?'#ff6b4a':'#6b7280'}" opacity="${enh?.85:.3}"/><polygon points="110,330 560,235 670,275 180,375" fill="#0f172a"/><polygon points="180,375 670,275 670,305 180,410" fill="#1e293b"/><polygon points="210,365 590,285 590,425 210,425" fill="${enh?'rgba(56,189,248,.25)':'rgba(156,163,175,.15)'}" stroke="${enh?'#60a5fa':'#6b7280'}"/><rect y="425" width="800" height="95" fill="#040814"/>${enh?'<ellipse cx="575" cy="465" rx="95" ry="12" fill="#ff4d2d" opacity=".32"/>':''}</svg>`;
+ return `<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="cb${enh}" cx="55%" cy="45%" r="70%"><stop offset="0%" stop-color="${enh?'#1e3a8a':'#2d3139'}"/><stop offset="55%" stop-color="${enh?'#0a1128':'#1f2228'}"/><stop offset="100%" stop-color="#050507"/></radialGradient><linearGradient id="vs${enh}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="${enh?'#38bdf8':'#64748b'}"/><stop offset="50%" stop-color="${enh?'#818cf8':'#94a3b8'}"/><stop offset="100%" stop-color="${enh?'#ff4d2d':'#64748b'}"/></linearGradient></defs><rect width="800" height="520" fill="url(#cb${enh})"/>${enh?'<circle cx="610" cy="130" r="95" fill="#2563eb" opacity=".22"/><circle cx="190" cy="360" r="120" fill="#ff4d2d" opacity=".16"/><circle cx="540" cy="310" r="42" fill="#38bdf8" opacity=".25"/>':''}<g transform="translate(230,55)"><path d="M40 465 C55 365 115 335 170 335 C225 335 285 365 300 465 Z" fill="${enh?'#0f172a':'#262930'}" stroke="${enh?'#ff4d2d':'#3f4451'}" stroke-width="3"/><path d="M138 265 L202 265 L212 345 L128 345 Z" fill="#1e293b"/><path d="M105 160 C105 82 235 82 235 160 C235 232 212 282 170 288 C128 282 105 232 105 160 Z" fill="${enh?'#162038':'#323640'}" stroke="${enh?'#60a5fa':'#4b5563'}" stroke-width="2.5"/><path d="M108 152 Q170 168 232 152 L226 184 Q170 198 114 184 Z" fill="url(#vs${enh})" opacity="${enh?.95:.45}"/>${enh?`<path d="M225 110 C244 150 240 218 205 268" fill="none" stroke="#ff4d2d" stroke-width="4" stroke-linecap="round" opacity="${rim}"/>`:''}</g><line x1="0" y1="450" x2="800" y2="450" stroke="rgba(255,255,255,.08)"/></svg>`;
+}
+const TOOLS=[['lasso','Smart Lasso','L','⌾'],['genfill','Generative Fill','G','✦'],['eraser','Magic Eraser','E','⌫'],['relight','Neural Relight','R','☀'],['bg','BG Isolation','B','✂'],['upscale','4K Upscale','U','⛶']];
+let st={scene:'cyber',tool:'relight',compare:54,exposure:68,rim:82,strength:76,preset:'cobalt',layers:[['Generative Rim Mask','AI Mask',92,1],['3D Cobalt Relight','Neural Light',100,1],['4K Detail Synthesis','SuperRes',85,1],['RAW_CAPTURE_094.DNG','Base Layer',100,1]]};
+function artFilter(enh){if(!enh)return 'brightness(.78) contrast(.84) saturate(.55)';let f=`brightness(${.85+st.exposure/100*.55}) contrast(${1.08+st.strength/100*.25}) saturate(${1.15+st.rim/100*.45})`;if(st.preset==='noir')f+=' grayscale(.85) contrast(1.3)';if(st.preset==='warm')f+=' sepia(.22) hue-rotate(-12deg)';return f}
+function renderStudio(){
+ $('#afterArt').innerHTML=sceneSVG(st.scene,true);$('#afterArt').style.filter=artFilter(true);
+ $('#beforeArt').innerHTML=sceneSVG(st.scene,false);$('#beforeArt').style.filter=artFilter(false);
+ $('#beforeArt').style.clipPath=`inset(0 ${100-st.compare}% 0 0)`;$('#divider').style.left=st.compare+'%';
+ $$('#sceneTabs button').forEach(b=>b.classList.toggle('on',b.dataset.scene===st.scene));
+ $$('#tools .tool').forEach(b=>b.classList.toggle('on',b.dataset.tool===st.tool));
+ $$('.lut').forEach(b=>b.classList.toggle('on',b.dataset.lut===st.preset));
+ $('#expVal').textContent=st.exposure+'%';$('#rimVal').textContent=st.rim+'%';$('#strVal').textContent=st.strength+'%';
+ $('#hist').innerHTML=[28,42,65,52,88,95,74,60,82,91,68,45,72,84,56,38,62,49,30,22].map((b,i)=>`<i style="height:${Math.min(100,b*st.exposure/70)}%;background:${i%3===0?'rgba(59,130,246,.8)':i%2===0?'rgba(255,77,45,.75)':'rgba(148,163,184,.5)'}"></i>`).join('');
+ $('#layers').innerHTML=st.layers.map((l,i)=>`<div class="lrow ${l[3]?'':'off'}"><div><b>${l[0]}</b><div class="mut small">${l[1]} · ${l[2]}%</div></div><button data-layer="${i}" aria-label="Toggle ${l[0]}">${l[3]?'👁':'🚫'}</button></div>`).join('');
+}
+let genT;function neural(msg){$('#scan').classList.add('on');$('#genStatus').textContent='Synthesizing neural lighting & surface normals...';clearTimeout(genT);genT=setTimeout(()=>{$('#scan').classList.remove('on');$('#genStatus').textContent=msg||'Render complete · 18ms latency'},reduced?60:950)}
+const kin=s=>s.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${i*0.12}s">${w}</span>`).join(' ');
+function head(eye,title,sub){return `<div class="head"><div><div class="eyebrow">${eye}</div><h2>${title}</h2><p class="mut" style="margin:0">${sub}</p></div></div>`}
+</script>
+<script>
+let projects=[['Cyber Editorial — Cover','Relight','Edited','2h ago'],['Chronograph Launch','Product','Exported','Yesterday'],['Pavilion Twilight','Architecture','In review','2d ago'],['Noir Portrait Series','Portrait','Draft','3d ago']];
+let assets=[['RAW_CAPTURE_094.DNG','RAW','48 MB'],['studio-haze.png','Texture','12 MB'],['cobalt-lut.cube','LUT','2 MB'],['pavilion-sky.jpg','Photo','18 MB'],['watch-macro.tiff','Photo','64 MB'],['rim-mask.psd','Mask','9 MB']];
+let team=[['Aria Rahman','Art Director','Online'],['Kenji Sato','Retoucher','Online'],['Maya Chen','3D Artist','Away'],['Leo Park','Producer','Offline']];
+let activity=[['Neural relight applied to Cyber Editorial','18ms render','2h ago'],['4K export finished — Chronograph','PNG master','Yesterday'],['Maya joined Pavilion Twilight','Team','2d ago'],['Batch of 24 images completed','Batch','3d ago']];
+let exportsList=[['Cyber Editorial','PNG 4K','Done'],['Chronograph Launch','TIFF 8K','Done'],['Pavilion Twilight','WEBP 4K','Queued']];
+const grads=['linear-gradient(135deg,#1e3a8a,#ff4d2d)','linear-gradient(135deg,#0c2d57,#38bdf8)','linear-gradient(135deg,#312e81,#f97316)','linear-gradient(135deg,#111827,#6366f1)','linear-gradient(135deg,#7c2d12,#2563eb)','linear-gradient(135deg,#082f49,#a855f7)'];
+function tableScreen(id,eye,title,sub,cols,rows,extra=''){return `<section class="screen" id="scr-${id}">${head(eye,title,sub)}${extra}<div class="card" style="overflow-x:auto"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></section>`}
+function buildScreens(){
+const home=`<section class="screen" id="scr-home">
+<div class="hero">
+<div style="position:relative;z-index:2">
+<span class="badge"><i></i>Neural Visual Engine 4.2 Live</span>
+<h1>${kin('AI-POWERED')}<br><span class="grad">${kin('VISUAL EDITING')}</span><br>${kin('STUDIO')}</h1>
+<p class="lead">Transform raw pixels into studio-grade art with precision neural layers, real-time 3D relighting, and non-destructive generative fill.</p>
+<div class="cta"><button class="btn" data-go="studio">Start Free Trial ↗</button><button class="btn ghost" id="demoBtn">▶ Interactive Demo</button></div>
+<p class="note">No credit card required · Instant browser acceleration · Desktop-first, phone-ready</p>
+<div id="heroCrystal" title="Rocky crystal — click me" style="margin-top:26px;width:150px;cursor:pointer;filter:drop-shadow(0 22px 24px rgba(56,189,248,.35))"></div>
+<p class="note" style="margin-top:2px">↑ Our crystal, mirrored against the vortex. Move your pointer — it watches.</p>
+</div>
+<div class="vortexwrap"><canvas id="vortex" aria-label="Interactive 3D metallic spiral vortex sculpture"></canvas>
+<div class="tele"><i></i>MOVE CURSOR TO ORBIT · 60 FPS SHADER</div></div>
+</div>
+<div class="stats">${[['18ms','Neural render latency'],['8K','Max export resolution'],['40ms','Hair-level isolation'],['20','Working screens in kit']].map(([n,l])=>`<div class="card tilt"><div class="big count" data-n="${parseInt(n)}">${n}</div><div class="mut small">${l}</div></div>`).join('')}</div>
+<div class="eyebrow">Engineered for art directors</div><h2>Sub-pixel control meets generative speed.</h2>
+<div class="grid3" style="margin-top:22px">
+${[['✂','1-Click Hair-Level Isolation','Segment translucent glass, stray hair strands, and complex studio edges in under 40 milliseconds with zero halo artifacts.','ALPHA MATTE V4','0.04s LATENCY'],['☀','3D Volumetric Relighting','Reconstructs surface normals from any flat 2D photo so you can orbit virtual key lights, rim lights, and specular reflections post-shoot.','NORMAL DEPTH MAP','REAL-TIME GPU'],['⛶','Generative Outpaint & 8K','Extend vertical portraits into widescreen cinema frames while preserving film grain, lens distortion, and optical depth of field.','OPTICAL GRAIN SYNC','UP TO 8192PX']].map(([i,t,d,a,b])=>`<div class="card tilt"><div class="icon">${i}</div><h3>${t}</h3><p class="mut" style="line-height:1.65">${d}</p><div class="foot"><span>${a}</span><span style="color:var(--sky)">${b}</span></div></div>`).join('')}
+</div></section>`;
+const studio=`<section class="screen" id="scr-studio">
+<div class="head"><div><div class="eyebrow">Live interactive workspace</div><h2>Precision Neural Canvas</h2></div>
+<div class="tabs" id="sceneTabs">${SCENES.map(s=>`<button data-scene="${s.id}">${s.name}</button>`).join('')}</div></div>
+<div class="shell">
+<div class="sbar"><span style="display:flex;gap:12px;align-items:center"><span class="dots"><i></i><i></i><i></i></span><span id="genStatus">Ready · Neural Engine v4.2</span></span>
+<button class="mini" id="resetStudio">↺ Reset</button></div>
+<div class="sbody">
+<aside class="tools" id="tools"><h4>Neural Tools</h4>
+${TOOLS.map(([id,n,k,i])=>`<button class="tool" data-tool="${id}"><span>${i} ${n}</span><kbd>${k}</kbd></button>`).join('')}
+<h4 style="margin-top:18px">Color LUTs</h4><div class="luts">
+${[['cobalt','Cobalt','#3b82f6'],['warm','Coral','#ff4d2d'],['noir','Noir','#a1a1aa']].map(([id,n,c])=>`<button class="lut" data-lut="${id}"><i style="background:${c}"></i>${n}</button>`).join('')}
+</div></aside>
+<div class="center">
+<div class="viewport" id="viewport">
+<div class="layerart" id="afterArt"></div><div class="layerart" id="beforeArt"></div>
+<span class="tag l">Raw Input</span><span class="tag r">✦ Aetherix AI 4K</span>
+<div class="scan" id="scan"><span>↻ Computing Neural Relight…</span></div>
+<div class="divider" id="divider"><i>⇔</i></div></div>
+<div class="sliders">
+<div><label>Exposure <b id="expVal"></b></label><input type="range" id="exp" min="20" max="100" value="68"></div>
+<div><label>Neon Rim Light <b id="rimVal"></b></label><input type="range" id="rim" min="0" max="100" value="82"></div>
+<div><label>Neural Strength <b id="strVal"></b></label><input type="range" id="str" min="10" max="100" value="76"></div>
+</div>
+<form class="prompt" id="promptForm"><span style="color:var(--acc)">✦</span><input id="promptInput" value="${SCENES[0].prompt}" aria-label="Generative prompt"><button type="submit">Generate ⚡</button></form>
+</div>
+<aside class="insp">
+<div><h4>Luminance Scope · <span style="color:var(--sky)">16-BIT RAW</span></h4><div class="hist" id="hist"></div></div>
+<div><h4>▦ Neural Layers · 4</h4><div id="layers"></div></div>
+<div style="margin-top:auto"><h4>Master Export</h4><div class="exp">${['PNG','WEBP','TIFF'].map(f=>`<button data-export="${f}">${f}</button>`).join('')}</div>
+<button class="wide" data-export="4K ULTRA">⬇ Export 4K Render</button></div>
+</aside></div></div></section>`;
+const scenes=`<section class="screen" id="scr-scenes">${head('Scene library','Studio Scenes','Open any scene in the neural editor.')}
+<div class="grid3">${SCENES.concat([{id:'cyber',name:'Noir Portrait',tag:'Mono LUT'},{id:'watch',name:'Titanium Macro',tag:'Specular'},{id:'arch',name:'Golden Pavilion',tag:'Twilight'}]).map((s,i)=>`<div class="card tilt"><div class="thumb">${sceneSVG(s.id,true)}</div><span class="chip">${s.tag}</span><h3 style="margin-top:10px">${s.name}</h3><button class="mini primary" data-open-scene="${s.id}">Open in Studio</button></div>`).join('')}</div></section>`;
+const proj=tableScreen('projects','Workspace','Projects','Search, add and manage editing projects.',['Project','Type','Status','Updated',''], '',`<div class="toolbar"><input id="projSearch" placeholder="Search projects…"><button class="mini primary" id="addProject">+ New Project</button></div>`);
+const assetsS=`<section class="screen" id="scr-assets">${head('Media','Assets','RAW captures, textures, LUTs and masks.')}
+<div class="toolbar"><input id="assetSearch" placeholder="Search assets…"><select id="assetFilter"><option value="">All types</option><option>RAW</option><option>Photo</option><option>Texture</option><option>LUT</option><option>Mask</option></select><button class="mini primary" id="addAsset">+ Upload</button></div>
+<div class="grid3" id="assetGrid"></div></section>`;
+const templates=`<section class="screen" id="scr-templates">${head('Start faster','Templates','Apply a look straight into the Studio.')}
+<div class="grid3">${[['Cobalt Editorial','cobalt'],['Coral Campaign','warm'],['Noir Gallery','noir'],['Studio Specular','cobalt'],['Twilight Architecture','warm'],['Mono Portrait','noir']].map(([n,p],i)=>`<div class="card tilt"><div class="thumb" style="background:${grads[i]}"></div><h3>${n}</h3><p class="mut small">LUT · ${p}</p><button class="mini primary" data-template="${p}">Apply Template</button></div>`).join('')}</div></section>`;
+const batch=`<section class="screen" id="scr-batch">${head('Automation','Batch Processing','Run neural relight across a whole shoot.')}
+<div class="card"><h3>Spring Campaign — 24 images</h3><p class="mut" id="batchLabel">Ready to process with Cobalt LUT + 4K upscale.</p>
+<div class="progress"><i id="batchBar" style="width:0%"></i></div>
+<div style="display:flex;gap:10px;margin-top:18px"><button class="mini primary" id="runBatch">▶ Run Batch</button><button class="mini" id="batchCsv">Download Report CSV</button></div></div></section>`;
+const presets=`<section class="screen" id="scr-presets">${head('Looks','Presets','One-click colour and lighting recipes.')}
+<div class="grid3">${[['Cobalt Rim','cobalt',82],['Coral Glow','warm',70],['Noir Matte','noir',40],['Icy Chrome','cobalt',95],['Golden Hour','warm',88],['Soft Studio','cobalt',55]].map(([n,p,r],i)=>`<div class="card tilt"><div class="thumb" style="background:${grads[i]}"></div><h3>${n}</h3><p class="mut small">Rim light ${r}% · ${p}</p><button class="mini primary" data-preset="${p}" data-rim="${r}">Apply Preset</button></div>`).join('')}</div></section>`;
+const exportsS=tableScreen('exports','Delivery','Exports','Finished masters and queued renders.',['Project','Format','Status',''],'',`<div class="toolbar"><button class="mini" id="expCsv">Download Exports CSV</button></div>`);
+const analytics=`<section class="screen" id="scr-analytics">${head('Insights','Analytics','Edits, exports and render time this month.')}
+<div class="stats">${[['1,248','Neural edits'],['312','4K exports'],['18ms','Avg render'],['96%','Client approval']].map(([n,l])=>`<div class="card tilt"><div class="big">${n}</div><div class="mut small">${l}</div></div>`).join('')}</div>
+<div class="card"><h3>Edits per week</h3><canvas id="chart" style="width:100%;height:260px"></canvas>
+<button class="mini" id="anaCsv" style="margin-top:12px">Download Analytics CSV</button></div></section>`;
+const pricing=`<section class="screen" id="scr-pricing">${head('Transparent plans','Pricing','Start free. Scale to 8K studio workflows.')}
+<div class="toolbar"><button class="mini primary" id="billMonthly">Monthly</button><button class="mini" id="billYearly">Yearly −20%</button></div>
+<div class="grid2">
+<div class="card plan"><span class="chip">Creator Free</span><div class="price">$0<span class="mut small"> / month</span></div><p class="mut">Essential neural retouching for daily creators.</p>
+<ul><li>25 neural edits per day</li><li>Background isolation, 2K export</li><li>Standard LUTs & exposure suite</li><li>No credit card required</li></ul>
+<button class="btn ghost" data-go="studio" style="width:100%">Start Free Now</button></div>
+<div class="card plan pop"><span class="chip">Most Popular · GPU Priority</span><div class="price">$<span id="proPrice">24</span><span class="mut small"> / month</span></div><p class="mut">Full 3D relighting, unlimited generative fill, 8K RAW.</p>
+<ul><li>Unlimited generative fill & outpainting</li><li>3D normal-map volumetric relight</li><li>8K PNG, TIFF & PSD layers</li><li>Dedicated neural inference queue</li></ul>
+<button class="btn" id="proBtn" style="width:100%">Start 7-Day Pro Trial</button></div></div></section>`;
+const billing=tableScreen('billing','Account','Billing','Invoices and payment method.',['Invoice','Plan','Amount','Status',''],
+[['INV-1042','Pro Studio','$24.00','Paid'],['INV-1018','Pro Studio','$24.00','Paid'],['INV-0991','Creator Free','$0.00','Paid']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}<td><button class="mini" data-invoice="${r[0]}">Download</button></td></tr>`).join(''),
+`<div class="toolbar"><button class="mini" id="billCsv">Download Invoices CSV</button></div>`);
+const teamS=tableScreen('team','Collaboration','Team','Who can edit, review and export.',['Member','Role','Status',''],'',`<div class="toolbar"><input id="inviteEmail" placeholder="teammate@studio.com"><button class="mini primary" id="inviteBtn">Invite</button></div>`);
+const api=`<section class="screen" id="scr-api">${head('Developers','API & Keys','Programmatic relight, isolation and upscale.')}
+<div class="card"><h3>API Key</h3><p class="mut small">Keep this secret. Regenerating revokes the old key.</p>
+<div class="toolbar"><input id="apiKey" readonly value="aeth_live_••••••••••••4f2a"><button class="mini" id="copyKey">Copy</button><button class="mini primary" id="regenKey">Regenerate</button></div>
+<pre style="background:var(--inp);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:12px">POST /v1/relight
+{ "image": "raw_094.dng", "lut": "cobalt", "rim_light": 82, "export": "4k" }</pre>
+<button class="mini" id="apiTest">▶ Run Test Request</button> <span class="mut small" id="apiResult"></span></div></section>`;
+const act=tableScreen('activity','History','Activity','Recent renders, exports and team events.',['Event','Detail','When',''],'',`<div class="toolbar"><button class="mini" id="clearActivity">Clear History</button></div>`);
+const support=`<section class="screen" id="scr-support">${head('Help','Support','Tell us what broke — we reply within a day.')}
+<div class="card" style="max-width:640px"><form id="supportForm">
+<label class="field">Email<input required type="email" id="supEmail" placeholder="you@studio.com"></label>
+<label class="field">Topic<select id="supTopic"><option>Editor</option><option>Billing</option><option>API</option><option>Other</option></select></label>
+<label class="field">Message<textarea required rows="4" id="supMsg" placeholder="Describe the issue…"></textarea></label>
+<button class="btn" type="submit">Send Message</button></form></div></section>`;
+const settings=`<section class="screen" id="scr-settings">${head('Preferences','Settings','Theme, motion and signature controls.')}
+<div class="card" style="max-width:720px">
+<div class="switch"><div><b>Dark mode</b><div class="mut small">Light mode is a polished adaptation, not an invert.</div></div><button class="sw" id="setTheme" aria-label="Toggle dark mode"><i></i></button></div>
+<div class="switch"><div><b>Cursor sparkles</b><div class="mut small">Sparkle trail following your pointer.</div></div><button class="sw on" id="setSpark" aria-label="Toggle sparkles"><i></i></button></div>
+<div class="switch"><div><b>Accent</b><div class="mut small">Studio accent colour.</div></div><div style="display:flex;gap:8px">${['#ff4d2d','#2563eb','#a855f7','#10b981'].map(c=>`<button class="mini" data-accent="${c}" style="background:${c};color:#fff;border:0;width:38px;height:38px;border-radius:50%" aria-label="Accent ${c}"></button>`).join('')}</div></div>
+</div></section>`;
+const auth=`<section class="screen" id="scr-auth">${head('Account','Welcome back','Sign in to your studio workspace.')}
+<div class="card" style="max-width:460px;margin:0 auto">
+<div class="tabs" style="margin-bottom:18px"><button class="on" id="tabIn">Sign In</button><button id="tabUp">Create Account</button></div>
+<form id="authForm"><label class="field" id="nameField" style="display:none">Name<input id="authName" placeholder="Aria Rahman"></label>
+<label class="field">Email<input required type="email" id="authEmail" placeholder="you@studio.com"></label>
+<label class="field">Password<input required type="password" id="authPass" minlength="6" placeholder="••••••••"></label>
+<button class="btn" style="width:100%" type="submit" id="authSubmit">Sign In</button>
+<p class="mut small" id="authMsg"></p></form></div></section>`;
+const mobile=`<section class="screen" id="scr-mobile">${head('Companion','Mobile App','Review edits and approve exports on the go.')}
+<div class="phone"><div class="scr"><div class="eyebrow">Aetherix</div><h3 id="phoneTitle" style="font-size:24px;margin-top:8px">Good evening, Aria</h3>
+<div class="thumb" style="height:190px">${sceneSVG('cyber',true)}</div>
+<div class="card" style="padding:14px"><b id="phoneCard">Cyber Editorial</b><div class="mut small" id="phoneSub">Relight ready · 4K export queued</div>
+<button class="mini primary" id="phoneApprove" style="margin-top:12px;width:100%">Approve Export</button></div>
+<nav>${[['⌂','Home'],['✦','Edit'],['▦','Projects'],['⚙','Settings']].map(([i,n],x)=>`<button data-phone="${n}" class="${x===0?'on':''}" aria-label="${n}">${i}</button>`).join('')}</nav>
+</div></div></section>`;
+const components=`<section class="screen" id="scr-components">${head('Design system','Components & Tokens','Click any token to copy it.')}
+<div class="tokens">${[['--acc','#ff4d2d'],['--acc2','#2563eb'],['--sky','#38bdf8'],['--bg','#050507'],['--panel','rgba(255,255,255,.045)'],['Radius Card','18px'],['Radius Button','5px'],['Font','Inter / system']].map(([n,v])=>`<button class="token" data-token="${n}: ${v}"><i style="background:${v.startsWith('#')||v.startsWith('rgba')?v:'linear-gradient(135deg,#2563eb,#ff4d2d)'}"></i><b>${n}</b><div class="mut small">${v}</div></button>`).join('')}</div>
+<div class="grid3" style="margin-top:18px"><div class="card"><h3>Buttons</h3><button class="btn">Primary</button> <button class="btn ghost">Ghost</button></div>
+<div class="card"><h3>Badges</h3><span class="chip">Neural Relight</span> <span class="chip">4K</span></div>
+<div class="card"><h3>Progress</h3><div class="progress"><i style="width:72%"></i></div></div></div></section>`;
+$('#main').innerHTML=home+studio+scenes+proj+assetsS+templates+batch+presets+exportsS+analytics+pricing+billing+teamS+api+act+support+settings+auth+mobile+components;
+renderProjects();renderAssets();renderTeam();renderActivity();renderExports();renderStudio();
+}
+function renderProjects(q=''){const tb=$('#scr-projects tbody');if(!tb)return;tb.innerHTML=projects.filter(p=>p.join(' ').toLowerCase().includes(q.toLowerCase())).map((p,i)=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td><span class="chip">${p[2]}</span></td><td>${p[3]}</td><td><button class="mini" data-open-proj="${i}">Open</button> <button class="mini" data-del-proj="${i}">Delete</button></td></tr>`).join('')||'<tr><td colspan="5" class="mut">No projects found.</td></tr>'}
+function renderAssets(){const g=$('#assetGrid');if(!g)return;const q=($('#assetSearch')?.value||'').toLowerCase(),f=$('#assetFilter')?.value||'';
+g.innerHTML=assets.filter(a=>(!f||a[1]===f)&&a.join(' ').toLowerCase().includes(q)).map((a,i)=>`<div class="card tilt"><div class="thumb" style="background:${grads[i%6]}"></div><b>${a[0]}</b><div class="mut small">${a[1]} · ${a[2]}</div><button class="mini" data-asset="${a[0]}" style="margin-top:12px">Use in Studio</button></div>`).join('')||'<p class="mut">No assets match.</p>'}
+function renderTeam(){const tb=$('#scr-team tbody');if(tb)tb.innerHTML=team.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td><span class="chip">${m[2]}</span></td><td><button class="mini" data-msg="${m[0]}">Message</button></td></tr>`).join('')}
+function renderActivity(){const tb=$('#scr-activity tbody');if(tb)tb.innerHTML=activity.map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${a[2]}</td><td></td></tr>`).join('')||'<tr><td colspan="4" class="mut">History cleared.</td></tr>'}
+function renderExports(){const tb=$('#scr-exports tbody');if(tb)tb.innerHTML=exportsList.map(e=>`<tr><td><b>${e[0]}</b></td><td>${e[1]}</td><td><span class="chip">${e[2]}</span></td><td><button class="mini" data-dl="${e[0]}">Download</button></td></tr>`).join('')}
+function drawChart(){const c=$('#chart');if(!c)return;const dpr=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect();c.width=r.width*dpr;c.height=260*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);
+const data=[120,180,150,230,205,290,340],max=360,w=r.width,h=260;x.strokeStyle='rgba(127,127,127,.25)';for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,h*i/5);x.lineTo(w,h*i/5);x.stroke()}
+x.beginPath();data.forEach((v,i)=>{const px=30+i*(w-60)/6,py=h-20-(v/max)*(h-50);i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle='#38bdf8';x.lineWidth=3;x.stroke();
+data.forEach((v,i)=>{const px=30+i*(w-60)/6,py=h-20-(v/max)*(h-50);x.fillStyle='#ff4d2d';x.beginPath();x.arc(px,py,5,0,7);x.fill();x.fillStyle=theme==='dark'?'#a1a1aa':'#5b6b82';x.fillText('W'+(i+1),px-8,h-4)})}
+</script>
+<script>
+/* ===== Metallic spiral vortex — parametric ribbon algorithm adapted from user React code ===== */
+let vortexRAF=null,vortexMouse={x:0,y:0,tx:0,ty:0};
+addEventListener('pointermove',e=>{vortexMouse.tx=(e.clientX/innerWidth)*2-1;vortexMouse.ty=(e.clientY/innerHeight)*2-1});
+function startVortex(){
+ const canvas=$('#vortex');if(!canvas)return;cancelAnimationFrame(vortexRAF);
+ const ctx=canvas.getContext('2d');let time=0;
+ function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+ resize();
+ const bladeCount=18,segments=46;
+ function render(){
+  time+=reduced?0:0.008;
+  vortexMouse.x+=(vortexMouse.tx-vortexMouse.x)*0.05;
+  vortexMouse.y+=(vortexMouse.ty-vortexMouse.y)*0.05;
+  const rect=canvas.getBoundingClientRect(),width=rect.width,height=rect.height;
+  if(!width){vortexRAF=requestAnimationFrame(render);return}
+  ctx.clearRect(0,0,width,height);
+  const cx=width*0.52+vortexMouse.x*18,cy=height*0.5+vortexMouse.y*18;
+  const baseRadius=Math.min(width,height)*0.41;
+  const aura=ctx.createRadialGradient(cx,cy,baseRadius*0.1,cx,cy,baseRadius*1.25);
+  aura.addColorStop(0,'rgba(37,99,235,0.34)');aura.addColorStop(0.45,'rgba(14,116,214,0.18)');aura.addColorStop(0.75,'rgba(99,58,180,0.09)');aura.addColorStop(1,'rgba(5,5,7,0)');
+  ctx.fillStyle=aura;ctx.fillRect(0,0,width,height);
+  const quads=[],tiltX=vortexMouse.y*0.38+Math.sin(time*0.7)*0.08,tiltY=vortexMouse.x*0.38+Math.cos(time*0.6)*0.08;
+  for(let b=0;b<bladeCount;b++){
+   const bladeAngleOffset=(b/bladeCount)*Math.PI*2+time*0.45,layerWave=Math.sin(b*1.4+time);
+   for(let s=0;s<segments-1;s++){
+    const t1=s/(segments-1),t2=(s+1)/(segments-1);
+    const pt=(t,side)=>{
+     const spiralTwist=t*2.55+Math.sin(t*Math.PI)*0.45;
+     const r=baseRadius*(0.14+Math.pow(t,0.88)*0.86);
+     const ribbonWidth=baseRadius*(0.045+Math.sin(t*Math.PI)*0.085);
+     const angle=bladeAngleOffset+spiralTwist+side*(ribbonWidth/Math.max(r,20));
+     const foldZ=Math.sin(t*Math.PI*2.1+b*0.7+time*1.2)*baseRadius*0.28+side*ribbonWidth*0.75*Math.cos(t*Math.PI);
+     let x=Math.cos(angle)*r,y=Math.sin(angle)*r,z=foldZ+layerWave*14;
+     const x1=x*Math.cos(tiltY)-z*Math.sin(tiltY),z1=z*Math.cos(tiltY)+x*Math.sin(tiltY);
+     const y2=y*Math.cos(tiltX)-z1*Math.sin(tiltX),z2=z1*Math.cos(tiltX)+y*Math.sin(tiltX);
+     const scale=820/(820+z2+180);
+     return{sx:cx+x1*scale,sy:cy+y2*scale,z:z2};
+    };
+    const p1L=pt(t1,-1),p1R=pt(t1,1),p2R=pt(t2,1),p2L=pt(t2,-1);
+    quads.push({p1L,p1R,p2R,p2L,avgZ:(p1L.z+p1R.z+p2R.z+p2L.z)*0.25,t:t1,b});
+   }
+  }
+  quads.sort((a,b)=>b.avgZ-a.avgZ);
+  for(const q of quads){
+   const depthNorm=Math.max(0,Math.min(1,(baseRadius*0.45-q.avgZ)/(baseRadius*0.9)));
+   const specular=Math.pow(Math.max(0,Math.sin(q.t*Math.PI*3+q.b*0.9-time*1.4)),3);
+   const violetTint=Math.max(0,Math.sin(q.b*0.6+q.t*2))*0.35;
+   const r=Math.round(12+depthNorm*65+specular*165+violetTint*55);
+   const g=Math.round(24+depthNorm*125+specular*120);
+   const bl=Math.round(52+depthNorm*185+specular*70);
+   ctx.beginPath();ctx.moveTo(q.p1L.sx,q.p1L.sy);ctx.lineTo(q.p1R.sx,q.p1R.sy);ctx.lineTo(q.p2R.sx,q.p2R.sy);ctx.lineTo(q.p2L.sx,q.p2L.sy);ctx.closePath();
+   ctx.fillStyle=`rgb(${Math.min(245,r)},${Math.min(250,g)},${Math.min(255,bl)})`;ctx.fill();
+   if(depthNorm>0.35){ctx.strokeStyle=`rgba(186,230,253,${0.14+specular*0.42})`;ctx.lineWidth=0.85;ctx.stroke()}
+  }
+  const core=ctx.createRadialGradient(cx,cy,2,cx,cy,baseRadius*0.24);
+  core.addColorStop(0,'rgba(3,4,8,0.94)');core.addColorStop(0.65,'rgba(5,8,18,0.55)');core.addColorStop(1,'rgba(5,8,18,0)');
+  ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,baseRadius*0.24,0,Math.PI*2);ctx.fill();
+  if(cur==='home'&&!reduced)vortexRAF=requestAnimationFrame(render);
+ }
+ render();
+}
+/* ===== Crystal avatar opposite the vortex (mirrored counterpart) ===== */
+function crystalSVG(size=150){return `<svg viewBox="0 0 200 220" width="${size}" role="img" aria-label="Crystal avatar">
+<defs><linearGradient id="cry" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe" stop-opacity=".95"/><stop offset="45%" stop-color="#7dd3fc" stop-opacity=".65"/><stop offset="100%" stop-color="#2563eb" stop-opacity=".75"/></linearGradient>
+<linearGradient id="cry2" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fdf4ff" stop-opacity=".9"/><stop offset="100%" stop-color="#38bdf8" stop-opacity=".45"/></linearGradient></defs>
+<ellipse id="cryShadow" cx="100" cy="205" rx="46" ry="9" fill="rgba(56,189,248,.35)"/>
+<g id="cryBody">
+<path d="M100 8 L152 52 L138 150 L100 192 L62 150 L48 52 Z" fill="url(#cry)" stroke="rgba(224,242,254,.9)" stroke-width="2"/>
+<path d="M100 8 L152 52 L100 78 L48 52 Z" fill="url(#cry2)" opacity=".8"/>
+<path d="M100 78 L138 150 L100 192 Z" fill="rgba(37,99,235,.35)"/>
+<path d="M100 78 L62 150 L100 192 Z" fill="rgba(125,211,252,.35)"/>
+<path d="M48 52 L100 78 L62 150 Z" fill="rgba(255,255,255,.22)"/>
+<path d="M62 118 Q38 128 30 108" fill="none" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round"/>
+<path d="M138 118 Q162 104 172 122" fill="none" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round"/>
+<g id="cryEyes"><circle cx="82" cy="104" r="7" fill="#082f49"/><circle cx="118" cy="104" r="7" fill="#082f49"/><circle cx="84.5" cy="101.5" r="2.4" fill="#fff"/><circle cx="120.5" cy="101.5" r="2.4" fill="#fff"/></g>
+<path d="M88 126 Q100 136 112 126" fill="none" stroke="#082f49" stroke-width="4" stroke-linecap="round"/>
+<circle cx="68" cy="122" r="7" fill="rgba(255,77,45,.35)"/><circle cx="132" cy="122" r="7" fill="rgba(255,77,45,.35)"/>
+<path d="M70 34 L92 20" stroke="rgba(255,255,255,.95)" stroke-width="5" stroke-linecap="round"/>
+</g><text x="18" y="42" fill="#7dd3fc" font-size="16">✦</text><text x="168" y="70" fill="#fda4af" font-size="13">✦</text></svg>`}
+let cryBounce=0;const cryTips=['Drag the before/after slider in Studio ✦','Try the Coral LUT for campaign warmth','Export 4K when the rim light sings','I mirror the vortex — we orbit together'];
+let cryTip=0;
+function initCrystal(){
+ const el=$('#heroCrystal');if(!el)return;el.innerHTML=crystalSVG(150);
+ el.onclick=()=>{cryBounce=1;toast(cryTips[cryTip++%cryTips.length])};
+ let t=0;function loop(){t+=0.016;const body=$('#cryBody'),eyes=$('#cryEyes'),sh=$('#cryShadow');
+  if(body&&cur==='home'){
+   const floatY=reduced?0:Math.sin(t*1.7)*9;
+   cryBounce*=0.92;const squash=1+Math.sin(cryBounce*Math.PI)*0.12;
+   body.setAttribute('transform',`translate(${vortexMouse.x*-10} ${floatY-Math.sin(cryBounce*Math.PI)*26}) rotate(${vortexMouse.x*-6} 100 110) scale(${2-squash>1?1:1} ${squash})`);
+   if(eyes)eyes.setAttribute('transform',`translate(${vortexMouse.x*6} ${vortexMouse.y*4})`);
+   if(sh)sh.setAttribute('rx',46-Math.sin(t*1.7)*6-Math.sin(cryBounce*Math.PI)*10);
+  }
+  if(!reduced)requestAnimationFrame(loop);
+ }loop();
+}
+/* ===== wiring ===== */
+buildScreens();setTheme(theme);go('home');initCrystal();
+addEventListener('resize',()=>{if(cur==='home')startVortex();if(cur==='analytics')drawChart()});
+$('#demoBtn').onclick=()=>{go('studio');neural('Interactive Demo Mode Activated')};
+$('#sceneTabs').addEventListener('click',e=>{const b=e.target.closest('[data-scene]');if(!b)return;st.scene=b.dataset.scene;const sc=SCENES.find(s=>s.id===st.scene);$('#promptInput').value=sc.prompt;renderStudio();neural(`Loaded ${sc.name} · Synced neural depth map`)});
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b){st.tool=b.dataset.tool;renderStudio();neural('Active Tool: '+b.textContent.trim())}
+ const l=e.target.closest('[data-lut]');if(l){st.preset=l.dataset.lut;renderStudio();neural('Applied '+l.textContent.trim()+' Color LUT')}});
+[['exp','exposure'],['rim','rim'],['str','strength']].forEach(([id,k])=>{$('#'+id).addEventListener('input',e=>{st[k]=+e.target.value;renderStudio()})});
+$('#promptForm').onsubmit=e=>{e.preventDefault();const v=$('#promptInput').value.trim();if(!v)return;st.rim=Math.min(100,st.rim+10);st.strength=Math.min(100,st.strength+8);$('#rim').value=st.rim;$('#str').value=st.strength;renderStudio();neural(`Applied: "${v.slice(0,42)}${v.length>42?'…':''}"`)};
+$('#resetStudio').onclick=()=>{Object.assign(st,{compare:54,exposure:68,rim:82,strength:76,preset:'cobalt'});$('#exp').value=68;$('#rim').value=82;$('#str').value=76;renderStudio();neural('Reset parameters to studio default')};
+$('#layers').addEventListener('click',e=>{const b=e.target.closest('[data-layer]');if(b){const l=st.layers[+b.dataset.layer];l[3]=l[3]?0:1;renderStudio();toast(l[0]+(l[3]?' shown':' hidden'))}});
+document.addEventListener('click',e=>{
+ const ex=e.target.closest('[data-export]');if(ex){download('aetherix-'+st.scene+'-'+ex.dataset.export.toLowerCase().replace(' ','-')+'.txt',`Aetherix export\nScene: ${st.scene}\nFormat: ${ex.dataset.export}\nExposure ${st.exposure}% · Rim ${st.rim}% · Strength ${st.strength}% · LUT ${st.preset}`);toast('Exported '+ex.dataset.export+' master ⬇')}
+ const os=e.target.closest('[data-open-scene]');if(os){st.scene=os.dataset.openScene;renderStudio();go('studio');neural('Scene opened in Studio')}
+ const tp=e.target.closest('[data-template]');if(tp){st.preset=tp.dataset.template;renderStudio();go('studio');toast('Template applied in Studio')}
+ const pr=e.target.closest('[data-preset]');if(pr){st.preset=pr.dataset.preset;st.rim=+pr.dataset.rim;$('#rim').value=st.rim;renderStudio();go('studio');toast('Preset applied — rim '+st.rim+'%')}
+ const op=e.target.closest('[data-open-proj]');if(op){go('studio');toast('Opened '+projects[+op.dataset.openProj][0])}
+ const dp=e.target.closest('[data-del-proj]');if(dp){toast('Deleted '+projects.splice(+dp.dataset.delProj,1)[0][0]);renderProjects($('#projSearch').value)}
+ const as=e.target.closest('[data-asset]');if(as){go('studio');toast(as.dataset.asset+' loaded in Studio')}
+ const inv=e.target.closest('[data-invoice]');if(inv)download(inv.dataset.invoice+'.txt','Aetherix invoice '+inv.dataset.invoice+'\nPro Studio — $24.00 — Paid');
+ const dl=e.target.closest('[data-dl]');if(dl)download(dl.dataset.dl.replaceAll(' ','-')+'.txt','Aetherix export: '+dl.dataset.dl);
+ const msg=e.target.closest('[data-msg]');if(msg)toast('Message sent to '+msg.dataset.msg);
+ const tok=e.target.closest('[data-token]');if(tok){navigator.clipboard?.writeText(tok.dataset.token);toast('Copied '+tok.dataset.token)}
+ const ac=e.target.closest('[data-accent]');if(ac){document.documentElement.style.setProperty('--acc',ac.dataset.accent);toast('Accent updated')}
+ const ph=e.target.closest('[data-phone]');if(ph){$$('[data-phone]').forEach(b=>b.classList.toggle('on',b===ph));$('#phoneTitle').textContent=ph.dataset.phone==='Home'?'Good evening, Aria':ph.dataset.phone;$('#phoneSub').textContent=ph.dataset.phone+' · synced with desktop studio'}
+});
+/* compare drag (mouse + touch) */
+let dragging=false;const vp=$('#viewport');
+function setCompare(clientX){const r=vp.getBoundingClientRect();st.compare=Math.max(4,Math.min(96,(clientX-r.left)/r.width*100));renderStudio()}
+vp.addEventListener('pointerdown',e=>{dragging=true;vp.setPointerCapture(e.pointerId);setCompare(e.clientX)});
+vp.addEventListener('pointermove',e=>{if(dragging)setCompare(e.clientX)});
+addEventListener('pointerup',()=>dragging=false);
+$('#projSearch').addEventListener('input',e=>renderProjects(e.target.value));
+$('#addProject').onclick=()=>{projects.unshift(['Untitled Edit '+(projects.length+1),'Relight','Draft','Just now']);renderProjects();toast('Project created')};
+$('#assetSearch').addEventListener('input',renderAssets);$('#assetFilter').addEventListener('change',renderAssets);
+$('#addAsset').onclick=()=>{assets.unshift(['upload-'+Date.now()%10000+'.jpg','Photo','8 MB']);renderAssets();toast('Asset uploaded (demo)')};
+let batchTimer;$('#runBatch').onclick=()=>{let p=0;clearInterval(batchTimer);batchTimer=setInterval(()=>{p=Math.min(100,p+8);$('#batchBar').style.width=p+'%';$('#batchLabel').textContent=p<100?`Processing… ${Math.round(p/100*24)} / 24 images`:'Done — 24 images relit + upscaled ✓';if(p>=100){clearInterval(batchTimer);toast('Batch complete ✓')}},reduced?30:160)};
+$('#batchCsv').onclick=()=>download('batch-report.csv','file,status\n'+Array.from({length:24},(_,i)=>`img_${i+1}.jpg,done`).join('\n'),'text/csv');
+$('#expCsv').onclick=()=>download('exports.csv','project,format,status\n'+exportsList.map(e=>e.join(',')).join('\n'),'text/csv');
+$('#anaCsv').onclick=()=>download('analytics.csv','week,edits\n'+[120,180,150,230,205,290,340].map((v,i)=>`W${i+1},${v}`).join('\n'),'text/csv');
+$('#billCsv').onclick=()=>download('invoices.csv','invoice,plan,amount,status\nINV-1042,Pro Studio,24,Paid\nINV-1018,Pro Studio,24,Paid','text/csv');
+$('#billMonthly').onclick=()=>{$('#proPrice').textContent='24';toast('Monthly billing')};
+$('#billYearly').onclick=()=>{$('#proPrice').textContent='19';toast('Yearly billing — 20% saved')};
+$('#proBtn').onclick=()=>toast('Pro trial started — welcome to Aetherix ✦');
+$('#inviteBtn').onclick=()=>{const v=$('#inviteEmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('Enter a valid email to invite');return}team.push([v.split('@')[0],'Editor','Invited']);renderTeam();$('#inviteEmail').value='';toast('Invite sent to '+v)};
+$('#copyKey').onclick=()=>{navigator.clipboard?.writeText($('#apiKey').value);toast('API key copied')};
+$('#regenKey').onclick=()=>{$('#apiKey').value='aeth_live_'+Math.random().toString(16).slice(2,10);toast('New API key generated')};
+$('#apiTest').onclick=()=>{$('#apiResult').textContent='200 OK · relight queued · 18ms';toast('API test passed ✓')};
+$('#clearActivity').onclick=()=>{activity=[];renderActivity();toast('History cleared')};
+$('#supportForm').onsubmit=e=>{e.preventDefault();toast('Support message sent — reply within a day');e.target.reset()};
+$('#setTheme').onclick=()=>setTheme(theme==='dark'?'light':'dark');
+let sparkOn=true;$('#setSpark').onclick=e=>{sparkOn=!sparkOn;window.__sparkOff=!sparkOn;e.currentTarget.classList.toggle('on',sparkOn);toast('Cursor sparkles '+(sparkOn?'on':'off'))};
+let authMode='in';
+$('#tabIn').onclick=()=>{authMode='in';$('#tabIn').classList.add('on');$('#tabUp').classList.remove('on');$('#nameField').style.display='none';$('#authSubmit').textContent='Sign In'};
+$('#tabUp').onclick=()=>{authMode='up';$('#tabUp').classList.add('on');$('#tabIn').classList.remove('on');$('#nameField').style.display='grid';$('#authSubmit').textContent='Create Account'};
+$('#authForm').onsubmit=e=>{e.preventDefault();const em=$('#authEmail').value;$('#authMsg').textContent=(authMode==='in'?'Signed in as ':'Account created for ')+em+' ✓ (demo)';toast('Welcome to Aetherix ✦');setTimeout(()=>go('studio'),700)};
+$('#phoneApprove').onclick=()=>{$('#phoneSub').textContent='Export approved ✓ · 4K rendering';toast('Export approved from mobile ✓')};
+addEventListener('keydown',e=>{if(cur!=='studio'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const t=TOOLS.find(t=>t[2].toLowerCase()===e.key.toLowerCase());if(t){st.tool=t[0];renderStudio();neural('Active Tool: '+t[1])}});
+</script>
+<!-- FORGE SIGNATURE MASCOT: remove this block to delete -->
+<style>
+.forge-sig{position:fixed;right:16px;bottom:18px;z-index:95;width:76px;text-align:center;background:transparent;pointer-events:none;font-family:inherit}
+.forge-sig-btn{position:relative;width:70px;height:78px;margin:0 auto;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 10px 16px rgba(56,189,248,.45));will-change:transform;transform-origin:50% 85%}
+.forge-sig-btn svg{display:block;width:100%;height:100%;overflow:visible;animation:forgeSigFloat 3.6s cubic-bezier(.34,1.4,.4,1) infinite}
+.forge-sig-shadow{width:46px;height:9px;margin:-4px auto 3px;border-radius:50%;background:radial-gradient(ellipse,rgba(2,60,100,.5),rgba(56,189,248,.18) 55%,transparent 72%);filter:blur(3px);animation:forgeSigShadow 3.6s ease-in-out infinite}
+.forge-sig-chip{display:inline-block;pointer-events:auto;padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:.12em;color:#e0f2fe;background:rgba(8,47,73,.55);border:1px solid rgba(125,211,252,.55);backdrop-filter:blur(8px);white-space:nowrap}
+.forge-sig-x{position:absolute;top:-4px;right:-2px;width:18px;height:18px;border-radius:50%;border:1px solid rgba(125,211,252,.7);background:rgba(8,47,73,.75);color:#e0f2fe;font-size:11px;line-height:1;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s;z-index:3}
+.forge-sig:hover .forge-sig-x,.forge-sig:focus-within .forge-sig-x{opacity:1}
+.forge-sig-tip{position:absolute;right:82px;bottom:52px;width:180px;padding:10px 12px;border-radius:14px 14px 4px 14px;background:rgba(8,47,73,.92);color:#f0f9ff;border:1px solid rgba(125,211,252,.6);font-size:12.5px;line-height:1.45;text-align:left;box-shadow:0 16px 34px rgba(2,32,54,.35);opacity:0;transform:translateY(8px) scale(.94);pointer-events:none;transition:.3s cubic-bezier(.2,.9,.3,1.4)}
+.forge-sig-tip.show{opacity:1;transform:none}
+.forge-sig .forge-sig-eyes{transition:transform .18s ease-out}
+.forge-sig .forge-sig-arm{transform-box:fill-box;transition:transform .3s ease}
+.forge-sig.bounce .forge-sig-btn svg{animation:forgeSigBounce .85s cubic-bezier(.34,1.8,.4,1)}
+body.on-home .forge-sig{display:none}
+@keyframes forgeSigFloat{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-8px) rotateY(10deg)}}
+@keyframes forgeSigShadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.72);opacity:.45}}
+@keyframes forgeSigBounce{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-24px) scale(.93,1.1) rotate(-6deg)}60%{transform:translateY(2px) scale(1.08,.9)}80%{transform:translateY(-10px) scale(.97,1.04)}100%{transform:translateY(0) scale(1,1)}}
+@media(max-width:820px){.forge-sig{width:58px;right:10px;bottom:calc(92px + env(safe-area-inset-bottom,0px))}.forge-sig-btn{width:52px;height:58px}.forge-sig-chip{font-size:7.5px;padding:2px 5px}.forge-sig-tip{right:62px;bottom:44px;width:158px}.forge-sig-x{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.forge-sig-btn svg,.forge-sig-shadow{animation:none!important}}
+</style>
+<div class="forge-sig" id="forgeSig">
+ <div class="forge-sig-tip" id="forgeSigTip" role="status"></div>
+ <button class="forge-sig-btn" id="forgeSigBtn" aria-label="UI/UX FORGE signature crystal mascot — click for a tip, right-click to hide" title="UI/UX FORGE signature · click for a tip · right-click to hide">
+  <svg viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="forgeSigG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f7ff" stop-opacity=".95"/><stop offset=".45" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset="1" stop-color="#818cf8" stop-opacity=".75"/></linearGradient></defs>
+  <path class="forge-sig-arm forge-sig-arm-l" d="M36 96 q-16 2 -20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path class="forge-sig-arm forge-sig-arm-r" d="M84 96 q16 2 20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M48 116 v13 M72 116 v13" stroke="#7dd3fc" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="60,4 98,38 88,104 60,132 32,104 22,38" fill="url(#forgeSigG)" stroke="rgba(224,242,254,.95)" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="60,4 98,38 60,58 22,38" fill="rgba(255,255,255,.45)"/>
+  <polygon points="60,58 88,104 60,132" fill="rgba(56,189,248,.32)"/>
+  <polygon points="60,58 32,104 60,132" fill="rgba(255,255,255,.28)"/>
+  <path d="M34 30 L52 14" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <g class="forge-sig-eyes"><circle cx="47" cy="72" r="5" fill="#082f49"/><circle cx="73" cy="72" r="5" fill="#082f49"/><circle cx="48.5" cy="70.5" r="1.6" fill="#fff"/><circle cx="74.5" cy="70.5" r="1.6" fill="#fff"/></g>
+  <path d="M50 88 Q60 96 70 88" stroke="#082f49" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="38" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/><ellipse cx="82" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/>
+  </svg>
+ </button>
+ <button class="forge-sig-x" id="forgeSigX" aria-label="Hide signature mascot" title="Hide (re-enable in Settings)">×</button>
+ <div class="forge-sig-shadow"></div>
+ <span class="forge-sig-chip">UI/UX FORGE</span>
+</div>
+<script>
+(function(){var KEY="forge-signature-mascot",wrap=document.getElementById("forgeSig"),btn=document.getElementById("forgeSigBtn"),tip=document.getElementById("forgeSigTip"),x=document.getElementById("forgeSigX");
+if(!wrap||!btn)return;
+var reduced=matchMedia("(prefers-reduced-motion: reduce)");
+function enabled(){try{return localStorage.getItem(KEY)!=="off"}catch(e){return true}}
+function apply(){wrap.style.display=enabled()?"":"none";document.querySelectorAll(".forge-sig-setting input").forEach(function(i){i.checked=enabled()})}
+function setOn(on){try{localStorage.setItem(KEY,on?"on":"off")}catch(e){}apply()}
+apply();
+var tips=['Scroll — the buds drift apart 🎧','Configurator changes bud colours','Spiral AI tunes your sound','Light Sphere shines in light mode'],ti=0;
+btn.addEventListener("click",function(){tip.textContent=tips[ti++%tips.length];tip.classList.add("show");wrap.classList.remove("bounce");void wrap.offsetWidth;wrap.classList.add("bounce");clearTimeout(tip._h);tip._h=setTimeout(function(){tip.classList.remove("show")},3400)});
+x.addEventListener("click",function(e){e.stopPropagation();setOn(false)});
+wrap.addEventListener("contextmenu",function(e){e.preventDefault();setOn(false)});
+var pressT=null;btn.addEventListener("pointerdown",function(){pressT=setTimeout(function(){setOn(false)},700)});
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){btn.addEventListener(ev,function(){clearTimeout(pressT)})});
+var vel=0,lean=0,lastX=null,eyes=wrap.querySelector(".forge-sig-eyes"),armL=wrap.querySelector(".forge-sig-arm-l"),armR=wrap.querySelector(".forge-sig-arm-r");
+addEventListener("scroll",function(e){var t=e.target;var y=(t===document||t===window)?scrollY:(t.scrollTop||0);if(wrap._ly!=null)vel=Math.max(-30,Math.min(30,y-wrap._ly));wrap._ly=y},{passive:true,capture:true});
+addEventListener("pointermove",function(e){if(lastX!=null)lean=Math.max(-26,Math.min(26,(e.clientX-lastX)*1.6));lastX=e.clientX;
+if(eyes)eyes.style.transform="translate("+((e.clientX/innerWidth-.5)*7).toFixed(1)+"px,"+((e.clientY/innerHeight-.5)*5).toFixed(1)+"px)"},{passive:true});
+if(!reduced.matches){(function loop(){vel*=.9;lean*=.92;var down=Math.max(-24,Math.min(14,vel*1.2));
+btn.style.transform="perspective(600px) translateY("+down.toFixed(1)+"px) rotateY("+(lean*1.1).toFixed(1)+"deg) rotateZ("+(lean*.35).toFixed(1)+"deg)";
+if(armR)armR.style.transform=lean>6?"rotate(-38deg)":"";if(armL)armL.style.transform=lean<-6?"rotate(38deg)":"";
+requestAnimationFrame(loop)})()}
+function injectToggle(){var targets=[];
+var ss=document.querySelector("#screen-settings");if(ss)targets.push(ss);
+document.querySelectorAll("h2,h3").forEach(function(h){if(/settings/i.test(h.textContent)&&h.offsetParent!==null&&h.parentElement)targets.push(h.parentElement)});
+if(!targets.length){var f=document.querySelector("footer");if(f)targets.push(f)}
+targets.forEach(function(t){if(t.querySelector(":scope > .forge-sig-setting")||t.querySelector(".forge-sig-setting"))return;
+var row=document.createElement("label");row.className="forge-sig-setting";
+row.style.cssText="display:flex;align-items:center;gap:10px;margin:14px 0;padding:12px 14px;border:1px solid rgba(125,211,252,.45);border-radius:14px;cursor:pointer;font-size:14px";
+row.innerHTML="<input type='checkbox' "+(enabled()?"checked":"")+"> <span><b>Signature mascot</b><br><small style='opacity:.75'>Small UI/UX FORGE crystal mark. Turn off to hide it.</small></span>";
+row.querySelector("input").addEventListener("change",function(e){setOn(e.target.checked)});
+t.appendChild(row)})}
+injectToggle();
+var deb=null;new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(injectToggle,250)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!-- /FORGE SIGNATURE MASCOT -->
+</body></html>
