@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetra — Sports Coaching OS UI Kit</title>
+<meta name="description" content="Kinetra is a dashboard-first sports coaching UI kit: 20 working screens, athlete roster and profiles, training plans and workout builder, live session tracking, tactics board, video analysis, performance analytics, recovery, nutrition, matches, leaderboard, messaging, memberships, reports and a working mobile app — with mandatory 3D animation.">
+<style>
+:root{--bg:#07090c;--bg2:#0c1016;--panel:rgba(20,26,34,.72);--panel2:rgba(27,34,45,.95);--ink:#f2f7ee;--mut:#9fb0a3;--line:rgba(190,242,100,.28);--line2:rgba(255,255,255,.09);--acc:#bef264;--acc2:#a78bfa;--acc3:#38bdf8;--warn:#fbbf24;--bad:#fb7185;--rad:18px;--shadow:0 24px 60px rgba(0,0,0,.55);--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+body.light{--bg:#eef4e6;--bg2:#e2ecd4;--panel:rgba(255,255,255,.85);--panel2:#fff;--ink:#16210f;--mut:#52634c;--line:rgba(101,163,13,.4);--line2:rgba(60,90,30,.16);--shadow:0 22px 48px rgba(70,100,40,.18)}
+body[data-accent="violet"]{--acc:#c4b5fd;--acc2:#bef264;--line:rgba(196,181,253,.35)}
+body[data-accent="sky"]{--acc:#7dd3fc;--acc2:#bef264;--line:rgba(125,211,252,.35)}
+body[data-accent="amber"]{--acc:#fcd34d;--acc2:#fb7185;--line:rgba(252,211,77,.35)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .4s,color .4s}
+::selection{background:var(--acc);color:#131a08}a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit;color:var(--ink)}
+.aurora{position:fixed;inset:0;z-index:-3;background:radial-gradient(900px 540px at -6% -8%,rgba(190,242,100,.20),transparent 60%),radial-gradient(860px 600px at 104% 0%,rgba(167,139,250,.22),transparent 60%),radial-gradient(720px 680px at 55% 118%,rgba(56,189,248,.13),transparent 62%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg))}
+.grain{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E")}
+.shell{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+aside.rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 14px;border-right:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);z-index:50}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:24px;letter-spacing:-.6px;padding:2px 8px 4px}
+.logo em{font-style:normal;color:var(--acc)}
+.logo-mark{width:40px;height:40px;border-radius:13px;background:conic-gradient(from 210deg,#bef264,#65a30d 40%,#a78bfa 75%,#bef264);display:grid;place-items:center;color:#101607;font-size:19px;font-weight:900;box-shadow:0 12px 28px rgba(190,242,100,.35),inset 0 2px 6px rgba(255,255,255,.5);transform:rotate(-6deg)}
+.rail-sub{font-size:11.5px;color:var(--mut);padding:0 8px 16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.nav-g{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:14px 10px 6px}
+.nav-b{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--mut);font-size:14px;font-weight:650;padding:9px 10px;border-radius:12px;transition:.18s}
+.nav-b i{font-style:normal;width:22px;text-align:center;font-size:15px}
+.nav-b:hover{color:var(--ink);background:color-mix(in srgb,var(--acc) 8%,transparent);transform:translateX(3px)}
+.nav-b.on{color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 20%,transparent),transparent);border-color:var(--line)}
+.nav-b .pill{margin-left:auto}
+.rail-foot{margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 16%,transparent),color-mix(in srgb,var(--acc2) 14%,transparent))}
+.rail-foot b{font-size:14px}.rail-foot p{font-size:12px;color:var(--mut);line-height:1.5;margin:5px 0 10px}
+main{min-width:0;padding:0 26px 70px}
+header.cmd{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:14px 0;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.cmd h2{font-size:21px;letter-spacing:-.4px}
+.cmd .crumb{font-size:12px;color:var(--mut);font-weight:700}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:8px 14px;min-width:210px}
+.search input{border:0;background:transparent;outline:0;font-size:13.5px;width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--acc),#84cc16);color:#16210a;box-shadow:0 12px 28px rgba(132,204,22,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:7px 13px;font-size:13px}.btn s{opacity:.65;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.pill.v{color:var(--acc2);border-color:color-mix(in srgb,var(--acc2) 45%,transparent);background:color-mix(in srgb,var(--acc2) 10%,transparent)}
+.pill.w{color:var(--warn);border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.1)}
+.pill.r{color:var(--bad);border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.1)}
+.screen{display:none;padding-top:24px;animation:scrIn .45s cubic-bezier(.2,.9,.25,1)}
+.screen.on{display:block}
+@keyframes scrIn{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+.scr-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.scr-head h1{font-size:clamp(30px,4vw,46px);letter-spacing:-1.6px;line-height:1.02;font-weight:900}
+.scr-head h1 .grad{background:linear-gradient(92deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.scr-head p{color:var(--mut);font-size:14.5px;max-width:560px;line-height:1.55}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--rad);padding:20px;backdrop-filter:blur(12px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card h3{font-size:16px;letter-spacing:-.2px;margin-bottom:4px}.card .sub{font-size:12.5px;color:var(--mut);line-height:1.5}
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .25s ease-out}
+.tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 60%);pointer-events:none;opacity:0;transition:opacity .25s}
+.tilt:hover::after{opacity:1}
+.stat b{font-size:32px;letter-spacing:-1px;display:block}.stat>span{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-weight:750}
+.bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .8s cubic-bezier(.2,.9,.25,1)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:10px 8px;border-bottom:1px solid var(--line2)}
+td{padding:11px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:last-child td{border-bottom:0}tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.ava{width:36px;height:36px;border-radius:12px;display:inline-grid;place-items:center;font-weight:900;font-size:13px;color:#101607;flex:none}
+.who{display:flex;align-items:center;gap:11px}.who small{display:block;color:var(--mut);font-size:11.5px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.field input,.field select,.field textarea{border:1px solid var(--line2);background:var(--panel2);border-radius:12px;padding:10px 12px;font-size:14px;outline:0}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;transition:.18s}
+.chip:hover{color:var(--ink);transform:translateY(-1px)}.chip.on{background:var(--acc);color:#16210a;border-color:var(--acc)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sp{flex:1}
+input[type=range]{accent-color:var(--acc);width:100%}
+.tgl{position:relative;width:46px;height:26px;flex:none}.tgl input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.tgl i{position:absolute;inset:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 16%,transparent);transition:.25s}
+.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.tgl input:checked+i{background:linear-gradient(90deg,#84cc16,var(--acc))}.tgl input:checked+i::after{transform:translateX(20px)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);z-index:200;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:13px 20px;border-radius:999px;font-weight:750;font-size:14px;box-shadow:var(--shadow);transition:transform .4s cubic-bezier(.2,.9,.25,1);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.25,1)}
+.reveal.in{opacity:1;transform:none}
+.scene{perspective:1200px;min-height:400px;position:relative}
+.stage{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.orb{position:absolute;left:50%;top:50%;width:272px;height:272px;margin:-136px 0 0 -136px;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(247,254,231,.95),rgba(190,242,100,.8) 30%,rgba(101,163,13,.75) 58%,rgba(20,32,8,.97) 90%);box-shadow:0 50px 110px rgba(132,204,22,.45),inset -38px -46px 84px rgba(4,20,2,.8),inset 20px 24px 54px rgba(255,255,255,.35);overflow:hidden}
+.orb::before{content:"";position:absolute;inset:-16%;background:conic-gradient(from 15deg,transparent 0 12%,rgba(255,255,255,.5) 17%,transparent 25%,transparent 42%,rgba(255,255,255,.35) 48%,transparent 56%,transparent 74%,rgba(167,139,250,.55) 82%,transparent 90%);animation:spin 26s linear infinite}
+.orb::after{content:"";position:absolute;inset:12%;border-radius:50%;border:2px dashed rgba(255,255,255,.45);animation:spinR 34s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}
+.ring3d{position:absolute;left:50%;top:50%;width:392px;height:392px;margin:-196px 0 0 -196px;border-radius:50%;border:2px solid color-mix(in srgb,var(--acc) 55%,transparent);transform:rotateX(72deg) translateZ(-30px);box-shadow:0 0 40px rgba(190,242,100,.25)}
+.ring3d.b{width:452px;height:452px;margin:-226px 0 0 -226px;border-color:color-mix(in srgb,var(--acc2) 50%,transparent);transform:rotateX(66deg) rotateZ(18deg) translateZ(-70px)}
+.fcard{position:absolute;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px 16px;box-shadow:var(--shadow);backdrop-filter:blur(10px);animation:floaty 5.5s ease-in-out infinite}
+.fcard b{font-size:21px;display:block;letter-spacing:-.5px}.fcard span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.09em;font-weight:750}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-11px}}
+.orb-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateZ(90px);text-align:center;color:#16210a;z-index:3}
+.orb-core b{font-size:56px;letter-spacing:-2px;display:block;line-height:1}.orb-core span{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.phone{width:292px;margin:auto;border-radius:44px;border:3px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--bg2);box-shadow:var(--shadow),inset 0 0 0 6px rgba(0,0,0,.25);overflow:hidden;transform-style:preserve-3d;transition:transform .3s ease-out}
+.phone .notch{width:104px;height:24px;background:#000;border-radius:0 0 16px 16px;margin:auto}
+.phone-body{padding:16px 16px 10px;min-height:480px}
+.phone-tabs{display:flex;border-top:1px solid var(--line2);background:var(--panel)}
+.phone-tabs button{flex:1;border:0;background:transparent;color:var(--mut);font-size:10.5px;font-weight:800;padding:10px 2px 13px}
+.phone-tabs button.on{color:var(--acc)}
+.ptab{display:none}.ptab.on{display:block;animation:scrIn .4s}
+.pitch{background:linear-gradient(180deg,#14532d,#166534 55%,#14532d);border-radius:16px;position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(190,242,100,.4)}
+.pitch::before{content:"";position:absolute;inset:6%;border:2px solid rgba(255,255,255,.55);border-radius:6px}
+.pitch::after{content:"";position:absolute;left:50%;top:6%;bottom:6%;width:2px;background:rgba(255,255,255,.55)}
+.pdot{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;color:#16210a;background:var(--acc);border:2px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.45);transition:left .7s cubic-bezier(.2,.9,.25,1),top .7s cubic-bezier(.2,.9,.25,1);cursor:pointer;z-index:2}
+.pdot.opp{background:var(--acc2);color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.cal-day{border:1px solid var(--line2);border-radius:14px;padding:11px;min-height:118px;background:var(--panel)}
+.cal-day.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.cal-day b{font-size:13px}.cal-ev{font-size:11px;font-weight:700;border-radius:8px;padding:5px 7px;margin-top:7px;background:color-mix(in srgb,var(--acc) 16%,transparent);border-left:3px solid var(--acc);line-height:1.35}
+.cal-ev.v{background:color-mix(in srgb,var(--acc2) 16%,transparent);border-color:var(--acc2)}
+.msg{display:flex;gap:10px;margin-bottom:13px}.msg .bub{background:var(--panel2);border:1px solid var(--line2);border-radius:16px 16px 16px 5px;padding:10px 14px;font-size:13.5px;line-height:1.5;max-width:78%}
+.msg.me{flex-direction:row-reverse}.msg.me .bub{background:linear-gradient(135deg,var(--acc),#84cc16);color:#16210a;border:0;border-radius:16px 16px 5px 16px;font-weight:600}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line2);font-size:13.5px}.kv:last-child{border:0}.kv span{color:var(--mut)}
+@media(max-width:1020px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.cal{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:820px){
+ .shell{grid-template-columns:1fr}
+ aside.rail{position:fixed;left:0;right:0;top:auto;bottom:0;height:auto;display:flex;align-items:center;overflow-x:auto;padding:8px 10px;border-right:0;border-top:1px solid var(--line2)}
+ aside.rail .logo,aside.rail .rail-sub,aside.rail .nav-g,aside.rail .rail-foot{display:none}
+ .nav-b{width:auto;flex:none;padding:9px 12px}.nav-b i{width:auto}.nav-b .pill{display:none}
+ main{padding:0 16px 110px}.g2,.g3,.g4{grid-template-columns:1fr}.cal{grid-template-columns:repeat(2,1fr)}
+ .scene{min-height:360px}.orb{width:220px;height:220px;margin:-110px 0 0 -110px}.ring3d{width:310px;height:310px;margin:-155px 0 0 -155px}.ring3d.b{display:none}
+ .search{min-width:0;flex:1}table{font-size:12.5px}.hideM{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head>
+<body>
+<div class="aurora"></div><div class="grain"></div>
+<div class="shell">
+<aside class="rail" id="rail">
+ <div class="logo"><span class="logo-mark">K</span>Kine<em>tra</em></div>
+ <div class="rail-sub">Sports Coaching OS</div>
+ <div class="nav-g">Command</div>
+ <button class="nav-b on" data-go="today"><i>◉</i>Today<span class="pill">Live</span></button>
+ <button class="nav-b" data-go="athletes"><i>♟</i>Athletes</button>
+ <button class="nav-b" data-go="profile"><i>◎</i>Athlete Profile</button>
+ <button class="nav-b" data-go="calendar"><i>▦</i>Calendar</button>
+ <div class="nav-g">Train</div>
+ <button class="nav-b" data-go="plans"><i>≣</i>Training Plans</button>
+ <button class="nav-b" data-go="builder"><i>✚</i>Workout Builder</button>
+ <button class="nav-b" data-go="live"><i>♥</i>Live Session<span class="pill r">REC</span></button>
+ <button class="nav-b" data-go="tactics"><i>⬡</i>Tactics Board</button>
+ <button class="nav-b" data-go="video"><i>▶</i>Video Analysis</button>
+ <div class="nav-g">Perform</div>
+ <button class="nav-b" data-go="analytics"><i>↗</i>Analytics</button>
+ <button class="nav-b" data-go="recovery"><i>☾</i>Load &amp; Recovery</button>
+ <button class="nav-b" data-go="nutrition"><i>❋</i>Nutrition</button>
+ <button class="nav-b" data-go="matches"><i>⚑</i>Matches</button>
+ <button class="nav-b" data-go="board"><i>★</i>Leaderboard</button>
+ <div class="nav-g">Club</div>
+ <button class="nav-b" data-go="messages"><i>✉</i>Messages<span class="pill v">3</span></button>
+ <button class="nav-b" data-go="members"><i>⬢</i>Memberships</button>
+ <button class="nav-b" data-go="reports"><i>⇩</i>Reports</button>
+ <button class="nav-b" data-go="settings"><i>⚙</i>Settings</button>
+ <button class="nav-b" data-go="auth"><i>⬔</i>Auth</button>
+ <button class="nav-b" data-go="mobile"><i>▯</i>Mobile App</button>
+ <div class="rail-foot"><b>Get this kit</b><p>20 working screens, 3D animation, dashboard + app + website in one. Agency licence includes source code.</p><a class="btn sm" href="/">Get this kit · <s>$87</s> $70</a></div>
+</aside>
+<main>
+<header class="cmd">
+ <div><div class="crumb">KINETRA · NORTHSIDE ACADEMY · U18 SQUAD</div><h2 id="cmdTitle">Today</h2></div>
+ <label class="search">⌕<input id="globalSearch" placeholder="Search athletes, sessions… (Enter)"></label>
+ <button class="btn ghost sm" id="themeBtn">☀ Light</button>
+ <a class="btn sm" href="/">Get this kit · <s>$87</s> $70</a>
+</header>
+
+<section class="screen on" id="scr-today">
+ <div class="scr-head"><div><h1>Train <span class="grad">smarter.</span><br>Win the week.</h1></div><p>Saturday match-day minus two. Squad readiness is peaking, two athletes need load management, and the pressing block starts at 16:30.</p><span class="sp"></span><button class="btn" data-go="live">▶ Start live session</button></div>
+ <div class="grid g2">
+  <div class="card scene tilt" id="heroScene"><div class="stage" id="heroStage">
+   <div class="ring3d"></div><div class="ring3d b"></div><div class="orb"></div>
+   <div class="orb-core"><b id="readyBig">87</b><span>Squad readiness</span></div>
+   <div class="fcard" style="left:2%;top:6%;transform:translateZ(80px)"><span>Avg HRV</span><b>68 ms</b><span style="color:var(--acc)">▲ 6% vs baseline</span></div>
+   <div class="fcard" style="right:2%;top:12%;transform:translateZ(110px);animation-delay:.7s"><span>Training load</span><b>1,240 AU</b><span>ACWR 1.08 · sweet spot</span></div>
+   <div class="fcard" style="left:4%;bottom:7%;transform:translateZ(60px);animation-delay:1.3s"><span>Sleep score</span><b>82 / 100</b><span>7h 41m average</span></div>
+   <div class="fcard" style="right:4%;bottom:5%;transform:translateZ(95px);animation-delay:1.9s"><span>Next session</span><b>16:30</b><span>Pressing block · Pitch B</span></div>
+  </div></div>
+  <div class="grid" style="align-content:start">
+   <div class="grid g2">
+    <div class="card stat tilt"><span>Athletes available</span><b><span data-count="21">0</span>/24</b><div class="bar"><i style="width:88%"></i></div><p class="sub" style="margin-top:8px">2 load-managed · 1 rehab</p></div>
+    <div class="card stat tilt"><span>Week load target</span><b><span data-count="74">0</span>%</b><div class="bar"><i style="width:74%"></i></div><p class="sub" style="margin-top:8px">Taper starts Thursday</p></div>
+    <div class="card stat tilt"><span>Sprint distance</span><b><span data-count="318">0</span> m</b><p class="sub">Per athlete · last session<br><span style="color:var(--acc);font-weight:800">▲ 12% week on week</span></p></div>
+    <div class="card stat tilt"><span>Injury risk flags</span><b style="color:var(--warn)">2</b><p class="sub">Hamstring load spike (Rafi)<br>Ankle stiffness (Milo)</p></div>
+   </div>
+   <div class="card"><div class="row"><h3>Today's schedule</h3><span class="sp"></span><button class="btn ghost sm" data-go="calendar">Full calendar</button></div>
+    <div class="kv"><span>09:00 · Gym — lower-body strength</span><span class="pill">Done</span></div>
+    <div class="kv"><span>11:30 · Video — opponent build-up</span><span class="pill v">Room 2</span></div>
+    <div class="kv"><span>16:30 · Pitch B — pressing &amp; transitions</span><span class="pill w">Next</span></div>
+    <div class="kv"><span>19:00 · Recovery — pool &amp; mobility</span><span class="pill">Optional</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card reveal"><h3>⚠ Load watch</h3><p class="sub">Rafi's high-speed running jumped 38% in 7 days. Cap sprint metres at 180 today and re-test Friday.</p><div style="margin-top:12px"><button class="btn ghost sm" data-go="recovery">Open recovery</button></div></div>
+  <div class="card reveal"><h3>★ Form player</h3><p class="sub">Sana has hit 96% session compliance with a readiness streak of 9 days. Personal best 30 m: 4.31 s.</p><div style="margin-top:12px"><button class="btn ghost sm" data-go="profile">View profile</button></div></div>
+  <div class="card reveal"><h3>⚑ Match focus</h3><p class="sub">Rovers press in a 4-4-2 mid-block. Our 4-3-3 with inverted full-back created 6 overloads in the last meeting.</p><div style="margin-top:12px"><button class="btn ghost sm" data-go="tactics">Open tactics</button></div></div>
+ </div>
+</section>
+
+<section class="screen" id="scr-athletes">
+ <div class="scr-head"><div><h1>Athlete <span class="grad">roster</span></h1></div><p>Search, filter by status and sort the squad. Click any athlete to open their profile.</p></div>
+ <div class="card">
+  <div class="row" style="margin-bottom:14px">
+   <label class="search" style="margin:0">⌕<input id="rosterSearch" placeholder="Search name or position…"></label>
+   <div class="chips" id="rosterChips"><button class="chip on" data-f="All">All</button><button class="chip" data-f="Available">Available</button><button class="chip" data-f="Load managed">Load managed</button><button class="chip" data-f="Rehab">Rehab</button></div>
+   <span class="sp"></span>
+   <label class="field">Sort<select id="rosterSort"><option value="ready">Readiness</option><option value="load">Weekly load</option><option value="name">Name</option></select></label>
+  </div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Athlete</th><th class="hideM">Position</th><th>Readiness</th><th class="hideM">Load (AU)</th><th class="hideM">HRV</th><th>Status</th></tr></thead><tbody id="rosterBody"></tbody></table></div>
+  <p class="sub" id="rosterCount" style="margin-top:12px"></p>
+ </div>
+</section>
+
+<section class="screen" id="scr-profile">
+ <div class="scr-head"><div><h1 id="profName">Sana <span class="grad">Karim</span></h1></div><p id="profMeta">Right winger · #11 · 17 yrs · 168 cm · 61 kg</p><span class="sp"></span><span class="pill" id="profStatus">Available</span></div>
+ <div class="grid g4">
+  <div class="card stat tilt"><span>Readiness</span><b id="profReady">94</b><div class="bar"><i id="profReadyBar" style="width:94%"></i></div></div>
+  <div class="card stat tilt"><span>30 m sprint</span><b id="profSprint">4.31s</b><p class="sub">Personal best · ▲ 0.08s</p></div>
+  <div class="card stat tilt"><span>VO₂ max</span><b id="profVo2">52.4</b><p class="sub">ml/kg/min · elite U18</p></div>
+  <div class="card stat tilt"><span>Compliance</span><b id="profComp">96%</b><p class="sub">Sessions completed</p></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>Readiness — last 14 days</h3><p class="sub">Hover the curve for daily values.</p><div id="profChart" style="margin-top:10px"></div><p class="sub" id="profChartRead">—</p></div>
+  <div class="card"><h3>Coach notes</h3>
+   <div id="noteList"></div>
+   <div class="row" style="margin-top:12px"><input id="noteInput" placeholder="Add a note…" style="flex:1;border:1px solid var(--line2);background:var(--panel2);border-radius:12px;padding:10px 12px"><button class="btn sm" id="noteAdd">Add note</button></div>
+  </div>
+ </div>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card"><h3>Strength markers</h3><div class="kv"><span>Trap-bar deadlift</span><b>112 kg</b></div><div class="kv"><span>Countermovement jump</span><b>38.2 cm</b></div><div class="kv"><span>Nordic hamstring</span><b>342 N</b></div><div class="kv"><span>Single-leg balance</span><b>58 s</b></div></div>
+  <div class="card"><h3>Development goals</h3><p class="sub">1 · Weak-foot crossing accuracy 62% → 75%</p><div class="bar"><i style="width:62%"></i></div><p class="sub" style="margin-top:12px">2 · Repeated sprint ability, 6 × 30 m</p><div class="bar"><i style="width:78%"></i></div><p class="sub" style="margin-top:12px">3 · Scanning before receiving</p><div class="bar"><i style="width:45%"></i></div></div>
+  <div class="card"><h3>Wellness today</h3><div class="kv"><span>Sleep</span><b>8h 05m · 91</b></div><div class="kv"><span>Soreness</span><b>2 / 10</b></div><div class="kv"><span>Mood</span><b>9 / 10</b></div><div class="kv"><span>Resting HR</span><b>48 bpm</b></div></div>
+ </div>
+</section>
+
+<section class="screen" id="scr-calendar">
+ <div class="scr-head"><div><h1>Week <span class="grad">calendar</span></h1></div><p>Microcycle 14 — build, sharpen, taper, compete. Add a session and it lands on the board instantly.</p></div>
+ <div class="cal" id="calGrid"></div>
+ <div class="card" style="margin-top:16px"><h3>Add session</h3>
+  <div class="grid g4" style="margin-top:12px">
+   <label class="field">Title<input id="calTitle" placeholder="e.g. Set-piece rehearsal"></label>
+   <label class="field">Day<select id="calDay"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+   <label class="field">Time<input id="calTime" type="time" value="17:00"></label>
+   <div class="field"><span>&nbsp;</span><button class="btn" id="calAdd">＋ Add to week</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="scr-plans">
+ <div class="scr-head"><div><h1>Training <span class="grad">plans</span></h1></div><p>Periodised blocks for the whole squad. Assign a plan and every athlete's week updates.</p></div>
+ <div class="grid g3" id="planGrid"></div>
+</section>
+
+<section class="screen" id="scr-builder">
+ <div class="scr-head"><div><h1>Workout <span class="grad">builder</span></h1></div><p>Tap drills to build today's session. Duration, load and intensity mix calculate live.</p></div>
+ <div class="grid g2">
+  <div class="card"><h3>Drill library</h3><p class="sub">Click to add · click again in the session list to remove.</p><div id="drillList" style="margin-top:12px"></div></div>
+  <div class="grid" style="align-content:start">
+   <div class="card"><h3>Today's session</h3><div id="sessionList" style="margin-top:8px"></div>
+    <div class="grid g3" style="margin-top:14px">
+     <div class="stat"><span>Duration</span><b id="bDur">0m</b></div>
+     <div class="stat"><span>Est. load</span><b id="bLoad">0</b></div>
+     <div class="stat"><span>Drills</span><b id="bCount">0</b></div>
+    </div>
+    <p class="sub" style="margin-top:10px">Intensity mix</p><div class="bar"><i id="bMix" style="width:0%"></i></div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="bSave">Save session</button><button class="btn ghost" id="bClear">Clear</button></div>
+   </div>
+   <div class="card"><h3>Coach tip</h3><p class="sub">Match-day minus two: keep total load under 450 AU, finish with speed work while athletes are fresh, and protect the taper.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="scr-live">
+ <div class="scr-head"><div><h1>Live <span class="grad">session</span></h1></div><p>Pressing &amp; transitions · Pitch B · GPS + heart-rate streaming for 21 athletes.</p><span class="sp"></span><span class="pill r" id="livePill">● READY</span></div>
+ <div class="grid g4">
+  <div class="card stat tilt"><span>Session clock</span><b id="liveClock">00:00</b><div class="row" style="margin-top:10px"><button class="btn sm" id="liveToggle">▶ Start</button><button class="btn ghost sm" id="liveReset">Reset</button></div></div>
+  <div class="card stat tilt"><span>Squad avg HR</span><b><span id="liveHr">96</span> bpm</b><div class="bar"><i id="liveHrBar" style="width:48%"></i></div><p class="sub" style="margin-top:8px" id="liveZone">Zone 2 · aerobic base</p></div>
+  <div class="card stat tilt"><span>Distance / athlete</span><b><span id="liveDist">0</span> m</b><p class="sub">High-speed: <b id="liveHsr">0 m</b></p></div>
+  <div class="card stat tilt"><span>Session RPE load</span><b id="liveLoad">0 AU</b><p class="sub">Target ceiling 450 AU</p><div class="bar"><i id="liveLoadBar" style="width:0%"></i></div></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>Heart-rate trace</h3><p class="sub">Live squad average, updating every second while running.</p><div id="hrChart" style="margin-top:10px"></div></div>
+  <div class="card"><h3>Block checklist</h3><div id="blockList"></div>
+   <p class="sub" style="margin-top:10px" id="blockProg">0 of 5 blocks complete</p><div class="bar"><i id="blockBar" style="width:0%"></i></div></div>
+ </div>
+</section>
+
+<section class="screen" id="scr-tactics">
+ <div class="scr-head"><div><h1>Tactics <span class="grad">board</span></h1></div><p>Switch formation and watch the shape morph in 3D space. Click a player to spotlight their role.</p></div>
+ <div class="row" style="margin-bottom:14px"><div class="chips" id="formChips">
+  <button class="chip on" data-form="433">4-3-3</button><button class="chip" data-form="4231">4-2-3-1</button><button class="chip" data-form="352">3-5-2</button><button class="chip" data-form="442">4-4-2</button></div>
+  <span class="sp"></span><span class="pill v" id="formNote">High press · inverted RB</span></div>
+ <div class="grid g2">
+  <div class="card tilt"><div class="pitch" id="pitch"></div><p class="sub" style="margin-top:12px">Volt = Northside · Violet = Rovers mid-block. Shape animates between formations.</p></div>
+  <div class="grid" style="align-content:start">
+   <div class="card"><h3 id="spotTitle">Spotlight — Sana Karim (#11)</h3><p class="sub" id="spotBody">Stay wide to pin the full-back, then attack the half-space when the RB inverts. Trigger: loose touch from their #6.</p>
+    <div class="kv"><span>Pressing trigger</span><b>Back-pass to GK</b></div><div class="kv"><span>Rest defence</span><b>2 + 1</b></div><div class="kv"><span>Set-piece taker</span><b>Dana · inswinger</b></div></div>
+   <div class="card"><h3>Opponent tendencies</h3>
+    <p class="sub">Builds through left CB</p><div class="bar"><i style="width:71%"></i></div>
+    <p class="sub" style="margin-top:12px">Long diagonal to RW</p><div class="bar"><i style="width:54%"></i></div>
+    <p class="sub" style="margin-top:12px">Vulnerable: cutbacks</p><div class="bar"><i style="width:83%"></i></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="scr-video">
+ <div class="scr-head"><div><h1>Video <span class="grad">analysis</span></h1></div><p>Tagged moments from Saturday's 2–1 win. Scrub the timeline or jump to a tag.</p></div>
+ <div class="grid g2">
+  <div class="card">
+   <div style="aspect-ratio:16/9;border-radius:14px;background:radial-gradient(600px 300px at 30% 20%,rgba(190,242,100,.35),transparent),linear-gradient(150deg,#14532d,#0c1016 70%);display:grid;place-items:center;position:relative;overflow:hidden">
+    <button class="btn" id="vidPlay" style="font-size:17px;padding:16px 30px;border-radius:999px">▶ Play</button>
+    <span class="pill" style="position:absolute;left:14px;bottom:14px" id="vidTime">00:00 / 08:40</span>
+    <span class="pill v" style="position:absolute;right:14px;top:14px" id="vidTag">Full match</span>
+   </div>
+   <input type="range" id="vidScrub" min="0" max="520" value="0" style="margin-top:16px">
+   <div class="row" style="margin-top:12px"><input id="tagInput" placeholder="Tag this moment…" style="flex:1;border:1px solid var(--line2);background:var(--panel2);border-radius:12px;padding:10px 12px"><button class="btn sm" id="tagAdd">＋ Add tag</button></div>
+  </div>
+  <div class="card"><h3>Tagged moments</h3><div id="tagList" style="margin-top:8px"></div></div>
+ </div>
+</section>
+
+<section class="screen" id="scr-analytics">
+ <div class="scr-head"><div><h1>Performance <span class="grad">analytics</span></h1></div><p>Eight-week trends across the squad. Switch metric to re-draw the chart.</p></div>
+ <div class="chips" id="metricChips" style="margin-bottom:14px">
+  <button class="chip on" data-m="load">Training load</button><button class="chip" data-m="hsr">High-speed running</button><button class="chip" data-m="ready">Readiness</button><button class="chip" data-m="sprint">Sprint count</button></div>
+ <div class="card"><div class="row"><h3 id="metricTitle">Training load (AU / week)</h3><span class="sp"></span><span class="pill" id="metricDelta">▲ 9% vs previous block</span></div>
+  <div id="metricChart" style="margin-top:12px"></div><p class="sub" id="metricRead">Hover bars for weekly values.</p></div>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card stat tilt"><span>Availability</span><b>92%</b><p class="sub">Best in the academy this term</p></div>
+  <div class="card stat tilt"><span>Soft-tissue injuries</span><b>1</b><p class="sub">Down from 4 last block</p></div>
+  <div class="card stat tilt"><span>Avg session RPE</span><b>6.4</b><p class="sub">Target band 6.0 – 7.0</p></div>
+ </div>
+</section>
+
+<section class="screen" id="scr-recovery">
+ <div class="scr-head"><div><h1>Load &amp; <span class="grad">recovery</span></h1></div><p>Drag the wellness sliders — readiness and today's recommendation recalculate instantly, and sync to the mobile app.</p></div>
+ <div class="grid g2">
+  <div class="card"><h3>Morning wellness check-in</h3>
+   <div style="display:grid;gap:16px;margin-top:14px">
+    <label class="field">Sleep quality <b id="vSleep">8</b>/10<input type="range" id="rSleep" min="1" max="10" value="8"></label>
+    <label class="field">Muscle soreness <b id="vSore">3</b>/10<input type="range" id="rSore" min="1" max="10" value="3"></label>
+    <label class="field">Fatigue <b id="vFat">4</b>/10<input type="range" id="rFat" min="1" max="10" value="4"></label>
+    <label class="field">Mood <b id="vMood">8</b>/10<input type="range" id="rMood" min="1" max="10" value="8"></label>
+    <label class="field">HRV vs baseline <b id="vHrv">+4</b>%<input type="range" id="rHrv" min="-20" max="20" value="4"></label>
+   </div></div>
+  <div class="grid" style="align-content:start">
+   <div class="card stat tilt"><span>Readiness score</span><b id="recScore">84</b><div class="bar"><i id="recBar" style="width:84%"></i></div>
+    <p class="sub" style="margin-top:10px" id="recAdvice">Green light — full session, cap sprint metres at 220.</p></div>
+   <div class="card"><h3>Acute : chronic workload</h3>
+    <div class="kv"><span>Acute (7-day)</span><b>1,240 AU</b></div><div class="kv"><span>Chronic (28-day)</span><b>1,148 AU</b></div>
+    <div class="kv"><span>Ratio</span><b style="color:var(--acc)">1.08 · sweet spot</b></div>
+    <p class="sub" style="margin-top:10px">Ratios above 1.5 double soft-tissue injury risk. Kinetra flags athletes before they cross the line.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="scr-nutrition">
+ <div class="scr-head"><div><h1>Fuel <span class="grad">planner</span></h1></div><p>Match-week fuelling calculator. Set body mass and day type — macros and hydration update live.</p></div>
+ <div class="grid g2">
+  <div class="card"><h3>Athlete inputs</h3>
+   <div style="display:grid;gap:16px;margin-top:14px">
+    <label class="field">Body mass <b><span id="vMass">68</span> kg</b><input type="range" id="rMass" min="45" max="100" value="68"></label>
+    <label class="field">Day type<select id="selDay"><option value="match">Match day</option><option value="hard" selected>Hard training</option><option value="light">Light / recovery</option><option value="rest">Rest day</option></select></label>
+    <label class="field">Goal<select id="selGoal"><option value="maintain">Maintain</option><option value="gain">Gain muscle</option><option value="lean">Get leaner</option></select></label>
+   </div></div>
+  <div class="grid" style="align-content:start">
+   <div class="grid g2">
+    <div class="card stat tilt"><span>Energy</span><b><span id="nKcal">3,060</span></b><p class="sub">kcal / day</p></div>
+    <div class="card stat tilt"><span>Hydration</span><b><span id="nWater">3.4</span> L</b><p class="sub">+ 750 ml in session</p></div>
+    <div class="card stat tilt"><span>Carbohydrate</span><b><span id="nCarb">408</span> g</b><p class="sub" id="nCarbSub">6.0 g/kg</p></div>
+    <div class="card stat tilt"><span>Protein</span><b><span id="nPro">136</span> g</b><p class="sub">2.0 g/kg · 4 feedings</p></div>
+   </div>
+   <div class="card"><h3>Pre-session meal (T-3h)</h3><p class="sub">Rice bowl, grilled chicken, banana, 500 ml electrolyte drink. Low fibre, familiar foods only — nothing new on match day.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="scr-matches">
+ <div class="scr-head"><div><h1>Fixtures &amp; <span class="grad">matches</span></h1></div><p>Confirm availability with one tap — the coaching staff see the count update in real time.</p></div>
+ <div class="grid g3" id="matchGrid"></div>
+</section>
+
+<section class="screen" id="scr-board">
+ <div class="scr-head"><div><h1>Squad <span class="grad">leaderboard</span></h1></div><p>Healthy competition, honest numbers. Re-sort by what matters this week.</p></div>
+ <div class="chips" id="boardChips" style="margin-bottom:14px">
+  <button class="chip on" data-b="points">Training points</button><button class="chip" data-b="sprint">Top speed</button><button class="chip" data-b="streak">Readiness streak</button></div>
+ <div class="card"><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Athlete</th><th id="boardHead">Training points</th><th class="hideM">Trend</th></tr></thead><tbody id="boardBody"></tbody></table></div></div>
+</section>
+
+<section class="screen" id="scr-messages">
+ <div class="scr-head"><div><h1>Team <span class="grad">messages</span></h1></div><p>Coach-to-squad channel. Send a message and watch the thread respond.</p></div>
+ <div class="grid g2">
+  <div class="card"><div id="msgList"></div>
+   <div class="row" style="margin-top:8px"><input id="msgInput" placeholder="Message the squad…" style="flex:1;border:1px solid var(--line2);background:var(--panel2);border-radius:999px;padding:11px 16px"><button class="btn sm" id="msgSend">Send ➤</button></div></div>
+  <div class="grid" style="align-content:start">
+   <div class="card"><h3>Channels</h3><div class="kv"><span># whole-squad</span><span class="pill">24</span></div><div class="kv"><span># defenders</span><span class="pill v">8</span></div><div class="kv"><span># medical</span><span class="pill w">3 unread</span></div><div class="kv"><span># parents</span><span class="pill">31</span></div></div>
+   <div class="card"><h3>Safeguarding</h3><p class="sub">All youth messaging is logged, two-adult visible and exportable for academy audits.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="scr-members">
+ <div class="scr-head"><div><h1>Memberships &amp; <span class="grad">billing</span></h1></div><p>Academy plans with honest pricing. Toggle monthly / season and watch totals change.</p></div>
+ <div class="row" style="margin-bottom:14px"><div class="chips" id="billChips"><button class="chip on" data-bill="mo">Monthly</button><button class="chip" data-bill="season">Season (−20%)</button></div>
+ <span class="sp"></span><span class="pill" id="billNote">134 active members</span></div>
+ <div class="grid g3" id="memberGrid"></div>
+ <div class="card" style="margin-top:16px"><h3>Recent payments</h3>
+  <div class="kv"><span>Karim family · Academy Pro</span><b>$49 · paid</b></div>
+  <div class="kv"><span>Osei family · Academy Pro</span><b>$49 · paid</b></div>
+  <div class="kv"><span>Novak family · Development</span><b>$29 · due Fri</b></div>
+  <div class="kv"><span>Silva family · Elite 1-to-1</span><b>$119 · paid</b></div></div>
+</section>
+
+<section class="screen" id="scr-reports">
+ <div class="scr-head"><div><h1>Reports &amp; <span class="grad">export</span></h1></div><p>Build a squad report and download a real CSV of the roster — generated in your browser.</p></div>
+ <div class="grid g2">
+  <div class="card"><h3>Report builder</h3>
+   <div style="display:grid;gap:14px;margin-top:12px">
+    <label class="field">Report type<select id="repType"><option>Weekly load summary</option><option>Readiness &amp; wellness</option><option>Match performance</option><option>Injury &amp; availability</option></select></label>
+    <label class="field">Range<select id="repRange"><option>Last 7 days</option><option>Last 28 days</option><option>Season to date</option></select></label>
+    <label class="field">Audience<select id="repAud"><option>Coaching staff</option><option>Parents (summary)</option><option>Academy director</option></select></label>
+   </div>
+   <div class="row" style="margin-top:16px"><button class="btn" id="repPreview">Preview</button><button class="btn ghost" id="repCsv">⇩ Download roster CSV</button></div></div>
+  <div class="card"><h3>Preview</h3><div id="repOut"><p class="sub">Choose options and press Preview — a live summary appears here.</p></div></div>
+ </div>
+</section>
+
+<section class="screen" id="scr-settings">
+ <div class="scr-head"><div><h1>Club <span class="grad">settings</span></h1></div><p>Theme, accent colour and notifications — applied across the whole kit instantly.</p></div>
+ <div class="grid g2">
+  <div class="card"><h3>Appearance</h3>
+   <div class="kv"><span>Light theme</span><label class="tgl"><input type="checkbox" id="setLight"><i></i></label></div>
+   <p class="sub" style="margin:14px 0 8px">Accent colour</p>
+   <div class="chips" id="accentChips"><button class="chip on" data-acc="">Volt</button><button class="chip" data-acc="violet">Violet</button><button class="chip" data-acc="sky">Sky</button><button class="chip" data-acc="amber">Amber</button></div>
+   <p class="sub" style="margin-top:14px">Units</p>
+   <div class="chips" id="unitChips" style="margin-top:8px"><button class="chip on" data-u="metric">Metric (km, kg)</button><button class="chip" data-u="imperial">Imperial (mi, lb)</button></div>
+   <p class="sub" id="unitNote" style="margin-top:10px">Squad top speed today: 31.8 km/h</p></div>
+  <div class="card"><h3>Notifications</h3>
+   <div class="kv"><span>Readiness red flags</span><label class="tgl"><input type="checkbox" checked data-note="Readiness alerts"><i></i></label></div>
+   <div class="kv"><span>Session reminders</span><label class="tgl"><input type="checkbox" checked data-note="Session reminders"><i></i></label></div>
+   <div class="kv"><span>Parent weekly digest</span><label class="tgl"><input type="checkbox" data-note="Parent digest"><i></i></label></div>
+   <div class="kv"><span>Payment receipts</span><label class="tgl"><input type="checkbox" checked data-note="Payment receipts"><i></i></label></div>
+   <div class="kv"><span>Match-day lineup alerts</span><label class="tgl"><input type="checkbox" checked data-note="Lineup alerts"><i></i></label></div></div>
+ </div>
+</section>
+
+<section class="screen" id="scr-auth">
+ <div class="scr-head"><div><h1>Welcome <span class="grad">back, Coach</span></h1></div><p>Sign-in and create-account flows with a live password strength meter.</p></div>
+ <div class="grid g2">
+  <div class="card tilt">
+   <div class="chips" id="authChips" style="margin-bottom:16px"><button class="chip on" data-a="in">Sign in</button><button class="chip" data-a="up">Create account</button></div>
+   <div style="display:grid;gap:14px">
+    <label class="field" id="authNameWrap" style="display:none">Full name<input id="authName" placeholder="Coach Alex Rahman"></label>
+    <label class="field">Email<input id="authEmail" type="email" placeholder="coach@northside.academy"></label>
+    <label class="field">Password<input id="authPass" type="password" placeholder="••••••••"></label>
+    <div><div class="bar"><i id="passBar" style="width:0%"></i></div><p class="sub" id="passNote" style="margin-top:7px">Password strength: —</p></div>
+    <button class="btn" id="authGo" style="justify-content:center">Sign in</button>
+    <button class="btn ghost" id="authMagic" style="justify-content:center">✉ Email me a magic link</button>
+   </div></div>
+  <div class="grid" style="align-content:start">
+   <div class="card"><h3>Roles &amp; permissions</h3><div class="kv"><span>Head coach</span><span class="pill">Full access</span></div><div class="kv"><span>Physio</span><span class="pill v">Medical + load</span></div><div class="kv"><span>Athlete</span><span class="pill">Own data</span></div><div class="kv"><span>Parent</span><span class="pill w">Summary only</span></div></div>
+   <div class="card"><h3>Security</h3><p class="sub">Two-factor authentication, session audit log and GDPR-ready data export for every academy.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="scr-mobile">
+ <div class="scr-head"><div><h1>Athlete <span class="grad">mobile app</span></h1></div><p>The phone in every athlete's pocket — synced with the dashboard, including the readiness score you set in Recovery.</p></div>
+ <div class="grid g2">
+  <div class="phone tilt" id="phone">
+   <div class="notch"></div>
+   <div class="phone-body">
+    <div class="ptab on" id="pt-home">
+     <p class="sub" style="color:var(--mut);font-size:12px">Good afternoon,</p><h3 style="font-size:21px;letter-spacing:-.5px">Sana Karim 👋</h3>
+     <div class="card" style="margin-top:14px;text-align:center"><span class="pill">Readiness</span><b style="font-size:52px;display:block;letter-spacing:-2px" id="phoneReady">84</b><p class="sub" id="phoneAdvice">Full session today · cap sprints 220 m</p></div>
+     <div class="card" style="margin-top:12px"><h3>Today 16:30</h3><p class="sub">Pressing &amp; transitions · Pitch B<br>Bring GPS vest + boots for firm ground.</p></div>
+     <div class="grid g2" style="margin-top:12px"><div class="card stat"><span>Sleep</span><b style="font-size:22px">8h 05m</b></div><div class="card stat"><span>Streak</span><b style="font-size:22px">9 days</b></div></div>
+    </div>
+    <div class="ptab" id="pt-train">
+     <h3 style="font-size:20px">This week</h3>
+     <div class="kv"><span>Mon · Strength</span><span class="pill">Done</span></div>
+     <div class="kv"><span>Tue · Speed + small-sided</span><span class="pill">Done</span></div>
+     <div class="kv"><span>Thu · Pressing block</span><span class="pill w">Today</span></div>
+     <div class="kv"><span>Fri · Taper + set pieces</span><span class="pill v">Planned</span></div>
+     <div class="kv"><span>Sat · vs Rovers (A)</span><span class="pill r">Match</span></div>
+     <button class="btn" id="phoneCheckin" style="width:100%;justify-content:center;margin-top:16px">✓ Check in for today</button>
+    </div>
+    <div class="ptab" id="pt-stats">
+     <h3 style="font-size:20px">My numbers</h3>
+     <div class="kv"><span>Top speed</span><b>31.8 km/h</b></div>
+     <div class="kv"><span>30 m sprint</span><b>4.31 s · PB</b></div>
+     <div class="kv"><span>Distance / match</span><b>9.6 km</b></div>
+     <div class="kv"><span>Goals + assists</span><b>7 + 5</b></div>
+     <p class="sub" style="margin-top:12px">Training points</p><div class="bar"><i style="width:86%"></i></div>
+     <p class="sub" style="margin-top:8px">1,284 pts · #1 in squad</p>
+    </div>
+    <div class="ptab" id="pt-team">
+     <h3 style="font-size:20px">Team</h3>
+     <div class="kv"><span>⚑ Sat vs Rovers</span><b>21 available</b></div>
+     <div class="kv"><span>★ Player of the week</span><b>Sana K.</b></div>
+     <div class="kv"><span>✉ Coach message</span><b>“Hydrate well”</b></div>
+     <div class="kv"><span>▦ Next video room</span><b>Fri 11:30</b></div>
+    </div>
+   </div>
+   <div class="phone-tabs">
+    <button class="on" data-pt="home">◉<br>Home</button><button data-pt="train">♥<br>Train</button><button data-pt="stats">↗<br>Stats</button><button data-pt="team">♟<br>Team</button>
+   </div>
+  </div>
+  <div class="grid" style="align-content:start">
+   <div class="card reveal"><h3>Synced, not duplicated</h3><p class="sub">Move the wellness sliders in Load &amp; Recovery and this phone's readiness score updates immediately — one source of truth for coach and athlete.</p></div>
+   <div class="card reveal"><h3>Built for young athletes</h3><p class="sub">Big touch targets, plain-language feedback, no public rankings for under-14s, and parent summaries that celebrate effort over outcome.</p></div>
+   <div class="card reveal"><h3>Get Kinetra</h3><p class="sub">20 working screens · 3D animation throughout · dashboard + app + website in one kit. Agency/Business licence includes the full source code (GitHub).</p>
+    <div class="row" style="margin-top:14px"><a class="btn" href="/">Get this kit · <s>$87</s> $70</a><span class="pill">Launch Offer −20%</span></div></div>
+  </div>
+ </div>
+</section>
+
+<footer style="margin-top:44px;border-top:1px solid var(--line2);padding-top:22px" class="row">
+ <div><b>Kine<span style="color:var(--acc)">tra</span></b> <span style="color:var(--mut);font-size:13px">· Sports Coaching OS UI Kit · 20 screens · Original design</span></div>
+ <span class="sp"></span><a class="btn sm" href="/">Get this kit · <s>$87</s> $70</a>
+</footer>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
+const TITLES={today:'Today',athletes:'Athletes',profile:'Athlete Profile',calendar:'Calendar',plans:'Training Plans',builder:'Workout Builder',live:'Live Session',tactics:'Tactics Board',video:'Video Analysis',analytics:'Analytics',recovery:'Load & Recovery',nutrition:'Nutrition',matches:'Matches',board:'Leaderboard',messages:'Messages',members:'Memberships',reports:'Reports',settings:'Settings',auth:'Auth',mobile:'Mobile App'};
+function go(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));$$('.nav-b').forEach(b=>b.classList.toggle('on',b.dataset.go===id));$('#cmdTitle').textContent=TITLES[id]||id;window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(observeReveals)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+/* counters */
+$$('[data-count]').forEach(el=>{const end=+el.dataset.count;let v=0;const step=Math.max(1,Math.round(end/40));const iv=setInterval(()=>{v+=step;if(v>=end){v=end;clearInterval(iv)}el.textContent=v},28)});
+/* 3D hero + tilt + light tracking */
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced){
+ const scene=$('#heroScene'),stage=$('#heroStage');
+ scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.transform=`rotateY(${x*16}deg) rotateX(${-y*13}deg)`});
+ scene.addEventListener('pointerleave',()=>stage.style.transform='');
+ $$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');if(c.id!=='heroScene')c.style.transform=`perspective(900px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg) translateY(-2px)`});c.addEventListener('pointerleave',()=>{if(c.id!=='heroScene')c.style.transform=''})});
+}
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+function observeReveals(){$$('.reveal:not(.in)').forEach(el=>io.observe(el))}observeReveals();
+/* theme */
+function setTheme(light){document.body.classList.toggle('light',light);$('#themeBtn').textContent=light?'☾ Dark':'☀ Light';$('#setLight').checked=light}
+$('#themeBtn').onclick=()=>setTheme(!document.body.classList.contains('light'));
+$('#setLight').onchange=e=>{setTheme(e.target.checked);toast(e.target.checked?'Light theme on':'Dark theme on')};
+$('#accentChips').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;$$('#accentChips .chip').forEach(c=>c.classList.toggle('on',c===b));document.body.dataset.accent=b.dataset.acc;toast('Accent: '+b.textContent)});
+$('#unitChips').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;$$('#unitChips .chip').forEach(c=>c.classList.toggle('on',c===b));$('#unitNote').textContent=b.dataset.u==='metric'?'Squad top speed today: 31.8 km/h':'Squad top speed today: 19.8 mph';toast('Units: '+b.textContent)});
+$$('[data-note]').forEach(t=>t.onchange=()=>toast(t.dataset.note+(t.checked?' on':' off')));
+/* data */
+const HUES=['#bef264','#a78bfa','#7dd3fc','#fcd34d','#f9a8d4','#6ee7b7'];
+const SQUAD=[
+ {n:'Sana Karim',pos:'Right winger',num:11,ready:94,load:1180,hrv:74,st:'Available',sprint:'4.31s',vo2:'52.4',comp:'96%',meta:'Right winger · #11 · 17 yrs · 168 cm · 61 kg',points:1284,top:31.8,streak:9},
+ {n:'Rafi Ahmed',pos:'Centre forward',num:9,ready:71,load:1420,hrv:58,st:'Load managed',sprint:'4.42s',vo2:'49.8',comp:'88%',meta:'Centre forward · #9 · 18 yrs · 181 cm · 74 kg',points:1102,top:32.4,streak:3},
+ {n:'Dana Osei',pos:'Central midfield',num:8,ready:90,load:1245,hrv:69,st:'Available',sprint:'4.58s',vo2:'54.1',comp:'94%',meta:'Central midfield · #8 · 17 yrs · 170 cm · 63 kg',points:1210,top:29.6,streak:7},
+ {n:'Milo Novak',pos:'Centre back',num:4,ready:76,load:980,hrv:61,st:'Load managed',sprint:'4.66s',vo2:'47.9',comp:'85%',meta:'Centre back · #4 · 18 yrs · 188 cm · 79 kg',points:964,top:30.1,streak:2},
+ {n:'Ivy Chen',pos:'Left back',num:3,ready:92,load:1150,hrv:72,st:'Available',sprint:'4.49s',vo2:'51.6',comp:'95%',meta:'Left back · #3 · 16 yrs · 165 cm · 58 kg',points:1178,top:30.9,streak:8},
+ {n:'Tomas Silva',pos:'Goalkeeper',num:1,ready:88,load:760,hrv:66,st:'Available',sprint:'4.91s',vo2:'44.2',comp:'97%',meta:'Goalkeeper · #1 · 18 yrs · 190 cm · 82 kg',points:1031,top:27.4,streak:6},
+ {n:'Aya Haddad',pos:'Attacking mid',num:10,ready:89,load:1210,hrv:70,st:'Available',sprint:'4.52s',vo2:'50.7',comp:'93%',meta:'Attacking mid · #10 · 17 yrs · 167 cm · 60 kg',points:1196,top:30.2,streak:5},
+ {n:'Leo Fischer',pos:'Right back',num:2,ready:54,load:420,hrv:49,st:'Rehab',sprint:'—',vo2:'46.3',comp:'61%',meta:'Right back · #2 · 17 yrs · 176 cm · 68 kg',points:688,top:28.8,streak:0},
+ {n:'Nia Brooks',pos:'Left winger',num:7,ready:91,load:1165,hrv:71,st:'Available',sprint:'4.38s',vo2:'51.9',comp:'94%',meta:'Left winger · #7 · 17 yrs · 169 cm · 62 kg',points:1229,top:31.5,streak:7},
+ {n:'Omar Farouk',pos:'Defensive mid',num:6,ready:86,load:1275,hrv:64,st:'Available',sprint:'4.61s',vo2:'53.0',comp:'92%',meta:'Defensive mid · #6 · 18 yrs · 179 cm · 72 kg',points:1087,top:29.9,streak:4}];
+const initials=n=>n.split(' ').map(w=>w[0]).join('');
+const stPill=s=>s==='Available'?'<span class="pill">Available</span>':s==='Rehab'?'<span class="pill r">Rehab</span>':'<span class="pill w">Load managed</span>';
+/* roster */
+let rosterFilter='All';
+function renderRoster(){
+ const q=$('#rosterSearch').value.toLowerCase(),sort=$('#rosterSort').value;
+ let rows=SQUAD.filter(a=>(rosterFilter==='All'||a.st===rosterFilter)&&(a.n.toLowerCase().includes(q)||a.pos.toLowerCase().includes(q)));
+ rows.sort((a,b)=>sort==='name'?a.n.localeCompare(b.n):sort==='load'?b.load-a.load:b.ready-a.ready);
+ $('#rosterBody').innerHTML=rows.map(a=>{const i=SQUAD.indexOf(a);return `<tr data-athlete="${i}" style="cursor:pointer"><td><div class="who"><span class="ava" style="background:${HUES[i%6]}">${initials(a.n)}</span><div><b>${a.n}</b><small>#${a.num} · ${a.pos}</small></div></div></td><td class="hideM">${a.pos}</td><td><b>${a.ready}</b><div class="bar" style="width:90px"><i style="width:${a.ready}%"></i></div></td><td class="hideM">${a.load.toLocaleString()}</td><td class="hideM">${a.hrv} ms</td><td>${stPill(a.st)}</td></tr>`}).join('')||'<tr><td colspan="6" style="color:var(--mut)">No athletes match — try clearing the search.</td></tr>';
+ $('#rosterCount').textContent=`Showing ${rows.length} of ${SQUAD.length} profiled athletes (full squad: 24).`;
+}
+$('#rosterSearch').addEventListener('input',renderRoster);$('#rosterSort').addEventListener('change',renderRoster);
+$('#rosterChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;rosterFilter=b.dataset.f;$$('#rosterChips .chip').forEach(c=>c.classList.toggle('on',c===b));renderRoster()});
+$('#rosterBody').addEventListener('click',e=>{const tr=e.target.closest('[data-athlete]');if(tr)openProfile(+tr.dataset.athlete)});
+renderRoster();
+/* profile */
+let notes=[{t:'Weak-foot crossing improving — 7/10 on target Tuesday.',w:'Coach Alex · Tue'},{t:'Sleep routine working. Keep phone curfew on school nights.',w:'Physio Mara · Mon'}];
+function renderNotes(){$('#noteList').innerHTML=notes.map(n=>`<div class="kv"><span style="color:var(--ink)">${esc(n.t)}</span><small style="color:var(--mut);flex:none;margin-left:12px">${esc(n.w)}</small></div>`).join('')}
+renderNotes();
+$('#noteAdd').onclick=()=>{const v=$('#noteInput').value.trim();if(!v)return toast('Write a note first');notes.unshift({t:v,w:'You · just now'});$('#noteInput').value='';renderNotes();toast('Note added to profile')};
+function lineChart(el,data,label,unit){
+ const w=560,h=190,p=26,mx=Math.max(...data)*1.08,mn=Math.min(...data)*.88;
+ const pts=data.map((v,i)=>[p+i*(w-2*p)/(data.length-1),h-p-(v-mn)/(mx-mn)*(h-2*p)]);
+ const path=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto"><defs><linearGradient id="lg${label}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".45"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs><path d="${path} L${w-p} ${h-p} L${p} ${h-p} Z" fill="url(#lg${label})"/><path d="${path}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="var(--bg2)" stroke="var(--acc)" stroke-width="2.5" data-v="${data[i]}" data-i="${i}" style="cursor:pointer"><title>${data[i]}${unit}</title></circle>`).join('')}</svg>`;
+ return pts;
+}
+function openProfile(i){
+ const a=SQUAD[i],parts=a.n.split(' ');
+ $('#profName').innerHTML=`${parts[0]} <span class="grad">${parts.slice(1).join(' ')}</span>`;
+ $('#profMeta').textContent=a.meta;$('#profStatus').outerHTML=stPill(a.st).replace('<span','<span id="profStatus"');
+ $('#profReady').textContent=a.ready;$('#profReadyBar').style.width=a.ready+'%';
+ $('#profSprint').textContent=a.sprint;$('#profVo2').textContent=a.vo2;$('#profComp').textContent=a.comp;
+ const base=a.ready,data=Array.from({length:14},(_,k)=>Math.max(45,Math.min(98,Math.round(base-8+Math.sin(k*.9+i)*6+k*.55))));
+ lineChart($('#profChart'),data,'prof','');
+ $('#profChartRead').textContent=`${a.n} · 14-day average ${Math.round(data.reduce((x,y)=>x+y,0)/14)} · today ${a.ready}`;
+ $('#profChart').querySelectorAll('circle').forEach(c=>c.addEventListener('pointerenter',()=>{$('#profChartRead').textContent=`Day ${+c.dataset.i+1} of 14 · readiness ${c.dataset.v}`}));
+ go('profile');
+}
+openProfileSilent();function openProfileSilent(){const a=SQUAD[0];const data=Array.from({length:14},(_,k)=>Math.max(45,Math.min(98,Math.round(a.ready-8+Math.sin(k*.9)*6+k*.55))));lineChart($('#profChart'),data,'prof','');$('#profChartRead').textContent=`${a.n} · 14-day average ${Math.round(data.reduce((x,y)=>x+y,0)/14)} · today ${a.ready}`;$('#profChart').querySelectorAll('circle').forEach(c=>c.addEventListener('pointerenter',()=>{$('#profChartRead').textContent=`Day ${+c.dataset.i+1} of 14 · readiness ${c.dataset.v}`}))}
+/* global search */
+$('#globalSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.toLowerCase();const i=SQUAD.findIndex(a=>a.n.toLowerCase().includes(q));if(i>=0)openProfile(i);else{go('athletes');$('#rosterSearch').value=e.target.value;renderRoster();toast('Searching roster for “'+e.target.value+'”')}});
+/* calendar */
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let calEv=[[{t:'09:00 Gym — strength'},{t:'16:30 Pitch — build-up',v:1}],[{t:'16:30 Speed + SSG'}],[{t:'Rest / school'}],[{t:'09:00 Gym — power'},{t:'16:30 Pressing block',v:1}],[{t:'11:30 Video room'},{t:'16:00 Set pieces'}],[{t:'15:00 vs Rovers (A)',v:1}],[{t:'Recovery + family'}]];
+function renderCal(){$('#calGrid').innerHTML=DAYS.map((d,i)=>`<div class="cal-day${i===3?' today':''}"><b>${d}</b>${i===3?' <span class="pill">Today</span>':''}${calEv[i].map(e=>`<div class="cal-ev${e.v?' v':''}">${esc(e.t)}</div>`).join('')}</div>`).join('')}
+$('#calDay').innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('');$('#calDay').value='3';
+renderCal();
+$('#calAdd').onclick=()=>{const t=$('#calTitle').value.trim();if(!t)return toast('Give the session a title');calEv[+$('#calDay').value].push({t:$('#calTime').value+' '+t});$('#calTitle').value='';renderCal();toast('Session added to '+DAYS[+$('#calDay').value])};
+/* plans */
+const PLANS=[{n:'Pre-Season Engine',w:'6 weeks',d:'Aerobic base, strength foundations and sprint mechanics. Built for the first block back.',load:'High',tag:'Most assigned'},{n:'In-Season Sharpness',w:'Rolling',d:'Two pitch sessions, one gym top-up, taper to match day. Keeps speed high, soreness low.',load:'Moderate',tag:'Current block'},{n:'Return to Play',w:'4 weeks',d:'Physio-led graded exposure after injury: gym → linear running → team training → minutes.',load:'Graded',tag:'Medical'}];
+$('#planGrid').innerHTML=PLANS.map((p,i)=>`<div class="card tilt reveal"><span class="pill${i===1?' v':''}">${p.tag}</span><h3 style="font-size:21px;margin-top:12px">${p.n}</h3><p class="sub">${p.d}</p><div class="kv" style="margin-top:10px"><span>Duration</span><b>${p.w}</b></div><div class="kv"><span>Load profile</span><b>${p.load}</b></div><button class="btn sm" style="margin-top:14px" data-plan="${p.n}">Assign to squad</button></div>`).join('');
+$('#planGrid').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(b)toast('“'+b.dataset.plan+'” assigned to U18 squad')});
+/* builder */
+const DRILLS=[{n:'Rondo 5v2 — one touch',m:12,load:60,int:55},{n:'Sprint mechanics + wickets',m:15,load:85,int:80},{n:'Pressing waves 6v4',m:20,load:130,int:88},{n:'Small-sided game 4v4+3',m:18,load:120,int:84},{n:'Finishing circuit',m:15,load:75,int:66},{n:'Nordic + Copenhagen plank',m:10,load:40,int:42},{n:'Possession 8v8, thirds',m:22,load:110,int:70},{n:'Set-piece rehearsal',m:14,load:35,int:30}];
+let session=[0,2,3];
+function renderBuilder(){
+ $('#drillList').innerHTML=DRILLS.map((d,i)=>`<div class="kv"><span style="color:var(--ink)"><b>${d.n}</b><br><small style="color:var(--mut)">${d.m} min · ${d.load} AU · intensity ${d.int}%</small></span><button class="btn ${session.includes(i)?'ghost':'sm'} sm" data-drill="${i}">${session.includes(i)?'✓ Added':'＋ Add'}</button></div>`).join('');
+ $('#sessionList').innerHTML=session.length?session.map(i=>`<div class="kv"><span style="color:var(--ink)">${DRILLS[i].n}</span><span><b>${DRILLS[i].m}m</b> <button class="chip" data-remove="${i}" style="padding:2px 9px">✕</button></span></div>`).join(''):'<p class="sub">No drills yet — add some from the library.</p>';
+ const dur=session.reduce((s,i)=>s+DRILLS[i].m,0),load=session.reduce((s,i)=>s+DRILLS[i].load,0);
+ const mix=session.length?Math.round(session.reduce((s,i)=>s+DRILLS[i].int,0)/session.length):0;
+ $('#bDur').textContent=dur+'m';$('#bLoad').textContent=load;$('#bCount').textContent=session.length;$('#bMix').style.width=mix+'%';
+}
+$('#drillList').addEventListener('click',e=>{const b=e.target.closest('[data-drill]');if(!b)return;const i=+b.dataset.drill;session=session.includes(i)?session.filter(x=>x!==i):[...session,i];renderBuilder()});
+$('#sessionList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;session=session.filter(x=>x!==+b.dataset.remove);renderBuilder()});
+$('#bClear').onclick=()=>{session=[];renderBuilder();toast('Session cleared')};
+$('#bSave').onclick=()=>{if(!session.length)return toast('Add at least one drill first');toast(`Session saved · ${session.length} drills · ${$('#bLoad').textContent} AU — sent to squad app`)};
+renderBuilder();
+/* live session */
+let liveOn=false,liveSec=0,hrHist=[92,94,96,95,98,101,99,103];
+const BLOCKS=['Warm-up + activation','Rondo 5v2','Pressing waves','Small-sided game','Finishing + cool-down'];
+let blocksDone=[true,true,false,false,false];
+function renderBlocks(){$('#blockList').innerHTML=BLOCKS.map((b,i)=>`<div class="kv"><span style="color:var(--ink);${blocksDone[i]?'text-decoration:line-through;opacity:.6':''}">${b}</span><button class="chip${blocksDone[i]?' on':''}" data-block="${i}">${blocksDone[i]?'✓ Done':'Mark done'}</button></div>`).join('');
+ const done=blocksDone.filter(Boolean).length;$('#blockProg').textContent=`${done} of ${BLOCKS.length} blocks complete`;$('#blockBar').style.width=(done/BLOCKS.length*100)+'%'}
+$('#blockList').addEventListener('click',e=>{const b=e.target.closest('[data-block]');if(!b)return;blocksDone[+b.dataset.block]=!blocksDone[+b.dataset.block];renderBlocks()});
+renderBlocks();lineChart($('#hrChart'),hrHist,'hr',' bpm');
+setInterval(()=>{if(!liveOn)return;liveSec++;
+ $('#liveClock').textContent=String(Math.floor(liveSec/60)).padStart(2,'0')+':'+String(liveSec%60).padStart(2,'0');
+ const hr=Math.round(128+Math.sin(liveSec/9)*26+Math.random()*8);
+ $('#liveHr').textContent=hr;$('#liveHrBar').style.width=Math.min(100,hr/2)+'%';
+ $('#liveZone').textContent=hr<120?'Zone 2 · aerobic base':hr<150?'Zone 3 · tempo':hr<172?'Zone 4 · threshold':'Zone 5 · max effort';
+ const dist=Math.round(liveSec*2.35);$('#liveDist').textContent=dist.toLocaleString();$('#liveHsr').textContent=Math.round(dist*.16)+' m';
+ const load=Math.round(liveSec/60*7.2);$('#liveLoad').textContent=load+' AU';$('#liveLoadBar').style.width=Math.min(100,load/450*100)+'%';
+ if(liveSec%3===0){hrHist.push(hr);if(hrHist.length>28)hrHist.shift();lineChart($('#hrChart'),hrHist,'hr',' bpm')}
+},1000);
+$('#liveToggle').onclick=()=>{liveOn=!liveOn;$('#liveToggle').textContent=liveOn?'❚❚ Pause':'▶ Start';$('#livePill').textContent=liveOn?'● LIVE':'● PAUSED';toast(liveOn?'Live session streaming — GPS + HR connected':'Session paused')};
+$('#liveReset').onclick=()=>{liveOn=false;liveSec=0;$('#liveClock').textContent='00:00';$('#liveDist').textContent='0';$('#liveLoad').textContent='0 AU';$('#liveLoadBar').style.width='0%';$('#liveToggle').textContent='▶ Start';$('#livePill').textContent='● READY';toast('Session reset')};
+/* tactics */
+const FORMS={'433':{note:'High press · inverted RB',pts:[[8,50],[24,18],[22,40],[22,62],[26,84],[42,32],[40,55],[42,74],[66,16],[70,50],[66,84]]},
+'4231':{note:'Double pivot · #10 between lines',pts:[[8,50],[24,16],[22,40],[22,62],[24,86],[38,38],[38,64],[58,18],[56,50],[58,82],[74,50]]},
+'352':{note:'Wing-backs high · 3v2 build-up',pts:[[8,50],[22,26],[20,50],[22,74],[44,10],[40,36],[38,58],[42,78],[46,92],[68,38],[68,64]]},
+'442':{note:'Compact mid-block · two strikers',pts:[[8,50],[24,16],[22,40],[22,62],[24,86],[46,14],[44,40],[44,62],[46,88],[70,38],[70,64]]}};
+const OPP=[[88,38],[88,64],[76,24],[76,78],[64,50]];
+const ROLES=['Tomas Silva (#1) — sweep behind the line, start attacks fast.','Ivy Chen (#3) — overlap when Nia tucks inside.','Milo Novak (#4) — defend the box, first contact on crosses.','Omar Farouk (#6) — screen the pivot, jump on loose balls.','Leo Fischer (#2) — invert into midfield in possession.','Dana Osei (#8) — tempo setter, switch play early.','Aya Haddad (#10) — receive between lines, turn and drive.','Nia Brooks (#7) — isolate the full-back, attack outside.','Sana Karim (#11) — stay wide, then attack the half-space.','Rafi Ahmed (#9) — pin both centre-backs, curve the press.','Squad role — keep distances compact, 10 m max between units.'];
+function renderPitch(form){
+ const pts=FORMS[form].pts;
+ $('#pitch').innerHTML=pts.map((p,i)=>`<span class="pdot" data-role="${i}" style="left:${p[0]}%;top:${p[1]}%">${i+1}</span>`).join('')+OPP.map(p=>`<span class="pdot opp" style="left:${p[0]}%;top:${p[1]}%">R</span>`).join('');
+ $('#formNote').textContent=FORMS[form].note;
+}
+renderPitch('433');
+$('#formChips').addEventListener('click',e=>{const b=e.target.closest('[data-form]');if(!b)return;$$('#formChips .chip').forEach(c=>c.classList.toggle('on',c===b));
+ const pts=FORMS[b.dataset.form].pts;$$('#pitch .pdot:not(.opp)').forEach((d,i)=>{d.style.left=pts[i][0]+'%';d.style.top=pts[i][1]+'%'});
+ $('#formNote').textContent=FORMS[b.dataset.form].note;toast('Formation: '+b.textContent)});
+$('#pitch').addEventListener('click',e=>{const d=e.target.closest('[data-role]');if(!d)return;const r=ROLES[+d.dataset.role]||ROLES[10];$('#spotTitle').textContent='Spotlight — '+r.split(' — ')[0];$('#spotBody').textContent=r.split(' — ')[1]||r});
+/* video */
+let tags=[{t:754,label:'Goal — Sana cutback finish'},{t:1120,label:'Press wins ball, 2v1 wasted'},{t:1865,label:'Rovers long diagonal — track RW'},{t:2410,label:'Set piece — near-post flick'}];
+let vidOn=false,vidSec=0;
+const fmtT=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function renderTags(){$('#tagList').innerHTML=tags.slice().sort((a,b)=>a.t-b.t).map(t=>`<div class="kv"><span style="color:var(--ink)">${esc(t.label)}</span><button class="chip" data-seek="${t.t}" data-label="${esc(t.label)}">${fmtT(t.t)}</button></div>`).join('')}
+renderTags();
+function setVid(s){vidSec=Math.max(0,Math.min(520,s));$('#vidScrub').value=vidSec;$('#vidTime').textContent=fmtT(vidSec)+' / 08:40'}
+$('#vidScrub').addEventListener('input',e=>setVid(+e.target.value));
+setInterval(()=>{if(vidOn)setVid(vidSec+1>=520?0:vidSec+1)},1000);
+$('#vidPlay').onclick=()=>{vidOn=!vidOn;$('#vidPlay').textContent=vidOn?'❚❚ Pause':'▶ Play'};
+$('#tagList').addEventListener('click',e=>{const b=e.target.closest('[data-seek]');if(!b)return;setVid(Math.round(+b.dataset.seek/6));$('#vidTag').textContent=b.dataset.label;toast('Jumped to '+fmtT(+b.dataset.seek)+' — '+b.dataset.label)});
+$('#tagAdd').onclick=()=>{const v=$('#tagInput').value.trim();if(!v)return toast('Name the moment first');tags.push({t:vidSec*6,label:v});$('#tagInput').value='';renderTags();toast('Tag added at '+fmtT(vidSec*6))};
+/* analytics */
+const METRICS={load:{t:'Training load (AU / week)',d:'▲ 9% vs previous block',data:[4120,4380,4010,4620,4890,4450,4980,4760],u:' AU'},
+hsr:{t:'High-speed running (m / athlete / week)',d:'▲ 14% vs previous block',data:[1180,1240,1090,1320,1410,1260,1480,1390],u:' m'},
+ready:{t:'Squad readiness (weekly avg)',d:'▲ 4 pts vs previous block',data:[79,81,78,83,85,82,87,86],u:''},
+sprint:{t:'Sprint efforts (>25 km/h / week)',d:'▲ 11% vs previous block',data:[164,172,158,181,190,176,198,189],u:''}};
+function renderMetric(k){const m=METRICS[k],mx=Math.max(...m.data);
+ $('#metricTitle').textContent=m.t;$('#metricDelta').textContent=m.d;
+ $('#metricChart').innerHTML=`<div style="display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:10px">${m.data.map((v,i)=>`<div data-bar="${v}" data-wk="${i+1}" style="flex:1;height:${Math.round(v/mx*100)}%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc2) 65%,transparent));cursor:pointer;transition:height .7s cubic-bezier(.2,.9,.25,1),transform .2s" title="Week ${i+1}: ${v.toLocaleString()}${m.u}"></div>`).join('')}</div><div style="display:flex;gap:10px;margin-top:8px">${m.data.map((_,i)=>`<span style="flex:1;text-align:center;font-size:11px;color:var(--mut);font-weight:700">W${i+1}</span>`).join('')}</div>`;
+ $$('#metricChart [data-bar]').forEach(b=>b.addEventListener('pointerenter',()=>{$('#metricRead').textContent=`Week ${b.dataset.wk} · ${(+b.dataset.bar).toLocaleString()}${m.u}`;b.style.transform='translateY(-4px)'}));
+ $$('#metricChart [data-bar]').forEach(b=>b.addEventListener('pointerleave',()=>b.style.transform=''));
+}
+renderMetric('load');
+$('#metricChips').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$$('#metricChips .chip').forEach(c=>c.classList.toggle('on',c===b));renderMetric(b.dataset.m)});
+/* recovery */
+function calcReady(){
+ const sleep=+$('#rSleep').value,sore=+$('#rSore').value,fat=+$('#rFat').value,mood=+$('#rMood').value,hrv=+$('#rHrv').value;
+ $('#vSleep').textContent=sleep;$('#vSore').textContent=sore;$('#vFat').textContent=fat;$('#vMood').textContent=mood;$('#vHrv').textContent=(hrv>0?'+':'')+hrv;
+ let score=Math.round(52+sleep*2.6+(10-sore)*1.7+(10-fat)*1.5+mood*1.4+hrv*.55);
+ score=Math.max(28,Math.min(99,score));
+ const advice=score>=82?'Green light — full session, cap sprint metres at 220.':score>=66?'Amber — modified session: cut high-speed work by 30%.':'Red — recovery day: pool, mobility and physio check.';
+ $('#recScore').textContent=score;$('#recBar').style.width=score+'%';$('#recAdvice').textContent=advice;
+ $('#phoneReady').textContent=score;$('#phoneAdvice').textContent=advice;
+}
+['rSleep','rSore','rFat','rMood','rHrv'].forEach(id=>$('#'+id).addEventListener('input',calcReady));calcReady();
+/* nutrition */
+function calcFuel(){
+ const mass=+$('#rMass').value,day=$('#selDay').value,goal=$('#selGoal').value;
+ $('#vMass').textContent=mass;
+ const carbPer={match:8,hard:6,light:4.5,rest:3.5}[day];
+ const kcalPer={match:52,hard:45,light:38,rest:33}[day]+(goal==='gain'?4:goal==='lean'?-4:0);
+ $('#nKcal').textContent=(mass*kcalPer).toLocaleString();
+ $('#nCarb').textContent=Math.round(mass*carbPer);$('#nCarbSub').textContent=carbPer.toFixed(1)+' g/kg';
+ $('#nPro').textContent=Math.round(mass*2);$('#nWater').textContent=(mass*.05).toFixed(1);
+}
+['rMass','selDay','selGoal'].forEach(id=>$('#'+id).addEventListener('input',calcFuel));calcFuel();
+/* matches */
+let MATCHES=[{opp:'Rovers U18',when:'Sat 15:00 · Away',comp:'League · Matchday 14',avail:21,me:true},{opp:'Harbour City U18',when:'Sat 15:00 · Home',comp:'League · Matchday 15',avail:19,me:false},{opp:'Eastvale Academy',when:'Wed 19:00 · Home',comp:'Youth Cup · Quarter-final',avail:17,me:false}];
+function renderMatches(){$('#matchGrid').innerHTML=MATCHES.map((m,i)=>`<div class="card tilt reveal in"><span class="pill v">${m.comp}</span><h3 style="font-size:20px;margin-top:12px">Northside vs ${m.opp}</h3><p class="sub">${m.when}</p><div class="kv" style="margin-top:8px"><span>Squad available</span><b>${m.avail}/24</b></div><div class="bar"><i style="width:${m.avail/24*100}%"></i></div><button class="btn ${m.me?'ghost':'sm'} sm" style="margin-top:14px" data-match="${i}">${m.me?'✓ You are available':'Confirm availability'}</button></div>`).join('')}
+renderMatches();
+$('#matchGrid').addEventListener('click',e=>{const b=e.target.closest('[data-match]');if(!b)return;const m=MATCHES[+b.dataset.match];m.me=!m.me;m.avail+=m.me?1:-1;renderMatches();toast(m.me?'Availability confirmed vs '+m.opp:'Marked unavailable vs '+m.opp)});
+/* leaderboard */
+const BOARD={points:{h:'Training points',f:a=>a.points.toLocaleString()+' pts'},sprint:{h:'Top speed',f:a=>a.top.toFixed(1)+' km/h'},streak:{h:'Readiness streak',f:a=>a.streak+' days'}};
+function renderBoard(k){const key=k==='points'?'points':k==='sprint'?'top':'streak';
+ $('#boardHead').textContent=BOARD[k].h;
+ const rows=[...SQUAD].sort((a,b)=>b[key]-a[key]).slice(0,8);
+ $('#boardBody').innerHTML=rows.map((a,i)=>`<tr><td><b style="color:${i<3?'var(--acc)':'inherit'}">${['🥇','🥈','🥉'][i]||(i+1)}</b></td><td><div class="who"><span class="ava" style="background:${HUES[SQUAD.indexOf(a)%6]}">${initials(a.n)}</span><div><b>${a.n}</b><small>${a.pos}</small></div></div></td><td><b>${BOARD[k].f(a)}</b></td><td class="hideM">${i%3===2?'<span style="color:var(--warn)">▼ 1</span>':'<span style="color:var(--acc)">▲ '+(1+i%2)+'</span>'}</td></tr>`).join('')}
+renderBoard('points');
+$('#boardChips').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;$$('#boardChips .chip').forEach(c=>c.classList.toggle('on',c===b));renderBoard(b.dataset.b)});
+/* messages */
+let msgs=[{who:'Coach Alex',txt:'Great tempo today. Tomorrow: pressing block, arrive 16:10 for GPS vests.',me:false},{who:'Sana Karim',txt:'Coach, can I get the clip of my goal for my portfolio?',me:false},{who:'Physio Mara',txt:'Rafi — sprint cap stays at 180 m today. Leo, pool session at 17:00.',me:false}];
+function renderMsgs(){$('#msgList').innerHTML=msgs.map(m=>`<div class="msg${m.me?' me':''}"><span class="ava" style="background:${m.me?'var(--acc)':'var(--acc2)'};color:${m.me?'#101607':'#fff'}">${initials(m.who)}</span><div class="bub"><b style="font-size:12px">${esc(m.who)}</b><br>${esc(m.txt)}</div></div>`).join('')}
+renderMsgs();
+function sendMsg(){const v=$('#msgInput').value.trim();if(!v)return;msgs.push({who:'You (Coach)',txt:v,me:true});$('#msgInput').value='';renderMsgs();
+ setTimeout(()=>{msgs.push({who:'Dana Osei',txt:'Copy that, Coach. See everyone at 16:10 👍',me:false});renderMsgs()},1100)}
+$('#msgSend').onclick=sendMsg;$('#msgInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
+/* memberships */
+const TIERS=[{n:'Development',mo:29,d:'2 sessions / week, app access, termly report card.',f:['Group coaching','Athlete app','Termly report']},{n:'Academy Pro',mo:49,d:'Full squad programme: pitch, gym, video and GPS load monitoring.',f:['4 sessions / week','GPS + readiness','Video analysis','Parent digest'],hot:true},{n:'Elite 1-to-1',mo:119,d:'Individual programme with personal coach, physio and nutrition.',f:['1-to-1 coaching','Physio + nutrition','Match-day support']}];
+let billMode='mo';
+function renderMembers(){$('#memberGrid').innerHTML=TIERS.map(t=>{const price=billMode==='mo'?t.mo:Math.round(t.mo*10*.8);return `<div class="card tilt reveal in" ${t.hot?'style="border-color:var(--acc)"':''}>${t.hot?'<span class="pill">Most popular</span>':''}<h3 style="font-size:20px;margin-top:10px">${t.n}</h3><p class="sub">${t.d}</p><b style="font-size:34px;letter-spacing:-1px">$${price}</b><span class="sub"> / ${billMode==='mo'?'month':'season'}</span>${t.f.map(f=>`<div class="kv"><span>✓ ${f}</span></div>`).join('')}<button class="btn sm" style="margin-top:14px" data-tier="${t.n}">Choose ${t.n}</button></div>`}).join('')}
+renderMembers();
+$('#billChips').addEventListener('click',e=>{const b=e.target.closest('[data-bill]');if(!b)return;billMode=b.dataset.bill;$$('#billChips .chip').forEach(c=>c.classList.toggle('on',c===b));renderMembers();toast(billMode==='mo'?'Monthly billing':'Season billing — 20% saved')});
+$('#memberGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(b)toast(b.dataset.tier+' selected — checkout opens in the full product')});
+/* reports */
+$('#repPreview').onclick=()=>{const avg=Math.round(SQUAD.reduce((s,a)=>s+a.ready,0)/SQUAD.length);
+ $('#repOut').innerHTML=`<h3 style="margin-bottom:8px">${esc($('#repType').value)}</h3><div class="kv"><span>Range</span><b>${esc($('#repRange').value)}</b></div><div class="kv"><span>Audience</span><b>${esc($('#repAud').value)}</b></div><div class="kv"><span>Avg readiness</span><b>${avg}</b></div><div class="kv"><span>Available</span><b>${SQUAD.filter(a=>a.st==='Available').length}/${SQUAD.length} profiled</b></div><div class="kv"><span>Load-managed</span><b>${SQUAD.filter(a=>a.st==='Load managed').length}</b></div><p class="sub" style="margin-top:10px">Generated ${new Date().toLocaleString()} · Kinetra reporting engine.</p>`;toast('Report preview ready')};
+$('#repCsv').onclick=()=>{const csv='Name,Position,Number,Readiness,Load AU,HRV,Status\n'+SQUAD.map(a=>[a.n,a.pos,a.num,a.ready,a.load,a.hrv,a.st].join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='kinetra-roster.csv';a.click();URL.revokeObjectURL(a.href);toast('Roster CSV downloaded')};
+/* auth */
+let authMode='in';
+$('#authChips').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;authMode=b.dataset.a;$$('#authChips .chip').forEach(c=>c.classList.toggle('on',c===b));
+ $('#authNameWrap').style.display=authMode==='up'?'flex':'none';$('#authGo').textContent=authMode==='up'?'Create account':'Sign in'});
+$('#authPass').addEventListener('input',e=>{const v=e.target.value;let s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+ $('#passBar').style.width=(s*25)+'%';$('#passNote').textContent='Password strength: '+['—','Weak','Fair','Good','Strong'][s]});
+$('#authGo').onclick=()=>{const em=$('#authEmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return toast('Enter a valid email address');
+ if($('#authPass').value.length<8)return toast('Password needs at least 8 characters');
+ toast(authMode==='up'?'Account created — welcome to Kinetra, Coach':'Signed in — welcome back, Coach');go('today')};
+$('#authMagic').onclick=()=>{const em=$('#authEmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return toast('Enter your email first');toast('Magic link sent to '+em)};
+/* phone */
+$$('.phone-tabs button').forEach(b=>b.onclick=()=>{$$('.phone-tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.ptab').forEach(t=>t.classList.toggle('on',t.id==='pt-'+b.dataset.pt))});
+$('#phoneCheckin').onclick=e=>{e.target.textContent='✓ Checked in — see you 16:30';e.target.disabled=true;toast('Checked in for today’s session')};
+observeReveals();
+</script>
+</body></html>
