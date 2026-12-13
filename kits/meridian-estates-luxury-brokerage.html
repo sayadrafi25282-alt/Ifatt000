@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meridian Estates — Luxury Brokerage OS</title>
+<meta name="description" content="Meridian Estates luxury brokerage OS UI kit: listings, map search, CRM, pipeline, viewings, offers, closing, valuation, client portal. Demo data.">
+<style>
+:root{--ink:#141210;--paper:#ece5d8;--stone:#d8cdb8;--clay:#a85f3d;--copper:#c47b4a;--copper2:#e09a63;--bg:#171410;--bg2:#201b15;--panel:#26201a;--panel2:#2e2720;--line:rgba(216,205,184,.16);--line2:rgba(196,123,74,.45);--txt:#f0e8da;--mut:#b3a68f;--good:#8fbf7f;--bad:#e07a5f;--warn:#e0b45f;--blue:#7fa8b8;--shadow:0 24px 60px rgba(0,0,0,.45);--arch:120px 120px 18px 18px}
+html[data-theme="light"]{--bg:#e9e1d2;--bg2:#f2ecdf;--panel:#f7f2e7;--panel2:#efe7d6;--line:rgba(60,45,30,.16);--line2:rgba(168,95,61,.5);--txt:#211a13;--mut:#6f6152;--shadow:0 24px 50px rgba(90,65,40,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),
+ linear-gradient(rgba(196,123,74,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(196,123,74,.07) 1px,transparent 1px);
+ background-size:28px 28px,28px 28px,140px 140px,140px 140px;opacity:.55}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 500px at 85% -10%,rgba(196,123,74,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(127,168,184,.14),transparent 60%)}
+a{color:var(--copper2)}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+/* floorplan rail */
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 14px 90px;border-right:1px solid var(--line2);background:linear-gradient(180deg,var(--bg2),var(--bg));scrollbar-width:thin}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 6px 16px;border-bottom:1px dashed var(--line2)}
+.brandMark{width:46px;height:46px;flex:0 0 46px;border:2px solid var(--copper);border-radius:23px 23px 6px 6px;display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--copper2);background:linear-gradient(180deg,rgba(196,123,74,.25),transparent);position:relative}
+.brandMark::after{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:var(--line2)}
+.brand b{font-size:19px;letter-spacing:.14em;display:block}.brand small{color:var(--mut);letter-spacing:.22em;font-size:9.5px;text-transform:uppercase}
+.demoTag{display:inline-block;margin:12px 6px 2px;padding:3px 9px;border:1px dashed var(--copper);border-radius:99px;font-size:10px;letter-spacing:.14em;color:var(--copper2);text-transform:uppercase}
+.room{margin-top:16px;border:1px solid var(--line);border-radius:4px;padding:8px;position:relative;background:rgba(127,168,184,.03)}
+.room::before{content:attr(data-room);position:absolute;top:-8px;left:10px;background:var(--bg2);padding:0 7px;font-size:9px;letter-spacing:.26em;color:var(--copper2);text-transform:uppercase}
+.navBtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:3px;padding:8px 9px;font-size:13.5px;font-weight:600;color:var(--mut);transition:.18s}
+.navBtn .no{font-size:9.5px;letter-spacing:.1em;color:var(--copper);border:1px solid var(--line2);padding:2px 5px;border-radius:2px;min-width:26px;text-align:center}
+.navBtn:hover{color:var(--txt);transform:translateX(3px);border-color:var(--line)}
+.navBtn.on{color:var(--txt);background:linear-gradient(90deg,rgba(196,123,74,.28),rgba(196,123,74,.05));border-color:var(--line2)}
+.navBtn.on .no{background:var(--copper);color:#fff}
+.railFoot{margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:4px;font-size:12px;color:var(--mut);line-height:1.6}
+.railFoot b{color:var(--txt)}
+/* main */
+.main{min-width:0;padding:0 30px 110px}
+.topbar{position:sticky;top:0;z-index:40;display:flex;gap:12px;align-items:center;padding:16px 0 14px;background:linear-gradient(180deg,var(--bg) 72%,transparent)}
+.crumb{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--copper2)}
+.topbar h1{margin:2px 0 0;font-size:clamp(24px,3.4vw,38px);letter-spacing:-.02em;font-weight:900;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.btn{background:var(--copper);color:#fff;border:1px solid var(--copper);padding:10px 18px;border-radius:3px;font-weight:800;font-size:13.5px;letter-spacing:.02em;transition:.18s;box-shadow:0 10px 24px rgba(168,95,61,.3)}
+.btn:hover{transform:translateY(-2px);background:var(--clay)}
+.btn.ghost{background:transparent;color:var(--txt);border-color:var(--line2);box-shadow:none}
+.btn.ghost:hover{background:rgba(196,123,74,.14)}
+.btn.small{padding:6px 12px;font-size:12.5px}.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad);box-shadow:none}
+.btn.good{background:var(--good);border-color:var(--good);color:#16210f}
+.iconBtn{width:42px;height:42px;border-radius:3px;border:1px solid var(--line2);background:var(--panel);font-size:17px;display:grid;place-items:center}
+.kbd{font-size:10.5px;border:1px solid var(--line2);border-bottom-width:2px;padding:1px 6px;border-radius:3px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;padding:26px 0 8px}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--copper2);font-weight:800}
+.kinetic{font-size:clamp(40px,6.2vw,84px);line-height:.94;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin:12px 0}
+.kinetic .line{display:block;overflow:hidden}.kinetic .line span{display:inline-block;animation:rise .9s cubic-bezier(.2,.9,.25,1) both}
+.kinetic .line:nth-child(2) span{animation-delay:.12s;color:transparent;-webkit-text-stroke:2px var(--copper2)}
+.kinetic .line:nth-child(3) span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+.lede{color:var(--mut);font-size:16.5px;line-height:1.65;max-width:560px}
+.heroCtas{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+/* 3D tower */
+.towerStage{position:relative;height:430px;perspective:1100px;display:grid;place-items:center}
+.towerStage::before{content:"";position:absolute;bottom:34px;width:330px;height:70px;border-radius:50%;background:radial-gradient(ellipse,rgba(196,123,74,.4),transparent 70%);filter:blur(8px)}
+.tower{position:relative;width:150px;height:340px;transform-style:preserve-3d;animation:towerSpin 26s linear infinite}
+@keyframes towerSpin{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(360deg)}}
+.tower .face{position:absolute;inset:0;border:1px solid rgba(224,154,99,.65);background:linear-gradient(180deg,rgba(216,205,184,.34),rgba(127,168,184,.18) 55%,rgba(168,95,61,.35));backdrop-filter:blur(2px);overflow:hidden}
+.tower .face::before{content:"";position:absolute;inset:14px 16px;background:
+ repeating-linear-gradient(180deg,rgba(255,214,160,.85) 0 12px,transparent 12px 34px),
+ repeating-linear-gradient(90deg,rgba(255,214,160,.55) 0 16px,transparent 16px 38px);
+ -webkit-mask:repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 34px);mask:repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 34px);opacity:.8}
+.tower .front{transform:translateZ(75px)}.tower .back{transform:rotateY(180deg) translateZ(75px)}
+.tower .right{transform:rotateY(90deg) translateZ(75px)}.tower .left{transform:rotateY(-90deg) translateZ(75px)}
+.tower .roof{height:150px;inset:auto 0 auto 0;transform:rotateX(90deg) translateZ(75px);background:linear-gradient(135deg,rgba(196,123,74,.7),rgba(216,205,184,.4))}
+.towerCrown{position:absolute;left:50%;top:-34px;width:70px;height:70px;transform:translateX(-50%);border:2px solid var(--copper2);border-radius:35px 35px 4px 4px;background:rgba(196,123,74,.18)}
+.pinOrb{position:absolute;z-index:3;padding:7px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--copper);font-size:12px;font-weight:800;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite;white-space:nowrap}
+.pinOrb::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:inherit;border-right:1px solid var(--copper);border-bottom:1px solid var(--copper);transform:translateX(-50%) rotate(45deg)}
+.pinOrb b{color:var(--copper2)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:6px;padding:20px;box-shadow:var(--shadow);position:relative}
+.card.arch{border-radius:var(--arch);padding-top:44px;text-align:center}
+.card h3{margin:0 0 8px;font-size:17px}.card p{color:var(--mut);line-height:1.6;font-size:14px}
+.kpi .lbl{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--copper2);font-weight:800}
+.kpi .val{font-size:36px;font-weight:900;letter-spacing:-.02em;margin:8px 0 4px}
+.kpi .sub{color:var(--mut);font-size:13px}.up{color:var(--good);font-weight:800}.down{color:var(--bad);font-weight:800}
+.secHead{display:flex;align-items:end;gap:14px;margin:30px 0 14px;flex-wrap:wrap}
+.secHead h2{margin:0;font-size:clamp(22px,3vw,32px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.secHead p{margin:0;color:var(--mut);font-size:14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+input,select,textarea{background:var(--bg2);border:1px solid var(--line2);border-radius:3px;padding:10px 13px;font-size:14px;min-height:42px}
+input::placeholder,textarea::placeholder{color:var(--mut)}
+.toolbar input[type=search]{flex:1;min-width:180px}
+label.f{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:6px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--txt)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper2);padding:10px 12px;border-bottom:1px solid var(--line2)}
+td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.rowHover:hover td{background:rgba(196,123,74,.07)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.06em;border:1px solid var(--line2);color:var(--copper2)}
+.pill.good{color:var(--good);border-color:var(--good)}.pill.bad{color:var(--bad);border-color:var(--bad)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.blue{color:var(--blue);border-color:var(--blue)}
+.empty{padding:36px;text-align:center;color:var(--mut);border:1px dashed var(--line2);border-radius:6px;font-size:15px}
+.bars{display:flex;align-items:end;gap:12px;height:170px;padding-top:16px}
+.barCol{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.bar{margin:0 auto 8px;width:70%;max-width:52px;border-radius:26px 26px 3px 3px;background:linear-gradient(180deg,var(--copper2),var(--clay));animation:barUp 1s cubic-bezier(.2,.9,.3,1) both;position:relative}
+.bar.alt{background:linear-gradient(180deg,var(--blue),#4c7182)}
+@keyframes barUp{from{height:4px!important}}
+.progress{height:10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--clay),var(--copper2));transition:width .6s}
+.scene{height:190px;border-radius:95px 95px 8px 8px;position:relative;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,#31485a,#c98a5a 68%,#5a4632)}
+.scene::before{content:"";position:absolute;left:16%;right:16%;bottom:0;height:72%;background:linear-gradient(180deg,rgba(20,18,16,.15),rgba(20,18,16,.55)),repeating-linear-gradient(180deg,rgba(255,214,160,.9) 0 10px,transparent 10px 26px),repeating-linear-gradient(90deg,rgba(255,214,160,.6) 0 12px,transparent 12px 30px);border:1px solid rgba(255,255,255,.35);border-bottom:0}
+.scene::after{content:"";position:absolute;width:64px;height:64px;border-radius:50%;right:14%;top:16%;background:radial-gradient(circle,#ffe3b3,#e09a63 70%);box-shadow:0 0 44px rgba(224,154,99,.8)}
+.scene.s2{background:linear-gradient(180deg,#1d2b33,#7fa8b8 62%,#3d4a42)}.scene.s3{background:linear-gradient(180deg,#3a2b3f,#a85f3d 66%,#2c2118)}
+.sceneTag{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(20,18,16,.72);color:#f0e8da;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:800}
+.listCard{padding:0;overflow:hidden}.listCard .body{padding:18px}
+.price{font-size:24px;font-weight:900}.price small{font-size:12px;color:var(--mut);font-weight:600}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin:8px 0}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px}
+.kcol{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px;min-height:220px}
+.kcol h4{margin:2px 0 12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--copper2)}
+.deal{background:var(--panel);border:1px solid var(--line2);border-radius:60px 60px 6px 6px;padding:26px 14px 14px;margin-bottom:12px;text-align:center;transition:.2s}
+.deal:hover{transform:translateY(-3px)}
+.mapBox{position:relative;height:480px;border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:
+ linear-gradient(rgba(127,168,184,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(127,168,184,.18) 1px,transparent 1px),
+ radial-gradient(500px 260px at 70% 20%,rgba(127,168,184,.35),transparent 70%),linear-gradient(150deg,var(--panel2),var(--bg2));
+ background-size:44px 44px,44px 44px,auto,auto}
+.mapRoad{position:absolute;background:rgba(216,205,184,.28);border-radius:99px}
+.mapPin{position:absolute;transform:translate(-50%,-100%);background:var(--copper);color:#fff;border:2px solid #fff3;border-radius:99px;padding:6px 11px;font-weight:900;font-size:12px;box-shadow:0 12px 24px rgba(0,0,0,.4);animation:floaty 4.5s ease-in-out infinite;z-index:2}
+.mapPin::after{content:"";position:absolute;left:50%;bottom:-8px;width:11px;height:11px;background:var(--copper);transform:translateX(-50%) rotate(45deg)}
+.mapPin.on{background:var(--ink);outline:2px solid var(--copper2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{background:transparent;border:1px solid var(--line2);padding:9px 16px;border-radius:99px;font-weight:800;font-size:13px;color:var(--mut)}
+.tab.on{background:var(--copper);color:#fff;border-color:var(--copper)}
+.timeline{border-left:2px dashed var(--line2);margin-left:8px;padding-left:22px;display:grid;gap:16px}
+.timeline div{position:relative}.timeline div::before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--copper);border:2px solid var(--bg)}
+.checkRow{display:flex;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line)}
+.checkRow input{width:20px;height:20px;accent-color:var(--copper);min-height:0}
+.scoreRing{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:conic-gradient(var(--copper) calc(var(--p)*1%),var(--bg2) 0);position:relative;flex:0 0 52px}
+.scoreRing::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--panel)}
+.scoreRing span{position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.9,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.tilt{transition:transform .25s;transform-style:preserve-3d}
+#toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);z-index:200;background:var(--ink);color:#f5ecdc;border:1px solid var(--copper);padding:13px 22px;border-radius:4px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;max-width:min(92vw,560px);text-align:center;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#modalWrap,#palette{position:fixed;inset:0;z-index:180;background:rgba(10,8,6,.66);backdrop-filter:blur(6px);display:none;place-items:start center;padding:8vh 16px 16px}
+#modalWrap.open,#palette.open{display:grid}
+.modal{background:var(--panel);border:1px solid var(--line2);border-radius:90px 90px 10px 10px;padding:52px 30px 30px;width:min(560px,94vw);max-height:82vh;overflow:auto;box-shadow:var(--shadow);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:translateY(26px) scale(.96);opacity:0}}
+.paletteBox{background:var(--panel);border:1px solid var(--line2);border-radius:10px;width:min(580px,94vw);overflow:hidden;box-shadow:var(--shadow)}
+.paletteBox input{width:100%;border:0;border-bottom:1px solid var(--line2);border-radius:0;padding:18px;font-size:17px;background:transparent;min-height:0}
+#paletteList{max-height:46vh;overflow:auto;padding:8px}
+#paletteList button{display:flex;gap:12px;width:100%;text-align:left;background:transparent;border:0;padding:12px;border-radius:4px;font-weight:700}
+#paletteList button:hover{background:rgba(196,123,74,.16)}
+.bottomNav{display:none}
+.spark{position:fixed;z-index:90;width:7px;height:7px;border-radius:50%;background:var(--copper2);pointer-events:none;animation:sparkFly .8s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.switch{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px 4px;border-bottom:1px solid var(--line)}
+.switch input{width:24px;height:24px;accent-color:var(--copper);min-height:0}
+.faqItem{border:1px solid var(--line);border-radius:6px;margin-bottom:10px;overflow:hidden}
+.faqItem button{width:100%;text-align:left;background:var(--panel);border:0;padding:17px 20px;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+.faqItem .ans{padding:0 20px 18px;color:var(--mut);line-height:1.65;display:none}
+.faqItem.open .ans{display:block}
+.invoiceRow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+@media(max-width:1080px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.towerStage{height:390px}}
+@media(max-width:820px){
+ .app{grid-template-columns:1fr}.rail{display:none}.main{padding:0 16px 120px}
+ .g2,.g3,.g4{grid-template-columns:1fr}.topbar h1{font-size:22px}.hidePhone{display:none!important}
+ table{display:block;overflow-x:auto;white-space:nowrap}.mapBox{height:400px}
+ .bottomNav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:120;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:8px;gap:4px;box-shadow:var(--shadow)}
+ .bottomNav button{flex:1;background:transparent;border:0;border-radius:12px;padding:9px 2px;font-size:10.5px;font-weight:800;color:var(--mut)}
+ .bottomNav button.on{background:var(--copper);color:#fff}
+ #toast{bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.tower{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="rail" aria-label="Meridian floorplan navigation">
+  <div class="brand"><div class="brandMark">M</div><div><b>MERIDIAN</b><small>Estates · Brokerage OS</small></div></div>
+  <span class="demoTag">Demo data · UI kit preview</span>
+  <nav id="railNav"></nav>
+  <div class="railFoot"><b>Broker of record</b><br>Demo brokerage, Dhaka &amp; beyond.<br><span class="kbd">Ctrl K</span> jump anywhere · <span class="kbd">T</span> theme · <span class="kbd">M</span> map</div>
+ </aside>
+ <div class="main">
+  <header class="topbar">
+   <div><div class="crumb" id="crumb">Studio / Overview</div><h1 id="pageTitle">Overview</h1></div>
+   <div class="spacer"></div>
+   <button class="btn ghost hidePhone" onclick="openPalette()">⌕ Search <span class="kbd">Ctrl K</span></button>
+   <button class="iconBtn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark and light theme">◐</button>
+   <button class="btn" onclick="go('addListing')">+ New listing</button>
+  </header>
+  <main id="screen" aria-live="polite"></main>
+ </div>
+</div>
+<nav class="bottomNav" id="bottomNav" aria-label="Phone navigation"></nav>
+<div id="palette" role="dialog" aria-label="Command palette"><div class="paletteBox">
+ <input id="paletteInp" placeholder="Jump to a room… listings, pipeline, valuation" oninput="renderPalette(this.value)">
+ <div id="paletteList"></div>
+</div></div>
+<div id="modalWrap" role="dialog" aria-modal="true"><div class="modal" id="modalBox"></div></div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const reduced=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
+let toastTimer=null;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3400)}
+function openModal(html){$("#modalBox").innerHTML=html;$("#modalWrap").classList.add("open")}
+function closeModal(){$("#modalWrap").classList.remove("open")}
+$("#modalWrap").addEventListener("click",e=>{if(e.target.id==="modalWrap")closeModal()});
+function downloadCSV(name,rows){
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+ try{const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),800)}catch(e){}
+ toast("CSV exported — "+(rows.length-1)+" rows ("+name+")");
+}
+function audit(action){state.audit.unshift({when:"Just now",who:"You (demo)",action})}
+/* ---------- demo state ---------- */
+const state={
+ listings:[
+  {id:1,title:"The Copper Arch Penthouse",addr:"12 Meridian Lane, Gulshan",area:"Gulshan",type:"Penthouse",status:"Active",price:1850000,beds:4,baths:5,sqft:4200,agent:"Arif Chowdhury",views:1284,enq:34,days:12,scene:""},
+  {id:2,title:"Stonebridge Lake Villa",addr:"4 Lakeview Road, Baridhara",area:"Baridhara",type:"Villa",status:"Active",price:2400000,beds:5,baths:6,sqft:6100,agent:"Nadia Islam",views:2011,enq:51,days:21,scene:"s2"},
+  {id:3,title:"Blueprint Row Townhouse",addr:"88 Architect Avenue, Banani",area:"Banani",type:"Townhouse",status:"Under offer",price:980000,beds:3,baths:4,sqft:2850,agent:"Arif Chowdhury",views:864,enq:22,days:9,scene:"s3"},
+  {id:4,title:"Clay Court Residence",addr:"21 Clay Court, Dhanmondi",area:"Dhanmondi",type:"Apartment",status:"Active",price:640000,beds:3,baths:3,sqft:2100,agent:"Tanvir Ahmed",views:733,enq:18,days:16,scene:"s2"},
+  {id:5,title:"The Atrium Duplex",addr:"7 Atrium Square, Uttara",area:"Uttara",type:"Duplex",status:"Active",price:720000,beds:4,baths:4,sqft:2600,agent:"Nadia Islam",views:512,enq:11,days:6,scene:""},
+  {id:6,title:"Harbourline Sky Flat",addr:"300 Harbourline, Chattogram",area:"Chattogram",type:"Apartment",status:"Sold",price:455000,beds:2,baths:2,sqft:1450,agent:"Tanvir Ahmed",views:1490,enq:40,days:44,scene:"s3"},
+  {id:7,title:"Vaulted Garden House",addr:"15 Vault Lane, Sylhet",area:"Sylhet",type:"Villa",status:"Active",price:890000,beds:4,baths:5,sqft:3800,agent:"Maya Rahman",views:689,enq:15,days:18,scene:"s2"},
+  {id:8,title:"Meridian Corner Loft",addr:"1 Corner Plot, Gulshan",area:"Gulshan",type:"Loft",status:"Draft",price:530000,beds:2,baths:2,sqft:1680,agent:"Maya Rahman",views:0,enq:0,days:2,scene:""}
+ ],
+ leads:[
+  {id:1,name:"Farhana Karim",phone:"+880 1711-204050",want:"4-bed penthouse, Gulshan",budget:1900000,stage:"Hot",score:92,source:"Open house"},
+  {id:2,name:"Daniel Osei",phone:"+880 1812-778899",want:"Lake villa with pool",budget:2500000,stage:"Viewing",score:85,source:"Referral"},
+  {id:3,name:"Priya Nair",phone:"+880 1913-334455",want:"Townhouse near schools",budget:1000000,stage:"Qualified",score:74,source:"Portal"},
+  {id:4,name:"Imran Hossain",phone:"+880 1614-990011",want:"Investment flat, Uttara",budget:700000,stage:"New",score:58,source:"Campaign"},
+  {id:5,name:"Sofia Marino",phone:"+880 1515-223344",want:"Duplex, quiet street",budget:780000,stage:"Qualified",score:69,source:"Portal"},
+  {id:6,name:"Rahim Uddin",phone:"+880 1316-556677",want:"Garden house, Sylhet",budget:920000,stage:"Hot",score:88,source:"Referral"},
+  {id:7,name:"Elena Petrova",phone:"+880 1717-889900",want:"Loft for studio living",budget:560000,stage:"New",score:47,source:"Campaign"}
+ ],
+ deals:[
+  {id:1,home:"Blueprint Row Townhouse",buyer:"Priya Nair",value:965000,stage:2,agent:"Arif Chowdhury"},
+  {id:2,home:"Stonebridge Lake Villa",buyer:"Daniel Osei",value:2350000,stage:1,agent:"Nadia Islam"},
+  {id:3,home:"The Copper Arch Penthouse",buyer:"Farhana Karim",value:1820000,stage:3,agent:"Arif Chowdhury"},
+  {id:4,home:"Vaulted Garden House",buyer:"Rahim Uddin",value:875000,stage:0,agent:"Maya Rahman"},
+  {id:5,home:"Clay Court Residence",buyer:"Sofia Marino",value:628000,stage:4,agent:"Tanvir Ahmed"},
+  {id:6,home:"The Atrium Duplex",buyer:"Imran Hossain",value:705000,stage:1,agent:"Nadia Islam"}
+ ],
+ viewings:[
+  {id:1,home:"The Copper Arch Penthouse",who:"Farhana Karim",date:"2026-12-14",time:"11:00",agent:"Arif Chowdhury"},
+  {id:2,home:"Stonebridge Lake Villa",who:"Daniel Osei",date:"2026-12-14",time:"15:30",agent:"Nadia Islam"},
+  {id:3,home:"Blueprint Row Townhouse",who:"Priya Nair",date:"2026-12-15",time:"10:00",agent:"Arif Chowdhury"}
+ ],
+ offers:[
+  {id:1,home:"Blueprint Row Townhouse",buyer:"Priya Nair",amount:940000,ask:980000,status:"Pending"},
+  {id:2,home:"The Copper Arch Penthouse",buyer:"Farhana Karim",amount:1790000,ask:1850000,status:"Pending"},
+  {id:3,home:"Vaulted Garden House",buyer:"Rahim Uddin",amount:860000,ask:890000,status:"Countered"}
+ ],
+ tasks:[
+  {t:"Title deed verified with registry",done:true},{t:"Buyer deposit received & receipted",done:true},
+  {t:"Mortgage offer letter on file",done:true},{t:"Home inspection report shared",done:false},
+  {t:"Utility transfer forms signed",done:false},{t:"Key handover scheduled",done:false}
+ ],
+ agents:[
+  {name:"Arif Chowdhury",area:"Gulshan · Banani",sales:14,volume:12400000,rating:4.9},
+  {name:"Nadia Islam",area:"Baridhara · Uttara",sales:11,volume:9800000,rating:4.8},
+  {name:"Maya Rahman",area:"Sylhet · Gulshan",sales:9,volume:7600000,rating:4.9},
+  {name:"Tanvir Ahmed",area:"Dhanmondi · Chattogram",sales:8,volume:6100000,rating:4.7}
+ ],
+ campaigns:[
+  {id:1,name:"Copper Arch launch film",channel:"Video + portal",budget:2400,spent:1510,leads:86,status:"Running"},
+  {id:2,name:"Lake Villa open-house invite",channel:"Email + SMS",budget:900,spent:900,leads:41,status:"Paused"},
+  {id:3,name:"First-home guide lead magnet",channel:"Social",budget:1200,spent:430,leads:132,status:"Running"}
+ ],
+ rsvps:[
+  {name:"Farhana Karim",event:"Copper Arch open house",guests:2},{name:"Daniel Osei",event:"Lake Villa twilight tour",guests:3},
+  {name:"Priya Nair",event:"Blueprint Row virtual tour",guests:1}
+ ],
+ docs:[
+  {id:1,name:"Sale agreement — Blueprint Row",party:"Priya Nair",status:"Awaiting signature"},
+  {id:2,name:"Agency mandate — Copper Arch",party:"Seller (demo)",status:"Signed"},
+  {id:3,name:"Deposit receipt — Clay Court",party:"Sofia Marino",status:"Signed"},
+  {id:4,name:"Disclosure pack — Lake Villa",party:"Daniel Osei",status:"Draft"}
+ ],
+ saved:[1,2],enquiries:[{who:"Farhana Karim",msg:"Is the terrace included in the service charge?",when:"2h ago"},{who:"Daniel Osei",msg:"Can we view at sunset this week?",when:"Yesterday"}],
+ audit:[{when:"09:12",who:"Arif Chowdhury",action:"Advanced Copper Arch deal to Closing"},{when:"08:47",who:"Nadia Islam",action:"Sent disclosure pack for signature"},{when:"Yesterday",who:"You (demo)",action:"Exported listings CSV"}],
+ promo:0,plan:249,selListing:1,selLead:1,mapArea:"All",portalTab:"saved",period:"30d"
+};
+const STAGES=["Enquiry","Viewing","Offer","Closing","Completed"];
+/* ---------- navigation ---------- */
+const SCREENS=[
+ ["overview","01","Overview","Studio"],["listings","02","Listings","Market"],["listingDetail","03","Listing detail","Market"],
+ ["addListing","04","Add listing","Market"],["map","05","Map-first search","Market"],["leads","06","Leads CRM","Clients"],
+ ["leadDetail","07","Lead detail","Clients"],["pipeline","08","Deal pipeline","Clients"],["viewings","09","Viewings calendar","Clients"],
+ ["offers","10","Offers","Clients"],["closing","11","Transactions & closing","Operations"],["commission","12","Commission calculator","Operations"],
+ ["agents","13","Agents leaderboard","Operations"],["campaigns","14","Marketing campaigns","Operations"],["openHouse","15","Open house & tours","Operations"],
+ ["valuation","16","Valuation (CMA)","Operations"],["documents","17","Documents & e-sign","Operations"],["portal","18","Client portal","Clients"],
+ ["analytics","19","Analytics reports","Studio"],["billing","20","Billing & plan","Studio"],["team","21","Team, roles & audit","Studio"],
+ ["settings","22","Settings","Studio"],["auth","23","Sign in","Studio"],["help","24","Help & FAQ","Studio"]
+];
+let cur="overview";
+function buildNav(){
+ const rooms={};SCREENS.forEach(s=>{(rooms[s[3]]=rooms[s[3]]||[]).push(s)});
+ $("#railNav").innerHTML=Object.keys(rooms).map(r=>'<div class="room" data-room="'+r+'">'+
+  rooms[r].map(s=>'<button class="navBtn" data-nav="'+s[0]+'" onclick="go(\''+s[0]+'\')"><span class="no">'+s[1]+'</span>'+s[2]+'</button>').join("")+"</div>").join("");
+ const phone=[["overview","Home"],["listings","Homes"],["map","Map"],["pipeline","Deals"],["portal","Portal"]];
+ $("#bottomNav").innerHTML=phone.map(p=>'<button data-nav="'+p[0]+'" onclick="go(\''+p[0]+'\')">'+p[1]+'</button>').join("");
+}
+function go(id){cur=id;const s=SCREENS.find(x=>x[0]===id)||SCREENS[0];
+ $("#pageTitle").textContent=s[2];$("#crumb").textContent=s[3]+" / "+s[2];
+ $$("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===id));
+ $("#screen").innerHTML=VIEWS[id]();afterRender();if(typeof INIT!=="undefined"&&INIT[id])INIT[id]();window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+}
+function afterRender(){
+ $$(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%6*70)+"ms";requestAnimationFrame(()=>el.classList.add("in"))});
+ $$("[data-count]").forEach(el=>{const end=parseFloat(el.dataset.count),pre=el.dataset.pre||"",suf=el.dataset.suf||"";
+  if(reduced){el.textContent=pre+end.toLocaleString()+suf;return}
+  const t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/900);el.textContent=pre+Math.round(end*(1-Math.pow(1-p,3))).toLocaleString()+suf;if(p<1)requestAnimationFrame(tick)})(t0)});
+ $$(".tilt").forEach(card=>{card.addEventListener("pointermove",e=>{if(reduced)return;const r=card.getBoundingClientRect();
+   card.style.transform="perspective(900px) rotateY("+(((e.clientX-r.left)/r.width-.5)*7)+"deg) rotateX("+(-((e.clientY-r.top)/r.height-.5)*7)+"deg) translateY(-3px)"});
+  card.addEventListener("pointerleave",()=>card.style.transform="")});
+}
+function kpi(lbl,val,sub,pre,suf){return '<div class="card kpi reveal"><div class="lbl">'+lbl+'</div><div class="val" data-count="'+val+'" data-pre="'+(pre||"")+'" data-suf="'+(suf||"")+'">0</div><div class="sub">'+sub+'</div></div>'}
+function secHead(t,p,extra){return '<div class="secHead"><div><h2>'+t+'</h2><p>'+p+'</p></div><div class="spacer"></div>'+(extra||"")+"</div>"}
+function statusPill(s){const c=/Active|Signed|Running|Completed|Accepted|Hot/.test(s)?"good":/Sold|Rejected|Paused/.test(s)?"bad":/offer|Pending|Awaiting|Countered|Draft|Closing/.test(s)?"warn":"blue";return '<span class="pill '+c+'">'+esc(s)+"</span>"}
+function towerHTML(){return '<div class="towerStage" id="towerStage" aria-hidden="true"><div class="tower" id="tower">'+
+ '<div class="face front"></div><div class="face back"></div><div class="face right"></div><div class="face left"></div><div class="face roof"></div><div class="towerCrown"></div></div>'+
+ '<div class="pinOrb" style="left:2%;top:16%">Gulshan <b>$1.85M</b></div><div class="pinOrb" style="right:0;top:38%;animation-delay:1.2s">Baridhara <b>$2.4M</b></div>'+
+ '<div class="pinOrb" style="left:6%;bottom:14%;animation-delay:2.1s">Banani <b>$980k</b></div></div>'}
+function bars(data){const max=Math.max(...data.map(d=>d[1]));return '<div class="bars">'+data.map((d,i)=>'<div class="barCol"><div class="bar'+(i%2?" alt":"")+'" style="height:'+Math.max(14,d[1]/max*128)+'px"></div>'+d[0]+"<br><b>"+d[1]+"</b></div>").join("")+"</div>"}
+const VIEWS={};
+/* ---------- 1 Overview ---------- */
+VIEWS.overview=()=>'<section class="hero"><div><div class="eyebrow">Luxury brokerage operating system</div>'+
+ '<h2 class="kinetic"><span class="line"><span>Sell the</span></span><span class="line"><span>architecture</span></span><span class="line"><span>of desire.</span></span></h2>'+
+ '<p class="lede">Listings, map search, CRM, viewings, offers and closing — one stone-and-copper studio for a brokerage that sells homes like landmarks. Demo data throughout; every button works.</p>'+
+ '<div class="heroCtas"><button class="btn" onclick="go(\'listings\')">Browse listings</button><button class="btn ghost" onclick="go(\'map\')">Open map search</button><button class="btn ghost" onclick="go(\'pipeline\')">Deal pipeline</button></div></div>'+
+ towerHTML()+"</section>"+
+ '<div class="grid g4">'+kpi("Active listings",state.listings.filter(l=>l.status==="Active").length,'<span class="up">▲ 2</span> this week')+
+ kpi("Pipeline value",Math.round(state.deals.reduce((a,d)=>a+d.value,0)/1000),"across "+state.deals.length+" live deals","$","k")+
+ kpi("Hot leads",state.leads.filter(l=>l.stage==="Hot").length,"score 85+ · reply within the hour")+
+ kpi("Viewings booked",state.viewings.length,"next: "+esc(state.viewings[0].date)+" "+esc(state.viewings[0].time))+"</div>"+
+ secHead("Needs attention","Three things a principal broker checks first.")+
+ '<div class="grid g3">'+
+ '<div class="card arch reveal tilt"><h3>2 offers waiting</h3><p>Blueprint Row and Copper Arch offers expire soon. Counter or accept before the buyers cool.</p><button class="btn small" onclick="go(\'offers\')">Review offers</button></div>'+
+ '<div class="card arch reveal tilt"><h3>Closing checklist</h3><p>'+state.tasks.filter(t=>t.done).length+" of "+state.tasks.length+' tasks done on the Clay Court closing. Inspection report is the blocker.</p><button class="btn small" onclick="go(\'closing\')">Open checklist</button></div>'+
+ '<div class="card arch reveal tilt"><h3>Hot lead, no reply</h3><p>Farhana Karim scored 92 and asked about the terrace service charge 2 hours ago.</p><button class="btn small" onclick="openLead(1)">Open lead</button></div></div>'+
+ secHead("Pipeline by stage","Deal count across the five stages (demo).")+
+ '<div class="card reveal">'+bars(STAGES.map((s,i)=>[s,state.deals.filter(d=>d.stage===i).length]))+"</div>"+
+ secHead("Latest listings","Fresh to the studio floor.")+'<div class="grid g3">'+state.listings.slice(0,3).map(listingCard).join("")+"</div>";
+function listingCard(l){return '<article class="card listCard reveal tilt"><div class="scene '+l.scene+'"><span class="sceneTag">⌖ '+esc(l.area)+" · "+esc(l.status)+'</span></div><div class="body">'+
+ "<h3>"+esc(l.title)+"</h3><div class=\"price\">"+money(l.price)+' <small>'+money(l.price/l.sqft)+"/sq ft</small></div>"+
+ '<div class="meta"><span>'+l.beds+" beds</span><span>"+l.baths+" baths</span><span>"+l.sqft.toLocaleString()+" sq ft</span><span>"+l.days+" days listed</span></div>"+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" onclick="openListing('+l.id+')">View home</button>'+
+ '<button class="btn ghost small" onclick="toggleSave('+l.id+')">'+(state.saved.includes(l.id)?"♥ Saved":"♡ Save")+'</button>'+
+ '<button class="btn ghost small" onclick="go(\'viewings\')">Book viewing</button></div></div></article>'}
+function openListing(id){state.selListing=id;go("listingDetail")}
+function toggleSave(id){const i=state.saved.indexOf(id);if(i>=0){state.saved.splice(i,1);toast("Removed from saved homes")}else{state.saved.push(id);toast("Saved to the client portal ♥")}go(cur)}
+/* ---------- 2 Listings ---------- */
+VIEWS.listings=()=>secHead("Listings","Search, filter, sort and export the studio portfolio (demo).",
+ '<button class="btn ghost" onclick="exportListings()">Export CSV</button> <button class="btn" onclick="go(\'addListing\')">+ Add listing</button>')+
+ '<div class="toolbar"><input type="search" id="lsQ" placeholder="Search title, address, area, agent…" oninput="filterListings()">'+
+ '<select id="lsStatus" onchange="filterListings()"><option>All statuses</option><option>Active</option><option>Under offer</option><option>Sold</option><option>Draft</option></select>'+
+ '<select id="lsType" onchange="filterListings()"><option>All types</option>'+[...new Set(state.listings.map(l=>l.type))].map(t=>"<option>"+t+"</option>").join("")+"</select>"+
+ '<select id="lsSort" onchange="filterListings()"><option value="new">Sort: newest</option><option value="hi">Price: high → low</option><option value="lo">Price: low → high</option><option value="views">Most viewed</option></select></div>'+
+ '<div id="lsGrid" class="grid g3"></div><div id="lsEmpty"></div>';
+function filteredListings(){const q=($("#lsQ")?$("#lsQ").value:"").toLowerCase(),st=$("#lsStatus")?$("#lsStatus").value:"All statuses",
+ tp=$("#lsType")?$("#lsType").value:"All types",so=$("#lsSort")?$("#lsSort").value:"new";
+ let rows=state.listings.filter(l=>(st==="All statuses"||l.status===st)&&(tp==="All types"||l.type===tp)&&
+  (l.title+" "+l.addr+" "+l.area+" "+l.agent).toLowerCase().includes(q));
+ if(so==="hi")rows.sort((a,b)=>b.price-a.price);if(so==="lo")rows.sort((a,b)=>a.price-b.price);
+ if(so==="views")rows.sort((a,b)=>b.views-a.views);if(so==="new")rows.sort((a,b)=>a.days-b.days);return rows}
+function filterListings(){const rows=filteredListings();$("#lsGrid").innerHTML=rows.map(listingCard).join("");
+ $("#lsEmpty").innerHTML=rows.length?"":'<div class="empty">No home matches that search. Try a wider net — or <button class="btn small" onclick="go(\'addListing\')">add the listing</button></div>';
+ afterRender()}
+function exportListings(){const rows=[["Title","Address","Area","Type","Status","Price","Beds","Sqft","Agent"]].concat(state.listings.map(l=>[l.title,l.addr,l.area,l.type,l.status,l.price,l.beds,l.sqft,l.agent]));downloadCSV("meridian-listings.csv",rows);audit("Exported listings CSV")}
+/* ---------- 3 Listing detail ---------- */
+VIEWS.listingDetail=()=>{const l=state.listings.find(x=>x.id===state.selListing)||state.listings[0];
+ return secHead(l.title,esc(l.addr)+" · listed by "+esc(l.agent)+" (demo)",'<button class="btn ghost" onclick="go(\'listings\')">← All listings</button>')+
+ '<div class="grid g3"><div class="scene '+l.scene+'"><span class="sceneTag">Exterior · CSS scene</span></div>'+
+ '<div class="scene s2"><span class="sceneTag">Atrium hall · CSS scene</span></div><div class="scene s3"><span class="sceneTag">Terrace at dusk · CSS scene</span></div></div>'+
+ '<div class="grid g2" style="margin-top:16px"><div class="card reveal"><div class="price">'+money(l.price)+' <small>'+money(l.price/l.sqft)+' per sq ft</small></div>'+
+ '<div class="meta"><span>'+l.beds+' beds</span><span>'+l.baths+' baths</span><span>'+l.sqft.toLocaleString()+' sq ft</span><span>'+l.views.toLocaleString()+' views</span><span>'+l.enq+' enquiries</span></div>'+
+ "<p>Arched steel windows, honed stone floors and a copper-clad kitchen. Sold with the studio's full disclosure pack and a twilight viewing slot for serious buyers.</p>"+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="go(\'viewings\')">Book a viewing</button>'+
+ '<button class="btn ghost" onclick="toggleSave('+l.id+')">'+(state.saved.includes(l.id)?"♥ Saved":"♡ Save home")+'</button>'+
+ '<button class="btn ghost" onclick="go(\'offers\')">Make an offer</button><button class="btn ghost" onclick="go(\'valuation\')">Value a similar home</button></div></div>'+
+ '<div class="card reveal"><h3>Price history</h3>'+bars([["Listed",Math.round(l.price*1.06/1000)],["Week 2",Math.round(l.price*1.03/1000)],["Today",Math.round(l.price/1000)]])+
+ '<p>Asking price in $k. One measured reduction keeps momentum without signalling distress.</p></div></div>'+
+ secHead("Enquiries","Buyer questions on this home.")+'<div class="card reveal">'+
+ state.enquiries.map(e=>'<div class="checkRow"><div style="flex:1"><b>'+esc(e.who)+'</b> <span style="color:var(--mut)">· '+esc(e.when)+'</span><br>'+esc(e.msg)+'</div><button class="btn ghost small" onclick="replyEnquiry(\''+esc(e.who)+'\')">Reply</button></div>').join("")+
+ '<div class="toolbar"><input type="text" id="enqMsg" placeholder="Add an enquiry note…" style="flex:1"><button class="btn" onclick="addEnquiry()">Add enquiry</button></div></div>'};
+function replyEnquiry(who){toast("Reply drafted to "+who+" — demo, nothing sent")}
+function addEnquiry(){const v=$("#enqMsg").value.trim();if(!v){toast("Write the enquiry first");return}
+ state.enquiries.unshift({who:"You (demo)",msg:v,when:"Just now"});toast("Enquiry added to the listing");go("listingDetail")}
+/* ---------- 4 Add listing ---------- */
+VIEWS.addListing=()=>secHead("Add a listing","Duplicate addresses are refused so the portfolio stays clean.")+
+ '<div class="card reveal" style="max-width:760px"><div class="grid g2">'+
+ '<label class="f">Listing title<input id="alTitle" placeholder="e.g. The Copper Arch Penthouse"></label>'+
+ '<label class="f">Address<input id="alAddr" placeholder="Street, area"></label>'+
+ '<label class="f">Area<select id="alArea"><option>Gulshan</option><option>Banani</option><option>Baridhara</option><option>Dhanmondi</option><option>Uttara</option><option>Chattogram</option><option>Sylhet</option></select></label>'+
+ '<label class="f">Type<select id="alType"><option>Apartment</option><option>Penthouse</option><option>Villa</option><option>Townhouse</option><option>Duplex</option><option>Loft</option></select></label>'+
+ '<label class="f">Asking price ($)<input id="alPrice" type="number" min="1" placeholder="850000"></label>'+
+ '<label class="f">Floor area (sq ft)<input id="alSqft" type="number" min="1" placeholder="2400"></label>'+
+ '<label class="f">Beds<input id="alBeds" type="number" min="0" value="3"></label>'+
+ '<label class="f">Baths<input id="alBaths" type="number" min="0" value="3"></label></div>'+
+ '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="saveListing()">Publish listing</button>'+
+ '<button class="btn ghost" onclick="fillDemoListing()">Fill demo values</button><button class="btn ghost" onclick="go(\'listings\')">Cancel</button></div></div>';
+function fillDemoListing(){$("#alTitle").value="The Lantern Court Residence";$("#alAddr").value="9 Lantern Court, Banani";$("#alPrice").value="1120000";$("#alSqft").value="3100";toast("Demo values filled — now publish")}
+function saveListing(){const title=$("#alTitle").value.trim(),addr=$("#alAddr").value.trim(),price=parseFloat($("#alPrice").value),sqft=parseFloat($("#alSqft").value);
+ if(!title||!addr){toast("Title and address are required");return}
+ if(!(price>0)||!(sqft>0)){toast("Price and floor area must be positive numbers");return}
+ if(state.listings.some(l=>l.addr.toLowerCase()===addr.toLowerCase())){toast("Duplicate address refused — that home is already listed");return}
+ state.listings.unshift({id:Date.now(),title,addr,area:$("#alArea").value,type:$("#alType").value,status:"Active",price,beds:+$("#alBeds").value||0,baths:+$("#alBaths").value||0,sqft,agent:"You (demo)",views:0,enq:0,days:0,scene:"s2"});
+ audit("Published listing: "+title);toast("Listing published — "+title);go("listings")}
+/* ---------- 5 Map-first ---------- */
+const PINPOS={Gulshan:[62,30],Baridhara:[76,20],Banani:[54,42],Dhanmondi:[30,58],Uttara:[38,16],Chattogram:[84,78],Sylhet:[16,26]};
+VIEWS.map=()=>{const areas=["All",...new Set(state.listings.map(l=>l.area))];
+ const rows=state.listings.filter(l=>state.mapArea==="All"||l.area===state.mapArea);
+ return secHead("Map-first search","Click a price pin to filter the homes beneath it (CSS map, demo).")+
+ '<div class="tabs">'+areas.map(a=>'<button class="tab'+(state.mapArea===a?" on":"")+'" onclick="mapFilter(\''+a+'\')">'+a+"</button>").join("")+"</div>"+
+ '<div class="mapBox reveal"><div class="mapRoad" style="left:-5%;top:46%;width:115%;height:16px;transform:rotate(-7deg)"></div>'+
+ '<div class="mapRoad" style="left:44%;top:-5%;width:14px;height:115%;transform:rotate(9deg)"></div>'+
+ '<div class="mapRoad" style="left:-5%;top:74%;width:115%;height:10px;transform:rotate(4deg)"></div>'+
+ state.listings.filter(l=>l.status!=="Draft").map((l,i)=>{const p=PINPOS[l.area]||[50,50];
+  return '<button class="mapPin'+(state.mapArea===l.area?" on":"")+'" style="left:'+(p[0]+(i%3-1)*4)+'%;top:'+(p[1]+(i%2)*7)+'%;animation-delay:'+(i*.4)+'s" onclick="mapPin(\''+l.area+'\','+l.id+')">'+money(l.price).replace(",000","k")+"</button>"}).join("")+
+ '<span class="sceneTag" style="left:14px;bottom:14px">⌖ '+esc(state.mapArea==="All"?"All areas":state.mapArea)+" · "+rows.length+" homes</span></div>"+
+ '<div class="grid g3" style="margin-top:16px">'+rows.map(listingCard).join("")+"</div>"+
+ (rows.length?"":'<div class="empty">No homes in this area yet.</div>')};
+function mapFilter(a){state.mapArea=a;go("map")}
+function mapPin(area,id){state.mapArea=area;const l=state.listings.find(x=>x.id===id);toast("⌖ "+area+" — "+(l?l.title:"")+" selected");go("map")}
+/* ---------- 6 Leads CRM ---------- */
+VIEWS.leads=()=>secHead("Leads CRM","Scored buyers, stage filters and duplicate-phone protection (demo).",
+ '<button class="btn ghost" onclick="exportLeads()">Export CSV</button> <button class="btn" onclick="addLeadForm()">+ Add lead</button>')+
+ '<div class="toolbar"><input type="search" id="ldQ" placeholder="Search name, phone, what they want…" oninput="filterLeads()">'+
+ '<select id="ldStage" onchange="filterLeads()"><option>All stages</option><option>New</option><option>Qualified</option><option>Viewing</option><option>Hot</option></select></div>'+
+ '<div class="card reveal" style="padding:6px 14px"><table><thead><tr><th>Buyer</th><th>Wants</th><th>Budget</th><th>Stage</th><th>Score</th><th></th></tr></thead><tbody id="ldRows"></tbody></table><div id="ldEmpty"></div></div>';
+function filterLeads(){const q=($("#ldQ")?$("#ldQ").value:"").toLowerCase(),st=$("#ldStage")?$("#ldStage").value:"All stages";
+ const rows=state.leads.filter(l=>(st==="All stages"||l.stage===st)&&(l.name+" "+l.phone+" "+l.want).toLowerCase().includes(q));
+ $("#ldRows").innerHTML=rows.map(l=>'<tr class="rowHover"><td><b>'+esc(l.name)+'</b><br><span style="color:var(--mut)">'+esc(l.phone)+" · "+esc(l.source)+'</span></td><td>'+esc(l.want)+"</td><td>"+money(l.budget)+"</td><td>"+statusPill(l.stage)+
+ '</td><td><div class="scoreRing" style="--p:'+l.score+'"><span>'+l.score+'</span></div></td><td><button class="btn ghost small" onclick="openLead('+l.id+')">Open</button></td></tr>').join("");
+ $("#ldEmpty").innerHTML=rows.length?"":'<div class="empty">No buyer matches — widen the search or add the lead.</div>'}
+function exportLeads(){downloadCSV("meridian-leads.csv",[["Name","Phone","Wants","Budget","Stage","Score","Source"]].concat(state.leads.map(l=>[l.name,l.phone,l.want,l.budget,l.stage,l.score,l.source])));audit("Exported leads CSV")}
+function addLeadForm(){openModal('<h3 style="margin-top:0">Add a buyer lead</h3>'+
+ '<label class="f">Full name<input id="nlName" placeholder="Buyer name"></label>'+
+ '<label class="f">Phone<input id="nlPhone" placeholder="+880 1…"></label>'+
+ '<label class="f">What they want<input id="nlWant" placeholder="e.g. 3-bed in Banani"></label>'+
+ '<label class="f">Budget ($)<input id="nlBudget" type="number" placeholder="750000"></label>'+
+ '<div style="display:flex;gap:10px"><button class="btn" onclick="saveLead()">Save lead</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>')}
+function saveLead(){const name=$("#nlName").value.trim(),phone=$("#nlPhone").value.trim(),want=$("#nlWant").value.trim(),budget=parseFloat($("#nlBudget").value);
+ if(!name||!phone){toast("Name and phone are required");return}
+ const digits=phone.replace(/\D/g,"");
+ if(state.leads.some(l=>l.phone.replace(/\D/g,"")===digits)){toast("Duplicate phone refused — this buyer is already in the CRM");return}
+ state.leads.unshift({id:Date.now(),name,phone,want:want||"To be qualified",budget:budget>0?budget:0,stage:"New",score:50,source:"Manual"});
+ closeModal();audit("Added lead: "+name);toast("Lead added — "+name);go("leads")}
+/* ---------- 7 Lead detail ---------- */
+function openLead(id){state.selLead=id;go("leadDetail")}
+VIEWS.leadDetail=()=>{const l=state.leads.find(x=>x.id===state.selLead)||state.leads[0];
+ return secHead(l.name,esc(l.want)+" · budget "+money(l.budget)+" · via "+esc(l.source)+" (demo)",'<button class="btn ghost" onclick="go(\'leads\')">← All leads</button>')+
+ '<div class="grid g2"><div class="card reveal"><h3>Relationship timeline</h3><div class="timeline">'+
+ "<div><b>Enquiry received</b><br><span style='color:var(--mut)'>Asked about terrace service charges · 2h ago</span></div>"+
+ "<div><b>Open house attended</b><br><span style='color:var(--mut)'>Stayed 40 minutes, photographed the atrium · Saturday</span></div>"+
+ "<div><b>Pre-approval shared</b><br><span style='color:var(--mut)'>Bank letter on file, budget confirmed · last week</span></div></div>"+
+ '<div class="toolbar"><button class="btn small" onclick="go(\'viewings\')">Book viewing</button><button class="btn ghost small" onclick="advanceLeadStage('+l.id+')">Advance stage</button>'+
+ '<button class="btn ghost small" onclick="toast(\'Call logged (demo) — nothing dialled\')">Log a call</button></div></div>'+
+ '<div class="card reveal"><h3>Follow-up studio</h3><p>AI draft is a <b>demo template</b> — review before sending, nothing leaves this page.</p>'+
+ '<div class="tabs"><button class="tab on" id="tplEn" onclick="leadTemplate(\'en\','+l.id+')">English</button><button class="tab" id="tplBn" onclick="leadTemplate(\'bn\','+l.id+')">বাংলা</button>'+
+ '<button class="tab" id="tplAi" onclick="leadTemplate(\'ai\','+l.id+')">AI draft (demo)</button></div>'+
+ '<textarea id="leadMsg" rows="5" style="width:100%">'+esc(leadTemplateText("en",l))+"</textarea>"+
+ '<div class="toolbar"><button class="btn" onclick="sendLeadMsg(\''+esc(l.name)+'\')">Send follow-up (demo)</button>'+
+ '<button class="btn ghost" onclick="copyLeadMsg()">Copy text</button></div></div></div>'};
+function leadTemplateText(kind,l){const first=l.name.split(" ")[0];
+ if(kind==="bn")return "আসসালামু আলাইকুম "+first+", আপনার পছন্দের বাসাটি আবার দেখতে চাইলে এই সপ্তাহে সন্ধ্যায় একটি প্রাইভেট ভিউয়িং সাজাতে পারি। কোন দিনটি আপনার জন্য সুবিধাজনক হবে? — Meridian Estates (ডেমো)";
+ if(kind==="ai")return "[AI draft · demo] Hi "+first+" — homes matching \""+l.want+"\" at your "+money(l.budget)+" budget moved fast this week. I held a twilight slot for you; shall I confirm it before it goes to the next buyer?";
+ return "Hi "+first+", thanks for visiting. I can arrange a private twilight viewing this week and walk through the service-charge breakdown in person. Which evening suits you? — Meridian Estates (demo)"}
+function leadTemplate(kind,id){const l=state.leads.find(x=>x.id===id);$("#leadMsg").value=leadTemplateText(kind,l);
+ ["En","Bn","Ai"].forEach(k=>{const el=$("#tpl"+k);if(el)el.classList.toggle("on",k.toLowerCase()===kind)});toast(kind==="ai"?"AI demo draft loaded — review before sending":"Template loaded")}
+function sendLeadMsg(name){if(!$("#leadMsg").value.trim()){toast("Message is empty");return}toast("Follow-up sent to "+name+" (demo — nothing left this page)");audit("Sent follow-up to "+name)}
+function copyLeadMsg(){try{navigator.clipboard.writeText($("#leadMsg").value)}catch(e){}toast("Follow-up text copied")}
+function advanceLeadStage(id){const order=["New","Qualified","Viewing","Hot"],l=state.leads.find(x=>x.id===id);
+ const i=order.indexOf(l.stage);if(i>=order.length-1){toast(l.name+" is already Hot — close the deal");return}
+ l.stage=order[i+1];l.score=Math.min(99,l.score+6);toast(l.name+" advanced to "+l.stage);go("leadDetail")}
+/* ---------- 8 Pipeline ---------- */
+VIEWS.pipeline=()=>secHead("Deal pipeline","Advance each deal stage by stage — completed deals bank the commission (demo).",
+ '<button class="btn ghost" onclick="exportDeals()">Export CSV</button>')+
+ '<div class="kanban">'+STAGES.map((s,i)=>'<div class="kcol"><h4>'+s+" · "+state.deals.filter(d=>d.stage===i).length+"</h4>"+
+  state.deals.filter(d=>d.stage===i).map(d=>'<div class="deal"><b>'+esc(d.home)+'</b><br><span style="color:var(--mut)">'+esc(d.buyer)+" · "+esc(d.agent)+'</span><div class="price" style="font-size:19px;margin:8px 0">'+money(d.value)+"</div>"+
+  (d.stage<4?'<button class="btn small" onclick="advanceDeal('+d.id+')">Advance → '+STAGES[d.stage+1]+"</button>":statusPill("Completed"))+"</div>").join("")+
+  (state.deals.some(d=>d.stage===i)?"":'<div class="empty" style="padding:18px">No deals here</div>')+"</div>").join("")+"</div>"+
+ '<div class="card reveal"><h3>Weighted forecast</h3><p>Stage-weighted pipeline value: <b>'+money(state.deals.reduce((a,d)=>a+d.value*[.1,.3,.6,.85,1][d.stage],0))+'</b> (demo weights 10/30/60/85/100%).</p>'+
+ '<button class="btn ghost small" onclick="go(\'analytics\')">See analytics</button></div>';
+function advanceDeal(id){const d=state.deals.find(x=>x.id===id);if(d.stage>=4)return;d.stage++;
+ audit("Advanced "+d.home+" to "+STAGES[d.stage]);toast(d.home+" → "+STAGES[d.stage]);go("pipeline")}
+function exportDeals(){downloadCSV("meridian-deals.csv",[["Home","Buyer","Value","Stage","Agent"]].concat(state.deals.map(d=>[d.home,d.buyer,d.value,STAGES[d.stage],d.agent])))}
+/* ---------- 9 Viewings ---------- */
+VIEWS.viewings=()=>secHead("Viewings calendar","Double-booking the same home, date and time is blocked (demo).")+
+ '<div class="grid g2"><div class="card reveal"><h3>Book a viewing</h3>'+
+ '<label class="f">Home<select id="vwHome">'+state.listings.filter(l=>l.status!=="Sold").map(l=>"<option>"+esc(l.title)+"</option>").join("")+"</select></label>"+
+ '<label class="f">Buyer name<input id="vwWho" placeholder="Buyer name"></label>'+
+ '<div class="grid g2"><label class="f">Date<input id="vwDate" type="date" value="2026-12-16"></label>'+
+ '<label class="f">Time<input id="vwTime" type="time" value="11:00"></label></div>'+
+ '<label class="f">Agent<select id="vwAgent">'+state.agents.map(a=>"<option>"+esc(a.name)+"</option>").join("")+"</select></label>"+
+ '<button class="btn" onclick="bookViewing()">Book viewing</button></div>'+
+ '<div class="card reveal"><h3>Upcoming viewings</h3><div id="vwList">'+
+ state.viewings.map(v=>'<div class="checkRow"><div style="flex:1"><b>'+esc(v.home)+'</b><br><span style="color:var(--mut)">'+esc(v.who)+" · "+esc(v.date)+" "+esc(v.time)+" · "+esc(v.agent)+'</span></div>'+
+ '<button class="btn ghost small" onclick="remindViewing(\''+esc(v.who)+'\')">Remind</button><button class="btn danger small" onclick="cancelViewing('+v.id+')">Cancel</button></div>').join("")+
+ (state.viewings.length?"":'<div class="empty">No viewings booked yet.</div>')+"</div></div></div>";
+function bookViewing(){const home=$("#vwHome").value,who=$("#vwWho").value.trim(),date=$("#vwDate").value,time=$("#vwTime").value,agent=$("#vwAgent").value;
+ if(!who){toast("Buyer name is required");return}if(!date||!time){toast("Pick a date and time");return}
+ if(state.viewings.some(v=>v.home===home&&v.date===date&&v.time===time)){toast("Time conflict blocked — that home is already booked then");return}
+ if(state.viewings.some(v=>v.agent===agent&&v.date===date&&v.time===time)){toast("Time conflict blocked — "+agent+" is already showing a home then");return}
+ state.viewings.push({id:Date.now(),home,who,date,time,agent});audit("Booked viewing: "+home);
+ toast("Viewing booked — "+home+", "+date+" "+time);go("viewings")}
+function remindViewing(who){toast("Bangla + English reminder sent to "+who+" (demo)")}
+function cancelViewing(id){state.viewings=state.viewings.filter(v=>v.id!==id);toast("Viewing cancelled");go("viewings")}
+/* ---------- 10 Offers ---------- */
+VIEWS.offers=()=>secHead("Offers","Counter, accept or decline — every move is logged to the audit trail (demo).")+
+ '<div class="grid g3">'+state.offers.map(o=>'<div class="card arch reveal"><h3>'+esc(o.home)+'</h3><p>'+esc(o.buyer)+" offered</p>"+
+ '<div class="price">'+money(o.amount)+'</div><p>Asking '+money(o.ask)+" · "+Math.round(o.amount/o.ask*100)+"% of ask</p>"+statusPill(o.status)+
+ '<label class="f" style="text-align:left;margin-top:14px">Counter at ($)<input id="counter-'+o.id+'" type="number" value="'+Math.round((o.amount+o.ask)/2)+'"></label>'+
+ '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn small" onclick="counterOffer('+o.id+')">Counter</button>'+
+ '<button class="btn good small" onclick="decideOffer('+o.id+',\'Accepted\')">Accept</button>'+
+ '<button class="btn danger small" onclick="decideOffer('+o.id+',\'Rejected\')">Reject</button></div></div>').join("")+"</div>"+
+ (state.offers.length?"":'<div class="empty">No offers yet — they land here the moment a buyer bids.</div>');
+function counterOffer(id){const o=state.offers.find(x=>x.id===id),v=parseFloat($("#counter-"+id).value);
+ if(!(v>0)){toast("Counter amount must be a positive number");return}
+ if(v<=o.amount){toast("Counter must sit above the buyer's "+money(o.amount));return}
+ o.status="Countered";o.amount=v;audit("Countered "+o.home+" at "+money(v));
+ toast("Counter-offer sent — "+o.home+" at "+money(v));go("offers")}
+function decideOffer(id,verdict){const o=state.offers.find(x=>x.id===id);o.status=verdict;
+ audit(verdict+" offer on "+o.home);toast("Offer "+verdict.toLowerCase()+" — "+o.home);go("offers")}
+/* ---------- 11 Closing ---------- */
+VIEWS.closing=()=>{const done=state.tasks.filter(t=>t.done).length,pct=Math.round(done/state.tasks.length*100);
+ return secHead("Transactions & closing","Clay Court Residence · Sofia Marino · "+money(628000)+" (demo).",
+ '<button class="btn ghost" onclick="exportClosing()">Export checklist CSV</button>')+
+ '<div class="card reveal"><h3>Closing progress — <span id="closePct">'+pct+'%</span></h3><div class="progress"><i id="closeBar" style="width:'+pct+'%"></i></div>'+
+ state.tasks.map((t,i)=>'<label class="checkRow"><input type="checkbox" '+(t.done?"checked":"")+' onchange="toggleTask('+i+')"><span style="flex:1;'+(t.done?"text-decoration:line-through;color:var(--mut)":"")+'">'+esc(t.t)+"</span>"+(t.done?statusPill("Signed"):statusPill("Pending"))+"</label>").join("")+
+ '<div class="toolbar"><input type="text" id="newTask" placeholder="Add a closing task…" style="flex:1"><button class="btn" onclick="addTask()">Add task</button>'+
+ '<button class="btn ghost" onclick="go(\'documents\')">Open documents</button></div></div>'};
+function toggleTask(i){state.tasks[i].done=!state.tasks[i].done;
+ toast(state.tasks[i].done?"Task completed — "+state.tasks[i].t:"Task reopened — "+state.tasks[i].t);go("closing")}
+function addTask(){const v=$("#newTask").value.trim();if(!v){toast("Write the task first");return}
+ state.tasks.push({t:v,done:false});toast("Closing task added");go("closing")}
+function exportClosing(){downloadCSV("meridian-closing.csv",[["Task","Done"]].concat(state.tasks.map(t=>[t.t,t.done?"yes":"no"])))}
+/* ---------- 12 Commission ---------- */
+VIEWS.commission=()=>secHead("Commission calculator","Split the fee between brokerage, listing agent and buyer's agent (demo rates).")+
+ '<div class="grid g2"><div class="card reveal">'+
+ '<label class="f">Sale price ($)<input id="cmPrice" type="number" value="965000" oninput="calcCommission()"></label>'+
+ '<label class="f">Total commission (%)<input id="cmRate" type="number" value="3" step="0.1" oninput="calcCommission()"></label>'+
+ '<label class="f">Listing side share (%)<input id="cmSplit" type="number" value="50" oninput="calcCommission()"></label>'+
+ '<label class="f">Agent split of their side (%)<input id="cmAgent" type="number" value="70" oninput="calcCommission()"></label>'+
+ '<button class="btn" onclick="calcCommission(true)">Calculate split</button></div>'+
+ '<div class="card reveal"><h3>Split breakdown</h3><div id="cmOut"></div></div></div>';
+function calcCommission(announce){const price=parseFloat($("#cmPrice").value)||0,rate=parseFloat($("#cmRate").value)||0,
+ split=Math.min(100,Math.max(0,parseFloat($("#cmSplit").value)||0)),agentPct=Math.min(100,Math.max(0,parseFloat($("#cmAgent").value)||0));
+ const total=price*rate/100,listing=total*split/100,buyer=total-listing,agent=listing*agentPct/100,house=listing-agent;
+ $("#cmOut").innerHTML=[["Total commission ("+rate+"%)",total],["Listing side ("+split+"%)",listing],["Buyer's side ("+(100-split)+"%)",buyer],
+ ["Listing agent take ("+agentPct+"%)",agent],["Brokerage keeps",house]].map(r=>'<div class="invoiceRow"><span>'+r[0]+"</span><b>"+money(r[1])+"</b></div>").join("");
+ if(announce)toast("Commission split calculated — agent take "+money(agent));return agent}
+/* ---------- 13 Agents ---------- */
+VIEWS.agents=()=>secHead("Agents leaderboard","Search the floor, or bring a new agent into the studio (demo).",
+ '<button class="btn" onclick="addAgentForm()">+ Add agent</button>')+
+ '<div class="toolbar"><input type="search" id="agQ" placeholder="Search agent or territory…" oninput="filterAgents()"></div>'+
+ '<div class="grid g4" id="agGrid"></div><div id="agEmpty"></div>';
+function filterAgents(){const q=($("#agQ")?$("#agQ").value:"").toLowerCase();
+ const rows=state.agents.filter(a=>(a.name+" "+a.area).toLowerCase().includes(q));
+ $("#agGrid").innerHTML=rows.map((a,i)=>'<div class="card arch reveal tilt"><div class="eyebrow">Rank '+(i+1)+'</div><h3 style="margin-top:8px">'+esc(a.name)+"</h3><p>"+esc(a.area)+"</p>"+
+ '<div class="price">'+money(a.volume)+'</div><p>'+a.sales+" sales · ★ "+a.rating+" buyer rating</p>"+
+ '<button class="btn ghost small" onclick="toast(\'Assign a lead to '+esc(a.name)+' from the CRM (demo)\');go(\'leads\')">Assign lead</button></div>').join("");
+ $("#agEmpty").innerHTML=rows.length?"":'<div class="empty">No agent matches that search.</div>';afterRender()}
+function addAgentForm(){openModal('<h3 style="margin-top:0">Add an agent</h3>'+
+ '<label class="f">Full name<input id="naName" placeholder="Agent name"></label>'+
+ '<label class="f">Territory<input id="naArea" placeholder="e.g. Gulshan · Banani"></label>'+
+ '<div style="display:flex;gap:10px"><button class="btn" onclick="saveAgent()">Add agent</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>')}
+function saveAgent(){const name=$("#naName").value.trim();if(!name){toast("Agent name is required");return}
+ if(state.agents.some(a=>a.name.toLowerCase()===name.toLowerCase())){toast("That agent is already on the floor");return}
+ state.agents.push({name,area:$("#naArea").value.trim()||"Territory TBC",sales:0,volume:0,rating:5});
+ closeModal();audit("Added agent: "+name);toast("Agent added — "+name);go("agents")}
+/* ---------- 14 Campaigns ---------- */
+VIEWS.campaigns=()=>secHead("Marketing campaigns","Create, pause and watch cost-per-lead on every campaign (demo).",
+ '<button class="btn" onclick="addCampaignForm()">+ New campaign</button>')+
+ '<div class="grid g3">'+state.campaigns.map(c=>'<div class="card reveal"><h3>'+esc(c.name)+"</h3><p>"+esc(c.channel)+"</p>"+statusPill(c.status)+
+ '<div class="invoiceRow"><span>Budget</span><b>'+money(c.budget)+'</b></div><div class="invoiceRow"><span>Spent</span><b>'+money(c.spent)+'</b></div>'+
+ '<div class="invoiceRow"><span>Leads</span><b>'+c.leads+'</b></div><div class="invoiceRow"><span>Cost / lead</span><b>'+(c.leads?money(c.spent/c.leads):"—")+'</b></div>'+
+ '<div class="progress" style="margin:12px 0"><i style="width:'+Math.min(100,c.spent/c.budget*100)+'%"></i></div>'+
+ '<button class="btn '+(c.status==="Running"?"ghost":"")+' small" onclick="toggleCampaign('+c.id+')">'+(c.status==="Running"?"Pause campaign":"Resume campaign")+"</button></div>").join("")+"</div>";
+function toggleCampaign(id){const c=state.campaigns.find(x=>x.id===id);c.status=c.status==="Running"?"Paused":"Running";
+ toast(c.name+" "+c.status.toLowerCase());go("campaigns")}
+function addCampaignForm(){openModal('<h3 style="margin-top:0">New campaign</h3>'+
+ '<label class="f">Campaign name<input id="ncName" placeholder="e.g. Twilight tour invites"></label>'+
+ '<label class="f">Channel<select id="ncChannel"><option>Social</option><option>Email + SMS</option><option>Video + portal</option><option>Portal featured</option></select></label>'+
+ '<label class="f">Budget ($)<input id="ncBudget" type="number" placeholder="1500"></label>'+
+ '<div style="display:flex;gap:10px"><button class="btn" onclick="saveCampaign()">Launch campaign</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>')}
+function saveCampaign(){const name=$("#ncName").value.trim(),budget=parseFloat($("#ncBudget").value);
+ if(!name){toast("Campaign name is required");return}if(!(budget>0)){toast("Budget must be a positive number");return}
+ state.campaigns.unshift({id:Date.now(),name,channel:$("#ncChannel").value,budget,spent:0,leads:0,status:"Running"});
+ closeModal();audit("Launched campaign: "+name);toast("Campaign launched — "+name);go("campaigns")}
+/* ---------- 15 Open house ---------- */
+VIEWS.openHouse=()=>secHead("Open house & virtual tours","RSVP list, guest counts and one-tap reminders (demo).")+
+ '<div class="grid g2"><div class="card reveal"><h3>Upcoming events</h3>'+
+ [["Copper Arch open house","Sat 11:00–14:00 · Gulshan"],["Lake Villa twilight tour","Sun 17:30 · Baridhara"],["Blueprint Row virtual tour","Mon 19:00 · live stream"]].map(e=>
+ '<div class="checkRow"><div style="flex:1"><b>'+e[0]+'</b><br><span style="color:var(--mut)">'+e[1]+'</span></div><button class="btn ghost small" onclick="rsvpFor(\''+e[0]+'\')">RSVP</button></div>').join("")+
+ '<label class="f" style="margin-top:16px">Guest name<input id="rsvpName" placeholder="Guest name"></label>'+
+ '<div class="grid g2"><label class="f">Event<select id="rsvpEvent"><option>Copper Arch open house</option><option>Lake Villa twilight tour</option><option>Blueprint Row virtual tour</option></select></label>'+
+ '<label class="f">Guests<input id="rsvpGuests" type="number" value="2" min="1"></label></div>'+
+ '<button class="btn" onclick="addRsvp()">Add RSVP</button></div>'+
+ '<div class="card reveal"><h3>RSVP list · '+state.rsvps.reduce((a,r)=>a+r.guests,0)+' guests</h3>'+
+ state.rsvps.map((r,i)=>'<div class="checkRow"><div style="flex:1"><b>'+esc(r.name)+'</b><br><span style="color:var(--mut)">'+esc(r.event)+" · "+r.guests+' guest(s)</span></div>'+
+ '<button class="btn ghost small" onclick="toast(\'Reminder sent to '+esc(r.name)+' (demo)\')">Remind</button>'+
+ '<button class="btn danger small" onclick="removeRsvp('+i+')">Remove</button></div>').join("")+
+ (state.rsvps.length?"":'<div class="empty">No RSVPs yet.</div>')+
+ '<div class="toolbar"><button class="btn ghost" onclick="exportRsvps()">Export RSVP CSV</button></div></div></div>';
+function rsvpFor(ev){$("#rsvpEvent").value=ev;$("#rsvpName").focus();toast("RSVP form set to "+ev)}
+function addRsvp(){const name=$("#rsvpName").value.trim();if(!name){toast("Guest name is required");return}
+ state.rsvps.unshift({name,event:$("#rsvpEvent").value,guests:Math.max(1,+$("#rsvpGuests").value||1)});
+ toast("RSVP added — "+name);go("openHouse")}
+function removeRsvp(i){const r=state.rsvps.splice(i,1)[0];toast("RSVP removed — "+r.name);go("openHouse")}
+function exportRsvps(){downloadCSV("meridian-rsvps.csv",[["Guest","Event","Guests"]].concat(state.rsvps.map(r=>[r.name,r.event,r.guests])))}
+/* ---------- 16 Valuation CMA ---------- */
+VIEWS.valuation=()=>secHead("Valuation — comparative market analysis","Price a home against recent comparable sales (demo comps).")+
+ '<div class="grid g2"><div class="card reveal">'+
+ '<label class="f">Floor area (sq ft)<input id="cmaSqft" type="number" value="2850" oninput="calcCma()"></label>'+
+ '<label class="f">Area rate ($ / sq ft)<input id="cmaRate" type="number" value="340" oninput="calcCma()"></label>'+
+ '<label class="f">Condition adjustment (%)<input id="cmaAdj" type="number" value="4" oninput="calcCma()"></label>'+
+ '<label class="f">View / floor premium (%)<input id="cmaPrem" type="number" value="3" oninput="calcCma()"></label>'+
+ '<button class="btn" onclick="calcCma(true)">Estimate value</button>'+
+ '<div id="cmaOut" style="margin-top:16px"></div></div>'+
+ '<div class="card reveal"><h3>Comparable sales nearby</h3><table><thead><tr><th>Home</th><th>Sold</th><th>$/sq ft</th></tr></thead><tbody>'+
+ [["Blueprint Row (similar)",965000,339],["Architect Ave townhouse",1010000,352],["Banani garden flat",880000,328],["Copper Lane duplex",1045000,361]].map(c=>
+ "<tr><td>"+c[0]+"</td><td>"+money(c[1])+"</td><td>"+money(c[2])+"</td></tr>").join("")+
+ '</tbody></table><p>Median comp rate $346/sq ft. Estimates are guidance for pricing conversations, not a formal appraisal.</p>'+
+ '<button class="btn ghost small" onclick="exportCma()">Export CMA CSV</button></div></div>';
+function calcCma(announce){const sqft=parseFloat($("#cmaSqft").value)||0,rate=parseFloat($("#cmaRate").value)||0,
+ adj=parseFloat($("#cmaAdj").value)||0,prem=parseFloat($("#cmaPrem").value)||0;
+ const est=sqft*rate*(1+adj/100)*(1+prem/100);
+ $("#cmaOut").innerHTML='<div class="price">'+money(est)+'</div><p>Estimated market value · range '+money(est*.96)+" – "+money(est*1.04)+" (±4%)</p>";
+ if(announce)toast("CMA estimate — "+money(est));return est}
+function exportCma(){downloadCSV("meridian-cma.csv",[["Home","Sold","Per sq ft"],["Blueprint Row",965000,339],["Architect Ave",1010000,352],["Banani garden flat",880000,328],["Copper Lane duplex",1045000,361]])}
+/* ---------- 17 Documents ---------- */
+VIEWS.documents=()=>secHead("Documents & e-sign","Search the vault and send packs for signature (demo).",
+ '<button class="btn" onclick="addDocForm()">+ New document</button>')+
+ '<div class="toolbar"><input type="search" id="docQ" placeholder="Search document or party…" oninput="filterDocs()"></div>'+
+ '<div class="card reveal" style="padding:6px 14px"><table><thead><tr><th>Document</th><th>Party</th><th>Status</th><th></th></tr></thead><tbody id="docRows"></tbody></table><div id="docEmpty"></div></div>';
+function filterDocs(){const q=($("#docQ")?$("#docQ").value:"").toLowerCase();
+ const rows=state.docs.filter(d=>(d.name+" "+d.party).toLowerCase().includes(q));
+ $("#docRows").innerHTML=rows.map(d=>"<tr class='rowHover'><td><b>"+esc(d.name)+"</b></td><td>"+esc(d.party)+"</td><td>"+statusPill(d.status)+"</td>"+
+ '<td>'+(d.status==="Signed"?'<button class="btn ghost small" onclick="toast(\'Signed copy downloaded (demo)\')">Download</button>'
+ :'<button class="btn small" onclick="sendForSignature('+d.id+')">Send for signature</button>')+"</td></tr>").join("");
+ $("#docEmpty").innerHTML=rows.length?"":'<div class="empty">No document matches that search.</div>'}
+function sendForSignature(id){const d=state.docs.find(x=>x.id===id);d.status="Awaiting signature";
+ audit("Sent for signature: "+d.name);toast("Sent for signature — "+d.name+" to "+d.party+" (demo)");go("documents")}
+function addDocForm(){openModal('<h3 style="margin-top:0">New document</h3>'+
+ '<label class="f">Document name<input id="ndName" placeholder="e.g. Sale agreement — …"></label>'+
+ '<label class="f">Party<input id="ndParty" placeholder="Buyer / seller name"></label>'+
+ '<div style="display:flex;gap:10px"><button class="btn" onclick="saveDoc()">Create draft</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>')}
+function saveDoc(){const name=$("#ndName").value.trim();if(!name){toast("Document name is required");return}
+ state.docs.unshift({id:Date.now(),name,party:$("#ndParty").value.trim()||"TBC",status:"Draft"});
+ closeModal();toast("Document draft created");go("documents")}
+/* ---------- 18 Client portal ---------- */
+VIEWS.portal=()=>{const tab=state.portalTab;
+ let body="";
+ if(tab==="saved"){const rows=state.listings.filter(l=>state.saved.includes(l.id));
+  body=rows.length?'<div class="grid g3">'+rows.map(l=>'<article class="card listCard reveal"><div class="scene '+l.scene+'"><span class="sceneTag">♥ Saved · '+esc(l.area)+'</span></div><div class="body"><h3>'+esc(l.title)+'</h3><div class="price">'+money(l.price)+'</div>'+
+   '<div class="meta"><span>'+l.beds+" beds</span><span>"+l.sqft.toLocaleString()+' sq ft</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+
+   '<button class="btn small" onclick="portalBook('+l.id+')">Book viewing</button><button class="btn ghost small" onclick="openListing('+l.id+')">Details</button>'+
+   '<button class="btn ghost small" onclick="toggleSave('+l.id+')">Remove</button></div></div></article>').join("")+"</div>"
+  :'<div class="empty">No saved homes yet — tap ♡ Save on any listing.</div>'}
+ if(tab==="tours")body='<div class="card reveal"><h3>Your tours</h3>'+(state.viewings.length?state.viewings.map(v=>'<div class="checkRow"><div style="flex:1"><b>'+esc(v.home)+'</b><br><span style="color:var(--mut)">'+esc(v.date)+" "+esc(v.time)+" with "+esc(v.agent)+'</span></div><button class="btn ghost small" onclick="toast(\'Directions sent to your phone (demo)\')">Directions</button></div>').join(""):'<div class="empty">No tours booked yet.</div>')+"</div>";
+ if(tab==="messages")body='<div class="card reveal"><h3>Messages with your agent</h3><div class="timeline">'+
+  "<div><b>Arif Chowdhury</b><br><span style='color:var(--mut)'>Twilight slot held for you on Saturday — shall I confirm?</span></div>"+
+  "<div><b>You</b><br><span style='color:var(--mut)'>Yes please, and the service-charge breakdown too.</span></div></div>"+
+  '<div class="toolbar"><input type="text" id="portalMsg" placeholder="Message your agent…" style="flex:1"><button class="btn" onclick="portalSend()">Send</button></div></div>';
+ return secHead("Client portal","The buyer app your clients actually open — saved homes, tours, messages (demo).")+
+ '<div class="tabs">'+[["saved","♥ Saved homes"],["tours","⌖ My tours"],["messages","✉ Messages"]].map(t=>'<button class="tab'+(tab===t[0]?" on":"")+'" onclick="portalTab(\''+t[0]+'\')">'+t[1]+"</button>").join("")+"</div>"+body};
+function portalTab(t){state.portalTab=t;go("portal")}
+function portalBook(id){const l=state.listings.find(x=>x.id===id);
+ state.viewings.push({id:Date.now(),home:l.title,who:"Portal client (demo)",date:"2026-12-17",time:"17:30",agent:l.agent});
+ toast("Twilight viewing booked — "+l.title);state.portalTab="tours";go("portal")}
+function portalSend(){if(!$("#portalMsg").value.trim()){toast("Write a message first");return}toast("Message sent to your agent (demo)");go("portal")}
+/* ---------- 19 Analytics ---------- */
+const ANALYTICS={"7d":[["Mon",14],["Tue",19],["Wed",16],["Thu",24],["Fri",31],["Sat",42],["Sun",28]],
+ "30d":[["Week 1",96],["Week 2",121],["Week 3",108],["Week 4",143]],
+ "90d":[["Oct",310],["Nov",368],["Dec",402]]};
+VIEWS.analytics=()=>secHead("Analytics reports","Enquiries by period, channel mix and exportable numbers (demo).",
+ '<button class="btn ghost" onclick="exportAnalytics()">Export CSV</button>')+
+ '<div class="tabs">'+["7d","30d","90d"].map(p=>'<button class="tab'+(state.period===p?" on":"")+'" onclick="setPeriod(\''+p+'\')">Last '+p+"</button>").join("")+"</div>"+
+ '<div class="grid g4">'+kpi("Enquiries",ANALYTICS[state.period].reduce((a,d)=>a+d[1],0),"in the selected period")+
+ kpi("Viewing conversion",38,"enquiry → viewing","", "%")+kpi("Offer conversion",21,"viewing → offer","","%")+
+ kpi("Avg days to offer",13,"across active listings")+"</div>"+
+ '<div class="card reveal" style="margin-top:16px"><h3>Enquiries — last '+state.period+"</h3>"+bars(ANALYTICS[state.period])+"</div>"+
+ '<div class="grid g3" style="margin-top:16px">'+[["Portal listings","46% of enquiries"],["Open houses","27% of enquiries"],["Referrals","19% of enquiries"]].map(c=>
+ '<div class="card arch reveal"><h3>'+c[0]+"</h3><p>"+c[1]+"</p><button class='btn ghost small' onclick=\"go('campaigns')\">Boost channel</button></div>").join("")+"</div>";
+function setPeriod(p){state.period=p;go("analytics")}
+function exportAnalytics(){downloadCSV("meridian-analytics-"+state.period+".csv",[["Period","Enquiries"]].concat(ANALYTICS[state.period]))}
+/* ---------- 20 Billing ---------- */
+VIEWS.billing=()=>{const disc=state.plan*state.promo,total=state.plan-disc;
+ return secHead("Billing & plan","Studio plan for the whole brokerage. Demo checkout — no real payment is taken.")+
+ '<div class="grid g2"><div class="card arch reveal"><div class="eyebrow">Studio plan</div><div class="price" style="font-size:44px;margin:10px 0">'+money(state.plan)+'<small> / month</small></div>'+
+ "<p>Unlimited listings &amp; agents, CRM, e-sign, client portal, analytics and priority support.</p>"+
+ '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn small" onclick="choosePlan(149)">Boutique $149</button>'+
+ '<button class="btn small" onclick="choosePlan(249)">Studio $249</button><button class="btn small" onclick="choosePlan(449)">Empire $449</button></div></div>'+
+ '<div class="card reveal"><h3>Invoice — December (demo)</h3>'+
+ '<div class="invoiceRow"><span>Studio plan</span><b>'+money(state.plan)+"</b></div>"+
+ '<div class="invoiceRow"><span>Promo discount</span><b id="billDisc">−'+money(disc)+"</b></div>"+
+ '<div class="invoiceRow" style="font-size:19px"><span>Total due</span><b id="billTotal">'+money(total)+"</b></div>"+
+ '<div class="toolbar"><input type="text" id="billPromo" placeholder="Promo code (try MERIDIAN10)" style="flex:1"><button class="btn ghost" onclick="applyPromo()">Apply promo</button></div>'+
+ '<div id="promoOut" style="color:var(--mut);font-size:14px;margin-bottom:12px">'+(state.promo?"MERIDIAN10 applied — 10% off this invoice.":"")+"</div>"+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="payBill(\'bKash\')">Pay with bKash</button>'+
+ '<button class="btn ghost" onclick="payBill(\'Nagad\')">Nagad</button><button class="btn ghost" onclick="payBill(\'Card\')">Card</button></div>'+
+ '<p style="font-size:13px">Demo checkout: buttons confirm the flow only. Wire your real gateway keys in Settings.</p></div></div>'};
+function choosePlan(p){state.plan=p;toast("Plan set to "+money(p)+"/month (demo)");go("billing")}
+function applyPromo(){const code=$("#billPromo").value.trim().toUpperCase();
+ if(code==="MERIDIAN10"){state.promo=.10;toast("MERIDIAN10 applied — 10% off");go("billing")}
+ else{state.promo=0;$("#promoOut").textContent="That code is not recognised — try MERIDIAN10.";toast("Promo code not recognised")}}
+function payBill(method){const total=state.plan*(1-state.promo);audit("Paid invoice via "+method+" (demo)");
+ openModal('<h3 style="margin-top:0">Payment confirmed (demo)</h3><p>'+money(total)+" via "+method+". No real money moved — this is the kit's checkout flow.</p>"+
+ '<button class="btn" onclick="closeModal()">Done</button>');toast("Invoice paid via "+method+" (demo)")}
+/* ---------- 21 Team & audit ---------- */
+VIEWS.team=()=>secHead("Team, roles & audit","Who can do what, and a tamper-evident trail of every move (demo).",
+ '<button class="btn ghost" onclick="exportAudit()">Export audit CSV</button> <button class="btn" onclick="inviteForm()">+ Invite teammate</button>')+
+ '<div class="grid g2"><div class="card reveal" style="padding:6px 14px"><table><thead><tr><th>Member</th><th>Role</th><th>Access</th></tr></thead><tbody>'+
+ [["You (demo)","Principal broker","Everything"],["Arif Chowdhury","Senior agent","Listings, deals, offers"],["Nadia Islam","Senior agent","Listings, deals, offers"],["Maya Rahman","Agent","Own listings & leads"],["Tanvir Ahmed","Agent","Own listings & leads"],["Studio assistant","Coordinator","Viewings, documents"]].map(m=>
+ "<tr><td><b>"+m[0]+"</b></td><td>"+statusPill(m[1])+"</td><td>"+m[2]+"</td></tr>").join("")+"</tbody></table></div>"+
+ '<div class="card reveal"><h3>Audit log</h3>'+state.audit.slice(0,8).map(a=>'<div class="checkRow"><div style="flex:1"><b>'+esc(a.action)+'</b><br><span style="color:var(--mut)">'+esc(a.who)+" · "+esc(a.when)+"</span></div></div>").join("")+"</div></div>";
+function exportAudit(){downloadCSV("meridian-audit.csv",[["When","Who","Action"]].concat(state.audit.map(a=>[a.when,a.who,a.action])))}
+function inviteForm(){openModal('<h3 style="margin-top:0">Invite a teammate</h3>'+
+ '<label class="f">Work email<input id="invEmail" placeholder="name@brokerage.com"></label>'+
+ '<label class="f">Role<select id="invRole"><option>Agent</option><option>Senior agent</option><option>Coordinator</option></select></label>'+
+ '<div style="display:flex;gap:10px"><button class="btn" onclick="sendInvite()">Send invite</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>')}
+function sendInvite(){const v=$("#invEmail").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast("Enter a well-formed work email");return}
+ closeModal();audit("Invited "+v);toast("Invite sent to "+v+" (demo)")}
+/* ---------- 22 Settings ---------- */
+function mascotOn(){try{return localStorage.getItem("forge-signature-mascot")!=="off"}catch(e){return true}}
+function setMascot(on){try{localStorage.setItem("forge-signature-mascot",on?"on":"off")}catch(e){}
+ const w=$("#forgeSig");if(w)w.style.display=on?"":"none";
+ const c=$("#mascotToggle");if(c)c.checked=on;toast(on?"Signature mascot shown":"Signature mascot hidden — re-enable here anytime")}
+function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("meridian-theme",t)}catch(e){}
+ const c=$("#themeToggle");if(c)c.checked=t==="light"}
+function toggleTheme(){const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+ applyTheme(next);toast(next==="light"?"Stone light theme":"Ink dark theme")}
+VIEWS.settings=()=>{const light=document.documentElement.dataset.theme==="light";
+ return secHead("Studio preferences","Theme and the signature mascot persist on this device.")+
+ '<div class="card reveal" style="max-width:760px">'+
+ '<div class="switch"><div><b>Light stone theme</b><br><span style="color:var(--mut)">Off = ink dark. Saved automatically.</span></div>'+
+ '<input type="checkbox" id="themeToggle" '+(light?"checked":"")+' onchange="applyTheme(this.checked?\'light\':\'dark\');toast(this.checked?\'Stone light theme\':\'Ink dark theme\')"></div>'+
+ '<div class="switch"><div><b>Signature mascot</b><br><span style="color:var(--mut)">Small UI/UX FORGE crystal mark. Turn off to hide it.</span></div>'+
+ '<input type="checkbox" id="mascotToggle" '+(mascotOn()?"checked":"")+' onchange="setMascot(this.checked)"></div>'+
+ '<div class="switch"><div><b>Viewing reminders</b><br><span style="color:var(--mut)">Bangla + English, 3 hours before each tour.</span></div>'+
+ '<input type="checkbox" checked onchange="toast(this.checked?\'Reminders on\':\'Reminders off\')"></div>'+
+ '<div class="switch"><div><b>Hot-lead alerts</b><br><span style="color:var(--mut)">Ping the duty agent when a lead scores 85+.</span></div>'+
+ '<input type="checkbox" checked onchange="toast(this.checked?\'Hot-lead alerts on\':\'Hot-lead alerts off\')"></div>'+
+ '<label class="f" style="margin-top:16px">Display currency<select id="setCurrency" onchange="toast(\'Currency set to \'+this.value+\' (demo)\')"><option>USD ($)</option><option>BDT (৳)</option><option>GBP (£)</option><option>EUR (€)</option></select></label>'+
+ '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="toast(\'Preferences saved\')">Save preferences</button>'+
+ '<button class="btn ghost" onclick="go(\'billing\')">Billing & plan</button>'+
+ '<button class="btn danger" onclick="toast(\'Demo data reset is disabled in the preview\')">Reset demo data</button></div></div>'};
+/* ---------- 23 Auth ---------- */
+VIEWS.auth=()=>'<section class="hero"><div><div class="eyebrow">Broker sign-in</div>'+
+ '<h2 class="kinetic"><span class="line"><span>Welcome</span></span><span class="line"><span>back,</span></span><span class="line"><span>principal.</span></span></h2>'+
+ '<p class="lede">Demo authentication: validation, one-time code and magic link flows, wired to swap for your real provider.</p></div>'+
+ '<div class="card reveal" style="border-radius:110px 110px 12px 12px;padding-top:56px">'+
+ '<label class="f">Work email<input id="auEmail" type="email" placeholder="you@brokerage.com"></label>'+
+ '<label class="f">Password<input id="auPass" type="password" placeholder="At least 8 characters"></label>'+
+ '<div class="toolbar"><button class="btn ghost small" onclick="sendOtp()">Send one-time code</button><span id="otpHint" style="color:var(--mut);font-size:13px"></span></div>'+
+ '<label class="f">One-time code<input id="auOtp" inputmode="numeric" placeholder="6-digit code"></label>'+
+ '<button class="btn" style="width:100%" onclick="signIn()">Sign in to the studio</button>'+
+ '<div class="toolbar" style="justify-content:center"><button class="btn ghost small" onclick="magicLink()">Email me a magic link</button>'+
+ '<button class="btn ghost small" onclick="toast(\'Password reset email sent (demo)\')">Forgot password</button></div></div></section>';
+function sendOtp(){const email=$("#auEmail").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Enter a well-formed email first");return}
+ $("#otpHint").textContent="Demo code: 246810";toast("One-time code sent to "+email+" (demo: 246810)")}
+function magicLink(){const email=$("#auEmail").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Enter a well-formed email first");return}
+ toast("Magic link sent to "+email+" (demo)")}
+function signIn(){const email=$("#auEmail").value.trim(),pass=$("#auPass").value,otp=$("#auOtp").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Enter a well-formed email address");return}
+ if(pass.length<8){toast("Password needs at least 8 characters");return}
+ if(otp&&otp!=="246810"){toast("That one-time code does not match (demo code 246810)");return}
+ audit("Signed in (demo)");toast("Welcome back — signed in as "+email);go("overview")}
+/* ---------- 24 Help ---------- */
+const FAQS=[
+ ["How do I stop double-booked viewings?","The viewings calendar blocks the same home, date and time — and the same agent in two places at once. Conflicts are refused with a clear message."],
+ ["How are duplicate leads prevented?","Adding a lead whose phone number already exists in the CRM is refused, so one buyer never becomes two records."],
+ ["What does the CMA estimate include?","Floor area × area rate, adjusted for condition and view premium, benchmarked against the comparable sales table. It guides pricing; it is not a formal appraisal."],
+ ["Can clients book their own viewings?","Yes — the client portal lets buyers save homes, book twilight viewings, track tours and message their agent."],
+ ["How do promo codes work?","Apply a code on the Billing screen (try MERIDIAN10) and the invoice total updates before checkout. Demo checkout never takes real money."],
+ ["Where is my data stored in this kit?","This preview uses labelled demo data in the page. Theme and mascot preferences persist in localStorage; wire the screens to your API or Supabase tables for production."],
+ ["Keyboard shortcuts?","Ctrl+K opens the command palette, T toggles theme, M opens the map, L listings, P pipeline, Esc closes dialogs."]];
+VIEWS.help=()=>secHead("Help & FAQ","Search the studio handbook (demo content).")+
+ '<div class="toolbar"><input type="search" id="faqQ" placeholder="Search help…" oninput="filterFaq()"></div><div id="faqList"></div>'+
+ '<div class="card reveal"><h3>Still stuck?</h3><p>Message studio support — demo inbox, replies within one business day.</p>'+
+ '<div class="toolbar"><input type="text" id="helpMsg" placeholder="Describe the problem…" style="flex:1"><button class="btn" onclick="sendHelp()">Send to support</button></div></div>';
+function filterFaq(){const q=($("#faqQ")?$("#faqQ").value:"").toLowerCase();
+ const rows=FAQS.filter(f=>(f[0]+" "+f[1]).toLowerCase().includes(q));
+ $("#faqList").innerHTML=rows.length?rows.map((f,i)=>'<div class="faqItem"><button onclick="this.parentElement.classList.toggle(\'open\')"><span>'+esc(f[0])+'</span><span>＋</span></button><div class="ans">'+esc(f[1])+"</div></div>").join("")
+ :'<div class="empty">No help article matches — try “viewings” or “promo”.</div>'}
+function sendHelp(){if(!$("#helpMsg").value.trim()){toast("Describe the problem first");return}toast("Support ticket created (demo)");$("#helpMsg").value=""}
+/* ---------- palette, keys, sparkle, init ---------- */
+function openPalette(){$("#palette").classList.add("open");renderPalette("");setTimeout(()=>{const i=$("#paletteInp");if(i)i.focus()},30)}
+function closePalette(){$("#palette").classList.remove("open")}
+function renderPalette(q){const rows=SCREENS.filter(s=>s[2].toLowerCase().includes(q.toLowerCase()));
+ $("#paletteList").innerHTML=rows.map(s=>'<button onclick="closePalette();go(\''+s[0]+'\')"><span style="color:var(--copper2);min-width:30px">'+s[1]+"</span>"+s[2]+'<span style="margin-left:auto;color:var(--mut);font-size:12px">'+s[3]+"</span></button>").join("")
+ ||'<div class="empty">No room by that name.</div>'}
+$("#palette").addEventListener("click",e=>{if(e.target.id==="palette")closePalette()});
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette();return}
+ if(e.key==="Escape"){closePalette();closeModal();return}
+ const tag=(e.target&&e.target.tagName)||"";if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+ const k=e.key.toLowerCase();
+ if(k==="t")toggleTheme();else if(k==="m")go("map");else if(k==="l")go("listings");
+ else if(k==="p")go("pipeline");else if(k==="o")go("overview")});
+let lastSpark=0;
+document.addEventListener("pointermove",e=>{if(reduced)return;const now=Date.now();if(now-lastSpark<90)return;lastSpark=now;
+ const s=document.createElement("span");s.className="spark";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";
+ s.style.setProperty("--dx",(Math.random()*46-23)+"px");s.style.setProperty("--dy",(-14-Math.random()*30)+"px");
+ document.body.appendChild(s);setTimeout(()=>s.remove(),850)},{passive:true});
+document.addEventListener("pointermove",e=>{const t=$("#towerStage");if(!t||reduced)return;
+ const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*-6;
+ t.style.transform="perspective(1100px) rotateY("+x+"deg) rotateX("+y+"deg)"},{passive:true});
+const INIT={listings:filterListings,leads:filterLeads,agents:filterAgents,documents:filterDocs,help:filterFaq,
+ commission:()=>calcCommission(),valuation:()=>calcCma()};
+try{const savedTheme=localStorage.getItem("meridian-theme");if(savedTheme)document.documentElement.dataset.theme=savedTheme}catch(e){}
+buildNav();go("overview");
+</script>
+<!-- FORGE SIGNATURE MASCOT: remove this block to delete -->
+<style>
+.forge-sig{position:fixed;right:16px;bottom:96px;z-index:95;width:76px;text-align:center;background:transparent;pointer-events:none;font-family:inherit}
+.forge-sig-btn{position:relative;width:70px;height:78px;margin:0 auto;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 10px 16px rgba(56,189,248,.45));will-change:transform;transform-origin:50% 85%}
+.forge-sig-btn svg{display:block;width:100%;height:100%;overflow:visible;animation:forgeSigFloat 3.6s cubic-bezier(.34,1.4,.4,1) infinite}
+.forge-sig-shadow{width:46px;height:9px;margin:-4px auto 3px;border-radius:50%;background:radial-gradient(ellipse,rgba(2,60,100,.5),rgba(56,189,248,.18) 55%,transparent 72%);filter:blur(3px);animation:forgeSigShadow 3.6s ease-in-out infinite}
+.forge-sig-chip{display:inline-block;pointer-events:auto;padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:.12em;color:#e0f2fe;background:rgba(8,47,73,.55);border:1px solid rgba(125,211,252,.55);backdrop-filter:blur(8px);white-space:nowrap}
+.forge-sig-x{position:absolute;top:-4px;right:-2px;width:18px;height:18px;border-radius:50%;border:1px solid rgba(125,211,252,.7);background:rgba(8,47,73,.75);color:#e0f2fe;font-size:11px;line-height:1;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s;z-index:3}
+.forge-sig:hover .forge-sig-x,.forge-sig:focus-within .forge-sig-x{opacity:1}
+.forge-sig-tip{position:absolute;right:82px;bottom:96px;width:180px;padding:10px 12px;border-radius:14px 14px 4px 14px;background:rgba(8,47,73,.92);color:#f0f9ff;border:1px solid rgba(125,211,252,.6);font-size:12.5px;line-height:1.45;text-align:left;box-shadow:0 16px 34px rgba(2,32,54,.35);opacity:0;transform:translateY(8px) scale(.94);pointer-events:none;transition:.3s cubic-bezier(.2,.9,.3,1.4)}
+.forge-sig-tip.show{opacity:1;transform:none}
+.forge-sig .forge-sig-eyes{transition:transform .18s ease-out}
+.forge-sig .forge-sig-arm{transform-box:fill-box;transition:transform .3s ease}
+.forge-sig.bounce .forge-sig-btn svg{animation:forgeSigBounce .85s cubic-bezier(.34,1.8,.4,1)}
+@keyframes forgeSigFloat{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-8px) rotateY(10deg)}}
+@keyframes forgeSigShadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.72);opacity:.45}}
+@keyframes forgeSigBounce{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-24px) scale(.93,1.1) rotate(-6deg)}60%{transform:translateY(2px) scale(1.08,.9)}80%{transform:translateY(-10px) scale(.97,1.04)}100%{transform:translateY(0) scale(1,1)}}
+@media(max-width:820px){.forge-sig{width:58px;right:10px;bottom:calc(92px + env(safe-area-inset-bottom,0px))}.forge-sig-btn{width:52px;height:58px}.forge-sig-chip{font-size:7.5px;padding:2px 5px}.forge-sig-tip{right:62px;bottom:44px;width:158px}.forge-sig-x{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.forge-sig-btn svg,.forge-sig-shadow{animation:none!important}}
+</style>
+<div class="forge-sig" id="forgeSig">
+ <div class="forge-sig-tip" id="forgeSigTip" role="status"></div>
+ <button class="forge-sig-btn" id="forgeSigBtn" aria-label="UI/UX FORGE signature crystal mascot — click for a tip, right-click to hide" title="UI/UX FORGE signature · click for a tip · right-click to hide">
+  <svg viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="forgeSigG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f7ff" stop-opacity=".95"/><stop offset=".45" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset="1" stop-color="#818cf8" stop-opacity=".75"/></linearGradient></defs>
+  <path class="forge-sig-arm forge-sig-arm-l" d="M36 96 q-16 2 -20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path class="forge-sig-arm forge-sig-arm-r" d="M84 96 q16 2 20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M48 116 v13 M72 116 v13" stroke="#7dd3fc" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="60,4 98,38 88,104 60,132 32,104 22,38" fill="url(#forgeSigG)" stroke="rgba(224,242,254,.95)" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="60,4 98,38 60,58 22,38" fill="rgba(255,255,255,.45)"/>
+  <polygon points="60,58 88,104 60,132" fill="rgba(56,189,248,.32)"/>
+  <polygon points="60,58 32,104 60,132" fill="rgba(255,255,255,.28)"/>
+  <path d="M34 30 L52 14" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <g class="forge-sig-eyes"><circle cx="47" cy="72" r="5" fill="#082f49"/><circle cx="73" cy="72" r="5" fill="#082f49"/><circle cx="48.5" cy="70.5" r="1.6" fill="#fff"/><circle cx="74.5" cy="70.5" r="1.6" fill="#fff"/></g>
+  <path d="M50 88 Q60 96 70 88" stroke="#082f49" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="38" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/><ellipse cx="82" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/>
+  </svg>
+ </button>
+ <button class="forge-sig-x" id="forgeSigX" aria-label="Hide signature mascot" title="Hide (re-enable in Settings)">×</button>
+ <div class="forge-sig-shadow"></div>
+ <span class="forge-sig-chip">UI/UX FORGE</span>
+</div>
+<script>
+(function(){var KEY="forge-signature-mascot",wrap=document.getElementById("forgeSig"),btn=document.getElementById("forgeSigBtn"),tip=document.getElementById("forgeSigTip"),x=document.getElementById("forgeSigX");
+if(!wrap||!btn)return;
+var reduced;try{reduced=matchMedia("(prefers-reduced-motion: reduce)")}catch(e){reduced={matches:false}}
+function enabled(){try{return localStorage.getItem(KEY)!=="off"}catch(e){return true}}
+function apply(){wrap.style.display=enabled()?"":"none";document.querySelectorAll(".forge-sig-setting input").forEach(function(i){i.checked=enabled()})}
+function setOn(on){try{localStorage.setItem(KEY,on?"on":"off")}catch(e){}apply()}
+apply();
+var tips=['Tip: press Ctrl+K to jump to any room','Tip: press M for the map, L for listings','Tip: twilight viewings sell the arch windows','Tip: demo brokerage — sample homes and prices only','Tip: hide me anytime in Settings'],ti=0;
+btn.addEventListener("click",function(){tip.textContent=tips[ti++%tips.length];tip.classList.add("show");wrap.classList.remove("bounce");void wrap.offsetWidth;wrap.classList.add("bounce");clearTimeout(tip._h);tip._h=setTimeout(function(){tip.classList.remove("show")},3400)});
+x.addEventListener("click",function(e){e.stopPropagation();setOn(false)});
+wrap.addEventListener("contextmenu",function(e){e.preventDefault();setOn(false)});
+var pressT=null;btn.addEventListener("pointerdown",function(){pressT=setTimeout(function(){setOn(false)},700)});
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){btn.addEventListener(ev,function(){clearTimeout(pressT)})});
+var vel=0,lean=0,lastX=null,eyes=wrap.querySelector(".forge-sig-eyes"),armL=wrap.querySelector(".forge-sig-arm-l"),armR=wrap.querySelector(".forge-sig-arm-r");
+addEventListener("scroll",function(e){var t=e.target;var y=(t===document||t===window)?scrollY:(t.scrollTop||0);if(wrap._ly!=null)vel=Math.max(-30,Math.min(30,y-wrap._ly));wrap._ly=y},{passive:true,capture:true});
+addEventListener("pointermove",function(e){if(lastX!=null)lean=Math.max(-26,Math.min(26,(e.clientX-lastX)*1.6));lastX=e.clientX;
+if(eyes)eyes.style.transform="translate("+((e.clientX/innerWidth-.5)*7).toFixed(1)+"px,"+((e.clientY/innerHeight-.5)*5).toFixed(1)+"px)"},{passive:true});
+if(!reduced.matches){(function loop(){vel*=.9;lean*=.92;var down=Math.max(-24,Math.min(14,vel*1.2));
+btn.style.transform="perspective(600px) translateY("+down.toFixed(1)+"px) rotateY("+(lean*1.1).toFixed(1)+"deg) rotateZ("+(lean*.35).toFixed(1)+"deg)";
+if(armR)armR.style.transform=lean>6?"rotate(-38deg)":"";if(armL)armL.style.transform=lean<-6?"rotate(38deg)":"";
+requestAnimationFrame(loop)})()}
+function injectToggle(){var targets=[];
+var ss=document.querySelector("#screen-settings");if(ss)targets.push(ss);
+document.querySelectorAll("h2,h3").forEach(function(h){if(/settings/i.test(h.textContent)&&h.offsetParent!==null&&h.parentElement)targets.push(h.parentElement)});
+if(!targets.length){var f=document.querySelector("footer");if(f)targets.push(f)}
+targets.forEach(function(t){if(t.querySelector(":scope > .forge-sig-setting")||t.querySelector(".forge-sig-setting"))return;
+var row=document.createElement("label");row.className="forge-sig-setting";
+row.style.cssText="display:flex;align-items:center;gap:10px;margin:14px 0;padding:12px 14px;border:1px solid rgba(125,211,252,.45);border-radius:14px;cursor:pointer;font-size:14px";
+row.innerHTML="<input type='checkbox' "+(enabled()?"checked":"")+"> <span><b>Signature mascot</b><br><small style='opacity:.75'>Small UI/UX FORGE crystal mark. Turn off to hide it.</small></span>";
+row.querySelector("input").addEventListener("change",function(e){setOn(e.target.checked)});
+t.appendChild(row)})}
+injectToggle();
+var deb=null;new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(injectToggle,250)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!-- /FORGE SIGNATURE MASCOT -->
+</body></html>
