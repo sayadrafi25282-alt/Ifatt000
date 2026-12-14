@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAULTROW — Self-Storage Facility OS UI Kit</title>
+<meta name="description" content="VAULTROW is a 24-screen self-storage facility management dashboard UI kit: unit map, reservations, tenants, gate access, billing, delinquency, auctions and dynamic pricing. Demo data, original fictional brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e6de;--bg2:#dedacf;--card:#f7f5ef;--card2:#fffdf7;--ink:#1b1d21;--mut:#5d6066;--line:#c9c3b4;--org:#ff5a1f;--org2:#d9430d;--yel:#ffc21c;--grn:#1d9e6c;--red:#d92d20;--blu:#2f6fed;--rail:#191b1f;--rail2:#23262c;--railink:#e8e4d8;--shadow:0 18px 40px rgba(27,29,33,.14);--r:14px}
+[data-theme=dark]{--bg:#141518;--bg2:#1a1c20;--card:#1e2025;--card2:#24272e;--ink:#f0ecdf;--mut:#a7a49a;--line:#34373f;--rail:#0e0f12;--rail2:#17191e;--shadow:0 18px 40px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;background-image:radial-gradient(circle at 85% -10%,rgba(255,90,31,.14),transparent 42%),repeating-linear-gradient(0deg,transparent 0 47px,rgba(27,29,33,.035) 47px 48px)}
+h1,h2,h3,.disp{font-family:Archivo,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.mono{font-family:'JetBrains Mono',monospace}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+input:focus,select:focus{outline:2px solid var(--org);outline-offset:1px}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+/* roller-door rail */
+.rail{background:repeating-linear-gradient(0deg,var(--rail) 0 26px,var(--rail2) 26px 28px);color:var(--railink);padding:20px 14px 90px;position:sticky;top:0;height:100vh;overflow:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.logo-mark{width:40px;height:40px;border-radius:9px;background:linear-gradient(180deg,var(--org),var(--org2));display:grid;place-items:center;font-family:Archivo;font-weight:900;color:#fff;font-size:20px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.35)}
+.logo b{font-family:Archivo;font-weight:900;letter-spacing:.06em;font-size:19px}
+.logo small{display:block;font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.22em;color:#9b978a;text-transform:uppercase}
+.hazard{height:8px;border-radius:3px;background:repeating-linear-gradient(45deg,var(--yel) 0 12px,#191b1f 12px 24px);margin:2px 6px 16px}
+.navgrp{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.24em;color:#8f8b7e;text-transform:uppercase;margin:16px 10px 7px}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:var(--railink);padding:9px 10px;border-radius:9px;font-weight:600;font-size:14px;transition:.18s}
+.navbtn .code{font-family:'JetBrains Mono';font-size:10px;color:#8f8b7e;width:26px}
+.navbtn:hover{background:rgba(255,255,255,.07);transform:translateX(3px)}
+.navbtn.on{background:linear-gradient(90deg,var(--org),var(--org2));color:#fff;box-shadow:0 8px 20px rgba(255,90,31,.35)}
+.navbtn.on .code{color:#ffd9c9}
+.railfoot{margin-top:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;font-size:12.5px;color:#c9c4b4}
+.railfoot b{color:#fff}
+/* main */
+main{padding:22px 26px 110px;max-width:1440px;width:100%;margin:0 auto}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.crumb{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.topbar h1{font-size:clamp(24px,3.4vw,38px);font-weight:900;line-height:1}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;font-weight:700;transition:.18s}
+.btn:hover{transform:translateY(-1px)}
+.btn.org{background:linear-gradient(180deg,var(--org),var(--org2));color:#fff;box-shadow:0 10px 22px rgba(255,90,31,.3)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card h3{font-size:15px;font-weight:800;margin-bottom:10px}
+.kpi{position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:repeating-linear-gradient(45deg,var(--yel) 0 10px,var(--ink) 10px 20px)}
+.kpi .lab{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.kpi .val{font-family:Archivo;font-weight:900;font-size:clamp(26px,3vw,38px);line-height:1.05}
+.kpi .sub{font-size:12.5px;color:var(--mut);margin-top:4px}
+.up{color:var(--grn);font-weight:700}.dn{color:var(--red);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:left;padding:9px 8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:rgba(255,90,31,.045)}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.t-grn{background:rgba(29,158,108,.15);color:var(--grn)}.t-org{background:rgba(255,90,31,.15);color:var(--org2)}.t-red{background:rgba(217,45,32,.13);color:var(--red)}.t-yel{background:rgba(255,194,28,.22);color:#8a6400}.t-blu{background:rgba(47,111,237,.14);color:var(--blu)}.t-gry{background:rgba(120,120,120,.16);color:var(--mut)}
+[data-theme=dark] .t-yel{color:var(--yel)}[data-theme=dark] .t-org{color:#ff8a5c}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input[type=search]{min-width:210px}
+.bar{height:9px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--org),var(--yel));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.rowline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.rowline:last-child{border-bottom:0}
+.mut{color:var(--mut)} .small{font-size:12.5px}
+.ava{width:34px;height:34px;border-radius:9px;display:inline-grid;place-items:center;font-weight:800;font-family:Archivo;color:#fff;background:linear-gradient(135deg,var(--org),#b23a00);flex:none}
+.flex{display:flex;align-items:center;gap:10px}.wrap{flex-wrap:wrap}
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.kcol{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kcol h4{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.kcard{background:var(--card2);border:1px solid var(--line);border-left:5px solid var(--org);border-radius:10px;padding:11px;margin-bottom:10px;font-size:13px}
+.unitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.unit{border:1px solid var(--line);border-radius:9px;padding:9px 7px;text-align:center;cursor:pointer;background:repeating-linear-gradient(0deg,var(--card2) 0 7px,var(--bg2) 7px 8px);transition:.15s;font-family:'JetBrains Mono'}
+.unit:hover{transform:translateY(-2px);border-color:var(--org)}
+.unit b{display:block;font-size:13px}.unit span{font-size:10px;color:var(--mut)}
+.unit.occupied{border-top:5px solid var(--org)}.unit.vacant{border-top:5px solid var(--grn)}.unit.reserved{border-top:5px solid var(--yel)}.unit.overlock{border-top:5px solid var(--red)}.unit.maint{border-top:5px solid #888}
+.unit.sel{outline:3px solid var(--org);outline-offset:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(120deg,#191b1f 55%,#3a2417);color:#f4f0e4;padding:30px;border:1px solid #000;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 34px,rgba(255,255,255,.045) 34px 35px),radial-gradient(circle at 78% 20%,rgba(255,90,31,.4),transparent 45%)}
+.hero>*{position:relative}
+.hero h2{font-size:clamp(30px,4.6vw,54px);font-weight:900;line-height:.98}
+.hero h2 em{font-style:normal;color:var(--org)}
+.kin span{display:inline-block;animation:rise .7s cubic-bezier(.2,.9,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px) rotate(2deg)}to{opacity:1;transform:none}}
+.scene{perspective:1100px;margin-top:8px}
+.row3d{display:flex;gap:12px;transform-style:preserve-3d;transition:transform .35s ease-out}
+.bay{flex:1;min-width:0;background:linear-gradient(180deg,#2b2e35,#1d1f24);border:1px solid #454a54;border-radius:12px 12px 4px 4px;padding:12px 10px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.bay .code{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.18em;color:#ffb894;text-align:center;margin-bottom:9px}
+.door{height:118px;border-radius:6px;background:repeating-linear-gradient(0deg,#c7501f 0 11px,#a83f13 11px 13px);position:relative;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.door:before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:3px;background:rgba(0,0,0,.22)}
+.door .handle{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:34px;height:7px;border-radius:99px;background:#191b1f}
+.bay.open .door{background:linear-gradient(180deg,#120d09,#241610)}
+.bay.open .door:before{content:"";left:0;right:0;top:0;height:34px;width:auto;background:repeating-linear-gradient(0deg,#e05e24 0 9px,#b34515 9px 11px)}
+.boxes{position:absolute;bottom:8px;left:10px;right:10px;display:flex;align-items:flex-end;gap:5px}
+.box{background:linear-gradient(180deg,#c99a5b,#a87c40);border:1px solid #7d5a28;border-radius:3px;position:relative}
+.box:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;background:rgba(90,60,20,.45);transform:translateX(-50%)}
+.floatcard{position:absolute;background:rgba(247,245,239,.94);color:#1b1d21;border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:700;box-shadow:0 16px 34px rgba(0,0,0,.35);animation:floaty 4.5s ease-in-out infinite;z-index:3}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.chart{display:flex;align-items:flex-end;gap:7px;height:150px;padding-top:10px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart .fill{width:100%;max-width:44px;border-radius:7px 7px 3px 3px;background:repeating-linear-gradient(0deg,var(--org) 0 12px,var(--org2) 12px 14px);transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.chart .col span{font-family:'JetBrains Mono';font-size:10px;color:var(--mut)}
+.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:6px auto}
+.donut i{width:96px;height:96px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:Archivo;font-weight:900;font-size:24px;font-style:normal}
+.modal{position:fixed;inset:0;background:rgba(15,15,18,.55);backdrop-filter:blur(4px);display:none;place-items:center;z-index:60;padding:16px}
+.modal.open{display:grid}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(520px,100%);max-height:88vh;overflow:auto;box-shadow:var(--shadow)}
+.sheet h3{font-size:19px;font-weight:900;margin-bottom:14px}
+.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:80;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.palette{position:fixed;inset:0;background:rgba(15,15,18,.55);display:none;place-items:start center;z-index:70;padding:12vh 16px 16px}
+.palette.open{display:grid}
+.palbox{background:var(--card);border-radius:16px;width:min(560px,100%);padding:14px;box-shadow:var(--shadow)}
+.palbox input{width:100%;margin-bottom:10px}
+.palitem{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:9px;font-weight:600;color:var(--ink)}
+.palitem:hover{background:rgba(255,90,31,.1)}
+.phonewrap{display:flex;justify-content:center}
+.phone{width:min(330px,92vw);border:11px solid #191b1f;border-radius:42px;background:var(--card2);overflow:hidden;box-shadow:var(--shadow)}
+.phone .scr{padding:22px 18px 18px;min-height:560px;background:linear-gradient(180deg,rgba(255,90,31,.12),transparent 40%)}
+.phonetabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.phonetabs button{background:none;border:0;padding:11px 2px;font-size:11px;font-weight:700;color:var(--mut)}
+.phonetabs button.on{color:var(--org2)}
+.gatecode{font-family:'JetBrains Mono';font-size:34px;font-weight:700;letter-spacing:.3em;text-align:center;background:var(--ink);color:var(--yel);border-radius:12px;padding:14px}
+.switch{position:relative;width:50px;height:28px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.switch i{position:absolute;inset:0;background:var(--bg2);border:1px solid var(--line);border-radius:99px;transition:.2s}
+.switch i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card2);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked+i{background:var(--org)}
+.switch input:checked+i:after{left:25px}
+input[type=range]{accent-color:var(--org);width:100%}
+.bottomnav{display:none}
+.reveal{animation:rise .55s cubic-bezier(.2,.9,.2,1) both}
+@media(max-width:1020px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){
+.app{grid-template-columns:1fr}.rail{display:none}main{padding:16px 14px 130px}
+.g4,.g3,.g2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}
+.floatcard{display:none}.door{height:86px}
+.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--rail);border-radius:18px;padding:8px 4px;z-index:50;box-shadow:var(--shadow)}
+.bottomnav button{background:none;border:0;color:#c9c4b4;font-size:10.5px;font-weight:700;padding:7px 2px;border-radius:11px}
+.bottomnav button.on{background:var(--org);color:#fff}
+table{font-size:12.5px}.scrollx{overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="rail">
+ <div class="logo"><div class="logo-mark">V</div><div><b>VAULTROW</b><small>Storage Facility OS</small></div></div>
+ <div class="hazard"></div>
+ <div id="nav"></div>
+ <div class="railfoot"><b>Northgate Site</b><br>91% occupied · Gate B online<br><span class="mono small">Shift: R. Chowdhury</span></div>
+</aside>
+<main>
+ <div class="topbar">
+  <div><div class="crumb" id="crumb">Facility / Overview</div><h1 id="ptitle">Overview</h1></div>
+  <div class="spacer"></div>
+  <span class="pill mono" id="clock">—</span>
+  <button class="btn ghost sm" data-act="palette">⌘K Jump</button>
+  <button class="btn ghost sm" data-act="currency" id="curbtn">USD $</button>
+  <button class="btn ghost sm" data-act="theme" id="themebtn">Dark</button>
+  <button class="btn org sm" data-act="newres">+ Reservation</button>
+ </div>
+ <section id="view"></section>
+</main>
+</div>
+<nav class="bottomnav" id="bottomnav"></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="palette" id="palette"><div class="palbox"><input id="palinput" placeholder="Jump to a screen… (24 screens)"><div id="pallist"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let CUR=localStorage.getItem('vaultrow-cur')||'USD';
+const RATE=110;
+const money=n=>CUR==='USD'?'$'+Math.round(n).toLocaleString():'৳'+Math.round(n*RATE).toLocaleString();
+const SCREENS=[['Facility','Overview'],['Facility','Unit Map'],['Facility','Units'],['Facility','Sites'],['Tenants','Reservations'],['Tenants','Move-in Desk'],['Tenants','Tenants'],['Tenants','Leases'],['Money','Billing'],['Money','Autopay'],['Money','Delinquency'],['Money','Auctions'],['Money','Pricing'],['Operations','Gate Access'],['Operations','Climate'],['Operations','Security'],['Operations','Maintenance'],['Operations','Merchandise'],['Operations','Insurance'],['Growth','Leads'],['Growth','Marketing'],['Growth','Reports'],['Growth','Staff'],['Growth','Settings']];
+let cur='Overview';
+const sizes=['5×5','5×10','10×10','10×15','10×20','10×30'];
+const sizeRate={'5×5':49,'5×10':79,'10×10':129,'10×15':169,'10×20':219,'10×30':299};
+const statuses=['occupied','vacant','reserved','overlock','maint'];
+let units=[];
+(function(){const names=['Farhana Rahman','Arif Chowdhury','Maya Chen','Diego Alvarez','Priya Nair','Tom Becker','Sana Iqbal','Liam Osei','Nusrat Jahan','Karl Jensen','Ayesha Khan','Marco Ruiz','Elena Petrova','Hasan Mahmud','Grace Liu','Omar Farouk'];
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+['A','B','C','D'].forEach(row=>{for(let i=1;i<=16;i++){const size=sizes[Math.floor(rnd()*6)];const r=rnd();const st=r<.68?'occupied':r<.84?'vacant':r<.91?'reserved':r<.96?'overlock':'maint';
+units.push({id:row+'-'+String(i).padStart(3,'0'),size,rate:sizeRate[size]+Math.floor(rnd()*4)*10,status:st,tenant:st==='occupied'||st==='overlock'?names[Math.floor(rnd()*names.length)]:'—',floor:row==='A'||row==='B'?'Ground':'Upper',climate:rnd()>.5,gate:'Gate '+row});}});})();
+let tenants=[['Farhana Rahman','C-214','10×15',179,'Autopay','Current'],['Arif Chowdhury','A-008','10×10',129,'bKash','Current'],['Maya Chen','B-112','5×10',89,'Card','Current'],['Diego Alvarez','D-301','10×20',229,'Autopay','Late 6d'],['Priya Nair','A-021','5×5',49,'Nagad','Current'],['Tom Becker','C-118','10×30',299,'Bank','Late 21d'],['Sana Iqbal','B-205','10×10',139,'Autopay','Current'],['Liam Osei','D-077','10×15',169,'Card','Current'],['Nusrat Jahan','A-140','5×10',79,'bKash','Current'],['Karl Jensen','C-260','10×20',219,'Autopay','Auction risk']].map((t,i)=>({name:t[0],unit:t[1],size:t[2],rent:t[3],pay:t[4],state:t[5],phone:'+880 1'+(700000000+i*137913)}));
+let reservations=[['R-1042','Imran Hossain','10×10','Northgate','Today 3:30 PM','Held'],['R-1043','Julia Park','5×10','Riverside','Tomorrow 10 AM','Held'],['R-1044','Rahim Uddin','10×20','Northgate','Tomorrow 1 PM','Docs pending'],['R-1045','Sofia Marino','10×15','Harbor Point','Sat 11 AM','Held'],['R-1046','Dev Patel','5×5','Airport Row','Sat 4 PM','Expiring']].map(r=>({id:r[0],name:r[1],size:r[2],site:r[3],when:r[4],state:r[5]}));
+let invoices=[['INV-8821','Farhana Rahman','C-214',179,'Paid','Autopay'],['INV-8822','Arif Chowdhury','A-008',129,'Paid','bKash'],['INV-8823','Diego Alvarez','D-301',229,'Overdue','Card'],['INV-8824','Tom Becker','C-118',299,'Overdue','Bank'],['INV-8825','Sana Iqbal','B-205',139,'Paid','Autopay'],['INV-8826','Karl Jensen','C-260',219,'Final notice','Autopay failed'],['INV-8827','Maya Chen','B-112',89,'Due','Card'],['INV-8828','Nusrat Jahan','A-140',79,'Paid','Nagad']].map(r=>({id:r[0],name:r[1],unit:r[2],amt:r[3],state:r[4],method:r[5]}));
+let delinq=[['Karl Jensen','C-260',47,657,'Auction notice'],['Tom Becker','C-118',21,299,'Overlock'],['Diego Alvarez','D-301',6,229,'Reminder 2'],['Rosa Lima','B-330',12,159,'Reminder 3'],['Ben Carter','A-096',33,438,'Lien letter']].map(r=>({name:r[0],unit:r[1],days:r[2],owed:r[3],stage:r[4]}));
+let auctions=[['Lot 7','C-260','10×20 · furniture, tools',340,14,'2d 4h'],['Lot 8','A-096','10×10 · boxes, bike',185,9,'2d 4h'],['Lot 9','D-118','5×10 · sealed totes',96,6,'3d 1h'],['Lot 10','B-402','10×15 · shop stock',412,21,'3d 6h']].map(r=>({lot:r[0],unit:r[1],desc:r[2],bid:r[3],bids:r[4],ends:r[5]}));
+let leads=[['Tanvir Ahmed','Website','10×10','Hot','Call today'],['Emma Wilson','Google','5×10','Warm','Tour booked'],['Shakib Hasan','Walk-in','10×20','Hot','Quote sent'],['Lena Fischer','Referral','10×15','New','—'],['Rifat Karim','Facebook','5×5','Warm','Follow-up Fri']].map(r=>({name:r[0],src:r[1],size:r[2],heat:r[3],next:r[4]}));
+let tickets=[['T-311','Gate B loop sensor','Northgate','High','Open'],['T-312','Door spring C-118','Northgate','Medium','In progress'],['T-313','Humidity sensor D row','Riverside','Medium','Open'],['T-314','LED strip A corridor','Harbor Point','Low','Scheduled'],['T-315','Keypad battery Gate A','Airport Row','High','In progress']].map(r=>({id:r[0],title:r[1],site:r[2],prio:r[3],state:r[4]}));
+let merch=[['Disc lock · hardened',18,142],['Moving boxes · 10 pack',24,86],['Bubble wrap roll',12,54],['Mattress cover queen',9,67],['Tape + dispenser',7,119],['Shelving unit steel',64,23]].map(r=>({name:r[0],price:r[1],stock:r[2],qty:0}));
+let gateLog=[['09:42','Farhana Rahman','C-214','Gate C','In'],['09:31','Arif Chowdhury','A-008','Gate A','In'],['09:18','Sana Iqbal','B-205','Gate B','Out'],['08:57','Maya Chen','B-112','Gate B','In'],['08:44','Unknown code ×3','—','Gate D','Denied']].map(r=>({time:r[0],name:r[1],unit:r[2],gate:r[3],dir:r[4]}));
+const tag=s=>{const m={occupied:'t-org',vacant:'t-grn',reserved:'t-yel',overlock:'t-red',maint:'t-gry',Paid:'t-grn',Overdue:'t-red','Final notice':'t-red',Due:'t-yel',Current:'t-grn',Held:'t-yel','Docs pending':'t-blu',Expiring:'t-red',Open:'t-red','In progress':'t-yel',Scheduled:'t-blu',Resolved:'t-grn',Hot:'t-red',Warm:'t-yel',New:'t-blu',In:'t-grn',Out:'t-gry',Denied:'t-red',Active:'t-grn',Signed:'t-grn',Pending:'t-yel'};return `<span class="tag ${m[s]||'t-gry'}">${s}</span>`};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+function csv(name,rows){const blob=new Blob([rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();toast('CSV exported — '+name)}
+function modal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('open')}
+function closeModal(){$('#modal').classList.remove('open')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function kpis(){return `<div class="grid g4">
+<div class="card kpi"><div class="lab">Occupancy</div><div class="val">91%</div><div class="sub"><span class="up">▲ 2.4 pts</span> vs last month</div></div>
+<div class="card kpi"><div class="lab">Units under management</div><div class="val">1,284</div><div class="sub">across 4 sites · 116 vacant</div></div>
+<div class="card kpi"><div class="lab">Monthly recurring rent</div><div class="val">${money(212000)}</div><div class="sub"><span class="up">▲ 6.1%</span> after rate push</div></div>
+<div class="card kpi"><div class="lab">Delinquency</div><div class="val">2.8%</div><div class="sub">36 units · ${money(18420)} owed</div></div></div>`}
+function hero(){const bays=[['A-008',''],['B-112',''],['C-214','open'],['D-301',''],['C-118','']];
+return `<div class="hero reveal"><div class="crumb" style="color:#ffb894">Self-storage, run like a machine</div>
+<h2 class="kin">${'Every unit.'.split(' ').map((w,i)=>`<span style="animation-delay:${i*90}ms">${w}</span>`).join(' ')} <em>Every gate.</em><br>One row.</h2>
+<p style="max-width:560px;color:#d8d2c2;margin-top:12px">Unit map, reservations, gate codes, autopay, overlocks and auctions — the whole facility on one screen, from first tour to final bid.</p>
+<div class="scene" id="scene"><div class="row3d" id="row3d">${bays.map(b=>`<div class="bay ${b[1]}"><div class="code">UNIT ${b[0]}</div><div class="door">${b[1]?'<div class="boxes"><div class="box" style="width:34%;height:44px"></div><div class="box" style="width:26%;height:62px"></div><div class="box" style="width:30%;height:34px"></div></div>':'<div class="handle"></div>'}</div></div>`).join('')}</div></div>
+<div class="floatcard" style="right:26px;top:24px">Gate C opened · Unit C-214</div>
+<div class="floatcard" style="right:120px;bottom:118px;animation-delay:1.2s">Autopay ${money(18240)} collected today</div>
+<div class="floatcard" style="left:26px;bottom:118px;animation-delay:.6s">Auction Lot 7 · bid ${money(340)}</div>
+</div>`}
+const V={};
+V['Overview']=()=>`<div class="grid" style="gap:16px">${hero()}${kpis()}
+<div class="grid g2"><div class="card"><h3>Needs attention</h3>
+${[['3','gate codes denied at Gate D','Security'],['5','reservations expiring in 48h','Reservations'],['2','units hit auction notice stage','Delinquency'],['4','maintenance tickets open','Maintenance']].map(r=>`<div class="rowline"><span><b class="mono">${r[0]}</b> ${r[1]}</span><button class="btn ghost sm" data-go="${r[2]}">Open</button></div>`).join('')}</div>
+<div class="card"><h3>Move-ins this week</h3><div class="chart">${[42,58,51,74,69,92,84].map((h,i)=>`<div class="col"><div class="fill" style="height:${h}%"></div><span>${['MON','TUE','WED','THU','FRI','SAT','SUN'][i]}</span></div>`).join('')}</div>
+<p class="small mut">Saturday is move-in day — staff the desk 9 AM–2 PM.</p></div></div>
+<div class="grid g3">${[['Northgate',94,'512 units'],['Riverside',89,'348 units'],['Harbor Point',92,'264 units']].map(s=>`<div class="card"><h3>${s[0]}</h3><div class="disp" style="font-size:30px;font-weight:900">${s[1]}%</div><div class="bar"><i style="width:${s[1]}%"></i></div><p class="small mut" style="margin-top:8px">${s[2]} · ${s[1]>92?'Push rates +4%':'Hold rates, fill 10×10s'}</p></div>`).join('')}</div></div>`;
+let selUnit=null,mapFilter='all';
+V['Unit Map']=()=>{const list=units.filter(u=>mapFilter==='all'||u.status===mapFilter);
+return `<div class="grid" style="gap:16px"><div class="card"><div class="toolbar"><h3 style="margin:0">Northgate · Rows A–D</h3><div class="spacer"></div>
+${['all',...statuses].map(s=>`<button class="btn sm ${mapFilter===s?'org':'ghost'}" data-act="mapfilter" data-v="${s}">${s}</button>`).join('')}</div>
+<div class="legend" style="margin-bottom:12px">${statuses.map(s=>`<span><i class="dot" style="background:${{occupied:'var(--org)',vacant:'var(--grn)',reserved:'var(--yel)',overlock:'var(--red)',maint:'#888'}[s]}"></i>${s}</span>`).join('')}<span class="mono">${list.length} shown</span></div>
+<div class="unitgrid">${list.map(u=>`<div class="unit ${u.status} ${selUnit===u.id?'sel':''}" data-act="selunit" data-v="${u.id}" role="button" tabindex="0"><b>${u.id}</b><span>${u.size} · ${money(u.rate)}</span></div>`).join('')||'<p class="mut">No units in this state.</p>'}</div></div>
+<div class="card" id="unitdetail">${unitDetail()}</div></div>`};
+function unitDetail(){const u=units.find(x=>x.id===selUnit);if(!u)return `<h3>Pick a unit</h3><p class="mut">Tap any door on the map to see tenant, rate, climate and gate — then reserve, overlock or release it.</p>`;
+return `<div class="flex wrap"><div><h3 style="margin:0">Unit ${u.id} · ${u.size}</h3><p class="small mut">${u.floor} floor · ${u.climate?'Climate controlled':'Standard'} · ${u.gate}</p></div><div class="spacer"></div>${tag(u.status)}</div>
+<div class="grid g3" style="margin-top:14px"><div><div class="lab mono small mut">TENANT</div><b>${esc(u.tenant)}</b></div><div><div class="lab mono small mut">RATE / MO</div><b>${money(u.rate)}</b></div><div><div class="lab mono small mut">SIZE GUIDE</div><b>${{'5×5':'Closet','5×10':'Studio','10×10':'1-bed flat','10×15':'2-bed flat','10×20':'3-bed house','10×30':'Full house + car'}[u.size]}</b></div></div>
+<div class="flex wrap" style="margin-top:16px">
+${u.status==='vacant'?`<button class="btn org sm" data-act="reserveunit" data-v="${u.id}">Reserve this unit</button>`:''}
+${u.status==='occupied'?`<button class="btn ghost sm" data-act="overlock" data-v="${u.id}">Overlock</button><button class="btn ghost sm" data-act="vacate" data-v="${u.id}">Move-out</button>`:''}
+${u.status==='overlock'?`<button class="btn org sm" data-act="release" data-v="${u.id}">Release overlock</button>`:''}
+${u.status==='reserved'?`<button class="btn org sm" data-act="checkin" data-v="${u.id}">Complete move-in</button>`:''}
+<button class="btn ghost sm" data-act="gencode" data-v="${u.id}">New gate code</button></div>`}
+let uq='',uf='all',usort='id';
+V['Units']=()=>{let list=units.filter(u=>(uf==='all'||u.status===uf)&&(u.id+u.tenant+u.size).toLowerCase().includes(uq.toLowerCase()));
+list.sort((a,b)=>usort==='rate'?b.rate-a.rate:a.id.localeCompare(b.id));
+return `<div class="card"><div class="toolbar"><input type="search" id="uq" placeholder="Search unit, tenant, size…" value="${esc(uq)}">
+<select id="uf">${['all',...statuses].map(s=>`<option ${uf===s?'selected':''}>${s}</option>`).join('')}</select>
+<select id="usort"><option value="id" ${usort==='id'?'selected':''}>Sort: unit</option><option value="rate" ${usort==='rate'?'selected':''}>Sort: rate ↓</option></select>
+<div class="spacer"></div><span class="pill mono">${list.length} units</span><button class="btn ghost sm" data-act="unitscsv">Export CSV</button><button class="btn org sm" data-act="addunit">+ Add unit</button></div>
+<div class="scrollx"><table><tr><th>Unit</th><th>Size</th><th>Floor</th><th>Climate</th><th>Rate</th><th>Tenant</th><th>Status</th><th></th></tr>
+${list.map(u=>`<tr><td class="mono"><b>${u.id}</b></td><td>${u.size}</td><td>${u.floor}</td><td>${u.climate?'Yes':'—'}</td><td>${money(u.rate)}</td><td>${esc(u.tenant)}</td><td>${tag(u.status)}</td><td><button class="btn ghost sm" data-act="selunitgo" data-v="${u.id}">Map</button></td></tr>`).join('')}</table></div></div>`};
+V['Sites']=()=>`<div class="grid g2">${[['Northgate',512,94,86400,'Gate A–D online'],['Riverside',348,89,54200,'Humidity alert · D row'],['Harbor Point',264,92,44800,'All gates online'],['Airport Row',160,87,26600,'Keypad battery low']].map(s=>`<div class="card"><div class="flex"><h3 style="margin:0">${s[0]}</h3><div class="spacer"></div>${tag(s[2]>90?'Active':'Pending')}</div>
+<div class="disp" style="font-size:34px;font-weight:900;margin:10px 0 4px">${s[2]}% <span class="small mut" style="font-family:Inter;text-transform:none">occupied · ${s[1]} units</span></div>
+<div class="bar"><i style="width:${s[2]}%"></i></div>
+<div class="rowline"><span class="mut">Monthly rent roll</span><b>${money(s[3])}</b></div>
+<div class="rowline"><span class="mut">Status</span><b>${s[4]}</b></div>
+<button class="btn ghost sm" data-act="sitetoast" data-v="${s[0]}" style="margin-top:10px">Open site board</button></div>`).join('')}</div>`;
+V['Reservations']=()=>`<div class="card"><div class="toolbar"><h3 style="margin:0">Held units · 48h hold</h3><div class="spacer"></div><button class="btn ghost sm" data-act="rescsv">Export CSV</button><button class="btn org sm" data-act="newres">+ Reservation</button></div>
+<div class="scrollx"><table><tr><th>ID</th><th>Customer</th><th>Size</th><th>Site</th><th>Move-in</th><th>State</th><th></th></tr>
+${reservations.map((r,i)=>`<tr><td class="mono">${r.id}</td><td><b>${esc(r.name)}</b></td><td>${r.size}</td><td>${r.site}</td><td>${r.when}</td><td>${tag(r.state)}</td>
+<td class="flex"><button class="btn org sm" data-act="approve" data-v="${i}">Approve → lease</button><button class="btn ghost sm" data-act="decline" data-v="${i}">Release</button></td></tr>`).join('')||'<tr><td colspan="7" class="mut">No reservations waiting.</td></tr>'}</table></div>
+<p class="small mut" style="margin-top:10px">Approving creates the lease, assigns a vacant unit of that size and issues a gate code.</p></div>`;
+let miSize='10×10',miMonths=6,miIns=true;
+V['Move-in Desk']=()=>{const base=sizeRate[miSize],ins=miIns?12:0,lock=18,admin=25;const monthly=base+ins;const total=monthly*miMonths+lock+admin;
+return `<div class="grid g2"><div class="card"><h3>Quote a move-in</h3>
+<div class="field"><label>Unit size</label><select id="misize">${sizes.map(s=>`<option ${miSize===s?'selected':''}>${s}</option>`).join('')}</select></div>
+<div class="field"><label>Months prepaid · <span class="mono" id="mimlab">${miMonths}</span></label><input type="range" id="mimonths" min="1" max="12" value="${miMonths}"></div>
+<div class="rowline"><span>Contents insurance ${money(12)}/mo</span><label class="switch"><input type="checkbox" id="miins" ${miIns?'checked':''}><i></i></label></div>
+<p class="small mut" style="margin-top:10px">First month half price on 10×10 and up, applied at signing. No deposit. Cancel any time with 7 days' notice.</p></div>
+<div class="card"><h3>What they pay today</h3>
+<div class="rowline"><span>Rent ${miSize} × ${miMonths} mo</span><b>${money(base*miMonths)}</b></div>
+<div class="rowline"><span>Insurance × ${miMonths} mo</span><b>${money(ins*miMonths)}</b></div>
+<div class="rowline"><span>Disc lock (theirs to keep)</span><b>${money(lock)}</b></div>
+<div class="rowline"><span>Admin fee</span><b>${money(admin)}</b></div>
+<div class="rowline" style="font-size:17px"><span><b>Total due</b></span><b class="mono">${money(total)}</b></div>
+<div class="rowline"><span class="mut">Then monthly</span><b>${money(monthly)}/mo</b></div>
+<button class="btn org" data-act="signlease" style="margin-top:14px;width:100%">Sign lease & issue gate code</button></div></div>`};
+let tq='',tf='all';
+V['Tenants']=()=>{const list=tenants.filter(t=>(tf==='all'||t.state===tf)&&(t.name+t.unit).toLowerCase().includes(tq.toLowerCase()));
+return `<div class="card"><div class="toolbar"><input type="search" id="tq" placeholder="Search tenant or unit…" value="${esc(tq)}">
+<select id="tf">${['all','Current','Late 6d','Late 21d','Auction risk'].map(s=>`<option ${tf===s?'selected':''}>${s}</option>`).join('')}</select>
+<div class="spacer"></div><span class="pill mono">${list.length} tenants</span><button class="btn ghost sm" data-act="tenantcsv">Export CSV</button><button class="btn org sm" data-act="addtenant">+ Tenant</button></div>
+<div class="scrollx"><table><tr><th>Tenant</th><th>Unit</th><th>Size</th><th>Rent</th><th>Pays by</th><th>State</th><th></th></tr>
+${list.map(t=>`<tr><td><div class="flex"><span class="ava">${t.name.split(' ').map(w=>w[0]).join('')}</span><div><b>${esc(t.name)}</b><div class="small mut mono">${t.phone}</div></div></div></td><td class="mono">${t.unit}</td><td>${t.size}</td><td>${money(t.rent)}</td><td>${t.pay}</td><td>${tag(t.state==='Current'?'Current':t.state==='Auction risk'?'overlock':'Due')}${t.state!=='Current'?` <span class="small">${t.state}</span>`:''}</td>
+<td><button class="btn ghost sm" data-act="tenant360" data-v="${esc(t.name)}">360°</button></td></tr>`).join('')}</table></div></div>`};
+V['Leases']=()=>`<div class="grid" style="gap:16px"><div class="grid g3">
+<div class="card kpi"><div class="lab">Active leases</div><div class="val">1,168</div><div class="sub">month-to-month, no lock-in</div></div>
+<div class="card kpi"><div class="lab">Avg stay</div><div class="val">14.2 mo</div><div class="sub"><span class="up">▲ 0.8 mo</span> year on year</div></div>
+<div class="card kpi"><div class="lab">Move-outs this month</div><div class="val">23</div><div class="sub">9 saved by rate freeze offer</div></div></div>
+<div class="card"><h3>Recent leases</h3><div class="scrollx"><table><tr><th>Lease</th><th>Tenant</th><th>Unit</th><th>Started</th><th>Rent</th><th>e-Sign</th><th></th></tr>
+${tenants.slice(0,6).map((t,i)=>`<tr><td class="mono">L-${4200+i}</td><td><b>${esc(t.name)}</b></td><td class="mono">${t.unit}</td><td>${['Mar 2026','Jan 2026','Nov 2025','Aug 2025','Jun 2025','Feb 2025'][i]}</td><td>${money(t.rent)}/mo</td><td>${tag(i===4?'Pending':'Signed')}</td><td><button class="btn ghost sm" data-act="leasepdf" data-v="${esc(t.name)}">PDF</button></td></tr>`).join('')}</table></div></div></div>`;
+let bq='',bf='all';
+V['Billing']=()=>{const list=invoices.filter(v=>(bf==='all'||v.state===bf)&&(v.name+v.unit+v.id).toLowerCase().includes(bq.toLowerCase()));
+const paid=invoices.filter(v=>v.state==='Paid').reduce((a,v)=>a+v.amt,0),due=invoices.filter(v=>v.state!=='Paid').reduce((a,v)=>a+v.amt,0);
+return `<div class="grid" style="gap:16px"><div class="grid g3">
+<div class="card kpi"><div class="lab">Collected (shown)</div><div class="val">${money(paid)}</div><div class="sub">autopay + counter</div></div>
+<div class="card kpi"><div class="lab">Outstanding</div><div class="val">${money(due)}</div><div class="sub">${invoices.filter(v=>v.state!=='Paid').length} invoices open</div></div>
+<div class="card kpi"><div class="lab">Collection rate</div><div class="val">97.2%</div><div class="sub">by day 5 of the month</div></div></div>
+<div class="card"><div class="toolbar"><input type="search" id="bq" placeholder="Search invoice, tenant, unit…" value="${esc(bq)}">
+<select id="bf">${['all','Paid','Due','Overdue','Final notice'].map(s=>`<option ${bf===s?'selected':''}>${s}</option>`).join('')}</select>
+<div class="spacer"></div><button class="btn ghost sm" data-act="billcsv">Export CSV</button></div>
+<div class="scrollx"><table><tr><th>Invoice</th><th>Tenant</th><th>Unit</th><th>Amount</th><th>Method</th><th>State</th><th></th></tr>
+${list.map(v=>`<tr><td class="mono">${v.id}</td><td><b>${esc(v.name)}</b></td><td class="mono">${v.unit}</td><td>${money(v.amt)}</td><td>${v.method}</td><td>${tag(v.state)}</td>
+<td>${v.state!=='Paid'?`<button class="btn org sm" data-act="markpaid" data-v="${v.id}">Mark paid</button> <button class="btn ghost sm" data-act="remind" data-v="${esc(v.name)}">Remind</button>`:'<span class="mut small">Receipt sent</span>'}</td></tr>`).join('')}</table></div></div></div>`};
+V['Autopay']=()=>`<div class="grid g2"><div class="card"><h3>Autopay health</h3>
+<div class="donut" style="background:conic-gradient(var(--org) 0 78%,var(--yel) 78% 90%,var(--bg2) 90% 100%)"><i>78%</i></div>
+<div class="rowline"><span><i class="dot" style="background:var(--org)"></i>Card / bank autopay</span><b>911 tenants</b></div>
+<div class="rowline"><span><i class="dot" style="background:var(--yel)"></i>bKash / Nagad recurring</span><b>140 tenants</b></div>
+<div class="rowline"><span><i class="dot" style="background:#bbb"></i>Manual counter</span><b>117 tenants</b></div>
+<button class="btn org" data-act="runautopay" style="margin-top:14px;width:100%">Run today's autopay batch</button></div>
+<div class="card"><h3>Failed payments · retry queue</h3>
+${[['Karl Jensen','C-260',219,'Card expired','Retry Fri'],['Rosa Lima','B-330',159,'Insufficient funds','SMS sent'],['Ben Carter','A-096',219,'Bank declined','Call today']].map(r=>`<div class="rowline"><span><b>${r[0]}</b> <span class="mono small mut">${r[1]}</span><br><span class="small mut">${r[3]} · ${r[4]}</span></span><span class="flex"><b>${money(r[2])}</b><button class="btn ghost sm" data-act="retry" data-v="${r[0]}">Retry</button></span></div>`).join('')}
+<p class="small mut" style="margin-top:12px">Smart retry: payday-aware timing lifts recovery by ~18%. Tenants get SMS + email before any late fee.</p></div></div>`;
+const stages=['Reminder 1','Reminder 2','Reminder 3','Overlock','Lien letter','Auction notice'];
+V['Delinquency']=()=>`<div class="grid" style="gap:16px"><div class="card"><h3>The ladder — same rules for everyone</h3>
+<div class="flex wrap">${stages.map((s,i)=>`<span class="pill mono">${i+1}. ${s}</span>${i<5?'<span class="mut">→</span>':''}`).join('')}</div>
+<p class="small mut" style="margin-top:10px">Day 5 reminder · Day 10 late fee ${money(15)} · Day 15 overlock · Day 30 lien letter · Day 45 auction. Every step logged, every notice sent by SMS, email and post.</p></div>
+<div class="card"><div class="toolbar"><h3 style="margin:0">In the ladder now</h3><div class="spacer"></div><button class="btn ghost sm" data-act="delcsv">Export CSV</button></div>
+<div class="scrollx"><table><tr><th>Tenant</th><th>Unit</th><th>Days late</th><th>Owed</th><th>Stage</th><th></th></tr>
+${delinq.map((d,i)=>`<tr><td><b>${esc(d.name)}</b></td><td class="mono">${d.unit}</td><td>${d.days}d</td><td>${money(d.owed)}</td><td>${tag(d.stage==='Auction notice'?'overlock':d.stage==='Overlock'?'Overdue':'Due')} <span class="small">${d.stage}</span></td>
+<td class="flex"><button class="btn ghost sm" data-act="advance" data-v="${i}">Advance</button><button class="btn org sm" data-act="settle" data-v="${i}">Settle</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">Ladder empty — everyone is current. 🎉</td></tr>'}</table></div></div></div>`;
+V['Auctions']=()=>`<div class="grid" style="gap:16px"><div class="card"><h3>Live lien auctions</h3><p class="small mut">Contents sold as-is after legal notice period. Tenant can settle in full any time before the hammer falls — the lot is then withdrawn.</p></div>
+<div class="grid g2">${auctions.map((a,i)=>`<div class="card"><div class="flex"><h3 style="margin:0">${a.lot} · Unit ${a.unit}</h3><div class="spacer"></div><span class="tag t-red">Ends ${a.ends}</span></div>
+<p class="mut small" style="margin:8px 0">${a.desc}</p>
+<div class="rowline"><span class="mut">Current bid</span><b class="mono" style="font-size:20px">${money(a.bid)}</b></div>
+<div class="rowline"><span class="mut">Bids placed</span><b>${a.bids}</b></div>
+<div class="flex" style="margin-top:12px"><input type="number" id="bid${i}" placeholder="Your bid ${CUR}" style="flex:1"><button class="btn org" data-act="bid" data-v="${i}">Place bid</button></div></div>`).join('')}</div></div>`;
+let pricePush=4;
+V['Pricing']=()=>`<div class="grid g2"><div class="card"><h3>Dynamic rate push</h3>
+<p class="small mut">Occupancy above 90% means the street rate is too low. Preview a push — existing tenants get 30 days' notice, capped once per 6 months.</p>
+<div class="field" style="margin-top:14px"><label>Increase · <span class="mono" id="pplab">+${pricePush}%</span></label><input type="range" id="ppush" min="0" max="12" value="${pricePush}"></div>
+<div class="rowline"><span>Units affected (occupied, 6+ mo)</span><b>642</b></div>
+<div class="rowline"><span>Extra monthly rent roll</span><b class="mono" id="ppextra">${money(212000*0.55*pricePush/100)}</b></div>
+<div class="rowline"><span>Expected move-outs</span><b id="ppout">${Math.round(pricePush*1.8)} tenants</b></div>
+<button class="btn org" data-act="applypush" style="margin-top:14px;width:100%">Apply +${pricePush}% with 30-day notice</button></div>
+<div class="card"><h3>Street rates by size</h3><div class="scrollx"><table><tr><th>Size</th><th>Guide</th><th>Street</th><th>Occupancy</th></tr>
+${sizes.map((s,i)=>`<tr><td><b>${s}</b></td><td class="mut">${['Closet','Studio','1-bed','2-bed','3-bed','House+car'][i]}</td><td>${money(sizeRate[s])}/mo</td><td><div class="flex"><div class="bar" style="flex:1"><i style="width:${[84,88,95,93,90,86][i]}%"></i></div><span class="mono small">${[84,88,95,93,90,86][i]}%</span></div></td></tr>`).join('')}</table></div>
+<p class="small mut" style="margin-top:10px">10×10 is the money size — 95% full. Hold two back from online rental for walk-ins.</p></div></div>`;
+V['Gate Access']=()=>`<div class="grid g2"><div class="card"><h3>Tenant app preview</h3><div class="phonewrap"><div class="phone"><div class="scr">
+<div class="crumb">VaultRow · Northgate</div><h3 style="font-size:24px;font-weight:900;margin:6px 0 2px">Your unit C-214</h3>
+<p class="small mut">10×15 · Climate · ${money(179)}/mo · Paid to 1 Jan</p>
+<div class="gatecode" style="margin:18px 0 8px" id="phonecode">482 913</div>
+<p class="small mut" style="text-align:center">Gate C code · rotates every 30 days</p>
+<button class="btn org" data-act="phonegate" style="width:100%;margin-top:16px">Open Gate C</button>
+<div class="rowline" style="margin-top:14px"><span>Autopay</span><b class="up">On · card •• 4417</b></div>
+<div class="rowline"><span>Insurance</span><b>${money(5000)} cover</b></div>
+<div class="rowline"><span>Last visit</span><b>Today 09:42</b></div>
+</div><div class="phonetabs"><button class="on" data-act="phonetab" data-v="Unit">Unit</button><button data-act="phonetab" data-v="Gate">Gate</button><button data-act="phonetab" data-v="Pay">Pay</button><button data-act="phonetab" data-v="Help">Help</button></div></div></div></div>
+<div class="grid" style="gap:16px;align-content:start"><div class="card"><h3>Gate log · today</h3>
+${gateLog.map(g=>`<div class="rowline"><span><span class="mono small mut">${g.time}</span> <b>${esc(g.name)}</b> <span class="mono small mut">${g.unit} · ${g.gate}</span></span>${tag(g.dir)}</div>`).join('')}</div>
+<div class="card"><h3>Access rules</h3>
+<div class="rowline"><span>Gate hours</span><b>05:00 – 23:00</b></div>
+<div class="rowline"><span>Overlocked units</span><b>Code suspended</b></div>
+<div class="rowline"><span>Tailgating alarm</span><b class="up">On</b></div>
+<button class="btn ghost sm" data-act="rotatecodes" style="margin-top:12px">Rotate all gate codes</button></div></div></div>`;
+V['Climate']=()=>`<div class="grid g2">${[['A row',21.4,46,'Stable'],['B row',21.8,48,'Stable'],['C row',22.1,51,'Watch'],['D row',24.6,63,'Alert']].map(z=>`<div class="card"><div class="flex"><h3 style="margin:0">${z[0]} · climate zone</h3><div class="spacer"></div>${tag(z[3]==='Alert'?'Overdue':z[3]==='Watch'?'Due':'Current')}<span class="small"> ${z[3]}</span></div>
+<div class="grid g2" style="margin-top:12px"><div><div class="disp" style="font-size:32px;font-weight:900">${z[1]}°C</div><div class="small mut">target 18–24°C</div><div class="bar" style="margin-top:8px"><i style="width:${z[1]/30*100}%"></i></div></div>
+<div><div class="disp" style="font-size:32px;font-weight:900">${z[2]}%</div><div class="small mut">humidity · target &lt;55%</div><div class="bar" style="margin-top:8px"><i style="width:${z[2]}%"></i></div></div></div>
+${z[3]==='Alert'?'<button class="btn org sm" data-act="hvac" style="margin-top:14px">Dispatch HVAC tech</button>':''}</div>`).join('')}</div>`;
+V['Security']=()=>`<div class="grid" style="gap:16px"><div class="grid g3">
+${[['Gate A','Live','t-grn'],['Gate B','Live','t-grn'],['Gate C','Live','t-grn'],['Gate D','3 denied codes','t-red'],['Corridor A','Live','t-grn'],['Loading bay','Motion 09:51','t-yel']].map(c=>`<div class="card" style="padding:0;overflow:hidden"><div style="height:130px;background:repeating-linear-gradient(0deg,#23262c 0 16px,#1b1d21 16px 18px);display:grid;place-items:center;color:#8f8b7e" class="mono small">▣ CAM · ${c[0].toUpperCase()}</div>
+<div class="flex" style="padding:13px 16px"><b>${c[0]}</b><div class="spacer"></div><span class="tag ${c[2]}">${c[1]}</span></div></div>`).join('')}</div>
+<div class="card"><h3>Incident log</h3>
+${[['09:18','Gate D','3 wrong codes in 2 min — auto-locked 15 min'],['Yesterday','Corridor C','Door C-118 found unlatched, tenant called'],['Mon','Loading bay','After-hours motion — raccoon, no action']].map(r=>`<div class="rowline"><span><span class="mono small mut">${r[0]}</span> <b>${r[1]}</b></span><span class="mut small">${r[2]}</span></div>`).join('')}</div></div>`;
+V['Maintenance']=()=>`<div class="card"><div class="toolbar"><h3 style="margin:0">Work orders</h3><div class="spacer"></div><button class="btn org sm" data-act="newticket">+ Ticket</button></div>
+<div class="scrollx"><table><tr><th>ID</th><th>Job</th><th>Site</th><th>Priority</th><th>State</th><th></th></tr>
+${tickets.map((t,i)=>`<tr><td class="mono">${t.id}</td><td><b>${esc(t.title)}</b></td><td>${t.site}</td><td>${tag(t.prio==='High'?'Overdue':t.prio==='Medium'?'Due':'t-gry')}<span class="small"> ${t.prio}</span></td><td>${tag(t.state)}</td>
+<td>${t.state!=='Resolved'?`<button class="btn ghost sm" data-act="ticketnext" data-v="${i}">${t.state==='Open'?'Start':'Resolve'}</button>`:'<span class="mut small">Done ✓</span>'}</td></tr>`).join('')}</table></div></div>`;
+V['Merchandise']=()=>{const total=merch.reduce((a,m)=>a+m.price*m.qty,0);
+return `<div class="grid g2"><div class="card"><h3>Counter shop</h3>
+${merch.map((m,i)=>`<div class="rowline"><span><b>${m.name}</b><br><span class="small mut">${m.stock} in stock</span></span>
+<span class="flex"><b>${money(m.price)}</b><button class="btn ghost sm" data-act="merch" data-v="${i}|-1">−</button><span class="mono" style="min-width:20px;text-align:center">${m.qty}</span><button class="btn ghost sm" data-act="merch" data-v="${i}|1">+</button></span></div>`).join('')}</div>
+<div class="card"><h3>Sale</h3>
+${merch.filter(m=>m.qty).map(m=>`<div class="rowline"><span>${m.name} × ${m.qty}</span><b>${money(m.price*m.qty)}</b></div>`).join('')||'<p class="mut">Add locks, boxes and wrap — most move-ins need all three.</p>'}
+<div class="rowline" style="font-size:17px"><span><b>Total</b></span><b class="mono">${money(total)}</b></div>
+<button class="btn org" data-act="checkout" ${total?'':'disabled'} style="width:100%;margin-top:14px">Charge & print receipt</button>
+<p class="small mut" style="margin-top:10px">Merchandise is 4–6% of facility revenue at well-run sites. Disc locks outsell padlocks 3:1.</p></div></div>`};
+V['Insurance']=()=>`<div class="grid g2"><div class="card"><h3>Contents cover</h3>
+<div class="donut" style="background:conic-gradient(var(--grn) 0 71%,var(--yel) 71% 88%,var(--bg2) 88% 100%)"><i>71%</i></div>
+<div class="rowline"><span>VaultRow cover ${money(5000)}</span><b>829 tenants</b></div>
+<div class="rowline"><span>Own home policy</span><b>199 tenants</b></div>
+<div class="rowline"><span>No cover declared</span><b class="dn">140 tenants</b></div>
+<button class="btn org" data-act="insnudge" style="width:100%;margin-top:14px">Nudge uncovered tenants</button></div>
+<div class="card"><h3>Claims</h3>
+${[['CL-118','Water ingress · B-112','Approved · '+money(1240)],['CL-121','Door damage · C-260','Assessing'],['CL-124','Theft report · A-096','Police report filed']].map(r=>`<div class="rowline"><span><span class="mono small mut">${r[0]}</span> <b>${r[1]}</b></span><span class="small">${r[2]}</span></div>`).join('')}
+<p class="small mut" style="margin-top:12px">Cover is mandatory in the lease — tenants either take VaultRow cover or show their own policy. No exceptions, no awkward conversations later.</p></div></div>`;
+V['Leads']=()=>`<div class="grid" style="gap:16px"><div class="card"><div class="toolbar"><h3 style="margin:0">Rental leads</h3><div class="spacer"></div><button class="btn ghost sm" data-act="leadcsv">Export CSV</button><button class="btn org sm" data-act="addlead">+ Lead</button></div>
+<div class="scrollx"><table><tr><th>Lead</th><th>Source</th><th>Wants</th><th>Heat</th><th>Next step</th><th></th></tr>
+${leads.map((l,i)=>`<tr><td><b>${esc(l.name)}</b></td><td>${l.src}</td><td>${l.size}</td><td>${tag(l.heat)}</td><td>${l.next}</td>
+<td class="flex"><button class="btn ghost sm" data-act="leadcall" data-v="${esc(l.name)}">Call</button><button class="btn org sm" data-act="leadconvert" data-v="${i}">Convert</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">Pipeline clear.</td></tr>'}</table></div></div>
+<div class="grid g3">${[['Quote → tour','38%'],['Tour → lease','61%'],['Avg days to lease','2.4']].map(s=>`<div class="card kpi"><div class="lab">${s[0]}</div><div class="val">${s[1]}</div></div>`).join('')}</div></div>`;
+V['Marketing']=()=>`<div class="grid g2"><div class="card"><h3>Channels that fill units</h3>
+${[['Google “storage near me”',46,'$38 / lease'],['Walk-ins & signage',22,'$4 / lease'],['Referrals (1 mo free)',17,'$96 / lease'],['Facebook local',9,'$52 / lease'],['Moving partners',6,'$61 / lease']].map(c=>`<div style="margin-bottom:14px"><div class="rowline" style="border:0;padding:0 0 6px"><span><b>${c[0]}</b></span><span class="mono small">${c[1]}% · ${c[2]}</span></div><div class="bar"><i style="width:${c[1]*2}%"></i></div></div>`).join('')}</div>
+<div class="card"><h3>Offers running</h3>
+${[['First month half price','10×10 and up · ends Sun','Active'],['Student summer deal','5×10 · ID required','Active'],['Refer a friend','Both get 1 month free','Active'],['Business archive rate','10×30 · 12 mo term','Draft']].map(o=>`<div class="rowline"><span><b>${o[0]}</b><br><span class="small mut">${o[1]}</span></span>${tag(o[2]==='Active'?'Active':'Pending')}</div>`).join('')}
+<button class="btn ghost sm" data-act="newoffer" style="margin-top:12px">+ New offer</button></div></div>`;
+let repRange='Month';
+V['Reports']=()=>{const mult={'Week':.24,'Month':1,'Quarter':3}[repRange];
+return `<div class="grid" style="gap:16px"><div class="toolbar"><h3 style="margin:0" class="disp">Facility P&L snapshot</h3><div class="spacer"></div>
+${['Week','Month','Quarter'].map(r=>`<button class="btn sm ${repRange===r?'org':'ghost'}" data-act="reprange" data-v="${r}">${r}</button>`).join('')}
+<button class="btn ghost sm" data-act="repcsv">Export CSV</button></div>
+<div class="grid g4">${[['Rent collected',198400],['Merchandise',9200],['Insurance share',4100],['Late fees',2860]].map(r=>`<div class="card kpi"><div class="lab">${r[0]}</div><div class="val">${money(r[1]*mult)}</div><div class="sub">per ${repRange.toLowerCase()}</div></div>`).join('')}</div>
+<div class="grid g2"><div class="card"><h3>Occupancy trend</h3><div class="chart">${[78,81,80,84,86,85,88,89,91].map((h,i)=>`<div class="col"><div class="fill" style="height:${h}%"></div><span>${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP'][i]}</span></div>`).join('')}</div></div>
+<div class="card"><h3>Site leaderboard</h3>
+${[['Northgate',94,86400],['Harbor Point',92,44800],['Riverside',89,54200],['Airport Row',87,26600]].map((s,i)=>`<div class="rowline"><span><span class="mono mut">#${i+1}</span> <b>${s[0]}</b></span><span class="mono small">${s[1]}% · ${money(s[2]*mult)}</span></div>`).join('')}
+<p class="small mut" style="margin-top:10px">NOI margin 68% — storage stays one of the leanest property businesses when occupancy holds above 88%.</p></div></div></div>`};
+V['Staff']=()=>`<div class="card"><div class="toolbar"><h3 style="margin:0">Team & shifts</h3><div class="spacer"></div><button class="btn org sm" data-act="addstaff">+ Staff</button></div>
+<div class="scrollx"><table><tr><th>Person</th><th>Role</th><th>Site</th><th>Shift</th><th>Leases this mo</th></tr>
+${[['R. Chowdhury','Site manager','Northgate','Mon–Fri 9–5',31],['A. Rahman','Rental agent','Northgate','Tue–Sat 10–6',24],['J. Park','Rental agent','Riverside','Mon–Fri 9–5',19],['M. Das','Maintenance','All sites','On call',0],['S. Iqbal','Night security','Harbor Point','23:00–05:00',0]].map(s=>`<tr><td><div class="flex"><span class="ava">${s[0][0]}</span><b>${s[0]}</b></div></td><td>${s[1]}</td><td>${s[2]}</td><td class="mono small">${s[3]}</td><td>${s[4]||'—'}</td></tr>`).join('')}</table></div></div>`;
+V['Settings']=()=>{const mascot=localStorage.getItem('forge-signature-mascot')!=='off';
+return `<div class="grid g2"><div class="card"><h3>Facility settings</h3>
+<div class="rowline"><span>Dark theme</span><label class="switch"><input type="checkbox" id="settheme" ${document.documentElement.dataset.theme==='dark'?'checked':''}><i></i></label></div>
+<div class="rowline"><span>Currency · BDT (৳) instead of USD</span><label class="switch"><input type="checkbox" id="setcur" ${CUR==='BDT'?'checked':''}><i></i></label></div>
+<div class="rowline"><span>Signature mascot</span><label class="switch"><input type="checkbox" id="setmascot" ${mascot?'checked':''}><i></i></label></div>
+<div class="rowline"><span>Auto-overlock at day 15</span><label class="switch"><input type="checkbox" checked data-act-change="toastset"><i></i></label></div>
+<div class="rowline"><span>SMS + email before late fee</span><label class="switch"><input type="checkbox" checked data-act-change="toastset"><i></i></label></div></div>
+<div class="card"><h3>About this kit</h3>
+<p class="small mut" style="line-height:1.7">VAULTROW is an original fictional brand with demo data — a 24-screen self-storage facility OS: unit map, reservations, move-in desk, tenants, leases, billing, autopay, delinquency ladder, lien auctions, dynamic pricing, gate access with tenant app, climate, security, maintenance, merchandise, insurance, leads, marketing, reports and staff. Dark + light, USD/BDT, Ctrl+K, phone bottom nav. Agency licence includes full source code.</p>
+<div class="rowline" style="margin-top:10px"><span>Gate controller</span><b>Connected (demo)</b></div>
+<div class="rowline"><span>Payment gateway</span><b>Connect your own</b></div>
+<div class="rowline"><span>Accounting sync</span><b>CSV export ready</b></div></div></div>`};
+function renderNav(){let last='',html='';SCREENS.forEach((s,i)=>{if(s[0]!==last){html+=`<div class="navgrp">${s[0]}</div>`;last=s[0]}
+html+=`<button class="navbtn ${cur===s[1]?'on':''}" data-go="${s[1]}"><span class="code">${String(i+1).padStart(2,'0')}</span>${s[1]}</button>`});
+$('#nav').innerHTML=html;
+$('#bottomnav').innerHTML=['Overview','Unit Map','Tenants','Billing','Settings'].map(s=>`<button class="${cur===s?'on':''}" data-go="${s}">${s==='Unit Map'?'Map':s}</button>`).join('')}
+function go(name){cur=name;const g=SCREENS.find(s=>s[1]===name);$('#crumb').textContent=g[0]+' / '+name;$('#ptitle').textContent=name;
+$('#view').innerHTML=`<div class="reveal">${V[name]()}</div>`;renderNav();bind();window.scrollTo({top:0,behavior:'smooth'})}
+function bind(){
+const scene=$('#scene');if(scene){scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('#row3d').style.transform=`rotateY(${x*14}deg) rotateX(${-y*8}deg)`});
+scene.addEventListener('pointerleave',()=>$('#row3d').style.transform='')}
+const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn)};
+on('#uq','input',e=>{uq=e.target.value;refreshKeep('#uq')});on('#uf','change',e=>{uf=e.target.value;go(cur)});on('#usort','change',e=>{usort=e.target.value;go(cur)});
+on('#tq','input',e=>{tq=e.target.value;refreshKeep('#tq')});on('#tf','change',e=>{tf=e.target.value;go(cur)});
+on('#bq','input',e=>{bq=e.target.value;refreshKeep('#bq')});on('#bf','change',e=>{bf=e.target.value;go(cur)});
+on('#misize','change',e=>{miSize=e.target.value;go(cur)});
+on('#mimonths','input',e=>{miMonths=+e.target.value;go(cur)});
+on('#miins','change',e=>{miIns=e.target.checked;go(cur)});
+on('#ppush','input',e=>{pricePush=+e.target.value;$('#pplab').textContent='+'+pricePush+'%';$('#ppextra').textContent=money(212000*0.55*pricePush/100);$('#ppout').textContent=Math.round(pricePush*1.8)+' tenants'});
+on('#settheme','change',e=>setTheme(e.target.checked?'dark':'light'));
+on('#setcur','change',e=>setCur(e.target.checked?'BDT':'USD'));
+on('#setmascot','change',e=>{localStorage.setItem('forge-signature-mascot',e.target.checked?'on':'off');const m=document.querySelector('.forge-mascot-wrap');if(m)m.style.display=e.target.checked?'':'none';toast(e.target.checked?'Signature mascot on':'Signature mascot hidden — re-enable here any time')});
+$$('[data-act-change]').forEach(el=>el.addEventListener('change',()=>toast('Setting saved')));
+}
+function refreshKeep(sel){const v=$(sel).value,pos=$(sel).selectionStart;$('#view').innerHTML=`<div>${V[cur]()}</div>`;bind();const el=$(sel);el.focus();el.setSelectionRange(pos,pos)}
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('vaultrow-theme',t);$('#themebtn').textContent=t==='dark'?'Light':'Dark';if(cur==='Settings')go(cur)}
+function setCur(c){CUR=c;localStorage.setItem('vaultrow-cur',c);$('#curbtn').textContent=c==='USD'?'USD $':'BDT ৳';go(cur)}
+function formModal(title,fields,btn,onSubmit){modal(`<h3>${title}</h3>${fields.map(f=>`<div class="field"><label>${f[1]}</label>${f[2]?`<select id="f_${f[0]}">${f[2].map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="f_${f[0]}" placeholder="${f[3]||''}">`}</div>`).join('')}
+<div class="flex"><button class="btn org" id="fgo">${btn}</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>`);
+$('#fgo').onclick=()=>{const vals={};fields.forEach(f=>vals[f[0]]=$('#f_'+f[0]).value.trim());onSubmit(vals)}}
+const A={
+theme:()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'),
+currency:()=>setCur(CUR==='USD'?'BDT':'USD'),
+palette:()=>{$('#palette').classList.add('open');palRender('');setTimeout(()=>$('#palinput').focus(),30)},
+newres:()=>formModal('New reservation',[['name','Customer name',null,'e.g. Imran Hossain'],['size','Unit size',sizes],['site','Site',['Northgate','Riverside','Harbor Point','Airport Row']]],'Hold unit 48h',v=>{
+ if(!v.name)return toast('Customer name is required');
+ if(reservations.some(r=>r.name.toLowerCase()===v.name.toLowerCase()))return toast('Duplicate — '+v.name+' already has a hold');
+ reservations.unshift({id:'R-'+(1047+reservations.length),name:v.name,size:v.size,site:v.site,when:'Tomorrow 10 AM',state:'Held'});closeModal();go('Reservations');toast('Unit held for '+v.name+' · 48 hours')}),
+mapfilter:v=>{mapFilter=v;go(cur)},
+selunit:v=>{selUnit=v;go(cur)},
+selunitgo:v=>{selUnit=v;go('Unit Map')},
+reserveunit:v=>{const u=units.find(x=>x.id===v);u.status='reserved';go(cur);toast('Unit '+v+' reserved for 48 hours')},
+overlock:v=>{const u=units.find(x=>x.id===v);u.status='overlock';go(cur);toast('Unit '+v+' overlocked · gate code suspended')},
+release:v=>{const u=units.find(x=>x.id===v);u.status='occupied';go(cur);toast('Overlock released on '+v)},
+vacate:v=>{const u=units.find(x=>x.id===v);u.status='vacant';u.tenant='—';go(cur);toast('Move-out complete · '+v+' is vacant and ready to clean')},
+checkin:v=>{const u=units.find(x=>x.id===v);u.status='occupied';u.tenant=u.tenant==='—'?'New tenant':u.tenant;go(cur);toast('Move-in complete · welcome to '+v)},
+gencode:v=>{const code=String(Math.floor(100000+Math.random()*900000));modal(`<h3>Gate code · Unit ${v}</h3><div class="gatecode">${code.slice(0,3)} ${code.slice(3)}</div><p class="small mut" style="margin:14px 0">Sent by SMS to the tenant. Old code stops working now.</p><button class="btn org" onclick="closeModal()">Done</button>`)},
+unitscsv:()=>csv('vaultrow-units.csv',[['Unit','Size','Floor','Climate','Rate','Tenant','Status'],...units.map(u=>[u.id,u.size,u.floor,u.climate?'Yes':'No',u.rate,u.tenant,u.status])]),
+addunit:()=>formModal('Add unit',[['id','Unit code',null,'e.g. E-001'],['size','Size',sizes]],'Add unit',v=>{
+ if(!v.id)return toast('Unit code is required');
+ if(units.some(u=>u.id.toLowerCase()===v.id.toLowerCase()))return toast('Duplicate — unit '+v.id+' already exists');
+ units.unshift({id:v.id.toUpperCase(),size:v.size,rate:sizeRate[v.size],status:'vacant',tenant:'—',floor:'Ground',climate:false,gate:'Gate A'});closeModal();go('Units');toast('Unit '+v.id.toUpperCase()+' added as vacant')}),
+sitetoast:v=>toast(v+' board — occupancy, gates and staff in one view (demo)'),
+rescsv:()=>csv('vaultrow-reservations.csv',[['ID','Customer','Size','Site','Move-in','State'],...reservations.map(r=>[r.id,r.name,r.size,r.site,r.when,r.state])]),
+approve:i=>{const r=reservations[+i];const u=units.find(x=>x.status==='vacant'&&x.size===r.size)||units.find(x=>x.status==='vacant');
+ if(!u)return toast('No vacant unit of that size right now');
+ u.status='occupied';u.tenant=r.name;tenants.unshift({name:r.name,unit:u.id,size:r.size,rent:u.rate,pay:'Autopay',state:'Current',phone:'+880 1700-000000'});
+ reservations.splice(+i,1);go(cur);toast('Lease signed · '+r.name+' → Unit '+u.id+' · gate code sent')},
+decline:i=>{const r=reservations.splice(+i,1)[0];go(cur);toast('Hold released for '+r.name)},
+signlease:()=>{const u=units.find(x=>x.status==='vacant'&&x.size===miSize);
+ modal(`<h3>Lease ready to sign</h3><div class="rowline"><span>Unit</span><b class="mono">${u?u.id:'Waitlist'}</b></div><div class="rowline"><span>Size</span><b>${miSize}</b></div><div class="rowline"><span>Monthly</span><b>${money(sizeRate[miSize]+(miIns?12:0))}</b></div><p class="small mut" style="margin:12px 0">e-Sign link + gate code go out by SMS and email the moment they sign.</p><button class="btn org" onclick="closeModal();toast('e-Sign link sent — lease pending signature')">Send e-Sign link</button>`)},
+tenantcsv:()=>csv('vaultrow-tenants.csv',[['Tenant','Unit','Size','Rent','Pays by','State','Phone'],...tenants.map(t=>[t.name,t.unit,t.size,t.rent,t.pay,t.state,t.phone])]),
+addtenant:()=>formModal('Add tenant',[['name','Full name',null,'e.g. Farhana Rahman'],['size','Unit size',sizes]],'Assign vacant unit',v=>{
+ if(!v.name)return toast('Name is required');
+ if(tenants.some(t=>t.name.toLowerCase()===v.name.toLowerCase()))return toast('Duplicate — '+v.name+' is already a tenant');
+ const u=units.find(x=>x.status==='vacant'&&x.size===v.size);if(!u)return toast('No vacant '+v.size+' unit right now');
+ u.status='occupied';u.tenant=v.name;tenants.unshift({name:v.name,unit:u.id,size:v.size,rent:u.rate,pay:'Autopay',state:'Current',phone:'+880 1700-000000'});
+ closeModal();go('Tenants');toast(v.name+' moved into '+u.id)}),
+tenant360:name=>{const t=tenants.find(x=>x.name===name);modal(`<h3>${esc(t.name)}</h3>
+<div class="rowline"><span>Unit</span><b class="mono">${t.unit} · ${t.size}</b></div><div class="rowline"><span>Rent</span><b>${money(t.rent)}/mo · ${t.pay}</b></div>
+<div class="rowline"><span>State</span><b>${t.state}</b></div><div class="rowline"><span>Phone</span><b class="mono">${t.phone}</b></div>
+<div class="rowline"><span>Gate visits (30d)</span><b>11 · last today 09:42</b></div>
+<div class="flex" style="margin-top:16px"><button class="btn org sm" onclick="closeModal();toast('SMS sent to ${esc(t.name)}')">Send SMS</button><button class="btn ghost sm" onclick="closeModal()">Close</button></div>`)},
+leasepdf:name=>toast('Lease PDF for '+name+' generated (demo)'),
+billcsv:()=>csv('vaultrow-billing.csv',[['Invoice','Tenant','Unit','Amount','Method','State'],...invoices.map(v=>[v.id,v.name,v.unit,v.amt,v.method,v.state])]),
+markpaid:id=>{const v=invoices.find(x=>x.id===id);v.state='Paid';go(cur);toast(id+' marked paid · receipt sent to '+v.name)},
+remind:name=>toast('Payment reminder sent to '+name+' by SMS + email'),
+runautopay:()=>toast('Autopay batch queued · 1,051 tenants · results in ~10 min (demo)'),
+retry:name=>toast('Retry scheduled for '+name+' on payday timing'),
+delcsv:()=>csv('vaultrow-delinquency.csv',[['Tenant','Unit','Days late','Owed','Stage'],...delinq.map(d=>[d.name,d.unit,d.days,d.owed,d.stage])]),
+advance:i=>{const d=delinq[+i];const idx=stages.indexOf(d.stage);if(idx>=stages.length-1)return toast(d.name+' is already at auction notice');
+ d.stage=stages[idx+1];if(d.stage==='Overlock'){const u=units.find(x=>x.id===d.unit);if(u)u.status='overlock'}
+ go(cur);toast(d.name+' advanced to '+d.stage+' · notice sent')},
+settle:i=>{const d=delinq.splice(+i,1)[0];const u=units.find(x=>x.id===d.unit);if(u&&u.status==='overlock')u.status='occupied';
+ go(cur);toast(d.name+' settled '+money(d.owed)+' · overlock released, lot withdrawn')},
+bid:i=>{const a=auctions[+i];const val=+($('#bid'+i).value||0);const inUsd=CUR==='BDT'?val/RATE:val;
+ if(!val)return toast('Enter a bid amount first');
+ if(inUsd<=a.bid)return toast('Bid must beat current '+money(a.bid));
+ a.bid=Math.round(inUsd);a.bids++;go(cur);toast('You lead '+a.lot+' at '+money(a.bid))},
+applypush:()=>toast('+'+pricePush+'% rate push scheduled · 642 tenants get 30-day notice (demo)'),
+phonegate:()=>toast('Gate C opening… welcome back, Farhana (demo)'),
+phonetab:v=>toast('Tenant app · '+v+' tab (demo preview)'),
+rotatecodes:()=>{const c=String(Math.floor(100000+Math.random()*900000));const el=$('#phonecode');if(el)el.textContent=c.slice(0,3)+' '+c.slice(3);toast('All gate codes rotated · tenants notified by SMS')},
+hvac:()=>{tickets.unshift({id:'T-'+(316+tickets.length),title:'HVAC humidity D row',site:'Riverside',prio:'High',state:'Open'});toast('HVAC tech dispatched · ticket raised in Maintenance')},
+newticket:()=>formModal('New work order',[['title','Job',null,'e.g. Door spring C-118'],['site','Site',['Northgate','Riverside','Harbor Point','Airport Row']],['prio','Priority',['High','Medium','Low']]],'Raise ticket',v=>{
+ if(!v.title)return toast('Describe the job first');
+ if(tickets.some(t=>t.title.toLowerCase()===v.title.toLowerCase()&&t.state!=='Resolved'))return toast('Duplicate — that job is already open');
+ tickets.unshift({id:'T-'+(316+tickets.length),title:v.title,site:v.site,prio:v.prio,state:'Open'});closeModal();go('Maintenance');toast('Ticket raised · '+v.title)}),
+ticketnext:i=>{const t=tickets[+i];t.state=t.state==='Open'||t.state==='Scheduled'?'In progress':'Resolved';go(cur);toast(t.id+' → '+t.state)},
+merch:v=>{const[i,d]=v.split('|');const m=merch[+i];m.qty=Math.max(0,Math.min(m.stock,m.qty+ +d));go(cur)},
+checkout:()=>{const total=merch.reduce((a,m)=>a+m.price*m.qty,0);merch.forEach(m=>{m.stock-=m.qty;m.qty=0});go(cur);toast('Sale complete · '+money(total)+' · receipt printed')},
+insnudge:()=>toast('Cover reminder sent to 140 uncovered tenants'),
+leadcsv:()=>csv('vaultrow-leads.csv',[['Lead','Source','Wants','Heat','Next step'],...leads.map(l=>[l.name,l.src,l.size,l.heat,l.next])]),
+addlead:()=>formModal('Add lead',[['name','Name',null,'e.g. Tanvir Ahmed'],['size','Wants size',sizes],['src','Source',['Website','Google','Walk-in','Referral','Facebook']]],'Add lead',v=>{
+ if(!v.name)return toast('Name is required');
+ if(leads.some(l=>l.name.toLowerCase()===v.name.toLowerCase()))return toast('Duplicate — '+v.name+' is already a lead');
+ leads.unshift({name:v.name,src:v.src,size:v.size,heat:'New',next:'Call today'});closeModal();go('Leads');toast('Lead added · '+v.name)}),
+leadcall:name=>toast('Calling '+name+'… (demo)'),
+leadconvert:i=>{const l=leads.splice(+i,1)[0];reservations.unshift({id:'R-'+(1047+reservations.length),name:l.name,size:l.size,site:'Northgate',when:'Tomorrow 10 AM',state:'Held'});go('Reservations');toast(l.name+' converted · unit held 48h')},
+newoffer:()=>toast('Offer builder — pick size, discount and end date (demo)'),
+reprange:v=>{repRange=v;go(cur)},
+repcsv:()=>csv('vaultrow-report.csv',[['Metric','Amount'],['Rent collected',198400],['Merchandise',9200],['Insurance share',4100],['Late fees',2860]]),
+addstaff:()=>toast('Invite sent — new staff get role-based access (demo)')
+};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act])A[a.dataset.act](a.dataset.v)});
+function palRender(q){$('#pallist').innerHTML=SCREENS.filter(s=>s[1].toLowerCase().includes(q.toLowerCase())).map(s=>`<button class="palitem" data-pal="${s[1]}"><span>${s[1]}</span><span class="mono small mut">${s[0]}</span></button>`).join('')||'<p class="mut" style="padding:10px">No screen matches.</p>'}
+$('#palinput').addEventListener('input',e=>palRender(e.target.value));
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pal]');if(p){$('#palette').classList.remove('open');go(p.dataset.pal)}
+if(e.target.id==='palette')$('#palette').classList.remove('open')});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();A.palette()}
+if(e.key==='Escape'){closeModal();$('#palette').classList.remove('open')}});
+function tick(){const d=new Date();$('#clock').textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+setTheme(localStorage.getItem('vaultrow-theme')||'light');$('#curbtn').textContent=CUR==='USD'?'USD $':'BDT ৳';
+tick();setInterval(tick,30000);go('Overview');
+</script>
+<!-- FORGE SIGNATURE MASCOT: signature mascot (removable: delete this block + #mascot) -->
+<style>
+.forge-sig{position:fixed;right:16px;bottom:96px;z-index:95;width:76px;text-align:center;background:transparent;pointer-events:none;font-family:inherit}
+.forge-sig-btn{position:relative;width:70px;height:78px;margin:0 auto;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 10px 16px rgba(56,189,248,.45));will-change:transform;transform-origin:50% 85%}
+.forge-sig-btn svg{display:block;width:100%;height:100%;overflow:visible;animation:forgeSigFloat 3.6s cubic-bezier(.34,1.4,.4,1) infinite}
+.forge-sig-shadow{width:46px;height:9px;margin:-4px auto 3px;border-radius:50%;background:radial-gradient(ellipse,rgba(2,60,100,.5),rgba(56,189,248,.18) 55%,transparent 72%);filter:blur(3px);animation:forgeSigShadow 3.6s ease-in-out infinite}
+.forge-sig-chip{display:inline-block;pointer-events:auto;padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:.12em;color:#e0f2fe;background:rgba(8,47,73,.55);border:1px solid rgba(125,211,252,.55);backdrop-filter:blur(8px);white-space:nowrap}
+.forge-sig-x{position:absolute;top:-4px;right:-2px;width:18px;height:18px;border-radius:50%;border:1px solid rgba(125,211,252,.7);background:rgba(8,47,73,.75);color:#e0f2fe;font-size:11px;line-height:1;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s;z-index:3}
+.forge-sig:hover .forge-sig-x,.forge-sig:focus-within .forge-sig-x{opacity:1}
+.forge-sig-tip{position:absolute;right:82px;bottom:96px;width:180px;padding:10px 12px;border-radius:14px 14px 4px 14px;background:rgba(8,47,73,.92);color:#f0f9ff;border:1px solid rgba(125,211,252,.6);font-size:12.5px;line-height:1.45;text-align:left;box-shadow:0 16px 34px rgba(2,32,54,.35);opacity:0;transform:translateY(8px) scale(.94);pointer-events:none;transition:.3s cubic-bezier(.2,.9,.3,1.4)}
+.forge-sig-tip.show{opacity:1;transform:none}
+.forge-sig .forge-sig-eyes{transition:transform .18s ease-out}
+.forge-sig .forge-sig-arm{transform-box:fill-box;transition:transform .3s ease}
+.forge-sig.bounce .forge-sig-btn svg{animation:forgeSigBounce .85s cubic-bezier(.34,1.8,.4,1)}
+@keyframes forgeSigFloat{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-8px) rotateY(10deg)}}
+@keyframes forgeSigShadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.72);opacity:.45}}
+@keyframes forgeSigBounce{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-24px) scale(.93,1.1) rotate(-6deg)}60%{transform:translateY(2px) scale(1.08,.9)}80%{transform:translateY(-10px) scale(.97,1.04)}100%{transform:translateY(0) scale(1,1)}}
+@media(max-width:820px){.forge-sig{width:58px;right:10px;bottom:calc(168px + env(safe-area-inset-bottom,0px))}.forge-sig-btn{width:52px;height:58px}.forge-sig-chip{font-size:7.5px;padding:2px 5px}.forge-sig-tip{right:62px;bottom:44px;width:158px}.forge-sig-x{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.forge-sig-btn svg,.forge-sig-shadow{animation:none!important}}
+</style>
+<div class="forge-sig" id="mascot">
+<div class="forge-sig-tip" id="forgeSigTip" role="status"></div>
+<button type="button" class="forge-sig-btn" id="forgeSigBtn" aria-label="UI/UX FORGE signature crystal mascot — click for a tip, right-click to hide" title="UI/UX FORGE signature · click for a tip · right-click to hide">
+<svg viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="forgeSigG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f7ff" stop-opacity=".95"/><stop offset=".45" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset="1" stop-color="#818cf8" stop-opacity=".75"/></linearGradient></defs>
+<path class="forge-sig-arm forge-sig-arm-l" d="M36 96 q-16 2 -20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path class="forge-sig-arm forge-sig-arm-r" d="M84 96 q16 2 20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M48 116 v13 M72 116 v13" stroke="#7dd3fc" stroke-width="8" stroke-linecap="round"/>
+<polygon points="60,4 98,38 88,104 60,132 32,104 22,38" fill="url(#forgeSigG)" stroke="rgba(224,242,254,.95)" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="60,4 98,38 60,58 22,38" fill="rgba(255,255,255,.45)"/>
+<polygon points="60,58 88,104 60,132" fill="rgba(56,189,248,.32)"/>
+<polygon points="60,58 32,104 60,132" fill="rgba(255,255,255,.28)"/>
+<path d="M34 30 L52 14" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<g class="forge-sig-eyes"><circle cx="47" cy="72" r="5" fill="#082f49"/><circle cx="73" cy="72" r="5" fill="#082f49"/><circle cx="48.5" cy="70.5" r="1.6" fill="#fff"/><circle cx="74.5" cy="70.5" r="1.6" fill="#fff"/></g>
+<path d="M50 88 Q60 96 70 88" stroke="#082f49" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="38" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/><ellipse cx="82" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/>
+</svg>
+</button>
+<button type="button" class="forge-sig-x" id="forgeSigX" aria-label="Hide signature mascot" title="Hide (re-enable in Settings)">×</button>
+<div class="forge-sig-shadow"></div>
+<span class="forge-sig-chip">UI/UX FORGE</span>
+</div>
+<script>
+(function(){var wrap=document.getElementById("mascot"),btn=document.getElementById("forgeSigBtn"),tip=document.getElementById("forgeSigTip"),x=document.getElementById("forgeSigX");
+if(!wrap||!btn)return;
+var reduced;try{reduced=matchMedia("(prefers-reduced-motion: reduce)")}catch(e){reduced={matches:false}}
+function enabled(){try{return localStorage.getItem("noorva-mascot")!=="off"&&localStorage.getItem("forge-signature-mascot")!=="off"}catch(e){return true}}
+function apply(){wrap.style.display=enabled()?"":"none";var t=document.getElementById("mascotToggle");if(t)t.checked=enabled()}
+function setOn(on){try{localStorage.setItem("noorva-mascot",on?"on":"off");localStorage.setItem("forge-signature-mascot",on?"on":"off")}catch(e){}apply()}
+apply();
+var tips=["Tip: press Ctrl+K to jump to any of the 24 screens","Tip: try the floor plan — pick a teal desk","Tip: room credits reset on the 1st","Tip: fictional brand — every figure is demo data","Tip: hide me anytime in Settings"],ti=0;
+btn.addEventListener("click",function(){tip.textContent=tips[ti++%tips.length];tip.classList.add("show");wrap.classList.remove("bounce");void wrap.offsetWidth;wrap.classList.add("bounce");clearTimeout(tip._h);tip._h=setTimeout(function(){tip.classList.remove("show")},3400)});
+x.addEventListener("click",function(e){e.stopPropagation();setOn(false)});
+wrap.addEventListener("contextmenu",function(e){e.preventDefault();setOn(false)});
+var pressT=null;btn.addEventListener("pointerdown",function(){pressT=setTimeout(function(){setOn(false)},700)});
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){btn.addEventListener(ev,function(){clearTimeout(pressT)})});
+var vel=0,lean=0,lastX=null,eyes=wrap.querySelector(".forge-sig-eyes"),armL=wrap.querySelector(".forge-sig-arm-l"),armR=wrap.querySelector(".forge-sig-arm-r");
+addEventListener("scroll",function(e){var t=e.target;var y=(t===document||t===window)?scrollY:(t.scrollTop||0);if(wrap._ly!=null)vel=Math.max(-30,Math.min(30,y-wrap._ly));wrap._ly=y},{passive:true,capture:true});
+addEventListener("pointermove",function(e){if(lastX!=null)lean=Math.max(-26,Math.min(26,(e.clientX-lastX)*1.6));lastX=e.clientX;
+if(eyes)eyes.style.transform="translate("+((e.clientX/innerWidth-.5)*7).toFixed(1)+"px,"+((e.clientY/innerHeight-.5)*5).toFixed(1)+"px)"},{passive:true});
+if(!reduced.matches&&window.requestAnimationFrame){(function loop(){vel*=.9;lean*=.92;var down=Math.max(-24,Math.min(14,vel*1.2));
+btn.style.transform="perspective(600px) translateY("+down.toFixed(1)+"px) rotateY("+(lean*1.1).toFixed(1)+"deg) rotateZ("+(lean*.35).toFixed(1)+"deg)";
+if(armR)armR.style.transform=lean>6?"rotate(-38deg)":"";if(armL)armL.style.transform=lean<-6?"rotate(38deg)":"";
+requestAnimationFrame(loop)})()}
+})();
+</script>
+<!-- /FORGE SIGNATURE MASCOT -->
+</body>
+</html>
