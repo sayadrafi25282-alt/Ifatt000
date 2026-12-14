@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALDERMERE — Private Wine Cellar &amp; Fine Wine OS UI Kit | UI/UX FORGE</title>
+<meta name="description" content="ALDERMERE — a dashboard-first private wine cellar and fine wine OS UI kit: cellar map, bottle inventory and provenance, en primeur, climate, brokerage, bonded duty and member app. Fictional brand, demo data.">
+<link rel="canonical" href="https://blouvers-software.vercel.app/kits/aldermere-private-wine-cellar-os.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ALDERMERE — Private Wine Cellar &amp; Fine Wine OS UI Kit | UI/UX FORGE">
+<meta property="og:description" content="Great wine, kept like an heirloom. 24-screen private cellar dashboard: bins, provenance, climate, valuation, brokerage.">
+<meta property="og:url" content="https://blouvers-software.vercel.app/kits/aldermere-private-wine-cellar-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p84.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f0e2;--paper2:#efe5cf;--card:#fffaf0;--ink:#23291f;--green:#1d2b1f;--green2:#2e4632;--burg:#5e2129;--burg2:#7a2f3a;--gold:#b08d3e;--gold2:#c9a85c;--line:#ddd0b2;--mut:#6d6a58;--good:#2e6b3e;--bad:#9c2b2b;--shadow:0 22px 48px rgba(29,43,31,.16)}
+[data-theme="dark"]{--paper:#101711;--paper2:#16211a;--card:#1a261e;--ink:#f0e7d2;--green:#e9dfc6;--green2:#c9a85c;--burg:#d99aa3;--burg2:#e8b6bd;--line:#354636;--mut:#b3ad97;--shadow:0 22px 48px rgba(0,0,0,.5)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Jost,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;font-weight:400}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background:radial-gradient(700px 380px at 85% -5%,rgba(176,141,62,.16),transparent 60%),radial-gradient(600px 400px at -5% 105%,rgba(94,33,41,.10),transparent 60%),repeating-linear-gradient(0deg,transparent 0 3px,rgba(176,141,62,.025) 3px 4px)}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif;margin:0;line-height:1.04;font-weight:600}
+.mono{font-family:"IBM Plex Mono",monospace}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);width:100%}
+label{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:6px}
+/* Masthead ledger bar */
+.masthead{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,#22351f,#1d2b1f);color:#f3ead2;border-bottom:3px double var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mast-in{max-width:1440px;margin:0 auto;padding:14px clamp(16px,3vw,38px) 0}
+.mast-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.crest{display:flex;align-items:center;gap:14px}
+.crest-mark{width:52px;height:52px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold2);position:relative;background:radial-gradient(circle at 35% 30%,rgba(201,168,92,.25),transparent 65%)}
+.crest-mark::after{content:"";position:absolute;inset:4px;border:1px solid rgba(176,141,62,.55);border-radius:50%}
+.wordmark{font-family:"Cormorant Garamond",serif;font-size:32px;letter-spacing:.28em;line-height:1}
+.wordmark small{display:block;font-family:Jost,sans-serif;font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:#cbbd93;margin-top:5px}
+.mast-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tool{border:1px solid rgba(201,168,92,.6);background:rgba(255,250,240,.06);color:#f3ead2;border-radius:999px;padding:7px 14px;font-size:13px;letter-spacing:.06em;transition:.2s}
+.tool:hover{background:rgba(201,168,92,.22);transform:translateY(-1px)}
+.tool.on{background:var(--gold);color:#1d2b1f;border-color:var(--gold);font-weight:600}
+.chapters{display:flex;gap:2px;overflow-x:auto;padding:12px 0 0;scrollbar-width:none}
+.chapters::-webkit-scrollbar{display:none}
+.chap-group{display:flex;align-items:center;gap:2px;padding-right:14px;margin-right:8px;border-right:1px solid rgba(201,168,92,.35);flex:none}
+.chap-group:last-child{border-right:0}
+.chap-label{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:#a99a72;margin-right:6px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.chapters button{background:none;border:0;border-bottom:2px solid transparent;color:#e6dcc0;padding:8px 10px 10px;font-size:14.5px;letter-spacing:.04em;white-space:nowrap;transition:.2s}
+.chapters button:hover{color:#fff}
+.chapters button.on{color:var(--gold2);border-bottom-color:var(--gold);font-weight:600}
+main{padding:24px clamp(16px,3vw,38px) 120px;max-width:1440px;width:100%;margin:0 auto;position:relative}
+.screen{display:none;animation:rise .45s ease both}.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--burg);font-weight:500}
+[data-theme="dark"] .eyebrow{color:var(--gold2)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.head h2{font-size:clamp(32px,4vw,46px);margin-top:6px}
+.head p{color:var(--mut);margin:6px 0 0;max-width:62ch;line-height:1.55}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:center;background:linear-gradient(140deg,var(--card),var(--paper2));border:1px solid var(--line);outline:1px solid rgba(176,141,62,.35);outline-offset:-7px;border-radius:6px;padding:clamp(24px,3.6vw,48px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(44px,5.6vw,76px);margin:14px 0;font-weight:600}
+.hero h1 .w{display:inline-block;animation:wordUp .8s cubic-bezier(.2,.9,.25,1.2) both}
+.hero h1 em{font-style:italic;color:var(--burg)}
+@keyframes wordUp{from{opacity:0;transform:translateY(26px) rotate(2deg)}to{opacity:1;transform:none}}
+.lead{color:var(--mut);font-size:17px;line-height:1.65;max-width:52ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.kpi{padding:14px 12px 14px 0;border-right:1px solid var(--line)}.kpi:last-child{border-right:0;padding-left:12px}.kpi+.kpi{padding-left:12px}
+.kpi b{font-family:"Cormorant Garamond",serif;font-size:32px;display:block;line-height:1;color:var(--green)}
+.kpi span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.btn{border:1px solid var(--green);background:var(--green);color:#f6f0e2;border-radius:3px;padding:11px 20px;font-weight:500;letter-spacing:.08em;transition:.2s}
+[data-theme="dark"] .btn{background:var(--gold);border-color:var(--gold);color:#1d2b1f}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(29,43,31,.25)}
+.btn.ghost{background:transparent;color:var(--green);border-color:var(--gold)}
+.btn.burg{background:var(--burg);border-color:var(--burg);color:#f9ecec}
+.btn.small{padding:7px 13px;font-size:13.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;box-shadow:0 10px 28px rgba(29,43,31,.07);transition:.25s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.card h3{font-size:24px;margin-bottom:8px}.card p{color:var(--mut);line-height:1.55;margin:6px 0}
+.tag{display:inline-block;padding:3px 10px;border:1px solid var(--gold);border-radius:999px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--burg)}
+.tag.green{color:var(--good);border-color:var(--good)}.tag.red{color:var(--bad);border-color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th{text-align:left;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:10px 8px;border-bottom:2px solid var(--gold)}td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:rgba(176,141,62,.06)}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.form .full{grid-column:1/-1}
+.msg{min-height:22px;font-size:14.5px;margin-top:10px}.msg.ok{color:var(--good)}.msg.err{color:var(--bad)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar>*{flex:1;min-width:160px}.toolbar .btn{flex:none}
+.bars{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:16px;border-bottom:2px solid var(--gold)}
+.bar{flex:1;background:linear-gradient(180deg,var(--burg2),var(--burg));border-radius:3px 3px 0 0;position:relative;transition:height 1s cubic-bezier(.2,.9,.25,1);min-height:6px}
+.bar:nth-child(even){background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.bar span{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+.bar b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:11.5px;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.progress{height:8px;background:var(--paper2);border:1px solid var(--line);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--burg2));transition:width .8s}
+.timeline{border-left:1px solid var(--gold);margin-left:8px;padding-left:22px;display:grid;gap:18px}
+.timeline div{position:relative}.timeline div::before{content:"";position:absolute;left:-27px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--gold)}
+.timeline b{font-family:"Cormorant Garamond",serif;font-size:20px}.timeline p{color:var(--mut);margin:3px 0;line-height:1.5}
+/* 3D vault */
+.vault-wrap{perspective:1100px;position:relative;padding:10px}
+.vault{transform-style:preserve-3d;transition:transform .35s ease-out;background:linear-gradient(180deg,#24371f,#16241a 70%);border:1px solid var(--gold);border-radius:150px 150px 8px 8px;padding:38px 26px 24px;box-shadow:inset 0 0 70px rgba(0,0,0,.65),0 30px 60px rgba(29,43,31,.35);position:relative;overflow:hidden}
+.vault::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,168,92,.4);border-radius:140px 140px 6px 6px;pointer-events:none}
+.vault h3{color:#e9dfc6;text-align:center;letter-spacing:.3em;font-size:17px;font-family:Jost,sans-serif;text-transform:uppercase;margin-bottom:18px}
+.rack{display:grid;gap:9px;transform:translateZ(46px)}
+.rack-row{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.bottle{height:52px;border-radius:9px 9px 4px 4px;background:linear-gradient(90deg,#0d1a10,#2e4632 38%,#0d1a10 75%);border:1px solid rgba(201,168,92,.35);position:relative;transition:.25s}
+.bottle::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:11px;height:12px;background:linear-gradient(90deg,#0d1a10,#3a5a40,#0d1a10);border-radius:3px 3px 0 0}
+.bottle::after{content:"";position:absolute;left:18%;right:18%;top:40%;height:38%;background:linear-gradient(180deg,#f3ead2,#e2d3ac);border:1px solid var(--gold);border-radius:2px}
+.bottle.burg{background:linear-gradient(90deg,#2a0f14,#5e2129 40%,#2a0f14 78%)}
+.bottle:hover{transform:translateY(-7px) translateZ(20px);border-color:var(--gold2)}
+.float-card{position:absolute;background:rgba(255,250,240,.88);backdrop-filter:blur(10px);border:1px solid var(--gold);border-radius:6px;padding:11px 15px;box-shadow:0 18px 38px rgba(0,0,0,.28);color:#23291f;font-size:14px;animation:floaty 5s ease-in-out infinite;z-index:3}
+.float-card b{font-family:"Cormorant Garamond",serif;font-size:18px;display:block}
+.fc1{left:-4px;top:16%}.fc2{right:-2px;bottom:9%;animation-delay:-2.4s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-11px) rotate(.6deg)}}
+.spark{position:fixed;width:5px;height:5px;border-radius:50%;background:var(--gold2);pointer-events:none;z-index:80;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translateY(-26px) scale(0);opacity:0}}
+.bin-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.bin{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:14px 10px;text-align:center;transition:.2s;color:var(--ink)}
+.bin:hover{transform:translateY(-3px) rotateX(6deg);border-color:var(--gold)}
+.bin.on{background:var(--green);color:#f3ead2;border-color:var(--gold)}
+[data-theme="dark"] .bin.on{background:var(--gold);color:#1d2b1f}
+.bin b{font-family:"IBM Plex Mono",monospace;display:block}.bin span{font-size:12px;opacity:.75}
+.phone{width:300px;max-width:100%;margin:0 auto;background:#142016;color:#f3ead2;border:1px solid var(--gold);border-radius:38px;padding:22px 20px 18px;box-shadow:0 34px 70px rgba(0,0,0,.4)}
+.phone h3{font-size:29px}.phone .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:16px;border-top:1px solid rgba(201,168,92,.4);padding-top:12px}
+.phone .tabs button{background:none;border:0;color:#cbbd93;font-size:12.5px;padding:7px 2px;border-radius:8px}.phone .tabs button.on{background:rgba(201,168,92,.22);color:#fff}
+.phone .stat{border:1px solid rgba(201,168,92,.45);border-radius:12px;padding:13px;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:#1d2b1f;color:#f3ead2;border:1px solid var(--gold);padding:13px 22px;border-radius:6px;z-index:120;opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(16,23,17,.62);backdrop-filter:blur(5px);z-index:110;display:none;place-items:start center;padding:12vh 16px 16px}
+.modal.open{display:grid}.modal-box{background:var(--card);border:1px solid var(--gold);border-radius:8px;max-width:560px;width:100%;padding:22px;box-shadow:var(--shadow)}
+.modal-box button.dir{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 6px;color:var(--ink);text-align:left}
+.modal-box button.dir:hover{background:rgba(176,141,62,.1)}
+.bottomnav{display:none}
+footer{max-width:1440px;margin:0 auto;padding:26px clamp(16px,3vw,38px) 130px;color:var(--mut);font-size:13.5px;line-height:1.7;border-top:1px solid var(--line)}
+.switch{display:flex;align-items:center;gap:12px}.switch input{width:auto;transform:scale(1.35);accent-color:var(--burg)}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.g3,.g4{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.bin-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:680px){.g2,.g3,.g4,.form{grid-template-columns:1fr}.wordmark{font-size:23px}.crest-mark{width:42px;height:42px;font-size:24px}.bin-grid{grid-template-columns:repeat(3,1fr)}table{font-size:13px}.float-card{font-size:12.5px;padding:8px 11px}
+.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#1d2b1f;border-top:2px solid var(--gold);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav button{background:none;border:0;color:#cbbd93;font-size:11.5px;padding:7px 2px;border-radius:8px}.bottomnav button.on{background:rgba(201,168,92,.25);color:#fff}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="masthead">
+<div class="mast-in">
+<div class="mast-row">
+<div class="crest"><div class="crest-mark" aria-hidden="true">A</div>
+<div class="wordmark">ALDERMERE<small>Private Wine Cellar · Est. in fiction</small></div></div>
+<div class="mast-tools">
+<button class="tool" onclick="openDirectory()" title="Screen directory">⌘K Directory</button>
+<button class="tool" id="curGBP" onclick="setCurrency('GBP')">£ GBP</button>
+<button class="tool" id="curBDT" onclick="setCurrency('BDT')">৳ BDT</button>
+<button class="tool" id="themeBtn" onclick="toggleTheme()">☾ Evening</button>
+</div></div>
+<nav class="chapters" id="mainNav" aria-label="Chapters"></nav>
+</div>
+</header>
+<main id="main">
+<!-- 1 OVERVIEW -->
+<section class="screen on" id="scr-overview">
+<div class="hero">
+<div>
+<div class="eyebrow">The house ledger · Demo data · Fictional brand</div>
+<h1 id="heroTitle">Great wine, kept like an heirloom.</h1>
+<p class="lead"><b>Private reserve tracking • Climate monitored • Heritage provenance</b><br>ALDERMERE is the quiet operating system of a private cellar — every bin, bottle and provenance chain recorded with the patience the wine itself demands. Demo data throughout; every estate named here is fictional.</p>
+<div class="row" style="margin-top:18px">
+<button class="btn" onclick="go('cellar-map')">Walk the cellar</button>
+<button class="btn ghost" onclick="go('bottles')">Open the bottle ledger</button>
+</div>
+<div class="kpis">
+<div class="kpi"><b data-count="18420">18,420</b><span>BOTTLES CELLARED</span></div>
+<div class="kpi"><b data-money="6400000" data-fmt="m">£6.4m</b><span>CELLAR VALUE</span></div>
+<div class="kpi"><b data-count="96" data-suffix="%">96%</b><span>PROVENANCE VERIFIED</span></div>
+<div class="kpi"><b data-count="214">214</b><span>MEMBERS</span></div>
+</div>
+</div>
+<div class="vault-wrap" id="vaultWrap">
+<div class="float-card fc1"><b>Bin A-214 · 13.1°C</b>Vault A · resting steady</div>
+<div class="vault" id="vault">
+<h3>Vault A — The Long Arch</h3>
+<div class="rack" id="rack"></div>
+</div>
+<div class="float-card fc2"><b>Château Aldermere 2016 — Reserve case</b>12 bottles · provenance verified</div>
+</div>
+</div>
+<div class="grid g2 reveal" style="margin-top:18px">
+<div class="card"><div class="eyebrow">Needs attention</div><h3 style="margin-top:6px">The cellar master's list</h3>
+<div id="attentionList"></div></div>
+<div class="card"><div class="eyebrow">Recent movements</div><h3 style="margin-top:6px">In &amp; out of the vaults</h3>
+<div id="movementList"></div>
+<button class="btn ghost small" style="margin-top:12px" onclick="go('reports')">Full movement report</button></div>
+</div>
+</section>
+<!-- 2 CELLAR MAP -->
+<section class="screen" id="scr-cellar-map">
+<div class="head"><div><div class="eyebrow">Chapter · The Cellar</div><h2>Cellar Map</h2><p>Three vaults beneath the house. Choose a bin to read what rests inside it.</p></div>
+<div class="row"><button class="btn ghost small" onclick="pickVault('A')">Vault A</button><button class="btn ghost small" onclick="pickVault('B')">Vault B</button><button class="btn ghost small" onclick="pickVault('C')">Vault C</button></div></div>
+<div class="grid g2">
+<div class="card"><h3 id="vaultTitle">Vault A — The Long Arch</h3><div class="bin-grid" id="binGrid"></div></div>
+<div class="card" id="binDetail"></div>
+</div>
+</section>
+<!-- 3 BOTTLES -->
+<section class="screen" id="scr-bottles">
+<div class="head"><div><div class="eyebrow">Chapter · The Cellar</div><h2>Bottles</h2><p>The inventory ledger. Search, filter, add a bottle, or export the ledger as CSV.</p></div>
+<button class="btn" onclick="exportBottles()">Export CSV</button></div>
+<div class="toolbar">
+<input id="bottleSearch" placeholder="Search estate, code or bin…" oninput="renderBottles()">
+<select id="bottleRegion" onchange="renderBottles()"><option value="">All regions</option><option>Bordeaux-style</option><option>Mosel-style</option><option>Tuscany-style</option><option>Champagne-style</option><option>Rioja-style</option></select>
+<select id="bottleStatus" onchange="renderBottles()"><option value="">All statuses</option><option>Cellared</option><option>Drinking now</option><option>Reserved</option><option>In transit</option></select>
+</div>
+<div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Estate &amp; vintage</th><th>Region</th><th>Bin</th><th>Bottles</th><th>Value / bottle</th><th>Status</th><th></th></tr></thead><tbody id="bottleRows"></tbody></table></div>
+<div class="card" style="margin-top:16px"><h3>Add a bottle to the ledger</h3>
+<div class="form">
+<div><label for="nbCode">Bottle code</label><input id="nbCode" placeholder="ALD-2016-R"></div>
+<div><label for="nbEstate">Estate &amp; vintage</label><input id="nbEstate" placeholder="Château Aldermere 2019"></div>
+<div><label for="nbBin">Bin</label><input id="nbBin" placeholder="A-214"></div>
+<div><label for="nbQty">Bottles</label><input id="nbQty" type="number" value="6" min="1"></div>
+<div><label for="nbValue">Value per bottle (£)</label><input id="nbValue" type="number" value="240" min="1"></div>
+<div><label for="nbRegion">Region</label><select id="nbRegion"><option>Bordeaux-style</option><option>Mosel-style</option><option>Tuscany-style</option><option>Champagne-style</option><option>Rioja-style</option></select></div>
+</div>
+<button class="btn" style="margin-top:14px" onclick="addBottle()">Enter into ledger</button>
+<div class="msg" id="addBottleMsg" role="status"></div></div>
+</section>
+<!-- 4 BOTTLE DETAIL -->
+<section class="screen" id="scr-bottle-detail">
+<div class="head"><div><div class="eyebrow">Chapter · The Cellar</div><h2 id="bdTitle">Château Aldermere 2016</h2><p id="bdSub">Reserve case · Bin A-214 · 12 bottles</p></div>
+<button class="btn ghost" onclick="go('bottles')">Back to ledger</button></div>
+<div class="grid g2">
+<div class="card"><h3>Provenance chain</h3><div class="timeline" id="provenance"></div></div>
+<div>
+<div class="card"><h3>Condition &amp; drink window</h3>
+<p>Fill level: into neck · Capsule: pristine · Label: one faint cellar mark, photographed.</p>
+<label>Drink window 2026 — 2041 · now in early maturity</label>
+<div class="progress"><i id="drinkBar" style="width:38%"></i></div>
+<p class="mono" id="drinkLabel" style="margin-top:8px">Peak begins 2029 · hold with confidence</p>
+<div class="row" style="margin-top:12px"><button class="btn small" onclick="toast('Condition report sent to the member (demo).')">Send condition report</button>
+<button class="btn ghost small" onclick="go('withdrawals')">Request withdrawal</button></div></div>
+<div class="card" style="margin-top:16px"><h3>Valuation</h3>
+<p>Market value per bottle <b data-money="485">£485</b> · case of 12 <b data-money="5820">£5,820</b>.</p>
+<button class="btn small burg" onclick="go('brokerage')">Offer through brokerage</button></div>
+</div></div>
+</section>
+<!-- 5 CASES & EN PRIMEUR -->
+<section class="screen" id="scr-cases">
+<div class="head"><div><div class="eyebrow">Chapter · The Cellar</div><h2>Cases &amp; En Primeur</h2><p>Allocations bought before bottling, resting until the house calls them home.</p></div></div>
+<div class="grid g3" id="caseCards"></div>
+<div class="msg" id="caseMsg" role="status"></div>
+</section>
+<!-- 6 MEMBERS -->
+<section class="screen" id="scr-members">
+<div class="head"><div><div class="eyebrow">Chapter · Members</div><h2>Members</h2><p>214 members keep wine with the house. Search, filter, enrol, or export the roll.</p></div>
+<button class="btn" onclick="exportMembers()">Export CSV</button></div>
+<div class="toolbar"><input id="memberSearch" placeholder="Search member or email…" oninput="renderMembers()">
+<select id="memberTier" onchange="renderMembers()"><option value="">All tiers</option><option>Patron</option><option>Collector</option><option>Member</option></select></div>
+<div class="card" style="overflow:auto"><table><thead><tr><th>Member</th><th>Tier</th><th>Bottles</th><th>Cellar value</th><th>Since</th><th></th></tr></thead><tbody id="memberRows"></tbody></table></div>
+<div class="card" style="margin-top:16px"><h3>Enrol a member</h3><div class="form">
+<div><label for="nmName">Full name</label><input id="nmName" placeholder="Eleanor Hartley"></div>
+<div><label for="nmEmail">Email</label><input id="nmEmail" placeholder="eleanor@example.com"></div>
+<div><label for="nmTier">Tier</label><select id="nmTier"><option>Member</option><option>Collector</option><option>Patron</option></select></div>
+</div><button class="btn" style="margin-top:14px" onclick="addMember()">Enrol member</button>
+<div class="msg" id="addMemberMsg" role="status"></div></div>
+</section>
+<!-- 7 MEMBER CELLARS -->
+<section class="screen" id="scr-member-cellars">
+<div class="head"><div><div class="eyebrow">Chapter · Members</div><h2>Member Cellars</h2><p>What each member holds, and a statement they can keep with their papers.</p></div></div>
+<div class="toolbar"><select id="mcMember" onchange="renderMemberCellar()"></select>
+<button class="btn" onclick="statement()">Issue statement</button></div>
+<div id="mcBody"></div><div class="msg" id="mcMsg" role="status"></div>
+</section>
+<!-- 8 CLIMATE -->
+<section class="screen" id="scr-climate">
+<div class="head"><div><div class="eyebrow">Chapter · Operations</div><h2>Climate</h2><p>Wine rests best near 13°C. Move a zone beyond 13±2°C and the house raises an alert at once.</p></div></div>
+<div class="grid g3" id="climateCards"></div>
+<div class="msg" id="climateMsg" role="status"></div>
+</section>
+<!-- 9 INTAKE -->
+<section class="screen" id="scr-intake">
+<div class="head"><div><div class="eyebrow">Chapter · Operations</div><h2>Intake &amp; Inspection</h2><p>Every arriving case is inspected, graded, and entered into the ledger before it rests.</p></div></div>
+<div class="card"><div class="form">
+<div><label for="inEstate">Estate &amp; vintage</label><input id="inEstate" placeholder="Domaine Fernholt 2020"></div>
+<div><label for="inCode">Bottle code</label><input id="inCode" placeholder="FER-2020-A"></div>
+<div><label for="inBin">Assigned bin</label><input id="inBin" placeholder="B-207"></div>
+<div><label for="inQty">Bottles</label><input id="inQty" type="number" value="12" min="1"></div>
+<div><label for="inGrade">Condition grade</label><select id="inGrade"><option>A — pristine</option><option>B — light cellar marks</option><option>C — label damage, wine sound</option><option>D — ullage concern, quarantine</option></select></div>
+<div><label for="inValue">Value per bottle (£)</label><input id="inValue" type="number" value="180" min="1"></div>
+</div><button class="btn" style="margin-top:14px" onclick="intake()">Inspect &amp; cellar it</button>
+<div class="msg" id="intakeMsg" role="status"></div></div>
+</section>
+<!-- 10 WITHDRAWALS -->
+<section class="screen" id="scr-withdrawals">
+<div class="head"><div><div class="eyebrow">Chapter · Operations</div><h2>Withdrawals</h2><p>A member asks; the cellar master approves; the bottles leave the ledger only then.</p></div></div>
+<div class="card"><div class="form">
+<div><label for="wdBottle">Bottle</label><select id="wdBottle"></select></div>
+<div><label for="wdQty">Bottles to withdraw</label><input id="wdQty" type="number" value="2" min="1"></div>
+<div><label for="wdSlot">Delivery slot</label><select id="wdSlot"><option>Friday 10:00–12:00</option><option>Friday 14:00–16:00</option><option>Saturday 09:00–11:00</option></select></div>
+</div><button class="btn" style="margin-top:14px" onclick="requestWithdrawal()">Request withdrawal</button>
+<div class="msg" id="wdMsg" role="status"></div></div>
+<div class="card" style="margin-top:16px;overflow:auto"><h3>Requests</h3><table><thead><tr><th>Ref</th><th>Bottle</th><th>Bottles</th><th>Slot</th><th>Status</th><th></th></tr></thead><tbody id="wdRows"></tbody></table></div>
+</section>
+<!-- 11 TASTINGS -->
+<section class="screen" id="scr-tastings">
+<div class="head"><div><div class="eyebrow">Chapter · Members</div><h2>Tastings &amp; Events</h2><p>Evenings in the vault, by candlelight and careful measure. Seats are guarded by capacity.</p></div></div>
+<div class="grid g3" id="tastingCards"></div><div class="msg" id="tastingMsg" role="status"></div>
+</section>
+<!-- 12 SOMMELIER NOTES -->
+<section class="screen" id="scr-sommelier">
+<div class="head"><div><div class="eyebrow">Chapter · Members</div><h2>Sommelier Notes</h2><p>Compose a tasting note; it joins the house book for the next opening.</p></div></div>
+<div class="grid g2"><div class="card"><div class="form">
+<div class="full"><label for="snWine">Wine</label><input id="snWine" placeholder="Château Aldermere 2016"></div>
+<div><label for="snRating">Rating (of 100)</label><input id="snRating" type="number" value="94" min="50" max="100"></div>
+<div><label for="snWindow">Drink window</label><input id="snWindow" placeholder="2029–2041"></div>
+<div class="full"><label for="snNote">Note</label><textarea id="snNote" rows="4" placeholder="Black cherry, cedar, a long quiet finish…"></textarea></div>
+</div><button class="btn" style="margin-top:14px" onclick="saveNote()">Save to house book</button>
+<div class="msg" id="snMsg" role="status"></div></div>
+<div class="card"><h3>The house book</h3><div id="noteList"></div></div></div>
+</section>
+<!-- 13 VALUATION -->
+<section class="screen" id="scr-valuation">
+<div class="head"><div><div class="eyebrow">Chapter · Commerce</div><h2>Valuation</h2><p>Valuation overview — what the cellar would fetch, marked to market each month (demo data).</p></div>
+<button class="btn" style="background:var(--gold);border-color:var(--gold);color:#1d2b1f" onclick="revalue()">Revalue cellar</button></div>
+<div class="grid g2">
+<div class="card"><div class="row" style="justify-content:space-between"><h3><span data-money="6400000" data-fmt="m">£6.4m</span> cellar value</h3><span class="tag green">+2.1% vs Oct</span></div>
+<div class="bars" id="valBars" style="margin-bottom:34px"></div>
+<div class="msg" id="valMsg" role="status"></div></div>
+<div class="card"><h3>Top Cellar Holdings</h3>
+<table><thead><tr><th>WINE</th><th>VALUATION</th></tr></thead><tbody id="holdingRows"></tbody></table>
+<p>Per-case market marks, demo data. Revaluing refreshes the marks from the house index.</p></div>
+</div>
+</section>
+<!-- 14 BROKERAGE -->
+<section class="screen" id="scr-brokerage">
+<div class="head"><div><div class="eyebrow">Chapter · Commerce</div><h2>Brokerage</h2><p>Sell a case through the house. Offers below the floor price are refused, politely and firmly.</p></div></div>
+<div class="card" style="overflow:auto"><table><thead><tr><th>Case</th><th>Floor price</th><th>Best offer</th><th>Status</th><th></th></tr></thead><tbody id="offerRows"></tbody></table></div>
+<div class="card" style="margin-top:16px"><h3>Test an offer</h3><div class="form">
+<div><label for="ofCase">Case</label><select id="ofCase"></select></div>
+<div><label for="ofAmount">Offer (£)</label><input id="ofAmount" type="number" value="4000" min="1"></div>
+</div><button class="btn" style="margin-top:14px" onclick="testOffer()">Submit offer</button>
+<div class="msg" id="offerMsg" role="status"></div></div>
+</section>
+<!-- 15 INSURANCE -->
+<section class="screen" id="scr-insurance">
+<div class="head"><div><div class="eyebrow">Chapter · Commerce</div><h2>Insurance</h2><p>Cover schedule for the vaults, and a claim form should the worst ever happen.</p></div></div>
+<div class="grid g2">
+<div class="card"><h3>Cover schedule</h3><div id="coverList"></div>
+<button class="btn ghost small" style="margin-top:10px" onclick="toast('Cover schedule sent to the broker (demo).')">Send schedule to broker</button></div>
+<div class="card"><h3>Raise a claim</h3><div class="form">
+<div><label for="clRef">Policy / bin reference</label><input id="clRef" placeholder="A-214"></div>
+<div><label for="clAmount">Claim amount (£)</label><input id="clAmount" type="number" value="1200" min="1"></div>
+<div class="full"><label for="clDesc">What happened</label><textarea id="clDesc" rows="3" placeholder="Two bottles broken during internal movement…"></textarea></div>
+</div><button class="btn" style="margin-top:14px" onclick="claim()">Submit claim</button>
+<div class="msg" id="claimMsg" role="status"></div></div></div>
+</section>
+<!-- 16 BILLING -->
+<section class="screen" id="scr-billing">
+<div class="head"><div><div class="eyebrow">Chapter · Commerce</div><h2>Storage Billing</h2><p>Quarterly storage invoices. Marking paid requires the exact amount — the ledger accepts no near misses.</p></div>
+<button class="btn" onclick="exportBilling()">Export CSV</button></div>
+<div class="card" style="overflow:auto"><table><thead><tr><th>Invoice</th><th>Member</th><th>Quarter</th><th>Amount</th><th>Status</th><th>Pay exact amount (£)</th><th></th></tr></thead><tbody id="billRows"></tbody></table></div>
+<div class="msg" id="billMsg" role="status"></div>
+</section>
+<!-- 17 BONDED & DUTY -->
+<section class="screen" id="scr-bonded">
+<div class="head"><div><div class="eyebrow">Chapter · Operations</div><h2>Bonded &amp; Duty</h2><p>Wine in bond owes no duty until it leaves. Demo rates, labelled as such — not tax advice.</p></div></div>
+<div class="grid g2"><div class="card"><h3>Duty calculator (demo rates)</h3><div class="form">
+<div><label for="duBottles">Bottles leaving bond</label><input id="duBottles" type="number" value="12" min="1"></div>
+<div><label for="duAbv">Strength band</label><select id="duAbv"><option value="2.67">Still wine 11.5–14.5% — £2.67/bottle demo</option><option value="3.21">Sparkling — £3.21/bottle demo</option><option value="4.28">Fortified — £4.28/bottle demo</option></select></div>
+<div><label for="duValue">Declared value (£)</label><input id="duValue" type="number" value="5820" min="0"></div>
+</div><button class="btn" style="margin-top:14px" onclick="calcDuty()">Calculate duty + VAT</button>
+<div class="msg" id="dutyMsg" role="status"></div><p class="mono" id="dutyResult"></p></div>
+<div class="card"><h3>Bonded movements</h3><div id="bondedList"></div>
+<button class="btn ghost small" style="margin-top:10px" onclick="bondedMove()">Record a bonded transfer</button></div></div>
+</section>
+<!-- 18 SHIPPING -->
+<section class="screen" id="scr-shipping">
+<div class="head"><div><div class="eyebrow">Chapter · Operations</div><h2>Shipping</h2><p>Temperature-controlled carriage, quoted by distance, cases and white-glove handling.</p></div></div>
+<div class="card"><div class="form">
+<div><label for="shKm">Distance (km)</label><input id="shKm" type="number" value="120" min="1"></div>
+<div><label for="shCases">Cases</label><input id="shCases" type="number" value="4" min="1"></div>
+<div><label for="shService">Service</label><select id="shService"><option value="1">Standard cellar van ×1</option><option value="1.6">White-glove ×1.6</option><option value="2.4">White-glove + sommelier handover ×2.4</option></select></div>
+</div><button class="btn" style="margin-top:14px" onclick="calcShipping()">Quote carriage</button>
+<div class="msg" id="shipMsg" role="status"></div><p class="mono" id="shipResult"></p></div>
+</section>
+<!-- 19 MERCHANTS -->
+<section class="screen" id="scr-merchants">
+<div class="head"><div><div class="eyebrow">Chapter · Commerce</div><h2>Merchants</h2><p>The houses and growers the cellar buys from — all fictional, all demo data.</p></div></div>
+<div class="toolbar"><input id="merchantSearch" placeholder="Search merchant or region…" oninput="renderMerchants()"></div>
+<div class="grid g3" id="merchantCards"></div>
+<div class="card" style="margin-top:16px"><h3>Add a merchant</h3><div class="form">
+<div><label for="meName">Merchant</label><input id="meName" placeholder="Fernholt &amp; Sons"></div>
+<div><label for="meRegion">Region</label><input id="meRegion" placeholder="Mosel-style"></div>
+</div><button class="btn" style="margin-top:14px" onclick="addMerchant()">Add merchant</button>
+<div class="msg" id="merchantMsg" role="status"></div></div>
+</section>
+<!-- 20 REPORTS -->
+<section class="screen" id="scr-reports">
+<div class="head"><div><div class="eyebrow">Chapter · Commerce</div><h2>Reports</h2><p>Movements and value over the period you choose, exportable as CSV.</p></div>
+<button class="btn" onclick="exportReport()">Export CSV</button></div>
+<div class="toolbar"><select id="repRange" onchange="renderReport()"><option value="6">Last 6 months</option><option value="3">Last 3 months</option><option value="12">Last 12 months</option></select></div>
+<div class="card"><h3 id="repTitle">Cellar value — last 6 months</h3>
+<div class="bars" id="repBars" style="margin-bottom:34px"></div><p id="repSummary"></p></div>
+</section>
+<!-- 21 STAFF -->
+<section class="screen" id="scr-staff">
+<div class="head"><div><div class="eyebrow">Chapter · The House</div><h2>Staff &amp; Access</h2><p>Who may enter the vaults, and who may merely admire them.</p></div></div>
+<div class="card" style="overflow:auto"><table><thead><tr><th>Name</th><th>Role</th><th>Access</th><th>Status</th></tr></thead><tbody id="staffRows"></tbody></table></div>
+<div class="card" style="margin-top:16px"><h3>Invite staff</h3><div class="form">
+<div><label for="stEmail">Work email</label><input id="stEmail" placeholder="cellar@aldermere.example"></div>
+<div><label for="stRole">Role</label><select id="stRole"><option>Cellar hand</option><option>Sommelier</option><option>Broker</option><option>Read-only auditor</option></select></div>
+</div><button class="btn" style="margin-top:14px" onclick="inviteStaff()">Send invitation</button>
+<div class="msg" id="staffMsg" role="status"></div></div>
+</section>
+<!-- 22 MEMBER APP -->
+<section class="screen" id="scr-member-app">
+<div class="head"><div><div class="eyebrow">Chapter · The House</div><h2>Member App</h2><p>The member's own view, as it sits in their pocket.</p></div></div>
+<div class="phone">
+<div class="eyebrow" style="color:#c9a85c">Aldermere · Member</div>
+<h3>Good evening, Eleanor</h3>
+<div id="phoneBody"></div>
+<div class="tabs" id="phoneTabs">
+<button class="on" onclick="phoneTab('cellar',this)">Cellar</button>
+<button onclick="phoneTab('tastings',this)">Tastings</button>
+<button onclick="phoneTab('value',this)">Value</button>
+<button onclick="phoneTab('concierge',this)">Concierge</button>
+</div></div>
+</section>
+<!-- 23 SETTINGS -->
+<section class="screen" id="scr-settings">
+<div class="head"><div><div class="eyebrow">Chapter · The House</div><h2>Settings</h2><p>Appearance, currency, the signature mascot, and cellar preferences — all remembered on this device.</p></div></div>
+<div class="grid g2">
+<div class="card"><h3>Appearance &amp; currency</h3>
+<div class="row"><button class="btn ghost small" onclick="setTheme('light')">Parchment (light)</button>
+<button class="btn ghost small" onclick="setTheme('dark')">Cellar dark</button></div>
+<div class="row" style="margin-top:12px"><button class="btn ghost small" onclick="setCurrency('GBP')">£ GBP</button>
+<button class="btn ghost small" onclick="setCurrency('BDT')">৳ BDT (rate 155)</button></div>
+<p id="settingsState" class="mono" style="margin-top:14px"></p></div>
+<div class="card"><h3>Signature mascot</h3>
+<label class="switch"><input type="checkbox" id="mascotToggle" checked onchange="toggleMascot(this.checked)"> Show the UI/UX FORGE crystal mascot</label>
+<p>Buyers may hide it here, right-click it, or delete its one marked code block — nothing else depends on it.</p></div>
+<div class="card"><h3>Cellar preferences</h3><div class="form">
+<div><label for="prefTemp">Target temperature (°C)</label><input id="prefTemp" type="number" step="0.1" value="13.0"></div>
+<div><label for="prefHum">Target humidity (%)</label><input id="prefHum" type="number" value="70"></div>
+</div><button class="btn" style="margin-top:14px" onclick="savePrefs()">Save preferences</button>
+<div class="msg" id="prefMsg" role="status"></div></div>
+<div class="card"><h3>About this kit</h3><p>ALDERMERE is an original fictional brand. Every estate, member and figure is demo data for preview. Agency licence includes full source code.</p>
+<button class="btn ghost small" onclick="go('help')">Help &amp; sign-in</button></div>
+</div>
+</section>
+<!-- 24 HELP -->
+<section class="screen" id="scr-help">
+<div class="head"><div><div class="eyebrow">Chapter · The House</div><h2>Help &amp; Sign-in</h2><p>Answers first; the door to the cellar second.</p></div></div>
+<div class="grid g2">
+<div class="card"><h3>Questions</h3>
+<input id="faqSearch" placeholder="Search questions…" oninput="renderFaq()" style="margin-bottom:12px">
+<div id="faqList"></div></div>
+<div class="card"><h3>Member sign-in (demo)</h3><div class="form">
+<div class="full"><label for="siEmail">Email</label><input id="siEmail" placeholder="eleanor@example.com"></div>
+<div class="full"><label for="siPass">Password</label><input id="siPass" type="password" placeholder="At least 8 characters"></div>
+</div><button class="btn" style="margin-top:14px" onclick="signIn()">Sign in</button>
+<div class="msg" id="siMsg" role="status"></div>
+<p>Demo form — nothing is sent anywhere.</p></div>
+</div>
+</section>
+</main>
+<footer>
+<b class="serif" style="font-size:19px;color:var(--ink)">ALDERMERE</b> — Private Wine Cellar &amp; Fine Wine OS · UI/UX FORGE kit p84 · Original fictional brand, demo data only. Estates named (Château Aldermere, Domaine Fernholt, Casa Valdoro, Weingut Steinbach) are invented for this preview. Launch Offer −20% applied automatically in the shop; Agency licence includes full source code. Press Ctrl+K for the screen directory.
+</footer>
+<nav class="bottomnav" aria-label="Phone">
+<button class="on" onclick="go('overview',this)">Overview</button>
+<button onclick="go('cellar-map',this)">Cellar</button>
+<button onclick="go('bottles',this)">Bottles</button>
+<button onclick="go('members',this)">Members</button>
+<button onclick="go('settings',this)">Settings</button>
+</nav>
+<div class="modal" id="directory" role="dialog" aria-label="Screen directory">
+<div class="modal-box"><h3 class="serif" style="font-size:28px">Screen directory</h3>
+<input id="dirSearch" placeholder="Type to filter 24 screens…" oninput="renderDirectory()" style="margin:12px 0">
+<div id="dirList"></div>
+<button class="btn ghost small" style="margin-top:14px" onclick="closeDirectory()">Close (Esc)</button></div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var RATE=155,currency='GBP';try{currency=localStorage.getItem('aldermere-currency')||'GBP'}catch(e){}
+function fmtMoney(gbp,fmt){gbp=+gbp;if(currency==='BDT'){var b=gbp*RATE;if(fmt==='m')return '৳'+(b/10000000).toFixed(1)+' crore';return '৳'+Math.round(b).toLocaleString('en-GB')}if(fmt==='m')return '£'+(gbp/1000000).toFixed(1)+'m';return '£'+Math.round(gbp).toLocaleString('en-GB')}
+function paintMoney(){$$('[data-money]').forEach(function(el){el.textContent=fmtMoney(el.getAttribute('data-money'),el.getAttribute('data-fmt'))});
+$('#curGBP').classList.toggle('on',currency==='GBP');$('#curBDT').classList.toggle('on',currency==='BDT');paintSettings()}
+function setCurrency(c){currency=c;try{localStorage.setItem('aldermere-currency',c)}catch(e){}paintMoney();renderAll();toast(c==='GBP'?'Prices in pounds sterling.':'Prices in taka at demo rate ৳155 = £1.')}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('aldermere-theme',t)}catch(e){}$('#themeBtn').textContent=t==='dark'?'☀ Parchment':'☾ Evening';paintSettings()}
+function toggleTheme(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');toast('Theme: '+(document.documentElement.dataset.theme==='dark'?'cellar dark':'parchment light')+'.')}
+function paintSettings(){var el=$('#settingsState');if(el)el.textContent='Theme '+document.documentElement.dataset.theme+' · Currency '+currency+' · Rate 155'}
+try{setTheme(localStorage.getItem('aldermere-theme')||'light')}catch(e){setTheme('light')}
+var toastT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},3400)}
+function msg(id,text,ok){var el=document.getElementById(id);if(el){el.textContent=text;el.className='msg '+(ok?'ok':'err')}toast(text)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function downloadCSV(name,rows){var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+toast('CSV exported: '+name+' ('+(rows.length-1)+' rows, demo data).')}
+/* Navigation */
+var CHAPTERS=[['The Cellar',[['overview','Overview'],['cellar-map','Cellar Map'],['bottles','Cellar Inventory'],['bottle-detail','Provenance'],['cases','Cases & En Primeur']]],
+['Members',[['members','Members'],['member-cellars','Member Cellars'],['tastings','Tastings'],['sommelier','Sommelier Notes']]],
+['Operations',[['climate','Climate'],['intake','Intake'],['withdrawals','Withdrawals'],['bonded','Bonded & Duty'],['shipping','Shipping']]],
+['Commerce',[['valuation','Valuation'],['brokerage','Brokerage'],['insurance','Insurance'],['billing','Storage Billing'],['merchants','Merchants'],['reports','Reports']]],
+['The House',[['staff','Staff & Access'],['member-app','Member App'],['settings','Settings'],['help','Help & Sign-in']]]];
+var SCREENS=[];CHAPTERS.forEach(function(g){g[1].forEach(function(s){SCREENS.push(s)})});
+$('#mainNav').innerHTML=CHAPTERS.map(function(g){return '<div class="chap-group"><span class="chap-label">'+g[0]+'</span>'+g[1].map(function(s){return '<button data-nav="'+s[0]+'" onclick="go(\''+s[0]+'\')">'+s[1]+'</button>'}).join('')+'</div>'}).join('');
+function go(id,btn){$$('.screen').forEach(function(s){s.classList.toggle('on',s.id==='scr-'+id)});
+$$('#mainNav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-nav')===id)});
+$$('.bottomnav button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');
+closeDirectory();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}
+function openDirectory(){$('#directory').classList.add('open');renderDirectory();var i=$('#dirSearch');if(i)i.focus()}
+function closeDirectory(){$('#directory').classList.remove('open')}
+function renderDirectory(){var q=($('#dirSearch').value||'').toLowerCase();
+$('#dirList').innerHTML=SCREENS.filter(function(s){return s[1].toLowerCase().indexOf(q)>-1}).map(function(s,i){return '<button class="dir" onclick="go(\''+s[0]+'\')"><span>'+s[1]+'</span><span class="mono">'+s[0]+'</span></button>'}).join('')||'<p>No screen matches.</p>'}
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openDirectory()}if(e.key==='Escape')closeDirectory()});
+$('#directory').addEventListener('click',function(e){if(e.target===this)closeDirectory()});
+/* Data (fictional estates, demo data) */
+var bottles=[
+{code:'ALD-2016-R',estate:'Château Aldermere 2016',region:'Bordeaux-style',bin:'A-214',qty:12,value:485,status:'Cellared'},
+{code:'FER-2018-P',estate:'Domaine Fernholt 2018',region:'Mosel-style',bin:'A-207',qty:24,value:195,status:'Drinking now'},
+{code:'VAL-2015-G',estate:'Casa Valdoro 2015',region:'Tuscany-style',bin:'B-203',qty:18,value:164,status:'Cellared'},
+{code:'STE-2019-R',estate:'Weingut Steinbach 2019',region:'Mosel-style',bin:'B-211',qty:30,value:122,status:'Cellared'},
+{code:'ALD-2012-B',estate:'Château Aldermere Blanc 2012',region:'Bordeaux-style',bin:'A-219',qty:6,value:390,status:'Reserved'},
+{code:'LUM-2017-C',estate:'Maison Lumière Brut 2017',region:'Champagne-style',bin:'C-205',qty:36,value:148,status:'Drinking now'},
+{code:'RIO-2014-T',estate:'Bodega Herradura Alta 2014',region:'Rioja-style',bin:'C-216',qty:15,value:176,status:'In transit'},
+{code:'FER-2020-S',estate:'Domaine Fernholt Spätlese 2020',region:'Mosel-style',bin:'A-222',qty:20,value:138,status:'Cellared'}];
+var members=[
+{name:'Eleanor Hartley',email:'eleanor@example.com',tier:'Patron',bottles:342,value:128400,since:2016},
+{name:'Marcus Vane',email:'marcus@example.com',tier:'Collector',bottles:218,value:86400,since:2018},
+{name:'Priya Raghavan',email:'priya@example.com',tier:'Collector',bottles:164,value:61900,since:2019},
+{name:'Tomas Lindqvist',email:'tomas@example.com',tier:'Member',bottles:72,value:21400,since:2021},
+{name:'Aiko Tanaka',email:'aiko@example.com',tier:'Patron',bottles:410,value:152750,since:2015},
+{name:'George Pemberton',email:'george@example.com',tier:'Member',bottles:48,value:13900,since:2022}];
+var casesData=[
+{estate:'Château Aldermere 2023 — En Primeur',cases:40,paid:70,balance:9600,eta:'Bottling spring 2027'},
+{estate:'Casa Valdoro Riserva 2022 — En Primeur',cases:25,paid:100,balance:0,eta:'Arrived · Vault B'},
+{estate:'Domaine Fernholt 2024 — En Primeur',cases:60,paid:40,balance:12400,eta:'Bottling autumn 2027'}];
+var zones=[{name:'Vault A — The Long Arch',temp:13.1,hum:70},{name:'Vault B — The North Wall',temp:12.8,hum:68},{name:'Vault C — The Sparkling Room',temp:11.9,hum:72}];
+var withdrawals=[{ref:'WD-1042',code:'FER-2018-P',qty:3,slot:'Friday 10:00–12:00',status:'Awaiting approval'}];
+var tastings=[{title:'Aldermere Vertical 2012–2019',when:'Thursday · 19:00 · Vault A',cap:16,seats:13},{title:'Mosel-style Masterclass',when:'Saturday · 17:30 · Tasting Room',cap:20,seats:20},{title:'Old Vintages, Quiet Pours',when:'Next Friday · 19:30 · Vault C',cap:12,seats:7}];
+var notes=[{wine:'Château Aldermere 2016',rating:96,window:'2029–2041',note:'Black cherry, cedar and graphite; a long, quiet finish. The house benchmark.'},
+{wine:'Weingut Steinbach 2019',rating:92,window:'2025–2034',note:'Slate and white peach, electric acidity, already generous.'}];
+var holdings=[['Château Aldermere 2016',4820],['Domaine Fernholt 2018',2340],['Casa Valdoro 2015',1975],['Weingut Steinbach 2019',1460]];
+var offers=[{estate:'Château Aldermere 2016 — case of 12',floor:5200,offer:5650,status:'Open'},{estate:'Casa Valdoro 2015 — case of 12',floor:1800,offer:1650,status:'Open'},{estate:'Maison Lumière Brut 2017 — case of 6',floor:820,offer:910,status:'Open'}];
+var bills=[{id:'INV-2601',member:'Eleanor Hartley',q:'Q1 2027',amount:642,status:'Due'},{id:'INV-2602',member:'Marcus Vane',q:'Q1 2027',amount:408,status:'Due'},{id:'INV-2590',member:'Aiko Tanaka',q:'Q4 2026',amount:770,status:'Paid'}];
+var merchants=[{name:'Fernholt & Sons',region:'Mosel-style',note:'Grower-direct, en primeur allocations since 2015.'},{name:'Casa Valdoro Estate Office',region:'Tuscany-style',note:'Riserva allocations, bonded transfers.'},{name:'Maison Lumière',region:'Champagne-style',note:'Brut and blanc de blancs, disgorgement dates on request.'}];
+var staff=[{name:'Beatrice Alden',role:'Cellar Master',access:'All vaults',status:'Active',email:'beatrice@aldermere.example'},{name:'Henri Marchand',role:'Sommelier',access:'Vaults A–C, tastings',status:'Active',email:'henri@aldermere.example'},{name:'Sofia Reyes',role:'Broker',access:'Brokerage desk',status:'Active',email:'sofia@aldermere.example'}];
+var faqs=[['How is provenance verified?','Each case carries a chain from estate release to your bin: invoices, bonded movement records and condition photographs at intake.'],
+['What temperature do the vaults hold?','13°C ±2, humidity near 70%, monitored continuously with alerts the moment a zone drifts.'],
+['Can I sell wine from my cellar?','Yes — through Brokerage, with a floor price you set. Offers below it are refused automatically.'],
+['What does storage cost?','A quarterly invoice per bottle stored; exact-amount payment settles it in the ledger.'],
+['Is this real wine data?','No. ALDERMERE and every estate here are fictional; all figures are demo data.']];
+/* Overview */
+$('#rack').innerHTML=[0,1,2,3].map(function(r){return '<div class="rack-row">'+[0,1,2,3,4,5,6,7].map(function(c){return '<div class="bottle'+(((r+c)%3===0)?' burg':'')+'"></div>'}).join('')+'</div>'}).join('');
+var attention=[['Bin A-214','Château Aldermere 2016 enters early maturity — condition check due.'],['Vault C','Humidity 72% — within range, watch this week.'],['En primeur','Fernholt 2024 balance due before bottling.'],['Brokerage','Offer above floor on Aldermere 2016 case.']];
+$('#attentionList').innerHTML=attention.map(function(a){return '<p><span class="tag">'+a[0]+'</span> '+a[1]+'</p>'}).join('');
+var movements=[['In','Casa Valdoro Riserva 2022 · 25 cases · Vault B'],['Out','Fernholt 2018 · 3 bottles · Eleanor Hartley'],['Moved','Lumière Brut 2017 · B-209 → C-205'],['In','Steinbach 2019 · 30 bottles · Vault B']];
+$('#movementList').innerHTML=movements.map(function(m){return '<p><span class="tag '+(m[0]==='Out'?'red':'green')+'">'+m[0]+'</span> '+m[1]+'</p>'}).join('');
+/* Kinetic headline + counters */
+(function(){var h=$('#heroTitle');h.innerHTML=h.textContent.split(' ').map(function(w,i){var t=(w==='heirloom.')?'<em>'+w+'</em>':w;return '<span class="w" style="animation-delay:'+(i*0.09)+'s">'+t+'</span>'}).join(' ');
+var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+$$('[data-count]').forEach(function(el){var end=+el.getAttribute('data-count'),suf=el.getAttribute('data-suffix')||'';
+if(reduced){el.textContent=end.toLocaleString('en-GB')+suf;return}
+var t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900);el.textContent=Math.round(end*p).toLocaleString('en-GB')+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})})();
+/* Vault tilt + sparkle + reveal */
+(function(){var wrap=$('#vaultWrap'),vault=$('#vault');
+if(wrap&&vault){wrap.addEventListener('pointermove',function(e){var r=wrap.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;vault.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg)'});
+wrap.addEventListener('pointerleave',function(){vault.style.transform=''})}
+var last=0;document.addEventListener('pointermove',function(e){var now=Date.now();if(now-last<140)return;last=now;
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(err){}
+var s=document.createElement('span');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},850)},{passive:true});
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)en.target.classList.add('in')})});$$('.reveal').forEach(function(el){io.observe(el)})}
+else $$('.reveal').forEach(function(el){el.classList.add('in')})})();
+/* Cellar map */
+var curVault='A',curBin='A-214';
+function binContents(bin){var found=bottles.filter(function(b){return b.bin===bin});
+if(bin==='A-214')return{estate:'Château Aldermere 2016',qty:12,temp:'13.1°C'};
+if(found.length)return{estate:found[0].estate,qty:found[0].qty,temp:(12.6+(parseInt(bin.slice(2))%9)/10).toFixed(1)+'°C'};
+return{estate:'Resting empty — ready for intake',qty:0,temp:'13.0°C'}}
+function pickVault(v){curVault=v;curBin=v+'-214';renderBins();toast('Vault '+v+' opened.')}
+function renderBins(){var names={A:'Vault A — The Long Arch',B:'Vault B — The North Wall',C:'Vault C — The Sparkling Room'};
+$('#vaultTitle').textContent=names[curVault];
+var html='';for(var n=201;n<=224;n++){var bin=curVault+'-'+n,c=binContents(bin);
+html+='<button class="bin'+(bin===curBin?' on':'')+'" '+(bin===curBin?'style="background:var(--burg);color:#f9ecec;border-color:var(--gold)"':'')+' onclick="pickBin(\''+bin+'\')"><b>'+bin+'</b><span>'+(c.qty?c.qty+' bottles':'empty')+'</span></button>'}
+$('#binGrid').innerHTML=html+'<p style="grid-column:1/-1;color:var(--mut);margin:6px 0 0">Legend: <b>Vault A</b> · <b>Vault B</b> · <b>Vault C</b> — burgundy marks the selected bin.</p>';
+var c=binContents(curBin);
+$('#binDetail').innerHTML='<div class="eyebrow">BIN DETAILS</div><h3 style="font-size:34px;margin-top:6px">Bin '+curBin+'</h3>'+
+'<p class="serif" style="font-size:24px;color:var(--ink)">'+esc(c.estate)+'</p>'+
+'<p>'+c.qty+' bottles · '+c.temp+' · Provenance verified</p>'+
+'<div class="progress"><i style="width:'+Math.min(100,c.qty*4)+'%"></i></div>'+
+'<div class="row" style="margin-top:16px"><button class="btn" onclick="openBottleDetail()">View Bottle History</button>'+
+'<button class="btn ghost" onclick="go(\'climate\')">Climate for this vault</button></div>'}
+function pickBin(bin){curBin=bin;renderBins();toast('Bin '+bin+': '+binContents(bin).estate+'.')}
+/* Bottles */
+function renderBottles(){var q=($('#bottleSearch').value||'').toLowerCase(),r=$('#bottleRegion').value,st=$('#bottleStatus').value;
+var rows=bottles.filter(function(b){return(!q||(b.estate+' '+b.code+' '+b.bin).toLowerCase().indexOf(q)>-1)&&(!r||b.region===r)&&(!st||b.status===st)});
+$('#bottleRows').innerHTML=rows.map(function(b){return '<tr><td class="mono">'+b.code+'</td><td><b>'+esc(b.estate)+'</b></td><td>'+b.region+'</td><td class="mono">'+b.bin+'</td><td>'+b.qty+'</td><td>'+fmtMoney(b.value)+'</td><td><span class="tag">'+b.status+'</span></td><td><button class="btn ghost small" onclick="openBottle(\''+b.code+'\')">Provenance</button></td></tr>'}).join('')||'<tr><td colspan="8">No bottles match that search.</td></tr>';
+$('#wdBottle').innerHTML=bottles.map(function(b){return '<option value="'+b.code+'">'+esc(b.estate)+' ('+b.qty+' in '+b.bin+')</option>'}).join('')}
+function addBottle(){var code=$('#nbCode').value.trim(),estate=$('#nbEstate').value.trim(),bin=$('#nbBin').value.trim().toUpperCase(),qty=+$('#nbQty').value,val=+$('#nbValue').value;
+if(!code||!estate||!bin)return msg('addBottleMsg','Code, estate and bin are all required.',false);
+if(!(qty>0)||!(val>0))return msg('addBottleMsg','Bottles and value must be above zero.',false);
+if(bottles.some(function(b){return b.bin===bin&&b.code.toLowerCase()===code.toLowerCase()}))return msg('addBottleMsg','Refused: code '+code+' already rests in bin '+bin+' — duplicate bin + code.',false);
+bottles.unshift({code:code,estate:estate,region:$('#nbRegion').value,bin:bin,qty:qty,value:val,status:'Cellared'});
+renderBottles();msg('addBottleMsg',estate+' entered into the ledger at bin '+bin+'.',true)}
+function exportBottles(){downloadCSV('aldermere-bottles.csv',[['Code','Estate','Region','Bin','Bottles','Value GBP','Status']].concat(bottles.map(function(b){return[b.code,b.estate,b.region,b.bin,b.qty,b.value,b.status]})))}
+function openBottle(code){var b=bottles.filter(function(x){return x.code===code})[0];if(!b)return;
+$('#bdTitle').textContent=b.estate;$('#bdSub').textContent=b.code+' · Bin '+b.bin+' · '+b.qty+' bottles · '+b.status;renderProvenance(b);go('bottle-detail')}
+function openBottleDetail(){openBottle('ALD-2016-R')}
+function renderProvenance(b){var steps=[['Estate release','Released by the (fictional) estate with original invoice and case marks photographed.'],
+['Bonded transfer','Moved under bond; duty suspended, movement record sealed.'],
+['Intake inspection','Condition graded A at Aldermere intake; fill levels and capsules recorded.'],
+['Cellared in bin '+b.bin,'Resting at 13.1°C, humidity 70%, provenance verified against the chain.']];
+$('#provenance').innerHTML=steps.map(function(s){return '<div><b>'+s[0]+'</b><p>'+s[1]+'</p></div>'}).join('')}
+/* Cases */
+function renderCases(){$('#caseCards').innerHTML=casesData.map(function(c,i){return '<div class="card"><span class="tag">'+c.eta+'</span><h3 style="margin-top:10px">'+esc(c.estate)+'</h3><p>'+c.cases+' cases allocated · '+c.paid+'% paid</p><div class="progress"><i style="width:'+c.paid+'%"></i></div><p>Balance <b>'+fmtMoney(c.balance)+'</b></p>'+(c.balance>0?'<button class="btn small" onclick="payBalance('+i+')">Pay balance</button>':'<span class="tag green">Settled in full</span>')+'</div>'}).join('')}
+function payBalance(i){var c=casesData[i];if(c.balance<=0)return msg('caseMsg','Nothing owing on '+c.estate+'.',false);
+var amt=c.balance;c.balance=0;c.paid=100;renderCases();msg('caseMsg','Balance of '+fmtMoney(amt)+' settled for '+c.estate+' (demo payment).',true)}
+/* Members */
+function renderMembers(){var q=($('#memberSearch').value||'').toLowerCase(),t=$('#memberTier').value;
+var rows=members.filter(function(m){return(!q||(m.name+' '+m.email).toLowerCase().indexOf(q)>-1)&&(!t||m.tier===t)});
+$('#memberRows').innerHTML=rows.map(function(m){return '<tr><td><b>'+esc(m.name)+'</b><br><span class="mono" style="font-size:12px;color:var(--mut)">'+esc(m.email)+'</span></td><td><span class="tag">'+m.tier+'</span></td><td>'+m.bottles+'</td><td>'+fmtMoney(m.value)+'</td><td>'+m.since+'</td><td><button class="btn ghost small" onclick="viewCellar(\''+esc(m.name)+'\')">Cellar</button></td></tr>'}).join('')||'<tr><td colspan="6">No members match.</td></tr>';
+$('#mcMember').innerHTML=members.map(function(m){return '<option>'+esc(m.name)+'</option>'}).join('')}
+function addMember(){var name=$('#nmName').value.trim(),email=$('#nmEmail').value.trim().toLowerCase();
+if(!name||email.indexOf('@')<1)return msg('addMemberMsg','A name and a valid email are required.',false);
+if(members.some(function(m){return m.email===email}))return msg('addMemberMsg','Refused: '+email+' is already on the members roll — duplicate email.',false);
+members.unshift({name:name,email:email,tier:$('#nmTier').value,bottles:0,value:0,since:2026});renderMembers();renderMemberCellar();
+msg('addMemberMsg',name+' enrolled as a '+$('#nmTier').value+'. Welcome to the house.',true)}
+function exportMembers(){downloadCSV('aldermere-members.csv',[['Name','Email','Tier','Bottles','Value GBP','Since']].concat(members.map(function(m){return[m.name,m.email,m.tier,m.bottles,m.value,m.since]})))}
+function viewCellar(name){$('#mcMember').value=name;renderMemberCellar();go('member-cellars')}
+function renderMemberCellar(){var name=$('#mcMember').value||members[0].name;var m=members.filter(function(x){return x.name===name})[0]||members[0];
+var mine=bottles.slice(0,4);
+$('#mcBody').innerHTML='<div class="grid g3"><div class="card"><div class="eyebrow">'+m.tier+' since '+m.since+'</div><h3 style="font-size:32px;margin-top:6px">'+esc(m.name)+'</h3><p>'+m.bottles+' bottles cellared</p></div>'+
+'<div class="card"><div class="eyebrow">Cellar value</div><h3 style="font-size:32px;margin-top:6px">'+fmtMoney(m.value)+'</h3><p>Marked to market, demo data.</p></div>'+
+'<div class="card"><div class="eyebrow">Storage</div><h3 style="font-size:32px;margin-top:6px">'+fmtMoney(Math.round(m.bottles*1.85))+' / quarter</h3><p>Insurance included to full value.</p></div></div>'+
+'<div class="card" style="margin-top:16px;overflow:auto"><h3>Holdings (extract)</h3><table><thead><tr><th>Estate</th><th>Bin</th><th>Bottles</th><th>Value</th></tr></thead><tbody>'+
+mine.map(function(b){return '<tr><td>'+esc(b.estate)+'</td><td class="mono">'+b.bin+'</td><td>'+b.qty+'</td><td>'+fmtMoney(b.qty*b.value)+'</td></tr>'}).join('')+'</tbody></table></div>'}
+function statement(){var name=$('#mcMember').value;msg('mcMsg','Statement for '+name+' issued and filed with their papers (demo).',true)}
+/* Climate */
+function renderClimate(){$('#climateCards').innerHTML=zones.map(function(z,i){var out=z.temp<11||z.temp>15;
+return '<div class="card"><h3>'+z.name+'</h3><p class="serif" style="font-size:40px;color:'+(out?'var(--bad)':'var(--ink)')+'">'+z.temp.toFixed(1)+'°C</p>'+
+'<p>Humidity '+z.hum+'% · '+(out?'<span class="tag red">ALERT — outside 13±2°C</span>':'<span class="tag green">Resting steady</span>')+'</p>'+
+'<label>Temperature °C</label><input type="range" min="8" max="20" step="0.1" value="'+z.temp+'" oninput="setTemp('+i+',this.value)">'+
+'<label style="margin-top:10px">Humidity %</label><input type="range" min="40" max="90" step="1" value="'+z.hum+'" oninput="setHum('+i+',this.value)"></div>'}).join('')}
+function setTemp(i,v){zones[i].temp=+v;renderClimate();
+if(zones[i].temp<11||zones[i].temp>15)msg('climateMsg','ALERT: '+zones[i].name+' at '+zones[i].temp.toFixed(1)+'°C — outside the safe 13±2°C band. Cellar master notified (demo).',false);
+else msg('climateMsg',zones[i].name+' resting at '+zones[i].temp.toFixed(1)+'°C — within 13±2°C.',true)}
+function setHum(i,v){zones[i].hum=+v;renderClimate();toast(zones[i].name+' humidity set to '+v+'%.')}
+/* Intake */
+function intake(){var estate=$('#inEstate').value.trim(),code=$('#inCode').value.trim(),bin=$('#inBin').value.trim().toUpperCase(),qty=+$('#inQty').value,val=+$('#inValue').value,grade=$('#inGrade').value;
+if(!estate||!code||!bin)return msg('intakeMsg','Estate, code and bin are required before inspection.',false);
+if(!(qty>0)||!(val>0))return msg('intakeMsg','Bottles and value must be above zero.',false);
+if(grade.indexOf('D')===0)return msg('intakeMsg','Quarantined: grade D ullage concern — not cellared until the sommelier reviews it.',false);
+if(bottles.some(function(b){return b.bin===bin&&b.code.toLowerCase()===code.toLowerCase()}))return msg('intakeMsg','Refused: code '+code+' already rests in bin '+bin+'.',false);
+bottles.unshift({code:code,estate:estate,region:'Bordeaux-style',bin:bin,qty:qty,value:val,status:'Cellared'});renderBottles();renderBins();
+msg('intakeMsg','Inspected (grade '+grade+') and cellared: '+estate+' × '+qty+' into bin '+bin+'. Bottle record created.',true)}
+/* Withdrawals */
+function renderWithdrawals(){$('#wdRows').innerHTML=withdrawals.map(function(w,i){var b=bottles.filter(function(x){return x.code===w.code})[0];
+return '<tr><td class="mono">'+w.ref+'</td><td>'+esc(b?b.estate:w.code)+'</td><td>'+w.qty+'</td><td>'+w.slot+'</td><td><span class="tag '+(w.status==='Approved'?'green':'')+'">'+w.status+'</span></td><td>'+(w.status==='Awaiting approval'?'<button class="btn small" onclick="approveWithdrawal('+i+')">Approve</button>':'')+'</td></tr>'}).join('')}
+function requestWithdrawal(){var code=$('#wdBottle').value,qty=+$('#wdQty').value;var b=bottles.filter(function(x){return x.code===code})[0];
+if(!b||!(qty>0))return msg('wdMsg','Choose a bottle and a quantity above zero.',false);
+if(qty>b.qty)return msg('wdMsg','Refused: only '+b.qty+' bottles of '+b.estate+' rest in bin '+b.bin+'.',false);
+withdrawals.unshift({ref:'WD-'+(1043+withdrawals.length),code:code,qty:qty,slot:$('#wdSlot').value,status:'Awaiting approval'});renderWithdrawals();
+msg('wdMsg','Withdrawal requested: '+qty+' × '+b.estate+', '+$('#wdSlot').value+'. Awaiting the cellar master.',true)}
+function approveWithdrawal(i){var w=withdrawals[i];var b=bottles.filter(function(x){return x.code===w.code})[0];
+if(w.status!=='Awaiting approval')return msg('wdMsg','That request is already settled.',false);
+if(b&&w.qty>b.qty)return msg('wdMsg','Refused: stock has fallen to '+b.qty+' — cannot approve '+w.qty+'.',false);
+if(b)b.qty-=w.qty;w.status='Approved';renderWithdrawals();renderBottles();
+msg('wdMsg','Approved: '+w.qty+' bottles leave bin '+(b?b.bin:'')+' ('+(b?b.qty:0)+' remain). Delivery '+w.slot+'.',true)}
+/* Tastings */
+function renderTastings(){$('#tastingCards').innerHTML=tastings.map(function(t,i){var left=t.cap-t.seats;
+return '<div class="card"><span class="tag '+(left?'green':'red')+'">'+(left?left+' seats remain':'Fully subscribed')+'</span><h3 style="margin-top:10px">'+t.title+'</h3><p>'+t.when+'</p><div class="progress"><i style="width:'+Math.round(t.seats/t.cap*100)+'%"></i></div><p>'+t.seats+' of '+t.cap+' seats taken</p><button class="btn small" onclick="bookSeat('+i+')">Book a seat</button></div>'}).join('')}
+function bookSeat(i){var t=tastings[i];if(t.seats>=t.cap)return msg('tastingMsg','Refused: '+t.title+' is fully subscribed at '+t.cap+' seats — capacity guard.',false);
+t.seats++;renderTastings();msg('tastingMsg','Seat reserved at '+t.title+' ('+t.seats+'/'+t.cap+').',true)}
+/* Notes */
+function renderNotes(){$('#noteList').innerHTML=notes.map(function(n){return '<p><b class="serif" style="font-size:20px">'+esc(n.wine)+'</b> <span class="tag">'+n.rating+'/100</span><br>'+esc(n.note)+'<br><span class="mono" style="font-size:12px;color:var(--mut)">Drink '+esc(n.window)+'</span></p>'}).join('')}
+function saveNote(){var wine=$('#snWine').value.trim(),rating=+$('#snRating').value,note=$('#snNote').value.trim();
+if(!wine||!note)return msg('snMsg','Name the wine and write the note first.',false);
+if(!(rating>=50&&rating<=100))return msg('snMsg','Rating must sit between 50 and 100.',false);
+notes.unshift({wine:wine,rating:rating,window:$('#snWindow').value.trim()||'—',note:note});renderNotes();
+msg('snMsg','Note on '+wine+' ('+rating+'/100) saved to the house book.',true)}
+/* Valuation */
+var valMonths=[['Jun',5.9],['Jul',6.0],['Aug',6.1],['Sep',6.05],['Oct',6.27],['Nov',6.4]];
+function renderValuation(){var max=6.6;$('#valBars').innerHTML=valMonths.map(function(m){return '<div class="bar" style="height:'+Math.round(m[1]/max*100)+'%"><b>'+fmtMoney(m[1]*1000000,'m')+'</b><span>'+m[0]+'</span></div>'}).join('');
+$('#holdingRows').innerHTML=holdings.map(function(h){return '<tr><td><b>'+h[0]+'</b></td><td>'+fmtMoney(h[1])+'</td></tr>'}).join('')}
+function revalue(){holdings=holdings.map(function(h){return[h[0],Math.round(h[1]*1.021)]});renderValuation();
+msg('valMsg','Cellar revalued against the house index: £6.4m, +2.1% vs Oct (demo marks).',true)}
+/* Brokerage */
+function renderOffers(){$('#offerRows').innerHTML=offers.map(function(o,i){return '<tr><td><b>'+esc(o.estate)+'</b></td><td>'+fmtMoney(o.floor)+'</td><td>'+fmtMoney(o.offer)+'</td><td><span class="tag '+(o.status==='Sold'?'green':'')+'">'+o.status+'</span></td><td>'+(o.status==='Open'?'<button class="btn small" onclick="acceptOffer('+i+')">Accept offer</button>':'')+'</td></tr>'}).join('');
+$('#ofCase').innerHTML=offers.map(function(o,i){return '<option value="'+i+'">'+esc(o.estate)+'</option>'}).join('')}
+function acceptOffer(i){var o=offers[i];if(o.offer<o.floor)return msg('offerMsg','Refused: offer '+fmtMoney(o.offer)+' sits below the floor price '+fmtMoney(o.floor)+' for '+o.estate+'.',false);
+o.status='Sold';renderOffers();msg('offerMsg','Sold: '+o.estate+' at '+fmtMoney(o.offer)+'. Invoice INV-B'+(700+i)+' issued to the buyer (demo).',true)}
+function testOffer(){var o=offers[+$('#ofCase').value],amt=+$('#ofAmount').value;
+if(!(amt>0))return msg('offerMsg','Enter an offer above zero.',false);
+if(amt<o.floor)return msg('offerMsg','Refused: '+fmtMoney(amt)+' is below the floor price '+fmtMoney(o.floor)+' — the house does not haggle downward.',false);
+o.offer=amt;renderOffers();msg('offerMsg','Offer of '+fmtMoney(amt)+' recorded for '+o.estate+' — at or above floor, ready to accept.',true)}
+/* Insurance */
+$('#coverList').innerHTML=[['Vault A — fine wine','£3,900,000'],['Vault B — fine wine','£1,650,000'],['Vault C — sparkling','£850,000'],['In transit (own vans)','£250,000 per load']].map(function(c){return '<p><b>'+c[0]+'</b> — '+c[1]+' · all risks, demo schedule</p>'}).join('');
+function claim(){var ref=$('#clRef').value.trim(),amt=+$('#clAmount').value,desc=$('#clDesc').value.trim();
+if(!ref||!desc||!(amt>0))return msg('claimMsg','Reference, amount and a description are all required.',false);
+msg('claimMsg','Claim CLM-'+Math.floor(1000+amt%900)+' opened for '+fmtMoney(amt)+' ('+ref+'). The broker replies within two working days (demo).',true)}
+/* Billing */
+function renderBilling(){$('#billRows').innerHTML=bills.map(function(b,i){return '<tr><td class="mono">'+b.id+'</td><td>'+esc(b.member)+'</td><td>'+b.q+'</td><td>'+fmtMoney(b.amount)+'</td><td><span class="tag '+(b.status==='Paid'?'green':'')+'">'+b.status+'</span></td><td>'+(b.status==='Due'?'<input id="pay-'+i+'" type="number" placeholder="'+b.amount+'" style="max-width:130px">':'—')+'</td><td>'+(b.status==='Due'?'<button class="btn small" onclick="payBill('+i+')">Mark paid</button>':'')+'</td></tr>'}).join('')}
+function payBill(i){var b=bills[i],amt=+document.getElementById('pay-'+i).value;
+if(amt!==b.amount)return msg('billMsg','Refused: '+b.id+' is '+fmtMoney(b.amount)+' exactly — '+fmtMoney(amt||0)+' does not settle it. Exact-amount validation.',false);
+b.status='Paid';renderBilling();msg('billMsg',b.id+' settled in full at '+fmtMoney(b.amount)+'. Receipt filed.',true)}
+function exportBilling(){downloadCSV('aldermere-billing.csv',[['Invoice','Member','Quarter','Amount GBP','Status']].concat(bills.map(function(b){return[b.id,b.member,b.q,b.amount,b.status]})))}
+/* Bonded */
+var bonded=[['Bonded warehouse → Vault B','Casa Valdoro Riserva 2022 · 25 cases'],['Vault A → bonded auction store','Aldermere 2012 Blanc · 1 case']];
+function renderBonded(){$('#bondedList').innerHTML=bonded.map(function(b){return '<p><span class="tag">In bond</span> <b>'+b[0]+'</b><br>'+b[1]+'</p>'}).join('')}
+function bondedMove(){bonded.unshift(['Vault B → bonded warehouse','Steinbach 2019 · 5 cases · transfer '+new Date().toISOString().slice(0,10)]);renderBonded();toast('Bonded transfer recorded — duty remains suspended.')}
+function calcDuty(){var n=+$('#duBottles').value,rate=+$('#duAbv').value,val=+$('#duValue').value;
+if(!(n>0)||!(val>=0))return msg('dutyMsg','Bottles above zero and a declared value are required.',false);
+var duty=n*rate,vat=(val+duty)*0.20;
+$('#dutyResult').textContent='Duty '+fmtMoney(duty)+' + VAT '+fmtMoney(vat)+' = '+fmtMoney(duty+vat)+' on leaving bond (demo rates).';
+msg('dutyMsg','Calculated at demo rates — labelled demo, not tax advice.',true)}
+/* Shipping */
+function calcShipping(){var km=+$('#shKm').value,cases=+$('#shCases').value,mult=+$('#shService').value;
+if(!(km>0)||!(cases>0))return msg('shipMsg','Distance and cases must be above zero.',false);
+var base=38+km*0.42+cases*14,total=base*mult;
+$('#shipResult').textContent='Carriage quote: '+fmtMoney(total)+' for '+cases+' cases over '+km+' km (service ×'+mult+', temperature-controlled, demo).';
+msg('shipMsg','Quote ready — held for 14 days (demo).',true)}
+/* Merchants */
+function renderMerchants(){var q=($('#merchantSearch').value||'').toLowerCase();
+var rows=merchants.filter(function(m){return!q||(m.name+' '+m.region).toLowerCase().indexOf(q)>-1});
+$('#merchantCards').innerHTML=rows.map(function(m){return '<div class="card"><span class="tag">'+esc(m.region)+'</span><h3 style="margin-top:10px">'+esc(m.name)+'</h3><p>'+esc(m.note)+'</p><button class="btn ghost small" onclick="toast(\'Allocation request sent to '+esc(m.name)+' (demo).\')">Request allocation</button></div>'}).join('')||'<p>No merchants match.</p>'}
+function addMerchant(){var name=$('#meName').value.trim(),region=$('#meRegion').value.trim();
+if(!name||!region)return msg('merchantMsg','Merchant and region are both required.',false);
+if(merchants.some(function(m){return m.name.toLowerCase()===name.toLowerCase()}))return msg('merchantMsg','Refused: '+name+' is already in the directory.',false);
+merchants.unshift({name:name,region:region,note:'Newly added to the house directory (demo).'});renderMerchants();
+msg('merchantMsg',name+' added to the merchants directory.',true)}
+/* Reports */
+var repData=[['Jun',5.9],['Jul',6.0],['Aug',6.1],['Sep',6.05],['Oct',6.27],['Nov',6.4],['Dec',6.46],['Jan',6.5],['Feb',6.44],['Mar',6.58],['Apr',6.62],['May',6.7]];
+function renderReport(){var n=+$('#repRange').value,data=repData.slice(-n),max=7;
+$('#repTitle').textContent='Cellar value — last '+n+' months';
+$('#repBars').innerHTML=data.map(function(m){return '<div class="bar" style="height:'+Math.round(m[1]/max*100)+'%"><b>'+fmtMoney(m[1]*1000000,'m')+'</b><span>'+m[0]+'</span></div>'}).join('');
+$('#repSummary').textContent='From '+fmtMoney(data[0][1]*1000000,'m')+' to '+fmtMoney(data[data.length-1][1]*1000000,'m')+' over '+n+' months (demo data).'}
+function exportReport(){var n=+$('#repRange').value;downloadCSV('aldermere-report.csv',[['Month','Cellar value GBP m']].concat(repData.slice(-n)))}
+/* Staff */
+function renderStaff(){$('#staffRows').innerHTML=staff.map(function(s){return '<tr><td><b>'+esc(s.name)+'</b><br><span class="mono" style="font-size:12px;color:var(--mut)">'+esc(s.email)+'</span></td><td>'+s.role+'</td><td>'+s.access+'</td><td><span class="tag green">'+s.status+'</span></td></tr>'}).join('')}
+function inviteStaff(){var email=$('#stEmail').value.trim().toLowerCase();
+if(email.indexOf('@')<1)return msg('staffMsg','A valid work email is required.',false);
+if(staff.some(function(s){return s.email===email}))return msg('staffMsg','Refused: '+email+' already has access — duplicate invitation.',false);
+staff.unshift({name:email.split('@')[0],role:$('#stRole').value,access:'Pending acceptance',status:'Invited',email:email});renderStaff();
+msg('staffMsg','Invitation sent to '+email+' as '+$('#stRole').value+' (demo).',true)}
+/* Member app */
+function phoneTab(tab,btn){$$('#phoneTabs button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');
+var body=$('#phoneBody');
+if(tab==='cellar')body.innerHTML='<div class="stat"><b class="serif" style="font-size:26px">342 bottles</b><br><span style="color:#cbbd93">resting across Vaults A–C</span><br><b>'+fmtMoney(128400)+' cellar value</b></div><div class="stat"><b>Château Aldermere 2016</b><br>Bin A-214 · 12 bottles · 13.1°C<br><span style="color:#c9a85c">Provenance verified</span></div><div class="stat"><b>Domaine Fernholt 2018</b><br>Bin A-207 · drinking beautifully now</div>';
+else if(tab==='tastings')body.innerHTML='<div class="stat"><b>Aldermere Vertical 2012–2019</b><br>Thursday 19:00 · Vault A · seat reserved</div><div class="stat"><b>Mosel-style Masterclass</b><br>Saturday 17:30 · waitlist position 2</div>';
+else if(tab==='value')body.innerHTML='<div class="stat"><b class="serif" style="font-size:26px">'+fmtMoney(128400)+' cellar value</b><br><span style="color:#cbbd93">+2.1% this quarter · 342 bottles</span></div><div class="stat">Top holding: Château Aldermere 2016 · '+fmtMoney(4820)+' per case</div>';
+else body.innerHTML='<div class="stat"><b>Concierge</b><br>“Good evening, Eleanor — shall we decant the 2016 for Friday?”</div><div class="stat">Ask for a withdrawal, a tasting seat, or a valuation.</div>';
+toast('Member app: '+tab+'.')}
+/* Settings / mascot / prefs */
+function toggleMascot(on){if(on===undefined)on=!(localStorage.getItem('forge-signature-mascot')==='off');
+try{localStorage.setItem('aldermere-mascot',on?'on':'off');localStorage.setItem('forge-signature-mascot',on?'on':'off')}catch(e){}
+var m=document.getElementById('mascot');if(m)m.style.display=on?'':'none';
+var t=document.getElementById('mascotToggle');if(t)t.checked=on;
+toast(on?'Signature mascot shown.':'Signature mascot hidden — re-enable here anytime.')}
+function savePrefs(){var t=+$('#prefTemp').value,h=+$('#prefHum').value;
+if(!(t>=10&&t<=16))return msg('prefMsg','Target temperature should sit between 10°C and 16°C for fine wine.',false);
+if(!(h>=50&&h<=85))return msg('prefMsg','Target humidity should sit between 50% and 85%.',false);
+try{localStorage.setItem('aldermere-prefs',JSON.stringify({temp:t,hum:h}))}catch(e){}
+msg('prefMsg','Preferences saved: '+t.toFixed(1)+'°C, '+h+'% humidity.',true)}
+/* Help */
+function renderFaq(){var q=($('#faqSearch').value||'').toLowerCase();
+var rows=faqs.filter(function(f){return!q||(f[0]+' '+f[1]).toLowerCase().indexOf(q)>-1});
+$('#faqList').innerHTML=rows.map(function(f){return '<p><b class="serif" style="font-size:20px">'+f[0]+'</b><br><span style="color:var(--mut)">'+f[1]+'</span></p>'}).join('')||'<p>No answers match that search.</p>'}
+function signIn(){var email=$('#siEmail').value.trim(),pass=$('#siPass').value;
+if(email.indexOf('@')<1||email.indexOf('.')<0)return msg('siMsg','Enter a valid email address to sign in.',false);
+if(pass.length<8)return msg('siMsg','Password must be at least 8 characters.',false);
+msg('siMsg','Welcome back — signed in as '+email+' (demo, nothing was sent).',true)}
+/* Init */
+function renderAll(){renderBottles();renderMembers();renderMemberCellar();renderCases();renderClimate();renderWithdrawals();renderTastings();renderNotes();renderValuation();renderOffers();renderBilling();renderBonded();renderMerchants();renderReport();renderStaff();renderFaq();renderBins();renderProvenance(bottles[0])}
+renderAll();phoneTab('cellar',document.querySelector('#phoneTabs button'));paintMoney();
+go('overview');
+</script>
+<!-- FORGE SIGNATURE MASCOT: signature mascot (removable: delete this block + #mascot) -->
+<style>
+.forge-sig{position:fixed;right:16px;bottom:96px;z-index:95;width:76px;text-align:center;background:transparent;pointer-events:none;font-family:inherit}
+.forge-sig-btn{position:relative;width:70px;height:78px;margin:0 auto;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 10px 16px rgba(56,189,248,.45));will-change:transform;transform-origin:50% 85%}
+.forge-sig-btn svg{display:block;width:100%;height:100%;overflow:visible;animation:forgeSigFloat 3.6s cubic-bezier(.34,1.4,.4,1) infinite}
+.forge-sig-shadow{width:46px;height:9px;margin:-4px auto 3px;border-radius:50%;background:radial-gradient(ellipse,rgba(2,60,100,.5),rgba(56,189,248,.18) 55%,transparent 72%);filter:blur(3px);animation:forgeSigShadow 3.6s ease-in-out infinite}
+.forge-sig-chip{display:inline-block;pointer-events:auto;padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:.12em;color:#e0f2fe;background:rgba(8,47,73,.55);border:1px solid rgba(125,211,252,.55);backdrop-filter:blur(8px);white-space:nowrap}
+.forge-sig-x{position:absolute;top:-4px;right:-2px;width:18px;height:18px;border-radius:50%;border:1px solid rgba(125,211,252,.7);background:rgba(8,47,73,.75);color:#e0f2fe;font-size:11px;line-height:1;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s;z-index:3}
+.forge-sig:hover .forge-sig-x,.forge-sig:focus-within .forge-sig-x{opacity:1}
+.forge-sig-tip{position:absolute;right:82px;bottom:96px;width:180px;padding:10px 12px;border-radius:14px 14px 4px 14px;background:rgba(8,47,73,.92);color:#f0f9ff;border:1px solid rgba(125,211,252,.6);font-size:12.5px;line-height:1.45;text-align:left;box-shadow:0 16px 34px rgba(2,32,54,.35);opacity:0;transform:translateY(8px) scale(.94);pointer-events:none;transition:.3s cubic-bezier(.2,.9,.3,1.4)}
+.forge-sig-tip.show{opacity:1;transform:none}
+.forge-sig .forge-sig-eyes{transition:transform .18s ease-out}
+.forge-sig .forge-sig-arm{transform-box:fill-box;transition:transform .3s ease}
+.forge-sig.bounce .forge-sig-btn svg{animation:forgeSigBounce .85s cubic-bezier(.34,1.8,.4,1)}
+@keyframes forgeSigFloat{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-8px) rotateY(10deg)}}
+@keyframes forgeSigShadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.72);opacity:.45}}
+@keyframes forgeSigBounce{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-24px) scale(.93,1.1) rotate(-6deg)}60%{transform:translateY(2px) scale(1.08,.9)}80%{transform:translateY(-10px) scale(.97,1.04)}100%{transform:translateY(0) scale(1,1)}}
+@media(max-width:820px){.forge-sig{width:58px;right:10px;bottom:calc(168px + env(safe-area-inset-bottom,0px))}.forge-sig-btn{width:52px;height:58px}.forge-sig-chip{font-size:7.5px;padding:2px 5px}.forge-sig-tip{right:62px;bottom:44px;width:158px}.forge-sig-x{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.forge-sig-btn svg,.forge-sig-shadow{animation:none!important}}
+</style>
+<div class="forge-sig" id="mascot">
+<div class="forge-sig-tip" id="forgeSigTip" role="status"></div>
+<button type="button" class="forge-sig-btn" id="forgeSigBtn" aria-label="UI/UX FORGE signature crystal mascot — click for a tip, right-click to hide" title="UI/UX FORGE signature · click for a tip · right-click to hide">
+<svg viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="forgeSigG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f7ff" stop-opacity=".95"/><stop offset=".45" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset="1" stop-color="#818cf8" stop-opacity=".75"/></linearGradient></defs>
+<path class="forge-sig-arm forge-sig-arm-l" d="M36 96 q-16 2 -20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path class="forge-sig-arm forge-sig-arm-r" d="M84 96 q16 2 20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M48 116 v13 M72 116 v13" stroke="#7dd3fc" stroke-width="8" stroke-linecap="round"/>
+<polygon points="60,4 98,38 88,104 60,132 32,104 22,38" fill="url(#forgeSigG)" stroke="rgba(224,242,254,.95)" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="60,4 98,38 60,58 22,38" fill="rgba(255,255,255,.45)"/>
+<polygon points="60,58 88,104 60,132" fill="rgba(56,189,248,.32)"/>
+<polygon points="60,58 32,104 60,132" fill="rgba(255,255,255,.28)"/>
+<path d="M34 30 L52 14" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<g class="forge-sig-eyes"><circle cx="47" cy="72" r="5" fill="#082f49"/><circle cx="73" cy="72" r="5" fill="#082f49"/><circle cx="48.5" cy="70.5" r="1.6" fill="#fff"/><circle cx="74.5" cy="70.5" r="1.6" fill="#fff"/></g>
+<path d="M50 88 Q60 96 70 88" stroke="#082f49" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="38" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/><ellipse cx="82" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/>
+</svg>
+</button>
+<button type="button" class="forge-sig-x" id="forgeSigX" aria-label="Hide signature mascot" title="Hide (re-enable in Settings)">×</button>
+<div class="forge-sig-shadow"></div>
+<span class="forge-sig-chip">UI/UX FORGE</span>
+</div>
+<script>
+(function(){var wrap=document.getElementById("mascot"),btn=document.getElementById("forgeSigBtn"),tip=document.getElementById("forgeSigTip"),x=document.getElementById("forgeSigX");
+if(!wrap||!btn)return;
+var reduced;try{reduced=matchMedia("(prefers-reduced-motion: reduce)")}catch(e){reduced={matches:false}}
+function enabled(){try{return localStorage.getItem("aldermere-mascot")!=="off"&&localStorage.getItem("forge-signature-mascot")!=="off"}catch(e){return true}}
+function apply(){wrap.style.display=enabled()?"":"none";var t=document.getElementById("mascotToggle");if(t)t.checked=enabled()}
+function setOn(on){try{localStorage.setItem("aldermere-mascot",on?"on":"off");localStorage.setItem("forge-signature-mascot",on?"on":"off")}catch(e){}apply()}
+apply();
+var tips=["Tip: tap bin A-214 on the Cellar Map to see the Aldermere 2016","Tip: press Ctrl+K for the 24-screen directory","Tip: wine rests best near 13°C — try the Climate sliders","Tip: fictional brand — every estate and figure is demo data","Tip: hide me anytime in Settings"],ti=0;
+btn.addEventListener("click",function(){tip.textContent=tips[ti++%tips.length];tip.classList.add("show");wrap.classList.remove("bounce");void wrap.offsetWidth;wrap.classList.add("bounce");clearTimeout(tip._h);tip._h=setTimeout(function(){tip.classList.remove("show")},3400)});
+x.addEventListener("click",function(e){e.stopPropagation();setOn(false)});
+wrap.addEventListener("contextmenu",function(e){e.preventDefault();setOn(false)});
+var pressT=null;btn.addEventListener("pointerdown",function(){pressT=setTimeout(function(){setOn(false)},700)});
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){btn.addEventListener(ev,function(){clearTimeout(pressT)})});
+var vel=0,lean=0,lastX=null,eyes=wrap.querySelector(".forge-sig-eyes"),armL=wrap.querySelector(".forge-sig-arm-l"),armR=wrap.querySelector(".forge-sig-arm-r");
+addEventListener("scroll",function(e){var t=e.target;var y=(t===document||t===window)?scrollY:(t.scrollTop||0);if(wrap._ly!=null)vel=Math.max(-30,Math.min(30,y-wrap._ly));wrap._ly=y},{passive:true,capture:true});
+addEventListener("pointermove",function(e){if(lastX!=null)lean=Math.max(-26,Math.min(26,(e.clientX-lastX)*1.6));lastX=e.clientX;
+if(eyes)eyes.style.transform="translate("+((e.clientX/innerWidth-.5)*7).toFixed(1)+"px,"+((e.clientY/innerHeight-.5)*5).toFixed(1)+"px)"},{passive:true});
+if(!reduced.matches&&window.requestAnimationFrame){(function loop(){vel*=.9;lean*=.92;var down=Math.max(-24,Math.min(14,vel*1.2));
+btn.style.transform="perspective(600px) translateY("+down.toFixed(1)+"px) rotateY("+(lean*1.1).toFixed(1)+"deg) rotateZ("+(lean*.35).toFixed(1)+"deg)";
+if(armR)armR.style.transform=lean>6?"rotate(-38deg)":"";if(armL)armL.style.transform=lean<-6?"rotate(38deg)":"";
+requestAnimationFrame(loop)})()}
+})();
+</script>
+<!-- /FORGE SIGNATURE MASCOT -->
+</body>
+</html>
