@@ -338,6 +338,9 @@ header{background:color-mix(in srgb,var(--bg) 68%,transparent);backdrop-filter:b
 .pm .radio{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--bd);flex:none;position:relative}
 .pm.on .radio{border-color:var(--ac)}
 .pm.on .radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ac)}
+.pm.upcoming{opacity:.55;cursor:not-allowed;filter:grayscale(.45)}
+.pm.upcoming:hover{transform:none;border-color:var(--bd)}
+.pm .soon{margin-left:auto;flex:none;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 55%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .pay-panel{border:1px dashed color-mix(in srgb,var(--ac) 55%,transparent);background:color-mix(in srgb,var(--ac) 8%,transparent);border-radius:15px;padding:15px;font-size:14px;animation:modalUp .4s var(--ease)}
 .pay-panel b.amt{font-size:20px}
 .copybtn{margin-left:8px}
@@ -481,7 +484,7 @@ input.err{border-color:var(--bad)!important;box-shadow:0 0 0 3px color-mix(in sr
     <div class="bento">
       <div class="box big rv"><h3>Live previews,<br><em>real</em> screens.</h3><p>Every kit opens as a working product — click through dashboards, apps and websites before you pay a cent.</p></div>
       <div class="box rv"><h3>Dark · Light · Pink</h3><p>Every component themed, token-driven, ready to rebrand in minutes.</p></div>
-      <div class="box rv"><h3>Honest checkout</h3><p>Payment methods that are not set up yet are clearly marked at checkout — never a fake success.</p></div>
+      <div class="box rv"><h3>Honest checkout</h3><p>Upcoming payment methods are clearly marked at checkout — never a fake success.</p></div>
       <div class="box wide rv"><h3>Updates included</h3><p>Buy once and receive updates for that kit as we improve it. Figma files are in preparation and will be announced when ready — they are not included yet.</p></div>
       <div class="box rv"><h3>Agency / Business license</h3><p>Up to 10 seats, client work included — plus the full source code file (GitHub) delivered after payment.</p></div>
       <div class="box rv"><h3>Design tokens</h3><p>Colors, type, spacing — copy-ready.</p></div>
@@ -624,7 +627,7 @@ try{const _ft=localStorage.getItem('forge-theme');if(['dark','light','pink'].inc
 if(!S.site)S.site=structuredClone(DEF.site);
 if(/figma|framer|ready-made|design-system/i.test((S.site.head||'')+' '+(S.site.sub||''))){S.site.head=DEF.site.head;S.site.sub=DEF.site.sub}
 if(S.site&&/FORGE20/.test(S.site.banner||''))S.site.banner=DEF.site.banner;if(S.coupon!=='FOLLOW10')S.coupon='';
-let F={q:'',cat:'All',sort:'new',wish:false},ROLE=null,AT='dash',EDIT=null,ISOWNER=false,AUTHTAB='in',PM='card';
+let F={q:'',cat:'All',sort:'new',wish:false},ROLE=null,AT='dash',EDIT=null,ISOWNER=false,AUTHTAB='in',PM='bkash';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+Math.round(n);
@@ -747,6 +750,7 @@ const METHODS=[
  ['payoneer','Payoneer','USD transfer','P','linear-gradient(135deg,#ff4800,#b91c1c)'],
  ['binance','Binance Pay','USDT · instant','◆','linear-gradient(135deg,#f0b90b,#92600a)'],
  ['usdt','USDT (crypto)','TRC20 network','₮','linear-gradient(135deg,#26a17b,#0b5c46)']];
+function isUpcoming(m){return !({card:CFG.cardLink,bkash:CFG.bkash,nagad:CFG.nagad,bank:CFG.bank,payoneer:CFG.payoneer,binance:CFG.binance,usdt:CFG.usdt}[m])}
 function payInfo(m){
   const bdt='৳'+Math.round(totalDue()*CFG.rate).toLocaleString('en-US'),usd=money(totalDue());
   return {bkash:CFG.bkash&&`Send Money to <b>bKash ${esc(CFG.bkash)}</b> · amount <b class="amt">${bdt}</b>`,nagad:CFG.nagad&&`Send Money to <b>Nagad ${esc(CFG.nagad)}</b> · amount <b class="amt">${bdt}</b>`,bank:CFG.bank&&`Transfer to <b>${esc(CFG.bank)}</b> · amount <b class="amt">${bdt}</b>`,payoneer:CFG.payoneer&&`Send via Payoneer to <b>${esc(CFG.payoneer)}</b> · amount <b class="amt">${usd}</b>`,binance:CFG.binance&&`Binance Pay ID <b>${esc(CFG.binance)}</b> · amount <b class="amt">${usd}</b> (USDT)`,usdt:CFG.usdt&&`Send USDT on <b>TRC20 only</b> to <b style="word-break:break-all">${esc(CFG.usdt)}</b> · amount <b class="amt">${usd}</b>`,card:CFG.cardLink?`🔒 <b>Card / PayPal checkout.</b> After placing the order you'll continue to the payment page. Total <b class="amt">${usd}</b>.`:''}[m];
@@ -762,7 +766,7 @@ function checkoutPage(){
     <form data-form="order" class="co-card" id="coForm" novalidate>
       <h3>1 · Payment method</h3>
       <div class="pm-grid" role="radiogroup" aria-label="Payment method">
-        ${METHODS.map(([v,l,sub,b,bg])=>`<button type="button" class="pm ${PM===v?'on':''}" data-act="pm" data-id="${v}" role="radio" aria-checked="${PM===v}"><span class="badge" style="background:${bg}">${b}</span><span>${l}<small>${sub}</small></span><span class="radio"></span></button>`).join('')}
+        ${METHODS.map(([v,l,sub,b,bg])=>{const up=isUpcoming(v);return `<button type="button" class="pm ${PM===v&&!up?'on':''}${up?' upcoming':''}" data-act="pm" data-id="${v}" role="radio" aria-checked="${PM===v&&!up}"${up?' disabled aria-disabled="true" title="Upcoming — coming soon"':''}><span class="badge" style="background:${bg}">${b}</span><span>${l}<small>${up?sub+' · Upcoming — coming soon':sub}</small></span>${up?'<span class="soon">Upcoming</span>':'<span class="radio"></span>'}</button>`}).join('')}
       </div>
       <input type="hidden" name="method" id="pmVal" value="${PM}">
       <div class="pay-panel" id="payPanel" aria-live="polite"></div>
@@ -797,7 +801,7 @@ function checkoutPage(){
 }
 function syncPay(){
   const info=payInfo(PM),panel=$('#payPanel');if(!panel)return;
-  panel.innerHTML=info||'<span style="color:var(--warn)">Not set up yet — please choose another payment method.</span>';
+  panel.innerHTML=info||'<span style="color:var(--warn)">Upcoming — coming soon. Please choose bKash, Nagad or Binance Pay for now.</span>';
   panel.classList.toggle('card-note',PM==='card');
   const local=$('#localFields');
   if(local){local.hidden=PM==='card';local.style.display=PM==='card'?'none':'grid';local.setAttribute('aria-hidden',PM==='card');local.querySelectorAll('input').forEach(i=>i.disabled=PM==='card')}
@@ -919,7 +923,7 @@ document.addEventListener('click',async e=>{
     case 'qty':{const c=S.cart[Number(id)];if(c){c.qty=Math.max(1,Math.min(10,(c.qty||1)+Number(t.dataset.d)));save();paint();cartView();const tt=$('#drawerTotal');if(tt){tt.classList.add('tick');setTimeout(()=>tt.classList.remove('tick'),320)}}break}
     case 'drawerClose':case 'drawerBg':if(a==='drawerClose'||e.target===t)closeDrawer();break;
     case 'drawerShop':closeDrawer();location.hash='#home';setTimeout(()=>document.getElementById('shop').scrollIntoView({behavior:'smooth'}),80);break;
-    case 'pm':PM=id;syncPay();break;
+    case 'pm':if(isUpcoming(id)){toast('Upcoming — coming soon');break}PM=id;syncPay();break;
     case 'cart':cartView();break;
     case 'checkout':closeDrawer();close();location.hash='#checkout';break;
     case 'aff':affiliate();break;
@@ -961,7 +965,7 @@ document.addEventListener('submit',async e=>{
       const bad=(sel,msg)=>{const el=f.querySelector(sel);if(el){el.classList.add('err','shake');el.focus();setTimeout(()=>el.classList.remove('shake'),450)}toast(msg)};
       if(!name)return bad('[name=name]','Enter your name');
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return bad('[name=email]','A valid email is required — your download link and licence will be sent to it');
-      if(method!=='card'&&!payInfo(method))return toast('That payment method is not set up yet');
+      if(!payInfo(method))return toast('That payment method is upcoming — coming soon. Please choose bKash, Nagad or Binance Pay');
       if(method!=='card'&&(!fd.get('trx')||(['bkash','nagad'].includes(method)&&!fd.get('phone'))))return bad(!fd.get('trx')?'[name=trx]':'[name=phone]','Enter Transaction ID'+(['bkash','nagad'].includes(method)?' and phone number':''));
       const proofType={bkash:'txn_id',nagad:'txn_id',bank:'txn_id',payoneer:'txn_id',binance:'txn_id',usdt:'tx_hash',card:'gateway_redirect'}[method]||'txn_id';const ref=getRef();const tot=Math.round(totalDue());const o={id:'FRG-'+Date.now().toString(36).toUpperCase()+'-'+randToken().slice(0,6).toUpperCase(),at:new Date().toISOString(),method,name,email,phone:(fd.get('phone')||'').toString().trim(),trx:(fd.get('trx')||'').toString().trim(),total:tot,status:'pending',affiliate_code:ref,commission_amount:ref?Math.round(tot*0.35*100)/100:0,commission_status:ref?'pending':'none',licence_key:'FORGE-'+randToken().slice(0,16).toUpperCase(),payment_proof_type:proofType,transaction_id:(fd.get('trx')||'').toString().trim(),payment_status:'pending_verification',proof_ref:(fd.get('proof')||'').toString().trim(),items:items.map(c=>({id:c.id,t:c.p.title,lic:c.lic,q:c.qty||1,unit:Math.round(unitPrice(c)*100)/100}))};
       const okIns=await sbInsert('forge_orders',{id:o.id,email:o.email,name:o.name,phone:o.phone,items:o.items,total:o.total,subtotal:Math.round(listSubtotal()),discount_total:Math.round(listSubtotal())-o.total,total_bdt:Math.round(o.total*CFG.rate),method:o.method,txn:o.trx,coupon:S.coupon||'',status:'pending',affiliate_code:o.affiliate_code||null,commission_amount:o.commission_amount,commission_status:o.commission_status,licence_key:o.licence_key,delivery_status:'pending',payment_proof_type:o.payment_proof_type,transaction_id:o.transaction_id||null,payment_status:'pending_verification',proof_ref:o.proof_ref||null});if(!okIns){toast('Order could not be saved — this Transaction ID may already be used, or connection failed. Your cart is safe.');break}S.orders.push(o);S.cart=[];S.coupon='';save();paint();
