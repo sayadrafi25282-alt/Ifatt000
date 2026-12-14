@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KHATIAN — Land Records &amp; Plot Sales OS</title>
+<meta name="description" content="Dashboard-first land records and plot sales OS: 3D mouza map, plots, bookings, installments, deeds, namjari mutation tracker, khatian chain, khajna tax, survey tools and buyer app. 24 screens, dark and light.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#071c33;--bg2:#0b2a4a;--panel:#0e3257;--panel2:#123c66;--ink:#eef6ff;--mut:#9db8d2;--line:rgba(140,200,255,.22);--cy:#57c8ff;--or:#ff7a3c;--gr:#3ddc97;--am:#ffc857;--rd:#ff6b7a;--glass:rgba(16,52,88,.72);--shadow:0 24px 60px rgba(0,0,0,.45)}
+[data-theme=light]{--bg:#e9f1f8;--bg2:#dbe9f5;--panel:#ffffff;--panel2:#f2f8fd;--ink:#0b2a4a;--mut:#52708e;--line:rgba(11,42,74,.16);--cy:#0b7fc4;--or:#e85d1f;--gr:#0d9d6c;--am:#b97d05;--rd:#d63a4b;--glass:rgba(255,255,255,.8);--shadow:0 24px 50px rgba(11,42,74,.18)}
+body{font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.mono{font-family:"IBM Plex Mono",monospace}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+/* ===== sidebar : surveyor's field book ===== */
+aside{background:linear-gradient(180deg,var(--bg2),var(--bg));border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:11px;align-items:center;padding:2px 8px 16px;border-bottom:1px dashed var(--line)}
+.logo .mark{width:42px;height:42px;border:2px solid var(--or);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;flex:none;transform:rotate(-3deg)}
+.logo .mark i{background:var(--cy);opacity:.85}.logo .mark i:nth-child(2){background:var(--or)}.logo .mark i:nth-child(3){background:var(--gr)}.logo .mark i:nth-child(4){background:transparent}
+.logo b{font-size:19px;letter-spacing:.14em}.logo small{display:block;color:var(--mut);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.navlab{font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.22em;color:var(--mut);margin:16px 10px 6px;text-transform:uppercase}
+nav button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;border-left:3px solid transparent;padding:8px 10px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--mut);text-align:left}
+nav button:hover{color:var(--ink);background:var(--panel)}
+nav button.on{color:var(--ink);background:var(--panel);border-left-color:var(--or);font-weight:700}
+nav button .n{margin-left:auto;font-family:"IBM Plex Mono";font-size:10px;color:var(--cy)}
+.sidefoot{margin-top:18px;padding:12px;border:1px dashed var(--line);border-radius:10px;font-size:11.5px;color:var(--mut);line-height:1.55}
+.sidefoot b{color:var(--am)}
+main{padding:22px clamp(16px,3vw,36px) 90px;min-width:0}
+.topbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.topbar .crumb{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.topbar .sp{flex:1}
+.pillbtn{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.pillbtn:hover{border-color:var(--cy)}
+.screen{display:none;animation:rise .45s ease both}
+.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,4.4vw,54px);line-height:1.04;letter-spacing:-.02em;font-weight:800}
+h1 em{font-family:Fraunces,serif;font-style:italic;color:var(--or);font-weight:600}
+h2{font-size:22px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:14px;line-height:1.6;max-width:720px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:20px 0}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.kpi .lab{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.kpi .val{font-size:34px;font-weight:800;margin:6px 0 2px}
+.kpi .val span{color:var(--or)}
+.kpi p{font-size:12.5px;color:var(--mut)}
+/* ===== 3D mouza map centrepiece ===== */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;margin-top:8px}
+.mapwrap{perspective:1100px;padding:26px 6px 10px}
+.mouza{position:relative;transform-style:preserve-3d;transform:rotateX(46deg) rotateZ(-14deg);transition:transform .25s ease;border:2px solid var(--cy);border-radius:10px;background:linear-gradient(160deg,rgba(87,200,255,.14),rgba(255,122,60,.08));padding:14px;box-shadow:0 60px 80px rgba(0,0,0,.5)}
+.plots{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;transform-style:preserve-3d}
+.plot{aspect-ratio:1.25;border:1.5px solid var(--cy);border-radius:4px;display:flex;align-items:flex-end;padding:4px 6px;font-family:"IBM Plex Mono";font-size:10px;cursor:pointer;transition:.2s;background:rgba(87,200,255,.10)}
+.plot:hover{transform:translateZ(22px);border-color:var(--or)}
+.plot.sold{background:rgba(255,122,60,.32);border-color:var(--or)}
+.plot.booked{background:rgba(255,200,87,.30);border-color:var(--am)}
+.plot.free{background:rgba(61,220,151,.24);border-color:var(--gr)}
+.plot.disputed{background:repeating-linear-gradient(45deg,rgba(255,107,122,.35) 0 6px,transparent 6px 12px);border-color:var(--rd)}
+.road{grid-column:1/-1;height:16px;border-top:2px dashed var(--am);border-bottom:2px dashed var(--am);display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono";font-size:9px;letter-spacing:.3em;color:var(--am)}
+.compass{position:absolute;top:-34px;right:6px;width:52px;height:52px;border:1.5px solid var(--cy);border-radius:50%;display:grid;place-items:center;font-family:"IBM Plex Mono";font-size:11px;color:var(--cy);background:var(--glass);transform:translateZ(60px)}
+.floatcard{position:absolute;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:11px 14px;backdrop-filter:blur(12px);box-shadow:var(--shadow);font-size:12.5px;animation:float 5s ease-in-out infinite;z-index:3}
+.floatcard b{display:block;font-size:14px}
+.floatcard .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);margin-right:6px}
+.fc1{left:-8px;top:6%}.fc2{right:-4px;bottom:4%;animation-delay:1.6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:14px}
+.legend i{width:12px;height:12px;display:inline-block;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.scalebar{display:flex;align-items:center;gap:8px;font-family:"IBM Plex Mono";font-size:10px;color:var(--mut);margin-top:10px}
+.scalebar .bar{height:6px;flex:0 0 150px;background:repeating-linear-gradient(90deg,var(--ink) 0 25px,transparent 25px 50px);border:1px solid var(--mut)}
+/* tables & forms */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.toolbar input,.toolbar select,.field input,.field select,.field textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.toolbar input{flex:1;min-width:180px}
+.btn{background:var(--or);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:13.5px}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.cy{background:var(--cy);color:#04263f}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px dashed var(--line);vertical-align:top}
+tr:hover td{background:var(--panel2)}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line)}
+.tag.gr{color:var(--gr);border-color:var(--gr)}.tag.or{color:var(--or);border-color:var(--or)}.tag.am{color:var(--am);border-color:var(--am)}.tag.rd{color:var(--rd);border-color:var(--rd)}.tag.cy{color:var(--cy);border-color:var(--cy)}
+.cols2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.cols3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;color:var(--mut);font-weight:600}
+input[type=range]{accent-color:var(--or);width:100%}
+.big{font-size:30px;font-weight:800}
+.mut{color:var(--mut);font-size:13px;line-height:1.6}
+.bar-row{display:grid;grid-template-columns:120px 1fr 70px;gap:10px;align-items:center;font-size:12.5px;margin:9px 0}
+.bar-track{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--cy),var(--or));border-radius:99px;transition:width .6s ease}
+.steps{display:grid;gap:0;margin-top:8px}
+.step{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.step .no{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--cy);display:grid;place-items:center;font-family:"IBM Plex Mono";font-weight:600}
+.step.done .no{background:var(--gr);border-color:var(--gr);color:#04301f}
+.step.now .no{background:var(--am);border-color:var(--am);color:#3d2c00}
+.chain{display:flex;gap:0;flex-wrap:wrap;align-items:stretch;margin-top:14px}
+.chain .link{flex:1;min-width:130px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);position:relative}
+.chain .arr{align-self:center;padding:0 6px;color:var(--or);font-weight:800}
+.stamp{display:inline-block;border:2.5px solid var(--gr);color:var(--gr);border-radius:8px;padding:5px 12px;font-family:"IBM Plex Mono";font-weight:600;letter-spacing:.14em;transform:rotate(-4deg);text-transform:uppercase;font-size:12px}
+.stamp.am{border-color:var(--am);color:var(--am)}.stamp.rd{border-color:var(--rd);color:var(--rd)}
+.phone{width:300px;max-width:88vw;margin:auto;border:10px solid #10283f;border-radius:40px;overflow:hidden;background:var(--bg2);box-shadow:var(--shadow)}
+[data-theme=light] .phone{border-color:#0b2a4a}
+.phone .scr{padding:20px 16px 14px;min-height:520px;display:flex;flex-direction:column;gap:12px}
+.phone .tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+.phone .tabs b{color:var(--or)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--panel);border:1px solid var(--gr);color:var(--ink);padding:13px 20px;border-radius:12px;box-shadow:var(--shadow);transition:.35s;z-index:60;font-size:14px;max-width:92vw}
+.toast.show{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(3,16,30,.66);display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;width:460px;max-width:94vw;max-height:90vh;overflow:auto}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.chk input{margin-top:3px;accent-color:var(--or);width:17px;height:17px}
+/* ===== removable signature mascot : delete this block + the #mascot div to remove ===== */
+#mascot{position:fixed;right:16px;bottom:14px;z-index:40;display:flex;align-items:flex-end;gap:8px}
+#mascot .tip{background:var(--glass);border:1px solid var(--line);border-radius:12px 12px 2px 12px;padding:8px 11px;font-size:11.5px;max-width:190px;backdrop-filter:blur(8px)}
+#mascot .gem{width:44px;height:52px;flex:none;background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(87,200,255,.35) 45%,rgba(255,122,60,.4));clip-path:polygon(50% 0,100% 32%,78% 100%,22% 100%,0 32%);animation:float 4s ease-in-out infinite;position:relative}
+#mascot .gem::after{content:"◉ ◉";position:absolute;top:38%;left:0;right:0;text-align:center;font-size:9px;color:#0b2a4a;letter-spacing:2px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}nav{display:flex;flex-wrap:wrap}nav button{width:auto;border:1px solid var(--line);border-radius:999px;margin:3px}nav button .n{display:none}.navlab{display:none}.hero{grid-template-columns:1fr}table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo"><div class="mark"><i></i><i></i><i></i><i></i></div><div><b>KHATIAN</b><small>Land Records OS</small></div></div>
+  <div id="nav"></div>
+  <div class="sidefoot"><b>Survey note —</b> demo data only. Every dag, khatian &amp; deed number here is fictional; connect your own records before real use.</div>
+</aside>
+<main>
+  <div class="topbar"><span class="crumb" id="crumb">KHATIAN / Overview</span><span class="sp"></span>
+    <button class="pillbtn" id="curBtn" onclick="toggleCur()">৳ BDT</button>
+    <button class="pillbtn" id="themeBtn" onclick="toggleTheme()">☀ Light</button>
+    <button class="pillbtn" onclick="go('settings')">⚙ Settings</button>
+  </div>
+  <div id="screens"></div>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<!-- ===== removable signature mascot (Blouver S) — hide in Settings or delete this block ===== -->
+<div id="mascot"><div class="tip" id="mascotTip">Assalamu alaikum! Tap a plot on the mouza map to see its papers.</div><div class="gem" aria-hidden="true"></div></div>
+<!-- ===== /mascot ===== -->
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let cur=localStorage.getItem('khatian-cur')||'BDT';
+const money=n=>cur==='BDT'?'৳'+Math.round(n).toLocaleString('en-IN'):'$'+Math.round(n/120).toLocaleString('en-US');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
+function toggleTheme(){const h=document.documentElement,n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;localStorage.setItem('khatian-theme',n);$('#themeBtn').textContent=n==='dark'?'☀ Light':'☾ Dark'}
+function toggleCur(){cur=cur==='BDT'?'USD':'BDT';localStorage.setItem('khatian-cur',cur);$('#curBtn').textContent=cur==='BDT'?'৳ BDT':'$ USD';renderAll();toast('Currency: '+cur+(cur==='USD'?' (rate 120)':''))}
+if(localStorage.getItem('khatian-theme'))document.documentElement.dataset.theme=localStorage.getItem('khatian-theme');
+$('#themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀ Light':'☾ Dark';
+$('#curBtn').textContent=cur==='BDT'?'৳ BDT':'$ USD';
+if(localStorage.getItem('khatian-mascot')==='off')$('#mascot').style.display='none';
+</script>
+<script>
+/* ================= data (fictional demo) ================= */
+const PLOTS=[
+{id:'D-101',dag:'4211',khatian:'1187',mouza:'Purbachal North',size:5,unit:'katha',price:1850000,status:'Free',papers:'Verified',owner:'Rahim Uddin'},
+{id:'D-102',dag:'4212',khatian:'1187',mouza:'Purbachal North',size:5,unit:'katha',price:1850000,status:'Booked',papers:'Verified',owner:'Rahim Uddin'},
+{id:'D-103',dag:'4215',khatian:'1190',mouza:'Purbachal North',size:7.5,unit:'katha',price:1720000,status:'Sold',papers:'Verified',owner:'Selina Akter'},
+{id:'D-214',dag:'5088',khatian:'2044',mouza:'Purbachal North',size:10,unit:'katha',price:1950000,status:'Free',papers:'Verified',owner:'Karim Sheikh'},
+{id:'D-215',dag:'5089',khatian:'2044',mouza:'Purbachal North',size:10,unit:'katha',price:1950000,status:'Disputed',papers:'Court case',owner:'Karim Sheikh'},
+{id:'M-07',dag:'1180',khatian:'642',mouza:'Mawa Riverside',size:33,unit:'decimal',price:420000,status:'Free',papers:'Verified',owner:'Nasrin Begum'},
+{id:'M-08',dag:'1181',khatian:'642',mouza:'Mawa Riverside',size:33,unit:'decimal',price:420000,status:'Booked',papers:'Mutation pending',owner:'Nasrin Begum'},
+{id:'S-31',dag:'902',khatian:'377',mouza:'Savar Green',size:3,unit:'katha',price:1150000,status:'Free',papers:'Verified',owner:'Tanvir Hasan'},
+{id:'S-32',dag:'903',khatian:'377',mouza:'Savar Green',size:3,unit:'katha',price:1150000,status:'Sold',papers:'Verified',owner:'Tanvir Hasan'},
+{id:'K-19',dag:'2210',khatian:'815',mouza:'Keraniganj South',size:66,unit:'decimal',price:380000,status:'Free',papers:'Check deed chain',owner:'Abul Kalam'}];
+const BUYERS=[['Farhana Islam','Probable','Purbachal 5 katha','৳95 lakh','Site visit done'],['Engr. Mahmudul Haque','Hot','Mawa 33 decimal','৳1.4 crore','Baina draft sent'],['Sharmin Sultana','New','Savar 3 katha','৳38 lakh','Called twice'],['Jamal Uddin (probashi, UK)','Hot','Purbachal 10 katha','৳2 crore','Video tour booked'],['Ruma Parvin','Cold','Keraniganj land','৳25 lakh','No reply 12 days']];
+const BOOKINGS=[['BK-1042','D-102','Farhana Islam',500000,9250000,'Baina signed','12 Jan 2027'],['BK-1043','M-08','Mahmudul Haque',1000000,13860000,'Installment 3/12','05 Jan 2027'],['BK-1038','D-103','Selina Akter (buyer: Arif Chowdhury)',2000000,12900000,'Deed registered','—']];
+const MUT=[['NM-2214','Arif Chowdhury','D-103','Hearing at AC Land','70 paid','28-day target'],['NM-2219','Farhana Islam','D-102','Field inquiry','70 paid','Report due 3 days'],['NM-2201','Ruma Parvin','S-32','Approved — pay ৳1,100','1,100 due','DCR ready after payment'],['NM-2190','Tanvir Hasan','S-31','Completed','1,170 paid','QR khatian issued']];
+const tag=s=>({Free:'gr',Booked:'am',Sold:'or',Disputed:'rd',Verified:'gr','Court case':'rd','Mutation pending':'am','Check deed chain':'am',Hot:'rd',Probable:'am',New:'cy',Cold:'or'}[s]||'cy');
+const T=(heads,rows)=>`<div class="card" style="overflow-x:auto"><table><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr>${rows}</table></div>`;
+const plotRows=list=>list.map(p=>`<tr><td><b>${p.id}</b><br><span class="mut mono">Dag ${p.dag} · Kh ${p.khatian}</span></td><td>${p.mouza}</td><td>${p.size} ${p.unit}</td><td>${money(p.price)}<br><span class="mut">per ${p.unit}</span></td><td><span class="tag ${tag(p.status)}">${p.status}</span></td><td><span class="tag ${tag(p.papers)}">${p.papers}</span></td><td>${p.owner}</td><td><button class="btn ghost" onclick="plotDetail('${p.id}')">Papers</button></td></tr>`).join('');
+function plotDetail(id){const p=PLOTS.find(x=>x.id===id);openModal(`<h2>Plot ${p.id} — ${p.mouza}</h2><p class="mut" style="margin:8px 0">Dag ${p.dag} · Khatian ${p.khatian} · ${p.size} ${p.unit} · Owner ${p.owner}</p>
+<p style="margin:10px 0"><span class="stamp ${p.papers==='Verified'?'':p.papers==='Court case'?'rd':'am'}">${p.papers}</span></p>
+<div class="steps">${['CS khatian traced','SA → RS → BS chain matched','Latest mutation khatian in owner name','Khajna (land tax) up to date','No court case / injunction found'].map((s,i)=>`<div class="step ${p.papers==='Verified'||i<3?'done':'now'}"><div class="no">${p.papers==='Verified'||i<3?'✓':'!'}</div><div><b>${s}</b><p class="mut">${i===4&&p.papers!=='Verified'?'Needs lawyer verification before any baina.':'Checked against record room copy (demo).'}</p></div></div>`).join('')}</div>
+<div style="display:flex;gap:10px;margin-top:16px"><button class="btn" onclick="closeModal();go('bookings')">Start booking</button><button class="btn ghost" onclick="closeModal()">Close</button></div>`)}
+function openModal(h){$('#modalBox').innerHTML=h;$('#modal').classList.add('open')}
+function closeModal(){$('#modal').classList.remove('open')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function csv(name,rows){const b=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();toast('CSV exported: '+name)}
+/* ================= screens (24) ================= */
+const mouzaGrid=()=>{const st=['free','booked','sold','free','free','booked','sold','free','disputed','free','booked','free','free','sold','free','booked','free','free','sold','free','booked','free','disputed','free'];let h='';st.forEach((s,i)=>{if(i===12)h+='<div class="road">— 60 FT ROAD —</div>';h+=`<div class="plot ${s}" onclick="plotDetail('${PLOTS[i%PLOTS.length].id}')" title="${s}">${100+i}</div>`});return h};
+const SCREENS=[
+['overview','Overview','Field Book',()=>`
+ <div class="hero"><div>
+  <p class="crumb mono" style="color:var(--or)">PLOT SALES · LAND RECORDS · NAMJARI</p>
+  <h1>Every plot.<br>Every paper.<br><em>One clear record.</em></h1>
+  <p class="sub" style="margin-top:14px">KHATIAN keeps the mouza map, dag &amp; khatian chain, baina bookings, installments, deed costs and namjari mutation in one surveyor-blue workspace — so no buyer ever hears “papers are almost ready”.</p>
+  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn" onclick="go('map')">Open mouza map</button><button class="btn ghost" onclick="go('mutation')">Track namjari</button></div>
+  <div class="legend"><span><i style="background:var(--gr)"></i>Free</span><span><i style="background:var(--am)"></i>Booked</span><span><i style="background:var(--or)"></i>Sold</span><span><i style="background:var(--rd)"></i>Disputed</span></div>
+  <div class="scalebar"><span>0</span><div class="bar"></div><span>100 ft</span><span>· Mouza: Purbachal North · Sheet 4</span></div>
+ </div>
+ <div class="mapwrap" id="mapWrap"><div class="floatcard fc1"><span class="dot"></span><b>Plot D-214 · Verified</b>Purbachal North · 10 katha</div>
+  <div class="mouza" id="mouza3d"><div class="compass">N ↑</div><div class="plots">${mouzaGrid()}</div></div>
+  <div class="floatcard fc2"><b>Namjari · 28-day target</b>12 hearings due this week</div></div></div>
+ <div class="grid kpis">
+  <div class="card kpi"><div class="lab">Plots tracked</div><div class="val">486</div><p>Across 9 mouzas, 4 projects</p></div>
+  <div class="card kpi"><div class="lab">Papers verified</div><div class="val">92<span>%</span></div><p>Deed chain + khajna checked</p></div>
+  <div class="card kpi"><div class="lab">Mutations in progress</div><div class="val">38</div><p>12 hearings due this week</p></div>
+  <div class="card kpi"><div class="lab">Collected this month</div><div class="val">${money(4820000)}</div><p>Installments + baina money</p></div>
+ </div>
+ <div class="grid cols2">
+  <div class="card"><h2>Today at the land office</h2><div class="steps">
+   ${[['10:30','AC Land hearing — NM-2214 (Arif Chowdhury)','Bring deed + latest khatian'],['12:00','Field inquiry report due — NM-2219','Union land assistant visit'],['15:00','Baina signing — Plot D-102','Farhana Islam, office room 2'],['17:30','Video tour — Jamal Uddin (UK)','Plot D-214, 10 katha']].map(x=>`<div class="step now"><div class="no mono" style="font-size:10px">${x[0]}</div><div><b>${x[1]}</b><p class="mut">${x[2]}</p></div></div>`).join('')}
+  </div></div>
+  <div class="card"><h2>Sales by mouza</h2><p class="mut">Booked + sold value, this quarter</p>
+   ${[['Purbachal North',86],['Mawa Riverside',64],['Savar Green',47],['Keraniganj South',31]].map(x=>`<div class="bar-row"><span>${x[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${x[1]}%"></div></div><b>${x[1]}%</b></div>`).join('')}
+   <p class="mut" style="margin-top:12px">Disputed plots are never shown to buyers — D-215 is locked until the case clears.</p></div>
+ </div>`],
+['map','Mouza Map','Field Book',()=>`
+ <h2>Mouza map — Purbachal North, Sheet 4</h2><p class="sub">The same 3D cadastral sheet as the cover. Move your pointer to tilt; tap any plot for its paper status. Colour is the truth: green free, amber booked, orange sold, hatched red disputed.</p>
+ <div class="toolbar"><select onchange="toast('Mouza sheet loaded: '+this.value)"><option>Purbachal North · Sheet 4</option><option>Mawa Riverside · Sheet 1</option><option>Savar Green · Sheet 2</option><option>Keraniganj South · Sheet 7</option></select>
+ <button class="btn ghost" onclick="toast('Boundary pillars: 24/24 found in last survey')">Boundary pillars</button>
+ <button class="btn ghost" onclick="csv('mouza-sheet.csv',[['plot','dag','status'],...PLOTS.map(p=>[p.id,p.dag,p.status])])">Export sheet CSV</button></div>
+ <div class="mapwrap" style="max-width:760px;margin:auto"><div class="mouza" id="mouza3d"><div class="compass">N ↑</div><div class="plots">${mouzaGrid()}</div></div></div>
+ <div class="legend" style="justify-content:center"><span><i style="background:var(--gr)"></i>Free</span><span><i style="background:var(--am)"></i>Booked</span><span><i style="background:var(--or)"></i>Sold</span><span><i style="background:var(--rd)"></i>Disputed — locked</span></div>`],
+['plots','Plots','Field Book',()=>`
+ <h2>Plots</h2><p class="sub">Every plot with dag, khatian, size, rate and paper status. Duplicate dag in the same mouza is refused — one dag, one record.</p>
+ <div class="toolbar"><input id="pq" placeholder="Search plot, dag, owner, mouza…" oninput="filterPlots()">
+ <select id="pst" onchange="filterPlots()"><option value="">All status</option><option>Free</option><option>Booked</option><option>Sold</option><option>Disputed</option></select>
+ <button class="btn" onclick="addPlot()">+ Add plot</button>
+ <button class="btn ghost" onclick="csv('plots.csv',[['plot','dag','khatian','mouza','size','unit','rate','status'],...PLOTS.map(p=>[p.id,p.dag,p.khatian,p.mouza,p.size,p.unit,p.price,p.status])])">Export CSV</button></div>
+ <div id="plotTable">${T(['Plot','Mouza','Size','Rate','Status','Papers','Owner',''],plotRows(PLOTS))}</div>`],
+['owners','Owners','People',()=>`
+ <h2>Land owners</h2><p class="sub">Who actually owns what — checked against the latest mutation khatian, not just the deed.</p>
+ <div class="toolbar"><input placeholder="Search owner…" oninput="toast('Searching owners: '+this.value)"><button class="btn" onclick="toast('Owner added after khatian name match (demo)')">+ Add owner</button></div>
+ ${T(['Owner','Plots','Total land','Khatian in own name','Khajna','Phone verified'],[
+ ['Rahim Uddin','D-101, D-102','10 katha','<span class="tag gr">Yes</span>','<span class="tag gr">Up to date</span>','Yes'],
+ ['Karim Sheikh','D-214, D-215','20 katha','<span class="tag gr">Yes</span>','<span class="tag am">1 year due</span>','Yes'],
+ ['Nasrin Begum','M-07, M-08','66 decimal','<span class="tag am">Mutation pending</span>','<span class="tag gr">Up to date</span>','Yes'],
+ ['Abul Kalam','K-19','66 decimal','<span class="tag am">Deed chain check</span>','<span class="tag rd">3 years due</span>','No']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''))}`],
+['buyers','Buyers & Leads','People',()=>`
+ <h2>Buyers &amp; leads</h2><p class="sub">Probashi buyers get video tours and paper scans before any money moves. No pressure, full papers first.</p>
+ <div class="toolbar"><input placeholder="Search buyer…" oninput="toast('Searching buyers: '+this.value)"><button class="btn" onclick="toast('Lead added — first call scheduled (demo)')">+ Add lead</button></div>
+ ${T(['Buyer','Heat','Looking for','Budget','Last step'],BUYERS.map(b=>`<tr><td><b>${b[0]}</b></td><td><span class="tag ${tag(b[1])}">${b[1]}</span></td><td>${b[2]}</td><td>${b[3]}</td><td>${b[4]}</td></tr>`).join(''))}`],
+['bookings','Bookings (Baina)','Sales',()=>`
+ <h2>Bookings — baina</h2><p class="sub">Baina money, total price and deed deadline in one ledger. A plot under baina disappears from the free list everywhere.</p>
+ <div class="toolbar"><button class="btn" onclick="newBooking()">+ New baina</button><button class="btn ghost" onclick="csv('bookings.csv',[['id','plot','buyer','baina','total','stage'],...${JSON.stringify(BOOKINGS)}.map(b=>b.slice(0,6))])">Export CSV</button></div>
+ ${T(['Booking','Plot','Buyer','Baina paid','Total price','Stage','Deed deadline'],BOOKINGS.map(b=>`<tr><td class="mono">${b[0]}</td><td><b>${b[1]}</b></td><td>${b[2]}</td><td>${money(b[3])}</td><td>${money(b[4])}</td><td><span class="tag cy">${b[5]}</span></td><td>${b[6]}</td></tr>`).join(''))}
+ <p class="mut" style="margin-top:12px">Rule built in: baina below 5% of total price needs manager approval — small baina, big disputes.</p>`],
+['installments','Installments','Sales',()=>`
+ <h2>Installment ledger</h2><p class="sub">Monthly kisti with due dates, late flags and one-tap receipt. Buyer sees the same numbers in the phone app.</p>
+ <div class="grid cols3" style="margin:16px 0">
+  <div class="card kpi"><div class="lab">Due this month</div><div class="val">${money(1245000)}</div><p>17 buyers</p></div>
+  <div class="card kpi"><div class="lab">Collected</div><div class="val">${money(980000)}</div><p>79% on time</p></div>
+  <div class="card kpi"><div class="lab">Overdue 30+ days</div><div class="val">3</div><p>Reminder sent in Bangla</p></div></div>
+ ${T(['Buyer','Plot','Kisti','Paid','Due date','Action'],[
+ ['Farhana Islam','D-102',money(420000),'3 / 18','05 Jan','Collect'],
+ ['Mahmudul Haque','M-08',money(865000),'3 / 12','05 Jan','Collect'],
+ ['Sharmin Sultana','S-31',money(180000),'7 / 18','28 Dec · overdue','Remind']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><button class="btn ghost" onclick="toast('${r[5]==='Collect'?'Receipt issued — SMS + app updated (demo)':'Bangla reminder sent (demo)'}')">${r[5]}</button></td></tr>`).join(''))}`],
+['deeds','Deeds & Registration','Papers',()=>`
+ <h2>Deed &amp; registration cost</h2><p class="sub">Estimate the full registration cost before the sub-registry visit — stamp, registration fee, gain tax and local charges shown separately. Rates are editable demo values; confirm current government rates before quoting a buyer.</p>
+ <div class="grid cols2" style="margin-top:16px"><div class="card">
+  <div class="field"><label>Deed value (৳)</label><input id="deedVal" type="number" value="9250000" oninput="deedCalc()"></div>
+  <div class="field"><label>Area type</label><select id="deedArea" onchange="deedCalc()"><option value="1">City corporation</option><option value="0.8">Pourashava</option><option value="0.6">Union / rural</option></select></div>
+  <div id="deedOut"></div></div>
+ <div class="card"><h2>Before registration day</h2><div id="deedChk">
+  ${['Latest khatian in seller name (Land Crimes Act 2023)','Khajna receipt up to date','Seller NID + photo + TIN copy','Buyer NID + photo','Deed draft read aloud to both sides','Witnesses confirmed'].map(s=>`<label class="chk"><input type="checkbox" onchange="toast(this.checked?'Checked: ${s}':'Unchecked')"><span>${s}</span></label>`).join('')}
+ </div></div></div>`],
+['mutation','Mutation (Namjari)','Papers',()=>`
+ <h2>Mutation — namjari tracker</h2><p class="sub">E-mutation in plain steps: apply &amp; pay ৳70, field inquiry, AC Land hearing, pay ৳1,100, download QR khatian + DCR. Total government fee ৳1,170, target 28 working days.</p>
+ <div class="toolbar"><button class="btn" onclick="toast('New namjari file opened — document checklist sent (demo)')">+ New Application</button><button class="btn ghost" onclick="csv('namjari.csv',[['file','applicant','plot','stage','fee'],...MUT.map(m=>m.slice(0,5))])">Export CSV</button></div>
+ ${T(['File','Applicant','Plot','Stage','Fee','Note'],MUT.map(m=>`<tr><td class="mono">${m[0]}</td><td><b>${m[1]}</b></td><td>${m[2]}</td><td><span class="tag ${m[3].startsWith('Completed')?'gr':m[3].startsWith('Approved')?'am':'cy'}">${m[3]}</span></td><td>${m[4]}</td><td>${m[5]}</td></tr>`).join(''))}
+ <div class="card" style="margin-top:16px"><h2>How e-namjari runs</h2><div class="steps">
+  ${[['Apply online','Upload deed, khatian, khajna receipt, NID. Pay ৳70 (court fee 20 + notice 50).'],['Field inquiry','Union land assistant checks the plot and records on the ground.'],['Hearing','AC Land hears applicant and any objector, then orders with reasons.'],['Pay & download','Pay ৳1,100 (record correction 1,000 + DCR 100). QR khatian is valid without office signature.']].map((s,i)=>`<div class="step ${i<2?'done':i===2?'now':''}"><div class="no">${i+1}</div><div><b>${s[0]}</b><p class="mut">${s[1]}</p></div></div>`).join('')}
+ </div></div>`],
+['khatian','Khatian Records','Papers',()=>`
+ <h2>Khatian chain — CS to BS</h2><p class="sub">A clean plot traces one unbroken line from the oldest survey to today’s mutation khatian. Any break stops the sale.</p>
+ <div class="toolbar"><input placeholder="Dag or khatian number…" value="Dag 4211" oninput="toast('Tracing chain for: '+this.value)"><button class="btn" onclick="toast('Certified copy requested from record room (demo)')">Order certified copy</button></div>
+ <div class="chain">
+  ${[['CS','1917 survey','Khatian 412'],['SA','1956 survey','Khatian 689'],['RS','Revisional','Khatian 905'],['BS / City','Latest survey','Khatian 1187'],['Mutation','After last sale','Khatian 1187/1']].map((x,i,a)=>`<div class="link"><div class="lab mono" style="color:var(--or);font-size:11px;letter-spacing:.16em">${x[0]}</div><b>${x[2]}</b><p class="mut">${x[1]}</p><span class="stamp" style="margin-top:10px">Matched</span></div>${i<a.length-1?'<div class="arr">→</div>':''}`).join('')}
+ </div>
+ <div class="card" style="margin-top:16px"><p class="mut">Dag 4211 · Mouza Purbachal North · 5 katha · Owner chain: Abdul Kader → Rahim Uddin (deed 2019) → mutation completed 2020. <b style="color:var(--gr)">Chain clean — safe to book.</b></p></div>`],
+['tax','Land Tax (Khajna)','Papers',()=>`
+ <h2>Land development tax — khajna</h2><p class="sub">Holding-wise khajna status. No updated khajna receipt, no registration — the system flags it months early.</p>
+ ${T(['Holding','Owner','Plot','Yearly khajna','Status','Action'],[
+ ['H-5521','Rahim Uddin','D-101 / D-102',money(8400),'<span class="tag gr">Paid 2026</span>','Receipt'],
+ ['H-6108','Karim Sheikh','D-214 / D-215',money(16800),'<span class="tag am">2026 due</span>','Pay online'],
+ ['H-3310','Abul Kalam','K-19',money(5200),'<span class="tag rd">3 years due</span>','Pay online']].map(r=>`<tr>${r.map((c,i)=>i<5?`<td>${c}</td>`:`<td><button class="btn ghost" onclick="toast('${c} — holding updated (demo)')">${c}</button></td>`).join('')}</tr>`).join(''))}`],
+['survey','Survey & Measurement','Field',()=>`
+ <h2>Survey &amp; measurement</h2><p class="sub">Katha, decimal, bigha, acre — convert instantly, then book the amin (surveyor) with boundary pillars.</p>
+ <div class="grid cols2" style="margin-top:16px"><div class="card">
+  <div class="field"><label>Amount</label><input id="svAmt" type="number" value="10" oninput="surveyCalc()"></div>
+  <div class="field"><label>From</label><select id="svFrom" onchange="surveyCalc()"><option value="katha">Katha</option><option value="decimal">Decimal (shotangsho)</option><option value="bigha">Bigha</option><option value="acre">Acre</option></select></div>
+  <div id="svOut"></div></div>
+ <div class="card"><h2>Book a survey</h2>
+  <div class="field"><label>Plot</label><select><option>D-214 · Purbachal North</option><option>M-07 · Mawa Riverside</option><option>K-19 · Keraniganj South</option></select></div>
+  <div class="field"><label>Work</label><select><option>Boundary pillars + map</option><option>Full measurement (amin)</option><option>Possession handover</option></select></div>
+  <button class="btn" onclick="toast('Survey booked — amin assigned, buyer invited (demo)')">Book survey</button>
+  <p class="mut" style="margin-top:12px">1 katha = 720 sq ft · 1 decimal = 435.6 sq ft · 1 bigha = 20 katha = 33 decimal (standard BD measures).</p></div></div>`],
+['documents','Documents Vault','Papers',()=>`
+ <h2>Documents vault</h2><p class="sub">Scans of every deed, khatian, DCR and khajna receipt — buyer sees only their own plot’s papers.</p>
+ <div class="toolbar"><input placeholder="Search documents…" oninput="toast('Searching vault: '+this.value)"><button class="btn" onclick="toast('Upload started — OCR will tag dag & khatian (demo)')">+ Upload scan</button></div>
+ ${T(['Document','Plot','Type','Pages','Verified'],[
+ ['Deed 4821/2019','D-101','Registered deed','14','<span class="tag gr">Yes</span>'],
+ ['Mutation khatian 1187/1','D-101','Khatian + DCR (QR)','2','<span class="tag gr">Yes</span>'],
+ ['Baina deed BK-1042','D-102','Baina','6','<span class="tag gr">Yes</span>'],
+ ['Court notice CS-77','D-215','Case paper','3','<span class="tag rd">Dispute</span>']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''))}`],
+['disputes','Disputes & Cases','Papers',()=>`
+ <h2>Disputes &amp; cases</h2><p class="sub">Disputed land is locked from sale automatically. Honest first — that is how trust is built.</p>
+ ${T(['Case','Plot','Type','Stage','Next date'],[
+ ['CS-77/2025','D-215','Boundary / possession','Injunction hearing','18 Jan 2027'],
+ ['MC-12/2026','K-19','Deed chain objection','Lawyer opinion pending','—']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''))}
+ <div class="card" style="margin-top:16px"><span class="stamp rd">Sale locked</span><p class="mut" style="margin-top:10px">D-215 cannot be booked, advertised or shown on the buyer app until CS-77 clears. The lock lifts only with a court order scan in the vault.</p></div>`],
+['valuation','Valuation','Sales',()=>`
+ <h2>Plot valuation</h2><p class="sub">Rate per katha by zone, road width and paper strength. Slide to see what clean papers are worth.</p>
+ <div class="card" style="margin-top:16px">
+  <div class="field"><label>Zone</label><select id="vZone" onchange="valCalc()"><option value="1850000">Purbachal North</option><option value="1150000">Savar Green</option><option value="2540000">Uttara extension</option><option value="760000">Keraniganj South</option></select></div>
+  <div class="field"><label>Plot size — <b id="vSizeLab">5 katha</b></label><input id="vSize" type="range" min="3" max="20" value="5" oninput="valCalc()"></div>
+  <div class="field"><label>Road width — <b id="vRoadLab">30 ft</b></label><input id="vRoad" type="range" min="12" max="80" step="2" value="30" oninput="valCalc()"></div>
+  <label class="chk"><input type="checkbox" id="vClean" checked onchange="valCalc()"><span>Papers fully verified (chain + mutation + khajna) — adds 8%</span></label>
+  <div id="vOut" style="margin-top:14px"></div></div>`],
+['brokers','Brokers & Commission','People',()=>`
+ <h2>Brokers &amp; commission</h2><p class="sub">Who brought which buyer, commission agreed before baina — no surprise claims after deed.</p>
+ ${T(['Broker','Deals closed','Commission rate','Earned this quarter','Status'],[
+ ['Shahidul Islam','6','2% of deed value',money(412000),'<span class="tag gr">Trusted</span>'],
+ ['Milon Chandra','3','1.5% of deed value',money(168000),'<span class="tag cy">Active</span>'],
+ ['— walk-in / Facebook','9','0',money(0),'<span class="tag am">Direct</span>']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''))}`],
+['visits','Site Visits','Field',()=>`
+ <h2>Site visits</h2><p class="sub">Field team, car and buyer — scheduled with plot papers printed for the visit.</p>
+ <div class="toolbar"><button class="btn" onclick="toast('Visit scheduled — location pin sent to buyer (demo)')">+ Schedule visit</button></div>
+ ${T(['When','Buyer','Plot','Guide','Papers pack'],[
+ ['Today 17:30','Jamal Uddin (video, UK)','D-214','Rasel','Scan pack sent'],
+ ['Tomorrow 10:00','Farhana Islam','D-102','Rasel','Printed'],
+ ['Tomorrow 15:00','Sharmin Sultana','S-31','Nayeem','Printed']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''))}`],
+['projects','Projects','Field Book',()=>`
+ <h2>Housing projects</h2><p class="sub">Each project rolls up its mouzas, approval status and sell-through.</p>
+ <div class="grid cols2" style="margin-top:16px">
+ ${[['Purbachal North City','RAJUK area','486 plots · 61% sold',61],['Mawa Riverside Plots','Padma bridge corridor','210 plots · 44% sold',44],['Savar Green Enclave','Savar','148 plots · 72% sold',72],['Keraniganj South Land','Keraniganj','96 plots · 28% sold',28]].map(p=>`<div class="card"><h2>${p[0]}</h2><p class="mut">${p[1]} · ${p[2]}</p><div class="bar-row"><span>Sell-through</span><div class="bar-track"><div class="bar-fill" style="width:${p[3]}%"></div></div><b>${p[3]}%</b></div><button class="btn ghost" onclick="go('map')">Open mouza map</button></div>`).join('')}
+ </div>`],
+['reports','Reports','Office',()=>`
+ <h2>Reports</h2><p class="sub">Month-end truth: sales, collection, mutation speed, paper risk.</p>
+ <div class="grid cols3" style="margin:16px 0">
+  <div class="card kpi"><div class="lab">Deeds registered (Q)</div><div class="val">23</div><p>Average 19 days baina → deed</p></div>
+  <div class="card kpi"><div class="lab">Namjari average</div><div class="val">24<span>d</span></div><p>Target 28 working days</p></div>
+  <div class="card kpi"><div class="lab">Paper-risk plots</div><div class="val">11</div><p>Locked from sale</p></div></div>
+ <div class="card"><h2>Collection by month</h2>${[['Sep',58],['Oct',71],['Nov',83],['Dec',92]].map(x=>`<div class="bar-row"><span>${x[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${x[1]}%"></div></div><b>${x[1]}%</b></div>`).join('')}
+ <button class="btn" style="margin-top:12px" onclick="csv('report.csv',[['metric','value'],['deeds_q',23],['namjari_avg_days',24],['paper_risk',11]])">Export report CSV</button></div>`],
+['messages','Messages','Office',()=>`
+ <h2>Buyer messages</h2><p class="sub">Bangla templates buyers actually read — kisti reminder, hearing date, deed day.</p>
+ <div class="grid cols2" style="margin-top:16px">
+ ${[['Kisti reminder','আসসালামু আলাইকুম, আপনার প্লট D-102 এর এই মাসের কিস্তি ৫ জানুয়ারির মধ্যে পরিশোধের অনুরোধ রইলো। ধন্যবাদ — KHATIAN'],['Hearing date','আপনার নামজারি শুনানি আগামীকাল সকাল ১০:৩০টায় AC Land অফিসে। দলিল ও খতিয়ানের কপি সঙ্গে আনবেন।'],['Deed day','আলহামদুলিল্লাহ, আগামীকাল আপনার দলিল রেজিস্ট্রি। সকাল ৯টায় সাব-রেজিস্ট্রি অফিসে NID ও ছবি নিয়ে আসবেন।'],['Papers ready','আপনার প্লটের সব কাগজ যাচাই সম্পন্ন — CS থেকে মিউটেশন খতিয়ান পর্যন্ত চেইন পরিষ্কার। অফিসে এসে দেখতে পারবেন।']].map(m=>`<div class="card"><h2>${m[0]}</h2><p class="mut" style="margin:8px 0">${m[1]}</p><button class="btn ghost" onclick="toast('Template sent to selected buyers (demo)')">Send</button></div>`).join('')}
+ </div>`],
+['app','Buyer Phone App','Office',()=>`
+ <h2>Buyer phone app</h2><p class="sub" style="margin-bottom:18px">The buyer’s own plot, kisti and namjari status — no office visit needed to know where things stand.</p>
+ <div class="phone"><div class="scr">
+  <p class="mut">Assalamu alaikum,</p><h2 style="font-size:24px">Farhana Islam</h2>
+  <div class="card" style="padding:14px"><div class="lab mono" style="font-size:10px;color:var(--mut);letter-spacing:.16em">MY PLOT</div><div class="big" style="font-size:24px">D-102 · 5 katha</div><p class="mut">Purbachal North · Dag 4212 · Khatian 1187</p><span class="stamp" style="margin-top:10px">Papers verified</span></div>
+  <div class="card" style="padding:14px"><b>Next kisti</b><div class="big" style="font-size:22px">${money(420000)}</div><p class="mut">Due 05 Jan · 3 of 18 paid</p><button class="btn" style="margin-top:10px;width:100%" onclick="toast('Payment link opened (demo — no real payment)')">Pay kisti</button></div>
+  <div class="card" style="padding:14px"><b>Namjari status</b><p class="mut">Field inquiry done · Hearing next · 28-day target</p><div class="bar-track" style="margin-top:8px"><div class="bar-fill" style="width:55%"></div></div></div>
+  <div class="tabs"><span><b>⌂</b><br>Home</span><span>▦<br>My Plot</span><span>৳<br>Kisti</span><span>✉<br>Help</span></div>
+ </div></div>`],
+['approvals','Approvals','Papers',()=>`
+ <h2>Authority approvals</h2><p class="sub">Layout approval, land-use clearance and utility NOC — tracked per project so sales never outrun permission.</p>
+ ${T(['Project','Approval','Authority','Status','Expiry'],[
+ ['Purbachal North City','Layout approval','RAJUK','<span class="tag gr">Approved</span>','2028'],
+ ['Mawa Riverside Plots','Land-use clearance','District admin','<span class="tag am">In review</span>','—'],
+ ['Savar Green Enclave','Utility NOC','DPDC / WASA','<span class="tag gr">Approved</span>','2027']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''))}
+ <p class="mut" style="margin-top:12px">Demo statuses — always verify approval letters in the documents vault before advertising a project.</p>`],
+['audit','Audit Log','Office',()=>`
+ <h2>Audit log</h2><p class="sub">Every status change, price edit and paper unlock — who, when, why.</p>
+ ${T(['When','Who','Change','Reason'],[
+ ['Today 09:12','Rasel (field)','D-215 locked from sale','Court notice CS-77 received'],
+ ['Yesterday 16:40','Manager','D-214 rate ৳19.0 → ৳19.5 lakh/katha','Road widening confirmed'],
+ ['Yesterday 11:05','Accounts','BK-1042 baina received','Bank transfer verified']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''))}`],
+['settings','Settings','Office',()=>`
+ <h2>Settings</h2><p class="sub">Theme, currency and the signature mascot — saved on this device.</p>
+ <div class="card" style="margin-top:16px;max-width:560px">
+  <label class="chk"><input type="checkbox" id="setTheme" onchange="toggleTheme()"><span><b>Light blueprint theme</b><br><span class="mut">Paper-white survey sheet instead of night blueprint.</span></span></label>
+  <label class="chk"><input type="checkbox" id="setCur" onchange="toggleCur()"><span><b>Show USD</b><br><span class="mut">Demo rate 120 BDT = 1 USD, for probashi buyers.</span></span></label>
+  <label class="chk"><input type="checkbox" id="setMascot" onchange="setMascot(this.checked)"><span><b>Signature mascot</b><br><span class="mut">Crystal mark bottom-right. Buyers can hide it here, or delete its marked code block — the design works without it.</span></span></label>
+  <p class="mut" style="margin-top:14px">KHATIAN is an original fictional brand with demo data. Agency licence includes full source code.</p>
+ </div>`]
+];
+/* ================= logic ================= */
+let current='overview';
+function renderNav(){let h='',last='';SCREENS.forEach((s,i)=>{if(s[2]!==last){h+=`<div class="navlab">${s[2]}</div>`;last=s[2]}h+=`<button data-nav="${s[0]}" onclick="go('${s[0]}')">${s[1]}<span class="n">${String(i+1).padStart(2,'0')}</span></button>`});$('#nav').innerHTML='<nav>'+h+'</nav>'}
+function renderAll(){$('#screens').innerHTML=SCREENS.map(s=>`<section class="screen ${s[0]===current?'on':''}" id="scr-${s[0]}">${s[3]()}</section>`).join('');
+ $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===current));
+ const s=SCREENS.find(x=>x[0]===current);$('#crumb').textContent='KHATIAN / '+s[1];
+ const st=$('#setTheme');if(st)st.checked=document.documentElement.dataset.theme==='light';
+ const sc=$('#setCur');if(sc)sc.checked=cur==='USD';
+ const sm=$('#setMascot');if(sm)sm.checked=localStorage.getItem('khatian-mascot')!=='off';
+ deedCalc();surveyCalc();valCalc();bindTilt()}
+function go(id){current=id;renderAll();window.scrollTo({top:0,behavior:'smooth'});
+ const tips={map:'Tap any plot — colour tells the truth.',mutation:'Namjari: ৳70 first, ৳1,100 after approval.',plots:'Duplicate dag is refused automatically.',app:'Buyers see kisti + namjari on their phone.'};
+ if(tips[id])$('#mascotTip').textContent=tips[id]}
+function setMascot(on){localStorage.setItem('khatian-mascot',on?'on':'off');$('#mascot').style.display=on?'flex':'none';toast(on?'Mascot shown':'Mascot hidden — design works without it')}
+function filterPlots(){const q=($('#pq').value||'').toLowerCase(),st=$('#pst').value;
+ const list=PLOTS.filter(p=>(!st||p.status===st)&&JSON.stringify(p).toLowerCase().includes(q));
+ $('#plotTable').innerHTML=T(['Plot','Mouza','Size','Rate','Status','Papers','Owner',''],plotRows(list)||'<tr><td colspan="8">No plot matches — try another dag or mouza.</td></tr>')}
+function addPlot(){openModal(`<h2>Add plot</h2><p class="mut" style="margin:8px 0 14px">Dag must be unique inside the mouza.</p>
+ <div class="field"><label>Plot ID</label><input id="apId" value="D-216"></div>
+ <div class="field"><label>Dag number</label><input id="apDag" value="4211"></div>
+ <div class="field"><label>Mouza</label><select id="apMouza"><option>Purbachal North</option><option>Mawa Riverside</option><option>Savar Green</option></select></div>
+ <div class="field"><label>Size (katha)</label><input id="apSize" type="number" value="5"></div>
+ <div style="display:flex;gap:10px"><button class="btn" onclick="savePlot()">Save plot</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>`)}
+function savePlot(){const dag=$('#apDag').value.trim(),mouza=$('#apMouza').value;
+ if(PLOTS.some(p=>p.dag===dag&&p.mouza===mouza)){toast('Refused: Dag '+dag+' already exists in '+mouza+' — one dag, one record.');return}
+ PLOTS.unshift({id:$('#apId').value,dag,khatian:'—',mouza,size:+$('#apSize').value||5,unit:'katha',price:1850000,status:'Free',papers:'Check deed chain',owner:'—'});
+ closeModal();renderAll();toast('Plot added — papers marked “check deed chain” until verified.')}
+function newBooking(){openModal(`<h2>New baina booking</h2><p class="mut" style="margin:8px 0 14px">Only free, paper-verified plots can be booked.</p>
+ <div class="field"><label>Plot</label><select id="nbPlot">${PLOTS.filter(p=>p.status==='Free'&&p.papers==='Verified').map(p=>`<option value="${p.id}">${p.id} · ${p.mouza} · ${p.size} ${p.unit}</option>`).join('')}</select></div>
+ <div class="field"><label>Buyer name</label><input id="nbBuyer" value="Farhana Islam"></div>
+ <div class="field"><label>Baina amount (৳)</label><input id="nbAmt" type="number" value="500000"></div>
+ <div style="display:flex;gap:10px"><button class="btn" onclick="saveBooking()">Sign baina</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>`)}
+function saveBooking(){const p=PLOTS.find(x=>x.id===$('#nbPlot').value),amt=+$('#nbAmt').value,total=p.size*p.price;
+ if(amt<total*0.05){toast('Refused: baina below 5% of '+money(total)+' needs manager approval.');return}
+ p.status='Booked';BOOKINGS.unshift(['BK-'+(1044+BOOKINGS.length),p.id,$('#nbBuyer').value,amt,total,'Baina signed','—']);
+ closeModal();renderAll();toast('Baina signed for '+p.id+' — plot locked as Booked everywhere.')}
+function deedCalc(){const vEl=$('#deedVal');if(!vEl)return;const v=+vEl.value||0,f=+$('#deedArea').value;
+ const rows=[['Stamp duty (demo 1.5%)',v*0.015],['Registration fee (demo 1%)',v*0.01],['Gain tax / source tax (demo 2% × area factor)',v*0.02*f],['Local govt + misc (demo 0.5%)',v*0.005]];
+ $('#deedOut').innerHTML=rows.map(r=>`<div class="bar-row" style="grid-template-columns:1fr auto"><span>${r[0]}</span><b>${money(r[1])}</b></div>`).join('')+
+ `<hr style="border:0;border-top:1px dashed var(--line);margin:10px 0"><div class="bar-row" style="grid-template-columns:1fr auto"><span><b>Total registration cost</b></span><span class="big" style="font-size:22px;color:var(--or)">${money(rows.reduce((a,r)=>a+r[1],0))}</span></div><p class="mut">Demo rates only — confirm current government rates at the sub-registry before quoting.</p>`}
+function surveyCalc(){const aEl=$('#svAmt');if(!aEl)return;const a=+aEl.value||0,from=$('#svFrom').value;
+ const sqft={katha:720,decimal:435.6,bigha:14400,acre:43560}[from]*a;
+ $('#svOut').innerHTML=[['Square feet',sqft.toLocaleString()+' sq ft'],['Katha',(sqft/720).toFixed(2)],['Decimal',(sqft/435.6).toFixed(2)],['Bigha',(sqft/14400).toFixed(3)],['Acre',(sqft/43560).toFixed(3)]].map(r=>`<div class="bar-row" style="grid-template-columns:1fr auto"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}
+function valCalc(){const z=$('#vZone');if(!z)return;const size=+$('#vSize').value,road=+$('#vRoad').value;
+ $('#vSizeLab').textContent=size+' katha';$('#vRoadLab').textContent=road+' ft';
+ let rate=+z.value*(1+(road-30)*0.004);if($('#vClean').checked)rate*=1.08;
+ $('#vOut').innerHTML=`<p class="mut">Estimated rate</p><div class="big" style="color:var(--or)">${money(rate)} <span style="font-size:15px;color:var(--mut)">per katha</span></div><p class="mut" style="margin-top:6px">Total for ${size} katha: <b style="color:var(--ink)">${money(rate*size)}</b> · Clean papers and wider road both raise the rate — disputed papers kill it.</p>`}
+function bindTilt(){const w=$('#mapWrap'),m=$('#mouza3d');if(!w||!m)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ w.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  m.style.transform=`rotateX(${46-y*16}deg) rotateZ(${-14+x*14}deg)`});
+ w.addEventListener('pointerleave',()=>m.style.transform='rotateX(46deg) rotateZ(-14deg)')}
+renderNav();renderAll();
+</script>
+</body></html>
