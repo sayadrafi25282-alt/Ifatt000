@@ -638,8 +638,8 @@ const hashPin=async s=>{try{const b=await crypto.subtle.digest('SHA-256',new Tex
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
 const mock=p=>`<span class="mock" aria-hidden="true"><span class="mock-side"><i></i><i></i><i></i><i></i></span><span class="mock-main"><span class="bar"></span><span class="bar short"></span><span class="mock-cards"><i></i><i></i><i></i></span><span class="mock-chart"><i style="height:35%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:85%"></i><i style="height:70%"></i></span></span></span>`;
 const thumbBg=p=>`background:linear-gradient(135deg,hsl(${p.hue},80%,58%),hsl(${(p.hue+60)%360},70%,28%))`;
-const thumb=p=>`<button type="button" class="thumb" style="${thumbBg(p)}" data-act="detail" data-id="${esc(p.id)}" aria-label="View ${esc(p.title)}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.title)} preview" onerror="this.remove()">`:mock(p)}<span class="tag">${esc(p.sw)}</span></button>`;
-const thumbStatic=p=>`<div class="thumb static" style="${thumbBg(p)}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.title)} preview" onerror="this.remove()">`:mock(p)}<span class="tag">${esc(p.sw)}</span></div>`;
+const thumb=p=>`<button type="button" class="thumb" style="${thumbBg(p)}" data-act="detail" data-id="${esc(p.id)}" aria-label="View ${esc(p.title)}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.title)} preview" loading="lazy" decoding="async" onerror="this.remove()">`:mock(p)}<span class="tag">${esc(p.sw)}</span></button>`;
+const thumbStatic=p=>`<div class="thumb static" style="${thumbBg(p)}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.title)} preview" loading="lazy" decoding="async" onerror="this.remove()">`:mock(p)}<span class="tag">${esc(p.sw)}</span></div>`;
 
 /* ===== PRICING ===== */
 const bundleItem={id:'bundle',title:'All-Access Bundle',price:CFG.bundle,sw:'Lifetime',buy:''};
@@ -677,17 +677,21 @@ function paint(){
   $('#contactLinks').textContent=contact;
   grid();save();
 }
+let SHOWN=24,_gridKey='';
 function grid(){
+  const _k=F.cat+'|'+F.q+'|'+F.sort+'|'+F.wish;if(_k!==_gridKey){_gridKey=_k;SHOWN=24}
   const sorters={new:()=>0,top:(a,b)=>avg(b)-avg(a),lo:(a,b)=>(isFree(a)?0:a.price)-(isFree(b)?0:b.price),hi:(a,b)=>b.price-a.price};
   const q=F.q.toLowerCase();
   const list=S.products.filter(p=>(F.cat==='All'||p.cat===F.cat)&&(p.title+' '+p.cat+' '+p.sw+' '+(p.features||[]).join(' ')).toLowerCase().includes(q)&&(!F.wish||S.wish.includes(p.id))).sort(sorters[F.sort]);
-  $('#grid').innerHTML=list.length?list.map(p=>`<article class="card">${isFree(p)?'<span class="free-badge">🎁 FREE · $0</span>':`<span class="sale-badge">−${CFG.salePct}%</span>`}${thumb(p)}
+  $('#grid').innerHTML=list.length?list.slice(0,SHOWN).map(p=>`<article class="card">${isFree(p)?'<span class="free-badge">🎁 FREE · $0</span>':`<span class="sale-badge">−${CFG.salePct}%</span>`}${thumb(p)}
     <button class="wish ${S.wish.includes(p.id)?'on':''}" data-act="wish" data-id="${esc(p.id)}" aria-pressed="${S.wish.includes(p.id)}" aria-label="${S.wish.includes(p.id)?'Remove':'Add'} ${esc(p.title)} ${S.wish.includes(p.id)?'from':'to'} wishlist">♥</button>
     <div class="body"><h3><button type="button" class="titlebtn" data-act="detail" data-id="${esc(p.id)}">${esc(p.title)}</button></h3>
     <div class="meta"><span>${esc(p.cat)} · ${esc(p.sw)}</span><span class="star">${ratingLabel(p)}</span></div>
     <div class="meta"><span>${p.screens} screens<br>${isFree(p)?'<span class="sale-note">🎁 FREE · NO PAYMENT NEEDED</span>':`<span class="sale-note">${CFG.saleName} −${CFG.salePct}%</span>`}</span><span class="price">${isFree(p)?`<span class="was">${money(p.price)}</span>$0`:`<span class="was">${money(p.price)}</span>${money(salePrice(p.price))}`}</span></div>
     <div class="row"><button class="btn" data-act="detail" data-id="${esc(p.id)}">Details</button>${isFree(p)?`<button class="btn pri" data-act="freeDl" data-id="${esc(p.id)}" style="background:linear-gradient(135deg,#f59e0b,#f43f5e)">🎁 Free download</button>`:`<button class="btn pri" data-act="add" data-id="${esc(p.id)}" data-lic="personal">Add to cart</button>`}</div></div></article>`).join('')
     :`<div class="empty" style="grid-column:1/-1">No templates match your search.</div>`;
+  if(list.length>SHOWN){const d=document.createElement('div');d.style.cssText='grid-column:1/-1;text-align:center;padding:18px';d.innerHTML=`<button class="btn pri" data-act="more">Show more kits (${list.length-SHOWN} more)</button>`;$('#grid').appendChild(d);
+    if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();SHOWN+=24;grid()}},{rootMargin:'600px'});io.observe(d)}}
 }
 
 /* ===== MODALS ===== */
@@ -911,6 +915,7 @@ document.addEventListener('click',async e=>{
     case 'home':window.scrollTo({top:0,behavior:'smooth'});break;
     case 'go':{e.preventDefault();const el=document.getElementById(id);if(el){el.classList.add('in');el.hidden=false;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-84,behavior:'smooth'})}break}
     case 'freeDl':{close();const el=document.getElementById('free-kit');if(el){el.hidden=false;el.classList.add('in');window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-84,behavior:'smooth'});const inp=el.querySelector('input[name=email]');setTimeout(()=>inp&&inp.focus({preventScroll:true}),650)}break}
+    case 'more':SHOWN+=24;grid();break;
     case 'cat':F.cat=id;F.wish=false;paint();break;
     case 'wishonly':F.wish=!F.wish;paint();break;
     case 'wish':S.wish=S.wish.includes(id)?S.wish.filter(x=>x!==id):[...S.wish,id];paint();break;
