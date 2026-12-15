@@ -586,7 +586,27 @@ input.err{border-color:var(--bad)!important;box-shadow:0 0 0 3px color-mix(in sr
 
 <script>
 /* ===== CONFIG: edit these. Empty values hide that payment method. ===== */
-const CFG={name:'UI/UX FORGE',wa:'',tg:'',mail:'',bkash:'01976677438',nagad:'01645780426',bank:'',payoneer:'',binance:'1265234947',usdt:'',cardLink:'',rate:120,bundle:499,agencyX:2.5,commission:'35%',salePct:20,saleName:'Launch Offer',coupons:{WELCOME10:10,FORGE20:20,FOLLOW10:10}};
+const CFG={name:'UI/UX FORGE',wa:'',tg:'',mail:'',bkash:'01976677438',nagad:'01645780426',bank:'',payoneer:'',binance:'1265234947',usdt:'',cardLink:'',rate:124.8,bundle:499,agencyX:2.5,commission:'35%',salePct:20,saleName:'Launch Offer',coupons:{WELCOME10:10,FORGE20:20,FOLLOW10:10}};
+
+/* ===== Live USD/BDT rate (fallback 124.8) ===== */
+let FX_LIVE=false,FX_AT=0;
+try{const _fx=JSON.parse(localStorage.getItem('forge_fx_usdbdt')||'null');if(_fx&&_fx.rate>80&&_fx.rate<200){CFG.rate=_fx.rate;FX_AT=_fx.at||0}}catch(e){}
+function rateLabel(){return '1 USD = \u09f3'+CFG.rate.toFixed(2)+(FX_LIVE?' (live)':'')}
+async function loadRate(){
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});
+    const d=await r.json();const rate=d&&d.rates&&Number(d.rates.BDT);
+    if(rate>80&&rate<200){
+      CFG.rate=rate;FX_LIVE=true;FX_AT=Date.now();
+      try{localStorage.setItem('forge_fx_usdbdt',JSON.stringify({rate:rate,at:FX_AT}))}catch(e){}
+      const bt=document.getElementById('bdtTotal');if(bt&&typeof totalDue==='function')bt.textContent='\u09f3'+Math.round(totalDue()*CFG.rate).toLocaleString('en-US');
+      const fl=document.getElementById('fxLabel');if(fl)fl.textContent=rateLabel();
+      const db=document.getElementById('drawerBdt');if(db&&typeof totalDue==='function')db.textContent='\u2248 \u09f3'+Math.round(totalDue()*CFG.rate).toLocaleString('en-US')+' \u00b7 '+rateLabel();
+      if(typeof syncPay==='function'&&document.getElementById('payPanel'))syncPay();
+    }
+  }catch(e){/* keep cached / fallback rate */}
+}
+setInterval(loadRate,30*60*1000);
 
 /* ===== Supabase backend (BLS 1) ===== */
 const SB={url:'https://orsdjhqeaceukpqgzshk.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9yc2RqaHFlYWNldWtwcWd6c2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjExNjksImV4cCI6MjExMjM5NzE2OX0.21Vp9b2xSDbdlRh3Yqgc9Yd5xn2NXTH84Yo8KOCj7Fw'};
@@ -738,6 +758,7 @@ function cartView(){
     <div class="line" style="color:var(--ok)"><span>${CFG.saleName} (−${CFG.salePct}%)</span><span>−${money(saleSavings())}</span></div>
     ${followerPct()?`<div class="line" style="color:var(--ok)"><span>Follower coupon (−${followerPct()}%)</span><span>−${money(followerSavings())}</span></div>`:''}
     <div class="line tot"><span>Total</span><span class="total-anim" id="drawerTotal">${money(totalDue())}</span></div>
+    <div class="line" style="color:var(--mut)"><span id="drawerBdt">≈ ৳${Math.round(totalDue()*CFG.rate).toLocaleString('en-US')} · ${rateLabel()}</span></div>
     <button class="btn pri" data-act="checkout" style="padding:15px;font-size:16px">Go to checkout →</button>
     <div style="text-align:center;color:var(--mut);font-size:12px">Lifetime updates · Personal &amp; Agency licenses · 7-day faulty-file refund</div>`:'';
   d.hidden=false;requestAnimationFrame(()=>{d.classList.add('open');$('#drawerOv').classList.add('open')});
@@ -757,7 +778,7 @@ const METHODS=[
 function isUpcoming(m){return !({card:CFG.cardLink,bkash:CFG.bkash,nagad:CFG.nagad,bank:CFG.bank,payoneer:CFG.payoneer,binance:CFG.binance,usdt:CFG.usdt}[m])}
 function payInfo(m){
   const bdt='৳'+Math.round(totalDue()*CFG.rate).toLocaleString('en-US'),usd=money(totalDue());
-  return {bkash:CFG.bkash&&`Send Money to <b>bKash ${esc(CFG.bkash)}</b> · amount <b class="amt">${bdt}</b>`,nagad:CFG.nagad&&`Send Money to <b>Nagad ${esc(CFG.nagad)}</b> · amount <b class="amt">${bdt}</b>`,bank:CFG.bank&&`Transfer to <b>${esc(CFG.bank)}</b> · amount <b class="amt">${bdt}</b>`,payoneer:CFG.payoneer&&`Send via Payoneer to <b>${esc(CFG.payoneer)}</b> · amount <b class="amt">${usd}</b>`,binance:CFG.binance&&`Binance Pay ID <b>${esc(CFG.binance)}</b> · amount <b class="amt">${usd}</b> (USDT)`,usdt:CFG.usdt&&`Send USDT on <b>TRC20 only</b> to <b style="word-break:break-all">${esc(CFG.usdt)}</b> · amount <b class="amt">${usd}</b>`,card:CFG.cardLink?`🔒 <b>Card / PayPal checkout.</b> After placing the order you'll continue to the payment page. Total <b class="amt">${usd}</b>.`:''}[m];
+  return {bkash:CFG.bkash&&`Send Money to <b>bKash ${esc(CFG.bkash)}</b> · amount <b class="amt">${bdt}</b> · ${rateLabel()}`,nagad:CFG.nagad&&`Send Money to <b>Nagad ${esc(CFG.nagad)}</b> · amount <b class="amt">${bdt}</b> · ${rateLabel()}`,bank:CFG.bank&&`Transfer to <b>${esc(CFG.bank)}</b> · amount <b class="amt">${bdt}</b> · ${rateLabel()}`,payoneer:CFG.payoneer&&`Send via Payoneer to <b>${esc(CFG.payoneer)}</b> · amount <b class="amt">${usd}</b>`,binance:CFG.binance&&`Binance Pay ID <b>${esc(CFG.binance)}</b> · amount <b class="amt">${usd}</b> (USDT)`,usdt:CFG.usdt&&`Send USDT on <b>TRC20 only</b> to <b style="word-break:break-all">${esc(CFG.usdt)}</b> · amount <b class="amt">${usd}</b>`,card:CFG.cardLink?`🔒 <b>Card / PayPal checkout.</b> After placing the order you'll continue to the payment page. Total <b class="amt">${usd}</b>.`:''}[m];
 }
 function checkoutPage(){
   const items=cartItems(),root=$('#coRoot');
@@ -797,7 +818,7 @@ function checkoutPage(){
       <div class="line" style="color:var(--ok)"><span>${CFG.saleName} (−${CFG.salePct}%)</span><span>−${money(saleSavings())}</span></div>
       ${followerPct()?`<div class="line" style="color:var(--ok)"><span>Follower coupon (−${followerPct()}%)</span><span>−${money(followerSavings())}</span></div>`:''}
       <div class="line tot"><span>Total</span><span>${money(totalDue())}</span></div>
-      <div class="line" style="color:var(--mut)"><span>≈ in BDT (local methods)</span><span>৳${Math.round(totalDue()*CFG.rate).toLocaleString('en-US')}</span></div>
+      <div class="line" style="color:var(--mut)"><span>≈ in BDT (local methods)<br><small id="fxLabel">${rateLabel()}</small></span><span id="bdtTotal">৳${Math.round(totalDue()*CFG.rate).toLocaleString('en-US')}</span></div>
       <a href="#home" style="font-size:14px">← Continue shopping</a>
     </aside>
   </div>`;
@@ -1174,6 +1195,7 @@ async function claimDownload(token){
 paint();
 initFX();
 loadRemote();
+loadRate();
 </script>
 
 <!-- FORGE SIGNATURE MASCOT: remove this block to delete -->
