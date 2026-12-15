@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CALDER &amp; WREN — Corporate Treasury &amp; Liquidity OS | UI/UX FORGE</title>
+<meta name="description" content="24-screen corporate treasury dashboard UI kit: cash position across 42 accounts, 13-week liquidity forecast, maker-checker payments, FX hedging, pooling, covenants. Original fictional brand, demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3ecdc;--card:#fbf7ec;--ink:#1c2733;--mut:#6d6a5c;--copper:#b06a35;--copper2:#8a4f24;--slate:#274156;--line:#d8cbb0;--good:#2e7d5b;--bad:#a63a2e;--amber:#b07d1e;--glass:rgba(251,247,236,.82)}
+[data-theme=dark]{--paper:#10161d;--card:#18222c;--ink:#ece2cb;--mut:#a79f8a;--copper:#d08a4e;--copper2:#e0a468;--slate:#9db8cc;--line:#33424f;--good:#5fc493;--bad:#e08a7a;--amber:#e0b45e;--glass:rgba(24,34,44,.85)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans","Hind Siliguri",sans-serif;background-image:radial-gradient(circle at 85% -10%,rgba(176,106,53,.16),transparent 42%),repeating-linear-gradient(0deg,transparent 0 27px,rgba(176,106,53,.045) 27px 28px)}
+h1,h2,h3,.serif{font-family:Spectral,serif}.mono{font-family:"IBM Plex Mono",monospace}
+a{color:var(--copper2)}button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btn{background:var(--slate);color:#f3ecdc;border:1px solid var(--slate);padding:9px 16px;border-radius:8px;font-weight:600}[data-theme=dark] .btn{color:#10161d;background:var(--copper);border-color:var(--copper)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.copper{background:var(--copper);border-color:var(--copper);color:#fff}
+header.mast{border-bottom:3px double var(--copper);padding:14px 22px 10px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--glass);backdrop-filter:blur(10px);position:sticky;top:0;z-index:50}
+.crest{width:46px;height:46px;border:2px solid var(--copper);border-radius:50%;display:grid;place-items:center;font-family:Spectral,serif;font-weight:700;color:var(--copper2);position:relative}.crest:after{content:"";position:absolute;inset:4px;border:1px solid var(--copper);border-radius:50%}
+.brand{font-family:Spectral,serif;font-size:23px;font-weight:700;letter-spacing:.06em}.brand small{display:block;font-family:"IBM Plex Sans";font-size:10.5px;letter-spacing:.28em;color:var(--mut);font-weight:600}
+.mast .sp{flex:1}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;background:var(--card)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 18px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:74px;z-index:49;scrollbar-width:thin}
+nav.tabs .grp{font-size:10px;letter-spacing:.22em;color:var(--copper2);align-self:center;padding:0 6px 0 14px;font-weight:700;white-space:nowrap}
+nav.tabs button{white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;padding:8px 10px;color:var(--mut);font-weight:600;font-size:13.5px}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--copper)}
+main{max-width:1240px;margin:0 auto;padding:24px 20px 110px}
+.screen{display:none;animation:fade .35s ease}.screen.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:26px;align-items:center;padding:18px 0 8px}
+.eyebrow{letter-spacing:.3em;font-size:11px;color:var(--copper2);font-weight:700}
+.hero h1{font-size:clamp(36px,5.4vw,62px);line-height:1.04;margin:10px 0;font-weight:600}.hero h1 em{color:var(--copper2)}
+.lede{color:var(--mut);font-size:16.5px;line-height:1.6;max-width:56ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--copper);border-radius:10px;padding:16px}
+.kpi b{font-family:Spectral,serif;font-size:29px;display:block}.kpi span{color:var(--mut);font-size:12.5px;letter-spacing:.04em}
+.stage{perspective:1100px;display:grid;place-items:center;min-height:340px}
+.seal3d{width:270px;height:270px;position:relative;transform-style:preserve-3d;transition:transform .25s ease-out}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--copper);background:repeating-radial-gradient(circle,transparent 0 6px,rgba(176,106,53,.13) 6px 7px),radial-gradient(circle,var(--card) 55%,transparent 72%)}
+.ring.r2{inset:26px;border-style:dashed;animation:spin 46s linear infinite}.ring.r3{inset:56px;border-width:1px;animation:spinr 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{transform:rotate(-360deg)}}
+.sealcore{position:absolute;inset:88px;border-radius:50%;background:linear-gradient(145deg,var(--slate),#16222e);color:#f3ecdc;display:grid;place-items:center;text-align:center;transform:translateZ(46px);box-shadow:0 24px 44px rgba(20,30,40,.35);padding:10px}
+.sealcore b{font-family:Spectral,serif;font-size:21px;display:block}.sealcore span{font-size:10px;letter-spacing:.24em;color:#d8cbb0}
+.orbit{position:absolute;inset:-14px;animation:spin 30s linear infinite}.orbit i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 4px rgba(176,106,53,.2)}
+.orbit i:nth-child(1){top:0;left:50%}.orbit i:nth-child(2){bottom:8%;left:6%;background:var(--good)}.orbit i:nth-child(3){bottom:8%;right:6%;background:var(--amber)}
+.glasscard{position:absolute;background:var(--glass);backdrop-filter:blur(9px);border:1px solid var(--line);border-radius:12px;padding:11px 14px;box-shadow:0 16px 34px rgba(30,35,30,.18);font-size:13px;transform:translateZ(70px)}
+.gc1{top:6%;left:-4%}.gc2{bottom:4%;right:-2%}.glasscard b{display:block;font-family:Spectral,serif;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:11px;letter-spacing:.14em;color:var(--mut);padding:9px 8px;border-bottom:2px solid var(--copper)}td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}.tag.ok{color:var(--good)}.tag.warn{color:var(--amber)}.tag.bad{color:var(--bad)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.tools input[type=search]{flex:1;min-width:180px}
+.msg{font-size:13.5px;margin-top:10px;min-height:18px}.msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
+label{font-size:12.5px;color:var(--mut);display:block;margin:10px 0 5px;font-weight:600}input[type=range]{width:100%;accent-color:var(--copper)}
+.big{font-family:Spectral,serif;font-size:34px}.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:14px}
+.bars i{flex:1;background:linear-gradient(180deg,var(--copper),var(--copper2));border-radius:5px 5px 0 0;min-height:6px;position:relative;transition:height .4s}
+.bars i.low{background:linear-gradient(180deg,var(--bad),#7c2a20)}
+.phone{width:300px;max-width:88vw;margin:0 auto;border:10px solid #1c2733;border-radius:38px;background:var(--card);padding:22px 18px;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.phone .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+footer{border-top:3px double var(--copper);padding:26px 20px 120px;text-align:center;color:var(--mut);font-size:13px}
+#cmdk{position:fixed;inset:0;background:rgba(16,22,29,.55);display:none;place-items:start center;padding-top:12vh;z-index:200}
+#cmdk .box{background:var(--card);border:1px solid var(--line);border-radius:14px;width:min(560px,92vw);padding:16px;max-height:66vh;overflow:auto}
+#cmdk button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px;border-radius:8px;color:var(--ink)}#cmdk button:hover{background:var(--paper)}
+.bottomnav{display:none}
+.reveal{opacity:0;transform:translateY(14px);transition:.6s ease}.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}nav.tabs{top:118px}
+.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--glass);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:60}
+.bottomnav button{flex:1;background:none;border:0;padding:13px 2px;font-size:11.5px;font-weight:700;color:var(--mut)}.bottomnav button.on{color:var(--copper2)}
+table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header class="mast"><div class="crest">C&amp;W</div><div class="brand">CALDER &amp; WREN<small>CORPORATE TREASURY · EST. DEMO</small></div><div class="sp"></div>
+<span class="pill mono" id="clockPill">Dhaka · USD/BDT 122</span>
+<button class="btn ghost" id="curBtn" type="button">৳ BDT</button>
+<button class="btn ghost" id="themeBtn" type="button">Dark</button>
+<button class="btn copper" data-go="checkout" type="button">Get this kit — <span data-usd="69.60">$69.60</span></button></header>
+<nav class="tabs" id="tabs" aria-label="Screens"></nav>
+<main id="main"></main>
+<footer>CALDER &amp; WREN is an original fictional brand. Every bank, entity, balance and rate on this page is demo data for UI preview — no real money moves here.<br>
+UI/UX FORGE kit · Launch Offer −20% in shop · Agency licence includes full source code · <span lang="bn">ঢাকা, চট্টগ্রাম ও সিলেটের ট্রেজারি টিমের জন্য তৈরি ডেমো।</span></footer>
+<nav class="bottomnav" id="bottomnav"></nav>
+<div id="cmdk" role="dialog" aria-label="Screen directory"><div class="box"><input id="cmdkInput" type="search" placeholder="Jump to a screen… (24 screens)" style="width:100%"><div id="cmdkList"></div></div></div>
+<!-- FORGE SIGNATURE MASCOT: signature mascot (removable: delete this block + #mascot) -->
+<style>
+.forge-sig{position:fixed;right:16px;bottom:96px;z-index:95;width:76px;text-align:center;background:transparent;pointer-events:none;font-family:inherit}
+.forge-sig-btn{position:relative;width:70px;height:78px;margin:0 auto;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 10px 16px rgba(56,189,248,.45));will-change:transform;transform-origin:50% 85%}
+.forge-sig-btn svg{display:block;width:100%;height:100%;overflow:visible;animation:forgeSigFloat 3.6s cubic-bezier(.34,1.4,.4,1) infinite}
+.forge-sig-shadow{width:46px;height:9px;margin:-4px auto 3px;border-radius:50%;background:radial-gradient(ellipse,rgba(2,60,100,.5),rgba(56,189,248,.18) 55%,transparent 72%);filter:blur(3px);animation:forgeSigShadow 3.6s ease-in-out infinite}
+.forge-sig-chip{display:inline-block;pointer-events:auto;padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:.12em;color:#e0f2fe;background:rgba(8,47,73,.55);border:1px solid rgba(125,211,252,.55);backdrop-filter:blur(8px);white-space:nowrap}
+.forge-sig-x{position:absolute;top:-4px;right:-2px;width:18px;height:18px;border-radius:50%;border:1px solid rgba(125,211,252,.7);background:rgba(8,47,73,.75);color:#e0f2fe;font-size:11px;line-height:1;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s;z-index:3}
+.forge-sig:hover .forge-sig-x,.forge-sig:focus-within .forge-sig-x{opacity:1}
+.forge-sig-tip{position:absolute;right:82px;bottom:96px;width:180px;padding:10px 12px;border-radius:14px 14px 4px 14px;background:rgba(8,47,73,.92);color:#f0f9ff;border:1px solid rgba(125,211,252,.6);font-size:12.5px;line-height:1.45;text-align:left;box-shadow:0 16px 34px rgba(2,32,54,.35);opacity:0;transform:translateY(8px) scale(.94);pointer-events:none;transition:.3s cubic-bezier(.2,.9,.3,1.4)}
+.forge-sig-tip.show{opacity:1;transform:none}
+.forge-sig .forge-sig-eyes{transition:transform .18s ease-out}
+.forge-sig .forge-sig-arm{transform-box:fill-box;transition:transform .3s ease}
+.forge-sig.bounce .forge-sig-btn svg{animation:forgeSigBounce .85s cubic-bezier(.34,1.8,.4,1)}
+@keyframes forgeSigFloat{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-8px) rotateY(10deg)}}
+@keyframes forgeSigShadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.72);opacity:.45}}
+@keyframes forgeSigBounce{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-24px) scale(.93,1.1) rotate(-6deg)}60%{transform:translateY(2px) scale(1.08,.9)}80%{transform:translateY(-10px) scale(.97,1.04)}100%{transform:translateY(0) scale(1,1)}}
+@media(max-width:820px){.forge-sig{width:58px;right:10px;bottom:calc(168px + env(safe-area-inset-bottom,0px))}.forge-sig-btn{width:52px;height:58px}.forge-sig-chip{font-size:7.5px;padding:2px 5px}.forge-sig-tip{right:62px;bottom:44px;width:158px}.forge-sig-x{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.forge-sig-btn svg,.forge-sig-shadow{animation:none!important}}
+</style>
+<div class="forge-sig" id="mascot">
+<div class="forge-sig-tip" id="forgeSigTip" role="status"></div>
+<button type="button" class="forge-sig-btn" id="forgeSigBtn" aria-label="UI/UX FORGE signature crystal mascot — click for a tip, right-click to hide" title="UI/UX FORGE signature · click for a tip · right-click to hide">
+<svg viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="forgeSigG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f7ff" stop-opacity=".95"/><stop offset=".45" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset="1" stop-color="#818cf8" stop-opacity=".75"/></linearGradient></defs>
+<path class="forge-sig-arm forge-sig-arm-l" d="M36 96 q-16 2 -20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path class="forge-sig-arm forge-sig-arm-r" d="M84 96 q16 2 20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M48 116 v13 M72 116 v13" stroke="#7dd3fc" stroke-width="8" stroke-linecap="round"/>
+<polygon points="60,4 98,38 88,104 60,132 32,104 22,38" fill="url(#forgeSigG)" stroke="rgba(224,242,254,.95)" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="60,4 98,38 60,58 22,38" fill="rgba(255,255,255,.45)"/>
+<polygon points="60,58 88,104 60,132" fill="rgba(56,189,248,.32)"/>
+<polygon points="60,58 32,104 60,132" fill="rgba(255,255,255,.28)"/>
+<path d="M34 30 L52 14" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<g class="forge-sig-eyes"><circle cx="47" cy="72" r="5" fill="#082f49"/><circle cx="73" cy="72" r="5" fill="#082f49"/><circle cx="48.5" cy="70.5" r="1.6" fill="#fff"/><circle cx="74.5" cy="70.5" r="1.6" fill="#fff"/></g>
+<path d="M50 88 Q60 96 70 88" stroke="#082f49" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="38" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/><ellipse cx="82" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/>
+</svg>
+</button>
+<button type="button" class="forge-sig-x" id="forgeSigX" aria-label="Hide signature mascot" title="Hide (re-enable in Settings)">×</button>
+<div class="forge-sig-shadow"></div>
+<span class="forge-sig-chip">UI/UX FORGE</span>
+</div>
+<script>
+(function(){var wrap=document.getElementById("mascot"),btn=document.getElementById("forgeSigBtn"),tip=document.getElementById("forgeSigTip"),x=document.getElementById("forgeSigX");
+if(!wrap||!btn)return;
+var reduced;try{reduced=matchMedia("(prefers-reduced-motion: reduce)")}catch(e){reduced={matches:false}}
+function enabled(){try{return localStorage.getItem("calder-mascot")!=="off"&&localStorage.getItem("forge-signature-mascot")!=="off"}catch(e){return true}}
+function apply(){wrap.style.display=enabled()?"":"none";var t=document.getElementById("mascotToggle");if(t)t.checked=enabled()}
+function setOn(on){try{localStorage.setItem("calder-mascot",on?"on":"off");localStorage.setItem("forge-signature-mascot",on?"on":"off")}catch(e){}apply()}
+apply();
+var tips=["Tip: open the 13-week forecast and drag the inflow slider","Tip: press Ctrl+K for the 24-screen directory","Tip: maker and checker must differ — try approving your own payment","Tip: fictional brand — every estate and figure is demo data","Tip: hide me anytime in Settings"],ti=0;
+btn.addEventListener("click",function(){tip.textContent=tips[ti++%tips.length];tip.classList.add("show");wrap.classList.remove("bounce");void wrap.offsetWidth;wrap.classList.add("bounce");clearTimeout(tip._h);tip._h=setTimeout(function(){tip.classList.remove("show")},3400)});
+x.addEventListener("click",function(e){e.stopPropagation();setOn(false)});
+wrap.addEventListener("contextmenu",function(e){e.preventDefault();setOn(false)});
+var pressT=null;btn.addEventListener("pointerdown",function(){pressT=setTimeout(function(){setOn(false)},700)});
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){btn.addEventListener(ev,function(){clearTimeout(pressT)})});
+var vel=0,lean=0,lastX=null,eyes=wrap.querySelector(".forge-sig-eyes"),armL=wrap.querySelector(".forge-sig-arm-l"),armR=wrap.querySelector(".forge-sig-arm-r");
+addEventListener("scroll",function(e){var t=e.target;var y=(t===document||t===window)?scrollY:(t.scrollTop||0);if(wrap._ly!=null)vel=Math.max(-30,Math.min(30,y-wrap._ly));wrap._ly=y},{passive:true,capture:true});
+addEventListener("pointermove",function(e){if(lastX!=null)lean=Math.max(-26,Math.min(26,(e.clientX-lastX)*1.6));lastX=e.clientX;
+if(eyes)eyes.style.transform="translate("+((e.clientX/innerWidth-.5)*7).toFixed(1)+"px,"+((e.clientY/innerHeight-.5)*5).toFixed(1)+"px)"},{passive:true});
+if(!reduced.matches&&window.requestAnimationFrame){(function loop(){vel*=.9;lean*=.92;var down=Math.max(-24,Math.min(14,vel*1.2));
+btn.style.transform="perspective(600px) translateY("+down.toFixed(1)+"px) rotateY("+(lean*1.1).toFixed(1)+"deg) rotateZ("+(lean*.35).toFixed(1)+"deg)";
+if(armR)armR.style.transform=lean>6?"rotate(-38deg)":"";if(armL)armL.style.transform=lean<-6?"rotate(38deg)":"";
+requestAnimationFrame(loop)})()}
+})();
+</script>
+<!-- /FORGE SIGNATURE MASCOT -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let cur=localStorage.getItem('calder-cur')||'USD';
+const fmt=n=>cur==='BDT'?'৳'+Math.round(n*122).toLocaleString('en-IN'):'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:(Math.abs(n)<1000?2:0),maximumFractionDigits:2});
+const fmtM=n=>cur==='BDT'?'৳'+(n*122).toFixed(1)+'M':'$'+n+'M';
+function paintMoney(){$$('[data-usd]').forEach(e=>e.textContent=fmt(+e.dataset.usd));$('#curBtn').textContent=cur==='USD'?'৳ BDT':'$ USD';localStorage.setItem('calder-cur',cur)}
+$('#curBtn').onclick=()=>{cur=cur==='USD'?'BDT':'USD';paintMoney();renderForecast();renderHedge();renderPool()};
+let theme=localStorage.getItem('calder-theme')||'light';
+function paintTheme(){document.documentElement.dataset.theme=theme;$('#themeBtn').textContent=theme==='light'?'Dark':'Light';localStorage.setItem('calder-theme',theme)}
+$('#themeBtn').onclick=()=>{theme=theme==='light'?'dark':'light';paintTheme()};
+
+const SCREENS=[
+['overview','Overview','Desk'],['cash','Cash Position','Desk'],['accounts','Bank Accounts','Desk'],['entities','Entities','Desk'],
+['forecast','13-Week Forecast','Liquidity'],['variance','Forecast Variance','Liquidity'],['pooling','Cash Pooling','Liquidity'],['investments','Investments','Liquidity'],
+['payments','Payments','Move'],['approvals','Payment Approvals','Move'],['intercompany','Intercompany','Move'],['connectivity','Bank Connectivity','Move'],
+['fx','FX Exposure','Risk'],['hedges','Hedge Book','Risk'],['debt','Debt & Facilities','Risk'],['covenants','Covenants','Risk'],
+['counterparties','Counterparties','Control'],['limits','Risk & Limits','Control'],['recon','Reconciliation','Control'],['audit','Audit Trail','Control'],
+['reports','Reports','Insight'],['phone','Treasurer Phone App','Insight'],['checkout','Checkout','Insight'],['settings','Settings','Insight']];
+const REG={
+cash:{t:'Cash Position — every account, one ledger',cols:['Account','Entity','Currency','Balance','Status'],rows:[['Operating — Dhaka','Padma Textiles Ltd','BDT',18420000,'ok'],['Export collection — Chattogram','Padma Textiles Ltd','USD',6214000,'ok'],['Payroll — Gazipur','Padma Knitwear','BDT',3980000,'ok'],['EUR receipts — Rotterdam','Padma Europe BV','EUR',2840000,'warn'],['GBP receipts — London','Padma Europe BV','GBP',1175000,'ok'],['Treasury reserve — Singapore','Padma Holdings','USD',24900000,'ok']],note:'Balances are demo data. In production these arrive by bank feed / API.'},
+accounts:{t:'Bank Accounts — 42 connected',cols:['Account ref','Bank (demo)','Currency','Feed','Status'],rows:[['CW-ACC-001','Demo Bank Dhaka','BDT','API · intraday','ok'],['CW-ACC-014','Demo Bank Chattogram','USD','API · intraday','ok'],['CW-ACC-022','Demo Bank Singapore','USD','SWIFT MT940','ok'],['CW-ACC-031','Demo Bank Rotterdam','EUR','API · daily','warn'],['CW-ACC-038','Demo Bank London','GBP','SWIFT MT942','ok']],note:'Feed health is shown honestly — a stale feed is flagged, never hidden.'},
+entities:{t:'Entities — 9 companies, 4 countries',cols:['Entity','Country','Base ccy','Cash','Status'],rows:[['Padma Textiles Ltd','Bangladesh','BDT',38400000,'ok'],['Padma Knitwear','Bangladesh','BDT',12700000,'ok'],['Padma Europe BV','Netherlands','EUR',2840000,'warn'],['Padma Holdings','Singapore','USD',24900000,'ok'],['Padma Logistics','Bangladesh','BDT',6100000,'ok']],note:'Demo group structure for preview.'},
+variance:{t:'Forecast Variance — forecast vs actual',cols:['Week','Forecast in','Actual in','Variance','Status'],rows:[['Week 41',9200000,8940000,'−2.8%','ok'],['Week 42',10100000,10720000,'+6.1%','warn'],['Week 43',8800000,8610000,'−2.2%','ok'],['Week 44',11400000,10980000,'−3.7%','ok'],['Week 45',9600000,10110000,'+5.3%','warn']],note:'Accuracy target 94.2% rolling 13 weeks.'},
+investments:{t:'Investments — idle cash at work',cols:['Instrument','Principal','Yield','Maturity','Status'],rows:[['T-bill ladder 91d',18000000,'7.4%','12 Jan','ok'],['Money-market fund',9500000,'6.1%','On demand','ok'],['Term deposit 180d',6000000,'8.2%','28 Mar','ok'],['Overnight sweep',4200000,'5.3%','Daily','ok']],note:'Demo instruments and yields.'},
+payments:{t:'Payments — prepared, not yet released',cols:['Ref','Payee','Amount','Value date','Status'],rows:[['PAY-8841','Delta Yarn Suppliers',1240000,'Tomorrow','warn'],['PAY-8842','Gazipur payroll batch',3980000,'Friday','ok'],['PAY-8843','Freight — Chattogram port',486000,'Tomorrow','ok'],['PAY-8844','Loom spares — import',912000,'Monday','warn']],note:'Nothing releases without a second pair of eyes — see Approvals.'},
+intercompany:{t:'Intercompany Loans',cols:['From → To','Principal','Rate','Maturity','Status'],rows:[['Holdings → Textiles',8000000,'SOFR + 1.8%','Jun 2027','ok'],['Textiles → Logistics',2500000,'9.5%','Dec 2026','ok'],['Europe BV → Holdings',1800000,'€STR + 1.2%','Mar 2027','warn']],note:'Transfer-pricing note attached to each loan (demo).'},
+connectivity:{t:'Bank Connectivity',cols:['Channel','Accounts','Last sync','Latency','Status'],rows:[['Bank API',26,'2 min ago','Intraday','ok'],['SWIFT MT940/942',11,'1 hr ago','Daily','ok'],['Host-to-host SFTP',5,'6 hrs ago','Batch','warn']],note:'42 accounts across 3 channels.'},
+fx:{t:'FX Exposure — next 90 days',cols:['Pair','Exposure','Hedged','Open','Status'],rows:[['USD/BDT',18400000,'72%','28%','warn'],['EUR/BDT',6400000,'65%','35%','warn'],['GBP/BDT',2900000,'80%','20%','ok'],['USD/EUR',4100000,'58%','42%','bad']],note:'Policy: hedge 60–80% of 90-day exposure.'},
+debt:{t:'Debt & Facilities',cols:['Facility','Limit','Drawn','Rate','Status'],rows:[['Revolving credit',40000000,16500000,'SOFR + 2.1%','ok'],['Export packing credit',22000000,9800000,'7.9%','ok'],['Term loan — dye house',15000000,11200000,'10.4%','warn'],['Overdraft — Dhaka',5000000,0,'11.2%','ok']],note:'Headroom today: $41.5M undrawn (demo).'},
+counterparties:{t:'Counterparties & Bank Limits',cols:['Counterparty','Exposure','Limit','Rating (demo)','Status'],rows:[['Demo Bank Dhaka',18400000,30000000,'A','ok'],['Demo Bank Singapore',24900000,35000000,'AA','ok'],['Demo Bank Rotterdam',2840000,8000000,'A','ok'],['Delta Yarn Suppliers',1240000,2000000,'—','warn']],note:'No single bank holds more than 35% of group cash.'},
+limits:{t:'Risk & Limits',cols:['Limit','Threshold','Current','Headroom','Status'],rows:[['Min cash buffer',15000000,128600000,'Wide','ok'],['Single-bank share','35%','19%','16 pts','ok'],['Unhedged FX 90d','40%','31%','9 pts','ok'],['Payment single release',2000000,1240000,'$760k','warn']],note:'Breaches page the treasurer — demo rules.'},
+recon:{t:'Reconciliation — auto-matched',cols:['Account','Lines','Auto-matched','Exceptions','Status'],rows:[['CW-ACC-001',1842,'98.6%',26,'ok'],['CW-ACC-014',964,'97.9%',20,'ok'],['CW-ACC-022',512,'99.2%',4,'ok'],['CW-ACC-031',388,'94.1%',23,'warn']],note:'Exceptions queue for a human, with reason codes.'},
+audit:{t:'Audit Trail — who did what',cols:['Time','Actor','Action','Ref','Status'],rows:[['09:12','R. Chowdhury','Prepared payment','PAY-8841','ok'],['09:31','S. Rahman','Approved payment','PAY-8840','ok'],['10:04','System','Feed sync 42 accounts','—','ok'],['10:22','A. Das','Changed hedge ratio','USD/BDT','warn']],note:'Immutable in production; demo rows here.'},
+reports:{t:'Reports — board pack in one click',cols:['Report','Period','Pages','Format','Status'],rows:[['Liquidity board pack','Weekly',6,'PDF','ok'],['Covenant certificate','Quarterly',3,'PDF','ok'],['FX exposure memo','Monthly',4,'PDF','ok'],['Cash by entity','Daily',2,'CSV','ok']],note:'Export buttons below generate a real CSV from this table.'}};
+const state={};
+function regHTML(id){const r=REG[id];state[id]=state[id]||r.rows.map(x=>[...x]);
+return `<h2 class="serif" style="font-size:32px">${r.t}</h2><p style="color:var(--mut)">${r.note}</p>
+<div class="tools"><input type="search" id="q-${id}" placeholder="Search this register…" aria-label="Search"><select id="f-${id}"><option value="">All statuses</option><option value="ok">Healthy</option><option value="warn">Watch</option><option value="bad">Action</option></select>
+<button class="btn ghost" data-csv="${id}" type="button">Export CSV</button></div>
+<div class="card" style="padding:6px 16px"><table><thead><tr>${r.cols.map(c=>`<th>${c}</th>`).join('')}<th></th></tr></thead><tbody id="tb-${id}"></tbody></table></div>
+<div class="card"><h3 class="serif">Add a row</h3><div class="tools"><input id="add-${id}" placeholder="New ${r.cols[0].toLowerCase()} name…" style="flex:1;min-width:200px"><button class="btn" data-add="${id}" type="button">Add</button></div><div class="msg" id="msg-${id}"></div></div>`}
+function paintReg(id){const q=($('#q-'+id)?.value||'').toLowerCase(),f=$('#f-'+id)?.value||'';
+const rows=state[id].filter(r=>(!f||r[4]===f)&&r.join(' ').toLowerCase().includes(q));
+$('#tb-'+id).innerHTML=rows.map(r=>`<tr>${r.slice(0,4).map((c,i)=>`<td class="${i===3?'mono':''}">${typeof c==='number'?fmt(c):c}</td>`).join('')}<td><span class="tag ${r[4]}">${r[4]==='ok'?'Healthy':r[4]==='warn'?'Watch':'Action'}</span></td><td><button class="btn ghost" data-adv="${id}:${state[id].indexOf(r)}" type="button">Advance</button></td></tr>`).join('')||'<tr><td colspan="6">No rows match.</td></tr>';
+$$('#tb-'+id+' [data-adv]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.adv.split(':');const order=['bad','warn','ok'];const curS=state[k][i][4];state[k][i][4]=order[Math.min(2,order.indexOf(curS)+1)];paintReg(k)})}
+
+const SPECIAL={
+overview:()=>`<div class="hero"><div><div class="eyebrow">CORPORATE TREASURY · 24 SCREENS</div>
+<h1>Cash, counted <em>before</em> it moves.</h1>
+<p class="lede">One ledger for every bank account, entity and currency — a 13-week liquidity forecast, maker-checker payments and FX hedging, kept with old-house discipline and modern feeds. <span lang="bn">টাকা কোথায় আছে, কবে লাগবে — সব এক পর্দায়।</span></p>
+<div class="tools"><button class="btn copper" data-go="forecast" type="button">Open the 13-week forecast</button><button class="btn ghost" data-go="approvals" type="button">Approve a payment</button></div></div>
+<div class="stage"><div class="seal3d" id="seal"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="orbit"><i></i><i></i><i></i></div>
+<div class="sealcore"><div><span>GROUP CASH</span><b>$128.6M</b><span>42 ACCOUNTS · 9 ENTITIES</span></div></div>
+<div class="glasscard gc1">Forecast accuracy<b>94.2%</b>rolling 13 weeks</div>
+<div class="glasscard gc2">Undrawn headroom<b>$41.5M</b>across 4 facilities</div></div></div></div>
+<div class="kpis">
+<div class="kpi"><b>$128.6M</b><span>Cash visible today</span></div>
+<div class="kpi"><b>42</b><span>Bank accounts connected</span></div>
+<div class="kpi"><b>13 weeks</b><span>Liquidity forecast horizon</span></div>
+<div class="kpi"><b>94.2%</b><span>Forecast accuracy</span></div></div>
+<div class="grid3">
+<div class="card reveal"><h3 class="serif">Morning position</h3><p style="color:var(--mut)">Dhaka operating <b class="mono" data-usd="18420000">$18,420,000</b> · Export collection <b class="mono" data-usd="6214000">$6,214,000</b> · Reserve Singapore <b class="mono" data-usd="24900000">$24,900,000</b>. Two feeds flagged Watch — shown, not hidden.</p><button class="btn ghost" data-go="cash" type="button">Cash position →</button></div>
+<div class="card reveal"><h3 class="serif">Due this week</h3><p style="color:var(--mut)">Payroll Gazipur <b class="mono" data-usd="3980000">$3,980,000</b> Friday · Yarn suppliers <b class="mono" data-usd="1240000">$1,240,000</b> tomorrow · Port freight <b class="mono" data-usd="486000">$486,000</b>. All inside the forecast.</p><button class="btn ghost" data-go="payments" type="button">Payments →</button></div>
+<div class="card reveal"><h3 class="serif">Policy check</h3><p style="color:var(--mut)">USD/BDT hedged 72% (policy 60–80%) · single-bank share 19% (limit 35%) · buffer $128.6M vs $15M floor. One item on Watch.</p><button class="btn ghost" data-go="limits" type="button">Risk &amp; limits →</button></div></div>`,
+forecast:()=>`<h2 class="serif" style="font-size:32px">13-Week Liquidity Forecast</h2>
+<p style="color:var(--mut)">Drag the levers. The bars redraw, the low point is named honestly, and a breach of the $15M buffer is refused a green light.</p>
+<div class="grid2"><div class="card"><label>Weekly inflows — <span id="inLbl"></span></label><input type="range" id="fcIn" min="4000000" max="16000000" step="200000" value="9800000">
+<label>Weekly outflows — <span id="outLbl"></span></label><input type="range" id="fcOut" min="4000000" max="16000000" step="200000" value="9100000">
+<label>One-off outflow in week 6 (capex / tax)</label><input type="range" id="fcOne" min="0" max="40000000" step="1000000" value="12000000">
+<div class="msg" id="fcMsg"></div></div>
+<div class="card"><span style="color:var(--mut);font-size:12.5px">ENDING CASH · WEEK 13</span><div class="big" id="fcEnd"></div>
+<span style="color:var(--mut);font-size:12.5px">LOW POINT</span><div class="big" id="fcLow" style="font-size:24px"></div>
+<div class="bars" id="fcBars"></div><p style="color:var(--mut);font-size:12.5px">Opening cash $128.6M · buffer floor $15M · demo model</p></div></div>`,
+approvals:()=>`<h2 class="serif" style="font-size:32px">Payment Approvals — maker &amp; checker</h2>
+<p style="color:var(--mut)">The person who prepares a payment can never release it. Try approving your own — the ledger refuses.</p>
+<div class="grid2"><div class="card"><h3 class="serif">PAY-8841 · Delta Yarn Suppliers</h3>
+<p class="mono" data-usd="1240000" style="font-size:22px">$1,240,000</p>
+<label>Prepared by (maker)</label><select id="maker"><option>R. Chowdhury</option><option>S. Rahman</option><option>A. Das</option></select>
+<label>Approved by (checker)</label><select id="checker"><option>R. Chowdhury</option><option>S. Rahman</option><option>A. Das</option></select>
+<div class="tools"><button class="btn copper" id="approveBtn" type="button">Approve &amp; release</button></div><div class="msg" id="apMsg"></div></div>
+<div class="card"><h3 class="serif">Release rules</h3><p style="color:var(--mut);line-height:1.7">Single release limit <b class="mono" data-usd="2000000">$2,000,000</b> · above that, two checkers · value date cannot be a bank holiday · every release writes to the audit trail.</p>
+<button class="btn ghost" data-go="audit" type="button">See audit trail →</button></div></div>`,
+hedges:()=>`<h2 class="serif" style="font-size:32px">Hedge Book — USD/BDT</h2>
+<p style="color:var(--mut)">Policy band 60–80% of 90-day exposure. Outside the band, the desk must explain itself.</p>
+<div class="grid2"><div class="card"><label>90-day USD exposure</label><input type="range" id="hgExp" min="5000000" max="30000000" step="500000" value="18400000"><div class="mono" id="hgExpLbl"></div>
+<label>Hedge ratio — <span id="hgPct"></span></label><input type="range" id="hgRatio" min="0" max="100" step="1" value="72">
+<div class="msg" id="hgMsg"></div></div>
+<div class="card"><span style="color:var(--mut);font-size:12.5px">HEDGED</span><div class="big" id="hgHedged"></div>
+<span style="color:var(--mut);font-size:12.5px">STILL OPEN</span><div class="big" id="hgOpen" style="font-size:24px"></div>
+<p style="color:var(--mut)">Forwards booked at demo rate 121.40 · maturities matched to export receipts.</p></div></div>`,
+pooling:()=>`<h2 class="serif" style="font-size:32px">Cash Pooling — sweep the idle</h2>
+<p style="color:var(--mut)">Each entity keeps its target balance; the surplus sweeps to the header account overnight.</p>
+<div class="grid2"><div class="card"><label>Target balance per entity</label><input type="range" id="poolTarget" min="1000000" max="10000000" step="500000" value="4000000"><div class="mono" id="poolLbl"></div>
+<div class="msg" id="poolMsg"></div></div>
+<div class="card"><span style="color:var(--mut);font-size:12.5px">SWEEP TONIGHT</span><div class="big" id="poolSweep"></div>
+<p style="color:var(--mut)" id="poolDetail"></p></div></div>`,
+covenants:()=>`<h2 class="serif" style="font-size:32px">Covenants — tested before the bank asks</h2>
+<div class="grid2"><div class="card"><label>EBITDA (trailing 12m, $M)</label><input type="range" id="covEbitda" min="20" max="90" step="1" value="54"><div class="mono" id="covELbl"></div>
+<label>Net debt ($M)</label><input type="range" id="covDebt" min="20" max="160" step="2" value="88"><div class="mono" id="covDLbl"></div>
+<div class="msg" id="covMsg"></div></div>
+<div class="card"><span style="color:var(--mut);font-size:12.5px">NET DEBT / EBITDA · LIMIT 3.0×</span><div class="big" id="covRatio"></div>
+<p style="color:var(--mut)">Certificate due quarterly. Headroom is shown in turns, not buried in a footnote.</p></div></div>`,
+phone:()=>`<h2 class="serif" style="font-size:32px;text-align:center">Treasurer Phone App</h2>
+<p style="color:var(--mut);text-align:center" lang="bn">সকালে ঘুম থেকে উঠেই ক্যাশ পজিশন — এক নজরে।</p>
+<div class="phone"><div class="eyebrow">CALDER &amp; WREN</div><h3 class="serif" style="margin:6px 0">Good morning, Rahman</h3>
+<div class="row"><span>Group cash</span><b class="mono">$128.6M</b></div>
+<div class="row"><span>Dhaka operating</span><b class="mono" data-usd="18420000">$18,420,000</b></div>
+<div class="row"><span>Due tomorrow</span><b class="mono" data-usd="1726000">$1,726,000</b></div>
+<div class="row"><span>Awaiting your approval</span><b>2 payments</b></div>
+<div class="row"><span>USD/BDT hedged</span><b>72%</b></div>
+<button class="btn copper" style="width:100%;margin-top:16px" data-go="approvals" type="button">Review approvals</button></div>`,
+checkout:()=>`<h2 class="serif" style="font-size:32px">Get CALDER &amp; WREN</h2>
+<div class="grid2"><div class="card"><h3 class="serif">Corporate Treasury &amp; Liquidity OS — 24 screens</h3>
+<p style="color:var(--mut);line-height:1.7">List <s data-usd="87">$87</s> · Launch Offer −20% applied in shop · Agency licence includes full source code · Figma file in preparation, HTML/source delivered.</p>
+<label>Coupon</label><div class="tools"><input id="coupon" placeholder="Try CALDER10" style="flex:1"><button class="btn ghost" id="couponBtn" type="button">Apply</button></div>
+<div class="msg" id="coMsg"></div></div>
+<div class="card"><span style="color:var(--mut);font-size:12.5px">TOTAL TODAY</span><div class="big" id="coTotal"></div>
+<p style="color:var(--mut)">Demo checkout — no real order is taken on this preview page. Payment methods are configured in the shop.</p>
+<button class="btn copper" id="payBtn" type="button" style="width:100%">Demo checkout</button></div></div>`,
+settings:()=>`<h2 class="serif" style="font-size:32px">Settings</h2><div class="card">
+<label><input type="checkbox" id="mascotToggle" checked> Show signature mascot (removable — or delete its marked code block)</label>
+<label>Theme</label><div class="tools"><button class="btn ghost" id="setLight" type="button">Light ivory</button><button class="btn ghost" id="setDark" type="button">Dark ink</button></div>
+<label>Currency</label><div class="tools"><button class="btn ghost" id="setUsd" type="button">USD $</button><button class="btn ghost" id="setBdt" type="button">BDT ৳ (demo rate 122)</button></div>
+<p style="color:var(--mut)">Preferences persist on this device. Press <b>Ctrl+K</b> anywhere for the 24-screen directory.</p></div>`};
+
+const main=$('#main');
+main.innerHTML=SCREENS.map(([id])=>`<section class="screen" id="s-${id}">${SPECIAL[id]?SPECIAL[id]():regHTML(id)}</section>`).join('');
+let lastGrp='';$('#tabs').innerHTML=SCREENS.map(([id,name,grp])=>{const g=grp!==lastGrp?`<span class="grp">${grp.toUpperCase()}</span>`:'';lastGrp=grp;return g+`<button data-go="${id}" type="button">${name}</button>`}).join('');
+$('#bottomnav').innerHTML=[['overview','Desk'],['forecast','Forecast'],['approvals','Approve'],['fx','FX'],['phone','Phone']].map(([id,n])=>`<button data-go="${id}" type="button">${n}</button>`).join('');
+function go(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+$$('#tabs button,#bottomnav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+window.scrollTo({top:0,behavior:'smooth'});observeReveals()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
+const a=e.target.closest('[data-add]');if(a){const id=a.dataset.add;const v=$('#add-'+id).value.trim();const m=$('#msg-'+id);
+if(!v){m.textContent='Name the row first.';m.className='msg bad';return}
+if(state[id].some(r=>String(r[0]).toLowerCase()===v.toLowerCase())){m.textContent='Refused — “'+v+'” already exists in this register.';m.className='msg bad';return}
+state[id].push([v,'—','—',0,'warn']);$('#add-'+id).value='';m.textContent='Added “'+v+'” as Watch — complete its details to clear it.';m.className='msg good';paintReg(id)}
+const c=e.target.closest('[data-csv]');if(c){const id=c.dataset.csv;const csv=[REG[id].cols.join(','),...state[id].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(','))].join('\n');
+const a2=document.createElement('a');a2.href=(URL.createObjectURL?URL.createObjectURL(new Blob([csv],{type:'text/csv'})):'data:text/csv;charset=utf-8,'+encodeURIComponent(csv));a2.download='calder-'+id+'.csv';a2.click()}});
+Object.keys(REG).forEach(id=>{paintReg(id);$('#q-'+id).addEventListener('input',()=>paintReg(id));$('#f-'+id).addEventListener('change',()=>paintReg(id))});
+function observeReveals(){if(!('IntersectionObserver' in window)){$$('.reveal').forEach(el=>el.classList.add('in'));return}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.15});$$('.reveal').forEach(el=>io.observe(el))}
+// forecast
+function renderForecast(){const iEl=$('#fcIn');if(!iEl)return;const inn=+iEl.value,out=+$('#fcOut').value,one=+$('#fcOne').value;
+$('#inLbl').textContent=fmt(inn)+'/wk';$('#outLbl').textContent=fmt(out)+'/wk';
+let cash=128600000,low=cash,lowWk=0;const pts=[];
+for(let w=1;w<=13;w++){cash+=inn-out-(w===6?one:0);pts.push(cash);if(cash<low){low=cash;lowWk=w}}
+$('#fcEnd').textContent=fmt(pts[12]);$('#fcLow').textContent=fmt(low)+' · week '+lowWk;
+const max=Math.max(...pts,128600000);
+$('#fcBars').innerHTML=pts.map(p=>`<i class="${p<15000000?'low':''}" style="height:${Math.max(4,p/max*100)}%" title="${fmt(p)}"></i>`).join('');
+const m=$('#fcMsg');if(low<15000000){m.textContent='⚠ Buffer breach in week '+lowWk+' — draw the revolver or defer the one-off outflow.';m.className='msg bad'}
+else{m.textContent='✓ Buffer intact all 13 weeks. Low point week '+lowWk+'.';m.className='msg good'}}
+['fcIn','fcOut','fcOne'].forEach(id=>$('#'+id).addEventListener('input',renderForecast));
+// approvals
+$('#approveBtn').onclick=()=>{const mk=$('#maker').value,ck=$('#checker').value,m=$('#apMsg');
+if(mk===ck){m.textContent='Refused — maker and checker are the same person ('+mk+'). Segregation of duties is not optional.';m.className='msg bad';return}
+m.textContent='✓ PAY-8841 released by '+ck+', prepared by '+mk+'. Written to the audit trail.';m.className='msg good'};
+// hedge
+function renderHedge(){const e=$('#hgExp');if(!e)return;const exp=+e.value,r=+$('#hgRatio').value;
+$('#hgExpLbl').textContent=fmt(exp);$('#hgPct').textContent=r+'%';
+$('#hgHedged').textContent=fmt(exp*r/100);$('#hgOpen').textContent=fmt(exp*(100-r)/100);
+const m=$('#hgMsg');if(r<60){m.textContent='⚠ Below the 60% policy floor — the desk owes the CFO a note.';m.className='msg bad'}
+else if(r>80){m.textContent='⚠ Above the 80% ceiling — over-hedging locks in cost.';m.className='msg bad'}
+else{m.textContent='✓ Inside the 60–80% policy band.';m.className='msg good'}}
+['hgExp','hgRatio'].forEach(id=>$('#'+id).addEventListener('input',renderHedge));
+// pooling
+const ENT=[['Padma Textiles',38400000],['Padma Knitwear',12700000],['Padma Logistics',6100000],['Padma Europe BV',2840000],['Padma Holdings',24900000]];
+function renderPool(){const t=$('#poolTarget');if(!t)return;const target=+t.value;$('#poolLbl').textContent=fmt(target)+' per entity';
+let sweep=0,parts=[];ENT.forEach(([n,b])=>{const s=Math.max(0,b-target);sweep+=s;if(s)parts.push(n+' '+fmt(s))});
+$('#poolSweep').textContent=fmt(sweep);
+$('#poolDetail').textContent='From: '+parts.join(' · ')+'. Entities below target are topped up first — Europe BV is under target and receives before any sweep.';
+$('#poolMsg').textContent='✓ Sweep respects every entity target.';$('#poolMsg').className='msg good'}
+$('#poolTarget').addEventListener('input',renderPool);
+// covenants
+function renderCov(){const e=+$('#covEbitda').value,d=+$('#covDebt').value;$('#covELbl').textContent='$'+e+'M';$('#covDLbl').textContent='$'+d+'M';
+const r=d/e;$('#covRatio').textContent=r.toFixed(2)+'×';
+const m=$('#covMsg');if(r>3){m.textContent='⚠ Covenant breach — ratio above the 3.0× limit. Lender waiver needed.';m.className='msg bad'}
+else if(r>2.6){m.textContent='Watch — headroom under 0.4 turns.';m.className='msg bad'}
+else{m.textContent='✓ Comfortable headroom: '+(3-r).toFixed(2)+' turns.';m.className='msg good'}}
+['covEbitda','covDebt'].forEach(id=>$('#'+id).addEventListener('input',renderCov));
+// checkout
+let coupon=false;function renderCo(){$('#coTotal').textContent=fmt(69.60*(coupon?0.9:1))}
+$('#couponBtn').onclick=()=>{const v=$('#coupon').value.trim().toUpperCase();const m=$('#coMsg');
+if(v==='CALDER10'){coupon=true;m.textContent='✓ CALDER10 applied — extra 10% off.';m.className='msg good'}
+else{coupon=false;m.textContent='That coupon is not recognised.';m.className='msg bad'}renderCo()};
+$('#payBtn').onclick=()=>{const m=$('#coMsg');m.textContent='Demo order placed — '+fmt(69.60*(coupon?0.9:1))+'. No real payment was taken on this preview.';m.className='msg good'};
+// settings
+$('#setLight').onclick=()=>{theme='light';paintTheme()};$('#setDark').onclick=()=>{theme='dark';paintTheme()};
+$('#setUsd').onclick=()=>{cur='USD';paintMoney();renderForecast();renderHedge();renderPool();renderCo()};
+$('#setBdt').onclick=()=>{cur='BDT';paintMoney();renderForecast();renderHedge();renderPool();renderCo()};
+$('#mascotToggle').addEventListener('change',e=>{try{localStorage.setItem('calder-mascot',e.target.checked?'on':'off');localStorage.setItem('forge-signature-mascot',e.target.checked?'on':'off')}catch(_){}
+const w=$('#mascot');if(w)w.style.display=e.target.checked?'':'none'});
+// seal tilt
+const seal=$('#seal');if(seal&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+seal.parentElement.addEventListener('pointermove',e=>{const r=seal.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+seal.style.transform=`rotateY(${x*26}deg) rotateX(${-y*22}deg)`});
+seal.parentElement.addEventListener('pointerleave',()=>seal.style.transform='')}
+// cmdk
+const cmdk=$('#cmdk');
+function paintCmdk(q=''){ $('#cmdkList').innerHTML=SCREENS.filter(s=>s[1].toLowerCase().includes(q.toLowerCase())).map(s=>`<button type="button" data-cmd="${s[0]}">${s[1]} <span style="color:var(--mut)">· ${s[2]}</span></button>`).join('');
+$$('#cmdkList [data-cmd]').forEach(b=>b.onclick=()=>{cmdk.style.display='none';go(b.dataset.cmd)})}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmdk.style.display='grid';paintCmdk();$('#cmdkInput').focus()}
+if(e.key==='Escape')cmdk.style.display='none'});
+$('#cmdkInput').addEventListener('input',e=>paintCmdk(e.target.value));
+cmdk.addEventListener('click',e=>{if(e.target===cmdk)cmdk.style.display='none'});
+paintTheme();paintMoney();renderForecast();renderHedge();renderPool();renderCov();renderCo();go('overview');
+</script></body></html>

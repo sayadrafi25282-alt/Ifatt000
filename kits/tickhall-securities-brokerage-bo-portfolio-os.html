@@ -1,0 +1,572 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TICKHALL Securities — Brokerage, BO Account &amp; Portfolio OS</title>
+<meta name="description" content="TICKHALL fictional securities brokerage UI kit: market watch, order ticket, portfolio, BO accounts, IPO, margin, ledger, dividends and investor app. Demo data only, not investment advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Work Sans","Hind Siliguri",sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;
+background-image:repeating-linear-gradient(0deg,transparent 0 27px,var(--rule) 27px 28px)}
+:root{--bg:#f4f1e8;--paper:#fbf8ef;--card:#fffdf4;--ink:#141310;--mut:#5c584c;--red:#c8102e;--green:#0e7a3d;--amber:#b97a08;--line:rgba(20,19,16,.55);--rule:rgba(20,19,16,.06);--glass:rgba(251,248,239,.85);--shadow:6px 6px 0 rgba(20,19,16,.9)}
+[data-theme=dark]{--bg:#0d0f0c;--paper:#141713;--card:#181c16;--ink:#f0ecdc;--mut:#a9a58f;--red:#ff5a70;--green:#3fd67c;--amber:#ffb52e;--line:rgba(240,236,220,.5);--rule:rgba(240,236,220,.05);--glass:rgba(20,23,19,.88);--shadow:6px 6px 0 rgba(0,0,0,.85)}
+a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.tape{background:#141310;color:#f4f1e8;overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:60}
+.tape .run{display:inline-block;padding:7px 0;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;animation:tape 38s linear infinite}
+.tape b{color:#3fd67c}.tape i{color:#ff5a70;font-style:normal}.tape span{margin:0 18px}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.masthead{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:16px clamp(14px,3vw,36px) 10px;border-bottom:4px double var(--line)}
+.logo{font-family:Oswald,sans-serif;font-size:clamp(30px,4.4vw,46px);font-weight:700;letter-spacing:.04em;line-height:1;text-transform:uppercase}
+.logo em{color:var(--red);font-style:normal}.logo small{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.34em;color:var(--mut);margin-top:5px}
+.masthead .right{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.pill{border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 15px;font-weight:800;font-size:13px;box-shadow:3px 3px 0 var(--ink)}
+.pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.search{display:flex;gap:8px;align-items:center;border:2px solid var(--ink);background:var(--card);padding:8px 13px;font-weight:700;font-size:13px;color:var(--mut)}
+.search kbd{font-family:"JetBrains Mono",monospace;border:1px solid var(--line);padding:1px 6px;font-size:11px;color:var(--ink)}
+.tabs{position:sticky;top:34px;z-index:55;display:flex;gap:0;overflow-x:auto;background:var(--bg);border-bottom:3px solid var(--ink);padding:0 clamp(8px,2vw,28px)}
+.tabs button{white-space:nowrap;background:transparent;border:0;border-right:1px solid var(--rule);color:var(--mut);padding:12px 15px;font-family:Oswald,sans-serif;font-size:14.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.tabs button:hover{color:var(--red)}.tabs button.on:hover{color:var(--bg)}
+.screen{display:none;padding:clamp(22px,3.4vw,44px);max-width:1260px;margin:auto}
+.screen.active{display:block;animation:fadeUp .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;color:var(--red);font-weight:800;font-size:11.5px}
+h1,h2{font-family:Oswald,sans-serif;font-weight:700;line-height:1.02;margin:10px 0;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(42px,6vw,78px)}h2{font-size:clamp(32px,4.6vw,54px)}h3{font-family:Oswald,sans-serif;margin:6px 0 10px;font-size:21px;text-transform:uppercase;letter-spacing:.05em}
+h1 em,h2 em{color:var(--green);font-style:normal}
+.lead{color:var(--mut);font-size:17px;line-height:1.65;max-width:720px}
+.bn{font-family:"Hind Siliguri",sans-serif;color:var(--green);font-weight:700}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:2px solid var(--ink);padding:20px;box-shadow:var(--shadow);position:relative}
+.card.flat{box-shadow:none}
+.kpi b{font-family:"JetBrains Mono",monospace;font-size:clamp(24px,3vw,36px);display:block}
+.kpi small{color:var(--mut);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}
+.up{color:var(--green);font-weight:800}.dn{color:var(--red);font-weight:800}
+.tilt{transform-style:preserve-3d;transition:transform .22s ease-out;overflow:hidden}
+.tilt:after{content:"";position:absolute;inset:0;background:radial-gradient(340px 200px at var(--mx,50%) var(--my,50%),rgba(63,214,124,.18),transparent 65%);pointer-events:none}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:var(--mut);padding:9px 10px;border-bottom:3px solid var(--ink)}
+.tbl td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:hover td{background:color-mix(in srgb,var(--green) 7%,transparent)}
+.mono{font-family:"JetBrains Mono",monospace}.mut{color:var(--mut)}.small{font-size:13px}
+.tag{display:inline-block;padding:3px 10px;font-size:11.5px;font-weight:800;border:2px solid var(--ink)}
+.tag.open{color:var(--green);border-color:var(--green)}.tag.warn{color:var(--amber);border-color:var(--amber)}.tag.bad{color:var(--red);border-color:var(--red)}
+.btn{background:var(--ink);color:var(--bg);border:2px solid var(--ink);padding:11px 20px;font-weight:800;box-shadow:4px 4px 0 rgba(20,19,16,.35)}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.buy{background:var(--green);border-color:var(--green);color:#fff}.btn.sell{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none}
+.btn.sm{padding:7px 14px;font-size:13px}
+.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.field input,.field select,.field textarea{border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:11px 13px;width:100%}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.toolbar input,.toolbar select{border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:10px 14px}
+.out{margin-top:14px;border:2px dashed var(--green);padding:14px 16px;background:color-mix(in srgb,var(--green) 7%,transparent);line-height:1.65;white-space:pre-wrap}
+.out:empty{display:none}
+.slot{display:flex;justify-content:space-between;gap:10px;align-items:center;border:2px solid var(--ink);padding:13px 16px;background:var(--card)}
+.stage{perspective:1300px;min-height:430px;position:relative;margin:10px 0 4px;border:3px solid var(--ink);background:linear-gradient(180deg,#171a15,#0d0f0c);box-shadow:var(--shadow);overflow:hidden}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .3s ease-out}
+.gridfloor{position:absolute;left:-10%;right:-10%;bottom:-6%;height:46%;transform:rotateX(62deg);transform-origin:bottom;
+background:repeating-linear-gradient(90deg,rgba(63,214,124,.28) 0 2px,transparent 2px 56px),repeating-linear-gradient(0deg,rgba(63,214,124,.22) 0 2px,transparent 2px 40px)}
+.candles{position:absolute;left:7%;right:7%;bottom:20%;height:56%;display:flex;align-items:flex-end;gap:3.2%}
+.candle{flex:1;position:relative;transform-style:preserve-3d;animation:bob 4s ease-in-out infinite}
+.candle i{position:absolute;left:50%;bottom:0;width:3px;transform:translateX(-50%);background:currentColor;opacity:.75}
+.candle b{position:absolute;left:12%;right:12%;bottom:18%;background:currentColor;box-shadow:0 14px 26px rgba(0,0,0,.5),inset -8px 0 14px rgba(0,0,0,.28)}
+.candle.g{color:#3fd67c}.candle.r{color:#ff5a70}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.trend{position:absolute;left:6%;right:6%;bottom:38%;height:3px;background:linear-gradient(90deg,#ffb52e,#3fd67c);transform:rotate(-9deg);transform-origin:left;box-shadow:0 0 18px rgba(63,214,124,.8)}
+.chip{position:absolute;background:var(--glass);backdrop-filter:blur(10px);border:2px solid var(--ink);padding:11px 15px;font-weight:800;font-size:13.5px;box-shadow:4px 4px 0 rgba(0,0,0,.6);animation:bob 5s ease-in-out infinite;z-index:3;color:var(--ink)}
+.chip small{display:block;color:var(--mut);font-weight:700}
+.indexboard{position:absolute;left:22px;top:20px;color:#f4f1e8;z-index:3}
+.indexboard .big{font-family:"JetBrains Mono",monospace;font-size:clamp(30px,4.4vw,52px);font-weight:800}
+.indexboard small{letter-spacing:.3em;color:#ffb52e;font-weight:800}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.bar-row{display:grid;grid-template-columns:130px 1fr 64px;gap:12px;align-items:center;margin:10px 0;font-size:13.5px;font-weight:700}
+.bar{height:15px;border:2px solid var(--ink);overflow:hidden;background:var(--paper)}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--green) 0 10px,#0a5c2e 10px 20px);transition:width 1.1s cubic-bezier(.2,.9,.3,1)}
+.phone{width:min(340px,92vw);margin:auto;border:10px solid #141310;border-radius:42px;background:var(--paper);overflow:hidden;box-shadow:10px 10px 0 rgba(20,19,16,.5)}
+.phone .ph-head{background:#141310;color:#f4f1e8;padding:22px 20px 16px}
+.phone .ph-body{padding:18px;display:grid;gap:12px}
+.ph-card{border:2px solid var(--ink);padding:14px;background:var(--card)}
+.ph-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink)}
+.ph-tabs button{background:transparent;border:0;padding:13px 4px;font-weight:800;font-size:12.5px;color:var(--mut)}
+.ph-tabs button.on{color:var(--green)}
+.faq-item{border:2px solid var(--ink);margin-bottom:11px;background:var(--card)}
+.faq-item button{width:100%;text-align:left;background:transparent;border:0;padding:16px 18px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;gap:12px}
+.faq-item .fa{display:none;padding:0 18px 16px;color:var(--mut);line-height:1.65}
+.faq-item.open .fa{display:block}
+.dir{position:fixed;inset:0;z-index:90;background:rgba(10,12,9,.6);backdrop-filter:blur(6px);display:none;place-items:start center;padding:9vh 16px}
+.dir.open{display:grid}
+.dir-box{width:min(560px,94vw);background:var(--paper);border:3px solid var(--ink);padding:20px;box-shadow:var(--shadow)}
+.dir-box input{width:100%;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:13px 15px;margin-bottom:12px}
+#dirList{display:grid;gap:4px;max-height:52vh;overflow:auto}
+#dirList button{text-align:left;background:transparent;border:0;padding:10px 13px;font-weight:700;color:var(--ink)}
+#dirList button:hover{background:color-mix(in srgb,var(--green) 14%,transparent)}
+#mascot{position:fixed;right:16px;bottom:16px;z-index:70;width:46px;height:46px;display:grid;place-items:center;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4));animation:bob 4.6s ease-in-out infinite}
+.buybar{display:none}
+footer{padding:26px clamp(16px,3vw,40px) 96px;color:var(--mut);font-size:13px;line-height:1.7;border-top:4px double var(--line)}
+@media(max-width:900px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+@media(max-width:760px){.g4,.g3{grid-template-columns:1fr 1fr}.stage{min-height:360px}.tabs{top:34px}
+.buybar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:80;gap:10px;align-items:center;background:var(--glass);backdrop-filter:blur(14px);border:3px solid var(--ink);padding:11px 14px;box-shadow:var(--shadow)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="tape" aria-hidden="true"><div class="run" id="tapeRun"></div></div>
+<header class="masthead"><div class="logo">Tick<em>hall</em> Securities<small>Brokerage · BO Account · Portfolio OS</small></div>
+<div class="right"><button class="search" onclick="openDir()">Jump to screen <kbd>Ctrl K</kbd></button>
+<button class="pill" id="curBtn" onclick="toggleCur()">৳ BDT</button>
+<button class="pill" id="themeBtn" onclick="toggleTheme()">☾ Dark</button>
+<button class="pill" onclick="go('buy')">Buy this kit — $87</button></div></header>
+<nav class="tabs" id="tabNav"></nav>
+<main id="main">
+
+<section class="screen" id="s-overview"><p class="eyebrow">Trading floor · Demo data · Not investment advice</p>
+<h1>The trading floor,<br><em>in your pocket.</em></h1>
+<p class="lead">A complete fictional brokerage desk — market watch, order ticket, BO accounts, IPO, margin, ledger and dividends — for brokers, fintech teams and agencies building investor platforms. <span class="bn">শেয়ার বাজার এখন হাতের মুঠোয়।</span></p>
+<div class="stage" id="stage"><div class="scene" id="scene"><div class="gridfloor"></div>
+<div class="indexboard"><small>THX-100 INDEX · DEMO</small><div class="big">6,284.17</div><div class="up">▲ +77.42 (+1.24%) today</div></div>
+<div class="candles" id="candles"></div><div class="trend"></div>
+<div class="chip" style="right:5%;top:16%">VELMARA ৳312.40<small class="up">▲ +4.2% · Pharma</small></div>
+<div class="chip" style="right:16%;bottom:12%;animation-delay:1.2s">Portfolio ৳1,200,000<small>Cash ৳187,900 ready</small></div>
+<div class="chip" style="left:5%;bottom:10%;animation-delay:2s">IPO open · ORBITEL<small>Apply by Thu 5:00 PM</small></div>
+</div></div>
+<div class="grid g4" style="margin-top:20px">
+<div class="card kpi tilt"><small>Active BO accounts</small><b><span class="count" data-to="48260">48,260</span></b><span class="mut small">48,260 active BO accounts</span></div>
+<div class="card kpi tilt"><small>Turnover today</small><b>৳842 cr</b><span class="mut small">৳842 crore turnover today</span></div>
+<div class="card kpi tilt"><small>Orders today</small><b><span class="count" data-to="96480">96,480</span></b><span class="mut small">96,480 orders today</span></div>
+<div class="card kpi tilt"><small>Online orders</small><b>62%</b><span class="mut small">62% online orders</span></div></div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card reveal"><h3>Top gainers</h3><p class="mono">VELMARA 312.40 <span class="up">+4.2%</span><br>ORBITEL 48.60 <span class="up">+3.1%</span><br>TISTASTEEL 96.20 <span class="up">+2.4%</span></p><button class="btn sm" onclick="go('market')">Open market watch</button></div>
+<div class="card reveal"><h3>Your portfolio</h3><p>Securities <b class="mono" data-bdt="1012100">৳1,012,100</b> + cash <b class="mono" data-bdt="187900">৳187,900</b> = <b class="mono" data-bdt="1200000">৳1,200,000</b> total.</p><button class="btn sm ghost" onclick="go('portfolio')">View portfolio</button></div>
+<div class="card reveal"><h3>Desk notices</h3><p class="mut">BO annual fee ৳450 due 30 Jun · Dividend record date Fri · Margin interest posts monthly.</p><button class="btn sm ghost" onclick="go('alerts')">Price alerts</button></div></div>
+<p class="small mut" style="margin-top:16px">All companies, prices and accounts in this kit are fictional demo data. Nothing here is investment advice or a real exchange feed.</p></section>
+
+<section class="screen" id="s-market"><p class="eyebrow">Market watch</p><h2>Every ticker, <em>one board.</em></h2>
+<div class="toolbar"><input id="mktQ" placeholder="Search ticker or company…" oninput="mktRender()">
+<select id="mktSector" onchange="mktRender()"><option value="">All sectors</option><option>Pharma</option><option>Telecom</option><option>Steel</option><option>Cement</option><option>Bank</option><option>Food</option></select>
+<select id="mktSort" onchange="mktRender()"><option value="chg">Sort: % change</option><option value="price">Sort: price</option><option value="vol">Sort: volume</option><option value="name">Sort: name</option></select></div>
+<div class="card flat" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Ticker</th><th>Company</th><th>Sector</th><th>LTP ৳</th><th>Change</th><th>Volume</th><th></th></tr></thead><tbody id="mktBody"></tbody></table>
+<p id="mktEmpty" class="mut" style="display:none">No tickers match — try another search. Nothing is hidden; the board is simply empty for that filter.</p></div>
+<div class="out" id="mktOut"></div></section>
+
+<section class="screen" id="s-watchlist"><p class="eyebrow">Watchlist</p><h2>Watch first, <em>trade second.</em></h2>
+<p class="lead">Star tickers from Market Watch. Your list is saved on this device.</p>
+<div id="watchGrid" class="grid g3"></div><div class="out" id="watchOut"></div></section>
+
+<section class="screen" id="s-stock"><p class="eyebrow">Stock detail</p><h2 id="stkTitle">VELMARA <em>Pharma</em></h2>
+<div class="grid g4"><div class="card kpi"><small>Last traded price</small><b id="stkLtp">৳312.40</b><span class="up" id="stkChg">+4.2% today</span></div>
+<div class="card kpi"><small>52-week range</small><b id="stkRange">218 – 340</b><span class="mut small">demo range</span></div>
+<div class="card kpi"><small>P/E ratio</small><b id="stkPe">14.8</b><span class="mut small">trailing, demo</span></div>
+<div class="card kpi"><small>Dividend yield</small><b id="stkYld">3.2%</b><span class="mut small">last declared</span></div></div>
+<div class="card" style="margin-top:16px"><h3>Why it moved (demo note)</h3><p class="mut" id="stkNote">Quarterly earnings beat the desk estimate; export orders rose. This is fictional demo commentary, not research or advice.</p>
+<div class="toolbar"><button class="btn buy" onclick="prefillOrder('VELMARA','BUY')">Buy VELMARA</button><button class="btn sell" onclick="prefillOrder('VELMARA','SELL')">Sell VELMARA</button><button class="btn ghost" onclick="go('screener')">Compare in screener</button></div></div></section>
+
+<section class="screen" id="s-order"><p class="eyebrow">Order ticket</p><h2>Place the order, <em>see the maths.</em></h2>
+<div class="grid g2"><div class="card"><div class="field"><label>Side</label><select id="ordSide" onchange="ordCalc()"><option>BUY</option><option>SELL</option></select></div>
+<div class="field"><label>Ticker</label><select id="ordTicker" onchange="ordSync()"></select></div>
+<div class="field"><label>Quantity (shares)</label><input id="ordQty" type="number" value="500" min="1" oninput="ordCalc()"></div>
+<div class="field"><label>Limit price ৳</label><input id="ordPrice" type="number" step="0.10" value="312.40" oninput="ordCalc()"></div>
+<button class="btn buy" id="ordBtn" onclick="placeOrder()">Place BUY order</button><div class="out" id="ordOut"></div></div>
+<div class="card flat"><h3>Ticket summary</h3><p class="mono" id="ordSummary"></p>
+<p class="mut small">Commission 0.25% of trade value (demo rate). Buying power = cash ৳187,900. You hold 2,000 VELMARA, 5,000 ORBITEL, 1,500 TISTASTEEL — sells beyond holdings are refused. Orders here are simulated; no real order reaches any exchange.</p></div></div></section>
+
+<section class="screen" id="s-orders"><p class="eyebrow">Orders</p><h2>Open, filled, <em>cancelled.</em></h2>
+<div class="card flat" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Ref</th><th>Side</th><th>Ticker</th><th>Qty</th><th>Price ৳</th><th>Status</th><th></th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+<div class="out" id="ordersOut"></div></section>
+
+<section class="screen" id="s-portfolio"><p class="eyebrow">Portfolio</p><h2>Holdings that <em>add up.</em></h2>
+<div class="card flat" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Ticker</th><th>Qty</th><th>Avg cost ৳</th><th>LTP ৳</th><th>Market value ৳</th><th>Gain</th></tr></thead><tbody id="portBody"></tbody></table></div>
+<div class="grid g3" style="margin-top:16px"><div class="card kpi"><small>Securities</small><b data-bdt="1012100">৳1,012,100</b></div>
+<div class="card kpi"><small>Cash</small><b data-bdt="187900">৳187,900</b></div>
+<div class="card kpi"><small>Total portfolio</small><b data-bdt="1200000">৳1,200,000</b><span class="mut small">৳1,012,100 + ৳187,900 = ৳1,200,000</span></div></div>
+<div class="card" style="margin-top:16px"><h3>Allocation</h3><div id="allocBars"></div></div></section>
+
+<section class="screen" id="s-bo"><p class="eyebrow">BO accounts</p><h2>Beneficiary owners, <em>kept straight.</em></h2>
+<div class="toolbar"><input id="boQ" placeholder="Search name or BO ID…" oninput="boRender()">
+<select id="boType" onchange="boRender()"><option value="">All types</option><option>Individual</option><option>Joint</option><option>NRB</option><option>Company</option></select>
+<button class="btn sm ghost" onclick="boCSV()">Export CSV</button></div>
+<div class="card flat" style="overflow-x:auto"><table class="tbl"><thead><tr><th>BO ID</th><th>Holder</th><th>Type</th><th>Balance ৳</th><th>KYC</th><th>Status</th></tr></thead><tbody id="boBody"></tbody></table>
+<p id="boEmpty" class="mut" style="display:none">No BO accounts match that search.</p></div><div class="out" id="boOut"></div></section>
+
+<section class="screen" id="s-openbo"><p class="eyebrow">Open BO account</p><h2>New investor, <em>ten minutes.</em></h2>
+<div class="grid g2"><div class="card"><div class="field"><label>Full name</label><input id="nbName" value="Farhana Islam"></div>
+<div class="field"><label>NID number (10, 13 or 17 digits)</label><input id="nbNid" value="1988261234567"></div>
+<div class="field"><label>Account type</label><select id="nbType"><option>Individual</option><option>Joint</option><option>NRB</option><option>Company</option></select></div>
+<div class="field"><label>Nominee name</label><input id="nbNom" value="Rahim Islam"></div>
+<button class="btn" onclick="openBO()">Open BO account — fee ৳450/year</button><div class="out" id="nbOut"></div></div>
+<div class="card flat"><h3>What you need</h3><p class="mut">NID, bank account, nominee photo and signature (demo checklist). Annual BO maintenance fee is ৳450. Duplicate NID applications are refused so one person cannot open the same account twice. <span class="bn">বিও অ্যাকাউন্ট খুলতে এনআইডি লাগবে।</span></p></div></div></section>
+
+<section class="screen" id="s-ipo"><p class="eyebrow">IPO centre</p><h2>Apply, allot, <em>refund.</em></h2>
+<div class="grid g2"><div class="card"><h3>ORBITEL Ltd — IPO open</h3><p class="mut">Offer price ৳48.60 · Minimum application ৳10,000 · Closes Thu 5:00 PM · Fictional demo offer.</p>
+<div class="field"><label>Application amount ৳</label><input id="ipoAmt" type="number" value="20000"></div>
+<button class="btn" onclick="ipoApply()">Apply for IPO</button><div class="out" id="ipoOut"></div></div>
+<div class="card flat"><h3>How allotment works here</h3><p class="mut">Demo model: if oversubscribed 2.5×, a ৳20,000 application is allotted ৳8,000 of shares and ৳12,000 is refunded to your ledger. Applications below ৳10,000 and duplicate applications are refused.</p>
+<p class="mono">20,000 ÷ 2.5 = 8,000 allotted<br>20,000 − 8,000 = 12,000 refund</p></div></div></section>
+
+<section class="screen" id="s-margin"><p class="eyebrow">Margin loan</p><h2>Borrow with <em>eyes open.</em></h2>
+<div class="grid g2"><div class="card"><p class="mono">Securities ৳1,012,100<br>Margin loan ৳350,000<br>Equity ratio (1,012,100 − 350,000) ÷ 1,012,100 = 65.4%</p>
+<div class="field"><label>Repay amount ৳</label><input id="mgRepay" type="number" value="50000"></div>
+<button class="btn" onclick="marginRepay()">Repay margin</button><div class="out" id="mgOut"></div></div>
+<div class="card flat"><h3>Interest maths</h3><p class="mono">৳350,000 × 12% × 30 ÷ 360 = ৳3,500</p>
+<p class="mut">Demo rate 12% per year. If the equity ratio falls below 40% the desk issues a margin call — shown honestly, never hidden. Repaying more than the loan is refused.</p>
+<p>Loan balance now: <b class="mono" id="mgBal">৳350,000</b></p></div></div></section>
+
+<section class="screen" id="s-ledger"><p class="eyebrow">Ledger &amp; cash</p><h2>Every taka, <em>accounted.</em></h2>
+<div class="card flat" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Date</th><th>Entry</th><th>Debit ৳</th><th>Credit ৳</th><th>Balance ৳</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
+<p class="mono" style="margin-top:14px">261,700 − 156,590.50 + 84,000 − 1,209.50 = 187,900 closing cash</p>
+<button class="btn sm ghost" onclick="ledgerCSV()">Export ledger CSV</button><div class="out" id="ledgerOut"></div></section>
+
+<section class="screen" id="s-cash"><p class="eyebrow">Deposits &amp; withdrawals</p><h2>Money in, <em>money out.</em></h2>
+<div class="grid g2"><div class="card"><p>Cash balance: <b class="mono" id="cashBal">৳187,900</b></p>
+<div class="field"><label>Amount ৳</label><input id="cashAmt" type="number" value="25000"></div>
+<div class="field"><label>Method</label><select id="cashMethod"><option>Bank transfer</option><option>bKash</option><option>Nagad</option><option>BEFTN</option></select></div>
+<div class="toolbar"><button class="btn buy" onclick="cashMove(1)">Deposit</button><button class="btn sell" onclick="cashMove(-1)">Withdraw</button></div>
+<div class="out" id="cashOut"></div></div>
+<div class="card flat"><h3>Rules shown upfront</h3><p class="mut">Withdrawals above your cash balance are refused. Deposits by bank transfer clear same day in this demo; mobile banking shows a ৳0 fee line so there are no surprise charges.</p></div></div></section>
+
+<section class="screen" id="s-dividends"><p class="eyebrow">Dividends</p><h2>Declared, taxed, <em>credited.</em></h2>
+<div class="grid g2"><div class="card"><h3>VELMARA — 15% cash dividend</h3>
+<p class="mono">Face value ৳10 × 15% = ৳1.50 per share<br>2,000 shares × ৳1.50 = ৳3,000 gross<br>Tax 10% = ৳300 · Net credit ৳2,700</p>
+<button class="btn" onclick="claimDiv()">Credit dividend to ledger</button><div class="out" id="divOut"></div></div>
+<div class="card flat"><h3>Upcoming record dates</h3><p class="mono">ORBITEL — 10% stock · Fri<br>TISTASTEEL — 8% cash · next Mon<br>KOROTOA — no dividend declared</p>
+<p class="mut small">Stock dividends add shares, not cash — the kit labels them separately so totals never mix.</p></div></div></section>
+
+<section class="screen" id="s-corporate"><p class="eyebrow">Corporate actions</p><h2>Splits, rights, <em>bonus shares.</em></h2>
+<div class="grid g3"><div class="card"><h3>Bonus shares</h3><p class="mut">ORBITEL 10% stock dividend: 5,000 shares → +500 bonus = 5,500 shares. Cost per share adjusts down; total value unchanged on the day.</p><p class="mono">5,000 × 10% = 500 bonus</p></div>
+<div class="card"><h3>Rights issue</h3><p class="mut">TISTASTEEL 1R:2 at ৳60 — holding 1,500 shares entitles you to 750 rights shares for ৳45,000.</p><p class="mono">750 × ৳60 = ৳45,000</p>
+<button class="btn sm" onclick="rightsApply()">Subscribe rights</button><div class="out" id="rightsOut"></div></div>
+<div class="card"><h3>Share split</h3><p class="mut">VELMARA proposes 2-for-1: 2,000 shares at ৳312.40 become 4,000 at ৳156.20. Same ৳624,800 value.</p><p class="mono">4,000 × 156.20 = 624,800</p></div></div></section>
+
+<section class="screen" id="s-research"><p class="eyebrow">Research desk</p><h2>Notes, not <em>promises.</em></h2>
+<div class="toolbar"><input id="resQ" placeholder="Search research notes…" oninput="resRender()">
+<select id="resRating" onchange="resRender()"><option value="">All ratings</option><option>Buy</option><option>Hold</option><option>Reduce</option></select></div>
+<div id="resGrid" class="grid g3"></div>
+<p class="small mut">Demo research on fictional companies. Ratings are illustrative UI states, never investment advice.</p></section>
+
+<section class="screen" id="s-screener"><p class="eyebrow">Stock screener</p><h2>Filter the board <em>your way.</em></h2>
+<div class="card"><div class="grid g3"><div class="field"><label>Max P/E</label><input id="scrPe" type="number" value="15"></div>
+<div class="field"><label>Min dividend yield %</label><input id="scrYld" type="number" step="0.1" value="2"></div>
+<div class="field"><label>Sector</label><select id="scrSector"><option value="">All sectors</option><option>Pharma</option><option>Telecom</option><option>Steel</option><option>Cement</option><option>Bank</option><option>Food</option></select></div></div>
+<button class="btn" onclick="screenerRun()">Run screener</button><div class="out" id="scrOut"></div></div>
+<div class="card flat" style="margin-top:16px;overflow-x:auto"><table class="tbl"><thead><tr><th>Ticker</th><th>Sector</th><th>LTP ৳</th><th>P/E</th><th>Yield</th></tr></thead><tbody id="scrBody"></tbody></table></div></section>
+
+<section class="screen" id="s-alerts"><p class="eyebrow">Price alerts</p><h2>Ping me at <em>my price.</em></h2>
+<div class="grid g2"><div class="card"><div class="field"><label>Ticker</label><select id="alTicker"></select></div>
+<div class="field"><label>Alert when price reaches ৳</label><input id="alPrice" type="number" step="0.10" value="330"></div>
+<button class="btn" onclick="alertAdd()">Set alert</button><div class="out" id="alOut"></div></div>
+<div class="card flat"><h3>Active alerts</h3><div id="alList" class="grid" style="gap:10px"></div></div></div></section>
+
+<section class="screen" id="s-clients"><p class="eyebrow">Broker CRM</p><h2>Clients of <em>the house.</em></h2>
+<div class="toolbar"><input id="clQ" placeholder="Search clients…" oninput="clRender()">
+<select id="clTier" onchange="clRender()"><option value="">All tiers</option><option>Retail</option><option>High-net-worth</option><option>Institution</option></select>
+<button class="btn sm ghost" onclick="clCSV()">Export CSV</button></div>
+<div class="card flat" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Client</th><th>Tier</th><th>BO accounts</th><th>Assets ৳</th><th>Dealer</th></tr></thead><tbody id="clBody"></tbody></table>
+<p id="clEmpty" class="mut" style="display:none">No clients match that search.</p></div>
+<div class="card" style="margin-top:16px"><h3>Add client</h3><div class="grid g3">
+<div class="field"><label>Name</label><input id="clName" value="Nusrat Jahan"></div>
+<div class="field"><label>Email</label><input id="clEmail" value="nusrat@example.com"></div>
+<div class="field"><label>Tier</label><select id="clNewTier"><option>Retail</option><option>High-net-worth</option><option>Institution</option></select></div></div>
+<button class="btn" onclick="addClient()">Add client</button><div class="out" id="clOut"></div></div></section>
+
+<section class="screen" id="s-compliance"><p class="eyebrow">Compliance &amp; KYC</p><h2>Clean books, <em>calm regulator.</em></h2>
+<div class="grid g3"><div class="card kpi"><small>KYC complete</small><b>96.4%</b><span class="mut small">of 48,260 BO accounts</span></div>
+<div class="card kpi"><small>Flagged trades</small><b>17</b><span class="mut small">under review today</span></div>
+<div class="card kpi"><small>Margin calls</small><b>42</b><span class="mut small">equity ratio below 40%</span></div></div>
+<div class="card" style="margin-top:16px"><h3>Surveillance queue (demo)</h3><div id="kycList" class="grid" style="gap:10px"></div>
+<div class="out" id="kycOut"></div></div></section>
+
+<section class="screen" id="s-reports"><p class="eyebrow">Reports</p><h2>The desk, <em>in numbers.</em></h2>
+<div class="card"><h3>Turnover by month (৳ crore, demo)</h3><div id="repBars"></div>
+<p class="mono">Jun 612 + Jul 688 + Aug 731 + Sep 764 + Oct 803 + Nov 842 = 4,440 crore half-year</p>
+<button class="btn" onclick="reportExport()">Export desk report</button><div class="out" id="repOut"></div></div></section>
+
+<section class="screen" id="s-app"><p class="eyebrow">Investor app</p><h2>The phone <em>trading desk.</em></h2>
+<div class="phone"><div class="ph-head"><small style="letter-spacing:.28em;color:#ffb52e;font-weight:800">TICKHALL</small>
+<h3 style="color:#f4f1e8;margin:6px 0">Assalamu alaikum, Arif</h3><p class="mono" style="margin:0">Portfolio ৳1,200,000 <span class="up">▲ +1.24%</span></p></div>
+<div class="ph-body"><div class="ph-card"><b>VELMARA</b> <span class="mono">৳312.40</span> <span class="up">+4.2%</span><br><span class="mut small">2,000 shares · ৳624,800</span></div>
+<div class="ph-card"><b>Cash ready</b> <span class="mono">৳187,900</span><br><span class="mut small">Buying power today</span></div>
+<div class="ph-card"><b>IPO · ORBITEL</b><br><span class="mut small">Apply by Thu 5:00 PM · min ৳10,000</span></div>
+<p class="bn" style="margin:0">আজকের বাজার সবুজ — পোর্টফোলিও বেড়েছে।</p>
+<div class="out" id="appTabOut">Home · portfolio ৳1,200,000, cash ৳187,900.</div></div>
+<div class="ph-tabs"><button class="on" onclick="appTab(this,'Home')">Home</button><button onclick="appTab(this,'Trade')">Trade</button><button onclick="appTab(this,'IPO')">IPO</button><button onclick="appTab(this,'More')">More</button></div></div></section>
+
+<section class="screen" id="s-settings"><p class="eyebrow">Settings &amp; FAQ</p><h2>Your desk, <em>your rules.</em></h2>
+<div class="grid g2"><div class="card"><h3>Preferences</h3>
+<div class="toolbar"><button class="btn sm ghost" onclick="toggleTheme()">Toggle dark / light</button>
+<button class="btn sm ghost" onclick="toggleCur()">Toggle ৳ / $</button>
+<button class="btn sm ghost" onclick="mascotSet(false)">Hide signature mascot</button>
+<button class="btn sm ghost" onclick="mascotSet(true)">Show signature mascot</button></div>
+<p class="mut small">Theme, currency and mascot choices persist on this device. Demo rate ৳122 = $1.</p>
+<h3>Demo reviews</h3><p class="mut">“DEMO REVIEW — placeholder quote shown only to preview layout. No fake reviews: real reviews come from real buyers.”</p></div>
+<div><div id="faqBox"></div></div></div></section>
+
+<section class="screen" id="s-buy"><p class="eyebrow">Buy this kit</p><h2>TICKHALL, <em>yours to build on.</em></h2>
+<div class="grid g2"><div class="card"><h3>What is inside</h3><p class="mut">24 screens: overview, market watch, watchlist, stock detail, order ticket, orders, portfolio, BO accounts, open BO, IPO centre, margin, ledger, deposits &amp; withdrawals, dividends, corporate actions, research, screener, alerts, broker CRM, compliance, reports, investor app, settings &amp; FAQ, checkout. Dark + light, ৳/$ toggle, phone buy bar, removable signature mascot.</p>
+<p class="mut">Agency licence includes full source code. Figma in preparation — claimed honestly until the file exists.</p></div>
+<div class="card"><h3>Checkout (demo)</h3><p class="mono">Kit list price $87<br>Launch Offer −20% → <span id="coLaunch">$69.60</span><br>Coupon: <span id="coCouponRow">not applied</span><br><b>Total: <span id="coTotal">$69.60</span></b></p>
+<div class="field"><label>Coupon code (try TICK10)</label><input id="coupon" placeholder="TICK10"></div>
+<div class="toolbar"><button class="btn ghost" onclick="applyCoupon()">Apply coupon</button>
+<button class="btn buy" onclick="checkoutDemo()">Demo checkout</button></div>
+<div class="out" id="coOut"></div></div></div></section>
+</main>
+<footer>TICKHALL Securities is an original fictional brand. All tickers, companies, prices, BO accounts and people are demo data — not a real exchange, broker or investment advice. UI/UX FORGE kit · Launch Offer −20% in shop · Agency licence includes full source code · Figma in preparation.</footer>
+<div class="buybar"><b>$69.60</b><span class="mut small">Launch Offer −20% · was $87</span><button class="btn buy sm" style="margin-left:auto" onclick="go('buy')">Buy kit</button></div>
+<div class="dir" id="dir" onclick="if(event.target===this)closeDir()"><div class="dir-box">
+<input id="dirQ" placeholder="Jump to a screen…" oninput="dirRender()"><div id="dirList"></div></div></div>
+<!-- SIGNATURE MASCOT · Blouver S crystal mark · delete this block or hide in Settings to remove -->
+<div id="mascot" title="UI/UX FORGE signature"><svg width="44" height="44" viewBox="0 0 48 48"><polygon points="24,3 40,18 33,43 15,43 8,18" fill="rgba(140,220,255,.55)" stroke="#7cc7e8" stroke-width="2"/><polygon points="24,3 40,18 24,24 8,18" fill="rgba(200,240,255,.7)"/><circle cx="19" cy="27" r="2.2" fill="#123"/><circle cx="29" cy="27" r="2.2" fill="#123"/><path d="M19 33 Q24 37 29 33" stroke="#123" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div>
+<!-- /SIGNATURE MASCOT -->
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var SCREENS=[['overview','Overview'],['market','Market Watch'],['watchlist','Watchlist'],['stock','Stock Detail'],['order','Order Ticket'],['orders','Orders'],['portfolio','Portfolio'],['bo','BO Accounts'],['openbo','Open BO'],['ipo','IPO Centre'],['margin','Margin'],['ledger','Ledger'],['cash','Cash In/Out'],['dividends','Dividends'],['corporate','Corporate Actions'],['research','Research'],['screener','Screener'],['alerts','Alerts'],['clients','Broker CRM'],['compliance','Compliance'],['reports','Reports'],['app','Investor App'],['settings','Settings & FAQ'],['buy','Buy Kit']];
+var STOCKS=[
+{t:'VELMARA',n:'Velmara Pharma',s:'Pharma',p:312.40,c:4.2,v:2840000,pe:14.8,y:3.2},
+{t:'ORBITEL',n:'Orbitel Telecom',s:'Telecom',p:48.60,c:3.1,v:5120000,pe:11.2,y:4.1},
+{t:'TISTASTEEL',n:'Tista Steel',s:'Steel',p:96.20,c:2.4,v:1980000,pe:9.6,y:2.8},
+{t:'KOROTOA',n:'Korotoa Cement',s:'Cement',p:74.30,c:-1.2,v:860000,pe:18.4,y:1.4},
+{t:'HAOR BANK',n:'Haor Bank',s:'Bank',p:38.90,c:0.8,v:3240000,pe:7.9,y:5.2},
+{t:'SHAPLA FOODS',n:'Shapla Foods',s:'Food',p:126.70,c:-0.6,v:640000,pe:22.1,y:1.1},
+{t:'NILGIRI TEA',n:'Nilgiri Tea Estates',s:'Food',p:58.40,c:1.9,v:420000,pe:13.5,y:2.6},
+{t:'PADMA POWER',n:'Padma Power',s:'Cement',p:82.10,c:1.1,v:1120000,pe:12.7,y:3.8}];
+var HOLD={VELMARA:2000,ORBITEL:5000,TISTASTEEL:1500};
+var cash=187900,marginLoan=350000,ipoApplied=false,divClaimed=false,rightsDone=false;
+var watch={};try{watch=JSON.parse(localStorage.getItem('tickhall-watch')||'{"VELMARA":1,"ORBITEL":1}')}catch(e){watch={VELMARA:1,ORBITEL:1}}
+function fmtB(n){return '৳'+n.toLocaleString('en-US',{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2})}
+function fmt(n){return '$'+n.toFixed(2)}
+function go(id){$$('.screen').forEach(function(s){s.classList.toggle('active',s.id==='s-'+id)});
+$$('#tabNav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===id)});
+try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}}
+function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;
+$('#themeBtn').textContent=t==='dark'?'☀ Light':'☾ Dark';try{localStorage.setItem('tickhall-theme',t)}catch(e){}}
+var cur='BDT';
+function paintMoney(){$$('[data-bdt]').forEach(function(el){var v=parseFloat(el.dataset.bdt);
+el.textContent=cur==='BDT'?fmtB(v):'$'+Math.round(v/122).toLocaleString('en-US')});
+var cb=$('#curBtn');if(cb)cb.textContent=cur==='BDT'?'৳ BDT':'$ USD'}
+function toggleCur(){cur=cur==='BDT'?'USD':'BDT';paintMoney();try{localStorage.setItem('tickhall-cur',cur)}catch(e){}}
+function mascotSet(on){var m=$('#mascot');if(m)m.style.display=on?'grid':'none';
+try{localStorage.setItem('forge-signature-mascot',on?'on':'off')}catch(e){}}
+function openDir(){$('#dir').classList.add('open');dirRender();var q=$('#dirQ');if(q)q.focus()}
+function closeDir(){$('#dir').classList.remove('open')}
+function dirRender(){var q=($('#dirQ').value||'').toLowerCase();
+$('#dirList').innerHTML=SCREENS.filter(function(s){return s[1].toLowerCase().indexOf(q)>-1})
+.map(function(s){return '<button onclick="closeDir();go(\''+s[0]+'\')">'+s[1]+'</button>'}).join('')||'<p class="mut">No screen matches.</p>'}
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openDir()}
+if(e.key==='Escape')closeDir()});
+/* tape + candles */
+(function(){var items=STOCKS.map(function(s){return '<span>'+s.t+' '+s.p.toFixed(2)+' '+(s.c>=0?'<b>▲ +'+s.c+'%</b>':'<i>▼ '+s.c+'%</i>')+'</span>'}).join('');
+items+='<span>THX-100 6,284.17 <b>▲ +1.24%</b></span><span>TURNOVER ৳842 cr</span>';
+var r=$('#tapeRun');if(r)r.innerHTML=items+items;
+var h=[38,52,46,64,58,76,70,88,80,96,90,104],c=$('#candles');
+if(c)c.innerHTML=h.map(function(v,i){var g=i%3!==2;return '<div class="candle '+(g?'g':'r')+'" style="height:'+v+'%;animation-delay:'+(i*0.18)+'s"><i style="height:118%"></i><b style="height:64%"></b></div>'}).join('')})();
+/* market */
+function stock(t){return STOCKS.filter(function(s){return s.t===t})[0]}
+function mktRender(){var q=($('#mktQ').value||'').toLowerCase(),sec=$('#mktSector').value,sort=$('#mktSort').value;
+var rows=STOCKS.filter(function(s){return(!sec||s.s===sec)&&(s.t.toLowerCase().indexOf(q)>-1||s.n.toLowerCase().indexOf(q)>-1)});
+rows.sort(function(a,b){return sort==='price'?b.p-a.p:sort==='vol'?b.v-a.v:sort==='name'?a.t.localeCompare(b.t):b.c-a.c});
+$('#mktBody').innerHTML=rows.map(function(s){return '<tr><td class="mono"><b>'+s.t+'</b></td><td>'+s.n+'</td><td>'+s.s+'</td><td class="mono">'+s.p.toFixed(2)+'</td><td class="'+(s.c>=0?'up':'dn')+'">'+(s.c>=0?'+':'')+s.c+'%</td><td class="mono">'+s.v.toLocaleString('en-US')+'</td><td><button class="btn sm ghost" onclick="watchToggle(\''+s.t+'\')">'+(watch[s.t]?'★ Watching':'☆ Watch')+'</button> <button class="btn sm" onclick="stockPick(\''+s.t+'\')">Detail</button></td></tr>'}).join('');
+$('#mktEmpty').style.display=rows.length?'none':'block'}
+function watchToggle(t){if(watch[t])delete watch[t];else watch[t]=1;
+try{localStorage.setItem('tickhall-watch',JSON.stringify(watch))}catch(e){}
+mktRender();watchRender();var o=$('#mktOut');if(o)o.textContent=watch[t]?t+' added to your watchlist.':t+' removed from your watchlist.'}
+function watchRender(){var list=STOCKS.filter(function(s){return watch[s.t]});
+$('#watchGrid').innerHTML=list.length?list.map(function(s){return '<div class="card tilt"><h3>'+s.t+'</h3><p class="mono">৳'+s.p.toFixed(2)+' <span class="'+(s.c>=0?'up':'dn')+'">'+(s.c>=0?'+':'')+s.c+'%</span></p><p class="mut small">'+s.n+' · '+s.s+'</p><button class="btn sm ghost" onclick="watchToggle(\''+s.t+'\')">Remove</button> <button class="btn sm buy" onclick="prefillOrder(\''+s.t+'\',\'BUY\')">Buy</button></div>'}).join('')
+:'<div class="card"><h3>Watchlist empty</h3><p class="mut">Star a ticker in Market Watch and it will appear here.</p></div>';
+var o=$('#watchOut');if(o)o.textContent=list.length+' ticker(s) on your watchlist.';tiltBind()}
+function stockPick(t){var s=stock(t);if(!s)return;
+$('#stkTitle').innerHTML=s.t+' <em>'+s.s+'</em>';$('#stkLtp').textContent='৳'+s.p.toFixed(2);
+$('#stkChg').textContent=(s.c>=0?'+':'')+s.c+'% today';$('#stkChg').className=s.c>=0?'up':'dn';
+$('#stkRange').textContent=Math.round(s.p*0.7)+' – '+Math.round(s.p*1.09);
+$('#stkPe').textContent=s.pe;$('#stkYld').textContent=s.y+'%';
+$('#stkNote').textContent=s.n+' ('+s.s+') demo note: desk estimate updated after quarterly numbers. Fictional commentary, not research or advice.';
+go('stock')}
+/* order */
+function ordSync(){var s=stock($('#ordTicker').value);if(s)$('#ordPrice').value=s.p.toFixed(2);ordCalc()}
+function ordCalc(){var side=$('#ordSide').value,t=$('#ordTicker').value,qty=parseFloat($('#ordQty').value)||0,px=parseFloat($('#ordPrice').value)||0;
+var val=qty*px,comm=val*0.0025,total=side==='BUY'?val+comm:val-comm;
+$('#ordSummary').innerHTML=side+' '+qty.toLocaleString('en-US')+' × '+t+' @ ৳'+px.toFixed(2)+'<br>Trade value '+fmtB(val)+'<br>Commission 0.25% = '+fmtB(comm)+'<br><b>'+(side==='BUY'?'Total payable ':'Net receivable ')+fmtB(total)+'</b><br>Cash / buying power '+fmtB(cash)+(HOLD[t]!==undefined?'<br>You hold '+HOLD[t].toLocaleString('en-US')+' '+t:'');
+var b=$('#ordBtn');b.textContent='Place '+side+' order';b.className='btn '+(side==='BUY'?'buy':'sell');
+return{side:side,t:t,qty:qty,px:px,val:val,comm:comm,total:total}}
+function prefillOrder(t,side){$('#ordTicker').value=t;$('#ordSide').value=side;ordSync();go('order')}
+var orderSeq=1042,orders=[
+{ref:'TH-1041',side:'BUY',t:'VELMARA',qty:500,px:312.40,st:'Open'},
+{ref:'TH-1040',side:'SELL',t:'KOROTOA',qty:800,px:105.00,st:'Filled'},
+{ref:'TH-1039',side:'BUY',t:'ORBITEL',qty:2000,px:47.90,st:'Filled'}];
+function ordersRender(){$('#ordersBody').innerHTML=orders.map(function(o,i){return '<tr><td class="mono">'+o.ref+'</td><td class="'+(o.side==='BUY'?'up':'dn')+'">'+o.side+'</td><td class="mono">'+o.t+'</td><td class="mono">'+o.qty.toLocaleString('en-US')+'</td><td class="mono">'+o.px.toFixed(2)+'</td><td><span class="tag '+(o.st==='Open'?'warn':o.st==='Filled'?'open':'bad')+'">'+o.st+'</span></td><td>'+(o.st==='Open'?'<button class="btn sm ghost" onclick="orderCancel('+i+')">Cancel</button>':'')+'</td></tr>'}).join('')}
+function orderCancel(i){if(!orders[i])return;if(orders[i].st!=='Open'){$('#ordersOut').textContent='Refused: only open orders can be cancelled.';return}
+orders[i].st='Cancelled';ordersRender();$('#ordersOut').textContent='Order '+orders[i].ref+' cancelled. No shares changed hands.'}
+function placeOrder(){var o=ordCalc(),out=$('#ordOut');
+if(o.qty<=0||o.px<=0){out.textContent='Refused: quantity and price must both be above zero.';return}
+if(o.side==='BUY'&&o.total>cash){out.textContent='Refused: total payable '+fmtB(o.total)+' exceeds your buying power '+fmtB(cash)+'. Reduce the quantity or deposit cash first.';return}
+if(o.side==='SELL'&&o.qty>(HOLD[o.t]||0)){out.textContent='Refused: you hold '+(HOLD[o.t]||0).toLocaleString('en-US')+' '+o.t+' — you cannot sell '+o.qty.toLocaleString('en-US')+' shares you do not own (no short selling in this demo).';return}
+orderSeq++;var ref='TH-'+orderSeq;
+orders.unshift({ref:ref,side:o.side,t:o.t,qty:o.qty,px:o.px,st:'Open'});ordersRender();
+out.textContent='Order '+ref+' placed (simulated): '+o.side+' '+o.qty.toLocaleString('en-US')+' '+o.t+' @ ৳'+o.px.toFixed(2)+' · commission '+fmtB(o.comm)+' · '+(o.side==='BUY'?'total payable ':'net receivable ')+fmtB(o.total)+'. See it under Orders; no real order reached any exchange.'}
+/* portfolio */
+function portRender(){var rows=[['VELMARA',2000,268.00],['ORBITEL',5000,41.20],['TISTASTEEL',1500,88.50]];
+$('#portBody').innerHTML=rows.map(function(r){var s=stock(r[0]),mv=r[1]*s.p,gain=(s.p-r[2])*r[1];
+return '<tr><td class="mono"><b>'+r[0]+'</b></td><td class="mono">'+r[1].toLocaleString('en-US')+'</td><td class="mono">'+r[2].toFixed(2)+'</td><td class="mono">'+s.p.toFixed(2)+'</td><td class="mono">'+mv.toLocaleString('en-US',{minimumFractionDigits:2})+'</td><td class="'+(gain>=0?'up':'dn')+'">'+(gain>=0?'+':'')+gain.toLocaleString('en-US')+'</td></tr>'}).join('')
++'<tr><td><b>Cash</b></td><td colspan="3"></td><td class="mono">187,900.00</td><td></td></tr>';
+var alloc=[['VELMARA',624800],['ORBITEL',243000],['TISTASTEEL',144300],['Cash',187900]];
+$('#allocBars').innerHTML=alloc.map(function(a){var pc=a[1]/1200000*100;
+return '<div class="bar-row"><span>'+a[0]+'</span><div class="bar"><i data-w="'+pc.toFixed(1)+'"></i></div><span class="mono">'+pc.toFixed(1)+'%</span></div>'}).join('');
+setTimeout(function(){$$('#allocBars .bar i').forEach(function(i){i.style.width=i.dataset.w+'%'})},60)}
+/* BO accounts */
+var BO=[['BO-100482','Arif Rahman','Individual',1200000,'Complete','Active'],
+['BO-100517','Farhana Islam','Individual',486000,'Complete','Active'],
+['BO-100533','Tanvir & Nadia Hasan','Joint',842000,'Complete','Active'],
+['BO-100601','Shahidul Karim (NRB)','NRB',2150000,'Pending','Active'],
+['BO-100640','Nilgiri Agro Ltd','Company',5600000,'Complete','Active'],
+['BO-100655','Rumana Akter','Individual',96000,'Complete','Dormant'],
+['BO-100702','Imran Chowdhury','Individual',318000,'Complete','Active'],
+['BO-100718','Priya Das','Joint',274000,'Pending','Active']];
+function boRender(){var q=($('#boQ').value||'').toLowerCase(),ty=$('#boType').value;
+var rows=BO.filter(function(b){return(!ty||b[2]===ty)&&(b[1].toLowerCase().indexOf(q)>-1||b[0].toLowerCase().indexOf(q)>-1)});
+$('#boBody').innerHTML=rows.map(function(b){return '<tr><td class="mono">'+b[0]+'</td><td>'+b[1]+'</td><td>'+b[2]+'</td><td class="mono">'+b[3].toLocaleString('en-US')+'</td><td><span class="tag '+(b[4]==='Complete'?'open':'warn')+'">'+b[4]+'</span></td><td>'+b[5]+'</td></tr>'}).join('');
+$('#boEmpty').style.display=rows.length?'none':'block'}
+function boCSV(){$('#boOut').textContent='bo_id,holder,type,balance_bdt,kyc,status\n'+BO.map(function(b){return b.join(',')}).join('\n')}
+function openBO(){var name=$('#nbName').value.trim(),nid=$('#nbNid').value.replace(/\D/g,''),out=$('#nbOut');
+if(!name){out.textContent='Refused: the account holder name is required.';return}
+if([10,13,17].indexOf(nid.length)<0){out.textContent='Refused: NID must be 10, 13 or 17 digits — you entered '+nid.length+' digit(s).';return}
+if(BO.some(function(b){return b[1].toLowerCase()===name.toLowerCase()})){out.textContent='Refused: '+name+' already has a BO account on this desk. Duplicate applications are not opened.';return}
+var id='BO-'+(100800+BO.length);BO.push([id,name,$('#nbType').value,0,'Pending','Active']);boRender();
+out.textContent='BO account '+id+' opened for '+name+' ('+$('#nbType').value+'). Annual fee ৳450 due; KYC status Pending until documents are verified. Demo only — no real account was created.'}
+/* IPO / margin / cash / dividend / rights */
+function ipoApply(){var amt=parseFloat($('#ipoAmt').value)||0,out=$('#ipoOut');
+if(ipoApplied){out.textContent='Refused: you have already applied for the ORBITEL IPO from this BO account. One application per BO.';return}
+if(amt<10000){out.textContent='Refused: minimum IPO application is ৳10,000 — you entered '+fmtB(amt)+'.';return}
+if(amt>cash){out.textContent='Refused: application '+fmtB(amt)+' exceeds your cash balance '+fmtB(cash)+'.';return}
+ipoApplied=true;var allot=Math.round(amt/2.5),refund=amt-allot;
+out.textContent='IPO application accepted (demo): '+fmtB(amt)+' blocked. At 2.5× oversubscription the model allots '+fmtB(allot)+' of ORBITEL shares and refunds '+fmtB(refund)+' to your ledger.'}
+function marginRepay(){var amt=parseFloat($('#mgRepay').value)||0,out=$('#mgOut');
+if(amt<=0){out.textContent='Refused: enter a repayment above zero.';return}
+if(amt>marginLoan){out.textContent='Refused: repayment '+fmtB(amt)+' is more than the loan balance '+fmtB(marginLoan)+'.';return}
+marginLoan-=amt;$('#mgBal').textContent=fmtB(marginLoan);
+out.textContent='Repaid '+fmtB(amt)+'. Margin loan balance is now '+fmtB(marginLoan)+'. Interest at 12% demo rate: '+fmtB(marginLoan*0.12*30/360)+' for the next 30 days.'}
+function cashMove(dir){var amt=parseFloat($('#cashAmt').value)||0,out=$('#cashOut'),m=$('#cashMethod').value;
+if(amt<=0){out.textContent='Refused: enter an amount above zero.';return}
+if(dir<0&&amt>cash){out.textContent='Refused: withdrawal '+fmtB(amt)+' exceeds your cash balance '+fmtB(cash)+'.';return}
+cash+=dir*amt;$('#cashBal').textContent=fmtB(cash);ordCalc();
+out.textContent=(dir>0?'Deposited ':'Withdrew ')+fmtB(amt)+' via '+m+' (demo). New cash balance '+fmtB(cash)+'. Fee ৳0 — shown upfront, no surprises.'}
+function claimDiv(){var out=$('#divOut');
+if(divClaimed){out.textContent='Already credited: the VELMARA dividend of ৳2,700 net is already in your ledger. It cannot be claimed twice.';return}
+divClaimed=true;cash+=2700;var cb=$('#cashBal');if(cb)cb.textContent=fmtB(cash);
+out.textContent='Dividend credited: 2,000 × ৳1.50 = ৳3,000 gross − 10% tax ৳300 = ৳2,700 net. Cash balance now '+fmtB(cash)+'.'}
+function rightsApply(){var out=$('#rightsOut');
+if(rightsDone){out.textContent='Refused: rights already subscribed for this holding.';return}
+if(45000>cash){out.textContent='Refused: rights subscription ৳45,000 exceeds cash '+fmtB(cash)+'.';return}
+rightsDone=true;cash-=45000;var cb=$('#cashBal');if(cb)cb.textContent=fmtB(cash);
+out.textContent='Rights subscribed (demo): 750 TISTASTEEL shares × ৳60 = ৳45,000 paid from cash. New cash balance '+fmtB(cash)+'.'}
+/* ledger */
+var LEDGER=[['01 Jun','Opening balance',0,261700,261700],
+['03 Jun','Buy 500 VELMARA @ 312.40 + commission 390.50',156590.50,0,105109.50],
+['05 Jun','Sell 800 KOROTOA @ 105.00',0,84000,189109.50],
+['06 Jun','BO fee 450 + ledger charges 759.50',1209.50,0,187900]];
+function ledgerRender(){$('#ledgerBody').innerHTML=LEDGER.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="mono">'+(r[2]?r[2].toLocaleString('en-US',{minimumFractionDigits:2}):'—')+'</td><td class="mono">'+(r[3]?r[3].toLocaleString('en-US',{minimumFractionDigits:2}):'—')+'</td><td class="mono">'+r[4].toLocaleString('en-US',{minimumFractionDigits:2})+'</td></tr>'}).join('')}
+function ledgerCSV(){$('#ledgerOut').textContent='date,entry,debit,credit,balance\n'+LEDGER.map(function(r){return r.join(',')}).join('\n')+'\nClosing cash 187,900 reconciles: 261,700 - 156,590.50 + 84,000 - 1,209.50.'}
+
+/* research / screener / alerts */
+var NOTES=[['VELMARA','Buy','Export orders lift pharma margins','Earnings beat desk estimate; target shown as demo UI only.'],
+['ORBITEL','Hold','Data growth offsets voice decline','Subscriber adds steady; valuation fair in demo model.'],
+['TISTASTEEL','Buy','Steel spreads widen','Infrastructure demand supports volume in demo note.'],
+['KOROTOA','Reduce','Cement input costs bite','Energy costs pressure margins in demo note.'],
+['HAOR BANK','Hold','Deposit growth, steady NPL','Dividend yield leads the board in demo data.'],
+['SHAPLA FOODS','Reduce','Food inflation squeeze','Input costs rising faster than prices in demo note.']];
+function resRender(){var q=($('#resQ').value||'').toLowerCase(),r=$('#resRating').value;
+var rows=NOTES.filter(function(n){return(!r||n[1]===r)&&(n[0].toLowerCase().indexOf(q)>-1||n[2].toLowerCase().indexOf(q)>-1)});
+$('#resGrid').innerHTML=rows.length?rows.map(function(n){return '<div class="card tilt"><span class="tag '+(n[1]==='Buy'?'open':n[1]==='Hold'?'warn':'bad')+'">'+n[1]+'</span><h3>'+n[0]+'</h3><p><b>'+n[2]+'</b></p><p class="mut small">'+n[3]+'</p></div>'}).join('')
+:'<div class="card"><h3>No notes match</h3><p class="mut">Try another ticker or rating.</p></div>';tiltBind()}
+function screenerRun(){var pe=parseFloat($('#scrPe').value)||999,y=parseFloat($('#scrYld').value)||0,sec=$('#scrSector').value;
+var rows=STOCKS.filter(function(s){return s.pe<=pe&&s.y>=y&&(!sec||s.s===sec)});
+$('#scrBody').innerHTML=rows.map(function(s){return '<tr><td class="mono"><b>'+s.t+'</b></td><td>'+s.s+'</td><td class="mono">'+s.p.toFixed(2)+'</td><td class="mono">'+s.pe+'</td><td class="mono">'+s.y+'%</td></tr>'}).join('');
+$('#scrOut').textContent=rows.length?rows.length+' stock(s) pass P/E ≤ '+pe+' and yield ≥ '+y+'%'+(sec?' in '+sec:'')+': '+rows.map(function(s){return s.t}).join(', ')+'.'
+:'No stocks pass those filters — loosen the P/E or yield and run again.'}
+var alerts=[{t:'VELMARA',p:320},{t:'ORBITEL',p:45}];
+function alertsRender(){$('#alList').innerHTML=alerts.map(function(a,i){var s=stock(a.t),hit=s&&((a.p>=s.p&&s.p>=a.p*0.98)||s.p>=a.p);
+return '<div class="slot"><span><b class="mono">'+a.t+'</b> at ৳'+a.p.toFixed(2)+' <span class="mut small">(now ৳'+(s?s.p.toFixed(2):'—')+')</span></span><span class="tag '+(hit?'open':'warn')+'">'+(hit?'Triggered':'Watching')+'</span><button class="btn sm ghost" onclick="alertDel('+i+')">Delete</button></div>'}).join('')||'<p class="mut">No alerts set.</p>'}
+function alertAdd(){var t=$('#alTicker').value,p=parseFloat($('#alPrice').value)||0,out=$('#alOut');
+if(p<=0){out.textContent='Refused: alert price must be above zero.';return}
+if(alerts.some(function(a){return a.t===t&&a.p===p})){out.textContent='Refused: that exact alert already exists.';return}
+alerts.push({t:t,p:p});alertsRender();
+out.textContent='Alert set: we will ping you when '+t+' reaches ৳'+p.toFixed(2)+' (now ৳'+stock(t).p.toFixed(2)+'). Demo only.'}
+function alertDel(i){if(!alerts[i])return;var a=alerts.splice(i,1)[0];alertsRender();$('#alOut').textContent='Alert deleted for '+a.t+' at ৳'+a.p.toFixed(2)+'.'}
+/* clients */
+var CLIENTS=[['Arif Rahman','Retail',1,1200000,'Dealer R. Karim','arif@example.com'],
+['Farhana Islam','Retail',1,486000,'Dealer S. Ahmed','farhana@example.com'],
+['Nilgiri Agro Ltd','Institution',3,5600000,'Dealer R. Karim','desk@nilgiri.example.com'],
+['Shahidul Karim','High-net-worth',2,2150000,'Dealer M. Chowdhury','shahidul@example.com'],
+['Tanvir Hasan','Retail',1,842000,'Dealer S. Ahmed','tanvir@example.com'],
+['Haor Capital Partners','Institution',5,18400000,'Dealer M. Chowdhury','ops@haorcap.example.com']];
+function clRender(){var q=($('#clQ').value||'').toLowerCase(),ty=$('#clTier').value;
+var rows=CLIENTS.filter(function(c){return(!ty||c[1]===ty)&&c[0].toLowerCase().indexOf(q)>-1});
+$('#clBody').innerHTML=rows.map(function(c){return '<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td class="mono">'+c[2]+'</td><td class="mono">'+c[3].toLocaleString('en-US')+'</td><td>'+c[4]+'</td></tr>'}).join('');
+$('#clEmpty').style.display=rows.length?'none':'block'}
+function clCSV(){$('#clOut').textContent='client,tier,bo_accounts,assets_bdt,dealer,email\n'+CLIENTS.map(function(c){return c.join(',')}).join('\n')}
+function addClient(){var name=$('#clName').value.trim(),email=$('#clEmail').value.trim(),out=$('#clOut');
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){out.textContent='Refused: “'+email+'” is not a valid email address.';return}
+if(CLIENTS.some(function(c){return c[5].toLowerCase()===email.toLowerCase()})){out.textContent='Refused: '+email+' is already a client of the house.';return}
+CLIENTS.push([name,$('#clNewTier').value,0,0,'Unassigned',email]);clRender();
+out.textContent='Client added: '+name+' ('+$('#clNewTier').value+'). BO account opening is the next step.'}
+/* compliance / reports / faq / app */
+var KYC=[['BO-100601','Shahidul Karim (NRB)','Passport copy expired','warn'],
+['BO-100718','Priya Das','Nominee photo missing','warn'],
+['TH-1033','Block trade review','Price 8% from LTP','bad']];
+function kycRender(){$('#kycList').innerHTML=KYC.map(function(k,i){return '<div class="slot"><span><b class="mono">'+k[0]+'</b> '+k[1]+' — <span class="mut">'+k[2]+'</span></span><span class="tag '+k[3]+'">Review</span><button class="btn sm" onclick="kycClear('+i+')">Clear</button></div>'}).join('')||'<p class="mut">Queue clear — nothing awaiting review.</p>'}
+function kycClear(i){if(!KYC[i])return;var k=KYC.splice(i,1)[0];kycRender();
+$('#kycOut').textContent='Cleared '+k[0]+' ('+k[2]+') with reviewer note logged. '+KYC.length+' item(s) remain in the queue.'}
+function repRender(){var m=[['Jun',612],['Jul',688],['Aug',731],['Sep',764],['Oct',803],['Nov',842]];
+$('#repBars').innerHTML=m.map(function(x){return '<div class="bar-row"><span>'+x[0]+'</span><div class="bar"><i data-w="'+Math.round(x[1]/842*100)+'"></i></div><span class="mono">'+x[1]+' cr</span></div>'}).join('');
+setTimeout(function(){$$('#repBars .bar i').forEach(function(i){i.style.width=i.dataset.w+'%'})},60)}
+function reportExport(){$('#repOut').textContent='TICKHALL desk report (demo)\nBO accounts 48,260 · Turnover today ৳842 crore · Orders 96,480 · Online 62%\nHalf-year turnover 4,440 crore (612+688+731+764+803+842)\nKYC complete 96.4% · Flagged trades 17 · Margin calls 42'}
+var FAQ=[['Is this a real brokerage?','No. TICKHALL is a fictional UI kit with demo data — no real exchange, broker or investment advice.'],
+['What do I get in the kit?','24 working screens as one HTML file: market watch, order ticket with commission maths, portfolio, BO accounts, IPO, margin, ledger, dividends, screener, CRM, compliance, reports and investor app.'],
+['Does the Agency licence include source?','Yes — Agency/Business licence includes the full source code. Figma is in preparation and labelled honestly until it exists.'],
+['Can I remove the crystal mascot?','Yes — hide it in Settings or delete the one marked SIGNATURE MASCOT code block; nothing else depends on it.'],
+['Dark mode and currency?','Both included and persisted. Demo rate ৳122 = $1; phone layout gets a sticky buy bar.'],
+['Are reviews real?','No fake reviews. Demo review text is labelled as a placeholder until real buyers review the kit.']];
+function faqRender(){$('#faqBox').innerHTML=FAQ.map(function(f,i){return '<div class="faq-item"><button onclick="faqToggle('+i+')">'+f[0]+'<span>+</span></button><div class="fa">'+f[1]+'</div></div>'}).join('')}
+function faqToggle(i){$('#faqBox').children[i].classList.toggle('open')}
+function appTab(btn,name){$$('.ph-tabs button').forEach(function(b){b.classList.toggle('on',b===btn)});
+var msg={Home:'Home · portfolio ৳1,200,000, cash ৳187,900.',Trade:'Trade · VELMARA ৳312.40 +4.2%, ORBITEL ৳48.60 +3.1%.',
+IPO:'IPO · ORBITEL open, minimum ৳10,000, closes Thu 5:00 PM.',More:'More · ledger, dividends ৳2,700 net, BO fee ৳450.'};
+$('#appTabOut').textContent=msg[name]||name}
+/* checkout */
+var couponOn=false;
+function coRender(){var launch=87*0.8,total=couponOn?launch*0.9:launch;
+$('#coLaunch').textContent=fmt(launch);$('#coCouponRow').textContent=couponOn?fmt(total)+' applied':'not applied';
+$('#coTotal').textContent=fmt(total);
+var o=$('#coOut');if(o&&!o.dataset.touched)o.textContent='Kit $87 · Launch Offer −20% → '+fmt(launch)+'. Add coupon TICK10 for a further 10%.'}
+function applyCoupon(){var code=$('#coupon').value.trim().toUpperCase(),out=$('#coOut');out.dataset.touched='1';
+if(code==='TICK10'){couponOn=true;coRender();
+out.textContent='Coupon TICK10 applied: $87 → Launch Offer −20% → $69.60 → TICK10 −10% → $62.64 total.'}
+else{couponOn=false;coRender();
+out.textContent='Refused: coupon “'+(code||'(empty)')+'” is not valid for this kit. Total stays at the Launch Offer price of $69.60.'}}
+function checkoutDemo(){var out=$('#coOut');out.dataset.touched='1';
+out.textContent='Demo checkout complete — no real order was placed and no card was charged. '+(couponOn?'Total would be $62.64 with TICK10.':'Total would be $69.60 at the Launch Offer price.')+' Agency licence includes full source code; Figma in preparation.'}
+/* motion */
+function tiltBind(){$$('.tilt').forEach(function(el){if(el.dataset.tilt)return;el.dataset.tilt='1';
+el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
+el.style.transform='perspective(900px) rotateY('+((x-.5)*7)+'deg) rotateX('+((.5-y)*7)+'deg)'});
+el.addEventListener('pointerleave',function(){el.style.transform=''})})}
+var stage=$('#stage'),scene=$('#scene');
+if(stage&&scene){stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect(),
+x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+scene.style.transform='rotateY('+(x*13)+'deg) rotateX('+(-y*8)+'deg)'});
+stage.addEventListener('pointerleave',function(){scene.style.transform=''})}
+function countUp(){var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+$$('.count').forEach(function(el){var to=parseFloat(el.dataset.to);
+if(reduced||!window.requestAnimationFrame){el.textContent=to.toLocaleString('en-US');return}
+var start=null;function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/750);
+el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-US');
+if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){
+es.forEach(function(en){if(en.isIntersecting)en.target.classList.add('in')})},{threshold:.1});
+$$('.reveal').forEach(function(e){io.observe(e)})}
+else{$$('.reveal').forEach(function(e){e.classList.add('in')})}
+(function init(){
+$('#tabNav').innerHTML=SCREENS.map(function(s){return '<button data-go="'+s[0]+'" onclick="go(\''+s[0]+'\')">'+s[1]+'</button>'}).join('');
+var opts=STOCKS.map(function(s){return '<option>'+s.t+'</option>'}).join('');
+$('#ordTicker').innerHTML=opts;$('#alTicker').innerHTML=opts;
+try{var t=localStorage.getItem('tickhall-theme');if(t){document.documentElement.dataset.theme=t;$('#themeBtn').textContent=t==='dark'?'☀ Light':'☾ Dark'}
+var c=localStorage.getItem('tickhall-cur');if(c)cur=c;
+if(localStorage.getItem('forge-signature-mascot')==='off')mascotSet(false)}catch(e){}
+paintMoney();mktRender();watchRender();ordSync();ordersRender();portRender();boRender();ledgerRender();
+resRender();screenerRun();alertsRender();clRender();kycRender();repRender();faqRender();coRender();tiltBind();countUp();go('overview')})();
+</script></body></html>

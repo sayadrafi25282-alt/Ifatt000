@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWITCHYARD — Payment Orchestration & Smart Routing OS | UI/UX FORGE</title>
+<meta name="description" content="24-screen payment orchestration and smart routing OS UI kit: route scoring, cascade retries, failover drills, decline intelligence. Fictional demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@600&family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3e8;--card:#fffdf6;--ink:#0c2b27;--mut:#5c6f6a;--line:#e2d9c4;--teal:#07332e;--teal2:#0b4f45;--amber:#ffb020;--coral:#ff6b4a;--chip:#f3e9d2;--shadow:0 18px 40px rgba(7,51,46,.14)}
+body.dark{--bg:#06231f;--card:#0a332c;--ink:#f2ecdc;--mut:#a9bdb4;--line:#17463c;--chip:#123f36;--shadow:0 18px 40px rgba(0,0,0,.4)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,'Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:.2em 0}button{font:inherit;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+aside{width:248px;flex:0 0 248px;background:var(--teal);color:#f2ecdc;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-family:Sora;font-weight:800;letter-spacing:.14em;font-size:20px}.logo span{color:var(--amber)}
+.tagline{font-size:12px;color:#b9cdc2;margin:4px 0 18px}
+.navgrp{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8fb3a4;margin:16px 6px 6px}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#e8e2cf;padding:8px 10px;border-radius:10px;position:relative}
+.navbtn i{width:9px;height:9px;border-radius:50%;border:2px solid var(--amber);flex:0 0 9px;background:transparent}
+.navbtn:hover{background:rgba(255,255,255,.08)}.navbtn.active{background:rgba(255,176,32,.16);color:#fff}.navbtn.active i{background:var(--amber)}
+main{flex:1;padding:26px 30px 110px;max-width:1180px;margin:auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.kicker{letter-spacing:.16em;font-size:11px;font-weight:700;color:var(--teal2)}body.dark .kicker{color:var(--amber)}
+.screen{display:none}.screen.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:18px 0 8px}
+.hero h2{font-size:clamp(34px,4.6vw,56px);line-height:1.04}.hero h2 span{color:var(--teal2);background:linear-gradient(transparent 62%,rgba(255,176,32,.55) 62%)}
+body.dark .hero h2 span{color:var(--amber);background:none}
+.lede{font-size:17px;line-height:1.55;color:var(--mut)}.bn{font-family:'Hind Siliguri';color:var(--teal2);font-weight:600}body.dark .bn{color:var(--amber)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:700;margin:8px 8px 8px 0;box-shadow:var(--shadow)}
+.btn:hover{transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--teal2);box-shadow:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.switch3d{position:relative;min-height:380px;perspective:900px}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(8deg) rotateY(-10deg);background:linear-gradient(145deg,var(--teal2),var(--teal));color:#fff;border-radius:22px;padding:26px 30px;text-align:center;box-shadow:0 30px 60px rgba(7,51,46,.35);transition:transform .25s}
+.hub b{letter-spacing:.16em}.hub span{display:block;color:#b9cdc2;font-size:12px;margin:4px 0}.hub strong{color:var(--amber);font-size:26px;font-family:Sora}
+.node{position:absolute;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
+.node b{display:block;color:var(--teal2);font-family:'JetBrains Mono',monospace}body.dark .node b{color:var(--amber)}
+.n1{left:2%;top:6%}.n2{right:2%;top:2%;animation-delay:.7s}.n3{left:0;bottom:16%;animation-delay:1.2s}.n4{right:0;bottom:22%;animation-delay:.4s}.n5{left:16%;top:42%;animation-delay:1.6s}.n6{right:14%;top:46%;animation-delay:2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float{position:absolute;background:rgba(255,176,32,.92);color:#231a02;font-weight:700;font-size:12px;padding:7px 12px;border-radius:999px;box-shadow:var(--shadow)}
+.chip1{left:6%;bottom:2%}.chip2{right:8%;bottom:6%}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.kpi span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.kpi b{display:block;font-family:Sora;font-size:27px;margin:6px 0 2px}.kpi small{color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)}
+.card.lab{border-top:5px solid var(--amber)}
+.chip{background:var(--chip);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
+label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:5px}
+input,select{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mut{color:var(--mut)}.out{font-weight:600;line-height:1.6}.err{color:#c0392b;font-weight:700;min-height:1em}
+.bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:9px 0;font-size:14px}
+.bar{height:14px;background:var(--chip);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--amber));border-radius:999px;transition:width .8s ease}
+.phonewrap{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+.phone{background:var(--card);border:3px solid var(--teal);border-radius:38px;padding:26px 22px;box-shadow:var(--shadow);position:relative}
+.notch{width:110px;height:22px;background:var(--teal);border-radius:0 0 14px 14px;margin:-26px auto 14px}
+.phonekpi{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line)}
+.phonetabs{display:flex;justify-content:space-around;margin-top:18px;padding-top:14px;border-top:1.5px solid var(--line);font-weight:700;font-size:13px;color:var(--teal2)}body.dark .phonetabs{color:var(--amber)}
+.buybar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--teal);color:#fff;border-radius:999px;padding:10px 12px 10px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 20px 44px rgba(0,0,0,.35);z-index:60}
+.buybar .btn{background:var(--amber);color:#231a02;margin:0}
+footer{margin-top:26px}
+@media(max-width:900px){aside{display:none}.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.phonewrap{grid-template-columns:1fr}main{padding:18px 16px 120px}.bar-row{grid-template-columns:110px 1fr 56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="layout"><aside><div class="logo">SWITCH<span>YARD</span></div>
+<p class="tagline">Payment orchestration &amp; smart routing OS<br>Fictional demo data · 24 screens</p><div class="navgrp">Control</div><button class="navbtn" data-screen="overview" onclick="showScreen('overview')"><i></i>Overview</button><button class="navbtn" data-screen="routemap" onclick="showScreen('routemap')"><i></i>Live Route Map</button><button class="navbtn" data-screen="providers" onclick="showScreen('providers')"><i></i>Providers</button><button class="navbtn" data-screen="rules" onclick="showScreen('rules')"><i></i>Routing Rules</button><button class="navbtn" data-screen="cascade" onclick="showScreen('cascade')"><i></i>Cascade & Retries</button><button class="navbtn" data-screen="declines" onclick="showScreen('declines')"><i></i>Decline Intelligence</button><div class="navgrp">Money</div><button class="navbtn" data-screen="transactions" onclick="showScreen('transactions')"><i></i>Transactions</button><button class="navbtn" data-screen="methods" onclick="showScreen('methods')"><i></i>Payment Methods</button><button class="navbtn" data-screen="tokens" onclick="showScreen('tokens')"><i></i>Token Vault</button><button class="navbtn" data-screen="risk" onclick="showScreen('risk')"><i></i>Risk Signals</button><div class="navgrp">Insight</div><button class="navbtn" data-screen="analytics" onclick="showScreen('analytics')"><i></i>Analytics</button><button class="navbtn" data-screen="experiments" onclick="showScreen('experiments')"><i></i>Routing Experiments</button><div class="navgrp">Labs</div><button class="navbtn" data-screen="routinglab" onclick="showScreen('routinglab')"><i></i>Routing Lab</button><button class="navbtn" data-screen="recoverylab" onclick="showScreen('recoverylab')"><i></i>Recovery Lab</button><button class="navbtn" data-screen="failoverlab" onclick="showScreen('failoverlab')"><i></i>Failover Lab</button><button class="navbtn" data-screen="costlab" onclick="showScreen('costlab')"><i></i>Cost Lab</button><div class="navgrp">Operations</div><button class="navbtn" data-screen="settlements" onclick="showScreen('settlements')"><i></i>Settlements</button><button class="navbtn" data-screen="reconciliation" onclick="showScreen('reconciliation')"><i></i>Reconciliation</button><button class="navbtn" data-screen="webhooks" onclick="showScreen('webhooks')"><i></i>Webhooks & API</button><button class="navbtn" data-screen="incidents" onclick="showScreen('incidents')"><i></i>Incidents</button><button class="navbtn" data-screen="reports" onclick="showScreen('reports')"><i></i>Reports</button><button class="navbtn" data-screen="phoneapp" onclick="showScreen('phoneapp')"><i></i>Merchant App</button><button class="navbtn" data-screen="reviews" onclick="showScreen('reviews')"><i></i>Reviews & FAQ</button><button class="navbtn" data-screen="settings" onclick="showScreen('settings')"><i></i>Settings & Checkout</button></aside>
+<main><div class="topbar"><div><p class="kicker">UI/UX FORGE · BANKING / PAYMENTS</p><h1 style="font-size:22px">SWITCHYARD Control Room</h1></div>
+<div class="row"><span class="chip">Auth 95.6%</span><span class="chip">6 providers</span><button class="btn ghost" onclick="toggleTheme()">Dark / light</button></div></div>
+<section class="screen" id="screen-overview"><div class="screenhead"><p class="kicker">Control</p><h2>Overview</h2></div><div class="hero"><div><p class="kicker">PAYMENT ORCHESTRATION & SMART ROUTING OS · FICTIONAL DEMO DATA</p>
+<h2>Every payment,<br><span>the best route home.</span></h2>
+<p class="lede">SWITCHYARD sits between your checkout and six providers: it scores every route in milliseconds, cascades soft declines to a backup provider, and proves — payment by payment — what the routing earned you.</p>
+<p class="bn">ঢাকার মোবাইল মানি থেকে বিশ্বের কার্ড — প্রতিটি পেমেন্টের সেরা রুট।</p>
+<div class="row"><button class="btn" onclick="showScreen('routinglab')">Open Routing Lab</button><button class="btn ghost" onclick="showScreen('routemap')">View live route map</button></div></div>
+<div class="switch3d" id="switch3d" aria-label="3D routing switchboard">
+<div class="hub"><b>SWITCHYARD</b><span>route score engine</span><strong>95.6% auth</strong></div>
+<div class="node n1">Northgate<b>96.2%</b></div><div class="node n2">HarborPay<b>95.4%</b></div>
+<div class="node n3">DhakaRail<b>97.3%</b></div><div class="node n4">Zenith<b>94.8%</b></div>
+<div class="node n5">EuroSettle<b>93.9%</b></div><div class="node n6">PacificPay<b>92.6%</b></div>
+<div class="float chip1">Cascade recovered $612,469</div><div class="float chip2">Decision in 38 ms</div></div></div>
+<div class="kpis">
+<div class="kpi"><span>Attempts · Dec 2026</span><b>1,284,600</b><small>1,228,078 approved · 56,522 declined</small></div>
+<div class="kpi"><span>Authorization rate</span><b>95.6%</b><small>Share-weighted across 6 providers</small></div>
+<div class="kpi"><span>Approved volume</span><b>$55.14M</b><small>Average ticket $44.90</small></div>
+<div class="kpi"><span>Cascade recovered</span><b>14,280 payments</b><small>$612,469 rescued after first decline</small></div></div>
+<div class="card"><h3>Provider scoreboard — December 2026</h3><div id="provChart"></div>
+<p class="mut">DhakaRail 97.3% · Northgate 96.2% · HarborPay 95.4% · Zenith 94.8% · EuroSettle 93.9% · PacificPay 92.6% — blended fee 1.40%.</p></div></section>
+<section class="screen" id="screen-routemap"><div class="screenhead"><p class="kicker">Control</p><h2>Live Route Map</h2></div><div class="card"><h3>Live route map — pick a corridor</h3>
+<p class="mut">Choose an issuer corridor: SWITCHYARD shows the primary route, the cascade backup and why. Corridors without a local provider say so honestly.</p>
+<div class="row" id="corridorBtns"></div><p id="corridorOut" class="out">No corridor selected.</p><p id="corridorErr" class="err" role="alert"></p>
+<button class="btn ghost" onclick="clearCorridor()">Reset selection</button></div><div class="card"><div class="row"><h3>Routing Rules register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-rules" placeholder="Search routing rules…" oninput="renderReg('rules')"></div>
+    <div><label>Status filter</label><select id="reg-f-rules" onchange="renderReg('rules')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('rules')">Export CSV</button></div></div>
+    <div id="reg-table-rules" class="tablewrap"></div><p id="reg-empty-rules" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-rules" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-rules" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('rules')">Add record</button></div></div>
+    <p id="reg-err-rules" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-providers"><div class="screenhead"><p class="kicker">Control</p><h2>Providers</h2></div><div class="card"><div class="row"><h3>Providers register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-providers" placeholder="Search providers…" oninput="renderReg('providers')"></div>
+    <div><label>Status filter</label><select id="reg-f-providers" onchange="renderReg('providers')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('providers')">Export CSV</button></div></div>
+    <div id="reg-table-providers" class="tablewrap"></div><p id="reg-empty-providers" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-providers" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-providers" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('providers')">Add record</button></div></div>
+    <p id="reg-err-providers" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-rules"><div class="screenhead"><p class="kicker">Control</p><h2>Routing Rules</h2></div><div class="card"><div class="row"><h3>Routing Rules register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-rules" placeholder="Search routing rules…" oninput="renderReg('rules')"></div>
+    <div><label>Status filter</label><select id="reg-f-rules" onchange="renderReg('rules')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('rules')">Export CSV</button></div></div>
+    <div id="reg-table-rules" class="tablewrap"></div><p id="reg-empty-rules" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-rules" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-rules" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('rules')">Add record</button></div></div>
+    <p id="reg-err-rules" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-cascade"><div class="screenhead"><p class="kicker">Control</p><h2>Cascade & Retries</h2></div><div class="card lab"><h3>Cascade simulator</h3>
+<p class="mut">A soft decline is not the end: the payment cascades to the next provider inside the same checkout. Hard declines (stolen card, do-not-honour) are never retried.</p>
+<div class="grid3"><div><label>Decline type</label><select id="cascType"><option value="soft">Soft — issuer unavailable</option><option value="funds">Insufficient funds</option><option value="hard">Hard — do not honour</option></select></div>
+<div><label>Amount ($)</label><input id="cascAmt" type="number" value="128"></div></div>
+<button class="btn" onclick="cascadeSim()">Simulate cascade</button><p id="cascOut" class="out"></p><p id="cascErr" class="err" role="alert"></p></div><div class="card"><div class="row"><h3>Cascade Policies register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-cascade" placeholder="Search cascade policies…" oninput="renderReg('cascade')"></div>
+    <div><label>Status filter</label><select id="reg-f-cascade" onchange="renderReg('cascade')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('cascade')">Export CSV</button></div></div>
+    <div id="reg-table-cascade" class="tablewrap"></div><p id="reg-empty-cascade" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-cascade" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-cascade" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('cascade')">Add record</button></div></div>
+    <p id="reg-err-cascade" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-declines"><div class="screenhead"><p class="kicker">Control</p><h2>Decline Intelligence</h2></div><div class="card"><div class="row"><h3>Decline Codes register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-declines" placeholder="Search decline codes…" oninput="renderReg('declines')"></div>
+    <div><label>Status filter</label><select id="reg-f-declines" onchange="renderReg('declines')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('declines')">Export CSV</button></div></div>
+    <div id="reg-table-declines" class="tablewrap"></div><p id="reg-empty-declines" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-declines" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-declines" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('declines')">Add record</button></div></div>
+    <p id="reg-err-declines" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-transactions"><div class="screenhead"><p class="kicker">Money</p><h2>Transactions</h2></div><div class="card"><div class="row"><h3>Transactions register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-transactions" placeholder="Search transactions…" oninput="renderReg('transactions')"></div>
+    <div><label>Status filter</label><select id="reg-f-transactions" onchange="renderReg('transactions')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('transactions')">Export CSV</button></div></div>
+    <div id="reg-table-transactions" class="tablewrap"></div><p id="reg-empty-transactions" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-transactions" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-transactions" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('transactions')">Add record</button></div></div>
+    <p id="reg-err-transactions" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-methods"><div class="screenhead"><p class="kicker">Money</p><h2>Payment Methods</h2></div><div class="card"><div class="row"><h3>Payment Methods register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-methods" placeholder="Search payment methods…" oninput="renderReg('methods')"></div>
+    <div><label>Status filter</label><select id="reg-f-methods" onchange="renderReg('methods')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('methods')">Export CSV</button></div></div>
+    <div id="reg-table-methods" class="tablewrap"></div><p id="reg-empty-methods" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-methods" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-methods" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('methods')">Add record</button></div></div>
+    <p id="reg-err-methods" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-tokens"><div class="screenhead"><p class="kicker">Money</p><h2>Token Vault</h2></div><div class="card"><div class="row"><h3>Token Vault register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-tokens" placeholder="Search token vault…" oninput="renderReg('tokens')"></div>
+    <div><label>Status filter</label><select id="reg-f-tokens" onchange="renderReg('tokens')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('tokens')">Export CSV</button></div></div>
+    <div id="reg-table-tokens" class="tablewrap"></div><p id="reg-empty-tokens" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-tokens" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-tokens" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('tokens')">Add record</button></div></div>
+    <p id="reg-err-tokens" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-risk"><div class="screenhead"><p class="kicker">Money</p><h2>Risk Signals</h2></div><div class="card"><div class="row"><h3>Risk Signals register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-risk" placeholder="Search risk signals…" oninput="renderReg('risk')"></div>
+    <div><label>Status filter</label><select id="reg-f-risk" onchange="renderReg('risk')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('risk')">Export CSV</button></div></div>
+    <div id="reg-table-risk" class="tablewrap"></div><p id="reg-empty-risk" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-risk" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-risk" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('risk')">Add record</button></div></div>
+    <p id="reg-err-risk" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-analytics"><div class="screenhead"><p class="kicker">Insight</p><h2>Analytics</h2></div><div class="card"><h3>Authorization by corridor</h3><div id="corrChart"></div>
+<p class="mut">Domestic routes approve far more often than cross-border ones — local routing is the single biggest lever in this demo data: BD domestic 97.3% vs BD cross-border 88.4%.</p></div>
+<div class="card"><h3>What moved December</h3><p>Auth rose from 94.1% to <b>95.6%</b> after EXP-13 (DhakaRail-first) shipped. Cascade recovered <b>14,280</b> payments worth <b>$612,469</b> at an average recovered ticket of $42.89. Blended fee fell to <b>1.40%</b>.</p></div></section>
+<section class="screen" id="screen-experiments"><div class="screenhead"><p class="kicker">Insight</p><h2>Routing Experiments</h2></div><div class="card"><div class="row"><h3>Routing Experiments register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-experiments" placeholder="Search routing experiments…" oninput="renderReg('experiments')"></div>
+    <div><label>Status filter</label><select id="reg-f-experiments" onchange="renderReg('experiments')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('experiments')">Export CSV</button></div></div>
+    <div id="reg-table-experiments" class="tablewrap"></div><p id="reg-empty-experiments" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-experiments" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-experiments" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('experiments')">Add record</button></div></div>
+    <p id="reg-err-experiments" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-routinglab"><div class="screenhead"><p class="kicker">Labs</p><h2>Routing Lab</h2></div><div class="card lab"><h3>Routing Lab — open scoring model</h3>
+<p class="mut">Score = provider auth rate − (fee % × 2) + 3.0 local bonus when the provider is home to the issuer country. Mobile-money rails only accept mobile-money payments; card providers only accept cards and wallets. Demo model — not a guarantee of approval.</p>
+<div class="grid3"><div><label>Amount ($)</label><input id="routeAmt" type="number" value="44.90"></div>
+<div><label>Issuer country</label><select id="routeCountry"><option value="BD">Bangladesh (BD)</option><option value="US">United States (US)</option><option value="DE">Germany (DE)</option><option value="GB">United Kingdom (GB)</option></select></div>
+<div><label>Method</label><select id="routeMethod"><option value="mobile">Mobile money</option><option value="card">Card</option><option value="wallet">Wallet</option></select></div></div>
+<button class="btn" onclick="routingLab()">Score routes</button><div id="routeOut" class="out"></div><p id="routeErr" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-recoverylab"><div class="screenhead"><p class="kicker">Labs</p><h2>Recovery Lab</h2></div><div class="card lab"><h3>Recovery Lab — what an auth lift is worth</h3>
+<p class="mut">Recovered revenue = monthly attempts × auth lift × average ticket. Default: 107,050 attempts/month (1,284,600 ÷ 12), +2.4 pts lift, $44.90 ticket.</p>
+<div class="grid3"><div><label>Attempts / month</label><input id="recAttempts" type="number" value="107050"></div>
+<div><label>Auth lift (pts)</label><input id="recLift" type="number" step="0.1" value="2.4"></div>
+<div><label>Average ticket ($)</label><input id="recTicket" type="number" step="0.01" value="44.90"></div></div>
+<button class="btn" onclick="recoveryLab()">Calculate recovery</button><p id="recOut" class="out"></p><p id="recErr" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-failoverlab"><div class="screenhead"><p class="kicker">Labs</p><h2>Failover Lab</h2></div><div class="card lab"><h3>Failover Lab — provider outage drill</h3>
+<p class="mut">Take one provider offline: its traffic share redistributes across the rest and the share-weighted auth rate is recomputed honestly — no provider, no magic.</p>
+<div class="grid3"><div><label>Provider going down</label><select id="failProvider"></select></div></div>
+<button class="btn" onclick="failoverLab()">Run outage drill</button><p id="failOut" class="out"></p><p id="failErr" class="err" role="alert"></p></div><div class="card"><div class="row"><h3>Incidents register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-incidents" placeholder="Search incidents…" oninput="renderReg('incidents')"></div>
+    <div><label>Status filter</label><select id="reg-f-incidents" onchange="renderReg('incidents')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('incidents')">Export CSV</button></div></div>
+    <div id="reg-table-incidents" class="tablewrap"></div><p id="reg-empty-incidents" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-incidents" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-incidents" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('incidents')">Add record</button></div></div>
+    <p id="reg-err-incidents" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-costlab"><div class="screenhead"><p class="kicker">Labs</p><h2>Cost Lab</h2></div><div class="card lab"><h3>Cost Lab — blended fee savings</h3>
+<p class="mut">Savings = monthly volume × (current fee − orchestrated fee). Default: $4,600,000 volume, 1.58% single-provider fee vs 1.40% blended.</p>
+<div class="grid3"><div><label>Monthly volume ($)</label><input id="costVol" type="number" value="4600000"></div>
+<div><label>Current fee %</label><input id="costNow" type="number" step="0.01" value="1.58"></div>
+<div><label>Orchestrated fee %</label><input id="costNew" type="number" step="0.01" value="1.40"></div></div>
+<button class="btn" onclick="costLab()">Calculate savings</button><p id="costOut" class="out"></p><p id="costErr" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-settlements"><div class="screenhead"><p class="kicker">Operations</p><h2>Settlements</h2></div><div class="card"><div class="row"><h3>Settlements register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-settlements" placeholder="Search settlements…" oninput="renderReg('settlements')"></div>
+    <div><label>Status filter</label><select id="reg-f-settlements" onchange="renderReg('settlements')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('settlements')">Export CSV</button></div></div>
+    <div id="reg-table-settlements" class="tablewrap"></div><p id="reg-empty-settlements" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-settlements" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-settlements" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('settlements')">Add record</button></div></div>
+    <p id="reg-err-settlements" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-reconciliation"><div class="screenhead"><p class="kicker">Operations</p><h2>Reconciliation</h2></div><div class="card"><div class="row"><h3>Reconciliation register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-reconciliation" placeholder="Search reconciliation…" oninput="renderReg('reconciliation')"></div>
+    <div><label>Status filter</label><select id="reg-f-reconciliation" onchange="renderReg('reconciliation')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('reconciliation')">Export CSV</button></div></div>
+    <div id="reg-table-reconciliation" class="tablewrap"></div><p id="reg-empty-reconciliation" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-reconciliation" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-reconciliation" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('reconciliation')">Add record</button></div></div>
+    <p id="reg-err-reconciliation" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-webhooks"><div class="screenhead"><p class="kicker">Operations</p><h2>Webhooks & API</h2></div><div class="card"><div class="row"><h3>Webhooks & API register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-webhooks" placeholder="Search webhooks & api…" oninput="renderReg('webhooks')"></div>
+    <div><label>Status filter</label><select id="reg-f-webhooks" onchange="renderReg('webhooks')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('webhooks')">Export CSV</button></div></div>
+    <div id="reg-table-webhooks" class="tablewrap"></div><p id="reg-empty-webhooks" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-webhooks" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-webhooks" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('webhooks')">Add record</button></div></div>
+    <p id="reg-err-webhooks" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-incidents"><div class="screenhead"><p class="kicker">Operations</p><h2>Incidents</h2></div><div class="card"><div class="row"><h3>Incidents register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-incidents" placeholder="Search incidents…" oninput="renderReg('incidents')"></div>
+    <div><label>Status filter</label><select id="reg-f-incidents" onchange="renderReg('incidents')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('incidents')">Export CSV</button></div></div>
+    <div id="reg-table-incidents" class="tablewrap"></div><p id="reg-empty-incidents" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-incidents" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-incidents" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('incidents')">Add record</button></div></div>
+    <p id="reg-err-incidents" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-reports"><div class="screenhead"><p class="kicker">Operations</p><h2>Reports</h2></div><div class="card"><div class="row"><h3>Reports register</h3><span class="chip">Search · filter · add · CSV</span></div>
+    <div class="grid3"><div><label>Search</label><input id="reg-q-reports" placeholder="Search reports…" oninput="renderReg('reports')"></div>
+    <div><label>Status filter</label><select id="reg-f-reports" onchange="renderReg('reports')"><option value="">All statuses</option></select></div>
+    <div><label>&nbsp;</label><button class="btn ghost" onclick="exportReg('reports')">Export CSV</button></div></div>
+    <div id="reg-table-reports" class="tablewrap"></div><p id="reg-empty-reports" class="mut"></p>
+    <div class="grid3"><div><label>New name</label><input id="reg-name-reports" placeholder="e.g. New provider"></div>
+    <div><label>Detail</label><input id="reg-detail-reports" placeholder="e.g. US · cards · fee 1.40%"></div>
+    <div><label>&nbsp;</label><button class="btn" onclick="addReg('reports')">Add record</button></div></div>
+    <p id="reg-err-reports" class="err" role="alert"></p></div></section>
+<section class="screen" id="screen-phoneapp"><div class="screenhead"><p class="kicker">Operations</p><h2>Merchant App</h2></div><div class="phonewrap"><div class="phone"><div class="notch"></div>
+<p class="mut">Assalamu alaikum, Nusrat Rahman.</p><h3>DhakaCrafts · today</h3>
+<p class="bn">আজকের পেমেন্ট ঠিকঠাক চলছে।</p>
+<div class="phonekpi"><span>Attempts today</span><b>42,180</b></div>
+<div class="phonekpi"><span>Authorization rate</span><b>95.8%</b></div>
+<div class="phonekpi"><span>Cascade recovered</span><b>486 payments</b></div>
+<div class="phonekpi"><span>Best route</span><b>DhakaRail · 97.3%</b></div>
+<button class="btn" onclick="phoneAlert()">Pause PacificPay route</button><p id="phoneOut" class="out"></p>
+<div class="phonetabs"><span>Home</span><span>Routes</span><span>Alerts</span><span>More</span></div></div>
+<div class="card"><h3>Merchant app</h3><p>Owners watch auth rate, cascade recoveries and provider health from the phone, and can pause a misbehaving route in one tap. Demo data only — pausing here changes nothing real.</p>
+<p class="mut">Tabs: Home · Routes · Alerts · More — matching the phone gallery shot.</p></div></div></section>
+<section class="screen" id="screen-reviews"><div class="screenhead"><p class="kicker">Operations</p><h2>Reviews & FAQ</h2></div><div class="card"><h3>Reviews</h3>
+<p><span class="chip">DEMO REVIEW</span> “The cascade simulator sold our payments team in one meeting.” — demo placeholder, not a real customer.</p>
+<p><span class="chip">DEMO REVIEW</span> “Route scoring you can actually read. Rare.” — demo placeholder, not a real customer.</p>
+<p class="mut">No fake reviews: real reviews come from verified buyers after launch.</p></div>
+<div class="card"><h3>FAQ</h3>
+<p><b>Is this a real payment processor?</b> No — SWITCHYARD is a UI kit with fictional demo data. It moves no money.</p>
+<p><b>What do I get?</b> 24 screens as HTML/source; Agency licence includes full source code. Figma in preparation.</p>
+<p><b>Can I remove the mascot?</b> Yes — hide it in Settings or delete one marked code block.</p></div></section>
+<section class="screen" id="screen-settings"><div class="screenhead"><p class="kicker">Operations</p><h2>Settings & Checkout</h2></div><div class="card"><h3>Settings</h3>
+<div class="row"><button class="btn ghost" onclick="toggleTheme()">Toggle dark / light</button>
+<button class="btn ghost" onclick="toggleCurrency()">Toggle USD / BDT (demo rate 122)</button>
+<button class="btn ghost" onclick="toggleMascot()">Hide signature mascot</button></div>
+<p class="mut" id="curOut">Currency: USD · Theme persists on this device.</p></div>
+<div class="card lab"><h3>Demo checkout — no real payment</h3>
+<p>SWITCHYARD Payment Orchestration &amp; Smart Routing OS — <b>$87</b> list · Launch Offer −20% → <b>$69.60</b>. Agency licence includes full source code. Figma in preparation.</p>
+<div class="grid3"><div><label>Coupon</label><input id="coupon" placeholder="Try SWITCH10"></div>
+<div><label>Licence</label><select id="licence"><option>Standard</option><option>Agency — source code included</option></select></div>
+<div><label>Payment (demo)</label><select id="paymethod"><option>bKash</option><option>Nagad</option><option>Card</option><option>Bank transfer</option></select></div></div>
+<button class="btn" onclick="checkout()">Apply &amp; demo checkout</button><p id="checkoutOut" class="out"></p><p id="checkoutErr" class="err" role="alert"></p></div></section>
+
+<footer class="mut">SWITCHYARD is an original fictional brand. Fictional demo data — not a real payment processor, provider or financial advice. Launch Offer −20% applied in shop. Agency licence includes full source code; Figma in preparation.</footer>
+</main></div>
+<div class="buybar"><b>$69.60 <small>Launch −20%</small></b><button class="btn" onclick="showScreen('settings')">Get this kit</button></div>
+<div id="palette" style="display:none;position:fixed;inset:0;background:rgba(4,32,28,.6);z-index:90;padding:8vh 16px">
+<div style="max-width:560px;margin:auto;background:var(--card);color:var(--ink);border-radius:18px;padding:20px"><label>Jump to screen (Ctrl+K)</label>
+<input id="paletteQ" placeholder="Type a screen name…" oninput="paletteFilter()"><div id="paletteList" style="margin-top:12px"></div></div></div>
+
+<!-- FORGE SIGNATURE MASCOT: remove this block to delete -->
+<style>#forgeMascot{position:fixed;right:16px;bottom:92px;width:76px;z-index:70;pointer-events:none;text-align:center;animation:fmFloat 3.6s ease-in-out infinite}
+#forgeMascot .fmBody{pointer-events:auto;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(30,120,200,.35))}
+#forgeMascot .fmChip{display:inline-block;background:rgba(255,255,255,.82);color:#0b4f45;font:700 9px Inter,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:999px;margin-top:2px}
+#forgeMascot .fmX{pointer-events:auto;position:absolute;top:-6px;right:2px;width:18px;height:18px;border-radius:50%;border:0;background:#0b4f45;color:#fff;font-size:11px;line-height:1;opacity:0}
+#forgeMascot:hover .fmX{opacity:1}
+@keyframes fmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:900px){#forgeMascot{width:56px;bottom:96px}}
+@media(prefers-reduced-motion:reduce){#forgeMascot{animation:none}}</style>
+<div id="forgeMascot" title="UI/UX FORGE signature — removable in Settings">
+<button class="fmX" onclick="toggleMascot()" aria-label="Hide mascot">×</button>
+<svg class="fmBody" viewBox="0 0 100 110" width="70" onclick="mascotTip()" role="img" aria-label="Crystal mascot">
+<polygon points="50,4 84,34 68,96 32,96 16,34" fill="rgba(140,220,255,.55)" stroke="#5ec8f2" stroke-width="2"/>
+<polygon points="50,4 84,34 50,52 16,34" fill="rgba(200,242,255,.75)"/>
+<polygon points="50,52 68,96 32,96" fill="rgba(90,180,240,.45)"/>
+<circle cx="40" cy="58" r="4" fill="#07332e"/><circle cx="60" cy="58" r="4" fill="#07332e"/>
+<path d="M42 70 Q50 77 58 70" stroke="#07332e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M18 62 Q6 56 4 46" stroke="#5ec8f2" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M82 62 Q94 56 96 46" stroke="#5ec8f2" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg><span class="fmChip">UI/UX FORGE</span><p id="fmTip" style="font:600 11px Inter;background:#fff;color:#07332e;border-radius:10px;padding:4px 8px;display:none"></p></div>
+<script>
+var fmTips=['Route smart, earn more.','Cascade rescues soft declines.','95.6% auth — demo data.','Remove me in Settings.'];var fmI=0;
+function mascotTip(){var t=document.getElementById('fmTip');t.textContent=fmTips[fmI++%fmTips.length];t.style.display='block';setTimeout(function(){t.style.display='none'},2600)}
+function toggleMascot(){var m=document.getElementById('forgeMascot');var off=m.style.display!=='none';m.style.display=off?'none':'block';try{localStorage.setItem('forge-signature-mascot',off?'off':'on')}catch(e){}}
+try{if(localStorage.getItem('forge-signature-mascot')==='off')document.getElementById('forgeMascot').style.display='none'}catch(e){}
+</script>
+<!-- /FORGE SIGNATURE MASCOT -->
+
+<script>
+var REGS={"providers": [["Northgate Acquiring", "US \u00b7 cards \u00b7 34% share \u00b7 fee 1.45%", "96.2% auth"], ["HarborPay", "GB \u00b7 cards + wallets \u00b7 26% share \u00b7 fee 1.38%", "95.4% auth"], ["Zenith PSP", "DE \u00b7 cards + SEPA \u00b7 18% share \u00b7 fee 1.52%", "94.8% auth"], ["DhakaRail Mobile Money", "BD \u00b7 bKash/Nagad-style rails \u00b7 12% share \u00b7 fee 0.95%", "97.3% auth"], ["EuroSettle", "DE \u00b7 cards \u00b7 7% share \u00b7 fee 1.61%", "93.9% auth"], ["PacificPay", "SG \u00b7 cards + APMs \u00b7 3% share \u00b7 fee 1.74%", "92.6% auth"]], "rules": [["R-01 \u00b7 BD issuers \u2192 DhakaRail first", "Issuer country BD \u00b7 mobile money", "Active"], ["R-02 \u00b7 US cards \u2192 Northgate, cascade HarborPay", "Issuer US \u00b7 amount < $500", "Active"], ["R-03 \u00b7 DE cards \u2192 Zenith, cascade EuroSettle", "Issuer DE \u00b7 SEPA fallback", "Active"], ["R-04 \u00b7 High value > $500 \u2192 lowest decline risk", "Score weight: auth 70% \u00b7 cost 30%", "Active"], ["R-05 \u00b7 Provider latency > 900 ms \u2192 shed traffic", "Health check every 30 s", "Paused"]], "cascade": [["Soft decline \u2192 retry next provider", "Insufficient funds excluded \u00b7 max 3 attempts", "Active"], ["Issuer timeout \u2192 cascade in 800 ms", "Same checkout session", "Active"], ["Do-not-honour \u2192 stop, no retry", "Hard decline protection", "Active"], ["Recurring rebill \u2192 smart retry day 1/3/7", "Payday-aware scheduling", "Active"]], "declines": [["insufficient_funds", "18,240 \u00b7 32.3% of declines", "Retry later"], ["do_not_honour", "9,812 \u00b7 17.4% of declines", "Cascade once"], ["issuer_unavailable", "7,455 \u00b7 13.2% of declines", "Cascade now"], ["authentication_required", "6,301 \u00b7 11.1% of declines", "3DS step-up"], ["limit_exceeded", "5,120 \u00b7 9.1% of declines", "Split tender"], ["Other codes", "9,594 \u00b7 17.0% of declines", "Review"]], "transactions": [["txn_884120 \u00b7 DhakaCrafts", "$44.90 \u00b7 DhakaRail \u00b7 approved 212 ms", "Approved"], ["txn_884119 \u00b7 Northwind Store", "$128.00 \u00b7 Northgate \u2192 HarborPay cascade", "Recovered"], ["txn_884118 \u00b7 Berlin Books", "$36.50 \u00b7 Zenith \u00b7 approved 388 ms", "Approved"], ["txn_884117 \u00b7 DhakaCrafts", "$19.99 \u00b7 DhakaRail \u00b7 insufficient funds", "Declined"], ["txn_884116 \u00b7 Pacific Gadgets", "$249.00 \u00b7 PacificPay \u2192 Northgate cascade", "Recovered"]], "methods": [["Cards (Visa/Mastercard-style)", "58% of attempts \u00b7 94.9% auth", "Live"], ["Mobile money (BD rails)", "21% of attempts \u00b7 97.3% auth", "Live"], ["Wallets", "12% of attempts \u00b7 96.1% auth", "Live"], ["Bank transfer / SEPA", "6% of attempts \u00b7 95.0% auth", "Live"], ["Cash on delivery voucher", "3% of attempts \u00b7 prepaid token", "Pilot"]], "tokens": [["Network tokens", "842,000 cards tokenised", "Healthy"], ["Merchant vault tokens", "1,204,500 stored credentials", "Healthy"], ["Account updater", "38,420 cards refreshed in Dec", "Healthy"], ["Token portability export", "PCI-scoped \u00b7 merchant-owned", "Ready"]], "risk": [["Velocity checks", "12 rules \u00b7 0.4% blocked", "Active"], ["Device fingerprint", "98.2% of sessions scored", "Active"], ["3DS step-up policy", "Frictionless first \u00b7 challenge on risk", "Active"], ["Chargeback alerts", "41 alerts in Dec \u00b7 0.03% rate", "Watch"]], "experiments": [["EXP-14 \u00b7 Auth-weighted vs cost-weighted", "Auth +0.8 pts \u00b7 cost +0.02%", "Running"], ["EXP-13 \u00b7 DhakaRail-first for BD cards", "Auth +1.6 pts in BD corridor", "Winner"], ["EXP-12 \u00b7 Cascade delay 0 ms vs 800 ms", "0 ms recovered +6% more", "Winner"], ["EXP-15 \u00b7 Local acquiring in DE", "Starts January 2027", "Planned"]], "settlements": [["Northgate \u00b7 T+1", "$18.42M settled in Dec", "Settled"], ["HarborPay \u00b7 T+2", "$14.18M settled in Dec", "Settled"], ["DhakaRail \u00b7 T+0 same day", "$7.94M settled in Dec", "Settled"], ["Zenith \u00b7 T+2", "$9.61M settled in Dec", "Settled"], ["EuroSettle + PacificPay", "$4.99M settled in Dec", "Settled"]], "reconciliation": [["December provider files", "6 of 6 matched", "Matched"], ["Fee variance", "$1,240 under forecast", "Matched"], ["Unmatched transactions", "17 \u00b7 $764.20 under review", "Review"], ["FX conversion spread", "0.18% average", "Matched"]], "webhooks": [["payment.approved", "99.98% delivered \u00b7 p95 240 ms", "Healthy"], ["payment.cascade_recovered", "99.95% delivered", "Healthy"], ["provider.health_changed", "Alerts to Slack-style channel", "Healthy"], ["API keys", "4 live keys \u00b7 scoped per merchant", "Healthy"]], "incidents": [["INC-221 \u00b7 Zenith latency spike", "14 Dec \u00b7 traffic shed to EuroSettle \u00b7 22 min", "Resolved"], ["INC-220 \u00b7 HarborPay partial outage", "02 Dec \u00b7 cascade absorbed 96%", "Resolved"], ["INC-219 \u00b7 DhakaRail maintenance window", "28 Nov \u00b7 pre-routed to cards", "Resolved"]], "reports": [["Monthly orchestration pack", "Auth \u00b7 cascade \u00b7 cost per provider", "Ready"], ["Decline recovery report", "14,280 payments \u00b7 $612,469 recovered", "Ready"], ["Provider scorecards", "6 providers ranked by score", "Ready"], ["Board summary Q4 2026", "Auth 95.6% \u00b7 blended fee 1.40%", "Ready"]]};var SCREENS=[["overview", "Overview"], ["routemap", "Live Route Map"], ["providers", "Providers"], ["rules", "Routing Rules"], ["cascade", "Cascade & Retries"], ["declines", "Decline Intelligence"], ["transactions", "Transactions"], ["methods", "Payment Methods"], ["tokens", "Token Vault"], ["risk", "Risk Signals"], ["analytics", "Analytics"], ["experiments", "Routing Experiments"], ["routinglab", "Routing Lab"], ["recoverylab", "Recovery Lab"], ["failoverlab", "Failover Lab"], ["costlab", "Cost Lab"], ["settlements", "Settlements"], ["reconciliation", "Reconciliation"], ["webhooks", "Webhooks & API"], ["incidents", "Incidents"], ["reports", "Reports"], ["phoneapp", "Merchant App"], ["reviews", "Reviews & FAQ"], ["settings", "Settings & Checkout"]];
+var PROVIDERS=[
+ {name:'Northgate Acquiring',home:'US',share:34,auth:96.2,fee:1.45,methods:['card','wallet']},
+ {name:'HarborPay',home:'GB',share:26,auth:95.4,fee:1.38,methods:['card','wallet']},
+ {name:'Zenith PSP',home:'DE',share:18,auth:94.8,fee:1.52,methods:['card','wallet']},
+ {name:'DhakaRail Mobile Money',home:'BD',share:12,auth:97.3,fee:0.95,methods:['mobile']},
+ {name:'EuroSettle',home:'DE',share:7,auth:93.9,fee:1.61,methods:['card']},
+ {name:'PacificPay',home:'SG',share:3,auth:92.6,fee:1.74,methods:['card','wallet']}];
+function $(s){return document.querySelector(s)}function $$(s){return [...document.querySelectorAll(s)]}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function showScreen(id){$$('.screen').forEach(function(s){s.classList.toggle('on',s.id==='screen-'+id)});
+ $$('.navbtn').forEach(function(b){b.classList.toggle('active',b.dataset.screen===id)});
+ window.scrollTo({top:0,behavior:'smooth'});}
+function renderReg(key){var q=($('#reg-q-'+key).value||'').toLowerCase();var f=$('#reg-f-'+key).value;
+ var rows=REGS[key].filter(function(r){return (!q||(r[0]+' '+r[1]).toLowerCase().includes(q))&&(!f||r[2]===f)});
+ var sel=$('#reg-f-'+key);if(sel.options.length===1){[...new Set(REGS[key].map(function(r){return r[2]}))].forEach(function(st){var o=document.createElement('option');o.value=st;o.textContent=st;sel.appendChild(o)})}
+ $('#reg-table-'+key).innerHTML='<table><tr><th>Name</th><th>Detail</th><th>Status</th><th></th></tr>'+rows.map(function(r){var i=REGS[key].indexOf(r);
+  return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td><span class="chip">'+r[2]+'</span></td><td><button class="btn ghost" style="padding:5px 12px" onclick="delReg(\''+key+'\','+i+')">Delete</button></td></tr>'}).join('')+'</table>';
+ $('#reg-empty-'+key).textContent=rows.length?'Showing '+rows.length+' of '+REGS[key].length+' records.':'No records match — try a different search or filter.';}
+function addReg(key){var n=$('#reg-name-'+key).value.trim(),d=$('#reg-detail-'+key).value.trim(),e=$('#reg-err-'+key);
+ if(!n){e.textContent='Name is required — record not added.';return}
+ if(REGS[key].some(function(r){return r[0].toLowerCase()===n.toLowerCase()})){e.textContent='Duplicate refused: "'+n+'" already exists in this register.';return}
+ e.textContent='';REGS[key].push([n,d||'—','New']);$('#reg-name-'+key).value='';$('#reg-detail-'+key).value='';renderReg(key);}
+function delReg(key,i){REGS[key].splice(i,1);renderReg(key)}
+function exportReg(key){var csv='name,detail,status\n'+REGS[key].map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+ var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='switchyard-'+key+'.csv';a.click();}
+var CORRIDORS={BD:['Bangladesh','DhakaRail Mobile Money (97.3%)','Cards via Northgate cascade','Local mobile-money rail — highest auth in the network.'],
+ US:['United States','Northgate Acquiring (96.2%)','HarborPay cascade (95.4%)','Domestic acquiring keeps US cards onshore.'],
+ DE:['Germany','Zenith PSP (94.8%)','EuroSettle cascade (93.9%)','SEPA fallback for bank-preferring buyers.'],
+ GB:['United Kingdom','HarborPay (95.4%)','Northgate cascade (96.2%)','Wallet-heavy corridor, strong 3DS frictionless rate.'],
+ JP:['Japan','No local provider yet','PacificPay cross-border (92.6%)','Honest gap: cross-border only until a JP acquirer is connected.']};
+function pickCorridor(c){var x=CORRIDORS[c];$('#corridorErr').textContent='';
+ $('#corridorOut').innerHTML='<b>'+x[0]+'</b> — primary: '+x[1]+' · backup: '+x[2]+'. '+x[3];}
+function clearCorridor(){$('#corridorOut').textContent='No corridor selected.';$('#corridorErr').textContent=''}
+function cascadeSim(){var t=$('#cascType').value,a=parseFloat($('#cascAmt').value),e=$('#cascErr'),o=$('#cascOut');e.textContent='';
+ if(!(a>0)){e.textContent='Amount must be more than $0 — simulation refused.';o.textContent='';return}
+ if(t==='hard'){o.innerHTML='Hard decline: <b>no cascade</b>. Retrying a do-not-honour risks scheme fines — the checkout asks for a different payment method instead.';return}
+ if(t==='funds'){o.innerHTML='Insufficient funds on '+money(a)+': no instant cascade. SWITCHYARD schedules a smart retry and offers split tender / mobile money at checkout.';return}
+ o.innerHTML='Soft decline on '+money(a)+' → cascaded to backup provider in the same checkout (800 ms). Demo outcome: <b>recovered</b> — like 14,280 payments worth $612,469 in December.';}
+function routingLab(){var a=parseFloat($('#routeAmt').value),c=$('#routeCountry').value,m=$('#routeMethod').value,e=$('#routeErr'),o=$('#routeOut');e.textContent='';
+ if(!(a>0)){e.textContent='Amount must be more than $0 — routing refused.';o.innerHTML='';return}
+ if(a>100000){e.textContent='Amount above $100,000 needs manual review — routing refused in this demo.';o.innerHTML='';return}
+ var scored=PROVIDERS.map(function(p){var ok=p.methods.includes(m);var score=p.auth-p.fee*2+(p.home===c?3:0);
+  return {p:p,ok:ok,score:score}}).filter(function(x){return x.ok}).sort(function(x,y){return y.score-x.score});
+ if(!scored.length){e.textContent='No provider accepts this method — honest dead end.';o.innerHTML='';return}
+ o.innerHTML=scored.map(function(x,i){return (i===0?'★ ':'')+'<b>'+x.p.name+'</b> — score '+x.score.toFixed(1)+' (auth '+x.p.auth+'% − fee '+x.p.fee+'%×2'+(x.p.home===c?' + 3.0 local':'')+')'}).join('<br>')
+  +'<br>Route '+money(a)+' via <b>'+scored[0].p.name+'</b>'+(scored[1]?', cascade to '+scored[1].p.name+' on soft decline.':'.');}
+function recoveryLab(){var at=parseFloat($('#recAttempts').value),lift=parseFloat($('#recLift').value),tk=parseFloat($('#recTicket').value),e=$('#recErr'),o=$('#recOut');e.textContent='';
+ if(!(at>0)){e.textContent='Attempts must be more than 0.';o.textContent='';return}
+ if(!(lift>=0&&lift<=20)){e.textContent='Auth lift must be between 0 and 20 points.';o.textContent='';return}
+ if(!(tk>0)){e.textContent='Average ticket must be more than $0.';o.textContent='';return}
+ var pays=at*lift/100,rev=pays*tk;
+ o.innerHTML='Recovered: <b>'+Math.round(pays).toLocaleString('en-US')+' payments/month</b> worth <b>'+money(rev)+'/month</b> · '+money(rev*12)+'/year.';}
+function failoverLab(){var name=$('#failProvider').value,e=$('#failErr'),o=$('#failOut');e.textContent='';
+ var down=PROVIDERS.find(function(p){return p.name===name});var rest=PROVIDERS.filter(function(p){return p!==down});
+ var shareRest=rest.reduce(function(s,p){return s+p.share},0);
+ var auth=rest.reduce(function(s,p){return s+p.share*p.auth},0)/shareRest;
+ var atRisk=Math.round(1284600*down.share/100);
+ o.innerHTML='<b>'+down.name+'</b> down: '+down.share+'% of traffic ('+atRisk.toLocaleString('en-US')+' Dec attempts) redistributes across '+rest.length+' providers. New weighted auth: <b>'+auth.toFixed(1)+'%</b> (was 95.6%). Checkout stays up.';}
+function costLab(){var v=parseFloat($('#costVol').value),now=parseFloat($('#costNow').value),nw=parseFloat($('#costNew').value),e=$('#costErr'),o=$('#costOut');e.textContent='';
+ if(!(v>0)){e.textContent='Volume must be more than $0.';o.textContent='';return}
+ if(!(now>=0&&now<=10)||!(nw>=0&&nw<=10)){e.textContent='Fees must be between 0% and 10%.';o.textContent='';return}
+ var save=v*(now-nw)/100;
+ o.innerHTML='Fee saving: <b>'+money(save)+'/month</b> · '+money(save*12)+'/year ('+now.toFixed(2)+'% → '+nw.toFixed(2)+'% on '+money(v)+' volume).';}
+function phoneAlert(){$('#phoneOut').textContent='Demo: PacificPay route paused from phone. Traffic cascades to Northgate — nothing real changed.'}
+function checkout(){var c=$('#coupon').value.trim().toUpperCase(),e=$('#checkoutErr'),o=$('#checkoutOut');e.textContent='';
+ var price=69.60,note='Launch Offer −20% applied: $87 → $69.60.';
+ if(c==='SWITCH10'){price=62.64;note='SWITCH10 applied: $87 → $69.60 → $62.64.'}
+ else if(c){e.textContent='Coupon "'+c+'" not recognised — price unchanged.'}
+ o.innerHTML=note+' Demo total <b>'+money(price)+'</b> via '+$('#paymethod').value+' ('+$('#licence').value+'). No real payment taken.';}
+function toggleTheme(){document.body.classList.toggle('dark');try{localStorage.setItem('switchyard-theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}}
+var CUR='USD';
+function toggleCurrency(){CUR=CUR==='USD'?'BDT':'USD';$('#curOut').textContent='Currency: '+CUR+(CUR==='BDT'?' · kit price ৳'+(69.60*122).toLocaleString('en-US')+' at demo rate 122':'')+' · Theme persists on this device.';
+ try{localStorage.setItem('switchyard-currency',CUR)}catch(e){}}
+function bars(el,rows){document.getElementById(el).innerHTML=rows.map(function(r){
+ return '<div class="bar-row"><span>'+r[0]+'</span><div class="bar"><i style="width:'+r[1]+'%"></i></div><b>'+r[2]+'</b></div>'}).join('')}
+document.addEventListener('DOMContentLoaded',function(){
+ try{if(localStorage.getItem('switchyard-theme')==='dark')document.body.classList.add('dark')}catch(e){}
+ Object.keys(REGS).forEach(renderReg);
+ $('#corridorBtns').innerHTML=Object.keys(CORRIDORS).map(function(c){
+  return '<button class="btn ghost" onclick="pickCorridor(\''+c+'\')">'+CORRIDORS[c][0]+'</button>'}).join('');
+ $('#failProvider').innerHTML=PROVIDERS.map(function(p){return '<option>'+p.name+'</option>'}).join('');
+ bars('provChart',PROVIDERS.map(function(p){return [p.name,p.auth,p.auth+'%']}));
+ bars('corrChart',[['BD domestic',97.3,'97.3%'],['US domestic',96.2,'96.2%'],['GB domestic',95.4,'95.4%'],['DE domestic',94.8,'94.8%'],['BD cross-border',88.4,'88.4%']]);
+ routingLab();recoveryLab();failoverLab();costLab();cascadeSim();
+ showScreen('overview');
+ var sw=$('#switch3d');if(sw){sw.addEventListener('pointermove',function(ev){var r=sw.getBoundingClientRect();
+  var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+  sw.querySelector('.hub').style.transform='translate(-50%,-50%) rotateX('+(8-y*16)+'deg) rotateY('+(-10+x*22)+'deg)';});}
+});
+document.addEventListener('keydown',function(ev){if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();
+ var p=$('#palette');p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')$('#paletteQ').focus();}
+ if(ev.key==='Escape')$('#palette').style.display='none';});
+function paletteFilter(){var q=$('#paletteQ').value.toLowerCase();
+ $('#paletteList').innerHTML=SCREENS.filter(function(s){return s[1].toLowerCase().includes(q)}).map(function(s){
+ return '<button class="btn ghost" style="display:block;width:100%;text-align:left" onclick="showScreen(\''+s[0]+'\');document.getElementById(\'palette\').style.display=\'none\'">'+s[1]+'</button>'}).join('')||'<p class="mut">No screen matches.</p>';}
+</script></body></html>

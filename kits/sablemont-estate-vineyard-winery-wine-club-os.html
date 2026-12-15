@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SABLEMONT Estate — Heritage Vineyard, Winery &amp; Wine Club OS · UI/UX FORGE kit</title>
+<meta name="description" content="24-screen heritage vineyard, winery and wine-club dashboard UI kit: blocks, harvest lots, barrels, allocations, club shipments, tastings, labs, shop and member app. Fictional demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe3;--bg2:#fffaf0;--ink:#241a16;--muted:#6f5d52;--wine:#5b1f2a;--claret:#722f37;--gold:#b08d4f;--gold2:#d9bc7a;--vine:#3f5a3a;--line:#e2d3b8;--card:#fffdf7;--shadow:0 18px 44px rgba(91,31,42,.14)}
+html[data-theme=dark]{--bg:#1d1214;--bg2:#26171b;--ink:#f3e8d8;--muted:#c4ab98;--wine:#e8b4bc;--claret:#c96a78;--gold:#d9bc7a;--gold2:#b08d4f;--vine:#9db98f;--line:#4a2c33;--card:#2a1a1e;--shadow:0 18px 44px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,'Hind Siliguri',sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(2.6rem,5.4vw,4.6rem);font-weight:600}h2{font-size:clamp(2rem,3.6vw,3rem);font-weight:600}h3{font-size:1.7rem;font-weight:600}
+.mono{font-family:'Fragment Mono',monospace}.muted{color:var(--muted)}.small{font-size:.9rem}
+a{color:var(--claret)}
+#rail{position:fixed;inset:0 auto 0 0;width:238px;background:linear-gradient(180deg,#4a1620,#5b1f2a 55%,#3d1219);color:#f3e3c8;padding:26px 20px;overflow:auto;z-index:40}
+#rail .crest{width:58px;height:58px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--gold2);margin-bottom:12px;box-shadow:inset 0 0 0 4px rgba(217,188,122,.18)}
+#rail .brand{font-family:'Cormorant Garamond',serif;font-size:1.55rem;letter-spacing:.14em}
+#rail .sub{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#d9bc7a;margin:4px 0 22px}
+#rail nav{display:grid;gap:2px}
+#rail nav button{background:none;border:0;border-left:1px solid rgba(217,188,122,.35);color:#f3e3c8;text-align:left;padding:8px 10px;cursor:pointer;font:inherit;font-size:.98rem;display:flex;gap:12px;align-items:baseline}
+#rail nav button b{font-family:'Cormorant Garamond',serif;color:var(--gold2);min-width:30px;font-weight:600}
+#rail nav button:hover,#rail nav button.on{background:rgba(217,188,122,.14)}
+#rail .railfoot{margin-top:24px;font-size:.8rem;color:#cdb493;border-top:1px solid rgba(217,188,122,.35);padding-top:14px}
+main{margin-left:238px;padding:0 clamp(18px,4vw,54px) 90px;max-width:1280px}
+#topbar{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:14px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#topbar .sp{flex:1;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.btn{background:var(--wine);color:#f8ecd4;border:1px solid var(--wine);padding:11px 20px;border-radius:2px;cursor:pointer;font:inherit;font-weight:600;letter-spacing:.04em}
+html[data-theme=dark] .btn{color:#2a1218}
+.btn:hover{background:var(--claret)}.btn.ghost{background:transparent;color:var(--wine);border-color:var(--gold)}
+.btn.small{padding:8px 14px;font-size:.92rem}.btn:disabled{opacity:.5;cursor:not-allowed}
+.chipbtn{background:var(--bg2);border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-weight:600}
+section.sec{padding:44px 0 10px;scroll-margin-top:76px}.reghead{padding:44px 0 0;scroll-margin-top:76px}
+.eyebrow{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px;box-shadow:var(--shadow)}
+.labelcard{position:relative}
+.labelcard:before{content:"";position:absolute;inset:7px;border:1px solid var(--gold);opacity:.55;pointer-events:none;border-radius:2px}
+.labelcard>*{position:relative}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.kpi{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;color:var(--wine)}
+.kpilabel{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding-top:36px}
+@media(max-width:980px){.hero{grid-template-columns:1fr}}
+.scene{position:relative;min-height:480px;perspective:1100px;background:radial-gradient(ellipse at 50% 88%,rgba(63,90,58,.35),transparent 60%),linear-gradient(180deg,var(--bg2),transparent);border:1px solid var(--line);overflow:hidden}
+.vinerows{position:absolute;inset:auto 0 0 0;height:46%;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(63,90,58,.5) 46px 49px);transform:perspective(420px) rotateX(58deg);transform-origin:bottom;opacity:.7}
+.orbit{position:absolute;width:340px;height:340px;border:1px dashed var(--gold);border-radius:50%;left:50%;top:46%;transform:translate(-50%,-50%) rotateX(64deg);animation:spin 26s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotateX(64deg) rotateZ(360deg)}}
+.tilt{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .25s ease}
+.bottle{position:relative;width:118px;animation:float 5.5s ease-in-out infinite;filter:drop-shadow(0 30px 24px rgba(36,26,22,.35))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-16px) rotate(1.2deg)}}
+.b-neck{width:34px;height:120px;margin:0 auto;background:linear-gradient(90deg,#2c3a26,#4a5d3a 45%,#22301e);border-radius:6px 6px 0 0;position:relative}
+.b-foil{position:absolute;inset:0 0 auto 0;height:52px;background:linear-gradient(90deg,#8a6a34,#d9bc7a 45%,#8a6a34);border-radius:6px 6px 3px 3px}
+.b-shoulder{width:118px;height:64px;background:linear-gradient(90deg,#2c3a26,#51663f 45%,#22301e);clip-path:polygon(36% 0,64% 0,100% 100%,0 100%)}
+.b-body{width:118px;height:238px;background:linear-gradient(90deg,#26331f,#46593a 42%,#5b1f2a 130%);border-radius:8px 8px 14px 14px;position:relative}
+.b-label{position:absolute;left:13px;right:13px;top:52px;background:#f8f0dc;color:#3a2418;text-align:center;padding:14px 6px;border:1px solid #b08d4f;box-shadow:inset 0 0 0 3px #f8f0dc,inset 0 0 0 4px #d9bc7a}
+.b-label .bn{font-family:'Cormorant Garamond',serif;letter-spacing:.16em;font-size:.95rem;font-weight:700}
+.b-label .bv{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:#722f37;margin-top:4px}
+.b-label .by{font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-top:2px}
+.seal{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a13b4a,#5b1f2a 70%);color:#f3e3c8;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;box-shadow:0 6px 14px rgba(91,31,42,.4)}
+.grapes{position:absolute;right:16%;bottom:15%;width:90px;height:130px}
+.grapes i{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#9a5a72,#4a1620 72%)}
+.fchip{position:absolute;background:var(--card);border:1px solid var(--gold);padding:8px 13px;border-radius:999px;font-weight:600;font-size:.9rem;box-shadow:var(--shadow);animation:float 6s ease-in-out infinite;z-index:3}
+.fchip.c1{left:5%;top:12%}.fchip.c2{right:5%;top:24%;animation-delay:-2s}.fchip.c3{left:7%;bottom:13%;animation-delay:-4s}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--vine),var(--gold));border-radius:99px;transition:width 1s ease}
+.funnelrow{display:grid;grid-template-columns:190px 1fr 120px;gap:14px;align-items:center;margin:12px 0}
+@media(max-width:640px){.funnelrow{grid-template-columns:1fr}}
+.donut{width:190px;height:190px;border-radius:50%;background:conic-gradient(var(--wine) 0 50%,var(--gold) 50% 80%,var(--vine) 80% 100%);display:grid;place-items:center;margin:auto}
+.donut i{width:112px;height:112px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-style:normal;font-family:'Cormorant Garamond',serif;font-size:1.25rem;padding:8px}
+.months{display:flex;gap:8px;align-items:flex-end;height:150px;border-bottom:1px solid var(--line);padding-top:10px}
+.months i{flex:1;background:linear-gradient(180deg,var(--claret),var(--wine));border-radius:3px 3px 0 0;min-height:8px;position:relative}
+.months i:hover{background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:var(--bg2);color:var(--ink)}
+.toolbar input{flex:1;min-width:170px}
+.tblwrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.96rem}
+th{text-align:left;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:10px;border-bottom:2px solid var(--gold)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.mini{background:transparent;border:1px solid var(--gold);color:var(--wine);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.85rem;font-weight:600}
+.mini:hover{background:var(--gold);color:#fff}
+.msg{min-height:1.4em;font-weight:600}.msg.err{color:#b3261e}.msg.ok{color:var(--vine)}
+.empty{border:1px dashed var(--gold);padding:18px;text-align:center;color:var(--muted)}
+.lab label{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.lab input{width:100%}.labout{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--gold);padding:14px;margin-top:16px;font-family:'Fragment Mono',monospace;font-size:.92rem;white-space:pre-line}
+.winecard .vintage{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold)}
+.price{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--wine);font-weight:700}
+.heart{background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--muted)}.heart.on{color:var(--claret)}
+.pill{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:2px 11px;font-size:.8rem;font-weight:600}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:980px){.pipe{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.pipe{grid-template-columns:1fr}}
+.stage h4{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.lotcard{border:1px solid var(--line);background:var(--bg2);padding:14px;margin-bottom:12px;border-radius:3px}
+.phone{width:min(330px,100%);margin:auto;border:10px solid #241a16;border-radius:38px;background:var(--bg2);overflow:hidden;box-shadow:var(--shadow)}
+.phone .ph-head{background:linear-gradient(160deg,#5b1f2a,#3d1219);color:#f3e3c8;padding:26px 20px}
+.phone .ph-body{padding:18px}.phone .ph-tabs{display:flex;border-top:1px solid var(--line)}
+.phone .ph-tabs button{flex:1;background:none;border:0;padding:13px 2px;font:inherit;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer}
+.phone .ph-tabs button.on{color:var(--wine);box-shadow:inset 0 2px 0 var(--gold)}
+.faqitem{border-bottom:1px solid var(--line);padding:6px 0}
+.faqitem button{width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:600;padding:12px 2px;cursor:pointer;color:var(--ink)}
+.faqitem p{margin:0 0 14px;color:var(--muted)}
+#palette{position:fixed;inset:0;background:rgba(36,26,22,.55);display:none;place-items:start center;padding-top:9vh;z-index:80}
+#palette.open{display:grid}
+#palette .box{background:var(--card);width:min(640px,92vw);border:1px solid var(--gold);padding:22px;box-shadow:var(--shadow);max-height:78vh;overflow:auto}
+#palette-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#palette-list button{border:1px solid var(--line);background:var(--bg2);padding:11px;text-align:left;cursor:pointer;font:inherit;font-weight:600;color:var(--ink)}
+#dock{display:none}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:28px 0;color:var(--muted);font-size:.92rem}
+.switch{display:flex;gap:12px;align-items:center;margin:12px 0}
+@media(max-width:860px){
+ #rail{display:none}main{margin-left:0;padding-bottom:110px}
+ #dock{display:flex;position:fixed;left:10px;right:10px;bottom:12px;z-index:60;background:var(--wine);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+ #dock button{flex:1;background:none;border:0;color:#f3e3c8;padding:13px 2px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+ #palette-list{grid-template-columns:1fr}.scene{min-height:430px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<aside id="rail"><div class="crest">S</div><div class="brand">SABLEMONT</div>
+<div class="sub">Estate · Est. 1894 (demo)</div>
+<nav aria-label="Chapters"><button type="button" data-go="overview"><b>I</b>Overview</button><button type="button" data-go="blocks"><b>II</b>Vineyard board</button><button type="button" data-go="pipeline"><b>III</b>Harvest & cellar</button><button type="button" data-go="labs"><b>IV</b>Estate labs</button><button type="button" data-go="shop"><b>V</b>Wine shop</button><button type="button" data-go="club"><b>VI</b>Wine club</button><button type="button" data-go="booking"><b>VII</b>Tastings</button><button type="button" data-go="phone"><b>VIII</b>Member app</button><button type="button" data-go="letters"><b>IX</b>Correspondence</button><button type="button" data-go="reviews"><b>X</b>Reviews</button><button type="button" data-go="faq"><b>XI</b>Questions</button><button type="button" data-go="pricing"><b>XII</b>Kit & settings</button><button type="button" data-go="registers"><b>§</b>Registers (12)</button></nav>
+<div class="railfoot">Heritage vineyard, winery &amp; wine club OS.<br>24 screens · fictional demo data.<br>Press <b>Ctrl+K</b> for the full directory.</div></aside>
+<main>
+<div id="topbar"><span class="sp">Sablemont Estate — cellar ledger</span>
+<button type="button" class="chipbtn" id="palette-btn">Directory Ctrl+K</button>
+<button type="button" class="chipbtn" id="cur-btn">USD $</button>
+<button type="button" class="chipbtn" id="theme-btn">Dark</button></div>
+
+<section class="sec" id="overview">
+<div class="hero"><div>
+<div class="eyebrow">Old money · Vineyard · Winery · Wine club</div>
+<h1>Every vintage, kept like a family ledger.</h1>
+<p class="muted" style="font-size:1.15rem">SABLEMONT is a 24-screen dashboard kit for a heritage wine estate — vineyard blocks, harvest lots, barrels, bottling runs, allocations, club shipments and cellar-door tastings, all in one quiet ledger. Original fictional brand; every person, wine and number here is fictional demo data.</p>
+<p><button type="button" class="btn" data-go="club">See the wine club</button>
+<button type="button" class="btn ghost" data-go="labs">Open the estate labs</button></p>
+<div class="grid g4" style="margin-top:26px">
+<div><div class="kpi" data-count="86">86</div><div class="kpilabel">Hectares under vine</div></div>
+<div><div class="kpi" data-count="214000">214,000</div><div class="kpilabel">Bottles cellared</div></div>
+<div><div class="kpi" data-count="4860">4,860</div><div class="kpilabel">Wine-club members</div></div>
+<div><div class="kpi">$6.42M</div><div class="kpilabel">Direct revenue (demo)</div></div>
+</div></div>
+<div class="scene" id="scene" aria-label="3D Sablemont Reserve bottle">
+<div class="vinerows"></div><div class="orbit"></div>
+<span class="fchip c1">86 hectares under vine</span>
+<span class="fchip c2">4,860 club members</span>
+<span class="fchip c3">Reserve 2019 · cellared 6 years</span>
+<div class="tilt" id="tilt"><div class="bottle">
+<div class="b-neck"><div class="b-foil"></div></div><div class="b-shoulder"></div>
+<div class="b-body"><div class="b-label"><div class="bn">SABLEMONT</div><div class="bv">Reserve Claret</div><div class="by">2019</div><div class="bv">Estate bottled · demo</div></div></div>
+</div></div>
+<div class="grapes"><i style="left:28px;top:0px"></i><i style="left:52px;top:8px"></i><i style="left:6px;top:18px"></i><i style="left:30px;top:26px"></i><i style="left:54px;top:34px"></i><i style="left:16px;top:46px"></i><i style="left:40px;top:52px"></i><i style="left:28px;top:72px"></i><i style="left:44px;top:80px"></i><i style="left:30px;top:98px"></i></div>
+<div class="seal" style="position:absolute;right:9%;top:9%">S</div>
+</div></div>
+
+<div class="grid g2" style="margin-top:30px">
+<div class="card labelcard reveal"><h3>From visitor to member</h3>
+<p class="muted">Demo season funnel — the maths is shown, not hidden.</p>
+<div class="funnelrow"><span>Estate visitors</span><div class="bar"><i style="width:100%"></i></div><b>12,480</b></div>
+<div class="funnelrow"><span>Tastings poured</span><div class="bar"><i style="width:75%"></i></div><b>9,360 · 75.0%</b></div>
+<div class="funnelrow"><span>Club members joined</span><div class="bar"><i style="width:15%"></i></div><b>1,872 · 20.0%</b></div>
+<p class="small muted">9,360 ÷ 12,480 = 75.0% visitor-to-tasting · 1,872 ÷ 9,360 = 20.0% tasting-to-member.</p></div>
+<div class="card labelcard reveal"><h3>Direct revenue by channel</h3>
+<div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center">
+<div class="donut"><i>$6.42M<br>direct</i></div>
+<div><p><span class="pill">Wine club 50%</span> <b>$3,210,000</b></p>
+<p><span class="pill">Tasting room 30%</span> <b>$1,926,000</b></p>
+<p><span class="pill">Online shop 20%</span> <b>$1,284,000</b></p>
+<p class="small muted">$3,210,000 + $1,926,000 + $1,284,000 = $6,420,000 demo direct revenue.</p></div></div></div>
+</div>
+<div class="card reveal" style="margin-top:18px"><h3>Cellar-door visitors by month</h3>
+<div class="months" id="months" aria-label="Monthly visitors chart"></div>
+<p class="small muted" id="months-note">Harvest month (October) peaks at 1,940 demo visitors. Hover a column for its month.</p></div>
+</section>
+
+<section class="sec" id="blocks"><div class="eyebrow">Chapter II</div>
+<h2>The vineyard board</h2>
+<p class="muted">Four headline blocks of the 86 hectares — filter by variety, watch ripeness move toward harvest.</p>
+<div class="toolbar"><input id="block-q" placeholder="Search blocks or varieties…" aria-label="Search blocks">
+<select id="block-f" aria-label="Filter blocks by stage"><option value="">All stages</option><option>Veraison</option><option>Ripening</option><option>Leaf plucking</option></select></div>
+<div class="grid g4" id="block-grid"></div>
+<p class="empty" id="block-empty" hidden>No block matches — try another variety or stage.</p>
+</section>
+
+<section class="sec" id="pipeline"><div class="eyebrow">Chapter III</div>
+<h2>Harvest &amp; cellar pipeline</h2>
+<p class="muted">Lots move one honest stage at a time. Use “Move on” and the card walks the cellar.</p>
+<div class="pipe" id="pipe"></div><p class="msg" id="pipe-msg" role="status"></p>
+</section>
+
+<section class="sec" id="labs"><div class="eyebrow">Chapter IV</div>
+<h2>Estate labs — open maths</h2>
+<p class="muted">Three working calculators with every step shown. Defaults are prefilled; impossible inputs are refused, not quietly fixed. Demo models only — not viticulture, tax or investment advice.</p>
+<div class="grid g3">
+<div class="card lab labelcard reveal"><h3>Yield → bottles</h3>
+<label for="y-ha">Block size (hectares)</label><input id="y-ha" type="number" value="12" step="any">
+<label for="y-t">Yield (tonnes / hectare)</label><input id="y-t" type="number" value="6.5" step="any">
+<label for="y-l">Juice (litres / tonne)</label><input id="y-l" type="number" value="650" step="any">
+<button type="button" class="btn small" id="y-btn" style="margin-top:16px">Calculate yield</button>
+<div class="labout" id="y-out"></div></div>
+<div class="card lab labelcard reveal"><h3>Club shipment revenue</h3>
+<label for="c-m">Members in this shipment</label><input id="c-m" type="number" value="1200" step="any">
+<label for="c-b">Bottles per member</label><input id="c-b" type="number" value="6" step="any">
+<label for="c-p">Average bottle price ($)</label><input id="c-p" type="number" value="48" step="any">
+<label for="c-d">Member discount (%)</label><input id="c-d" type="number" value="15" step="any">
+<button type="button" class="btn small" id="c-btn" style="margin-top:16px">Calculate shipment</button>
+<div class="labout" id="c-out"></div></div>
+<div class="card lab labelcard reveal"><h3>Cellar value &amp; keeping cost</h3>
+<label for="v-b">Bottles cellared</label><input id="v-b" type="number" value="214000" step="any">
+<label for="v-p">Average bottle value ($)</label><input id="v-p" type="number" value="42" step="any">
+<label for="v-s">Storage ($ / bottle / year)</label><input id="v-s" type="number" value="0.18" step="any">
+<button type="button" class="btn small" id="v-btn" style="margin-top:16px">Calculate cellar</button>
+<div class="labout" id="v-out"></div></div>
+</div></section>
+
+<section class="sec" id="shop"><div class="eyebrow">Chapter V</div>
+<h2>The estate wine shop</h2>
+<p class="muted">Six fictional estate wines. Search, filter, sort and keep a wishlist — prices follow the USD/BDT toggle above.</p>
+<div class="toolbar"><input id="shop-q" placeholder="Search wines…" aria-label="Search wines">
+<select id="shop-f" aria-label="Filter by style"><option value="">All styles</option><option>Red</option><option>White</option><option>Rosé</option><option>Sparkling</option></select>
+<select id="shop-s" aria-label="Sort wines"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="yr">Vintage: oldest first</option></select></div>
+<div class="grid g3" id="shop-grid"></div>
+<p class="empty" id="shop-empty" hidden>No wine matches that search — the cellar book stays honest and empty.</p>
+<p class="msg" id="shop-msg" role="status"></p>
+</section>
+
+<section class="sec" id="club"><div class="eyebrow">Chapter VI</div>
+<h2>Wine club, configured quietly</h2>
+<div class="grid g2">
+<div class="card labelcard reveal"><h3>Choose your standing</h3>
+<div class="lab">
+<label for="club-tier">Tier (average bottle price)</label>
+<select id="club-tier"><option value="48">Estate Circle — $48 / bottle</option>
+<option value="72" selected>Reserve Circle — $72 / bottle</option>
+<option value="110">Founder Circle — $110 / bottle</option></select>
+<label for="club-bottles">Bottles per shipment</label>
+<select id="club-bottles"><option value="6" selected>6 bottles</option><option value="12">12 bottles</option></select>
+<label for="club-freq">Shipments per year</label>
+<select id="club-freq"><option value="2">2 — spring &amp; autumn</option><option value="4" selected>4 — quarterly</option></select>
+</div>
+<p class="small muted">Members save 15% on every shipment. Insured shipping is a flat $18 per shipment in this demo.</p></div>
+<div class="card labelcard reveal"><h3>Your shipment</h3>
+<div class="labout" id="club-out" style="margin-top:0"></div>
+<p><button type="button" class="btn" id="club-join">Request invitation (demo)</button></p>
+<p class="msg" id="club-msg" role="status"></p></div>
+</div></section>
+
+<section class="sec" id="booking"><div class="eyebrow">Chapter VII</div>
+<h2>Book a cellar-door tasting</h2>
+<p class="muted">Demo booking desk for the estate's Dhaka correspondence office — validation is real, the reservation is not.</p>
+<div class="grid g2">
+<form class="card labelcard reveal" id="book-form" novalidate>
+<div class="lab">
+<label for="bk-name">Guest name</label><input id="bk-name" placeholder="e.g. Arif Chowdhury">
+<label for="bk-phone">Bangladesh mobile</label><input id="bk-phone" placeholder="01XXXXXXXXX">
+<label for="bk-city">Correspondence city</label>
+<select id="bk-city"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option></select>
+<label for="bk-date">Tasting date</label><input id="bk-date" type="date">
+<label for="bk-party">Party size</label>
+<select id="bk-party"><option>2 guests</option><option selected>4 guests</option><option>6 guests</option><option>8 guests</option></select>
+</div>
+<p><button type="submit" class="btn">Request tasting (demo)</button></p>
+<p class="msg" id="book-msg" role="status"></p></form>
+<div class="card reveal"><h3>How the desk behaves</h3>
+<ul><li>Mobile must be a valid Bangladesh number (01 followed by 9 digits).</li>
+<li>Past dates are refused politely.</li>
+<li>The same mobile cannot hold two requests for one date.</li>
+<li>Confirmation arrives in English and Bangla — see Correspondence.</li></ul>
+<p class="muted small">Age-restricted product: tastings are for guests of legal drinking age in their country. This kit demonstrates interface design only.</p></div>
+</div></section>
+
+<section class="sec" id="phone"><div class="eyebrow">Chapter VIII</div>
+<h2>The member's phone</h2>
+<p class="muted" style="text-align:center">One fictional member, exactly as the app would greet her.</p>
+<div class="phone reveal"><div class="ph-head">
+<div class="small" style="letter-spacing:.24em">SABLEMONT · FOUNDER CIRCLE</div>
+<div class="serif" style="font-size:1.9rem;margin-top:6px">Nusrat Jahan</div>
+<div class="small">Dhaka · member since 2019 (demo)</div></div>
+<div class="ph-body">
+<p><b>Next allocation</b><br>Reserve Claret 2019 — 12 bottles<br><span class="muted small">Confirmed · ships with the autumn case</span></p>
+<div class="bar"><i style="width:72%"></i></div>
+<p class="small muted">Autumn shipment packed 72% · weather hold lifted</p>
+<p><b>Your cellar</b><br><span class="kpi" style="font-size:2rem">148</span> bottles held at the estate</p>
+<p class="small">আপনার শরতের কেসটি প্রস্তুত হচ্ছে — ধন্যবাদ।</p>
+<p class="msg" id="ph-msg" role="status"></p></div>
+<div class="ph-tabs"><button type="button" class="on" data-ph="Cellar">Cellar</button>
+<button type="button" data-ph="Allocation">Allocation</button>
+<button type="button" data-ph="Shipments">Shipments</button>
+<button type="button" data-ph="More">More</button></div></div>
+</section>
+
+<section class="sec" id="letters"><div class="eyebrow">Chapter IX</div>
+<h2>Correspondence, in two languages</h2>
+<p><button type="button" class="chipbtn" id="lang-en">English</button>
+<button type="button" class="chipbtn" id="lang-bn">বাংলা</button></p>
+<div class="card labelcard reveal" id="letter-card"></div>
+</section>
+
+<section class="sec" id="reviews"><div class="eyebrow">Chapter X</div>
+<h2>Guest book</h2>
+<p class="muted"><b>Demo reviews, clearly labelled:</b> these are fictional sample entries written for this kit — they are not real customer reviews, and the kit ships with no fake reviews for your own store.</p>
+<div class="grid g3" id="review-grid"></div>
+<form class="card reveal" id="review-form" style="margin-top:18px"><h3>Sign the demo guest book</h3>
+<div class="toolbar"><input id="rv-name" placeholder="Your name" aria-label="Your name">
+<select id="rv-stars" aria-label="Stars"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option></select></div>
+<textarea id="rv-text" rows="3" style="width:100%" placeholder="A line about the estate (demo)…"></textarea>
+<p><button type="submit" class="btn small">Add demo entry</button></p>
+<p class="msg" id="review-msg" role="status"></p></form>
+</section>
+
+<section class="sec" id="faq"><div class="eyebrow">Chapter XI</div>
+<h2>Questions, answered plainly</h2>
+<div class="toolbar"><input id="faq-q" placeholder="Search questions…" aria-label="Search questions"></div>
+<div id="faq-list"></div>
+<p class="empty" id="faq-empty" hidden>No question matches — ask the estate desk instead (demo).</p>
+</section>
+
+<section class="sec" id="pricing"><div class="eyebrow">Chapter XII</div>
+<h2>This kit, and your settings</h2>
+<div class="grid g2">
+<div class="card labelcard reveal"><h3>SABLEMONT Estate OS — UI kit</h3>
+<p><span class="price" id="kit-price">$87</span> <span class="pill">Launch Offer −20%</span></p>
+<p class="muted">24 screens: 12 chapters + 12 registers. HTML kit with dark &amp; light themes, USD/BDT toggle, phone layout and reduced-motion support. Agency licence includes full source code. Figma file in preparation for this kit — it is not included until it exists and is complete.</p>
+<div class="lab"><label for="coupon">Demo coupon</label>
+<div class="toolbar" style="margin:0"><input id="coupon" placeholder="Try SABLE10">
+<button type="button" class="btn small" id="coupon-btn">Apply</button></div>
+<label for="pay-method">Demo payment method</label>
+<select id="pay-method"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+<div class="labout" id="checkout-out"></div>
+<p><button type="button" class="btn" id="buy-btn">Complete demo checkout</button></p>
+<p class="msg" id="buy-msg" role="status"></p>
+<p class="small muted">Demo checkout only — no real payment is taken on this preview page.</p></div>
+<div class="card labelcard reveal"><h3>Settings</h3>
+<div class="switch"><button type="button" class="chipbtn" id="set-theme">Toggle dark / light</button><span class="muted small">Persisted on this device.</span></div>
+<div class="switch"><button type="button" class="chipbtn" id="set-cur">Toggle USD / BDT</button><span class="muted small">demo rate of 122 BDT per USD, persisted.</span></div>
+<div class="switch"><button type="button" class="chipbtn" id="set-mascot">Hide / show signature mascot</button><span class="muted small">Buyers can hide it here, or delete its one marked code block.</span></div>
+<h3 style="margin-top:26px">What buyers receive</h3>
+<ul><li>Personal licence: the HTML kit as previewed.</li>
+<li>Agency licence includes full source code.</li>
+<li>Figma file in preparation — claimed only when complete.</li>
+<li>All demo data is fictional and labelled as such.</li></ul></div>
+</div></section>
+
+<section class="reghead" id="registers"><div class="eyebrow">The registers</div>
+<h2>Twelve working registers</h2>
+<p class="muted">Search, filter, add (duplicates refused), advance a status, export CSV — every register below is live in this preview.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-blocks" data-reg="reg-blocks">
+<h3>Block register</h3><p class="muted">Every vineyard block, its variety and its season status.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search block register…" aria-label="Search Block register">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Dormant</option><option>Budburst</option><option>Flowering</option><option>Veraison</option><option>Ripening</option><option>Harvested</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Block</th><th>Variety</th><th>Hectares</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="Veraison"><td>SB-B01</td><td>North Slope</td><td>Cabernet Sauvignon</td><td>12.4</td><td>Veraison</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Ripening"><td>SB-B02</td><td>Chapel Field</td><td>Chardonnay</td><td>9.8</td><td>Ripening</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Veraison"><td>SB-B03</td><td>River Terrace</td><td>Merlot</td><td>11.2</td><td>Veraison</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Leaf plucking"><td>SB-B04</td><td>Old Quarry</td><td>Syrah</td><td>7.6</td><td>Leaf plucking</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-lots" data-reg="reg-lots">
+<h3>Harvest lots</h3><p class="muted">Picked lots from weighbridge to press, nothing unlabelled.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search harvest lots…" aria-label="Search Harvest lots">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Weighed in</option><option>Cold soak</option><option>Fermenting</option><option>Pressed</option><option>To barrel</option><option>Blended</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Lot</th><th>Block</th><th>Tonnes</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="Fermenting"><td>SB-L2401</td><td>North Slope</td><td>18.2</td><td>Fermenting</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Pressed"><td>SB-L2402</td><td>Chapel Field</td><td>14.6</td><td>Pressed</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Cold soak"><td>SB-L2403</td><td>River Terrace</td><td>16.9</td><td>Cold soak</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Weighed in"><td>SB-L2404</td><td>Old Quarry</td><td>9.4</td><td>Weighed in</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-barrels" data-reg="reg-barrels">
+<h3>Barrels & tanks</h3><p class="muted">Cooperage, toast and cellar position for every vessel.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search barrels & tanks…" aria-label="Search Barrels & tanks">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Empty</option><option>Filled</option><option>Ageing</option><option>On lees</option><option>Racked</option><option>Ready to bottle</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Vessel</th><th>Wine</th><th>Age</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="Ageing"><td>SB-C118</td><td>Reserve Claret 2023</td><td>14 months</td><td>Ageing</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Ageing"><td>SB-C121</td><td>Estate Merlot 2023</td><td>14 months</td><td>Ageing</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="On lees"><td>SB-T07</td><td>Chardonnay 2024</td><td>6 months</td><td>On lees</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Ready to bottle"><td>SB-C104</td><td>Syrah 2022</td><td>26 months</td><td>Ready to bottle</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-bottling" data-reg="reg-bottling">
+<h3>Bottling runs</h3><p class="muted">Runs, closures and case counts reconciled to the litre.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search bottling runs…" aria-label="Search Bottling runs">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Planned</option><option>Bottling</option><option>Labelled</option><option>Disgorging</option><option>Cellared</option><option>Released</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Run</th><th>Wine</th><th>Cases</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="Cellared"><td>SB-R312</td><td>Reserve Claret 2019</td><td>1,840</td><td>Cellared</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Labelled"><td>SB-R313</td><td>Estate Rosé 2024</td><td>960</td><td>Labelled</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Cellared"><td>SB-R314</td><td>Chardonnay 2023</td><td>1,210</td><td>Cellared</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Disgorging"><td>SB-R315</td><td>Sparkling Cuvée 2021</td><td>720</td><td>Disgorging</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-library" data-reg="reg-library">
+<h3>Wine library</h3><p class="muted">The estate library — one case held back from every vintage.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search wine library…" aria-label="Search Wine library">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Ageing</option><option>Drinking window</option><option>Archive</option><option>Released</option><option>Sold out</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Vintage</th><th>Wine</th><th>Bottles held</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="Drinking window"><td>SB-V2019</td><td>Reserve Claret 2019</td><td>412</td><td>Drinking window</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Drinking window"><td>SB-V2016</td><td>Reserve Claret 2016</td><td>268</td><td>Drinking window</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Ageing"><td>SB-V2021</td><td>Sparkling Cuvée 2021</td><td>540</td><td>Ageing</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Archive"><td>SB-V2012</td><td>Old Quarry Syrah 2012</td><td>96</td><td>Archive</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-members" data-reg="reg-members">
+<h3>Club members</h3><p class="muted">Wine-club members, tiers and standing — fictional demo people.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search club members…" aria-label="Search Club members">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Invited</option><option>Active</option><option>Paused</option><option>Lapsed</option><option>Cancelled</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Member</th><th>Tier</th><th>City</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="Active"><td>SB-M1001</td><td>Nusrat Jahan</td><td>Founder Circle</td><td>Dhaka</td><td>Active</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Active"><td>SB-M1002</td><td>Eleanor Hart</td><td>Reserve</td><td>London</td><td>Active</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Paused"><td>SB-M1003</td><td>Marco Bianchi</td><td>Estate</td><td>Milan</td><td>Paused</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Active"><td>SB-M1004</td><td>Farhana Rahman</td><td>Reserve</td><td>Chattogram</td><td>Active</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-allocations" data-reg="reg-allocations">
+<h3>Allocations</h3><p class="muted">Who is offered what, before a single bottle is promised twice.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search allocations…" aria-label="Search Allocations">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Waitlist</option><option>Offered</option><option>Confirmed</option><option>Shipped</option><option>Declined</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Allocation</th><th>Member</th><th>Bottles</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="Confirmed"><td>SB-A501</td><td>Nusrat Jahan — Reserve 2019</td><td>12</td><td>Confirmed</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Offered"><td>SB-A502</td><td>Eleanor Hart — Cuvée 2021</td><td>6</td><td>Offered</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Confirmed"><td>SB-A503</td><td>Farhana Rahman — Rosé 2024</td><td>12</td><td>Confirmed</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Waitlist"><td>SB-A504</td><td>Marco Bianchi — Syrah 2022</td><td>6</td><td>Waitlist</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-shipments" data-reg="reg-shipments">
+<h3>Shipments</h3><p class="muted">Club shipments with weather holds and signature rules.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search shipments…" aria-label="Search Shipments">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Queued</option><option>Packed</option><option>Weather hold</option><option>In transit</option><option>Delivered</option><option>Returned</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Shipment</th><th>Destination</th><th>Cases</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="In transit"><td>SB-S901</td><td>Dhaka — Founder Circle</td><td>38</td><td>In transit</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Packed"><td>SB-S902</td><td>London — Reserve</td><td>64</td><td>Packed</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Weather hold"><td>SB-S903</td><td>Chattogram — Reserve</td><td>21</td><td>Weather hold</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Delivered"><td>SB-S904</td><td>Milan — Estate</td><td>17</td><td>Delivered</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-tastings" data-reg="reg-tastings">
+<h3>Tasting bookings</h3><p class="muted">Cellar-door tastings, private rooms and harvest days.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search tasting bookings…" aria-label="Search Tasting bookings">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Enquiry</option><option>Waitlist</option><option>Confirmed</option><option>Checked in</option><option>Completed</option><option>No-show</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Booking</th><th>Guest</th><th>Party</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="Confirmed"><td>SB-T701</td><td>Arif Chowdhury</td><td>4 guests</td><td>Confirmed</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Confirmed"><td>SB-T702</td><td>Sofia Marino</td><td>2 guests</td><td>Confirmed</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Waitlist"><td>SB-T703</td><td>Tanvir Rahman</td><td>8 guests</td><td>Waitlist</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Checked in"><td>SB-T704</td><td>Clara Weiss</td><td>6 guests</td><td>Checked in</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-trade" data-reg="reg-trade">
+<h3>Trade accounts</h3><p class="muted">Restaurants and merchants on allocation, with honest terms.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search trade accounts…" aria-label="Search Trade accounts">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Prospect</option><option>Active</option><option>On hold</option><option>Suspended</option><option>Closed</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Account</th><th>Type</th><th>Terms</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="Active"><td>SB-TR31</td><td>The Ledger Room</td><td>Restaurant</td><td>30 days</td><td>Active</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Active"><td>SB-TR32</td><td>Harbour &amp; Vine</td><td>Merchant</td><td>14 days</td><td>Active</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="On hold"><td>SB-TR33</td><td>Hotel Aubergine</td><td>Hotel</td><td>30 days</td><td>On hold</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Active"><td>SB-TR34</td><td>Cellar Door BD</td><td>Importer</td><td>Prepaid</td><td>Active</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-events" data-reg="reg-events">
+<h3>Estate events</h3><p class="muted">Harvest suppers, library tastings and weddings in the vines.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search estate events…" aria-label="Search Estate events">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Draft</option><option>Selling</option><option>Waitlist</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Event</th><th>Date</th><th>Guests</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="Selling"><td>SB-E61</td><td>Harvest Supper</td><td>12 Oct</td><td>120</td><td>Selling</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Waitlist"><td>SB-E62</td><td>Library Vertical 2012–2019</td><td>8 Nov</td><td>40</td><td>Waitlist</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Confirmed"><td>SB-E63</td><td>Vineyard Wedding — Hart</td><td>24 May</td><td>180</td><td>Confirmed</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Selling"><td>SB-E64</td><td>Pruning Masterclass</td><td>18 Jan</td><td>24</td><td>Selling</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<section class="sec card labelcard reveal" id="reg-crew" data-reg="reg-crew">
+<h3>Staff & seasonal crew</h3><p class="muted">Cellar hands, guides and harvest crews by season.</p>
+<div class="toolbar"><input class="reg-q" placeholder="Search staff & seasonal crew…" aria-label="Search Staff & seasonal crew">
+<select class="reg-f" aria-label="Filter by status"><option value="">All statuses</option><option>Contracted</option><option>On duty</option><option>On leave</option><option>Off season</option><option>Left</option></select>
+<input class="reg-new" placeholder="New entry name…" aria-label="New entry name">
+<button type="button" class="btn small reg-add">Add entry</button>
+<button type="button" class="btn small ghost reg-csv">Export CSV</button></div>
+<p class="msg reg-msg" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Person</th><th>Role</th><th>Season</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr data-status="On duty"><td>SB-P41</td><td>Henri Dubois</td><td>Cellar master</td><td>Year-round</td><td>On duty</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="On duty"><td>SB-P42</td><td>Maya Sen</td><td>Tasting host</td><td>Year-round</td><td>On duty</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="Contracted"><td>SB-P43</td><td>Rahim Uddin</td><td>Harvest crew lead</td><td>Harvest</td><td>Contracted</td><td><button type="button" class="mini adv">Advance</button></td></tr><tr data-status="On leave"><td>SB-P44</td><td>Lucia Ferrero</td><td>Viticulturist</td><td>Year-round</td><td>On leave</td><td><button type="button" class="mini adv">Advance</button></td></tr></tbody></table></div>
+<p class="empty reg-empty" hidden>Nothing matches — the ledger is honest, so this page stays empty until something does.</p>
+</section>
+<footer>SABLEMONT Estate is an original fictional brand created for this UI/UX FORGE kit. All wines, people, prices and numbers are fictional demo data. Age-restricted product — interface design demonstration only; please drink responsibly where legal. · Launch Offer −20% applies in the shop.</footer>
+</main>
+<div id="palette" role="dialog" aria-label="Screen directory"><div class="box">
+<h3>Directory — all 24 screens</h3>
+<input id="palette-q" placeholder="Search screens…" style="width:100%">
+<div id="palette-list"></div>
+<p class="small muted">Esc closes. Ctrl+K opens from anywhere.</p></div></div>
+<nav id="dock" aria-label="Phone navigation">
+<button type="button" data-go="overview">Overview</button>
+<button type="button" data-go="shop">Shop</button>
+<button type="button" data-go="club">Club</button>
+<button type="button" data-go="booking">Tastings</button>
+<button type="button" data-go="pricing">Kit</button></nav>
+<!-- forge-signature-mascot:start — Blouver S signature crystal; delete this one block to remove -->
+<div id="forge-mascot" title="Blouver S signature" style="position:fixed;right:16px;bottom:84px;z-index:55;width:44px;height:44px;pointer-events:none">
+<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><polygon points="24,3 40,18 24,45 8,18" fill="rgba(217,188,122,.28)" stroke="#b08d4f" stroke-width="1.6"/><polygon points="24,3 31,18 24,45 17,18" fill="rgba(114,47,55,.35)"/><circle cx="20" cy="17" r="2.2" fill="#5b1f2a"/><circle cx="28" cy="17" r="2.2" fill="#5b1f2a"/></svg></div>
+<script>
+(function(){function apply(){var off=false;try{off=localStorage.getItem('forge-signature-mascot')==='off'}catch(e){}
+var m=document.getElementById('forge-mascot');if(m)m.style.display=off?'none':'';}
+window.__forgeMascotApply=apply;apply();})();
+</script>
+<!-- forge-signature-mascot:end -->
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt0=n=>Math.round(n).toLocaleString('en-US');
+let theme='light',cur='USD';
+try{theme=localStorage.getItem('sablemont-theme')||'light';cur=localStorage.getItem('sablemont-cur')||'USD'}catch(e){}
+const RATE=122;
+function money(usd){return cur==='USD'?'$'+fmt(usd):'৳'+fmt0(usd*RATE)}
+/* navigation */
+function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+$$('#rail nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);$('#palette').classList.remove('open')}});
+/* directory palette: 12 chapters + 12 registers = 24 */
+const SCREENS=[['overview','I · Overview'],['blocks','II · Vineyard board'],['pipeline','III · Harvest & cellar'],
+['labs','IV · Estate labs'],['shop','V · Wine shop'],['club','VI · Wine club'],['booking','VII · Tastings'],
+['phone','VIII · Member app'],['letters','IX · Correspondence'],['reviews','X · Guest book'],['faq','XI · Questions'],
+['pricing','XII · Kit & settings'],['reg-blocks','Register · Blocks'],['reg-lots','Register · Harvest lots'],
+['reg-barrels','Register · Barrels & tanks'],['reg-bottling','Register · Bottling runs'],['reg-library','Register · Wine library'],
+['reg-members','Register · Club members'],['reg-allocations','Register · Allocations'],['reg-shipments','Register · Shipments'],
+['reg-tastings','Register · Tasting bookings'],['reg-trade','Register · Trade accounts'],['reg-events','Register · Estate events'],
+['reg-crew','Register · Staff & crew']];
+$('#palette-list').innerHTML=SCREENS.map(([id,n])=>`<button type="button" data-go="${id}">${n}</button>`).join('');
+$('#palette-btn').addEventListener('click',()=>$('#palette').classList.add('open'));
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#palette').classList.toggle('open')}
+ if(e.key==='Escape')$('#palette').classList.remove('open')});
+$('#palette').addEventListener('click',e=>{if(e.target.id==='palette')e.target.classList.remove('open')});
+$('#palette-q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
+ $$('#palette-list button').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none')});
+/* theme + currency */
+function applyTheme(){document.documentElement.dataset.theme=theme;$('#theme-btn').textContent=theme==='dark'?'Light':'Dark';
+ try{localStorage.setItem('sablemont-theme',theme)}catch(e){}}
+function applyCur(){$('#cur-btn').textContent=cur==='USD'?'USD $':'BDT ৳';
+ try{localStorage.setItem('sablemont-cur',cur)}catch(e){}
+ renderShop();clubCalc();checkoutCalc();}
+function toggleTheme(){theme=theme==='dark'?'light':'dark';applyTheme()}
+function toggleCur(){cur=cur==='USD'?'BDT':'USD';applyCur()}
+$('#theme-btn').addEventListener('click',toggleTheme);$('#set-theme').addEventListener('click',toggleTheme);
+$('#cur-btn').addEventListener('click',toggleCur);$('#set-cur').addEventListener('click',toggleCur);
+$('#set-mascot').addEventListener('click',()=>{let off=false;
+ try{off=localStorage.getItem('forge-signature-mascot')==='off';
+ localStorage.setItem('forge-signature-mascot',off?'on':'off')}catch(e){}
+ if(window.__forgeMascotApply)window.__forgeMascotApply();});
+/* 3D tilt */
+const scene=$('#scene'),tilt=$('#tilt');
+if(scene&&tilt&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  tilt.style.transform=`rotateY(${x*22}deg) rotateX(${-y*14}deg)`});
+ scene.addEventListener('pointerleave',()=>tilt.style.transform='');}
+/* reveal + counters */
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{
+ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12}):null;
+$$('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+/* months chart */
+const MONTHS=[['Jan',620],['Feb',540],['Mar',710],['Apr',880],['May',1040],['Jun',1210],['Jul',1380],['Aug',1290],['Sep',1560],['Oct',1940],['Nov',980],['Dec',760]];
+$('#months').innerHTML=MONTHS.map(([m,v])=>`<i data-m="${m}" data-v="${v}" style="height:${Math.round(v/1940*100)}%" title="${m}: ${v.toLocaleString()} visitors"></i>`).join('');
+$$('#months i').forEach(i=>i.addEventListener('mouseenter',()=>{
+ $('#months-note').textContent=`${i.dataset.m}: ${Number(i.dataset.v).toLocaleString()} demo visitors. Harvest month (October) peaks at 1,940.`}));
+/* vineyard board */
+const BLOCKS=[
+ {name:'North Slope',variety:'Cabernet Sauvignon',ha:12.4,stage:'Veraison',ripe:68,note:'South-facing chalk; the Reserve backbone.'},
+ {name:'Chapel Field',variety:'Chardonnay',ha:9.8,stage:'Ripening',ripe:81,note:'Picked first, at dawn, for the Cuvée.'},
+ {name:'River Terrace',variety:'Merlot',ha:11.2,stage:'Veraison',ripe:64,note:'Alluvial gravel above the old mill race.'},
+ {name:'Old Quarry',variety:'Syrah',ha:7.6,stage:'Leaf plucking',ripe:52,note:'Stone fruit and patience; smallest block.'}];
+function renderBlocks(){const q=$('#block-q').value.toLowerCase(),f=$('#block-f').value;
+ const list=BLOCKS.filter(b=>(!f||b.stage===f)&&(b.name+' '+b.variety).toLowerCase().includes(q));
+ $('#block-grid').innerHTML=list.map(b=>`<article class="card labelcard"><div class="eyebrow">${b.stage}</div>
+ <h3>${b.name}</h3><p class="muted">${b.variety} · ${b.ha} hectares</p><p>${b.note}</p>
+ <div class="bar"><i style="width:${b.ripe}%"></i></div><p class="small muted">Ripeness ${b.ripe}% toward harvest</p></article>`).join('');
+ $('#block-empty').hidden=list.length>0;}
+$('#block-q').addEventListener('input',renderBlocks);$('#block-f').addEventListener('change',renderBlocks);renderBlocks();
+/* pipeline */
+const STAGES=['Weighed in','Fermenting','To barrel','Bottled & cellared'];
+let lots=[{id:'SB-L2401',name:'North Slope Cabernet',stage:1},{id:'SB-L2402',name:'Chapel Field Chardonnay',stage:2},
+{id:'SB-L2403',name:'River Terrace Merlot',stage:0},{id:'SB-L2404',name:'Old Quarry Syrah',stage:0},
+{id:'SB-R312',name:'Reserve Claret 2019',stage:3}];
+function renderPipe(){$('#pipe').innerHTML=STAGES.map((s,i)=>`<div class="card stage"><h4>${s}</h4>${
+ lots.filter(l=>l.stage===i).map(l=>`<div class="lotcard"><b>${l.id}</b><br>${l.name}<br>
+ ${i<3?`<button type="button" class="mini" data-lot="${l.id}">Move on →</button>`:'<span class="pill">Cellared</span>'}</div>`).join('')||'<p class="muted small">Nothing here just now.</p>'}</div>`).join('');}
+$('#pipe').addEventListener('click',e=>{const b=e.target.closest('[data-lot]');if(!b)return;
+ const lot=lots.find(l=>l.id===b.dataset.lot);if(lot&&lot.stage<3){lot.stage++;renderPipe();
+ $('#pipe-msg').textContent=`${lot.id} moved to “${STAGES[lot.stage]}”.`;$('#pipe-msg').className='msg ok'}});
+renderPipe();
+/* labs */
+function num(id){return parseFloat($(id).value)}
+function labYield(){const ha=num('#y-ha'),t=num('#y-t'),l=num('#y-l'),out=$('#y-out');
+ if(!(ha>0&&t>0&&l>0)){out.textContent='Refused: hectares, yield and litres must all be above zero.';return}
+ const tonnes=ha*t,litres=tonnes*l,bottles=litres/0.75;
+ out.textContent=`${ha} ha × ${t} t/ha = ${fmt(tonnes)} tonnes\n${fmt(tonnes)} t × ${l} L/t = ${fmt0(litres)} litres\n${fmt0(litres)} L ÷ 0.75 L = ${fmt0(bottles)} bottles (750 ml)`;}
+function labClub(){const m=num('#c-m'),b=num('#c-b'),p=num('#c-p'),d=num('#c-d'),out=$('#c-out');
+ if(!(m>0&&b>0&&p>0&&d>=0&&d<100)){out.textContent='Refused: members, bottles and price must be above zero; discount under 100%.';return}
+ const gross=m*b*p,net=gross*(1-d/100);
+ out.textContent=`${fmt0(m)} members × ${b} bottles × $${fmt(p)} = $${fmt(gross)}\nLess ${d}% member discount = $${fmt(net)} per shipment\nFour shipments a year = $${fmt(net*4)}`;}
+function labCellar(){const b=num('#v-b'),p=num('#v-p'),s=num('#v-s'),out=$('#v-out');
+ if(!(b>0&&p>0&&s>=0)){out.textContent='Refused: bottles and value must be above zero; storage cannot be negative.';return}
+ const value=b*p,keep=b*s;
+ out.textContent=`${fmt0(b)} bottles × $${fmt(p)} = $${fmt(value)} cellared value\nKeeping cost ${fmt0(b)} × $${fmt(s)} = $${fmt(keep)} per year\nDemo model only — not investment advice.`;}
+$('#y-btn').addEventListener('click',labYield);$('#c-btn').addEventListener('click',labClub);$('#v-btn').addEventListener('click',labCellar);
+labYield();labClub();labCellar();
+/* shop */
+const WINES=[
+ {name:'Reserve Claret',year:2019,style:'Red',price:96,stock:412,note:'Cabernet-led; six years in the estate cellar.'},
+ {name:'Estate Chardonnay',year:2023,style:'White',price:54,stock:1210,note:'Chapel Field fruit, rested on lees.'},
+ {name:'River Terrace Merlot',year:2021,style:'Red',price:68,stock:860,note:'Plum and cedar from the gravel terrace.'},
+ {name:'Estate Rosé',year:2024,style:'Rosé',price:38,stock:960,note:'Pale, dry, picked for the terrace at noon.'},
+ {name:'Sparkling Cuvée',year:2021,style:'Sparkling',price:82,stock:540,note:'Traditional method; disgorged to order.'},
+ {name:'Old Quarry Syrah',year:2022,style:'Red',price:74,stock:388,note:'The smallest block; allocation first.'}];
+const wish=new Set();
+function renderShop(){const q=($('#shop-q').value||'').toLowerCase(),f=$('#shop-f').value,s=$('#shop-s').value;
+ let list=WINES.filter(w=>(!f||w.style===f)&&(w.name+' '+w.style+' '+w.year).toLowerCase().includes(q));
+ if(s==='lo')list=[...list].sort((a,b)=>a.price-b.price);
+ if(s==='hi')list=[...list].sort((a,b)=>b.price-a.price);
+ if(s==='yr')list=[...list].sort((a,b)=>a.year-b.year);
+ $('#shop-grid').innerHTML=list.map(w=>`<article class="card labelcard winecard">
+ <div style="display:flex;justify-content:space-between;align-items:start"><span class="vintage">${w.year}</span>
+ <button type="button" class="heart ${wish.has(w.name)?'on':''}" data-wish="${w.name}" aria-label="Wishlist ${w.name}">${wish.has(w.name)?'♥':'♡'}</button></div>
+ <h3>${w.name}</h3><p><span class="pill">${w.style}</span> <span class="muted small">${w.stock.toLocaleString()} bottles held</span></p>
+ <p class="muted">${w.note}</p><p class="price">${money(w.price)}</p></article>`).join('');
+ $('#shop-empty').hidden=list.length>0;}
+$('#shop-q').addEventListener('input',renderShop);$('#shop-f').addEventListener('change',renderShop);$('#shop-s').addEventListener('change',renderShop);
+$('#shop-grid').addEventListener('click',e=>{const b=e.target.closest('[data-wish]');if(!b)return;
+ const n=b.dataset.wish;wish.has(n)?wish.delete(n):wish.add(n);renderShop();
+ $('#shop-msg').textContent=wish.has(n)?`${n} kept on your wishlist.`:`${n} removed from your wishlist.`;
+ $('#shop-msg').className='msg ok'});
+/* club configurator */
+function clubCalc(){const p=parseFloat($('#club-tier').value),b=parseFloat($('#club-bottles').value),f=parseFloat($('#club-freq').value);
+ const gross=p*b,disc=gross*0.15,ship=18,total=gross-disc+ship;
+ $('#club-out').textContent=`${b} bottles × ${money(p)} = ${money(gross)}\nMember saving 15% = −${money(disc)}\nInsured shipping = ${money(ship)}\nPer shipment total = ${money(total)}\n${f} shipments a year = ${money(total*f)}`;
+ return total;}
+['club-tier','club-bottles','club-freq'].forEach(id=>$('#'+id).addEventListener('change',clubCalc));
+$('#club-join').addEventListener('click',()=>{const m=$('#club-msg');
+ m.textContent=`Invitation requested (demo) — your shipment would be ${money(clubCalc())}. No payment taken.`;
+ m.className='msg ok'});
+/* booking */
+const bookings=new Set();
+$('#book-form').addEventListener('submit',e=>{e.preventDefault();const m=$('#book-msg');
+ const name=$('#bk-name').value.trim(),phone=$('#bk-phone').value.trim(),date=$('#bk-date').value,
+ city=$('#bk-city').value,party=$('#bk-party').value;
+ const fail=t=>{m.textContent=t;m.className='msg err'};
+ if(!name)return fail('Please give the guest name.');
+ if(!/^01[3-9]\d{8}$/.test(phone))return fail('That mobile is not a valid Bangladesh number (01 + 9 digits).');
+ if(!date)return fail('Please choose a tasting date.');
+ const today=new Date();today.setHours(0,0,0,0);
+ if(new Date(date+'T00:00:00')<today)return fail('That date has passed — the cellar cannot pour yesterday.');
+ const key=phone+'|'+date;
+ if(bookings.has(key))return fail('This mobile already holds a request for that date — duplicates are refused.');
+ bookings.add(key);
+ m.textContent=`ধন্যবাদ, ${name} — demo tasting requested for ${party} on ${date} via the ${city} desk. Confirmation would follow by SMS.`;
+ m.className='msg ok'});
+/* phone tabs */
+$$('.ph-tabs button').forEach(b=>b.addEventListener('click',()=>{
+ $$('.ph-tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ $('#ph-msg').textContent={Cellar:'148 bottles held at the estate (demo).',
+ Allocation:'Reserve Claret 2019 — 12 bottles confirmed.',
+ Shipments:'Autumn case packed 72%; weather hold lifted.',
+ More:'Founder Circle standing, invitations and settings.'}[b.dataset.ph];
+ $('#ph-msg').className='msg ok'}));
+/* correspondence */
+const LETTERS={
+ en:`<div class="eyebrow">Estate letter · English</div><h3>Dear Nusrat,</h3>
+ <p>Your autumn allocation — twelve bottles of the Reserve Claret 2019 — is confirmed and resting in the Founder Circle bay. The case ships once the weather hold lifts, with signature on delivery in Dhaka.</p>
+ <p class="muted">With thanks from the cellar desk, Sablemont Estate (fictional demo letter).</p>`,
+ bn:`<div class="eyebrow">এস্টেটের চিঠি · বাংলা</div><h3>আসসালামু আলাইকুম, নুসরাত,</h3>
+ <p>আপনার শরতের অ্যালোকেশন — রিজার্ভ ক্লারেট ২০১৯-এর বারো বোতল — নিশ্চিত হয়েছে এবং ফাউন্ডার সার্কেলের সেলারে রাখা আছে। আবহাওয়া অনুকূল হলেই কেসটি ঢাকায় পাঠানো হবে, ডেলিভারির সময় স্বাক্ষর লাগবে।</p>
+ <p class="muted">ধন্যবাদান্তে, স্যাবলমন্ট এস্টেটের সেলার ডেস্ক (কাল্পনিক ডেমো চিঠি)।</p>`};
+function setLetter(l){$('#letter-card').innerHTML=LETTERS[l]}
+$('#lang-en').addEventListener('click',()=>setLetter('en'));
+$('#lang-bn').addEventListener('click',()=>setLetter('bn'));setLetter('en');
+/* reviews */
+let reviews=[
+ {name:'Eleanor Hart (demo)',stars:5,text:'The library vertical tasting felt like reading the estate diary aloud.'},
+ {name:'Arif Chowdhury (demo)',stars:5,text:'Allocation letters in Bangla and English — my father finally understands my cellar.'},
+ {name:'Sofia Marino (demo)',stars:4,text:'Quiet, unhurried, exact. The 2019 Reserve earns its patience.'}];
+function renderReviews(){$('#review-grid').innerHTML=reviews.map(r=>`<article class="card labelcard">
+ <p style="color:var(--gold);font-size:1.2rem">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</p>
+ <p>“${r.text}”</p><p class="muted small">— ${r.name} · demo entry</p></article>`).join('');}
+renderReviews();
+$('#review-form').addEventListener('submit',e=>{e.preventDefault();const m=$('#review-msg');
+ const name=$('#rv-name').value.trim(),text=$('#rv-text').value.trim();
+ if(!name||!text){m.textContent='A name and a line are both needed for the guest book.';m.className='msg err';return}
+ reviews.unshift({name:name+' (demo)',stars:parseInt($('#rv-stars').value,10),text});
+ renderReviews();m.textContent='Added to the demo guest book — clearly labelled, never passed off as real.';
+ m.className='msg ok';e.target.reset();});
+/* faq */
+const FAQS=[
+ ['Is Sablemont a real estate?','No. Sablemont, its wines and its people are original and fictional, created for this UI kit. All numbers are labelled demo data.'],
+ ['What does the Agency licence include?','Agency licence includes full source code for this kit, so your team can adapt every screen.'],
+ ['Is a Figma file included?','Figma file in preparation for this kit. It will only be claimed as included once the file exists and is complete.'],
+ ['Can buyers hide the signature mascot?','Yes — from Settings in the kit, or by deleting its one marked code block. Nothing else breaks.'],
+ ['Does the preview take real payment?','No. Checkout here is a demo with bKash, Nagad and card shown as demo methods; no real payment is taken.'],
+ ['Dark mode and phone layout?','Both included, with the theme and USD/BDT choices persisted, a phone dock, and reduced-motion respected.']];
+function renderFaq(){const q=$('#faq-q').value.toLowerCase();
+ const list=FAQS.filter(([a,b])=>(a+' '+b).toLowerCase().includes(q));
+ $('#faq-list').innerHTML=list.map(([a,b],i)=>`<div class="faqitem">
+ <button type="button" data-faq="${i}" aria-expanded="false">${a}</button>
+ <p hidden>${b}</p></div>`).join('');
+ $('#faq-empty').hidden=list.length>0;}
+$('#faq-q').addEventListener('input',renderFaq);renderFaq();
+$('#faq-list').addEventListener('click',e=>{const b=e.target.closest('[data-faq]');if(!b)return;
+ const p=b.nextElementSibling;p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));});
+/* checkout */
+let couponApplied=false;
+function checkoutCalc(){const list=87,launch=list*0.8,final=couponApplied?launch*0.9:launch;
+ $('#kit-price').textContent=money(list);
+ $('#checkout-out').textContent=`Kit price ${money(list)}\nLaunch Offer −20% = ${money(launch)}`+
+ (couponApplied?`\nSABLE10 extra −10% = ${money(final)}`:'')+
+ `\nPayable in demo checkout = ${money(final)}`;
+ return final;}
+$('#coupon-btn').addEventListener('click',()=>{const v=$('#coupon').value.trim().toUpperCase(),m=$('#buy-msg');
+ if(v==='SABLE10'){couponApplied=true;m.textContent='SABLE10 applied — a further 10% off the Launch Offer price.';m.className='msg ok'}
+ else{couponApplied=false;m.textContent='That coupon is not recognised — nothing was charged or changed.';m.className='msg err'}
+ checkoutCalc();});
+$('#buy-btn').addEventListener('click',()=>{const m=$('#buy-msg');
+ m.textContent=`Demo order placed via ${$('#pay-method').value}: ${money(checkoutCalc())}. No real payment was taken on this preview.`;
+ m.className='msg ok'});
+/* registers */
+const REG_STATUS={"reg-blocks": ["Dormant", "Budburst", "Flowering", "Veraison", "Ripening", "Harvested"], "reg-lots": ["Weighed in", "Cold soak", "Fermenting", "Pressed", "To barrel", "Blended"], "reg-barrels": ["Empty", "Filled", "Ageing", "On lees", "Racked", "Ready to bottle"], "reg-bottling": ["Planned", "Bottling", "Labelled", "Disgorging", "Cellared", "Released"], "reg-library": ["Ageing", "Drinking window", "Archive", "Released", "Sold out"], "reg-members": ["Invited", "Active", "Paused", "Lapsed", "Cancelled"], "reg-allocations": ["Waitlist", "Offered", "Confirmed", "Shipped", "Declined"], "reg-shipments": ["Queued", "Packed", "Weather hold", "In transit", "Delivered", "Returned"], "reg-tastings": ["Enquiry", "Waitlist", "Confirmed", "Checked in", "Completed", "No-show"], "reg-trade": ["Prospect", "Active", "On hold", "Suspended", "Closed"], "reg-events": ["Draft", "Selling", "Waitlist", "Confirmed", "Completed", "Cancelled"], "reg-crew": ["Contracted", "On duty", "On leave", "Off season", "Left"]};
+$$('section[data-reg]').forEach(sec=>{
+ const rid=sec.dataset.reg,statuses=REG_STATUS[rid],tbody=sec.querySelector('tbody'),
+ q=sec.querySelector('.reg-q'),f=sec.querySelector('.reg-f'),msg=sec.querySelector('.reg-msg'),
+ empty=sec.querySelector('.reg-empty'),newIn=sec.querySelector('.reg-new');
+ function filter(){const qv=q.value.toLowerCase(),fv=f.value;let shown=0;
+  [...tbody.rows].forEach(r=>{const ok=(!fv||r.dataset.status===fv)&&r.textContent.toLowerCase().includes(qv);
+   r.style.display=ok?'':'none';if(ok)shown++});
+  empty.hidden=shown>0;}
+ q.addEventListener('input',filter);f.addEventListener('change',filter);
+ sec.querySelector('.reg-add').addEventListener('click',()=>{
+  const name=newIn.value.trim();
+  if(!name){msg.textContent='Give the new entry a name first.';msg.className='msg reg-msg err';return}
+  const dup=[...tbody.rows].some(r=>r.cells[1]&&r.cells[1].textContent.trim().toLowerCase()===name.toLowerCase());
+  if(dup){msg.textContent=`“${name}” is already in this register — duplicates are refused.`;msg.className='msg reg-msg err';return}
+  const tr=document.createElement('tr');tr.dataset.status=statuses[0];
+  const id='SB-N'+String(tbody.rows.length+1).padStart(3,'0');
+  tr.innerHTML=`<td>${id}</td><td></td><td>—</td><td>${statuses[0]}</td><td><button type="button" class="mini adv">Advance</button></td>`;
+  tr.cells[1].textContent=name;tbody.appendChild(tr);newIn.value='';filter();
+  msg.textContent=`${name} entered in the ledger as ${id} (${statuses[0]}).`;msg.className='msg reg-msg ok';});
+ tbody.addEventListener('click',e=>{const b=e.target.closest('.adv');if(!b)return;
+  const tr=b.closest('tr'),curS=tr.dataset.status,i=statuses.indexOf(curS);
+  if(i>=statuses.length-1){msg.textContent=`${tr.cells[0].textContent} is already at the final status (${curS}).`;msg.className='msg reg-msg err';return}
+  const next=statuses[i+1];tr.dataset.status=next;tr.cells[3].textContent=next;filter();
+  msg.textContent=`${tr.cells[0].textContent} advanced: ${curS} → ${next}.`;msg.className='msg reg-msg ok';});
+ sec.querySelector('.reg-csv').addEventListener('click',()=>{
+  const rows=[[...sec.querySelectorAll('thead th')].slice(0,4).map(th=>th.textContent)];
+  [...tbody.rows].filter(r=>r.style.display!=='none').forEach(r=>
+   rows.push([...r.cells].slice(0,4).map(c=>'"'+c.textContent.replace(/"/g,'""')+'"')));
+  const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=rid+'.csv';a.click();
+  msg.textContent=`Exported ${rows.length-1} visible rows to ${rid}.csv.`;msg.className='msg reg-msg ok';});
+ filter();});
+applyTheme();applyCur();
+</script></body></html>

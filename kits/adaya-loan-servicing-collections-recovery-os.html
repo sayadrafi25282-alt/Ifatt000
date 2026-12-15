@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADAYA — Loan Servicing &amp; Collections Recovery OS | UI/UX FORGE</title>
+<meta name="description" content="24-screen loan servicing and collections recovery OS: loan book, DPD buckets, promise-to-pay, field visits, restructure, settlements, recovery labs, borrower phone app. Original fictional brand, demo data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf5ec;--paper:#fffdf8;--ink:#2b1233;--muted:#7a6a80;--plum:#3d1650;--plum2:#2a0e3a;--amber:#f0a22e;--amberbg:#fdf0da;--mint:#1f9d74;--mintbg:#e2f4ec;--rose:#d6455b;--rosebg:#fbe7ea;--line:#ead9c8;--chip:#f4e9d8;--shadow:0 22px 48px rgba(61,22,80,.16)}
+[data-theme="dark"]{--bg:#170a22;--paper:#241233;--ink:#f6ecdd;--muted:#b8a4c4;--plum:#e8c9ff;--plum2:#12071c;--amber:#ffb84d;--amberbg:#3a2a12;--mint:#4fd6a8;--mintbg:#123528;--rose:#ff8296;--rosebg:#3d1620;--line:#3d2650;--chip:#2f1a42;--shadow:0 22px 48px rgba(0,0,0,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Sora','Hind Siliguri',sans-serif;line-height:1.55}
+.bn{font-family:'Hind Siliguri',sans-serif}.mono{font-family:'IBM Plex Mono',monospace}.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--plum2);color:#f6ecdd;display:flex;align-items:center;gap:16px;padding:12px 22px;flex-wrap:wrap}
+.brand{font-size:26px;font-weight:800;letter-spacing:.14em}.brand b{color:var(--amber)}
+.brand small{display:block;font-size:8.5px;letter-spacing:.3em;color:#cdb4dd;font-weight:700}
+.topbar .sp{flex:1}
+.tbtn{background:rgba(255,255,255,.1);color:#f6ecdd;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px}
+.tbtn.buy{background:var(--amber);color:#2a0e3a;border-color:var(--amber)}
+/* bucket-strip nav — signature layout */
+.strip{position:sticky;top:64px;z-index:45;background:var(--paper);border-bottom:2px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:thin}
+.strip button{white-space:nowrap;background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px}
+.strip button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+[data-theme="dark"] .strip button.on{color:#241233}
+.strip button:hover{border-color:var(--amber)}
+main{max-width:1240px;margin:0 auto;padding:26px 20px 110px}
+section.screen{display:none;animation:rise .45s ease}
+section.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(34px,5.4vw,62px);line-height:1.04;letter-spacing:-.02em}
+h1 .serif{color:var(--amber)}
+h2{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--muted);max-width:720px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.kpi b{font-size:32px;display:block}.kpi span{color:var(--muted);font-size:13px;font-weight:600}
+.kpi em{font-style:normal;color:var(--mint);font-weight:800;font-size:13px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.strip{top:104px}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h3{margin-bottom:10px}
+/* CSS-3D DPD staircase centrepiece */
+.stage{perspective:1100px;padding:34px 10px 8px}
+.stairs{display:flex;align-items:flex-end;gap:12px;transform-style:preserve-3d;transition:transform .35s ease;min-height:250px}
+.step{flex:1;border-radius:14px 14px 6px 6px;position:relative;padding:14px 12px;color:#fff;font-weight:800;box-shadow:14px 18px 30px rgba(42,14,58,.28)}
+.step small{display:block;font-weight:600;opacity:.9;font-size:12px}
+.step .amt{font-size:clamp(15px,2vw,22px)}
+.s1{height:96px;background:linear-gradient(160deg,#27b98a,#147a5c)}
+.s2{height:140px;background:linear-gradient(160deg,#f0a22e,#d17f14)}
+.s3{height:182px;background:linear-gradient(160deg,#e2703a,#c24e1e)}
+.s4{height:222px;background:linear-gradient(160deg,#d6455b,#a81f38)}
+.s5{height:256px;background:linear-gradient(160deg,#5b2478,#2a0e3a)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip{background:var(--amberbg);border:1px solid var(--amber);border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px}
+.chip.g{background:var(--mintbg);border-color:var(--mint)}.chip.r{background:var(--rosebg);border-color:var(--rose)}
+.bars{display:grid;gap:12px;margin-top:8px}
+.bar label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px}
+.track{height:12px;background:var(--chip);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--rose));width:0;transition:width 1s ease}
+.attn{display:grid;gap:10px}
+.attn div{display:flex;justify-content:space-between;gap:12px;background:var(--chip);border-radius:12px;padding:12px 14px;font-size:14px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:99px;background:var(--amberbg);color:#9a6208;white-space:nowrap}
+[data-theme="dark"] .tag{color:var(--amber)}
+.tag.g{background:var(--mintbg);color:var(--mint)}.tag.r{background:var(--rosebg);color:var(--rose)}
+/* registers */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.tools input[type=search]{flex:1;min-width:180px}
+.btn{background:var(--plum);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800}
+[data-theme="dark"] .btn{color:#241233}
+.btn.amber{background:var(--amber);color:#2a0e3a}
+.btn.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tblwrap{overflow-x:auto}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;font-weight:600}
+.msg{margin-top:12px;font-weight:700;font-size:14px;min-height:20px}
+.msg.ok{color:var(--mint)}.msg.err{color:var(--rose)}
+.addform{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+/* labs */
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.lab label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.lab input{width:100%}
+.lab .out{margin-top:14px;background:var(--chip);border-radius:12px;padding:14px;font-size:14px}
+.lab .out b{font-size:20px}
+/* phone app */
+.phone{width:320px;max-width:92vw;margin:0 auto;background:var(--plum2);border-radius:40px;padding:14px;box-shadow:var(--shadow)}
+.phone .scr{background:var(--paper);border-radius:30px;padding:22px 18px;min-height:560px;display:flex;flex-direction:column;gap:12px}
+.phone .tabs{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:12px;margin-top:auto;font-size:12px;font-weight:800;color:var(--muted)}
+.phone .tabs b{color:var(--amber)}
+.bigamt{font-size:38px;font-weight:800}
+/* shop / pricing */
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.plan b.price{font-size:34px}
+.plan ul{margin:12px 0 16px 18px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+.heart{background:none;border:0;font-size:20px;color:var(--muted)}.heart.on{color:var(--rose)}
+.review{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700}
+.switch{width:54px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--chip);position:relative}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:.25s}
+.switch[aria-checked="true"]{background:var(--mint)}.switch[aria-checked="true"]::after{left:27px;background:#fff}
+/* Ctrl+K */
+.overlay{position:fixed;inset:0;background:rgba(23,10,34,.6);display:none;z-index:90;padding:8vh 16px}
+.overlay.on{display:block}
+.palette{max-width:560px;margin:0 auto;background:var(--paper);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.palette input{width:100%;margin-bottom:12px}
+.palette button{display:flex;width:100%;justify-content:space-between;background:none;border:0;padding:11px 10px;border-radius:10px;font-weight:700;color:var(--ink);text-align:left}
+.palette button:hover{background:var(--chip)}
+/* phone dock + sticky buy */
+.dock{display:none}
+@media(max-width:760px){
+ .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--plum2);border-radius:20px;padding:10px;justify-content:space-around;box-shadow:var(--shadow)}
+ .dock button{background:none;border:0;color:#f6ecdd;font-weight:800;font-size:12px;padding:6px}
+ .dock button.buy{background:var(--amber);color:#2a0e3a;border-radius:12px;padding:8px 14px}
+ main{padding-bottom:130px}
+}
+/* === Blouver S signature mascot — removable: hide in Settings, or delete this whole marked block (CSS + the #mascot div + its script lines) and the design keeps working === */
+#mascot{position:fixed;right:18px;bottom:86px;z-index:55;width:54px;height:54px;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(61,22,80,.35));transition:transform .4s ease}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand">ADAY<b>A</b><small>LOAN SERVICING · COLLECTIONS RECOVERY</small></div>
+ <div class="sp"></div>
+ <button class="tbtn" id="kbtn" type="button">Ctrl+K · 24 screens</button>
+ <button class="tbtn" id="curbtn" type="button">USD $</button>
+ <button class="tbtn" id="themebtn" type="button">Dark</button>
+ <button class="tbtn buy" type="button" data-go="checkout">Get this kit — <span data-usd="69.60">$69.60</span></button>
+</header>
+<nav class="strip" id="strip" aria-label="Screens"></nav>
+<main id="main">
+<!-- Overview -->
+<section class="screen on" id="scr-overview">
+ <p class="tag">BANKING &amp; FINANCE · LOAN SERVICING + COLLECTIONS · DEMO DATA LABELLED</p>
+ <h1 style="margin-top:14px">Every taka, back <span class="serif">on schedule.</span></h1>
+ <p class="sub" style="margin-top:12px">ADAYA is a 24-screen servicing and recovery operating system for banks, NBFCs, microfinance lenders and collection teams — loan book to legal notice, promise-to-pay to settlement, with honest DPD buckets and open recovery maths.</p>
+ <div class="kpis">
+  <div class="kpi"><span>Loans serviced</span><b>1,248,600</b><em>▲ 6.4% this quarter</em></div>
+  <div class="kpi"><span>Collection efficiency</span><b>94.2%</b><em>▲ 1.8 pts vs last month</em></div>
+  <div class="kpi"><span>PAR 30</span><b>2.8%</b><em>▼ 0.4 pts — improving</em></div>
+  <div class="kpi"><span>Recovered / year</span><b data-usd="412000000">$412M</b><em>across 38 branches</em></div>
+ </div>
+ <div class="grid2">
+  <div class="card">
+   <h3>DPD bucket staircase — where the money is stuck</h3>
+   <p class="sub" style="font-size:14px">Move your pointer — the staircase tilts in 3D. Taller step, older debt.</p>
+   <div class="stage"><div class="stairs" id="stairs">
+    <div class="step s1">Current<small>0 DPD</small><span class="amt">$486M</span></div>
+    <div class="step s2">1–30<small>early</small><span class="amt">$38.4M</span></div>
+    <div class="step s3">31–60<small>watch</small><span class="amt">$21.7M</span></div>
+    <div class="step s4">61–90<small>hard</small><span class="amt">$12.9M</span></div>
+    <div class="step s5">90+<small>legal</small><span class="amt">$9.6M</span></div>
+   </div></div>
+   <div class="chips">
+    <span class="chip g">94.2% collected on time</span>
+    <span class="chip">PTP kept · 78.6%</span>
+    <span class="chip r">PAR 30 · 2.8%</span>
+   </div>
+  </div>
+  <div>
+   <div class="card">
+    <h3>Loan book mix</h3>
+    <div class="bars" id="mixbars">
+     <div class="bar"><label><span>Micro &amp; SME loans</span><span>748,116 · 59.9%</span></label><div class="track"><div class="fill" data-w="59.9"></div></div></div>
+     <div class="bar"><label><span>Retail &amp; consumer</span><span>312,150 · 25.0%</span></label><div class="track"><div class="fill" data-w="25"></div></div></div>
+     <div class="bar"><label><span>Agri &amp; seasonal</span><span>124,860 · 10.0%</span></label><div class="track"><div class="fill" data-w="10"></div></div></div>
+     <div class="bar"><label><span>Vehicle &amp; asset</span><span>63,474 · 5.1%</span></label><div class="track"><div class="fill" data-w="5.1"></div></div></div>
+    </div>
+    <p class="sub" style="font-size:13px;margin-top:12px">748,116 + 312,150 + 124,860 + 63,474 = 1,248,600 loans. Demo portfolio, fictional lender.</p>
+   </div>
+   <div class="card">
+    <h3>Needs attention today</h3>
+    <div class="attn">
+     <div><span><b>AD-8841</b> · Rahim Uddin — PTP due today, <span data-usd="186.40">$186.40</span></span><span class="tag">PTP</span></div>
+     <div><span><b>AD-9027</b> · Nasrin Akter — 67 DPD, field visit unassigned</span><span class="tag r">61–90</span></div>
+     <div><span><b>AD-7712</b> · Karim Traders — settlement offer expires Fri</span><span class="tag">OFFER</span></div>
+     <div><span><b>AD-6603</b> · Shilpi Rani — restructure docs verified</span><span class="tag g">READY</span></div>
+    </div>
+    <div class="tools"><button class="btn amber" type="button" data-go="labs">Open Recovery Labs</button><button class="btn ghost" type="button" data-go="loanbook">Loan book</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+<div id="registers"></div>
+<!-- DPD buckets -->
+<section class="screen" id="scr-buckets">
+ <h2>DPD buckets &amp; roll rates</h2>
+ <p class="sub">How balances move month to month. Cure means back to current; roll means one bucket worse.</p>
+ <div class="card" style="margin-top:18px"><div class="tblwrap"><table>
+  <thead><tr><th>Bucket</th><th>Balance</th><th>Loans</th><th>Cure rate</th><th>Roll rate</th><th>Playbook</th></tr></thead>
+  <tbody>
+   <tr><td><span class="tag g">Current</span></td><td class="mono">$486.0M</td><td>1,181,240</td><td>—</td><td>3.1%</td><td>Reminder journey, autopay nudge</td></tr>
+   <tr><td><span class="tag">1–30 DPD</span></td><td class="mono">$38.4M</td><td>41,208</td><td>68.4%</td><td>18.0%</td><td>SMS + call, PTP capture</td></tr>
+   <tr><td><span class="tag">31–60 DPD</span></td><td class="mono">$21.7M</td><td>15,934</td><td>41.2%</td><td>26.5%</td><td>Field visit, restructure screen</td></tr>
+   <tr><td><span class="tag r">61–90 DPD</span></td><td class="mono">$12.9M</td><td>6,412</td><td>22.8%</td><td>34.0%</td><td>Settlement desk, guarantor call</td></tr>
+   <tr><td><span class="tag r">90+ DPD</span></td><td class="mono">$9.6M</td><td>3,806</td><td>9.6%</td><td>—</td><td>Legal notice, collateral review</td></tr>
+  </tbody></table></div>
+ <p class="sub" style="font-size:13px;margin-top:12px">Demo roll-rate matrix. 1,181,240 + 41,208 + 15,934 + 6,412 + 3,806 = 1,248,600 loans.</p></div>
+</section>
+
+<!-- Borrower 360 -->
+<section class="screen" id="scr-borrower">
+ <h2>Borrower 360 — Rahim Uddin</h2>
+ <p class="sub">One borrower, every promise, payment and visit in one place.</p>
+ <div class="kpis">
+  <div class="kpi"><span>Loan</span><b>AD-8841</b><em>Micro &amp; SME · Dhaka North</em></div>
+  <div class="kpi"><span>Outstanding</span><b data-usd="2236.80">$2,236.80</b><em>12 of 24 EMIs paid</em></div>
+  <div class="kpi"><span>EMI</span><b data-usd="186.40">$186.40</b><em>due 5th monthly</em></div>
+  <div class="kpi"><span>Behaviour score</span><b>742</b><em>PTP kept 9 of 11</em></div>
+ </div>
+ <div class="card"><h3>Timeline</h3><div class="attn">
+  <div><span>PTP captured — pay <span data-usd="186.40">$186.40</span> today via bKash</span><span class="tag">TODAY</span></div>
+  <div><span>Field visit — shop open, stock healthy, photo logged</span><span class="tag g">VISIT</span></div>
+  <div><span>EMI 12 paid on time · receipt RC-55210</span><span class="tag g">PAID</span></div>
+  <div><span>SMS reminder delivered · Bangla template BN-03</span><span class="tag">SMS</span></div>
+  <div><span>EMI 11 paid 6 days late · late fee waived once, policy LW-1</span><span class="tag r">LATE</span></div>
+ </div></div>
+</section>
+
+<!-- Recovery Labs -->
+<section class="screen" id="scr-labs">
+ <h2>Recovery Labs</h2>
+ <p class="sub">Open maths, demo models. Every formula is shown; invalid inputs are refused, never silently fixed. Not legal or financial advice.</p>
+ <div class="labs">
+  <div class="lab"><h3>Restructure EMI Lab</h3>
+   <label>Balance ($)<input id="lab-emi-p" type="number" value="12000"></label>
+   <label>Annual rate (%)<input id="lab-emi-r" type="number" value="18"></label>
+   <label>Term (months)<input id="lab-emi-n" type="number" value="24"></label>
+   <div class="tools"><button class="btn sm amber" type="button" id="lab-emi-btn">Calculate EMI</button></div>
+   <div class="out" id="lab-emi-out">EMI = P·r ÷ (1 − (1+r)<sup>−n</sup>), r = annual ÷ 12. Default: $12,000 at 18% over 24 months → <b>$599.09/mo</b>, total $14,378.14, interest $2,378.14.</div>
+  </div>
+  <div class="lab"><h3>Settlement Lab</h3>
+   <label>Total dues ($)<input id="lab-set-d" type="number" value="8400"></label>
+   <label>Offer (% of dues)<input id="lab-set-p" type="number" value="65"></label>
+   <label>Installments<input id="lab-set-n" type="number" value="3"></label>
+   <div class="tools"><button class="btn sm amber" type="button" id="lab-set-btn">Calculate settlement</button></div>
+   <div class="out" id="lab-set-out">Default: $8,400 dues at 65% → settle for <b>$5,460.00</b>, waiver $2,940.00, 3 × $1,820.00.</div>
+  </div>
+  <div class="lab"><h3>Cure Amount Lab</h3>
+   <label>Overdue principal ($)<input id="lab-cure-p" type="number" value="1250"></label>
+   <label>Days overdue<input id="lab-cure-d" type="number" value="42"></label>
+   <label>Annual rate (%)<input id="lab-cure-r" type="number" value="18"></label>
+   <label>Late fee ($)<input id="lab-cure-f" type="number" value="15"></label>
+   <div class="tools"><button class="btn sm amber" type="button" id="lab-cure-btn">Calculate cure</button></div>
+   <div class="out" id="lab-cure-out">Interest = principal × rate × days ÷ 365. Default: $1,250 + $25.89 interest + $15.00 fee → cure <b>$1,290.89</b>.</div>
+  </div>
+  <div class="lab"><h3>Roll-Rate Forecast Lab</h3>
+   <label>Bucket balance ($)<input id="lab-roll-b" type="number" value="2400000"></label>
+   <label>Cure rate (%)<input id="lab-roll-c" type="number" value="31"></label>
+   <label>Roll rate (%)<input id="lab-roll-r" type="number" value="18"></label>
+   <div class="tools"><button class="btn sm amber" type="button" id="lab-roll-btn">Forecast next month</button></div>
+   <div class="out" id="lab-roll-out">Default: $2,400,000 bucket → cured <b>$744,000</b>, rolls worse $432,000, stays $1,224,000.</div>
+  </div>
+ </div>
+</section>
+
+<!-- Borrower phone app -->
+<section class="screen" id="scr-phone">
+ <h2>Borrower phone app</h2>
+ <p class="sub" style="margin-bottom:20px">What the borrower sees — pay, promise, or ask for help, in Bangla first.</p>
+ <div class="phone"><div class="scr">
+  <div><span class="tag">ADAYA · AD-8841</span><h3 style="margin-top:10px">Assalamu alaikum, Rahim</h3>
+  <p class="bn" style="color:var(--muted)">আপনার কিস্তির তারিখ আজ</p></div>
+  <div class="card" style="margin:0"><span class="sub">EMI due today</span><div class="bigamt" data-usd="186.40">$186.40</div>
+  <p class="sub" style="font-size:13px">12 of 24 paid · outstanding <span data-usd="2236.80">$2,236.80</span></p></div>
+  <button class="btn amber" type="button" id="phone-pay">Pay now · bKash / Nagad</button>
+  <button class="btn ghost" type="button" id="phone-ptp">Promise to pay Friday</button>
+  <div class="attn">
+   <div><span>PTP kept 9 of 11 · score 742</span><span class="tag g">GOOD</span></div>
+   <div><span class="bn">সাহায্য লাগলে কল করুন — হেল্পলাইন</span><span class="tag">BN</span></div>
+  </div>
+  <p class="msg" id="phone-msg" role="status"></p>
+  <div class="tabs"><b>Home</b><span>Pay</span><span>History</span><span>Help</span></div>
+ </div></div>
+</section>
+
+<!-- Demo booking -->
+<section class="screen" id="scr-booking">
+ <h2>Book a recovery-ops demo</h2>
+ <p class="sub">For lender and agency teams. Demo form — nothing is sent anywhere.</p>
+ <div class="card" style="margin-top:18px;max-width:640px">
+  <div class="addform">
+   <input id="bk-name" placeholder="Your name" autocomplete="name">
+   <input id="bk-phone" placeholder="BD mobile · 01XXXXXXXXX" inputmode="tel">
+   <select id="bk-city"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option><option>Remote</option></select>
+   <input id="bk-date" type="date">
+  </div>
+  <div class="tools"><button class="btn amber" type="button" id="bk-btn">Request demo</button></div>
+  <p class="msg" id="bk-msg" role="status"></p>
+ </div>
+</section>
+
+<!-- Correspondence -->
+<section class="screen" id="scr-letters">
+ <h2>Correspondence — EN / Bangla</h2>
+ <p class="sub">Respectful templates with the amount, date and next step always explicit.</p>
+ <div class="tools">
+  <button class="btn sm" type="button" id="letter-en">English</button>
+  <button class="btn sm ghost" type="button" id="letter-bn">বাংলা</button>
+  <button class="btn sm ghost" type="button" id="letter-copy">Copy letter</button>
+ </div>
+ <div class="card"><p id="letter-body">Dear Rahim Uddin, your EMI of $186.40 for loan AD-8841 is due today. Pay by bKash or Nagad, or reply to promise a date this week — we will record it and stop reminders until then. If money is tight, ask us about restructure before the next EMI. — ADAYA recovery team (demo letter)</p>
+ <p class="msg" id="letter-msg" role="status"></p></div>
+</section>
+<!-- Plans shop -->
+<section class="screen" id="scr-plans">
+ <h2>Plans shop</h2>
+ <p class="sub">Add-on modules for the ADAYA kit. Demo shop — prices in USD, BDT at demo rate 122.</p>
+ <div class="tools">
+  <input type="search" id="shop-q" placeholder="Search modules…" aria-label="Search modules">
+  <select id="shop-cat" aria-label="Category"><option value="">All categories</option><option>Field</option><option>Comms</option><option>Risk</option><option>Legal</option></select>
+  <select id="shop-sort" aria-label="Sort"><option value="name">Sort: name</option><option value="low">Price: low → high</option><option value="high">Price: high → low</option></select>
+ </div>
+ <div class="shop" id="shop-grid"></div>
+ <p class="empty" id="shop-empty" hidden>No modules match — try a different search.</p>
+</section>
+
+<!-- Demo reviews -->
+<section class="screen" id="scr-reviews">
+ <h2>Demo reviews</h2>
+ <p class="sub">Illustrative demo reviews written for this kit preview — <b>not real customer reviews</b>. Real reviews come from real buyers after launch.</p>
+ <div style="margin-top:18px">
+  <div class="review"><span class="tag">DEMO REVIEW</span><p style="margin-top:8px">“The DPD staircase is the first collections screen our branch managers actually open every morning.”</p><p class="sub" style="font-size:13px">— Demo persona: Head of Recovery, fictional NBFC</p></div>
+  <div class="review"><span class="tag">DEMO REVIEW</span><p style="margin-top:8px">“Promise-to-pay with Bangla SMS templates cut our reminder calls in the pilot design.”</p><p class="sub" style="font-size:13px">— Demo persona: Collections lead, fictional MFI</p></div>
+  <div class="review"><span class="tag">DEMO REVIEW</span><p style="margin-top:8px">“Settlement maths shown openly — borrowers trust the number because they can see it.”</p><p class="sub" style="font-size:13px">— Demo persona: Agency owner, fictional</p></div>
+ </div>
+</section>
+
+<!-- Pricing -->
+<section class="screen" id="scr-pricing">
+ <h2>Pricing</h2>
+ <p class="sub">Launch Offer −20% is applied in the shop. Agency licence includes full source code. Figma file in preparation for this kit.</p>
+ <div class="shop">
+  <div class="plan"><h3>Starter</h3><b class="price" data-usd="69.60">$69.60</b> <s data-usd="87">$87</s>
+   <ul><li>24 screens, HTML/CSS/JS</li><li>Dark + light themes</li><li>Personal / single project</li></ul>
+   <button class="btn" type="button" data-go="checkout">Choose Starter</button></div>
+  <div class="plan"><h3>Agency</h3><b class="price" data-usd="159.20">$159.20</b> <s data-usd="199">$199</s>
+   <ul><li>Everything in Starter</li><li>Full source code included</li><li>Client projects allowed</li><li>Figma in preparation</li></ul>
+   <button class="btn amber" type="button" data-go="checkout">Choose Agency</button></div>
+  <div class="plan"><h3>All-Access Bundle</h3><b class="price" data-usd="399">$399</b> <s data-usd="499">$499</s>
+   <ul><li>Every UI/UX FORGE kit</li><li>New kits as they launch</li><li>Agency terms</li></ul>
+   <button class="btn" type="button" data-go="checkout">Choose Bundle</button></div>
+ </div>
+</section>
+
+<!-- Demo checkout -->
+<section class="screen" id="scr-checkout">
+ <h2>Demo checkout</h2>
+ <p class="sub">Demo only — no real payment is taken on this preview page.</p>
+ <div class="card" style="margin-top:18px;max-width:640px">
+  <div class="attn">
+   <div><span>ADAYA — Loan Servicing &amp; Collections Recovery OS</span><b data-usd="87">$87.00</b></div>
+   <div><span>Launch Offer −20%</span><b data-usd="69.60">$69.60</b></div>
+   <div id="co-promo-row" hidden><span>Promo ADAYA10 −10%</span><b data-usd="62.64">$62.64</b></div>
+  </div>
+  <div class="tools">
+   <input id="co-promo" placeholder="Promo code (try ADAYA10)" aria-label="Promo code">
+   <button class="btn ghost" type="button" id="co-apply">Apply</button>
+  </div>
+  <div class="addform">
+   <input id="co-email" type="email" placeholder="Email for delivery" autocomplete="email">
+   <select id="co-method"><option>bKash</option><option>Nagad</option><option>Card</option></select>
+  </div>
+  <div class="tools"><button class="btn amber" type="button" id="co-pay">Pay <span id="co-total" data-usd="69.60">$69.60</span> (demo)</button></div>
+  <p class="msg" id="co-msg" role="status"></p>
+ </div>
+</section>
+
+<!-- FAQ & Settings -->
+<section class="screen" id="scr-settings">
+ <h2>FAQ &amp; settings</h2>
+ <p class="sub" style="margin-bottom:18px">Honest answers first, then your preferences — saved on this device.</p>
+ <details><summary>Is ADAYA a real lender?</summary><p class="sub" style="margin-top:8px">No. ADAYA is an original fictional brand for this UI kit. All borrowers, loans and amounts are demo data.</p></details>
+ <details><summary>What do I receive?</summary><p class="sub" style="margin-top:8px">The 24-screen HTML/CSS/JS kit. Agency licence includes full source code. The Figma file for this kit is in preparation — we say so until it actually exists.</p></details>
+ <details><summary>Can I remove the crystal mascot?</summary><p class="sub" style="margin-top:8px">Yes — hide it below, or delete its one marked code block. Nothing else breaks.</p></details>
+ <details><summary>Are the labs financial advice?</summary><p class="sub" style="margin-top:8px">No — demo models with open formulas, for design and workflow illustration.</p></details>
+ <div class="card" style="margin-top:18px">
+  <div class="toggle"><span>Dark theme</span><button class="switch" id="set-theme" role="switch" aria-checked="false" type="button" aria-label="Dark theme"></button></div>
+  <div class="toggle"><span>Show prices in BDT (৳, demo rate 122)</span><button class="switch" id="set-cur" role="switch" aria-checked="false" type="button" aria-label="BDT currency"></button></div>
+  <div class="toggle"><span>Signature crystal mascot</span><button class="switch" id="set-mascot" role="switch" aria-checked="true" type="button" aria-label="Signature mascot"></button></div>
+ </div>
+</section>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-label="Screen directory">
+ <div class="palette">
+  <input id="pal-q" type="search" placeholder="Jump to a screen… (24 screens)" aria-label="Jump to a screen">
+  <div id="pal-list"></div>
+ </div>
+</div>
+
+<nav class="dock" aria-label="Phone navigation">
+ <button type="button" data-go="overview">Home</button>
+ <button type="button" data-go="loanbook">Loans</button>
+ <button type="button" data-go="labs">Labs</button>
+ <button type="button" data-go="phone">App</button>
+ <button class="buy" type="button" data-go="checkout">Buy <span data-usd="69.60">$69.60</span></button>
+</nav>
+
+<!-- === Blouver S signature mascot (removable block) === -->
+<div id="mascot" aria-hidden="true"><svg viewBox="0 0 64 64" width="54" height="54"><defs><linearGradient id="cry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset=".55" stop-color="#8fd0f5"/><stop offset="1" stop-color="#e6c8ff"/></linearGradient></defs><path d="M32 3 52 22 44 58 20 58 12 22Z" fill="url(#cry)" opacity=".92"/><path d="M32 3 40 22 32 58 24 22Z" fill="#ffffff" opacity=".35"/><circle cx="26" cy="34" r="2.6" fill="#2a0e3a"/><circle cx="38" cy="34" r="2.6" fill="#2a0e3a"/><path d="M27 43q5 4 10 0" stroke="#2a0e3a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+<!-- === /signature mascot === -->
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const SCREENS=[["overview","Overview"],["loanbook","Loan Book"],["buckets","DPD Buckets"],["ptp","Promise-to-Pay"],["field","Field Visits"],["calls","Call Queue"],["journeys","SMS Journeys"],["restructure","Restructure"],["settlements","Settlements"],["legal","Legal & Notices"],["collateral","Collateral"],["payments","Payments"],["agents","Agents"],["branches","Branches"],["borrower","Borrower 360"],["labs","Recovery Labs"],["phone","Borrower App"],["booking","Demo Booking"],["letters","Correspondence"],["plans","Plans Shop"],["reviews","Demo Reviews"],["pricing","Pricing"],["checkout","Demo Checkout"],["settings","FAQ & Settings"]];
+/* 12 registers: [id,title,sub,columns,rows,statusOptions] */
+const REG=[
+["loanbook","Loan book","Every serviced loan, searchable and exportable.",["Loan","Borrower","Product","Outstanding","DPD","Status"],
+ [["AD-8841","Rahim Uddin","Micro & SME","$2,236.80","0","Current"],["AD-9027","Nasrin Akter","Retail","$4,812.50","67","61–90 DPD"],["AD-7712","Karim Traders","SME","$8,400.00","94","90+ DPD"],["AD-6603","Shilpi Rani","Agri","$1,905.25","38","31–60 DPD"]],
+ ["Current","1–30 DPD","31–60 DPD","61–90 DPD","90+ DPD"]],
+["ptp","Promise-to-pay","Promises captured, kept-rate tracked honestly.",["PTP","Borrower","Amount","Due","Channel","Status"],
+ [["PTP-3101","Rahim Uddin","$186.40","Today","Call","Due today"],["PTP-3098","Nasrin Akter","$320.00","Fri","Field","Open"],["PTP-3091","Shilpi Rani","$158.75","Paid Mon","SMS","Kept"],["PTP-3084","Abdul Malek","$210.00","Missed","Call","Broken"]],
+ ["Due today","Open","Kept","Broken"]],
+["field","Field visits","Route-planned visits with outcome codes.",["Visit","Borrower","Area","Agent","When","Status"],
+ [["FV-2210","Nasrin Akter","Mirpur 10","Tanvir H.","Today 11:00","Unassigned"],["FV-2209","Rahim Uddin","Uttara","Mitu R.","Yesterday","Completed"],["FV-2208","Karim Traders","Narayanganj","Sajib K.","Tomorrow","Scheduled"],["FV-2207","Shilpi Rani","Gazipur","Mitu R.","Today 15:30","En route"]],
+ ["Unassigned","Scheduled","En route","Completed"]],
+["calls","Call queue","Prioritised by bucket, balance and best time to call.",["Call","Borrower","Bucket","Balance","Best time","Status"],
+ [["CQ-881","Nasrin Akter","61–90","$4,812.50","10:00","Queued"],["CQ-882","Abdul Malek","31–60","$2,940.00","12:30","Queued"],["CQ-879","Rahim Uddin","Current","$2,236.80","09:00","PTP captured"],["CQ-876","Farhana Islam","1–30","$1,120.40","16:00","No answer"]],
+ ["Queued","PTP captured","No answer","Done"]],
+["journeys","SMS / WhatsApp journeys","Bangla-first reminder journeys with opt-out respected.",["Journey","Audience","Template","Sent","Replied","Status"],
+ [["JR-41","Due tomorrow","BN-01 reminder","48,210","6,904","Running"],["JR-42","1–30 DPD","BN-03 PTP ask","12,480","3,112","Running"],["JR-40","PTP due today","BN-05 confirm","4,905","1,866","Completed"],["JR-39","Restructure invite","EN-07","2,140","388","Paused"]],
+ ["Running","Paused","Completed"]],
+["restructure","Restructure desk","Reschedule, tenor extension and hardship plans.",["Case","Borrower","Balance","Proposal","Docs","Status"],
+ [["RS-512","Shilpi Rani","$1,905.25","24 mo · $99.10","Verified","Ready"],["RS-511","Abdul Malek","$2,940.00","18 mo · $187.40","Pending","In review"],["RS-509","Farhana Islam","$1,120.40","12 mo · $104.60","Verified","Approved"],["RS-507","Jamal Hossain","$5,610.00","36 mo · $201.85","Missing","Docs needed"]],
+ ["Ready","In review","Approved","Docs needed"]],
+["settlements","Settlement desk","One-time settlement offers with expiry and waiver shown.",["Offer","Borrower","Dues","Offer","Waiver","Status"],
+ [["ST-204","Karim Traders","$8,400.00","$5,460.00 (65%)","$2,940.00","Expires Fri"],["ST-203","Jamal Hossain","$5,610.00","$4,207.50 (75%)","$1,402.50","Open"],["ST-201","Nasrin Akter","$4,812.50","$3,849.99 (80%)","$962.51","Accepted"],["ST-198","Abdul Malek","$2,940.00","$2,058.00 (70%)","$882.00","Expired"]],
+ ["Open","Expires Fri","Accepted","Expired"]],
+["legal","Legal & notices","Notice ladder with service proof, never a surprise.",["Notice","Borrower","Type","Served","Next step","Status"],
+ [["LN-118","Karim Traders","Demand notice","12 Dec","Settlement window","Served"],["LN-117","Jamal Hossain","Reminder notice","09 Dec","Field visit","Served"],["LN-115","Nasrin Akter","Guarantor letter","05 Dec","Call guarantor","Draft"],["LN-112","Abdul Malek","Final notice","28 Nov","Legal review","In review"]],
+ ["Served","Draft","In review","Closed"]],
+["collateral","Collateral register","Security, valuation and coverage ratio per loan.",["Asset","Borrower","Type","Value","Coverage","Status"],
+ [["CL-730","Karim Traders","Shop inventory","$11,200","1.33×","Verified"],["CL-728","Shilpi Rani","Group guarantee","$2,600","1.36×","Verified"],["CL-726","Jamal Hossain","Vehicle","$7,900","1.41×","Revalue due"],["CL-724","Nasrin Akter","Gold pledge","$5,400","1.12×","Verified"]],
+ ["Verified","Revalue due","Released"]],
+["payments","Payments & allocation","Every taka allocated: fee, interest, then principal.",["Receipt","Borrower","Amount","Method","Allocation","Status"],
+ [["RC-55210","Rahim Uddin","$186.40","bKash","Interest $24.10 · Principal $162.30","Posted"],["RC-55209","Farhana Islam","$104.60","Nagad","Principal $104.60","Posted"],["RC-55208","Shilpi Rani","$99.10","Agent cash","Fee $5.00 · Principal $94.10","Pending verify"],["RC-55207","Nasrin Akter","$320.00","Bank","Interest $61.25 · Principal $258.75","Posted"]],
+ ["Posted","Pending verify","Reversed"]],
+["agents","Agents & scorecards","Recovery per agent, with fairness guardrails.",["Agent","Branch","Cases","Recovered","PTP kept","Status"],
+ [["Mitu R.","Dhaka North","412","$96,420","82.4%","Top quartile"],["Tanvir H.","Dhaka West","388","$81,205","76.1%","On track"],["Sajib K.","Narayanganj","355","$74,880","71.8%","On track"],["Runa P.","Chattogram","401","$88,310","79.6%","Top quartile"]],
+ ["Top quartile","On track","Coaching"]],
+["branches","Branches","Branch recovery, PAR and visit completion.",["Branch","Loans","Collection %","PAR 30","Visits done","Status"],
+ [["Dhaka North","148,220","95.8%","2.1%","96.2%","Leading"],["Chattogram","121,540","94.6%","2.6%","93.8%","On track"],["Khulna","86,310","92.9%","3.4%","90.5%","Watch"],["Sylhet","74,980","93.7%","3.0%","92.1%","On track"]],
+ ["Leading","On track","Watch"]]
+];
+const regState={};
+function buildRegisters(){
+ const host=$("#registers");
+ REG.forEach(([id,title,sub,cols,rows,statuses])=>{
+  regState[id]={rows:rows.map(r=>[...r]),statuses};
+  const sec=document.createElement("section");sec.className="screen";sec.id="scr-"+id;
+  sec.innerHTML=`<h2>${title}</h2><p class="sub">${sub}</p>
+   <div class="tools">
+    <input type="search" placeholder="Search ${title.toLowerCase()}…" aria-label="Search ${title}" data-reg-q="${id}">
+    <select aria-label="Filter by status" data-reg-f="${id}"><option value="">All statuses</option>${statuses.map(s=>`<option>${s}</option>`).join("")}</select>
+    <button class="btn ghost" type="button" data-reg-csv="${id}">Export CSV</button>
+   </div>
+   <div class="card"><div class="tblwrap"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join("")}<th>Action</th></tr></thead>
+   <tbody data-reg-body="${id}"></tbody></table></div>
+   <p class="empty" data-reg-empty="${id}" hidden>Nothing matches — honest empty state, no fake rows.</p>
+   <form class="addform" data-reg-form="${id}">
+     ${cols.slice(0,3).map((c,i)=>`<input required placeholder="${c}" aria-label="New ${c}" data-add="${i}">`).join("")}
+     <button class="btn amber" type="submit">Add record</button>
+   </form>
+   <p class="msg" data-reg-msg="${id}" role="status"></p></div>`;
+  host.appendChild(sec);
+  renderReg(id);
+ });
+}
+function renderReg(id){
+ const st=regState[id],q=($(`[data-reg-q="${id}"]`)?.value||"").toLowerCase(),f=$(`[data-reg-f="${id}"]`)?.value||"";
+ const rows=st.rows.filter(r=>(!q||r.join(" ").toLowerCase().includes(q))&&(!f||r[r.length-1]===f));
+ const body=$(`[data-reg-body="${id}"]`);
+ body.innerHTML=rows.map(r=>{const idx=st.rows.indexOf(r);
+  return `<tr>${r.map((c,i)=>i===r.length-1?`<td><span class="tag ${/kept|posted|verified|leading|approved|completed|accepted|ready|top/i.test(c)?"g":/broken|expired|watch|90|docs|no answer/i.test(c)?"r":""}">${c}</span></td>`:`<td>${c}</td>`).join("")}
+  <td><button class="btn sm ghost" type="button" data-advance="${id}:${idx}">Advance</button></td></tr>`}).join("");
+ $(`[data-reg-empty="${id}"]`).hidden=rows.length>0;
+}
+document.addEventListener("input",e=>{
+ const q=e.target.dataset?.regQ,f=e.target.dataset?.regF;
+ if(q)renderReg(q); if(f)renderReg(f);
+});
+document.addEventListener("click",e=>{
+ const adv=e.target.closest("[data-advance]"),csv=e.target.closest("[data-reg-csv]"),go=e.target.closest("[data-go]");
+ if(adv){const[id,idx]=adv.dataset.advance.split(":");const st=regState[id],row=st.rows[+idx];
+  const cur=st.statuses.indexOf(row[row.length-1]);
+  row[row.length-1]=st.statuses[(cur+1)%st.statuses.length];
+  renderReg(id);const m=$(`[data-reg-msg="${id}"]`);m.className="msg ok";m.textContent=`${row[0]} advanced to “${row[row.length-1]}”.`;}
+ if(csv){const id=csv.dataset.regCsv,st=regState[id];
+  const text=st.rows.map(r=>r.map(c=>`"${c}"`).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));a.download=id+".csv";a.click();if(URL.revokeObjectURL)URL.revokeObjectURL(a.href);}
+ if(go)show(go.dataset.go);
+});
+document.addEventListener("submit",e=>{
+ const form=e.target.closest("[data-reg-form]");if(!form)return;e.preventDefault();
+ const id=form.dataset.regForm,st=regState[id];
+ const vals=[...form.querySelectorAll("[data-add]")].map(i=>i.value.trim());
+ const msg=$(`[data-reg-msg="${id}"]`);
+ if(st.rows.some(r=>r[0].toLowerCase()===vals[0].toLowerCase())){
+  msg.className="msg err";msg.textContent=`Refused: ${vals[0]} already exists — duplicates are never added.`;return;}
+ const cols=REG.find(r=>r[0]===id)[3];
+ const row=cols.map((c,i)=>vals[i]||"—");row[row.length-1]=st.statuses[0];
+ st.rows.unshift(row);form.reset();renderReg(id);
+ msg.className="msg ok";msg.textContent=`Added ${vals[0]} with status “${st.statuses[0]}”.`;
+});
+/* navigation */
+function show(id){
+ $$("section.screen").forEach(s=>s.classList.toggle("on",s.id==="scr-"+id));
+ $$("#strip button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function buildNav(){
+ $("#strip").innerHTML=SCREENS.map(([id,label])=>`<button type="button" data-go="${id}" class="${id==="overview"?"on":""}">${label}</button>`).join("");
+ $("#pal-list").innerHTML=SCREENS.map(([id,label],i)=>`<button type="button" data-pal="${id}"><span>${label}</span><span class="mono">${String(i+1).padStart(2,"0")} / 24</span></button>`).join("");
+}
+document.addEventListener("click",e=>{
+ const p=e.target.closest("[data-pal]");
+ if(p){$("#overlay").classList.remove("on");show(p.dataset.pal);}
+});
+$("#kbtn").addEventListener("click",()=>{$("#overlay").classList.add("on");$("#pal-q").focus();});
+$("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")e.currentTarget.classList.remove("on");});
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#overlay").classList.toggle("on");$("#pal-q").focus();}
+ if(e.key==="Escape")$("#overlay").classList.remove("on");
+});
+$("#pal-q").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase();
+ $$("#pal-list button").forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?"flex":"none");
+});
+/* labs — open maths, invalid refused */
+const money=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function labOut(id,ok,html){const o=$(id);o.innerHTML=html;o.style.outline=ok?"":"2px solid var(--rose)";}
+$("#lab-emi-btn").addEventListener("click",()=>{
+ const P=+$("#lab-emi-p").value,R=+$("#lab-emi-r").value,N=+$("#lab-emi-n").value;
+ if(!(P>0&&R>=0&&N>=1&&N<=360))return labOut("#lab-emi-out",false,"Refused: balance must be positive, rate 0% or more, term 1–360 months.");
+ const r=R/1200,emi=r===0?P/N:P*r/(1-Math.pow(1+r,-N));
+ labOut("#lab-emi-out",true,`EMI <b>${money(emi)}/mo</b> · total ${money(emi*N)} · interest ${money(emi*N-P)} over ${N} months.`);
+});
+$("#lab-set-btn").addEventListener("click",()=>{
+ const D=+$("#lab-set-d").value,P=+$("#lab-set-p").value,N=+$("#lab-set-n").value;
+ if(!(D>0&&P>0&&P<=100&&N>=1&&N<=24))return labOut("#lab-set-out",false,"Refused: dues positive, offer 1–100%, installments 1–24. An offer above 100% is not a settlement.");
+ const s=D*P/100;
+ labOut("#lab-set-out",true,`Settle for <b>${money(s)}</b> · waiver ${money(D-s)} · ${N} × ${money(s/N)}.`);
+});
+$("#lab-cure-btn").addEventListener("click",()=>{
+ const P=+$("#lab-cure-p").value,D=+$("#lab-cure-d").value,R=+$("#lab-cure-r").value,F=+$("#lab-cure-f").value;
+ if(!(P>0&&D>=0&&D<=3650&&R>=0&&F>=0))return labOut("#lab-cure-out",false,"Refused: principal positive, days 0–3650, rate and fee not negative.");
+ const i=P*R/100*D/365;
+ labOut("#lab-cure-out",true,`Interest ${money(i)} + fee ${money(F)} → cure amount <b>${money(P+i+F)}</b> brings the loan current.`);
+});
+$("#lab-roll-btn").addEventListener("click",()=>{
+ const B=+$("#lab-roll-b").value,C=+$("#lab-roll-c").value,R=+$("#lab-roll-r").value;
+ if(!(B>0&&C>=0&&R>=0&&C+R<=100))return labOut("#lab-roll-out",false,"Refused: cure % + roll % cannot exceed 100% — the rest must stay in the bucket.");
+ labOut("#lab-roll-out",true,`Cured <b>${money(B*C/100)}</b> · rolls worse ${money(B*R/100)} · stays ${money(B*(100-C-R)/100)}.`);
+});
+/* phone app */
+$("#phone-pay").addEventListener("click",()=>{const m=$("#phone-msg");m.className="msg ok";m.textContent="Demo payment posted · receipt RC-55211 · EMI 13 of 24 paid. ধন্যবাদ!";});
+$("#phone-ptp").addEventListener("click",()=>{const m=$("#phone-msg");m.className="msg ok";m.textContent="Promise recorded for Friday — reminders pause until then. শুক্রবারে পরিশোধের প্রতিশ্রুতি নথিভুক্ত হয়েছে।";});
+/* booking */
+const bookings=new Set();
+$("#bk-btn").addEventListener("click",()=>{
+ const name=$("#bk-name").value.trim(),phone=$("#bk-phone").value.trim(),city=$("#bk-city").value,date=$("#bk-date").value;
+ const m=$("#bk-msg");
+ if(name.length<2){m.className="msg err";m.textContent="Please add your name.";return;}
+ if(!/^01[3-9]\d{8}$/.test(phone)){m.className="msg err";m.textContent="Refused: enter a valid BD mobile like 01XXXXXXXXX.";return;}
+ if(!date||new Date(date)<new Date(new Date().toDateString())){m.className="msg err";m.textContent="Refused: pick today or a future date.";return;}
+ const key=phone+"|"+date;
+ if(bookings.has(key)){m.className="msg err";m.textContent="Refused: this number already has a demo booked that day.";return;}
+ bookings.add(key);m.className="msg ok";
+ m.textContent=`Demo requested for ${name} · ${city} · ${date}. আমরা শীঘ্রই কল করব — we will call ${phone} to confirm (demo).`;
+});
+/* correspondence */
+const LETTERS={
+ en:"Dear Rahim Uddin, your EMI of $186.40 for loan AD-8841 is due today. Pay by bKash or Nagad, or reply to promise a date this week — we will record it and stop reminders until then. If money is tight, ask us about restructure before the next EMI. — ADAYA recovery team (demo letter)",
+ bn:"প্রিয় রহিম উদ্দিন, আপনার AD-8841 ঋণের $186.40 কিস্তি আজ দেওয়ার তারিখ। বিকাশ বা নগদে পরিশোধ করুন, অথবা এই সপ্তাহে কোন তারিখে দেবেন জানান — আমরা নথিভুক্ত করে ততদিন রিমাইন্ডার বন্ধ রাখব। আর্থিক চাপ থাকলে পরের কিস্তির আগেই রিস্ট্রাকচার নিয়ে কথা বলুন। — ADAYA রিকভারি টিম (ডেমো চিঠি)"};
+let letterLang="en";
+$("#letter-en").addEventListener("click",()=>{letterLang="en";$("#letter-body").textContent=LETTERS.en;});
+$("#letter-bn").addEventListener("click",()=>{letterLang="bn";$("#letter-body").textContent=LETTERS.bn;});
+$("#letter-copy").addEventListener("click",async()=>{
+ const m=$("#letter-msg");
+ try{await navigator.clipboard.writeText(LETTERS[letterLang]);m.className="msg ok";m.textContent="Letter copied.";}
+ catch{m.className="msg err";m.textContent="Copy blocked by the browser — select the text manually.";}
+});
+/* plans shop */
+const MODULES=[
+ ["Field Route Planner","Field",49,"Visit routes, outcome codes, photo proof"],
+ ["Bangla SMS Journey Pack","Comms",39,"BN-01…BN-12 respectful templates"],
+ ["PTP Kept-Rate Analytics","Risk",59,"Promise quality by agent and bucket"],
+ ["Settlement Approval Flow","Legal",69,"Waiver limits, four-eyes approval"],
+ ["Guarantor Call Desk","Comms",45,"Guarantor ladder with consent log"],
+ ["Collateral Revalue Board","Risk",55,"Coverage alerts and revalue queue"]];
+const wishlist=new Set();
+function renderShop(){
+ const q=$("#shop-q").value.toLowerCase(),cat=$("#shop-cat").value,sort=$("#shop-sort").value;
+ let items=MODULES.filter(m=>(!q||m[0].toLowerCase().includes(q))&&(!cat||m[1]===cat));
+ if(sort==="low")items.sort((a,b)=>a[2]-b[2]);else if(sort==="high")items.sort((a,b)=>b[2]-a[2]);
+ else items.sort((a,b)=>a[0].localeCompare(b[0]));
+ $("#shop-grid").innerHTML=items.map(m=>`<div class="plan">
+   <div style="display:flex;justify-content:space-between"><span class="tag">${m[1].toUpperCase()}</span>
+   <button class="heart ${wishlist.has(m[0])?"on":""}" type="button" data-wish="${m[0]}" aria-label="Wishlist ${m[0]}">${wishlist.has(m[0])?"♥":"♡"}</button></div>
+   <h3 style="margin-top:10px">${m[0]}</h3><p class="sub" style="font-size:14px">${m[3]}</p>
+   <b class="price" data-usd="${m[2]}">$${m[2]}</b>
+   <div class="tools"><button class="btn sm amber" type="button" data-go="checkout">Add via checkout</button></div></div>`).join("");
+ $("#shop-empty").hidden=items.length>0;
+ applyCurrency();
+}
+["shop-q","shop-cat","shop-sort"].forEach(id=>$("#"+id).addEventListener("input",renderShop));
+document.addEventListener("click",e=>{
+ const w=e.target.closest("[data-wish]");if(!w)return;
+ wishlist.has(w.dataset.wish)?wishlist.delete(w.dataset.wish):wishlist.add(w.dataset.wish);
+ renderShop();
+});
+/* checkout */
+let promo=false;
+$("#co-apply").addEventListener("click",()=>{
+ const code=$("#co-promo").value.trim().toUpperCase(),m=$("#co-msg");
+ if(code==="ADAYA10"){promo=true;$("#co-promo-row").hidden=false;
+  $("#co-total").dataset.usd="62.64";applyCurrency();
+  m.className="msg ok";m.textContent="ADAYA10 applied — $87.00 → $69.60 Launch Offer → $62.64.";}
+ else{m.className="msg err";m.textContent="That code is not valid for this kit.";}
+});
+$("#co-pay").addEventListener("click",()=>{
+ const email=$("#co-email").value.trim(),m=$("#co-msg");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.className="msg err";m.textContent="Enter a valid email for delivery.";return;}
+ m.className="msg ok";
+ m.textContent=`Demo order confirmed · ${promo?"$62.64":"$69.60"} via ${$("#co-method").value} · delivery details would go to ${email}. No real payment was taken.`;
+});
+/* theme / currency / mascot — persisted */
+const store={get(k,d){try{return localStorage.getItem("adaya-"+k)??d}catch{return d}},
+ set(k,v){try{localStorage.setItem("adaya-"+k,v)}catch{}}};
+function applyTheme(t){document.documentElement.dataset.theme=t;$("#themebtn").textContent=t==="dark"?"Light":"Dark";
+ $("#set-theme").setAttribute("aria-checked",t==="dark");store.set("theme",t);}
+$("#themebtn").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+$("#set-theme").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+let currency=store.get("currency","USD");
+function applyCurrency(){
+ $$("[data-usd]").forEach(el=>{const v=parseFloat(el.dataset.usd);
+  el.textContent=currency==="BDT"?"৳"+Math.round(v*122).toLocaleString("en-IN")
+   :v>=1000000?"$"+(v/1000000)+"M":"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});});
+ $("#curbtn").textContent=currency==="BDT"?"BDT ৳":"USD $";
+ $("#set-cur").setAttribute("aria-checked",currency==="BDT");
+}
+function toggleCurrency(){currency=currency==="USD"?"BDT":"USD";store.set("currency",currency);applyCurrency();}
+$("#curbtn").addEventListener("click",toggleCurrency);
+$("#set-cur").addEventListener("click",toggleCurrency);
+function applyMascot(on){const el=$("#mascot");if(el)el.style.display=on?"block":"none";
+ $("#set-mascot").setAttribute("aria-checked",on);store.set("mascot",on?"1":"0");}
+$("#set-mascot").addEventListener("click",()=>applyMascot($("#set-mascot").getAttribute("aria-checked")!=="true"));
+document.addEventListener("pointermove",e=>{
+ const m=$("#mascot");if(m)m.style.transform=`translateY(${e.clientY<innerHeight/2?-6:6}px) rotate(${e.clientX<innerWidth/2?-5:5}deg)`;
+ const st=$("#stairs");
+ if(st&&$("#scr-overview").classList.contains("on")){
+  const x=(e.clientX/innerWidth-.5)*14,y=(e.clientY/innerHeight-.5)*-10;
+  st.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;}
+});
+/* init */
+buildRegisters();buildNav();renderShop();
+applyTheme(store.get("theme","light"));applyCurrency();applyMascot(store.get("mascot","1")==="1");
+requestAnimationFrame(()=>$$("#mixbars .fill").forEach(f=>f.style.width=f.dataset.w+"%"));
+</script>
+</body>
+</html>

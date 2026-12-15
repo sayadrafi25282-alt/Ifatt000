@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMMONROOF — HOA &amp; Community Association Management OS | UI/UX FORGE</title>
+<meta name="description" content="24-screen HOA and community association management OS: dues, homes, residents, violations, work orders, amenities, board meetings, reserve labs, resident phone app. Original fictional brand, demo data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Libre+Franklin:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f3e8;--paper:#fffdf7;--ink:#1d2b26;--muted:#6b7a70;--pine:#17453a;--pine2:#0f332a;--terra:#d96c3d;--terrabg:#fbe9dd;--brass:#c9a24b;--sage:#dce8dc;--line:#e3d9c4;--chip:#f1e9d6;--good:#2e7d46;--warn:#b45309;--bad:#be3a2e;--shadow:0 20px 46px rgba(23,69,58,.16)}
+[data-theme="dark"]{--bg:#0d1f1a;--paper:#15302a;--ink:#f2ecdd;--muted:#a9bbae;--pine:#7fc8ae;--pine2:#a8dcc8;--terra:#f0935f;--terrabg:#3a2a1e;--brass:#e0bc6a;--sage:#1e4034;--line:#2a4a3f;--chip:#1c3a31;--shadow:0 20px 46px rgba(0,0,0,.5)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Libre Franklin','Hind Siliguri',sans-serif;line-height:1.55}
+.bn{font-family:'Hind Siliguri',sans-serif}.mono{font-family:'IBM Plex Mono',monospace}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+/* left-rail shell — signature layout */
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.rail{background:var(--pine2);color:#f2ecdd;padding:26px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+[data-theme="dark"] .rail{background:#081511}
+.brand{font-family:'Newsreader',serif;font-size:27px;font-weight:700;letter-spacing:.01em}
+.brand b{color:var(--terra)} .brand small{display:block;font-family:'Libre Franklin';letter-spacing:.26em;font-size:9px;color:#cdbf9e;font-weight:700;margin-top:4px}
+.roofmark{font-size:30px;line-height:1;color:var(--brass)}
+.railnav{margin-top:26px;display:grid;gap:3px}
+.railnav button{background:none;border:0;text-align:left;color:#d8e2d5;padding:9px 12px;border-radius:9px;font-weight:600;font-size:14px;display:flex;justify-content:space-between}
+.railnav button.on{background:rgba(217,108,61,.22);color:#fff;box-shadow:inset 3px 0 0 var(--terra)}
+.railnav button:hover{background:rgba(255,255,255,.08)}
+.railfoot{margin-top:26px;border-top:1px solid rgba(255,255,255,.16);padding-top:16px;font-size:12px;color:#b9c8ba}
+.main{min-width:0}
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}.crumb b{color:var(--pine)}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink)}
+.avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--pine),var(--terra));color:#fff;display:grid;place-items:center;font-weight:800}
+.wrap{max-width:1180px;margin:auto;padding:28px 26px 110px}
+.scr{display:none}.scr.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center;padding:18px 0 6px}
+.eyebrow{letter-spacing:.3em;font-size:11px;font-weight:800;color:var(--terra)}
+h1{font-family:'Newsreader',serif;font-size:clamp(40px,5.2vw,66px);line-height:1.02;font-weight:700;margin:12px 0}
+h1 em{font-style:italic;color:var(--pine)}
+.lede{color:var(--muted);font-size:17px;max-width:56ch}
+.cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{background:var(--pine);color:#fff;border:0;border-radius:12px;padding:13px 24px;font-weight:700}
+[data-theme="dark"] .btn{color:#0d1f1a}
+.btn.alt{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn.terra{background:var(--terra);color:#fff}
+/* 3D neighbourhood scene */
+.scene{perspective:1200px;min-height:360px;display:grid;place-items:center;position:relative}
+.hood{width:min(460px,94%);aspect-ratio:1.25;position:relative;transform-style:preserve-3d;transition:transform .25s ease}
+.ground{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(160deg,#9dbf8e,#5d8a5a);border-radius:28px;transform:rotateX(48deg);transform-origin:bottom;box-shadow:0 34px 60px rgba(23,69,58,.35)}
+[data-theme="dark"] .ground{background:linear-gradient(160deg,#2e5d43,#173d2c)}
+.road{position:absolute;left:6%;right:6%;bottom:9%;height:34px;background:#3c4a44;border-radius:99px;transform:rotateX(48deg)}
+.road:before{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:4px dashed #f2ecdd}
+.house{position:absolute;width:104px;transform:translateZ(46px);animation:float 5s ease-in-out infinite}
+.house .walls{height:72px;background:#fff8ea;border-radius:6px 6px 10px 10px;box-shadow:0 16px 28px rgba(0,0,0,.22);position:relative}
+.house .walls:before{content:"";position:absolute;left:14px;top:18px;width:20px;height:20px;background:#f6c453;border-radius:4px;box-shadow:38px 0 0 #f6c453}
+.house .walls:after{content:"";position:absolute;left:41px;bottom:0;width:22px;height:38px;background:var(--pine);border-radius:10px 10px 0 0}
+.house .roof{height:44px;background:linear-gradient(135deg,var(--terra),#b84f24);clip-path:polygon(50% 0,100% 100%,0 100%);margin-bottom:-6px;position:relative;z-index:2}
+.house.h1{left:4%;bottom:26%}.house.h2{left:38%;bottom:38%;width:128px;animation-delay:1s}.house.h2 .walls{height:88px}
+.house.h3{right:3%;bottom:24%;animation-delay:2s}.house.h3 .roof{background:linear-gradient(135deg,var(--pine),var(--pine2))}
+.tree{position:absolute;width:16px;height:52px;background:#6b4a2f;border-radius:8px;transform:translateZ(40px)}
+.tree:before{content:"";position:absolute;left:50%;top:-44px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fbf7a,#3e7a4a)}
+.sun{position:absolute;top:2%;right:10%;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#f6c453 65%,#e09a2b);box-shadow:0 0 60px rgba(246,196,83,.7);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.fchip{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px 14px;font-size:13px;font-weight:700;box-shadow:var(--shadow);animation:float 5s ease-in-out infinite;z-index:3}
+.fchip.f1{top:4%;left:0}.fchip.f2{bottom:6%;right:0;animation-delay:1s}.fchip.f3{bottom:34%;left:-2%;animation-delay:2s}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.kpi{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--terra);border-radius:16px;padding:20px}
+.kpi b{font-family:'Newsreader',serif;font-size:32px;display:block}.kpi span{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.card h2,.card h3{margin-bottom:8px;font-family:'Newsreader',serif}.muted{color:var(--muted)}
+.mixrow{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:14px}
+.mixrow .bar{flex:1;height:12px;background:var(--chip);border-radius:99px;overflow:hidden}.mixrow .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pine),var(--terra))}
+h2.page{font-family:'Newsreader',serif;font-size:36px;margin:8px 0 4px}.sub{color:var(--muted);margin-bottom:18px}
+.reg-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700}
+.tag.good{background:var(--sage);color:var(--good)}.tag.warn{background:#fef3c7;color:var(--warn)}.tag.bad{background:#fde3df;color:var(--bad)}
+.mini{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
+.err{color:var(--bad);font-weight:600;min-height:22px}.ok{color:var(--good);font-weight:600;min-height:22px}
+.lab-out{background:var(--chip);border-radius:14px;padding:16px;font-family:'IBM Plex Mono',monospace;font-size:14px;white-space:pre-line;margin-top:12px}
+.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--muted)}
+.field input,.field select{width:100%}
+.phone{width:min(350px,94%);margin:auto;background:var(--paper);border:10px solid #17302a;border-radius:44px;padding:22px 18px;box-shadow:var(--shadow)}
+.phone .bal{font-family:'Newsreader',serif;font-size:42px;font-weight:700;color:var(--pine)}
+.ptabs{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:12px;margin-top:16px;font-size:12px;font-weight:700;color:var(--muted)}
+.ptabs b{color:var(--terra)}
+.prod{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.prod b{font-size:22px}.price{font-family:'Newsreader',serif;font-size:36px;font-weight:700}
+.stars{color:#e09a2b;letter-spacing:2px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+.buybar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px 18px;display:none;align-items:center;gap:14px;z-index:50}
+.dock{display:none}
+.koverlay{position:fixed;inset:0;background:rgba(15,51,42,.55);z-index:80;display:none;place-items:start center;padding-top:10vh}
+.koverlay.on{display:grid}
+.kbox{background:var(--paper);border-radius:18px;width:min(560px,92%);padding:18px;max-height:70vh;overflow:auto}
+.kbox button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;border-radius:10px;color:var(--ink);font-weight:600}
+.kbox button:hover{background:var(--chip)}
+footer{max-width:1180px;margin:auto;padding:0 26px 120px;color:var(--muted);font-size:13px}
+/* === REMOVABLE SIGNATURE MASCOT — delete this whole marked block to remove === */
+.mascot{position:fixed;right:16px;bottom:16px;z-index:60;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfe3d2 55%,#5d8a5a);display:grid;place-items:center;font-size:22px;box-shadow:var(--shadow);animation:float 4.5s ease-in-out infinite;border:2px solid #fff}
+.mascot.hide{display:none}
+/* === END REMOVABLE SIGNATURE MASCOT === */
+@media(max-width:960px){.shell{grid-template-columns:1fr}.rail{display:none}.hero{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}.buybar{display:flex}
+.dock{display:flex;position:fixed;left:12px;right:12px;bottom:74px;z-index:55;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);justify-content:space-around;padding:10px}
+.dock button{background:none;border:0;font-weight:700;font-size:12px;color:var(--muted)}.dock button.on{color:var(--terra)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+<div class="roofmark">⌂</div>
+<div class="brand">COMMON<b>ROOF</b><small>HOA &amp; COMMUNITY OS</small></div>
+<nav class="railnav" id="railnav"></nav>
+<div class="railfoot">Maple Court HOA · 240 homes<br>Demo association — fictional data<br><span class="bn">আপনার বাড়ি, আপনার কমিউনিটি।</span></div>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="crumb">COMMONROOF / <b id="crumb">Overview</b></div>
+<div class="tools">
+<button class="pill" id="curBtn" onclick="toggleCur()">USD $</button>
+<button class="pill" id="themeBtn" onclick="toggleTheme()">Dark</button>
+<button class="pill" onclick="openK()">Ctrl+K</button>
+<div class="avatar" title="Demo operator">M</div>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer>
+<p><strong>COMMONROOF</strong> is an original fictional brand. All associations, homes, residents, dues and figures on this page are fictional demo data, labelled as demo. Reserve, late-fee and quorum models shown are demo models, not legal or financial advice — association law varies by state and governing documents. Figma in preparation. Agency licence includes full source code. Launch Offer −20% in shop. Demo checkout — no real payment is taken.</p>
+<p class="bn">আপনার বাড়ি, আপনার কমিউনিটি। — ডেমো ডেটা, আসল টাকা নয়।</p>
+</footer>
+</div></div>
+<div class="buybar"><div><b>COMMONROOF</b><br><span class="muted">$87 · Launch −20% in shop</span></div><button class="btn terra" style="margin-left:auto" onclick="go('checkout')">Get this kit</button></div>
+<nav class="dock" id="dock"></nav>
+<div class="koverlay" id="koverlay"><div class="kbox"><h3 style="margin-bottom:10px">24-screen directory</h3><div id="klist"></div><button class="mini" onclick="closeK()">Close (Esc)</button></div></div>
+<!-- === REMOVABLE SIGNATURE MASCOT — delete this whole marked block to remove === -->
+<div class="mascot" id="mascot" title="Blouver S signature mascot — hide in Settings">◆</div>
+<!-- === END REMOVABLE SIGNATURE MASCOT === -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let cur=localStorage.getItem('cr-cur')||'USD';
+const fmt=v=>cur==='BDT'?'৳'+Math.round(v*122).toLocaleString('en-US'):'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=v=>'<span class="money" data-v="'+v+'">'+fmt(v)+'</span>';
+function refreshMoney(){$$('.money').forEach(e=>e.textContent=fmt(+e.dataset.v));$('#curBtn').textContent=cur==='BDT'?'BDT ৳':'USD $'}
+function toggleCur(){cur=cur==='USD'?'BDT':'USD';localStorage.setItem('cr-cur',cur);refreshMoney()}
+function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('cr-theme',t);$('#themeBtn').textContent=t==='dark'?'Light':'Dark'}
+if(localStorage.getItem('cr-theme')==='dark'){document.documentElement.dataset.theme='dark';$('#themeBtn').textContent='Light'}
+const screens=[['overview','Overview'],['dues','Dues & Assessments'],['homes','Homes & Lots'],['residents','Residents'],['violations','Violations'],['workorders','Work Orders'],['amenities','Amenities'],['meetings','Board & Meetings'],['documents','Documents'],['vendors','Vendors'],['gate','Gate & Visitors'],['analytics','Analytics'],['labs','Community Labs'],['phone','Resident App'],['booking','Book a Demo'],['integrations','Integrations'],['compliance','Compliance'],['correspondence','Correspondence'],['shop','Plans Shop'],['reviews','Reviews'],['pricing','Pricing'],['checkout','Checkout'],['faq','FAQ'],['settings','Settings']];
+function go(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));$$('#railnav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));$$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));$('#crumb').textContent=(screens.find(s=>s[0]===id)||[])[1]||id;window.scrollTo(0,0);closeK()}
+function openK(){$('#koverlay').classList.add('on')}function closeK(){$('#koverlay').classList.remove('on')}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openK()}if(e.key==='Escape')closeK()});
+const regs={
+dues:{title:'Dues & Assessments',sub:'Monthly assessments, special assessments and payment plans — every home, every ledger.',cols:['Ledger','Home','Amount','Method','Status'],rows:[
+['CR-5401','14 Maple Court',285,'Autopay','Paid'],['CR-5402','7 Birch Lane',285,'Card','Paid'],['CR-5403','22 Cedar Row',285,'ACH','Due in 5 days'],['CR-5404','3 Willow Bend',285,'—','Late · reminder sent']],
+flow:['Due in 5 days','Reminder sent','Late · reminder sent','Payment plan','Paid']},
+homes:{title:'Homes & Lots',sub:'The lot register: ownership, occupancy, vehicles, pets and architectural status.',cols:['Lot','Address','Type','Owner','Status'],rows:[
+['LOT-014','14 Maple Court','Single-family','Maya Chen','Owner-occupied'],['LOT-007','7 Birch Lane','Single-family','Daniel Osei','Owner-occupied'],['LOT-022','22 Cedar Row','Townhome','Priya Nair','Rented · lease on file'],['LOT-003','3 Willow Bend','Single-family','Tom Alvarez','Owner-occupied']],
+flow:['Owner-occupied','Rented · lease on file','Vacant · listed','Under review']},
+residents:{title:'Residents',sub:'Owners, tenants and household members with portal access and communication preferences.',cols:['Resident','Home','Role','Portal','Status'],rows:[
+['Maya Chen','14 Maple Court','Owner','Active','Verified'],['Daniel Osei','7 Birch Lane','Owner','Active','Verified'],['Priya Nair','22 Cedar Row','Tenant','Invited','Invite sent'],['Tom Alvarez','3 Willow Bend','Owner','Active','Verified']],
+flow:['Invite sent','Verified','Board member','Archived']},
+violations:{title:'Violations & ARC',sub:'Covenant enforcement with courtesy-first notices, hearings and architectural requests.',cols:['Case','Home','Issue','Stage','Status'],rows:[
+['VIO-118','9 Maple Court','Fence colour — ARC pending','Courtesy notice','Open'],['VIO-119','31 Birch Lane','Boat in driveway','Second notice','Hearing offered'],['ARC-204','14 Maple Court','Solar panel request','Committee review','Approved'],['VIO-120','5 Cedar Row','Overgrown hedge','Courtesy notice','Cured · closed']],
+flow:['Open','Hearing offered','Fine hearing','Cured · closed']},
+workorders:{title:'Work Orders',sub:'Common-area maintenance from request to vendor invoice, with photo proof.',cols:['Order','Location','Job','Vendor','Status'],rows:[
+['WO-731','Clubhouse roof','Shingle repair','Summit Roofing','Scheduled'],['WO-732','Pool deck','Pump replacement','AquaServe','In progress'],['WO-733','Gate B','Keypad battery','In-house','Done · photo proof'],['WO-734','Trail lighting','6 lamp heads','BrightLine Electric','Quote requested']],
+flow:['Quote requested','Scheduled','In progress','Done · photo proof']},
+amenities:{title:'Amenities',sub:'Pool, clubhouse, courts and guest suites — reservations, deposits and capacity.',cols:['Booking','Amenity','Resident','When','Status'],rows:[
+['AM-441','Pool cabana','Maya Chen','Sat 10:00–13:00','Confirmed'],['AM-442','Clubhouse hall','Daniel Osei','Sat 18:00–22:00','Deposit paid'],['AM-443','Tennis court 2','Priya Nair','Sun 08:00–09:00','Confirmed'],['AM-444','Guest suite','Tom Alvarez','Fri–Sun','Waitlisted']],
+flow:['Waitlisted','Confirmed','Deposit paid','Checked in','Completed']},
+meetings:{title:'Board & Meetings',sub:'Agendas, minutes, motions, elections and quorum tracking for every meeting.',cols:['Meeting','Type','Date','Quorum','Status'],rows:[
+['MTG-96','Board monthly','First Tuesday','5 of 7 directors','Agenda published'],['MTG-97','Annual meeting','Spring','118 of 240 homes','Quorum met'],['MTG-98','Budget workshop','Autumn','Open to owners','Minutes drafted'],['ELC-12','Board election','Spring','49.2% turnout','Certified']],
+flow:['Agenda published','Quorum met','Minutes drafted','Certified']},
+documents:{title:'Documents',sub:'CC&Rs, bylaws, budgets, insurance and resale packets — versioned and searchable.',cols:['Document','Category','Version','Updated','Status'],rows:[
+['CC&Rs — Maple Court','Governing','v4.2','2026','Published'],['FY budget & reserve study','Finance','FY26','2026','Published'],['Insurance certificate','Insurance','2026','2026','Renewal due'],['Resale packet template','Resale','v9','2026','Published']],
+flow:['Draft','Published','Renewal due','Archived']},
+vendors:{title:'Vendors',sub:'Landscaping, pool, security and trades — contracts, COIs and performance.',cols:['Vendor','Trade','Contract','COI','Status'],rows:[
+['Summit Roofing','Roofing','Per project','On file','Active'],['AquaServe','Pool service','Monthly','On file','Active'],['GreenScape Co.','Landscaping','Annual','Expires soon','Renewal sent'],['BrightLine Electric','Electrical','On call','On file','Active']],
+flow:['Renewal sent','Active','On probation','Retired']},
+gate:{title:'Gate & Visitors',sub:'Visitor passes, vendor entry, parking permits and license-plate registry.',cols:['Pass','Visitor','Host home','Valid','Status'],rows:[
+['GP-881','A. Rahman (guest)','14 Maple Court','Today','Checked in'],['GP-882','Summit Roofing crew','Clubhouse','This week','Pre-approved'],['GP-883','Delivery — furniture','7 Birch Lane','Today','Expected'],['GP-884','Open house guests','22 Cedar Row','Sunday','Pre-approved']],
+flow:['Expected','Pre-approved','Checked in','Checked out']},
+integrations:{title:'Integrations',sub:'Accounting, payments, gate hardware and mailing — connected once, synced always.',cols:['Integration','Purpose','Sync','Health','Status'],rows:[
+['LedgerLink Accounting','GL & bank rec','Nightly','Healthy','Connected'],['PayRail ACH/Card','Dues payments','Real-time','Healthy','Connected'],['GateKey Hardware','Keypads & LPR','Real-time','Healthy','Connected'],['PostBridge Mail','Notices & ballots','On send','Healthy','Connected']],
+flow:['Connected','Syncing','Attention','Paused']},
+compliance:{title:'Compliance',sub:'State filings, fair-housing guardrails, records retention and audit trail.',cols:['Item','Scope','Due','Owner','Status'],rows:[
+['Annual state filing','Association','Q1','Manager','Filed'],['Fair-housing training','Board + staff','Annual','President','Completed'],['Records retention review','Documents','Annual','Secretary','In progress'],['Insurance renewal','Master policy','Q3','Treasurer','Quote stage']],
+flow:['Quote stage','In progress','Filed','Completed']}};
+function regScreen(k){const r=regs[k];return `<section class="scr" id="scr-${k}"><p class="eyebrow">REGISTER</p><h2 class="page">${r.title}</h2><p class="sub">${r.sub} Search, filter, add with duplicate refusal, advance status, export CSV — honest empty states, no fake rows.</p>
+<div class="card"><div class="reg-tools"><input id="q-${k}" placeholder="Search ${r.title.toLowerCase()}…" oninput="drawReg('${k}')">
+<select id="f-${k}" onchange="drawReg('${k}')"><option value="">All statuses</option>${[...new Set(r.rows.map(x=>x[4]))].map(s=>`<option>${s}</option>`).join('')}</select>
+<input id="new-${k}" placeholder="New ID e.g. ${r.rows[0][0].replace(/\d+$/,'')}999"><button class="btn" onclick="addReg('${k}')">Add</button>
+<button class="btn alt" onclick="csvReg('${k}')">Export CSV</button></div>
+<p class="err" id="err-${k}"></p><p class="ok" id="ok-${k}"></p>
+<div class="tablewrap"><table><thead><tr>${r.cols.map(c=>`<th>${c}</th>`).join('')}<th></th></tr></thead><tbody id="tb-${k}"></tbody></table></div></div></section>`}
+function tagCls(s){return /Paid|Verified|Approved|Confirmed|Done|Connected|Filed|Completed|Certified|Checked in|Published|Active|Quorum|Cured/.test(s)?'good':/Late|Hearing|Renewal|Attention|Waitlist/.test(s)?'warn':''}
+function drawReg(k){const r=regs[k],q=($('#q-'+k).value||'').toLowerCase(),f=$('#f-'+k).value;
+const rows=r.rows.map((x,i)=>[x,i]).filter(([x])=>(!q||x.join(' ').toLowerCase().includes(q))&&(!f||x[4]===f));
+$('#tb-'+k).innerHTML=rows.length?rows.map(([x,i])=>`<tr><td class="mono">${x[0]}</td><td>${x[1]}</td><td>${typeof x[2]==='number'?money(x[2]):x[2]}</td><td>${x[3]}</td><td><span class="tag ${tagCls(x[4])}">${x[4]}</span></td><td><button class="mini" onclick="advReg('${k}',${i})">Advance →</button></td></tr>`).join('')
+:`<tr><td colspan="6" class="muted">Honest empty — nothing matches. No demo rows were invented to fill this table.</td></tr>`;refreshMoney()}
+function addReg(k){const r=regs[k],v=$('#new-'+k).value.trim();$('#ok-'+k).textContent='';
+if(!v){$('#err-'+k).textContent='Enter an ID first.';return}
+if(r.rows.some(x=>x[0].toLowerCase()===v.toLowerCase())){$('#err-'+k).textContent='Duplicate refused — '+v+' already exists in this register.';return}
+$('#err-'+k).textContent='';r.rows.unshift([v,'New entry (demo)','—','—',r.flow[0]]);drawReg(k);$('#ok-'+k).textContent='Added '+v+' as '+r.flow[0]+' (demo).'}
+function advReg(k,i){const r=regs[k],curS=r.rows[i][4],idx=r.flow.indexOf(curS);r.rows[i][4]=r.flow[Math.min(idx+1,r.flow.length-1)]||curS;drawReg(k)}
+function csvReg(k){const r=regs[k],csv=[r.cols.join(',')].concat(r.rows.map(x=>x.join(','))).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='commonroof-'+k+'.csv';a.click();
+$('#ok-'+k).textContent='CSV exported — '+r.rows.length+' rows (demo data).'}
+const overview=`<section class="scr on" id="scr-overview">
+<div class="hero"><div>
+<p class="eyebrow">HOA · CONDO · TOWNHOME · CO-OP</p>
+<h1>Every home,<br><em>under one roof.</em></h1>
+<p class="lede">COMMONROOF runs the whole association — dues and ledgers, violations with a courtesy-first tone, work orders, amenities, board meetings and elections — so managers stop chasing spreadsheets and neighbours stop chasing the board.</p>
+<div class="cta"><button class="btn terra" onclick="go('dues')">Open the dues ledger</button><button class="btn alt" onclick="go('labs')">Try the Community Labs</button></div>
+<p class="muted" style="margin-top:14px">Demo association: Maple Court HOA, 240 homes. All data fictional and labelled demo.</p>
+</div>
+<div class="scene" id="scene"><div class="hood" id="hood">
+<div class="sun"></div><div class="ground"></div><div class="road"></div>
+<div class="house h1"><div class="roof"></div><div class="walls"></div></div>
+<div class="house h2"><div class="roof"></div><div class="walls"></div></div>
+<div class="house h3"><div class="roof"></div><div class="walls"></div></div>
+<div class="tree" style="left:30%;bottom:20%"></div><div class="tree" style="right:26%;bottom:30%"></div>
+</div>
+<div class="fchip f1">96.8% dues on time</div><div class="fchip f2">Quorum met · 118 of 240</div><div class="fchip f3">Reserve funded 71%</div>
+</div></div>
+<div class="kpis">
+<div class="kpi"><b>312</b><span>associations managed (demo)</span></div>
+<div class="kpi"><b>148,600</b><span>homes under management</span></div>
+<div class="kpi"><b>96.8%</b><span>dues collected on time</span></div>
+<div class="kpi"><b>$42.6M</b><span>assessments processed / year</span></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Association mix</h3>
+${[['HOA single-family',46,'68,356 homes'],['Condominium',31,'46,066 homes'],['Townhome',15,'22,290 homes'],['Co-op & other',8,'11,888 homes']].map(m=>`<div class="mixrow"><span style="width:150px">${m[0]}</span><span class="bar"><i style="width:${m[1]}%"></i></span><b>${m[1]}%</b><span class="muted">${m[2]}</span></div>`).join('')}
+<p class="muted mono">46 + 31 + 15 + 8 = 100% · 68,356 + 46,066 + 22,290 + 11,888 = 148,600 homes</p></div>
+<div class="card"><h3>Maple Court this month</h3>
+<p>💵 Dues: 228 of 240 homes paid · 12 in reminder flow</p>
+<p>🛠 Work orders: 4 open · pool pump in progress</p>
+<p>🏊 Amenities: pool cabana booked Saturday 10:00–13:00</p>
+<p>🗳 Election certified at 49.2% turnout — quorum was 30%</p>
+<p class="bn muted">প্রতিটি বাড়ি, এক ছাদের নিচে।</p></div>
+</div>
+<div class="grid3">
+<div class="card"><h3>Courtesy-first enforcement</h3><p class="muted">Violations start with a friendly notice and a cure window — fines only after a hearing offer. Neighbours stay neighbours.</p></div>
+<div class="card"><h3>Reserve honesty</h3><p class="muted">Every roof, road and pool has a funded percentage owners can see. No surprise special assessments.</p></div>
+<div class="card"><h3>Board in the open</h3><p class="muted">Agendas, minutes, budgets and election results published to every home, automatically.</p></div>
+</div></section>`;
+const analytics=`<section class="scr" id="scr-analytics"><p class="eyebrow">ANALYTICS</p><h2 class="page">Association health</h2><p class="sub">Collection rate, delinquency ageing, reserve funding and amenity utilisation — demo figures, open maths.</p>
+<div class="grid2"><div class="card"><h3>Collections by quarter</h3>
+${[['Q1',95.9],['Q2',96.4],['Q3',96.8],['Q4 (to date)',97.1]].map(m=>`<div class="mixrow"><span style="width:110px">${m[0]}</span><span class="bar"><i style="width:${m[1]}%"></i></span><b>${m[1]}%</b></div>`).join('')}
+<p class="muted">Autopay homes pay on time at 99.2%; paper-cheque homes at 88.4% — the gap the reminder flow closes.</p></div>
+<div class="card"><h3>Delinquency ageing (240 homes)</h3>
+<p>Current: 228 homes · 30 days: 7 · 60 days: 3 · 90+ days: 2</p>
+<p class="mono muted">228 + 7 + 3 + 2 = 240 homes</p>
+<p>Reserve fund: 71% funded against the reserve study; roof component 58%, roads 83%, pool 76%.</p></div></div>
+<div class="card"><h3>Amenity utilisation</h3><p>Pool 82% of bookable hours · Clubhouse 64% · Tennis courts 57% · Guest suite 71%. Peak: Saturday 10:00–13:00.</p></div></section>`;
+const labs=`<section class="scr" id="scr-labs"><p class="eyebrow">COMMUNITY LABS</p><h2 class="page">Community Labs</h2><p class="sub">Demo models — open maths. Every figure shows its working; invalid inputs are refused, never silently fixed. Not legal or financial advice.</p>
+<div class="grid2">
+<div class="card"><h3>Dues Split Lab</h3>
+<div class="field"><label>Annual operating budget ($)</label><input id="dBudget" type="number" value="684000"></div>
+<div class="field"><label>Homes</label><input id="dHomes" type="number" value="240"></div>
+<div class="field"><label>Reserve share of dues (%)</label><input id="dReserve" type="number" value="18"></div>
+<button class="btn" onclick="duesLab()">Calculate</button><p class="err" id="dErr"></p><div class="lab-out" id="dOut"></div></div>
+<div class="card"><h3>Reserve Fund Lab</h3>
+<div class="field"><label>Roof replacement cost ($)</label><input id="rCost" type="number" value="480000"></div>
+<div class="field"><label>Already saved ($)</label><input id="rSaved" type="number" value="210000"></div>
+<div class="field"><label>Years until replacement</label><input id="rYears" type="number" value="12"></div>
+<div class="field"><label>Homes</label><input id="rHomes" type="number" value="240"></div>
+<button class="btn" onclick="reserveLab()">Calculate</button><p class="err" id="rErr"></p><div class="lab-out" id="rOut"></div></div>
+<div class="card"><h3>Late Fee Lab</h3>
+<div class="field"><label>Monthly dues ($)</label><input id="lDues" type="number" value="285"></div>
+<div class="field"><label>Late fee (% of dues)</label><input id="lPct" type="number" value="5"></div>
+<div class="field"><label>Admin / notice fee ($)</label><input id="lAdmin" type="number" value="25"></div>
+<button class="btn" onclick="lateLab()">Calculate</button><p class="err" id="lErr"></p><div class="lab-out" id="lOut"></div></div>
+<div class="card"><h3>Quorum &amp; Election Lab</h3>
+<div class="field"><label>Total homes (votes)</label><input id="qHomes" type="number" value="240"></div>
+<div class="field"><label>Quorum required (%)</label><input id="qPct" type="number" value="30"></div>
+<div class="field"><label>Votes cast</label><input id="qCast" type="number" value="118"></div>
+<button class="btn" onclick="quorumLab()">Calculate</button><p class="err" id="qErr"></p><div class="lab-out" id="qOut"></div></div>
+</div></section>`;
+function num(id){return parseFloat($(id).value)}
+function duesLab(){const b=num('#dBudget'),h=num('#dHomes'),r=num('#dReserve');$('#dErr').textContent='';
+if(!(b>0&&b<=50000000)){$('#dErr').textContent='Budget must be $1–$50,000,000.';return}
+if(!(h>=2&&h<=100000)){$('#dErr').textContent='Homes must be 2–100,000.';return}
+if(!(r>=0&&r<=60)){$('#dErr').textContent='Reserve share must be 0–60%.';return}
+const yr=b/h,mo=yr/12;$('#dOut').textContent=`${fmt(b)} ÷ ${h} homes = ${fmt(yr)} per home / year\n= ${fmt(mo)} per home / month\nof which reserve ${r}% = ${fmt(mo*r/100)}/mo · operations ${fmt(mo*(100-r)/100)}/mo`}
+function reserveLab(){const c=num('#rCost'),s=num('#rSaved'),y=num('#rYears'),h=num('#rHomes');$('#rErr').textContent='';
+if(!(c>0&&s>=0&&s<c)){$('#rErr').textContent='Saved must be less than replacement cost.';return}
+if(!(y>=1&&y<=40)){$('#rErr').textContent='Years must be 1–40.';return}
+if(!(h>=2&&h<=100000)){$('#rErr').textContent='Homes must be 2–100,000.';return}
+const gap=c-s,per=gap/(y*12*h);$('#rOut').textContent=`Gap: ${fmt(c)} − ${fmt(s)} = ${fmt(gap)}\n${fmt(gap)} ÷ (${y} yrs × 12 × ${h} homes) = ${fmt(per)} per home / month\nFunded today: ${(s/c*100).toFixed(1)}% of the roof component`}
+function lateLab(){const d=num('#lDues'),p=num('#lPct'),a=num('#lAdmin');$('#lErr').textContent='';
+if(!(d>0&&d<=10000)){$('#lErr').textContent='Dues must be $1–$10,000.';return}
+if(!(p>=0&&p<=25)){$('#lErr').textContent='Late fee must be 0–25% — many states cap it lower; check your documents.';return}
+if(!(a>=0&&a<=500)){$('#lErr').textContent='Admin fee must be $0–$500.';return}
+const fee=d*p/100;$('#lOut').textContent=`${fmt(d)} dues + ${p}% late fee ${fmt(fee)} + admin ${fmt(a)}\n= ${fmt(d+fee+a)} total to cure\nCourtesy-first: first notice carries no fee in this demo policy.`}
+function quorumLab(){const h=num('#qHomes'),p=num('#qPct'),c=num('#qCast');$('#qErr').textContent='';
+if(!(h>=2&&h<=100000)){$('#qErr').textContent='Homes must be 2–100,000.';return}
+if(!(p>0&&p<=100)){$('#qErr').textContent='Quorum must be 1–100%.';return}
+if(!(c>=0&&c<=h)){$('#qErr').textContent='Votes cast cannot exceed total homes.';return}
+const need=Math.ceil(h*p/100),turn=c/h*100,met=c>=need;
+$('#qOut').textContent=`Quorum: ${p}% of ${h} = ${need} votes needed\nCast: ${c} (${turn.toFixed(1)}% turnout) — ${met?'QUORUM MET, margin '+(c-need)+' votes':'QUORUM NOT MET, short by '+(need-c)+' votes'}`}
+const phone=`<section class="scr" id="scr-phone"><p class="eyebrow">RESIDENT APP</p><h2 class="page">Resident phone app</h2><p class="sub">What a homeowner sees: dues, amenities, gate passes and board news — demo resident.</p>
+<div class="phone"><p class="muted">Good morning,</p><h3 style="font-family:'Newsreader',serif;font-size:24px">Maya Chen</h3><p class="muted">14 Maple Court · Maple Court HOA</p>
+<p class="muted" style="margin-top:16px">Monthly dues</p><div class="bal">${money(285)}</div>
+<p><span class="tag good">Paid · autopay</span> <span class="muted">next due in 24 days</span></p>
+<div class="card" style="margin-top:16px;padding:14px"><b>🏊 Pool cabana</b><br><span class="muted">Saturday 10:00–13:00 · Confirmed (AM-441)</span></div>
+<div class="card" style="padding:14px"><b>🚪 Guest pass GP-881</b><br><span class="muted">A. Rahman · checked in today</span></div>
+<div class="card" style="padding:14px"><b>🗳 Election certified</b><br><span class="muted">49.2% turnout · quorum was 30%</span></div>
+<p class="bn muted">আপনার বাড়ি, আপনার কমিউনিটি।</p>
+<div class="ptabs"><b>Home</b><span>Dues</span><span>Book</span><span>More</span></div></div></section>`;
+const booking=`<section class="scr" id="scr-booking"><p class="eyebrow">BOOK A DEMO</p><h2 class="page">Book a manager demo</h2><p class="sub">For management companies and self-managed boards. Demo form — nothing is sent anywhere.</p>
+<div class="card" style="max-width:560px">
+<div class="field"><label>Association / company</label><input id="bkName" value="Maple Court HOA"></div>
+<div class="field"><label>City</label><select id="bkCity"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option><option>Remote (video)</option></select></div>
+<div class="field"><label>Mobile (BD)</label><input id="bkPhone" placeholder="01XXXXXXXXX"></div>
+<div class="field"><label>Preferred date</label><input id="bkDate" type="date"></div>
+<button class="btn terra" onclick="bookDemo()">Book demo</button>
+<p class="err" id="bkErr"></p><p class="ok" id="bkOk"></p></div></section>`;
+let booked=[];
+function bookDemo(){const ph=$('#bkPhone').value.trim(),dt=$('#bkDate').value,city=$('#bkCity').value;$('#bkOk').textContent='';
+if(!/^01[3-9]\d{8}$/.test(ph)){$('#bkErr').textContent='Enter a valid BD mobile (01XXXXXXXXX).';return}
+if(!dt||new Date(dt)<new Date(new Date().toDateString())){$('#bkErr').textContent='Past dates cannot be booked — pick a future date.';return}
+const key=ph+dt+city;if(booked.includes(key)){$('#bkErr').textContent='Duplicate refused — this demo is already booked.';return}
+booked.push(key);$('#bkErr').textContent='';$('#bkOk').textContent='Booked (demo) — '+city+' on '+dt+'. ডেমো বুক হয়েছে, ধন্যবাদ!'}
+const correspondence=`<section class="scr" id="scr-correspondence"><p class="eyebrow">CORRESPONDENCE</p><h2 class="page">Notices owners actually read</h2><p class="sub">Courtesy-first templates in English and Bangla — demo copy.</p>
+<div class="grid2"><div class="card"><h3>Courtesy notice (EN)</h3><p class="muted">“Hi neighbour — a quick heads-up that the hedge at 5 Cedar Row has grown over the footpath. No fine, no fuss: if it can be trimmed within 14 days, this note simply closes. Need a hand finding a gardener? Reply and we'll share the vendor list.”</p></div>
+<div class="card"><h3 class="bn">ভদ্র নোটিস (বাংলা)</h3><p class="bn muted">“প্রিয় প্রতিবেশী — ৫ সিডার রো-এর ঝোপটি ফুটপাথের ওপর বেড়ে গেছে। কোনো জরিমানা নয়: ১৪ দিনের মধ্যে ছেঁটে দিলেই এই নোটিস বন্ধ হয়ে যাবে। মালী খুঁজতে সাহায্য লাগলে উত্তর দিন।”</p></div>
+<div class="card"><h3>Dues reminder (EN)</h3><p class="muted">“Your $285.00 Maple Court dues are due in 5 days. Autopay is on for 14 Maple Court — nothing to do. Ledger CR-5401.”</p></div>
+<div class="card"><h3 class="bn">বকেয়া স্মরণ (বাংলা)</h3><p class="bn muted">“আপনার $285.00 ডিউস ৫ দিনের মধ্যে দিতে হবে। অটোপে চালু থাকলে কিছুই করতে হবে না।”</p></div></div></section>`;
+const products=[['Starter Association',49,'Up to 100 homes · dues + portal','Plans'],['Growth Manager',87,'Up to 1,000 homes · full OS','Plans'],['Portfolio Pro',149,'Unlimited associations · API','Plans'],['Election Add-on',29,'Ballots, quorum, certification','Add-ons'],['Gate & LPR Add-on',39,'Passes, plates, keypads','Add-ons'],['Reserve Study Pack',59,'Component funding models','Add-ons']];
+let wish=new Set();
+const shop=`<section class="scr" id="scr-shop"><p class="eyebrow">PLANS SHOP</p><h2 class="page">Plans &amp; add-ons</h2><p class="sub">Demo catalogue for this kit's shop screen. Search, filter, sort, wishlist — honest empty states.</p>
+<div class="reg-tools"><input id="shopQ" placeholder="Search plans…" oninput="drawShop()">
+<select id="shopF" onchange="drawShop()"><option value="">All</option><option>Plans</option><option>Add-ons</option></select>
+<select id="shopS" onchange="drawShop()"><option value="">Sort: featured</option><option value="lo">Price low → high</option><option value="hi">Price high → low</option></select></div>
+<div class="grid3" id="shopGrid"></div></section>`;
+function drawShop(){const q=($('#shopQ').value||'').toLowerCase(),f=$('#shopF').value,s=$('#shopS').value;
+let items=products.filter(p=>(!q||p[0].toLowerCase().includes(q))&&(!f||p[3]===f));
+if(s==='lo')items=[...items].sort((a,b)=>a[1]-b[1]);if(s==='hi')items=[...items].sort((a,b)=>b[1]-a[1]);
+$('#shopGrid').innerHTML=items.length?items.map(p=>`<div class="prod"><span class="tag">${p[3]}</span><br><b>${p[0]}</b><p class="muted">${p[2]}</p><p class="price">${money(p[1])}</p><button class="mini" onclick="toggleWish('${p[0]}')">${wish.has(p[0])?'♥ Wished':'♡ Wishlist'}</button></div>`).join('')
+:'<p class="muted">Honest empty — no plan matches that search.</p>';refreshMoney()}
+function toggleWish(n){wish.has(n)?wish.delete(n):wish.add(n);drawShop()}
+const reviews=`<section class="scr" id="scr-reviews"><p class="eyebrow">REVIEWS</p><h2 class="page">Demo reviews</h2><p class="sub">Demo-labelled sample reviews for layout only. No fake reviews — real reviews come from real buyers after launch.</p>
+<div class="grid3">${[['“The courtesy-first violation flow ended the angriest board thread we had.”','Demo reviewer — association manager'],['“Owners finally see the reserve fund. Special-assessment fights dropped.”','Demo reviewer — board treasurer'],['“Election night used to take a weekend. Quorum tracked itself.”','Demo reviewer — self-managed HOA']].map(r=>`<div class="card"><p class="stars">★★★★★</p><p>${r[0]}</p><p class="muted">${r[1]} · demo</p></div>`).join('')}</div></section>`;
+const pricing=`<section class="scr" id="scr-pricing"><p class="eyebrow">PRICING</p><h2 class="page">One kit, three licences</h2><p class="sub">Launch Offer −20% applies in the shop. Agency licence includes full source code. Figma in preparation.</p>
+<div class="grid3">
+<div class="card"><h3>Starter</h3><p class="price">${money(49)}</p><p class="muted">1 project · HTML screens · demo data</p><button class="btn alt" onclick="go('checkout')">Choose Starter</button></div>
+<div class="card" style="border:2px solid var(--terra)"><span class="tag warn">Most popular</span><h3>Professional</h3><p class="price">${money(87)}</p><p class="muted">24 screens · labs · phone app · dark + light</p><button class="btn terra" onclick="go('checkout')">Choose Professional</button></div>
+<div class="card"><h3>Agency</h3><p class="price">${money(149)}</p><p class="muted">Full source code · unlimited client projects</p><button class="btn alt" onclick="go('checkout')">Choose Agency</button></div>
+</div></section>`;
+const checkout=`<section class="scr" id="scr-checkout"><p class="eyebrow">CHECKOUT</p><h2 class="page">Demo checkout</h2><p class="sub">Demo checkout — no real payment is taken. bKash, Nagad and card shown as demo methods.</p>
+<div class="card" style="max-width:560px"><p><b>COMMONROOF — HOA &amp; Community Association Management OS</b></p>
+<p class="muted">Professional licence · 24 screens · Figma in preparation · Agency includes source code</p>
+<p>List price: <s>${money(87)}</s></p>
+<p>Launch Offer −20%: <b>${money(69.60)}</b></p>
+<div class="field" style="margin-top:12px"><label>Coupon code (try ROOF10)</label><input id="ckCode" placeholder="Coupon"></div>
+<button class="btn alt" onclick="applyCoupon()">Apply coupon</button>
+<p style="margin-top:12px">Total: <b class="price" id="ckTotal">$69.60</b></p>
+<div class="field"><label>Payment method (demo)</label><select id="ckMethod"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+<button class="btn terra" onclick="demoPay()">Pay (demo)</button>
+<p class="ok" id="payOk"></p></div></section>`;
+function applyCoupon(){const c=$('#ckCode').value.trim().toUpperCase();
+$('#ckTotal').textContent=c==='ROOF10'?'$62.64':'$69.60';
+$('#payOk').textContent=c==='ROOF10'?'ROOF10 applied — extra 10% off the Launch price.':(c?'Coupon not recognised — total unchanged.':'')}
+function demoPay(){$('#payOk').textContent='Demo order placed — no real payment was taken. Delivery is manual after payment verification in the live shop.'}
+const faq=`<section class="scr" id="scr-faq"><p class="eyebrow">FAQ</p><h2 class="page">Questions, answered honestly</h2><p class="sub">What this kit is, and what it is not.</p>
+${[['Is COMMONROOF a real company?','No — it is an original fictional brand created for this UI kit. All associations, residents and figures are demo data.'],
+['Does it include a backend?','This is a front-end UI kit: 24 working screens with demo logic (registers, labs, booking, checkout). Connect your own API or database; Agency licence includes full source code.'],
+['Is the Figma file included?','Figma in preparation — until the file is complete, this listing says so plainly rather than promising it.'],
+['Can I use it for a real HOA or management company?','Yes — that is who it is built for: HOA/condo management SaaS, self-managed boards, and agencies building for them. Association law varies; the labs are demo models, not legal advice.'],
+['How is the kit delivered?','After payment verification in the live shop, delivery is manual: HTML/source files, with Figma to follow when ready.']].map(f=>`<details><summary>${f[0]}</summary><p class="muted" style="margin-top:8px">${f[1]}</p></details>`).join('')}</section>`;
+const settings=`<section class="scr" id="scr-settings"><p class="eyebrow">SETTINGS</p><h2 class="page">Settings</h2><p class="sub">Theme, currency and the signature mascot — persisted on this device.</p>
+<div class="card" style="max-width:560px">
+<p><button class="btn alt" onclick="toggleTheme()">Toggle dark / light</button></p>
+<p style="margin-top:12px"><button class="btn alt" onclick="toggleCur()">Toggle USD / BDT (demo rate 122)</button></p>
+<p style="margin-top:12px"><button class="btn alt" onclick="toggleMascot()">Hide / show signature mascot</button></p>
+<p class="muted" style="margin-top:12px">The mascot is a removable Blouver S signature mark: hide it here, or delete its one marked code block — the design works without it.</p>
+</div></section>`;
+function toggleMascot(){$('#mascot').classList.toggle('hide')}
+const order=['overview','dues','homes','residents','violations','workorders','amenities','meetings','documents','vendors','gate','analytics','labs','phone','booking','integrations','compliance','correspondence','shop','reviews','pricing','checkout','faq','settings'];
+const regKeys=['dues','homes','residents','violations','workorders','amenities','meetings','documents','vendors','gate','integrations','compliance'];
+const extra={overview,analytics,labs,phone,booking,correspondence,shop,reviews,pricing,checkout,faq,settings};
+$('#app').innerHTML=order.map(k=>regKeys.includes(k)?regScreen(k):extra[k]).join('');
+$('#railnav').innerHTML=screens.map(s=>`<button data-id="${s[0]}" onclick="go('${s[0]}')">${s[1]}<span>›</span></button>`).join('');
+$('#dock').innerHTML=[['overview','Home'],['dues','Dues'],['labs','Labs'],['phone','App'],['checkout','Buy']].map(s=>`<button data-id="${s[0]}" onclick="go('${s[0]}')">${s[1]}</button>`).join('');
+$('#klist').innerHTML=screens.map((s,i)=>`<button onclick="go('${s[0]}')">${String(i+1).padStart(2,'0')} · ${s[1]}</button>`).join('');
+regKeys.forEach(drawReg);drawShop();duesLab();reserveLab();lateLab();quorumLab();refreshMoney();go('overview');
+const scene=$('#scene'),hood=$('#hood');
+if(scene&&matchMedia('(prefers-reduced-motion: reduce)').matches===false){
+scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+hood.style.transform=`rotateY(${x*16}deg) rotateX(${-y*10}deg)`});
+scene.addEventListener('pointerleave',()=>hood.style.transform='');}
+</script>
+</body>
+</html>

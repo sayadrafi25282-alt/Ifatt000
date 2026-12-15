@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELTRA Transit — 3D Luggage Landing · UI/UX FORGE</title>
+<meta name="description" content="VELTRA Transit premium hard-shell luggage: animated 3D product landing with configurator, cabin-fit checker, packing lab and demo checkout. Original fictional brand, demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#070d2e;--bg2:#0b1440;--card:#101a52;--card2:#16206a;--ink:#f2f5ff;--mut:#aab6e8;--line:#2a3680;--cob:#3b5bff;--cob2:#2440ff;--lem:#d8ff3e;--case:#2440ff;--case2:#162a9e;--case3:#5f7dff;--shadow:0 30px 70px rgba(0,0,10,.5)}
+html[data-theme=light]{--bg:#eef2ff;--bg2:#e2e9ff;--card:#fff;--card2:#f4f7ff;--ink:#0a1030;--mut:#4a568a;--line:#c6d0f5;--shadow:0 24px 50px rgba(36,64,255,.16)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,'Hind Siliguri',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.mono{font-family:'IBM Plex Mono',monospace}.bn{font-family:'Hind Siliguri',sans-serif}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}.logo{font-family:Syne;font-weight:800;font-size:24px;letter-spacing:.06em}.logo b{color:var(--lem)}html[data-theme=light] .logo b{color:var(--cob2)}
+.nav nav{display:flex;gap:16px;margin-left:auto;font-size:14px;font-weight:700;color:var(--mut)}.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:12px 20px;font-weight:800;background:var(--lem);color:#0a1030;transition:.2s}.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.cob{background:var(--cob2);color:#fff}.btn.sm{padding:8px 14px;font-size:13px}
+.chip{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+section{padding:84px 0;position:relative}.kick{color:var(--lem);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px}html[data-theme=light] .kick{color:var(--cob2)}
+h1,h2{font-family:Syne;line-height:.98;margin:14px 0}h1{font-size:clamp(44px,7vw,88px)}h2{font-size:clamp(32px,4.6vw,56px)}
+.lead{color:var(--mut);font-size:18px;line-height:1.65;max-width:640px}
+.hero{padding:56px 0 70px;background:radial-gradient(700px 420px at 82% 18%,rgba(59,91,255,.55),transparent 65%),radial-gradient(500px 340px at 8% 90%,rgba(216,255,62,.14),transparent 60%)}
+.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}.stat{border:1px solid var(--line);border-radius:16px;padding:14px;background:color-mix(in srgb,var(--card) 70%,transparent)}.stat b{font-family:Syne;font-size:24px;display:block}.stat span{color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.stage{perspective:1200px;min-height:560px;display:grid;place-items:center;position:relative}
+.ring{position:absolute;width:460px;height:460px;border:1px dashed var(--line);border-radius:50%;animation:spin 40s linear infinite}.ring.r2{width:560px;height:560px;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.case3d{position:relative;width:300px;height:430px;transform-style:preserve-3d;transition:transform .25s ease-out;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-16px}}
+.face{position:absolute;border-radius:34px}
+.front{inset:0;background:linear-gradient(150deg,var(--case3),var(--case) 45%,var(--case2));transform:translateZ(52px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),inset -30px 0 50px rgba(0,0,0,.28);overflow:hidden}
+.front:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.14) 34px 38px,rgba(0,0,0,.16) 38px 42px)}
+.front:after{content:"VELTRA";position:absolute;left:0;right:0;top:44%;text-align:center;font-family:Syne;font-weight:800;letter-spacing:.42em;color:rgba(255,255,255,.92);font-size:19px}
+.zip{position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:repeating-linear-gradient(180deg,#0a1030 0 7px,#d8ff3e 7px 10px);z-index:2}
+.side{top:6px;bottom:6px;right:-52px;width:104px;background:linear-gradient(180deg,var(--case2),#0a1030);transform:rotateY(90deg);border-radius:20px}
+.top{left:8px;right:8px;top:-52px;height:104px;background:linear-gradient(90deg,var(--case3),var(--case2));transform:rotateX(90deg);border-radius:20px}
+.handle{position:absolute;left:50%;top:-118px;width:120px;height:118px;margin-left:-60px;border:9px solid #c9d4ff;border-bottom:0;border-radius:22px 22px 0 0;transform:translateZ(10px)}
+.handle:before{content:"";position:absolute;left:8px;right:8px;top:-16px;height:20px;border-radius:10px;background:#0a1030;border:2px solid #c9d4ff}
+.wheel{position:absolute;bottom:-34px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8edff,#5f7dff 45%,#0a1030 72%);border:5px solid #0a1030;transform:translateZ(52px)}
+.wheel.l{left:26px}.wheel.r{right:26px}
+.gchip{position:absolute;z-index:5;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:14px;padding:10px 14px;font-weight:800;box-shadow:var(--shadow);animation:floaty 4.4s ease-in-out infinite}
+.gchip small{display:block;color:var(--mut);font-weight:700}.gc1{left:0;top:70px}.gc2{right:0;top:150px;animation-delay:.7s}.gc3{left:14px;bottom:66px;animation-delay:1.2s}
+.marquee{border-block:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap;font-family:Syne;font-weight:700;letter-spacing:.14em}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.card h3{margin:8px 0;font-family:Syne}.card p{color:var(--mut);line-height:1.6}
+.num{font-family:'IBM Plex Mono';color:var(--lem);font-weight:600}html[data-theme=light] .num{color:var(--cob2)}
+label{font-size:13px;font-weight:800;color:var(--mut);display:block;margin:14px 0 6px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--cob)}
+.pills{display:flex;flex-wrap:wrap;gap:9px}.pill{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.pill.on{background:var(--lem);color:#0a1030;border-color:var(--lem)}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);cursor:pointer;padding:0}.sw.on{border-color:var(--lem);transform:scale(1.12)}
+.out{margin-top:16px;border:1px dashed var(--line);border-radius:16px;padding:16px;line-height:1.65;background:var(--bg2)}
+.out b.big{font-family:Syne;font-size:30px}.warn{color:#ff9d5c;font-weight:800}.ok{color:#7dff9a;font-weight:800}html[data-theme=light] .ok{color:#0a7a33}
+table{width:100%;border-collapse:collapse}th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+td.diff{background:rgba(216,255,62,.14);font-weight:800}
+.bar{height:14px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cob),var(--lem));transition:width .4s}
+.packItem{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--card);cursor:pointer;font-weight:700}.packItem.on{border-color:var(--lem);background:color-mix(in srgb,var(--card) 80%,var(--lem))}
+.prod .thumb{height:150px;border-radius:16px;display:grid;place-items:center;font-family:Syne;font-weight:800;letter-spacing:.2em;color:#fff;margin-bottom:14px}
+.faq button{width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:17px 19px;font-weight:800;cursor:pointer;margin-bottom:10px}
+.faq .ans{display:none;color:var(--mut);line-height:1.65;padding:2px 19px 18px}.faq .open .ans{display:block}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.in{opacity:1;transform:none}
+.stickyBuy{display:none}
+#dir{position:fixed;inset:0;z-index:120;background:rgba(4,8,32,.72);backdrop-filter:blur(8px);display:none;place-items:start center;padding:70px 18px}
+#dir.open{display:grid}.dirBox{background:var(--card);border:1px solid var(--line);border-radius:22px;max-width:620px;width:100%;padding:24px;max-height:78vh;overflow:auto}
+.dirBox a{display:flex;justify-content:space-between;padding:11px 12px;border-radius:12px;font-weight:700}.dirBox a:hover{background:var(--bg2)}
+footer{border-top:1px solid var(--line);padding:44px 0 110px;color:var(--mut)}
+@media(max-width:900px){.heroGrid,.grid2{grid-template-columns:1fr}.grid3,.grid4{grid-template-columns:1fr 1fr}.nav nav{display:none}.stage{min-height:500px}.stats{grid-template-columns:1fr 1fr}
+.stickyBuy{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow)}.stickyBuy b{font-family:Syne}}
+@media(max-width:560px){.grid3,.grid4{grid-template-columns:1fr}.case3d{width:240px;height:350px}.ring{width:340px;height:340px}.ring.r2{display:none}section{padding:58px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header><div class="wrap nav"><a class="logo" href="#hero">VELTRA<b>.</b></a><span class="chip">Transit Case</span>
+<nav><a href="#anatomy">Anatomy</a><a href="#config">Configure</a><a href="#cabin">Cabin fit</a><a href="#packing">Packing</a><a href="#collection">Collection</a><a href="#faq">FAQ</a></nav>
+<button class="btn sm" data-go="#config">Build yours</button></div></header>
+
+<section class="hero" id="hero"><div class="wrap heroGrid">
+<div><span class="chip">Premium hard-shell luggage · Original fictional brand</span>
+<h1>Built for the long way home.</h1>
+<p class="lead">VELTRA Transit is a cobalt hard-shell case with a recessed zip, silent spinner wheels and a shell that shrugs off the baggage belt. Configure it, check it against your cabin limit, and pack it litre by litre — before you ever lift it.</p>
+<p class="bn" style="color:var(--mut)">ঢাকা থেকে লন্ডন — এক কেসেই পুরো যাত্রা।</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-go="#config">Configure — from <span data-usd="295">$295</span></button><button class="btn ghost" data-go="#cabin">Check cabin fit</button></div>
+<div class="stats">
+<div class="stat"><b>38 L</b><span>Cabin capacity</span></div>
+<div class="stat"><b>3.1 kg</b><span>Cabin weight</span></div>
+<div class="stat"><b>55×40×23</b><span>cm, wheels in</span></div>
+<div class="stat"><b>From $295</b><span>4 sizes · 5 colours</span></div></div></div>
+<div class="stage" id="stage"><div class="ring"></div><div class="ring r2"></div>
+<div class="case3d" id="case3d"><div class="handle"></div><div class="face side"></div><div class="face top"></div><div class="face front"><div class="zip"></div></div><div class="wheel l"></div><div class="wheel r"></div></div>
+<div class="gchip gc1">38 L<small>Cabin capacity</small></div>
+<div class="gchip gc2">3.1 kg<small>Empty weight</small></div>
+<div class="gchip gc3">55×40×23 cm<small>Wheels included</small></div>
+</div></div></section>
+<div class="marquee"><div>RECYCLED POLYCARBONATE SHELL ✦ SILENT SPINNER WHEELS ✦ RECESSED ZIP ✦ 5-YEAR WARRANTY ✦ 100-NIGHT TRIAL ✦ RECYCLED POLYCARBONATE SHELL ✦ SILENT SPINNER WHEELS ✦ RECESSED ZIP ✦ 5-YEAR WARRANTY ✦ 100-NIGHT TRIAL ✦&nbsp;</div></div>
+
+<section id="story"><div class="wrap grid2 reveal"><div><p class="kick">01 · The story</p><h2>One case. Every gate, every belt, every monsoon.</h2></div>
+<div><p class="lead">Most cases are designed for the shop shelf. VELTRA Transit was designed backwards from the worst ten minutes of a trip: the sprint across a terminal, the drop off the belt, the rickshaw ride home in the rain.</p>
+<p class="lead">The shell flexes instead of cracking, the zip sits in a recessed channel so it cannot be pried or snagged, and the wheels are replaceable with one screw each — because a case you can repair is a case you keep.</p>
+<p class="bn" style="color:var(--mut)">ভাঙলে মেরামত, ফেলে দেওয়া নয়।</p></div></div></section>
+
+<section id="anatomy"><div class="wrap reveal"><p class="kick">02 · Anatomy</p><h2>Six parts, each earning its place.</h2>
+<div class="grid3" id="anatomyGrid"></div></div></section>
+
+<section id="durability"><div class="wrap grid2 reveal"><div><p class="kick">03 · Durability lab</p><h2>Try to break it. On paper first.</h2>
+<p class="lead">Slide the abuse up and down. The lab score is a demo model of the test rig: drops, rolling distance and handle cycles against the 5-year warranty envelope.</p></div>
+<div class="card">
+<label>Drop height — <span id="dropV">1.2</span> m</label><input type="range" id="drop" min="0" max="3" step="0.1" value="1.2">
+<label>Rolling distance — <span id="rollV">24</span> km</label><input type="range" id="roll" min="0" max="120" step="1" value="24">
+<label>Handle cycles — <span id="cycV">8,000</span></label><input type="range" id="cyc" min="0" max="30000" step="500" value="8000">
+<div class="out"><b class="big" id="labScore">94/100</b><div class="bar" style="margin:10px 0"><i id="labBar" style="width:94%"></i></div><span id="labNote">Inside the warranty envelope — shell, wheels and handle all covered.</span></div>
+</div></div></section>
+
+<section id="config"><div class="wrap reveal"><p class="kick">04 · Configurator</p><h2>Build your Transit.</h2>
+<div class="grid2"><div class="card">
+<label>Size</label><div class="pills" id="sizePills"></div>
+<label>Colour — <span id="colourName">Cobalt</span></label><div class="pills" id="colourPills"></div>
+<label>Extras</label><div class="pills" id="extraPills"></div>
+<label>Monogram tag initials (max 3, only with monogram extra)</label><input id="mono" maxlength="6" placeholder="e.g. S A R">
+</div><div class="card"><h3>Your case</h3><div class="out" id="configOut"></div>
+<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="addBag">Add to bag</button><button class="btn ghost" data-go="#packing">Pack it first</button></div>
+<p id="bagNote" style="color:var(--mut)"></p></div></div></div></section>
+
+<section id="cabin"><div class="wrap grid2 reveal"><div><p class="kick">05 · Cabin-fit checker</p><h2>Will it fit your airline's sizer?</h2>
+<p class="lead">Enter the cabin limit from your ticket — limits differ by airline, so we never guess for you. We compare your configured case, wheels included, plus what you pack inside.</p></div>
+<div class="card">
+<div class="grid3" style="gap:10px"><div><label>Limit length (cm)</label><input id="limL" type="number" value="55"></div>
+<div><label>Limit width (cm)</label><input id="limW" type="number" value="40"></div>
+<div><label>Limit depth (cm)</label><input id="limD" type="number" value="23"></div></div>
+<label>Weight limit (kg)</label><input id="limKg" type="number" value="7" step="0.5">
+<label>Contents weight — <span id="contentsV">3.4</span> kg</label><input type="range" id="contents" min="0" max="12" step="0.1" value="3.4">
+<div class="out" id="cabinOut"></div></div></div></section>
+
+<section id="packing"><div class="wrap reveal"><p class="kick">06 · Packing lab</p><h2>Pack it litre by litre.</h2>
+<p class="lead">Tap items in and out. The lab tracks your configured case's capacity and refuses to pretend an overpacked case closes.</p>
+<div class="grid2"><div class="grid2" style="gap:10px" id="packGrid"></div>
+<div class="card"><h3>Inside your case</h3><div class="out" id="packOut"></div>
+<button class="btn ghost sm" id="packReset" style="margin-top:14px">Reset to essentials</button></div></div></div></section>
+
+<section id="compare"><div class="wrap reveal"><p class="kick">07 · Compare sizes</p><h2>Four sizes, no filler.</h2>
+<div class="card" style="overflow:auto"><table id="compareTable"></table>
+<button class="btn ghost sm" id="diffBtn" style="margin-top:14px">Highlight differences</button></div></div></section>
+
+<section id="quiz"><div class="wrap grid2 reveal"><div><p class="kick">08 · Trip quiz</p><h2>Three answers. One right size.</h2></div>
+<div class="card">
+<label>How many nights?</label><div class="pills" id="qNights"></div>
+<label>How do you pack?</label><div class="pills" id="qStyle"></div>
+<label>Checked bag?</label><div class="pills" id="qChecked"></div>
+<div class="out" id="quizOut">Answer all three and we will load the recommendation into the configurator.</div>
+<button class="btn" id="quizApply" style="margin-top:14px">Load recommendation</button></div></div></section>
+
+<section id="collection"><div class="wrap reveal"><p class="kick">09 · Collection</p><h2>The rest of the family.</h2>
+<div class="grid3" style="margin-bottom:18px"><input id="shopQ" placeholder="Search the collection…">
+<select id="shopCat"><option value="">All types</option><option>Cases</option><option>Bags</option><option>Accessories</option></select>
+<select id="shopSort"><option value="pop">Sort: featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="name">Name A–Z</option></select></div>
+<div class="grid4" id="shopGrid"></div><p id="wishNote" style="color:var(--mut)"></p></div></section>
+
+<section id="warranty"><div class="wrap grid2 reveal"><div><p class="kick">10 · Warranty &amp; repair</p><h2>Broken wheel? One screw, not a new case.</h2>
+<p class="lead">Every Transit carries a 5-year warranty on shell, wheels, handle and zip. Estimate a repair honestly before you book it.</p></div>
+<div class="card"><label>Part</label><select id="repPart"><option value="45">Spinner wheel — $45</option><option value="60">Telescopic handle — $60</option><option value="55">Zip slider set — $55</option><option value="120">Shell panel — $120</option></select>
+<label>Case age — <span id="ageV">2</span> years</label><input type="range" id="repAge" min="0" max="12" step="1" value="2">
+<div class="out" id="repOut"></div></div></div></section>
+
+<section id="tryhome"><div class="wrap grid2 reveal"><div><p class="kick">11 · Try at home</p><h2>100 nights, then decide.</h2>
+<p class="lead">Book a home trial in Dhaka, Chattogram or Sylhet. Pack it, roll it, live with it — return it free within 100 nights if it is not right. Demo booking, no real order is taken.</p>
+<p class="bn" style="color:var(--mut)">বাসায় এনে দেখুন, পছন্দ না হলে ফেরত।</p></div>
+<form class="card" id="trialForm"><label>City</label><select id="trialCity"><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option></select>
+<label>Date</label><input id="trialDate" type="date" value="2026-12-20">
+<label>Your name</label><input id="trialName" placeholder="Full name">
+<label>Bangladesh mobile</label><input id="trialMobile" placeholder="01XXXXXXXXX">
+<button class="btn" type="submit" style="margin-top:16px">Book demo trial</button>
+<div class="out" id="trialOut">No booking yet.</div></form></div></section>
+
+<section id="register"><div class="wrap grid2 reveal"><div><p class="kick">12 · Authenticity register</p><h2>Every case, serialled.</h2>
+<p class="lead">The serial inside the lid ties your case to its warranty and repair history. Register a demo serial — duplicates are refused, exactly as the real register behaves.</p></div>
+<form class="card" id="regForm"><label>Serial (format VLT-0000)</label><input id="regSerial" placeholder="VLT-2049">
+<label>Owner name</label><input id="regOwner" placeholder="Owner name">
+<button class="btn" type="submit" style="margin-top:16px">Register demo serial</button>
+<div class="out" id="regOut">Registered demo serials: VLT-1042, VLT-1187, VLT-1210.</div></form></div></section>
+
+<section id="reviews"><div class="wrap reveal"><p class="kick">13 · Traveller notes</p><h2>Demo reviews, labelled as demo.</h2>
+<div class="grid3" id="reviewGrid"></div></div></section>
+
+<section id="faq"><div class="wrap reveal"><p class="kick">14 · FAQ</p><h2>Asked at every gate.</h2><div class="faq" id="faqBox"></div></div></section>
+
+<section id="checkout"><div class="wrap grid2 reveal"><div><p class="kick">15 · Get this kit</p><h2>VELTRA Transit landing kit</h2>
+<p class="lead">This page is a UI/UX FORGE design kit: the full animated 3D landing with configurator, cabin-fit checker, packing lab, quiz, collection, booking and register — ready to rebrand for your own luggage line. Agency licence includes full source code.</p></div>
+<div class="card"><h3>Demo checkout</h3>
+<p style="color:var(--mut)">Kit price <b data-usd="87">$87</b> · Launch Offer −20% applied in shop. Demo coupon <span class="mono">VELTRA10</span> for a further 10% in this preview. No real payment is taken here.</p>
+<label>Coupon</label><input id="coupon" placeholder="VELTRA10">
+<button class="btn cob" id="applyCoupon" style="margin-top:14px">Apply coupon</button>
+<div class="out" id="checkoutOut"></div></div></div></section>
+
+<section id="settings"><div class="wrap reveal"><p class="kick">16 · Settings</p><h2>Make it yours.</h2>
+<div class="card"><div class="pills">
+<button class="pill" id="themeBtn">Toggle dark / light</button>
+<button class="pill" id="curBtn">USD / BDT (demo rate 122)</button>
+<button class="pill" id="mascotBtn">Signature mascot on / off</button>
+<button class="pill" id="dirBtn">Chapter directory (Ctrl+K)</button></div>
+<p style="color:var(--mut);line-height:1.65">Theme, currency and mascot choices are saved on this device. The crystal signature at the corner is removable — hide it here or delete its marked code block without breaking the design.</p></div></div></section>
+
+<footer><div class="wrap"><b style="font-family:Syne">VELTRA.</b> — original fictional brand created for this UI/UX FORGE kit. All prices, reviews and bookings on this page are demo data; no real orders are taken. <span class="bn">ধন্যবাদ।</span></div></footer>
+<div class="stickyBuy"><div style="flex:1"><b id="stickyName">Transit Cabin</b><br><span data-usd="295" id="stickyPrice">$295</span></div><button class="btn" data-go="#config">Configure</button></div>
+<div id="dir"><div class="dirBox"><h3 style="font-family:Syne;margin-top:0">Chapters</h3><div id="dirList"></div><button class="btn ghost sm" id="dirClose" style="margin-top:12px">Close</button></div></div>
+
+<script>
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+const SIZES=[
+ {id:'cabin',name:'Cabin',litres:38,price:295,kg:3.1,dims:[55,40,23]},
+ {id:'plus',name:'Cabin Plus',litres:46,price:345,kg:3.4,dims:[56,45,25]},
+ {id:'check',name:'Check-in',litres:68,price:425,kg:4.2,dims:[66,44,27]},
+ {id:'trunk',name:'Trunk',litres:92,price:495,kg:4.9,dims:[76,48,30]}];
+const COLOURS=[
+ {name:'Cobalt',c:'#2440ff',c2:'#162a9e',c3:'#5f7dff'},
+ {name:'Graphite',c:'#23262b',c2:'#0c0e11',c3:'#565d68'},
+ {name:'Sandstone',c:'#d9c3a5',c2:'#a98a64',c3:'#f0e0c8'},
+ {name:'Forest',c:'#14532d',c2:'#082a17',c3:'#2e7d4f'},
+ {name:'Citron',c:'#c6e021',c2:'#7d9408',c3:'#e8ff70'}];
+const EXTRAS=[
+ {id:'cubes',name:'Packing cubes +$35',price:35},
+ {id:'panel',name:'Compression panel +$30',price:30},
+ {id:'mono',name:'Monogram tag +$20',price:20},
+ {id:'cover',name:'Rain cover +$25',price:25}];
+let cfg={size:0,colour:0,extras:new Set()};
+let cur='USD'; try{cur=localStorage.getItem('veltra-cur')||'USD'}catch(e){}
+function money(v){return cur==='BDT'?'৳'+Math.round(v*122).toLocaleString('en-IN'):'$'+v.toLocaleString('en-US')}
+function applyCur(){$$('[data-usd]').forEach(el=>{el.textContent=money(+el.dataset.usd)})}
+function size(){return SIZES[cfg.size]}
+/* anatomy */
+const ANAT=[['01','Recycled polycarbonate shell','Flexes on impact instead of cracking; matte texture hides belt scuffs.'],
+['02','Recessed zip channel','The zip sits below the shell line, so it cannot be pried, snagged or split by overpacking.'],
+['03','Silent spinner wheels','Four double wheels on sealed bearings — replaceable with one screw each.'],
+['04','Two-stage telescopic handle','Anodised aluminium, wobble-free at both heights, rated past 30,000 cycles in the lab model.'],
+['05','Compression interior','Cross straps and a zip divider keep 38 litres honest; nothing migrates mid-flight.'],
+['06','Serialled lid plate','Every case carries its serial inside the lid for warranty, repair and authenticity.']];
+$('anatomyGrid').innerHTML=ANAT.map(a=>`<div class="card"><span class="num">${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
+/* durability */
+function lab(){const d=+$('drop').value,r=+$('roll').value,c=+$('cyc').value;
+ $('dropV').textContent=d.toFixed(1);$('rollV').textContent=r;$('cycV').textContent=c.toLocaleString();
+ const s=Math.max(0,Math.min(100,Math.round(100-d*2-r*0.08-c/4000)));
+ $('labScore').textContent=s+'/100';$('labBar').style.width=s+'%';
+ $('labNote').innerHTML=s>=90?'Inside the warranty envelope — shell, wheels and handle all covered.':s>=80?'<span class="warn">Heavy use.</span> Still covered, but book a free wheel-and-handle check.':'<span class="warn">Beyond the lab envelope.</span> This is drop-it-off-a-roof territory — repair estimate below.';}
+['drop','roll','cyc'].forEach(id=>$(id).addEventListener('input',lab));lab();
+/* configurator */
+function renderPills(){
+ $('sizePills').innerHTML=SIZES.map((s,i)=>`<button type="button" class="pill ${i===cfg.size?'on':''}" data-size="${i}">${s.name} · ${s.litres} L · $${s.price}</button>`).join('');
+ $('colourPills').innerHTML=COLOURS.map((c,i)=>`<button type="button" class="sw ${i===cfg.colour?'on':''}" data-col="${i}" title="${c.name}" aria-label="${c.name}" style="background:${c.c}"></button>`).join('');
+ $('extraPills').innerHTML=EXTRAS.map(e=>`<button type="button" class="pill ${cfg.extras.has(e.id)?'on':''}" data-extra="${e.id}">${e.name}</button>`).join('');
+ $$('#sizePills .pill').forEach(b=>b.onclick=()=>{cfg.size=+b.dataset.size;renderAll()});
+ $$('#colourPills .sw').forEach(b=>b.onclick=()=>{cfg.colour=+b.dataset.col;renderAll()});
+ $$('#extraPills .pill').forEach(b=>b.onclick=()=>{const id=b.dataset.extra;cfg.extras.has(id)?cfg.extras.delete(id):cfg.extras.add(id);renderAll()});
+}
+function cfgTotal(){return size().price+EXTRAS.filter(e=>cfg.extras.has(e.id)).reduce((a,e)=>a+e.price,0)}
+function renderConfig(){const s=size(),c=COLOURS[cfg.colour];
+ document.documentElement.style.setProperty('--case',c.c);document.documentElement.style.setProperty('--case2',c.c2);document.documentElement.style.setProperty('--case3',c.c3);
+ $('colourName').textContent=c.name;
+ const mono=$('mono').value.trim().toUpperCase();
+ const monoNote=cfg.extras.has('mono')?(mono.length>3?'<br><span class="warn">Monogram refused: maximum 3 initials.</span>':mono?`<br>Monogram tag: <b>${mono}</b>`:'<br>Add up to 3 initials for the monogram tag.'):(mono?'<br><span class="warn">Initials need the monogram tag extra.</span>':'');
+ $('configOut').innerHTML=`<b class="big">${money(cfgTotal())}</b><br>Transit ${s.name} in ${c.name} — ${s.litres} L · ${s.kg} kg · ${s.dims.join('×')} cm${cfg.extras.size?'<br>Extras: '+EXTRAS.filter(e=>cfg.extras.has(e.id)).map(e=>e.name.split(' +')[0]).join(', '):''}${monoNote}<br><span style="color:var(--mut)">100-night trial · 5-year warranty · free returns</span>`;
+ $('stickyName').textContent='Transit '+s.name;$('stickyPrice').dataset.usd=cfgTotal();applyCur();}
+$('mono').addEventListener('input',renderConfig);
+$('addBag').onclick=()=>{const mono=$('mono').value.trim();
+ if(cfg.extras.has('mono')&&mono.length>3){$('bagNote').innerHTML='<span class="warn">Not added: monogram is limited to 3 initials.</span>';return}
+ $('bagNote').innerHTML=`<span class="ok">Added (demo):</span> Transit ${size().name} in ${COLOURS[cfg.colour].name} — ${money(cfgTotal())}. No real order is taken on this preview.`};
+/* cabin fit */
+function renderCabin(){const s=size(),lim=[+$('limL').value||0,+$('limW').value||0,+$('limD').value||0],limKg=+$('limKg').value||0,contents=+$('contents').value;
+ $('contentsV').textContent=contents.toFixed(1);
+ const totalKg=+(s.kg+contents).toFixed(1);
+ const over=s.dims.map((d,i)=>d-lim[i]);
+ const dimOk=over.every(o=>o<=0),kgOk=totalKg<=limKg;
+ $('cabinOut').innerHTML=`Transit ${s.name}: ${s.dims.join('×')} cm vs limit ${lim.join('×')} cm<br>Packed weight: ${s.kg} kg case + ${contents.toFixed(1)} kg contents = <b>${totalKg} kg</b> vs ${limKg} kg limit<br>`+
+ (dimOk&&kgOk?'<span class="ok">Fits the sizer and the scale.</span>':`<span class="warn">Does not fit:</span> ${over.map((o,i)=>o>0?['length','width','depth'][i]+' over by '+o+' cm':null).filter(Boolean).join(', ')}${!kgOk?(dimOk?'':' · ')+'overweight by '+(totalKg-limKg).toFixed(1)+' kg':''}. Try a smaller size or move contents to a personal item.`);}
+['limL','limW','limD','limKg','contents'].forEach(id=>$(id).addEventListener('input',renderCabin));
+/* packing */
+const PACK=[['5 shirts',4,1],['2 trousers',3,0],['Shoes',6,1],['Wash bag',2,1],['Laptop sleeve',3,1],['Jacket',5,0],['Saree / formal set',4,0],['Gym kit',3,0],['Books & gifts',4,0],['Chargers pouch',1,0],['Swim kit',2,0],['Kids extras',5,0]];
+let packed=new Set(PACK.map((p,i)=>p[2]?i:-1).filter(i=>i>=0));
+function renderPack(){const s=size();const used=[...packed].reduce((a,i)=>a+PACK[i][1],0);
+ $('packGrid').innerHTML=PACK.map((p,i)=>`<button type="button" class="packItem ${packed.has(i)?'on':''}" data-pack="${i}"><span>${p[0]}</span><span class="mono">${p[1]} L</span></button>`).join('');
+ $$('#packGrid .packItem').forEach(b=>b.onclick=()=>{const i=+b.dataset.pack;packed.has(i)?packed.delete(i):packed.add(i);renderPack()});
+ const pct=Math.min(100,Math.round(used/s.litres*100));
+ $('packOut').innerHTML=`<b class="big">${used} L</b> of ${s.litres} L in Transit ${s.name}<div class="bar" style="margin:10px 0"><i style="width:${pct}%"></i></div>`+
+ (used<=s.litres?`<span class="ok">Closes comfortably</span> — ${s.litres-used} L spare for souvenirs.`:`<span class="warn">Overpacked by ${used-s.litres} L.</span> The recessed zip will refuse; move up a size or drop an item.`);}
+$('packReset').onclick=()=>{packed=new Set(PACK.map((p,i)=>p[2]?i:-1).filter(i=>i>=0));renderPack()};
+/* compare */
+let diffOn=false;
+function renderCompare(){const rows=[['Capacity',SIZES.map(s=>s.litres+' L')],['Empty weight',SIZES.map(s=>s.kg+' kg')],['Dimensions (cm)',SIZES.map(s=>s.dims.join('×'))],['Price',SIZES.map(s=>'$'+s.price)],['Best for',['2–4 nights','4–6 nights','1–2 weeks','Family / long haul']]];
+ $('compareTable').innerHTML='<tr><th></th>'+SIZES.map(s=>`<th>Transit ${s.name}</th>`).join('')+'</tr>'+
+ rows.map(r=>'<tr><td><b>'+r[0]+'</b></td>'+r[1].map(v=>`<td class="${diffOn&&new Set(r[1]).size>1?'diff':''}">${v}</td>`).join('')+'</tr>').join('');}
+$('diffBtn').onclick=()=>{diffOn=!diffOn;$('diffBtn').textContent=diffOn?'Hide differences':'Highlight differences';renderCompare()};
+/* quiz */
+const quiz={nights:null,style:null,checked:null};
+function quizPills(id,key,opts){$(id).innerHTML=opts.map(o=>`<button type="button" class="pill ${quiz[key]===o[0]?'on':''}" data-v="${o[0]}">${o[1]}</button>`).join('');
+ $$('#'+id+' .pill').forEach(b=>b.onclick=()=>{quiz[key]=b.dataset.v;renderQuiz()});}
+function quizPick(){if(!quiz.nights||!quiz.style||!quiz.checked)return null;
+ let score=+quiz.nights+(quiz.style==='heavy'?1:quiz.style==='light'?-1:0)+(quiz.checked==='yes'?1:0);
+ return Math.max(0,Math.min(3,score));}
+function renderQuiz(){quizPills('qNights','nights',[['0','1–3 nights'],['1','4–6 nights'],['2','1–2 weeks'],['3','3+ weeks']]);
+ quizPills('qStyle','style',[['light','Light packer'],['normal','Normal'],['heavy','Everything, just in case']]);
+ quizPills('qChecked','checked',[['no','Cabin only'],['yes','Checking a bag']]);
+ const p=quizPick();if(p!==null){const s=SIZES[p];$('quizOut').innerHTML=`Recommendation: <b>Transit ${s.name}</b> — ${s.litres} L · ${s.kg} kg · $${s.price}. Load it into the configurator to choose colour and extras.`}}
+$('quizApply').onclick=()=>{const p=quizPick();if(p===null){$('quizOut').innerHTML='<span class="warn">Answer all three questions first.</span>';return}
+ cfg.size=p;renderAll();document.querySelector('#config').scrollIntoView({behavior:'smooth'})};
+/* collection */
+const SHOP=[['Transit Cabin','Cases',295,'#2440ff'],['Transit Check-in','Cases',425,'#14532d'],['Transit Trunk','Cases',495,'#23262b'],['Voyager Duffel 40','Bags',165,'#7d3cff'],['Metro Backpack','Bags',145,'#0e7490'],['Sling Pouch','Bags',65,'#c2410c'],['Packing Cubes (3)','Accessories',35,'#a16207'],['Rain Cover','Accessories',25,'#334155']];
+let wish=new Set();
+function renderShop(){const q=$('shopQ').value.toLowerCase(),cat=$('shopCat').value,sort=$('shopSort').value;
+ let items=SHOP.filter(p=>(!cat||p[1]===cat)&&p[0].toLowerCase().includes(q));
+ if(sort==='lo')items.sort((a,b)=>a[2]-b[2]);if(sort==='hi')items.sort((a,b)=>b[2]-a[2]);if(sort==='name')items.sort((a,b)=>a[0].localeCompare(b[0]));
+ $('shopGrid').innerHTML=items.length?items.map(p=>`<div class="card prod"><div class="thumb" style="background:linear-gradient(150deg,${p[3]},#0a1030)">VELTRA</div><span class="chip">${p[1]}</span><h3>${p[0]}</h3><p><b data-usd="${p[2]}">$${p[2]}</b></p><button class="btn ghost sm" data-wish="${p[0]}">${wish.has(p[0])?'♥ Wishlisted':'♡ Wishlist'}</button></div>`).join(''):'<p style="color:var(--mut)">Nothing matches — clear the search.</p>';
+ $$('#shopGrid [data-wish]').forEach(b=>b.onclick=()=>{const n=b.dataset.wish;wish.has(n)?wish.delete(n):wish.add(n);renderShop();
+  $('wishNote').textContent=wish.size?'Wishlist (demo): '+[...wish].join(', '):'';});
+ applyCur();}
+['shopQ','shopCat','shopSort'].forEach(id=>$(id).addEventListener('input',renderShop));
+/* warranty */
+function renderRep(){const part=+$('repPart').value,age=+$('repAge').value;$('ageV').textContent=age;
+ $('repOut').innerHTML=age<=5?`<span class="ok">Covered.</span> At ${age} year${age===1?'':'s'} the part is free under the 5-year warranty; you pay only $25 labour. Total <b>${money(25)}</b>.`:`Outside warranty at ${age} years: part ${money(part)} + $25 labour = <b>${money(part+25)}</b>. Still cheaper than a new case.`;}
+['repPart','repAge'].forEach(id=>$(id).addEventListener('input',renderRep));
+/* trial */
+const trials=new Set();
+$('trialForm').addEventListener('submit',e=>{e.preventDefault();
+ const city=$('trialCity').value,date=$('trialDate').value,name=$('trialName').value.trim(),mob=$('trialMobile').value.trim();
+ if(!name||!date){$('trialOut').innerHTML='<span class="warn">Add your name and a date.</span>';return}
+ if(!/^01[3-9]\d{8}$/.test(mob)){$('trialOut').innerHTML='<span class="warn">Enter a valid Bangladesh mobile (01XXXXXXXXX).</span>';return}
+ const key=mob+'|'+date;
+ if(trials.has(key)){$('trialOut').innerHTML='<span class="warn">Duplicate refused:</span> this mobile already has a trial on '+date+'.';return}
+ trials.add(key);
+ $('trialOut').innerHTML=`<span class="ok">Demo trial booked:</span> ${name}, ${city}, ${date}. 100-night trial starts on delivery; free return if it is not right.`;});
+/* register */
+const serials=new Set(['VLT-1042','VLT-1187','VLT-1210']);
+$('regForm').addEventListener('submit',e=>{e.preventDefault();
+ const s=$('regSerial').value.trim().toUpperCase(),o=$('regOwner').value.trim();
+ if(!/^VLT-\d{4}$/.test(s)){$('regOut').innerHTML='<span class="warn">Serial must look like VLT-2049.</span>';return}
+ if(!o){$('regOut').innerHTML='<span class="warn">Add the owner name.</span>';return}
+ if(serials.has(s)){$('regOut').innerHTML='<span class="warn">Duplicate refused:</span> '+s+' is already registered.';return}
+ serials.add(s);
+ $('regOut').innerHTML=`<span class="ok">Registered (demo):</span> ${s} to ${o}. Warranty and repair history now follow this case.<br>Registered demo serials: ${[...serials].join(', ')}.`;});
+/* reviews + faq */
+const REV=[['Demo review — frequent flyer, Dhaka','Rolled it through three airports in a week. The wheels are genuinely silent on terminal tile.'],
+['Demo review — student, Chattogram','Cabin size swallowed a semester of clothes with the compression panel. Zip never strained.'],
+['Demo review — photographer, Sylhet','Shell took a belt drop that would have cracked my old case. One scuff, no crack.']];
+$('reviewGrid').innerHTML=REV.map(r=>`<div class="card"><span class="chip">Demo</span><h3>★★★★★</h3><p>“${r[1]}”</p><p><b>${r[0]}</b></p></div>`).join('');
+const FAQ=[['Is the Cabin really cabin-legal everywhere?','No case is legal everywhere — limits differ by airline. That is why the cabin-fit checker asks for your ticket limit instead of promising. Transit Cabin is 55×40×23 cm including wheels.'],
+['What does the 100-night trial cover?','Pack it and travel with it for up to 100 nights. If it is not right, return it free for a full refund. Demo page — no real orders here.'],
+['What if a wheel breaks in year six?','Out of warranty, a wheel is $45 plus $25 labour, and it swaps with one screw. The repair estimator above shows every part price.'],
+['Is VELTRA a real brand?','VELTRA is an original fictional brand created for this UI/UX FORGE design kit, ready to rebrand. All data on this page is demo data.']];
+$('faqBox').innerHTML=FAQ.map(f=>`<div><button type="button">${f[0]}</button><div class="ans">${f[1]}</div></div>`).join('');
+$$('#faqBox button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+/* checkout */
+function renderCheckout(applied){const base=87,launch=base*0.8,total=applied?launch*0.9:launch;
+ $('checkoutOut').innerHTML=`Kit ${money(base)} → Launch Offer −20% = ${money(Math.round(launch*100)/100)}${applied?' → VELTRA10 −10% = <b>'+money(Math.round(total*100)/100)+'</b>':''}<br><span style="color:var(--mut)">Demo checkout only — buy the kit in the UI/UX FORGE shop.</span>`;}
+$('applyCoupon').onclick=()=>{const c=$('coupon').value.trim().toUpperCase();
+ if(c==='VELTRA10')renderCheckout(true);
+ else $('checkoutOut').innerHTML='<span class="warn">Coupon not recognised.</span> Try the demo coupon VELTRA10.';};
+renderCheckout(false);
+/* settings, theme, currency, mascot */
+try{const t=localStorage.getItem('veltra-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+$('themeBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('veltra-theme',n)}catch(e){}};
+$('curBtn').onclick=()=>{cur=cur==='USD'?'BDT':'USD';try{localStorage.setItem('veltra-cur',cur)}catch(e){}applyCur();renderConfig();renderRep();renderCheckout($('coupon').value.trim().toUpperCase()==='VELTRA10')};
+$('mascotBtn').onclick=()=>{const m=document.querySelector('.forge-sig');const off=m&&m.style.display!=='none';
+ try{localStorage.setItem('veltra-mascot',off?'off':'on');localStorage.setItem('forge-signature-mascot',off?'off':'on')}catch(e){}
+ if(m)m.style.display=off?'none':'';const t=$('mascotToggle');if(t)t.checked=!off;};
+/* directory */
+const CH=[['hero','Hero — 3D case'],['story','The story'],['anatomy','Anatomy'],['durability','Durability lab'],['config','Configurator'],['cabin','Cabin-fit checker'],['packing','Packing lab'],['compare','Compare sizes'],['quiz','Trip quiz'],['collection','Collection'],['warranty','Warranty & repair'],['tryhome','Try at home'],['register','Authenticity register'],['reviews','Traveller notes (demo)'],['faq','FAQ'],['checkout','Demo checkout'],['settings','Settings']];
+$('dirList').innerHTML=CH.map((c,i)=>`<a href="#${c[0]}"><span>${c[1]}</span><span class="mono">${String(i+1).padStart(2,'0')}</span></a>`).join('');
+function dir(open){$('dir').classList.toggle('open',open)}
+$('dirBtn').onclick=()=>dir(true);$('dirClose').onclick=()=>dir(false);
+$('dir').addEventListener('click',e=>{if(e.target.id==='dir'||e.target.closest('a'))dir(false)});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();dir(!$('dir').classList.contains('open'))}if(e.key==='Escape')dir(false)});
+$$('[data-go]').forEach(b=>b.onclick=()=>document.querySelector(b.dataset.go).scrollIntoView({behavior:'smooth'}));
+/* 3D tilt + reveal */
+const stage=$('stage'),case3d=$('case3d');
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ case3d.style.transform=`rotateY(${x*36}deg) rotateX(${-y*20}deg)`;});
+stage.addEventListener('pointerleave',()=>case3d.style.transform='rotateY(-14deg) rotateX(4deg)');
+case3d.style.transform='rotateY(-14deg) rotateX(4deg)';
+const io=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08}):null;
+$$('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+function renderAll(){renderPills();renderConfig();renderCabin();renderPack();renderCompare()}
+renderAll();renderQuiz();renderShop();renderRep();applyCur();
+</script>
+<!-- FORGE SIGNATURE MASCOT: signature mascot (removable: delete this block + #mascot) -->
+<style>
+.forge-sig{position:fixed;right:16px;bottom:96px;z-index:95;width:76px;text-align:center;background:transparent;pointer-events:none;font-family:inherit}
+.forge-sig-btn{position:relative;width:70px;height:78px;margin:0 auto;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 10px 16px rgba(56,189,248,.45));will-change:transform;transform-origin:50% 85%}
+.forge-sig-btn svg{display:block;width:100%;height:100%;overflow:visible;animation:forgeSigFloat 3.6s cubic-bezier(.34,1.4,.4,1) infinite}
+.forge-sig-shadow{width:46px;height:9px;margin:-4px auto 3px;border-radius:50%;background:radial-gradient(ellipse,rgba(2,60,100,.5),rgba(56,189,248,.18) 55%,transparent 72%);filter:blur(3px);animation:forgeSigShadow 3.6s ease-in-out infinite}
+.forge-sig-chip{display:inline-block;pointer-events:auto;padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:.12em;color:#e0f2fe;background:rgba(8,47,73,.55);border:1px solid rgba(125,211,252,.55);backdrop-filter:blur(8px);white-space:nowrap}
+.forge-sig-x{position:absolute;top:-4px;right:-2px;width:18px;height:18px;border-radius:50%;border:1px solid rgba(125,211,252,.7);background:rgba(8,47,73,.75);color:#e0f2fe;font-size:11px;line-height:1;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s;z-index:3}
+.forge-sig:hover .forge-sig-x,.forge-sig:focus-within .forge-sig-x{opacity:1}
+.forge-sig-tip{position:absolute;right:82px;bottom:96px;width:180px;padding:10px 12px;border-radius:14px 14px 4px 14px;background:rgba(8,47,73,.92);color:#f0f9ff;border:1px solid rgba(125,211,252,.6);font-size:12.5px;line-height:1.45;text-align:left;box-shadow:0 16px 34px rgba(2,32,54,.35);opacity:0;transform:translateY(8px) scale(.94);pointer-events:none;transition:.3s cubic-bezier(.2,.9,.3,1.4)}
+.forge-sig-tip.show{opacity:1;transform:none}
+.forge-sig .forge-sig-eyes{transition:transform .18s ease-out}
+.forge-sig .forge-sig-arm{transform-box:fill-box;transition:transform .3s ease}
+.forge-sig.bounce .forge-sig-btn svg{animation:forgeSigBounce .85s cubic-bezier(.34,1.8,.4,1)}
+@keyframes forgeSigFloat{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-8px) rotateY(10deg)}}
+@keyframes forgeSigShadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.72);opacity:.45}}
+@keyframes forgeSigBounce{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-24px) scale(.93,1.1) rotate(-6deg)}60%{transform:translateY(2px) scale(1.08,.9)}80%{transform:translateY(-10px) scale(.97,1.04)}100%{transform:translateY(0) scale(1,1)}}
+@media(max-width:820px){.forge-sig{width:58px;right:10px;bottom:calc(168px + env(safe-area-inset-bottom,0px))}.forge-sig-btn{width:52px;height:58px}.forge-sig-chip{font-size:7.5px;padding:2px 5px}.forge-sig-tip{right:62px;bottom:44px;width:158px}.forge-sig-x{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.forge-sig-btn svg,.forge-sig-shadow{animation:none!important}}
+</style>
+<div class="forge-sig" id="mascot">
+<div class="forge-sig-tip" id="forgeSigTip" role="status"></div>
+<button type="button" class="forge-sig-btn" id="forgeSigBtn" aria-label="UI/UX FORGE signature crystal mascot — click for a tip, right-click to hide" title="UI/UX FORGE signature · click for a tip · right-click to hide">
+<svg viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="forgeSigG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f7ff" stop-opacity=".95"/><stop offset=".45" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset="1" stop-color="#818cf8" stop-opacity=".75"/></linearGradient></defs>
+<path class="forge-sig-arm forge-sig-arm-l" d="M36 96 q-16 2 -20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path class="forge-sig-arm forge-sig-arm-r" d="M84 96 q16 2 20 16" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M48 116 v13 M72 116 v13" stroke="#7dd3fc" stroke-width="8" stroke-linecap="round"/>
+<polygon points="60,4 98,38 88,104 60,132 32,104 22,38" fill="url(#forgeSigG)" stroke="rgba(224,242,254,.95)" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="60,4 98,38 60,58 22,38" fill="rgba(255,255,255,.45)"/>
+<polygon points="60,58 88,104 60,132" fill="rgba(56,189,248,.32)"/>
+<polygon points="60,58 32,104 60,132" fill="rgba(255,255,255,.28)"/>
+<path d="M34 30 L52 14" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<g class="forge-sig-eyes"><circle cx="47" cy="72" r="5" fill="#082f49"/><circle cx="73" cy="72" r="5" fill="#082f49"/><circle cx="48.5" cy="70.5" r="1.6" fill="#fff"/><circle cx="74.5" cy="70.5" r="1.6" fill="#fff"/></g>
+<path d="M50 88 Q60 96 70 88" stroke="#082f49" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="38" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/><ellipse cx="82" cy="84" rx="7" ry="4" fill="rgba(244,114,182,.55)"/>
+</svg>
+</button>
+<button type="button" class="forge-sig-x" id="forgeSigX" aria-label="Hide signature mascot" title="Hide (re-enable in Settings)">×</button>
+<div class="forge-sig-shadow"></div>
+<span class="forge-sig-chip">UI/UX FORGE</span>
+</div>
+<script>
+(function(){var wrap=document.getElementById("mascot"),btn=document.getElementById("forgeSigBtn"),tip=document.getElementById("forgeSigTip"),x=document.getElementById("forgeSigX");
+if(!wrap||!btn)return;
+var reduced;try{reduced=matchMedia("(prefers-reduced-motion: reduce)")}catch(e){reduced={matches:false}}
+function enabled(){try{return localStorage.getItem("calder-mascot")!=="off"&&localStorage.getItem("forge-signature-mascot")!=="off"}catch(e){return true}}
+function apply(){wrap.style.display=enabled()?"":"none";var t=document.getElementById("mascotToggle");if(t)t.checked=enabled()}
+function setOn(on){try{localStorage.setItem("calder-mascot",on?"on":"off");localStorage.setItem("forge-signature-mascot",on?"on":"off")}catch(e){}apply()}
+apply();
+var tips=["Tip: open the 13-week forecast and drag the inflow slider","Tip: press Ctrl+K for the 24-screen directory","Tip: maker and checker must differ — try approving your own payment","Tip: fictional brand — every estate and figure is demo data","Tip: hide me anytime in Settings"],ti=0;
+btn.addEventListener("click",function(){tip.textContent=tips[ti++%tips.length];tip.classList.add("show");wrap.classList.remove("bounce");void wrap.offsetWidth;wrap.classList.add("bounce");clearTimeout(tip._h);tip._h=setTimeout(function(){tip.classList.remove("show")},3400)});
+x.addEventListener("click",function(e){e.stopPropagation();setOn(false)});
+wrap.addEventListener("contextmenu",function(e){e.preventDefault();setOn(false)});
+var pressT=null;btn.addEventListener("pointerdown",function(){pressT=setTimeout(function(){setOn(false)},700)});
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){btn.addEventListener(ev,function(){clearTimeout(pressT)})});
+var vel=0,lean=0,lastX=null,eyes=wrap.querySelector(".forge-sig-eyes"),armL=wrap.querySelector(".forge-sig-arm-l"),armR=wrap.querySelector(".forge-sig-arm-r");
+addEventListener("scroll",function(e){var t=e.target;var y=(t===document||t===window)?scrollY:(t.scrollTop||0);if(wrap._ly!=null)vel=Math.max(-30,Math.min(30,y-wrap._ly));wrap._ly=y},{passive:true,capture:true});
+addEventListener("pointermove",function(e){if(lastX!=null)lean=Math.max(-26,Math.min(26,(e.clientX-lastX)*1.6));lastX=e.clientX;
+if(eyes)eyes.style.transform="translate("+((e.clientX/innerWidth-.5)*7).toFixed(1)+"px,"+((e.clientY/innerHeight-.5)*5).toFixed(1)+"px)"},{passive:true});
+if(!reduced.matches&&window.requestAnimationFrame){(function loop(){vel*=.9;lean*=.92;var down=Math.max(-24,Math.min(14,vel*1.2));
+btn.style.transform="perspective(600px) translateY("+down.toFixed(1)+"px) rotateY("+(lean*1.1).toFixed(1)+"deg) rotateZ("+(lean*.35).toFixed(1)+"deg)";
+if(armR)armR.style.transform=lean>6?"rotate(-38deg)":"";if(armL)armL.style.transform=lean<-6?"rotate(38deg)":"";
+requestAnimationFrame(loop)})()}
+})();
+</script>
+<!-- /FORGE SIGNATURE MASCOT -->
+</body></html>

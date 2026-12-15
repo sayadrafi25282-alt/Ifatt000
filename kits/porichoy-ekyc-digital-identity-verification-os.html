@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PORICHOY — eKYC &amp; Digital Identity Verification OS | UI/UX FORGE</title>
+<meta name="description" content="24-screen eKYC and digital identity verification OS: NID capture, face match, liveness, fingerprint, screening, risk grading, manual review console, identity labs and customer phone app. Original fictional brand, demo data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fb;--paper:#ffffff;--ink:#0d1b3e;--muted:#5b6b8c;--royal:#1d4ed8;--royal2:#173a9e;--sky:#dbeafe;--tang:#f97316;--tangbg:#ffedd5;--mint:#0e7c5b;--mintbg:#dcf2e7;--rose:#c2263f;--rosebg:#fbe3e8;--amber:#9a6206;--amberbg:#fdf0d3;--line:#d3def2;--chip:#e3ecfd;--shadow:0 24px 50px rgba(13,27,62,.16)}
+[data-theme="dark"]{--bg:#070f26;--paper:#0e1a3d;--ink:#e8eefc;--muted:#9db0d8;--royal:#7aa5ff;--royal2:#1d3a8a;--sky:#16295c;--tang:#ffb37a;--tangbg:#3a2410;--mint:#5fd3a5;--mintbg:#0f3226;--rose:#ff93a8;--rosebg:#3d1622;--amber:#f2c14e;--amberbg:#38300f;--line:#24366b;--chip:#182a5c;--shadow:0 24px 50px rgba(0,0,0,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Public Sans','Hind Siliguri',sans-serif;line-height:1.55}
+.bn{font-family:'Hind Siliguri',sans-serif}.mono{font-family:'Martian Mono',monospace}.disp{font-family:'Bricolage Grotesque','Hind Siliguri',sans-serif}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.shell{display:grid;grid-template-columns:84px 1fr;min-height:100vh}
+/* narrow icon rail — signature layout */
+.rail{background:var(--royal2);color:#dbeafe;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:14px 8px;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:none}
+.rail .mark{text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;color:#fff;line-height:1}
+.rail .mark small{display:block;font-size:8px;letter-spacing:.24em;color:#93b4f5;margin-top:3px;font-family:'Public Sans',sans-serif}
+.rail button{background:transparent;border:0;color:#c7d9fb;border-radius:12px;padding:9px 2px;font-size:10px;font-weight:700;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;gap:3px}
+.rail button i{font-style:normal;font-size:16px;line-height:1}
+.rail button:hover{background:rgba(255,255,255,.12);color:#fff}
+.rail button.on{background:#fff;color:var(--royal2)}
+main{padding:0 26px 90px;max-width:1280px;width:100%;margin:0 auto}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 0 14px;border-bottom:2px solid var(--ink)}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;letter-spacing:.06em;color:var(--royal)}
+.brand .bn{color:var(--tang);font-size:24px}
+.brand small{display:block;font-family:'Public Sans',sans-serif;font-size:10px;letter-spacing:.3em;color:var(--muted);font-weight:700}
+.topbar .sp{flex:1}
+.tbtn{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:700;font-size:13px}
+.tbtn.buy{background:var(--tang);border-color:var(--tang);color:#fff}
+.tbtn.royal{background:var(--royal);border-color:var(--royal);color:#fff}
+.sec{display:none;padding-top:26px}.sec.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.32em;font-size:11px;font-weight:800;color:var(--tang);text-transform:uppercase}
+h1{font-family:'Bricolage Grotesque','Hind Siliguri',sans-serif;font-size:clamp(38px,5.6vw,66px);line-height:1.02;font-weight:800;letter-spacing:-.01em;margin:10px 0 12px}
+h1 em{font-style:normal;color:var(--royal);position:relative}
+h2{font-family:'Bricolage Grotesque','Hind Siliguri',sans-serif;font-size:clamp(26px,3.4vw,38px);font-weight:800;margin:6px 0 8px}
+.lede{color:var(--muted);max-width:62ch;font-size:17px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 8px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.kpi b{font-family:'Bricolage Grotesque',sans-serif;font-size:27px;display:block;color:var(--royal)}
+.kpi span{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;margin-bottom:8px}
+.bar{height:12px;background:var(--chip);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--royal),var(--tang));border-radius:99px;transition:width .8s ease}
+.rowline{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.rowline:last-child{border-bottom:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.pill.ok{background:var(--mintbg);color:var(--mint)}.pill.warn{background:var(--amberbg);color:var(--amber)}.pill.bad{background:var(--rosebg);color:var(--rose)}.pill.info{background:var(--sky);color:var(--royal)}.pill.tang{background:var(--tangbg);color:var(--tang)}
+/* 3D identity card scene */
+.scene{perspective:1100px;padding:26px 6px}
+.idcard{position:relative;background:linear-gradient(135deg,#ffffff 0%,#dbeafe 55%,#bfdbfe 100%);color:#0d1b3e;border-radius:22px;padding:24px;min-height:300px;box-shadow:0 34px 60px rgba(13,27,62,.35);transform-style:preserve-3d;transition:transform .25s ease;overflow:hidden}
+[data-theme="dark"] .idcard{background:linear-gradient(135deg,#e8eefc,#b9cff7 60%,#8fb0ee)}
+.idcard::before{content:"";position:absolute;inset:-40%;background:repeating-radial-gradient(circle at 78% 30%,transparent 0 14px,rgba(29,78,216,.14) 14px 15px);pointer-events:none}
+.idcard::after{content:"";position:absolute;top:0;bottom:0;width:46%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,55%{left:-60%}85%,100%{left:120%}}
+.idcard .scan{position:absolute;left:0;right:0;height:3px;background:var(--tang);box-shadow:0 0 18px var(--tang);animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:12%}50%{top:86%}}
+.id-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
+.id-top b{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:.14em;font-size:15px}
+.id-top span{font-size:10px;letter-spacing:.26em;font-weight:800;color:#1d4ed8}
+.id-mid{display:flex;gap:18px;margin-top:22px;position:relative;z-index:2}
+.photo{width:104px;height:128px;border-radius:14px;background:linear-gradient(160deg,#1d4ed8,#0d1b3e);position:relative;overflow:hidden;flex:none}
+.photo::before{content:"";position:absolute;left:50%;top:26px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fcd9b8}
+.photo::after{content:"";position:absolute;left:50%;bottom:-26px;width:84px;height:64px;margin-left:-42px;border-radius:50% 50% 0 0;background:#f97316}
+.photo .corners{position:absolute;inset:8px;border:2px solid rgba(255,255,255,.85);border-radius:10px;clip-path:polygon(0 0,26% 0,26% 8%,8% 8%,8% 26%,0 26%,0 74%,8% 74%,8% 92%,26% 92%,26% 100%,0 100%,0 0,74% 0,100% 0,100% 26%,92% 26%,92% 8%,74% 8%,74% 0,100% 0,100% 100%,74% 100%,74% 92%,92% 92%,92% 74%,100% 74%)}
+.id-fields{font-size:13px}.id-fields b{font-family:'Bricolage Grotesque',sans-serif;font-size:21px;display:block}
+.id-fields .mono{font-size:12px;color:#33477a}
+.chipmark{width:44px;height:32px;border-radius:7px;background:linear-gradient(135deg,#fbbf24,#f59e0b);margin:10px 0;position:relative}
+.chipmark::after{content:"";position:absolute;inset:6px 8px;border:1.5px solid rgba(120,72,0,.55);border-radius:4px}
+.id-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;position:relative;z-index:2;font-size:12px;font-weight:800}
+.holo{width:46px;height:46px;border-radius:50%;background:conic-gradient(from 20deg,#f97316,#facc15,#22c55e,#38bdf8,#818cf8,#f97316);opacity:.85;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fchip{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:12px;font-weight:800;box-shadow:var(--shadow);z-index:3;animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.fchip.c1{top:2px;right:14px;color:var(--mint)}.fchip.c2{bottom:16px;left:-4px;color:var(--royal);animation-delay:.7s}.fchip.c3{bottom:-8px;right:30px;color:var(--tang);animation-delay:1.3s}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.btn{background:var(--royal);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:800}
+.btn.tang{background:var(--tang)}.btn.ghost{background:transparent;color:var(--royal);border:1.5px solid var(--royal)}
+.btn.mint{background:var(--mint)}.btn.rose{background:var(--rose)}.btn.small{padding:7px 13px;font-size:13px;border-radius:9px}
+.msg{margin-top:12px;font-weight:700;font-size:14px;min-height:20px}
+.msg.ok{color:var(--mint)}.msg.bad{color:var(--rose)}
+label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin:12px 0 5px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.seg button{border:1.5px solid var(--royal);background:transparent;color:var(--royal);border-radius:99px;padding:9px 18px;font-weight:800}
+.seg button.on{background:var(--royal);color:#fff}
+.steps{list-style:none;counter-reset:st}
+.steps li{counter-increment:st;display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.steps li::before{content:counter(st);flex:none;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--royal);font-weight:800;display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif}
+.steps li.done::before{background:var(--mint);color:#fff;content:"✓"}
+.check{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.check:last-child{border-bottom:0}
+.reggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.reggrid button{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);box-shadow:var(--shadow)}
+.reggrid button b{font-family:'Bricolage Grotesque',sans-serif;display:block;font-size:16px}
+.reggrid button span{font-size:12px;color:var(--muted)}
+.reggrid button.on{border-color:var(--tang);outline:2px solid var(--tang)}
+.phone{width:min(340px,100%);margin:0 auto;background:var(--ink);border-radius:42px;padding:12px;box-shadow:var(--shadow)}
+.phone .scr{background:var(--bg);border-radius:32px;padding:22px 18px;min-height:560px;display:flex;flex-direction:column}
+.app-tabs{display:flex;gap:6px;margin-top:auto;padding-top:16px}
+.app-tabs button{flex:1;border:0;background:var(--chip);color:var(--ink);border-radius:12px;padding:10px 2px;font-size:12px;font-weight:800}
+.app-tabs button.on{background:var(--royal);color:#fff}
+.progress{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--royal),var(--mint));transition:width .5s ease}
+.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.price{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;color:var(--royal)}
+.stars{color:var(--tang);letter-spacing:2px}
+.palette{position:fixed;inset:0;background:rgba(7,15,38,.62);display:none;place-items:start center;padding-top:10vh;z-index:90}
+.palette.open{display:grid}
+.palette .box{background:var(--paper);border-radius:18px;width:min(560px,92vw);padding:18px;box-shadow:var(--shadow);max-height:72vh;overflow:auto}
+.palette .box button{display:flex;justify-content:space-between;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 6px;color:var(--ink);font-weight:700}
+.dock{display:none}
+.note{font-size:13px;color:var(--muted)}
+footer{margin-top:44px;border-top:2px solid var(--ink);padding-top:16px;font-size:13px;color:var(--muted)}
+/* signature mascot — removable: hide in Settings or delete this marked block */
+.mascot{position:fixed;right:16px;bottom:16px;z-index:60;width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#a5f3fc,#818cf8 60%,#f0abfc);display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
+.mascot[hidden]{display:none}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.grid3,.shopgrid{grid-template-columns:1fr}.reggrid{grid-template-columns:1fr 1fr}.shell{grid-template-columns:1fr}.rail{display:none}main{padding:0 16px 110px}
+.dock{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:70;background:var(--royal2);border-radius:18px;padding:8px;gap:4px;box-shadow:var(--shadow)}
+.dock button{flex:1;background:transparent;border:0;color:#dbeafe;font-size:11px;font-weight:800;padding:8px 2px;border-radius:12px}
+.dock button.buy{background:var(--tang);color:#fff}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="PORICHOY sections">
+<div class="mark">P<small>PORICHOY</small></div>
+</nav>
+<main>
+<header class="topbar">
+<div class="brand">PORICHOY <span class="bn">পরিচয়</span><small>EKYC &amp; DIGITAL IDENTITY VERIFICATION OS</small></div>
+<div class="sp"></div>
+<button class="tbtn" id="palette-open" type="button">⌘K Screens</button>
+<button class="tbtn" id="theme-btn" type="button">Dark</button>
+<button class="tbtn" id="cur-btn" type="button">USD $</button>
+<button class="tbtn buy" data-go="pricing" type="button">Buy this kit — <span data-price="87">$87</span></button>
+</header>
+<!-- 1 OVERVIEW -->
+<section class="sec on" id="sec-overview">
+<div class="hero">
+<div>
+<p class="eyebrow">Identity verification · Dashboard-first · 24 screens</p>
+<h1>Every customer, <em>proven in minutes.</em></h1>
+<p class="lede">PORICHOY is the eKYC console for banks, MFS and fintech teams: NID capture, face match, liveness, fingerprint, sanctions screening and risk grading in one review desk — with simplified and regular e-KYC flows side by side. <span class="bn">পরিচয় যাচাই, এখন মিনিটেই।</span></p>
+<div class="kpis">
+<div class="kpi"><b>1,284,600</b><span>Verifications / month</span></div>
+<div class="kpi"><b>96.8%</b><span>Auto-approved</span></div>
+<div class="kpi"><b>2m 41s</b><span>Median decision</span></div>
+<div class="kpi"><b>38</b><span>Client institutions</span></div>
+</div>
+<p class="note">Demo data, labelled as such throughout. Original fictional brand, institutions and people; masked NID numbers only.</p>
+<div class="seg">
+<button class="btn" data-go="review" type="button">Open review console</button>
+<button class="btn ghost" data-go="labs" type="button">Try identity labs</button>
+<button class="btn ghost" data-go="phone" type="button">Customer phone app</button>
+</div>
+</div>
+<div class="scene" id="scene">
+<div class="fchip c1">✓ Face match 0.94</div>
+<div class="fchip c2">✓ Liveness passed</div>
+<div class="fchip c3">Decision 2m 41s</div>
+<div class="idcard" id="idcard">
+<div class="scan"></div>
+<div class="id-top"><b>PORICHOY VERIFIED ID</b><span>DEMO CARD · নমুনা</span></div>
+<div class="id-mid">
+<div class="photo"><div class="corners"></div></div>
+<div class="id-fields">
+<span class="mono">NAME / নাম</span>
+<b>Nusrat Jahan</b>
+<span class="mono">NID •••• •••• 4821</span>
+<div class="chipmark"></div>
+<span class="mono">CASE PK-8841 · REGULAR e-KYC</span><br>
+<span class="mono">FACE 0.94 · LIVENESS 98 · RISK MEDIUM 50</span>
+</div>
+</div>
+<div class="id-foot"><span class="pill ok">✓ AUTO-APPROVED</span><span class="mono">Dhaka · 09:41</span><div class="holo"></div></div>
+</div>
+</div>
+</div>
+<div class="grid2">
+<div class="card">
+<h3>Verification channels — 1,284,600 this month</h3>
+<div class="rowline"><span>NID + face match</span><b class="mono">642,300</b></div><div class="bar"><i style="width:50%"></i></div>
+<div class="rowline"><span>Fingerprint match</span><b class="mono">385,380</b></div><div class="bar"><i style="width:30%"></i></div>
+<div class="rowline"><span>Document + selfie</span><b class="mono">256,920</b></div><div class="bar"><i style="width:20%"></i></div>
+<p class="note mono">642,300 + 385,380 + 256,920 = 1,284,600</p>
+</div>
+<div class="card">
+<h3>Decision outcomes</h3>
+<div class="rowline"><span>Auto-approved (96.8%)</span><b class="mono">1,243,493</b></div>
+<div class="rowline"><span>Manual review (2.4%)</span><b class="mono">30,830</b></div>
+<div class="rowline"><span>Rejected (0.8%)</span><b class="mono">10,277</b></div>
+<p class="note mono">1,243,493 + 30,830 + 10,277 = 1,284,600</p>
+<h3 style="margin-top:14px">Risk tiers</h3>
+<div class="rowline"><span>Simplified e-KYC (60%)</span><b class="mono">770,760</b></div>
+<div class="rowline"><span>Regular e-KYC (35%)</span><b class="mono">449,610</b></div>
+<div class="rowline"><span>Enhanced / EDD (5%)</span><b class="mono">64,230</b></div>
+<p class="note mono">770,760 + 449,610 + 64,230 = 1,284,600</p>
+</div>
+</div>
+<div class="grid2">
+<div class="card">
+<h3>Client institutions — 38</h3>
+<div class="rowline"><span>Banks</span><b class="mono">14</b></div>
+<div class="rowline"><span>MFS / PSP / PSO</span><b class="mono">9</b></div>
+<div class="rowline"><span>Finance companies</span><b class="mono">8</b></div>
+<div class="rowline"><span>Fintech platforms</span><b class="mono">7</b></div>
+<p class="note mono">14 + 9 + 8 + 7 = 38</p>
+</div>
+<div class="card">
+<h3>Today at the review desk</h3>
+<div class="rowline"><span>Case PK-8841 · Nusrat Jahan · face 0.94</span><span class="pill ok">Auto-approved</span></div>
+<div class="rowline"><span>Case PK-8842 · Ariful Islam · face 0.81</span><span class="pill warn">Manual review</span></div>
+<div class="rowline"><span>Case PK-8843 · Sharmin Akter · liveness fail</span><span class="pill bad">Retry requested</span></div>
+<div class="rowline"><span>Screening hits awaiting disposition</span><b class="mono">17</b></div>
+<button class="btn small" data-go="review" type="button" style="margin-top:12px">Work the queue →</button>
+</div>
+</div>
+</section>
+
+<!-- 2 REVIEW CONSOLE -->
+<section class="sec" id="sec-review">
+<p class="eyebrow">Manual review console</p>
+<h2>One case, every signal, one decision.</h2>
+<p class="lede">The 2.4% that automation cannot settle lands here with document checks, biometric scores, screening and risk grade on a single screen. Rejecting always needs a reason — the audit trail is written either way.</p>
+<div class="grid2">
+<div class="card">
+<h3 id="case-title">Case PK-8842 · Ariful Islam</h3>
+<p class="note">Regular e-KYC · MFS wallet upgrade · Dhaka · submitted 09:37 · <span class="bn">পর্যালোচনার অপেক্ষায়</span></p>
+<div class="check"><span>NID capture (front + back, OCR)</span><span class="pill ok">✓ Read · ••••7390</span></div>
+<div class="check"><span>Face match vs NID photo</span><span class="pill warn" id="case-face">0.81 · review band</span></div>
+<div class="check"><span>Liveness (passive + head turn)</span><span class="pill ok" id="case-live">97 · passed</span></div>
+<div class="check"><span>Fingerprint (right thumb)</span><span class="pill ok">✓ Matched</span></div>
+<div class="check"><span>Sanctions / PEP screening</span><span class="pill ok">✓ Clear</span></div>
+<div class="check"><span>Risk grade</span><span class="pill warn" id="case-risk">Medium · 50</span></div>
+<div class="check"><span>Address proof</span><span class="pill info">Utility bill · 2 months old</span></div>
+</div>
+<div class="card">
+<h3>Decision</h3>
+<label for="reject-reason">Rejection / retry reason (required to reject)</label>
+<select id="reject-reason">
+<option value="">Choose a reason…</option>
+<option>Face match below threshold</option>
+<option>Liveness not proven</option>
+<option>Document image unreadable</option>
+<option>Screening hit confirmed</option>
+<option>Duplicate identity suspected</option>
+</select>
+<div class="seg">
+<button class="btn mint" id="case-approve" type="button">Approve</button>
+<button class="btn tang" id="case-retry" type="button">Request retry</button>
+<button class="btn rose" id="case-reject" type="button">Reject</button>
+<button class="btn ghost" id="case-next" type="button">Next case →</button>
+</div>
+<p class="msg" id="case-msg" role="status"></p>
+<p class="note">Demo console — decisions update this screen and the audit register count only; no real customer is affected. Thresholds shown are demo policy, tune them in the Face-Match Lab.</p>
+</div>
+</div>
+</section>
+
+<!-- 3 FLOW BUILDER -->
+<section class="sec" id="sec-flow">
+<p class="eyebrow">Onboarding flow builder</p>
+<h2>Simplified, regular, enhanced — by risk.</h2>
+<p class="lede">Risk-tiered onboarding the way regulators expect: light-touch for limited products, full profile and risk grading above the limits, enhanced due diligence for high risk. Switch tiers to see the exact customer journey.</p>
+<div class="seg" id="flow-seg">
+<button type="button" data-tier="simplified">Simplified e-KYC</button>
+<button type="button" data-tier="regular" class="on">Regular e-KYC</button>
+<button type="button" data-tier="enhanced">Enhanced / EDD</button>
+</div>
+<div class="grid2">
+<div class="card"><h3 id="flow-title">Regular e-KYC journey</h3><ol class="steps" id="flow-steps"></ol></div>
+<div class="card">
+<h3>What this tier means</h3>
+<div id="flow-meta"></div>
+<p class="note" style="margin-top:12px">Demo model for design purposes — always follow your regulator's current e-KYC guideline and your institution's approved policy for limits, retention and review cycles.</p>
+</div>
+</div>
+</section>
+
+<!-- 4 LABS -->
+<section class="sec" id="sec-labs">
+<p class="eyebrow">Identity labs · open maths</p>
+<h2>Four labs, every number shown.</h2>
+<p class="lede">Thresholds, risk grades, unit cost and funnel maths with defaults prefilled. Invalid inputs are refused with a reason — nothing silently computes.</p>
+<div class="grid2">
+<div class="card">
+<h3>Face-Match Lab</h3>
+<div class="formgrid">
+<div><label for="fm-score">Face similarity (0–1)</label><input id="fm-score" type="number" step="0.01" value="0.94"></div>
+<div><label for="fm-live">Liveness score (0–100)</label><input id="fm-live" type="number" step="1" value="98"></div>
+</div>
+<button class="btn" id="fm-btn" type="button" style="margin-top:14px">Decide</button>
+<p class="msg" id="fm-out" role="status"></p>
+<p class="note">Demo policy: ≥0.90 with liveness ≥90 auto-approves · 0.75–0.89 goes to manual review · below 0.75 asks for a retry.</p>
+</div>
+<div class="card">
+<h3>Risk-Grade Lab</h3>
+<div class="formgrid">
+<div><label for="rg-product">Product points</label><input id="rg-product" type="number" value="20"></div>
+<div><label for="rg-geo">Geography points</label><input id="rg-geo" type="number" value="10"></div>
+<div><label for="rg-occ">Occupation points</label><input id="rg-occ" type="number" value="5"></div>
+<div><label for="rg-vol">Monthly volume points</label><input id="rg-vol" type="number" value="15"></div>
+</div>
+<button class="btn" id="rg-btn" type="button" style="margin-top:14px">Grade risk</button>
+<p class="msg" id="rg-out" role="status"></p>
+<p class="note">Demo bands: under 35 Low (5-year review) · 35–64 Medium (2-year) · 65+ High (annual + EDD).</p>
+</div>
+<div class="card">
+<h3>Cost-Per-Check Lab</h3>
+<div class="formgrid">
+<div><label for="cp-checks">Monthly checks</label><input id="cp-checks" type="number" value="120000"></div>
+<div><label for="cp-unit">Unit price ($)</label><input id="cp-unit" type="number" step="0.01" value="0.42"></div>
+<div><label for="cp-review-pct">Manual review (%)</label><input id="cp-review-pct" type="number" step="0.1" value="2.4"></div>
+<div><label for="cp-review-cost">Review cost each ($)</label><input id="cp-review-cost" type="number" step="0.01" value="1.85"></div>
+</div>
+<button class="btn" id="cp-btn" type="button" style="margin-top:14px">Calculate cost</button>
+<p class="msg" id="cp-out" role="status"></p>
+</div>
+<div class="card">
+<h3>Onboarding Funnel Lab</h3>
+<div class="formgrid">
+<div><label for="fn-start">Started</label><input id="fn-start" type="number" value="10000"></div>
+<div><label for="fn-nid">NID capture pass (%)</label><input id="fn-nid" type="number" step="0.1" value="94"></div>
+<div><label for="fn-face">Face match pass (%)</label><input id="fn-face" type="number" step="0.1" value="91"></div>
+<div><label for="fn-approve">Final approval (%)</label><input id="fn-approve" type="number" step="0.1" value="98"></div>
+</div>
+<button class="btn" id="fn-btn" type="button" style="margin-top:14px">Run funnel</button>
+<p class="msg" id="fn-out" role="status"></p>
+</div>
+</div>
+</section>
+<!-- 5 REGISTERS -->
+<section class="sec" id="sec-registers">
+<p class="eyebrow">Twelve house registers</p>
+<h2>Every queue, key and audit line.</h2>
+<p class="lede">Search, filter by status, add records (duplicate references refused), advance statuses and export CSV. Empty searches say so honestly.</p>
+<div class="reggrid" id="reggrid"></div>
+<div class="card" style="margin-top:16px">
+<h3 id="reg-title">Verification cases</h3>
+<div class="formgrid">
+<div><label for="reg-search">Search</label><input id="reg-search" type="search" placeholder="Name, reference, city…"></div>
+<div><label for="reg-filter">Status filter</label><select id="reg-filter"><option value="">All statuses</option></select></div>
+</div>
+<div style="overflow-x:auto;margin-top:10px">
+<table><thead><tr><th>Reference</th><th>Name</th><th>Detail</th><th>Amount / score</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="reg-rows"></tbody></table>
+</div>
+<p class="msg" id="reg-empty" hidden>No records match — honest empty state. Clear the search to see the register again.</p>
+<form id="reg-add">
+<div class="formgrid">
+<div><label for="add-id">Reference</label><input id="add-id" required placeholder="PK-8844"></div>
+<div><label for="add-name">Name</label><input id="add-name" required placeholder="Customer or institution"></div>
+<div><label for="add-detail">Detail</label><input id="add-detail" required placeholder="Channel, city, note"></div>
+<div><label for="add-amount">Amount / score</label><input id="add-amount" type="number" step="0.01" required placeholder="0.94"></div>
+</div>
+<div class="seg">
+<button class="btn" type="submit">Add record</button>
+<button class="btn ghost" id="reg-csv" type="button">Export CSV</button>
+</div>
+</form>
+<p class="msg" id="reg-msg" role="status"></p>
+</div>
+</section>
+
+<!-- 6 PHONE APP -->
+<section class="sec" id="sec-phone">
+<p class="eyebrow">Customer phone app</p>
+<h2>The customer's side of the glass.</h2>
+<p class="lede">What Nusrat sees on her phone: guided NID capture, selfie with liveness, then a decision — in Bangla first, because trust starts in your own language.</p>
+<div class="phone"><div class="scr">
+<p class="eyebrow">PORICHOY · পরিচয়</p>
+<h3 class="disp" style="font-size:24px;margin:6px 0">আসসালামু আলাইকুম, Nusrat Jahan</h3>
+<p class="note">Case <b class="mono">PK-8841</b> · Regular e-KYC · <span class="bn">আপনার পরিচয় যাচাই চলছে</span></p>
+<div class="progress"><i id="app-bar" style="width:25%"></i></div>
+<p class="note mono" id="app-step-label">Step 2 of 4 · Selfie &amp; liveness</p>
+<ol class="steps" id="app-steps" style="margin-top:8px">
+<li class="done"><div><b>NID captured</b><br><span class="note">Front + back read · ••••4821</span></div></li>
+<li><div><b>Selfie &amp; liveness</b><br><span class="note">Face match 0.94 · liveness 98</span></div></li>
+<li><div><b>Screening &amp; risk grade</b><br><span class="note">Sanctions clear · Medium 50</span></div></li>
+<li><div><b>Decision</b><br><span class="note">Median 2m 41s</span></div></li>
+</ol>
+<button class="btn tang" id="app-continue" type="button" style="margin-top:14px">Continue verification</button>
+<p class="msg" id="app-msg" role="status"></p>
+<div class="app-tabs" id="app-tabs">
+<button type="button" class="on">Home</button><button type="button">Verify</button><button type="button">Documents</button><button type="button">Help</button>
+</div>
+</div></div>
+</section>
+
+<!-- 7 BOOKING -->
+<section class="sec" id="sec-booking">
+<p class="eyebrow">Integration booking · demo</p>
+<h2>Book an integration call.</h2>
+<p class="lede">Thirty minutes with an identity engineer: your channels, your regulator's tier rules, your volumes. Dhaka, Chattogram, Khulna, Sylhet or remote.</p>
+<div class="card">
+<form id="book-form">
+<div class="formgrid">
+<div><label for="bk-name">Your name</label><input id="bk-name" required placeholder="Full name"></div>
+<div><label for="bk-mobile">BD mobile</label><input id="bk-mobile" required placeholder="01XXXXXXXXX"></div>
+<div><label for="bk-city">City</label><select id="bk-city"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option><option>Remote</option></select></div>
+<div><label for="bk-date">Date</label><input id="bk-date" type="date" required></div>
+<div><label for="bk-institution">Institution</label><input id="bk-institution" required placeholder="Bank / MFS / fintech name"></div>
+<div><label for="bk-volume">Monthly checks</label><input id="bk-volume" type="number" required placeholder="120000"></div>
+</div>
+<button class="btn" type="submit" style="margin-top:16px">Request call</button>
+</form>
+<p class="msg" id="book-msg" role="status"></p>
+<p class="note">Demo form — nothing is sent anywhere. BD mobile format, past dates and duplicate requests are refused on this screen.</p>
+</div>
+</section>
+
+<!-- 8 CORRESPONDENCE -->
+<section class="sec" id="sec-letters">
+<p class="eyebrow">Customer correspondence</p>
+<h2>EN / Bangla templates, ready to copy.</h2>
+<p class="lede">The three messages every eKYC operation sends daily — approval, retry and manual-review notice — written plainly in both languages.</p>
+<div class="grid3" id="letters"></div>
+</section>
+<!-- 9 SHOP -->
+<section class="sec" id="sec-shop">
+<p class="eyebrow">Modules shop · demo</p>
+<h2>Add modules as you grow.</h2>
+<div class="formgrid">
+<div><label for="shop-search">Search modules</label><input id="shop-search" type="search" placeholder="liveness, screening…"></div>
+<div><label for="shop-sort">Sort</label><select id="shop-sort"><option value="name">Name A–Z</option><option value="low">Price low → high</option><option value="high">Price high → low</option></select></div>
+</div>
+<div class="seg" id="shop-filter">
+<button type="button" data-cat="" class="on">All</button>
+<button type="button" data-cat="Biometrics">Biometrics</button>
+<button type="button" data-cat="Compliance">Compliance</button>
+<button type="button" data-cat="Platform">Platform</button>
+</div>
+<div class="shopgrid" id="shop-grid"></div>
+<p class="msg" id="shop-empty" hidden>No modules match — honest empty state.</p>
+<p class="msg" id="shop-msg" role="status"></p>
+</section>
+
+<!-- 10 REVIEWS -->
+<section class="sec" id="sec-reviews">
+<p class="eyebrow">House book · demo</p>
+<h2>What the desk says.</h2>
+<p class="note" style="margin-bottom:6px">Demo reviews written for this kit — <b>not real customer reviews</b>. Real reviews come from real buyers only.</p>
+<div class="grid3">
+<div class="card"><p class="stars">★★★★★</p><p>“The review console puts face score, screening and risk grade on one screen. Our analysts stopped tab-hopping on day one.”</p><p class="note" style="margin-top:10px">— Head of Digital Onboarding, demo bank</p></div>
+<div class="card"><p class="stars">★★★★★</p><p>“Simplified and regular tiers as separate journeys ended months of argument about which step belongs where.”</p><p class="note" style="margin-top:10px">— Compliance lead, demo MFS</p></div>
+<div class="card"><p class="stars">★★★★☆</p><p>“Bangla-first customer app, masked NIDs everywhere, audit register built in. Exactly the trust details auditors ask about.”</p><p class="note" style="margin-top:10px">— Product manager, demo fintech</p></div>
+</div>
+</section>
+
+<!-- 11 PRICING / CHECKOUT -->
+<section class="sec" id="sec-pricing">
+<p class="eyebrow">Pricing · demo checkout</p>
+<h2>One kit, honest licence.</h2>
+<div class="grid2">
+<div class="card">
+<h3>PORICHOY — eKYC &amp; Digital Identity Verification OS</h3>
+<p class="price"><span data-price="87">$87</span> <span class="pill tang">Launch Offer −20% in shop</span></p>
+<div class="check"><span>Screens</span><b>24 (12 sections + 12 registers)</b></div>
+<div class="check"><span>Format</span><b>HTML kit, single file</b></div>
+<div class="check"><span>Agency licence</span><b>Includes full source code</b></div>
+<div class="check"><span>Figma file</span><b>In preparation</b></div>
+<div class="check"><span>Data</span><b>Demo data, labelled · fictional brand</b></div>
+<p class="note" style="margin-top:10px">Figma file in preparation for this kit — it is not included until it exists and is complete. Agency licence includes full source code after payment verification.</p>
+</div>
+<div class="card">
+<h3>Demo checkout</h3>
+<label for="co-coupon">Coupon (try PORICHOY10)</label>
+<input id="co-coupon" placeholder="PORICHOY10">
+<label for="co-method">Payment method (demo)</label>
+<select id="co-method"><option>bKash</option><option>Nagad</option><option>Card</option></select>
+<div class="check" style="margin-top:12px"><span>List price</span><b class="mono" id="co-list">$87.00</b></div>
+<div class="check"><span>Launch Offer −20%</span><b class="mono" id="co-launch">$69.60</b></div>
+<div class="check"><span>Coupon −10%</span><b class="mono" id="co-coupon-line">—</b></div>
+<div class="check"><span>Total</span><b class="mono" id="co-total">$69.60</b></div>
+<button class="btn tang" id="co-btn" type="button" style="margin-top:14px">Apply &amp; pay (demo)</button>
+<p class="msg" id="co-msg" role="status"></p>
+<p class="note">Demo checkout — no real payment is taken on this preview page.</p>
+</div>
+</div>
+</section>
+
+<!-- 12 SETTINGS -->
+<section class="sec" id="sec-settings">
+<p class="eyebrow">Settings</p>
+<h2>Make it yours.</h2>
+<div class="card">
+<div class="check"><span>Theme</span><button class="btn small ghost" id="set-theme" type="button">Toggle dark / light</button></div>
+<div class="check"><span>Currency (demo rate of 122 BDT per USD)</span><button class="btn small ghost" id="set-cur" type="button">Toggle USD / BDT</button></div>
+<div class="check"><span>Signature mascot</span><button class="btn small ghost" id="set-mascot" type="button">Hide / show mascot</button></div>
+<div class="check"><span>Motion</span><b>Reduced-motion respected</b></div>
+<div class="check"><span>Keyboard</span><b>Ctrl+K opens the 24-screen directory</b></div>
+<p class="note" style="margin-top:12px">The crystal signature mascot is removable: hide it here, or delete its one marked code block — the design works without it. Theme and currency choices persist on this device.</p>
+</div>
+</section>
+
+<footer>
+<p><b>PORICHOY</b> · eKYC &amp; Digital Identity Verification OS · UI/UX FORGE kit p155 · 24 screens · Original fictional brand, institutions and people; all data is demo data and labelled. Masked NID numbers only — never enter a real NID into a demo. Labs are demo models, not legal, regulatory or financial advice; follow your regulator's current e-KYC guideline. Figma file in preparation. Agency licence includes full source code. <span class="bn">ধন্যবাদ।</span></p>
+</footer>
+</main>
+</div>
+
+<div class="palette" id="palette" role="dialog" aria-label="Screen directory">
+<div class="box">
+<h3 class="disp" style="margin-bottom:8px">24-screen directory</h3>
+<div id="palette-list"></div>
+<button class="btn ghost small" id="palette-close" type="button" style="margin-top:12px">Close (Esc)</button>
+</div>
+</div>
+
+<nav class="dock" aria-label="Phone dock">
+<button type="button" data-go="overview">Home</button>
+<button type="button" data-go="review">Review</button>
+<button type="button" data-go="registers">Registers</button>
+<button type="button" data-go="phone">App</button>
+<button type="button" class="buy" data-go="pricing">Buy <span data-price="87">$87</span></button>
+</nav>
+
+<!-- signature mascot: removable block start -->
+<div class="mascot" id="mascot" title="Blouver S signature — hide in Settings">◆</div>
+<!-- signature mascot: removable block end -->
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var money=function(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var num=function(n){return Math.round(n).toLocaleString("en-US")};
+
+/* ---------- navigation: 12 sections + 12 registers = 24 screens ---------- */
+var SECTIONS=[["overview","⌂","Home"],["review","✓","Review"],["flow","⇢","Flows"],["labs","⚗","Labs"],["registers","▦","Registers"],["phone","▯","App"],["booking","◷","Book"],["letters","✉","Letters"],["shop","⬡","Modules"],["reviews","★","Reviews"],["pricing","$","Pricing"],["settings","⚙","Settings"]];
+var rail=$("#rail");
+SECTIONS.forEach(function(s){
+  var b=document.createElement("button");b.type="button";b.dataset.go=s[0];
+  b.innerHTML="<i>"+s[1]+"</i>"+s[2];rail.appendChild(b);
+});
+function go(id){
+  $$(".sec").forEach(function(x){x.classList.toggle("on",x.id==="sec-"+id)});
+  $$("#rail button").forEach(function(b){b.classList.toggle("on",b.dataset.go===id)});
+  document.title="PORICHOY — "+id+" | UI/UX FORGE";
+  try{window.scrollTo(0,0)}catch(e){}
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("[data-go]"):null;
+  if(t){go(t.dataset.go)}
+});
+
+/* ---------- theme / currency / mascot ---------- */
+var theme=store.get("porichoy-theme")||"light";
+function applyTheme(){document.documentElement.dataset.theme=theme;$("#theme-btn").textContent=theme==="dark"?"Light":"Dark";store.set("porichoy-theme",theme)}
+function toggleTheme(){theme=theme==="dark"?"light":"dark";applyTheme()}
+$("#theme-btn").addEventListener("click",toggleTheme);
+$("#set-theme").addEventListener("click",toggleTheme);
+var cur=store.get("porichoy-cur")||"USD";
+function applyCur(){
+  $$("[data-price]").forEach(function(el){
+    var v=parseFloat(el.dataset.price);
+    el.textContent=cur==="BDT"?"৳"+num(v*122):"$"+v;
+  });
+  $("#cur-btn").textContent=cur==="BDT"?"BDT ৳":"USD $";
+  store.set("porichoy-cur",cur);
+}
+function toggleCur(){cur=cur==="USD"?"BDT":"USD";applyCur()}
+$("#cur-btn").addEventListener("click",toggleCur);
+$("#set-cur").addEventListener("click",toggleCur);
+var mascotHidden=store.get("porichoy-mascot")==="hidden";
+function applyMascot(){$("#mascot").hidden=mascotHidden;store.set("porichoy-mascot",mascotHidden?"hidden":"shown")}
+$("#set-mascot").addEventListener("click",function(){mascotHidden=!mascotHidden;applyMascot()});
+applyTheme();applyCur();applyMascot();
+
+/* ---------- 3D card tilt ---------- */
+var scene=$("#scene"),card=$("#idcard");
+if(scene&&card){
+  scene.addEventListener("pointermove",function(e){
+    var r=scene.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform="rotateY("+(x*16)+"deg) rotateX("+(-y*12)+"deg) translateZ(0)";
+  });
+  scene.addEventListener("pointerleave",function(){card.style.transform=""});
+}
+
+/* ---------- review console ---------- */
+var CASES=[
+ {id:"PK-8842",name:"Ariful Islam",face:"0.81 · review band",live:"97 · passed",risk:"Medium · 50"},
+ {id:"PK-8843",name:"Sharmin Akter",face:"0.88 · review band",live:"61 · failed",risk:"Low · 28"},
+ {id:"PK-8844",name:"Tanvir Hasan",face:"0.79 · review band",live:"94 · passed",risk:"High · 71"}
+];
+var caseIdx=0,auditCount=0;
+function showCase(){
+  var c=CASES[caseIdx];
+  $("#case-title").textContent="Case "+c.id+" · "+c.name;
+  $("#case-face").textContent=c.face;$("#case-live").textContent=c.live;$("#case-risk").textContent=c.risk;
+}
+function caseMsg(t,ok){var m=$("#case-msg");m.textContent=t;m.className="msg "+(ok?"ok":"bad")}
+$("#case-approve").addEventListener("click",function(){
+  auditCount++;caseMsg("Approved — case "+CASES[caseIdx].id+" ("+CASES[caseIdx].name+") approved by reviewer. Audit event #"+auditCount+" written (demo).",true);
+});
+$("#case-retry").addEventListener("click",function(){
+  var r=$("#reject-reason").value;
+  if(!r){caseMsg("Refused — choose a reason before requesting a retry, so the customer knows what to fix.",false);return}
+  auditCount++;caseMsg("Retry requested — case "+CASES[caseIdx].id+": "+r+". Bangla + English notice queued (demo).",true);
+});
+$("#case-reject").addEventListener("click",function(){
+  var r=$("#reject-reason").value;
+  if(!r){caseMsg("Refused — a rejection without a reason breaks the audit trail. Choose a reason first.",false);return}
+  auditCount++;caseMsg("Rejected — case "+CASES[caseIdx].id+": "+r+". Record retained per policy (demo).",true);
+});
+$("#case-next").addEventListener("click",function(){
+  caseIdx=(caseIdx+1)%CASES.length;showCase();
+  caseMsg("Now reviewing case "+CASES[caseIdx].id+" · "+CASES[caseIdx].name+".",true);
+});
+showCase();
+
+/* ---------- flow builder ---------- */
+var FLOWS={
+ simplified:{title:"Simplified e-KYC journey",steps:[
+   ["Mobile number + OTP","Customer proves control of the phone number."],
+   ["NID capture","Front and back photographed; OCR reads Bangla and English fields."],
+   ["Face or fingerprint match","One biometric matched against the NID record, with liveness."],
+   ["Sanctions screening","Name screened before the account opens."],
+   ["Limited account opens","Lower limits apply; upgrade path offered in-app."]],
+  meta:[["For","Limited-transaction, safety-net and low-limit products"],["Risk grading","Not required at onboarding (demo model)"],["Biometrics","Face or fingerprint"],["Review cycle","Every 5 years (demo model)"],["Fallback","Paper KYC always offered if digital fails"]]},
+ regular:{title:"Regular e-KYC journey",steps:[
+   ["Mobile number + OTP","Customer proves control of the phone number."],
+   ["NID capture + OCR","Front and back photographed; fields verified against the record."],
+   ["Face match + liveness","Selfie matched to the NID photo; passive liveness stops spoofing."],
+   ["Fingerprint match","Second biometric for regular-tier assurance."],
+   ["Full profile + screening","Occupation, address, source of funds; sanctions and PEP screening."],
+   ["Risk grading","Low / Medium / High grade sets limits and review cycle."],
+   ["Account opens","Decision in a median 2m 41s in this demo."]],
+  meta:[["For","Full bank, MFS and finance-company accounts"],["Risk grading","Required — see the Risk-Grade Lab"],["Biometrics","Face and fingerprint"],["Review cycle","5 / 2 / 1 years by grade (demo model)"],["Fallback","Manual review queue, then paper KYC"]]},
+ enhanced:{title:"Enhanced / EDD journey",steps:[
+   ["Regular e-KYC completed","All regular-tier steps pass first."],
+   ["Source of funds & wealth","Documents requested and verified by an analyst."],
+   ["PEP / adverse-media review","Enhanced screening with human disposition."],
+   ["Senior approval","A senior officer signs off before limits rise."],
+   ["Annual review","Grade and documents refreshed every year."]],
+  meta:[["For","High-risk, high-value and influential persons"],["Risk grading","High band, 65+ points in the demo lab"],["Biometrics","Face and fingerprint, re-verified"],["Review cycle","Annual (demo model)"],["Fallback","Relationship declined if EDD cannot complete"]]}
+};
+function showFlow(tier){
+  var f=FLOWS[tier];
+  $("#flow-title").textContent=f.title;
+  $("#flow-steps").innerHTML=f.steps.map(function(s){return "<li><div><b>"+s[0]+"</b><br><span class='note'>"+s[1]+"</span></div></li>"}).join("");
+  $("#flow-meta").innerHTML=f.meta.map(function(m){return "<div class='rowline'><span>"+m[0]+"</span><b>"+m[1]+"</b></div>"}).join("");
+  $$("#flow-seg button").forEach(function(b){b.classList.toggle("on",b.dataset.tier===tier)});
+}
+$$("#flow-seg button").forEach(function(b){b.addEventListener("click",function(){showFlow(b.dataset.tier)})});
+showFlow("regular");
+
+/* ---------- labs ---------- */
+function labMsg(id,t,ok){var m=$(id);m.textContent=t;m.className="msg "+(ok?"ok":"bad")}
+$("#fm-btn").addEventListener("click",function(){
+  var s=parseFloat($("#fm-score").value),l=parseFloat($("#fm-live").value);
+  if(isNaN(s)||isNaN(l)||s<0||s>1||l<0||l>100){labMsg("#fm-out","Refused — face similarity must be 0–1 and liveness 0–100.",false);return}
+  if(s>=0.90&&l>=90){labMsg("#fm-out","Auto-approve — face "+s.toFixed(2)+" is "+(s-0.90).toFixed(2)+" above the 0.90 threshold and liveness "+l+" passed.",true)}
+  else if(s>=0.75){labMsg("#fm-out","Manual review — face "+s.toFixed(2)+" sits in the 0.75–0.89 review band"+(l<90?" and liveness "+l+" is below 90":"")+". A human decides.",true)}
+  else{labMsg("#fm-out","Retry requested — face "+s.toFixed(2)+" is below 0.75. Ask for a new selfie in better light; never auto-reject on one capture.",true)}
+});
+$("#rg-btn").addEventListener("click",function(){
+  var parts=["#rg-product","#rg-geo","#rg-occ","#rg-vol"].map(function(id){return parseFloat($(id).value)});
+  if(parts.some(function(v){return isNaN(v)||v<0||v>60})){labMsg("#rg-out","Refused — each factor must be 0–60 points.",false);return}
+  var total=parts.reduce(function(a,b){return a+b},0);
+  var band=total<35?"Low — simplified handling, 5-year review":total<65?"Medium — regular handling, 2-year review":"High — enhanced due diligence, annual review";
+  labMsg("#rg-out","Risk score "+total+" ("+parts.join(" + ")+") → "+band+".",true);
+});
+$("#cp-btn").addEventListener("click",function(){
+  var checks=parseFloat($("#cp-checks").value),unit=parseFloat($("#cp-unit").value),pct=parseFloat($("#cp-review-pct").value),rc=parseFloat($("#cp-review-cost").value);
+  if([checks,unit,pct,rc].some(function(v){return isNaN(v)})||checks<=0||unit<0||pct<0||pct>100||rc<0){labMsg("#cp-out","Refused — checks must be positive and manual review must be 0–100%.",false);return}
+  var base=checks*unit,reviews=checks*pct/100,reviewCost=reviews*rc,total=base+reviewCost;
+  labMsg("#cp-out",num(checks)+" checks × "+money(unit)+" = "+money(base)+" · manual reviews "+num(reviews)+" × "+money(rc)+" = "+money(reviewCost)+" · total "+money(total)+" · blended "+money(total/checks)+" per check.",true);
+});
+$("#fn-btn").addEventListener("click",function(){
+  var start=parseFloat($("#fn-start").value),pcts=["#fn-nid","#fn-face","#fn-approve"].map(function(id){return parseFloat($(id).value)});
+  if(isNaN(start)||start<=0||pcts.some(function(v){return isNaN(v)||v<0||v>100})){labMsg("#fn-out","Refused — started must be positive and every pass rate 0–100%.",false);return}
+  var afterNid=start*pcts[0]/100,afterFace=afterNid*pcts[1]/100,approved=afterFace*pcts[2]/100;
+  var drops=[["NID capture",start-afterNid],["face match",afterNid-afterFace],["final approval",afterFace-approved]];
+  drops.sort(function(a,b){return b[1]-a[1]});
+  labMsg("#fn-out",num(start)+" started → "+num(afterNid)+" passed NID capture → "+num(afterFace)+" passed face match → "+num(approved)+" approved ("+(approved/start*100).toFixed(2)+"% overall). Biggest drop: "+drops[0][0]+" ("+num(drops[0][1])+" people).",true);
+});
+
+/* ---------- twelve registers ---------- */
+var REGISTERS={
+ cases:{title:"Verification cases",sub:"Live eKYC queue",unit:"score",flow:["In progress","Manual review","Approved","Rejected"],rows:[
+  ["PK-8841","Nusrat Jahan","Regular · Dhaka · NID+face",0.94,"Approved"],
+  ["PK-8842","Ariful Islam","Regular · Dhaka · MFS upgrade",0.81,"Manual review"],
+  ["PK-8843","Sharmin Akter","Simplified · Khulna · liveness retry",0.88,"In progress"],
+  ["PK-8844","Tanvir Hasan","Enhanced · Chattogram · EDD",0.79,"Manual review"]]},
+ clients:{title:"Client institutions",sub:"Banks, MFS, fintech",unit:"$",flow:["Onboarding","Live","Paused"],rows:[
+  ["CL-101","Demo Bank Ltd","Bank · Dhaka · 14 branches live",50400,"Live"],
+  ["CL-102","Demo MFS Wallet","MFS · nationwide agents",38250,"Live"],
+  ["CL-103","Demo Finance Co","Finance company · Sylhet",12780,"Onboarding"],
+  ["CL-104","Demo Fintech App","Fintech · remote-first",9410,"Live"]]},
+ documents:{title:"Document checks",sub:"NID, passport, bills",unit:"score",flow:["Queued","Reading","Verified","Unreadable"],rows:[
+  ["DOC-5501","Nusrat Jahan","NID front+back · OCR Bangla/EN",0.98,"Verified"],
+  ["DOC-5502","Ariful Islam","Utility bill · 2 months old",0.91,"Verified"],
+  ["DOC-5503","Sharmin Akter","NID back · glare on barcode",0.62,"Unreadable"],
+  ["DOC-5504","Tanvir Hasan","Passport · MRZ check",0.96,"Reading"]]},
+ face:{title:"Face-match sessions",sub:"Selfie vs NID photo",unit:"score",flow:["Captured","Matching","Matched","Review"],rows:[
+  ["FM-7701","Nusrat Jahan","Passive liveness 98",0.94,"Matched"],
+  ["FM-7702","Ariful Islam","Head-turn liveness 97",0.81,"Review"],
+  ["FM-7703","Sharmin Akter","Liveness 61 · retry sent",0.88,"Review"],
+  ["FM-7704","Ruma Begum","Passive liveness 99",0.96,"Matched"]]},
+ finger:{title:"Fingerprint sessions",sub:"Agent + branch capture",unit:"score",flow:["Captured","Matching","Matched","Failed"],rows:[
+  ["FP-3301","Ariful Islam","Right thumb · agent point Dhaka",0.93,"Matched"],
+  ["FP-3302","Nusrat Jahan","Right index · branch",0.95,"Matched"],
+  ["FP-3303","Abdul Karim","Worn prints · alternate finger",0.71,"Matching"],
+  ["FP-3304","Fatema Noor","Left thumb · agent point Sylhet",0.90,"Matched"]]},
+ screening:{title:"Screening hits",sub:"Sanctions / PEP disposition",unit:"score",flow:["New hit","Under review","Cleared","Confirmed"],rows:[
+  ["SCR-2101","Name match · demo list","Common-name match, DOB differs",0.42,"Cleared"],
+  ["SCR-2102","PEP relative · demo","Declared by customer",0.66,"Under review"],
+  ["SCR-2103","Adverse media · demo","Old article, identity unconfirmed",0.58,"Under review"],
+  ["SCR-2104","Sanctions fuzzy · demo","Transliteration variant",0.37,"New hit"]]},
+ reviews:{title:"Manual reviews",sub:"Analyst queue + SLA",unit:"$",flow:["Queued","In review","Decided"],rows:[
+  ["MR-6101","Ariful Islam","Face 0.81 · SLA 4h",1.85,"In review"],
+  ["MR-6102","Tanvir Hasan","High risk 71 · EDD pack",1.85,"Queued"],
+  ["MR-6103","Sharmin Akter","Liveness retry pending",1.85,"Queued"],
+  ["MR-6104","Ruma Begum","Document re-read",1.85,"Decided"]]},
+ risk:{title:"Risk grades",sub:"Low / Medium / High",unit:"score",flow:["Low","Medium","High"],rows:[
+  ["RG-4101","Nusrat Jahan","20+10+5+15 · 2-year review",50,"Medium"],
+  ["RG-4102","Sharmin Akter","10+5+5+8 · 5-year review",28,"Low"],
+  ["RG-4103","Tanvir Hasan","30+15+11+15 · annual + EDD",71,"High"],
+  ["RG-4104","Ruma Begum","15+8+5+12 · 2-year review",40,"Medium"]]},
+ apikeys:{title:"API keys",sub:"Per-institution access",unit:"",flow:["Active","Rotating","Revoked"],rows:[
+  ["KEY-901","Demo Bank Ltd","Production · face+fingerprint",120000,"Active"],
+  ["KEY-902","Demo MFS Wallet","Production · simplified tier",98500,"Active"],
+  ["KEY-903","Demo Fintech App","Sandbox · all channels",4200,"Rotating"],
+  ["KEY-904","Legacy PSP (demo)","Retired integration",0,"Revoked"]]},
+ webhooks:{title:"Webhooks",sub:"Decision callbacks",unit:"",flow:["Delivered","Retrying","Failed"],rows:[
+  ["WH-1201","case.approved → Demo Bank","PK-8841 · 200 OK",212,"Delivered"],
+  ["WH-1202","case.review → Demo MFS","PK-8842 · 200 OK",198,"Delivered"],
+  ["WH-1203","case.retry → Demo Fintech","PK-8843 · timeout",3000,"Retrying"],
+  ["WH-1204","case.approved → Demo Finance","PK-8839 · 200 OK",187,"Delivered"]]},
+ billing:{title:"Billing & invoices",sub:"Per-check invoicing",unit:"$",flow:["Draft","Issued","Paid","Overdue"],rows:[
+  ["INV-2601","Demo Bank Ltd","120,000 checks · blended $0.46",55728,"Issued"],
+  ["INV-2602","Demo MFS Wallet","98,500 checks",44120,"Paid"],
+  ["INV-2603","Demo Finance Co","21,300 checks",10240,"Draft"],
+  ["INV-2604","Demo Fintech App","15,700 checks",7315,"Overdue"]]},
+ audit:{title:"Audit events",sub:"Immutable decision trail",unit:"",flow:["Recorded","Sealed"],rows:[
+  ["AUD-9901","case.approved","PK-8841 · auto · face 0.94",941,"Sealed"],
+  ["AUD-9902","case.review","PK-8842 · face 0.81 band",937,"Recorded"],
+  ["AUD-9903","screening.cleared","SCR-2101 · analyst R. Chowdhury",915,"Sealed"],
+  ["AUD-9904","key.rotated","KEY-903 · sandbox",902,"Recorded"]]}
+};
+var REG_KEYS=Object.keys(REGISTERS),currentReg="cases";
+var reggrid=$("#reggrid");
+REG_KEYS.forEach(function(k){
+  var r=REGISTERS[k],b=document.createElement("button");b.type="button";b.dataset.reg=k;
+  b.innerHTML="<b>"+r.title+"</b><span>"+r.sub+" · "+r.rows.length+" records</span>";
+  b.addEventListener("click",function(){openReg(k)});
+  reggrid.appendChild(b);
+});
+function regMsg(t,ok){var m=$("#reg-msg");m.textContent=t;m.className="msg "+(ok?"ok":"bad")}
+function fmtAmt(r,v){return r.unit==="$"?money(v):r.unit==="score"?Number(v).toFixed(2):num(v)}
+function renderReg(){
+  var r=REGISTERS[currentReg],q=$("#reg-search").value.toLowerCase(),f=$("#reg-filter").value;
+  var rows=r.rows.filter(function(row){
+    return (!f||row[4]===f)&&(!q||row.join(" ").toLowerCase().indexOf(q)>-1);
+  });
+  $("#reg-rows").innerHTML=rows.map(function(row){
+    var idx=r.rows.indexOf(row);
+    var pill=row[4]==="Approved"||row[4]==="Live"||row[4]==="Verified"||row[4]==="Matched"||row[4]==="Cleared"||row[4]==="Paid"||row[4]==="Delivered"||row[4]==="Active"||row[4]==="Low"||row[4]==="Decided"||row[4]==="Sealed"?"ok":
+      row[4]==="Rejected"||row[4]==="Failed"||row[4]==="Confirmed"||row[4]==="Overdue"||row[4]==="Revoked"||row[4]==="Unreadable"||row[4]==="High"?"bad":"warn";
+    return "<tr><td class='mono'>"+row[0]+"</td><td><b>"+row[1]+"</b></td><td>"+row[2]+"</td><td class='mono'>"+fmtAmt(r,row[3])+"</td><td><span class='pill "+pill+"'>"+row[4]+"</span></td><td><button class='btn small ghost' type='button' data-adv='"+idx+"'>Advance</button></td></tr>";
+  }).join("");
+  $("#reg-empty").hidden=rows.length>0;
+  $$("#reg-rows [data-adv]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var row=r.rows[parseInt(b.dataset.adv,10)];
+      var i=r.flow.indexOf(row[4]);
+      row[4]=r.flow[Math.min(i+1,r.flow.length-1)];
+      regMsg(row[0]+" advanced to "+row[4]+".",true);renderReg();
+    });
+  });
+}
+function openReg(k){
+  currentReg=k;var r=REGISTERS[k];
+  $("#reg-title").textContent=r.title;
+  $$("#reggrid button").forEach(function(b){b.classList.toggle("on",b.dataset.reg===k)});
+  var sel=$("#reg-filter");
+  sel.innerHTML="<option value=''>All statuses</option>"+r.flow.map(function(s){return "<option>"+s+"</option>"}).join("");
+  $("#reg-search").value="";regMsg("",true);renderReg();
+}
+$("#reg-search").addEventListener("input",renderReg);
+$("#reg-filter").addEventListener("change",renderReg);
+$("#reg-add").addEventListener("submit",function(e){
+  e.preventDefault();
+  var r=REGISTERS[currentReg],id=$("#add-id").value.trim(),name=$("#add-name").value.trim(),
+      detail=$("#add-detail").value.trim(),amt=parseFloat($("#add-amount").value);
+  if(r.rows.some(function(row){return row[0].toLowerCase()===id.toLowerCase()})){
+    regMsg("Refused — reference "+id+" already exists in "+r.title+". References must be unique.",false);return;
+  }
+  if(isNaN(amt)){regMsg("Refused — amount / score must be a number.",false);return}
+  r.rows.push([id,name,detail,amt,r.flow[0]]);
+  regMsg(id+" entered into "+r.title+" as "+r.flow[0]+".",true);
+  $("#add-id").value="";$("#add-name").value="";$("#add-detail").value="";$("#add-amount").value="";
+  renderReg();
+});
+$("#reg-csv").addEventListener("click",function(){
+  var r=REGISTERS[currentReg];
+  var csv="reference,name,detail,amount,status\n"+r.rows.map(function(row){return row.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+  try{
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+    a.download="porichoy-"+currentReg+".csv";a.click();
+    regMsg("CSV exported — "+r.rows.length+" records from "+r.title+".",true);
+  }catch(err){regMsg("CSV ready ("+r.rows.length+" records) — download blocked in this preview.",true)}
+});
+openReg("cases");
+
+/* ---------- customer phone app ---------- */
+var appStep=1;
+var APP_LABELS=["Step 1 of 4 · NID capture","Step 2 of 4 · Selfie & liveness","Step 3 of 4 · Screening & risk grade","Step 4 of 4 · Decision","Verification complete ✓"];
+function renderApp(){
+  $("#app-bar").style.width=(appStep/4*100)+"%";
+  $("#app-step-label").textContent=APP_LABELS[Math.min(appStep,4)];
+  $$("#app-steps li").forEach(function(li,i){li.classList.toggle("done",i<appStep)});
+}
+$("#app-continue").addEventListener("click",function(){
+  var m=$("#app-msg");
+  if(appStep>=4){m.textContent="আপনার পরিচয় যাচাই সম্পন্ন হয়েছে — account ready (demo). Case PK-8841 approved, face 0.94.";m.className="msg ok";return}
+  appStep++;renderApp();
+  m.textContent=appStep>=4?"Decision: approved ✓ — median decision 2m 41s. Welcome aboard, Nusrat Jahan (demo).":"Step complete — "+APP_LABELS[appStep]+" (demo).";
+  m.className="msg ok";
+});
+$$("#app-tabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("#app-tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+    var m=$("#app-msg");m.className="msg ok";
+    m.textContent={Home:"Home — case PK-8841, Regular e-KYC, decision median 2m 41s.",Verify:"Verify — NID ••••4821 captured, face 0.94, liveness 98.",Documents:"Documents — NID front/back verified; utility bill on file.",Help:"Help — সাহায্যের জন্য কল করুন (demo number hidden). Paper KYC always available."}[b.textContent];
+  });
+});
+renderApp();
+
+/* ---------- booking ---------- */
+var booked={};
+$("#book-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var m=$("#book-msg"),name=$("#bk-name").value.trim(),mobile=$("#bk-mobile").value.trim(),
+      city=$("#bk-city").value,date=$("#bk-date").value,inst=$("#bk-institution").value.trim(),vol=parseFloat($("#bk-volume").value);
+  function bad(t){m.textContent=t;m.className="msg bad"}
+  if(!/^01[3-9]\d{8}$/.test(mobile)){bad("Refused — enter a valid BD mobile like 01XXXXXXXXX.");return}
+  var today=new Date();today.setHours(0,0,0,0);
+  if(!date||new Date(date+"T00:00:00")<today){bad("Refused — choose a future date for the integration call.");return}
+  if(isNaN(vol)||vol<=0){bad("Refused — monthly checks must be a positive number.");return}
+  var key=mobile+"|"+date;
+  if(booked[key]){bad("Refused — this mobile already has a call booked on "+date+".");return}
+  booked[key]=1;
+  m.textContent="ধন্যবাদ, "+name+" — integration call requested for "+inst+" in "+city+" on "+date+" ("+num(vol)+" checks/month, demo — nothing sent).";
+  m.className="msg ok";
+});
+
+/* ---------- correspondence ---------- */
+var LETTERS=[
+ ["Approval notice","Dear Nusrat Jahan, your identity verification (case PK-8841) is approved. Your account is ready to use.\n\nপ্রিয় নুসরাত জাহান, আপনার পরিচয় যাচাই (কেস PK-8841) অনুমোদিত হয়েছে। আপনার অ্যাকাউন্ট ব্যবহারের জন্য প্রস্তুত।"],
+ ["Retry request","Dear Sharmin Akter, we could not confirm your liveness check (case PK-8843). Please retake your selfie in good light — it takes under a minute.\n\nপ্রিয় শারমিন আক্তার, আপনার লাইভনেস যাচাই নিশ্চিত করা যায়নি (কেস PK-8843)। অনুগ্রহ করে ভালো আলোতে আবার সেলফি তুলুন।"],
+ ["Manual review notice","Dear Ariful Islam, your verification (case PK-8842) needs a quick human review. No action is needed; we will confirm within one working day.\n\nপ্রিয় আরিফুল ইসলাম, আপনার যাচাই (কেস PK-8842) দ্রুত মানব-পর্যালোচনায় আছে। আপনাকে কিছু করতে হবে না।"]
+];
+$("#letters").innerHTML=LETTERS.map(function(l,i){
+  return "<div class='card'><h3>"+l[0]+"</h3><p style='white-space:pre-line;font-size:14px'>"+l[1]+"</p><button class='btn small ghost' type='button' data-copy='"+i+"' style='margin-top:12px'>Copy template</button><p class='msg' id='copy-msg-"+i+"'></p></div>";
+}).join("");
+$$("[data-copy]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var i=b.dataset.copy,m=$("#copy-msg-"+i);
+    function done(){m.textContent="Copied ✓ (demo template)";m.className="msg ok"}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(LETTERS[i][1]).then(done,done)}else{done()}
+  });
+});
+
+/* ---------- modules shop ---------- */
+var MODULES=[
+ ["Face Match + Liveness","Biometrics",49,"Selfie vs NID photo with passive liveness and review band."],
+ ["Fingerprint Match","Biometrics",39,"Agent and branch fingerprint capture with worn-print fallback."],
+ ["Sanctions & PEP Screening","Compliance",44,"Fuzzy-name screening with analyst disposition queue."],
+ ["Risk Grading Engine","Compliance",34,"Weighted factor scoring, review cycles, EDD triggers."],
+ ["OCR Document Reader","Platform",29,"Bangla + English NID, passport and bill extraction."],
+ ["Webhooks & API Console","Platform",24,"Keys, callbacks, retries and per-check billing meters."]
+];
+var wish={};
+function renderShop(){
+  var q=$("#shop-search").value.toLowerCase(),cat=$("#shop-filter .on").dataset.cat,sort=$("#shop-sort").value;
+  var list=MODULES.filter(function(m){return(!cat||m[1]===cat)&&(!q||(m[0]+" "+m[3]).toLowerCase().indexOf(q)>-1)});
+  list.sort(function(a,b){return sort==="low"?a[2]-b[2]:sort==="high"?b[2]-a[2]:a[0].localeCompare(b[0])});
+  $("#shop-grid").innerHTML=list.map(function(m){
+    return "<div class='card'><span class='pill info'>"+m[1]+"</span><h3 style='margin-top:8px'>"+m[0]+"</h3><p class='note'>"+m[3]+"</p><p class='price' style='margin:10px 0'>$"+m[2]+"</p><div class='seg' style='margin:0'><button class='btn small' type='button' data-buy='"+m[0]+"'>Add (demo)</button><button class='btn small ghost' type='button' data-wish='"+m[0]+"'>"+(wish[m[0]]?"♥ Wishlisted":"♡ Wishlist")+"</button></div></div>";
+  }).join("");
+  $("#shop-empty").hidden=list.length>0;
+  $$("[data-buy]").forEach(function(b){b.addEventListener("click",function(){
+    var m=$("#shop-msg");m.textContent=b.dataset.buy+" added to demo order — checkout is a demo, no real payment.";m.className="msg ok";
+  })});
+  $$("[data-wish]").forEach(function(b){b.addEventListener("click",function(){
+    wish[b.dataset.wish]=!wish[b.dataset.wish];renderShop();
+  })});
+}
+$("#shop-search").addEventListener("input",renderShop);
+$("#shop-sort").addEventListener("change",renderShop);
+$$("#shop-filter button").forEach(function(b){b.addEventListener("click",function(){
+  $$("#shop-filter button").forEach(function(x){x.classList.toggle("on",x===b)});renderShop();
+})});
+renderShop();
+
+/* ---------- demo checkout ---------- */
+$("#co-btn").addEventListener("click",function(){
+  var code=$("#co-coupon").value.trim().toUpperCase(),m=$("#co-msg"),method=$("#co-method").value;
+  var total=69.60;
+  if(code==="PORICHOY10"){
+    total=62.64;$("#co-coupon-line").textContent="−$6.96";
+    m.textContent="PORICHOY10 applied — $87.00 → $69.60 Launch Offer −20% → $62.64. Demo "+method+" checkout complete; no real payment taken.";
+    m.className="msg ok";
+  }else if(code===""){
+    $("#co-coupon-line").textContent="—";
+    m.textContent="Demo "+method+" checkout complete at $69.60 (Launch Offer −20% on $87.00); no real payment taken.";
+    m.className="msg ok";
+  }else{
+    $("#co-coupon-line").textContent="—";
+    m.textContent="Coupon not recognised — total stays $69.60. Try PORICHOY10 on this demo.";
+    m.className="msg bad";
+  }
+  $("#co-total").textContent=money(total);
+});
+
+/* ---------- Ctrl+K palette: 24 screens ---------- */
+var palette=$("#palette"),plist=$("#palette-list");
+SECTIONS.forEach(function(s){
+  var b=document.createElement("button");b.type="button";
+  b.innerHTML="<span>"+s[1]+" "+s[2]+"</span><span class='note'>section</span>";
+  b.addEventListener("click",function(){palette.classList.remove("open");go(s[0])});
+  plist.appendChild(b);
+});
+REG_KEYS.forEach(function(k){
+  var b=document.createElement("button");b.type="button";
+  b.innerHTML="<span>▦ "+REGISTERS[k].title+"</span><span class='note'>register</span>";
+  b.addEventListener("click",function(){palette.classList.remove("open");go("registers");openReg(k)});
+  plist.appendChild(b);
+});
+$("#palette-open").addEventListener("click",function(){palette.classList.add("open")});
+$("#palette-close").addEventListener("click",function(){palette.classList.remove("open")});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();palette.classList.toggle("open")}
+  if(e.key==="Escape"){palette.classList.remove("open")}
+});
+go("overview");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THIKANA — Developer Plot &amp; Flat Sales OS | UI/UX FORGE</title>
+<meta name="description" content="24-screen developer sales OS: unit inventory, bookings, installment ledger, notices, deeds and handover. Original fictional demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Public+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe3;--panel:#fffaf0;--panel2:#f1e5cf;--ink:#22302a;--mut:#6d7263;--brick:#b5502a;--brick2:#8f3c1e;--pine:#173f35;--pine2:#1f5747;--must:#d9a441;--line:#e0d2b4;--good:#2e7d4f;--bad:#b03a2e;--shadow:0 18px 44px rgba(80,50,20,.14)}
+[data-theme="dark"]{--bg:#141b17;--panel:#1c2620;--panel2:#243129;--ink:#f2ead8;--mut:#a9b2a2;--brick:#e07a4a;--brick2:#f0956a;--pine:#0e2c24;--pine2:#2a6b57;--must:#e8bc63;--line:#33443a;--good:#5cc98a;--bad:#f08a7a;--shadow:0 18px 44px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Public Sans","Hind Siliguri",sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(720px 420px at 88% -6%,rgba(217,164,65,.22),transparent 60%),radial-gradient(640px 460px at -8% 30%,rgba(181,80,42,.14),transparent 60%)}
+h1,h2,h3,.serif{font-family:"Fraunces","Hind Siliguri",serif}
+.mono{font-family:"JetBrains Mono",monospace}
+.bn{font-family:"Hind Siliguri",sans-serif}
+a{color:var(--brick)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem}
+:focus-visible{outline:3px solid var(--must);outline-offset:2px}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
+.topbar-in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.65rem 1.1rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:"Fraunces",serif;font-weight:900;font-size:1.45rem;letter-spacing:.04em}
+.logo .stamp{width:38px;height:38px;border:2.5px solid var(--brick);border-radius:9px;display:grid;place-items:center;color:var(--brick);transform:rotate(-6deg);font-size:1.05rem;background:var(--panel)}
+.logo small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.58rem;letter-spacing:.28em;color:var(--mut)}
+.topnav{display:flex;gap:.25rem;flex-wrap:wrap;margin-left:auto}
+.topnav button{background:none;border:0;padding:.4rem .65rem;border-radius:999px;font-weight:600;font-size:.86rem;color:var(--ink)}
+.topnav button:hover,.topnav button.on{background:var(--pine);color:#f6efe3}
+.pillbtn{border:1.5px solid var(--ink);background:var(--panel);border-radius:999px;padding:.38rem .8rem;font-weight:700;font-size:.82rem}
+.pillbtn:hover{background:var(--must)}
+main{max-width:1240px;margin:auto;padding:0 1.1rem 7rem;position:relative}
+.sec{padding:3.2rem 0 1rem;scroll-margin-top:84px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brick);font-weight:700}
+.sec h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900;margin:.3rem 0 .5rem}
+.lede{color:var(--mut);max-width:46rem}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:1.15rem;box-shadow:var(--shadow)}
+.btn{background:var(--brick);color:#fff7ea;border:0;border-radius:12px;padding:.62rem 1.1rem;font-weight:800;transition:transform .18s,background .18s}
+.btn:hover{background:var(--brick2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.pine{background:var(--pine2)}
+.tag{display:inline-block;padding:.14rem .6rem;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.05em}
+.tag.avail{background:#dcefe2;color:#1e5c38}.tag.held{background:#f7e7bd;color:#7a5a10}.tag.booked{background:#f6d9cd;color:#8f3c1e}
+.tag.ok{background:#dcefe2;color:#1e5c38}.tag.warn{background:#f7e7bd;color:#7a5a10}.tag.late{background:#f6d2cb;color:#8c2b1e}
+[data-theme="dark"] .tag{filter:brightness(.85)}
+.out{margin-top:.8rem;font-weight:700;min-height:1.4em}
+.out.bad{color:var(--bad)}.out.good{color:var(--good)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;padding:3rem 0 1rem}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.3rem);font-weight:900;line-height:1.02}
+.hero h1 em{color:var(--brick);font-style:normal}
+.hero p.sub{color:var(--mut);font-size:1.06rem;margin:1rem 0 1.3rem;max-width:34rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.chip{border:1.5px dashed var(--brick);color:var(--brick2);border-radius:999px;padding:.3rem .8rem;font-weight:800;font-size:.82rem;background:var(--panel)}
+[data-theme="dark"] .chip{color:var(--brick)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.6rem}
+.kpi{background:var(--panel);border:1.5px solid var(--line);border-top:5px solid var(--brick);border-radius:14px;padding:.9rem}
+.kpi:nth-child(2){border-top-color:var(--pine2)}.kpi:nth-child(3){border-top-color:var(--must)}.kpi:nth-child(4){border-top-color:var(--brick2)}
+.kpi b{font-family:"Fraunces",serif;font-size:1.65rem;display:block}
+.kpi span{font-size:.78rem;color:var(--mut);font-weight:600}
+/* 3d building */
+.stage{perspective:1100px;display:grid;place-items:center;min-height:430px}
+.building{position:relative;width:300px;height:380px;transform-style:preserve-3d;transition:transform .25s ease-out}
+.floor{position:absolute;left:50%;width:250px;height:56px;margin-left:-125px;background:linear-gradient(135deg,var(--panel),var(--panel2));border:2px solid var(--ink);border-radius:10px;display:flex;align-items:center;gap:.45rem;padding:0 .7rem;box-shadow:0 14px 26px rgba(60,35,10,.22);transform:translateZ(calc(var(--i)*14px))}
+.floor .win{flex:1;height:26px;border-radius:5px;background:linear-gradient(160deg,#9fc6bd,#4d8577);border:1.5px solid var(--pine)}
+.floor .win.lit{background:linear-gradient(160deg,#f4cf7d,#d9a441)}
+.floor .win.sold{background:linear-gradient(160deg,#e08a5f,#b5502a)}
+.floor label{font-family:"JetBrains Mono",monospace;font-size:.62rem;font-weight:700;color:var(--mut);width:34px}
+.roof{position:absolute;left:50%;top:-6px;margin-left:-138px;width:276px;height:26px;background:var(--pine);border:2px solid var(--ink);border-radius:8px;transform:rotateX(38deg);display:grid;place-items:center;color:#f6efe3;font-family:"Fraunces",serif;font-weight:900;letter-spacing:.22em;font-size:.72rem}
+.plotbase{position:absolute;left:50%;bottom:-34px;margin-left:-190px;width:380px;height:70px;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(23,63,53,.35) 46px 48px),repeating-linear-gradient(0deg,transparent 0 22px,rgba(23,63,53,.35) 22px 24px),linear-gradient(135deg,#cfe0c8,#9dbb93);border:2px solid var(--pine);border-radius:10px;transform:rotateX(58deg)}
+.float-chip{position:absolute;background:var(--panel);border:1.5px solid var(--ink);border-radius:12px;padding:.45rem .75rem;font-weight:800;font-size:.8rem;box-shadow:var(--shadow);animation:bob 4.5s ease-in-out infinite;z-index:3}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.bar-row{display:grid;grid-template-columns:150px 1fr 92px;gap:.7rem;align-items:center;margin:.45rem 0;font-size:.9rem}
+.bar{height:16px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brick),var(--must));width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar.pine i{background:linear-gradient(90deg,var(--pine2),#7fb069)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+/* board */
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:1.2rem}
+.unit{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:1rem;transition:transform .2s}
+.unit:hover{transform:translateY(-4px) rotate(-.4deg)}
+.unit h3{font-size:1.15rem}.unit .meta{color:var(--mut);font-size:.85rem;margin:.3rem 0 .7rem}
+.unit button{width:100%}
+/* table / registers */
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.1rem 0}
+.tabs button{border:1.5px solid var(--ink);background:var(--panel);border-radius:999px;padding:.35rem .8rem;font-weight:700;font-size:.83rem}
+.tabs button.on{background:var(--brick);color:#fff7ea;border-color:var(--brick)}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:.55rem .6rem;border-bottom:2px solid var(--ink)}
+td{padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+tr:hover td{background:var(--panel2)}
+.mini{border:1.5px solid var(--ink);background:var(--panel);border-radius:8px;padding:.22rem .6rem;font-weight:700;font-size:.78rem}
+.mini:hover{background:var(--must)}
+/* labs */
+.lab label{display:block;font-size:.8rem;font-weight:700;color:var(--mut);margin:.55rem 0 .2rem}
+.lab input{width:100%}
+.lab .res{margin-top:.8rem;background:var(--panel2);border:1.5px dashed var(--brick);border-radius:12px;padding:.7rem .85rem;font-weight:700;min-height:3.2em}
+/* phone */
+.phone-wrap{display:grid;grid-template-columns:340px 1fr;gap:2rem;align-items:center}
+.phone{width:320px;margin:auto;background:var(--pine);border-radius:44px;padding:14px;box-shadow:var(--shadow);transform:rotate(-2deg)}
+.phone-in{background:var(--bg);border-radius:34px;padding:1.1rem;min-height:520px;display:flex;flex-direction:column}
+.phone-in h3{font-size:1.3rem}
+.app-card{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:.85rem;margin:.6rem 0}
+.progress{height:12px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--pine2),var(--must))}
+.app-tabs{display:flex;gap:.35rem;margin-top:auto}
+.app-tabs button{flex:1;border:1.5px solid var(--ink);background:var(--panel);border-radius:10px;padding:.45rem 0;font-weight:800;font-size:.78rem}
+.app-tabs button.on{background:var(--brick);color:#fff7ea}
+/* shop */
+.shop-card h3{font-size:1.12rem}
+.price{font-family:"Fraunces",serif;font-size:1.4rem;font-weight:900;color:var(--brick2)}
+[data-theme="dark"] .price{color:var(--brick)}
+.stars{color:var(--must);letter-spacing:.1em}
+.letter{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:1.2rem;white-space:pre-line}
+footer{border-top:2px solid var(--ink);padding:2rem 1.1rem 6rem;text-align:center;color:var(--mut);font-size:.88rem}
+/* palette */
+#palette{position:fixed;inset:0;background:rgba(20,16,8,.55);display:none;place-items:start center;z-index:90;padding-top:9vh}
+#palette.open{display:grid}
+.palette-box{background:var(--panel);width:min(560px,92vw);border-radius:18px;border:2px solid var(--ink);padding:1rem;max-height:74vh;overflow:auto}
+.palette-box button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:.55rem .4rem;font-weight:600}
+.palette-box button:hover{background:var(--panel2)}
+/* dock */
+.dock{display:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:70;background:var(--pine);border-radius:999px;padding:.4rem;gap:.2rem;box-shadow:var(--shadow)}
+.dock button{background:none;border:0;color:#f6efe3;font-weight:800;font-size:.74rem;padding:.45rem .7rem;border-radius:999px}
+.dock button.on{background:var(--brick)}
+/* signature mascot */
+#forge-signature-mascot{position:fixed;right:16px;bottom:16px;z-index:65;width:54px;height:54px;display:grid;place-items:center;filter:drop-shadow(0 8px 16px rgba(0,0,0,.3));animation:bob 5s ease-in-out infinite}
+@media(max-width:900px){.hero,.phone-wrap{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.grid3,.grid2{grid-template-columns:1fr}.units{grid-template-columns:repeat(2,1fr)}.topnav{display:none}.dock{display:flex}.stage{min-height:400px}}
+@media(max-width:540px){.units{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:104px 1fr 76px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<div class="logo"><span class="stamp">ঠ</span><span>THIKANA<small>DEVELOPER SALES OS</small></span></div>
+<nav class="topnav" id="topnav" aria-label="Chapters"></nav>
+<button class="pillbtn" id="palette-btn" type="button">⌘K Screens</button>
+<button class="pillbtn" id="theme-btn" type="button">Dark</button>
+<button class="pillbtn" id="cur-btn" type="button">USD</button>
+</div></header>
+<main>
+<!-- 1 OVERVIEW -->
+<section class="sec" id="sec-overview">
+<div class="hero">
+<div>
+<p class="kicker">Chapter 01 · Overview · ঠিকানা</p>
+<h1>Every unit booked once. <em>Every taka accounted.</em></h1>
+<p class="sub">THIKANA is the sales operating system for plot &amp; flat developers — unit inventory that refuses double-booking, an installment ledger with notice rules, channel-partner commissions, and deed-to-handover tracking in one warm, deed-stamp workspace.</p>
+<div class="chips"><span class="chip">1,240 units tracked</span><span class="chip">70% booked</span><span class="chip">No double-booking</span></div>
+<button class="btn" data-goto="board" type="button">Open unit board</button>
+<button class="btn ghost" data-goto="labs" type="button">Try sales labs</button>
+<p style="margin-top:.9rem;color:var(--mut);font-size:.85rem">All names, projects and figures are fictional demo data. Original fictional brand.</p>
+</div>
+<div class="stage" id="stage">
+<div class="building" id="building" aria-label="3D project tower">
+<div class="roof">THIKANA HEIGHTS</div>
+<div class="plotbase"></div>
+</div>
+<span class="float-chip" style="top:6%;left:2%">868 booked</span>
+<span class="float-chip" style="top:34%;right:0;animation-delay:1.2s">310 available</span>
+<span class="float-chip" style="bottom:8%;left:6%;animation-delay:2.1s">62 on hold</span>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi"><b>1,240</b><span>Total units across 18 projects</span></div>
+<div class="kpi"><b>868</b><span>Booked units (70%)</span></div>
+<div class="kpi"><b data-usd="4860000">$4.86M</b><span>Collected this cycle (90%)</span></div>
+<div class="kpi"><b>37</b><span>Installments overdue</span></div>
+</div>
+<div class="grid2" style="margin-top:1rem">
+<div class="card reveal"><h3>Sales funnel</h3>
+<div class="bar-row"><span>Inquiries</span><div class="bar"><i data-w="100"></i></div><b>4,340</b></div>
+<div class="bar-row"><span>Site visits</span><div class="bar"><i data-w="50"></i></div><b>2,170 (50%)</b></div>
+<div class="bar-row"><span>Bookings</span><div class="bar"><i data-w="20"></i></div><b>868 (20%)</b></div>
+<p style="color:var(--mut);font-size:.88rem">Half of inquiries reach a site visit; one in five becomes a booking.</p></div>
+<div class="card reveal"><h3>Inventory mix</h3>
+<div class="bar-row"><span>Flats</span><div class="bar pine"><i data-w="60"></i></div><b>744 (60%)</b></div>
+<div class="bar-row"><span>Plots</span><div class="bar pine"><i data-w="30"></i></div><b>372 (30%)</b></div>
+<div class="bar-row"><span>Commercial</span><div class="bar pine"><i data-w="10"></i></div><b>124 (10%)</b></div>
+<p style="color:var(--mut);font-size:.88rem">Dhaka 620 · Chattogram 310 · Khulna 186 · Sylhet 124 = 1,240 units.</p></div>
+</div>
+<div class="card reveal" style="margin-top:1rem"><h3>Collection this cycle</h3>
+<div class="bar-row"><span>Collected</span><div class="bar"><i data-w="90"></i></div><b>$4.86M</b></div>
+<div class="bar-row"><span>Still due</span><div class="bar pine"><i data-w="10"></i></div><b>$0.54M</b></div>
+<p style="color:var(--mut);font-size:.88rem">$4.86M + $0.54M = $5.40M cycle target · 90% collected · 37 installments overdue across 868 active bookings.</p></div>
+</section>
+<!-- 2 BOARD -->
+<section class="sec" id="sec-board">
+<p class="kicker">Chapter 02 · Unit Board</p><h2>The board that refuses a double sale</h2>
+<p class="lede">Advance a unit Available → Held → Booked. Once booked, THIKANA locks it — a second booking on the same unit is refused, every time.</p>
+<div class="units" id="units"></div>
+<p class="out" id="board-out" role="status"></p>
+</section>
+<!-- 3 DESK -->
+<section class="sec" id="sec-desk">
+<p class="kicker">Chapter 03 · Installment Desk</p><h2>Due, overdue — and the 60-day rule</h2>
+<p class="lede">Send a registered notice for an overdue installment. Cancellation is refused until the 60-day notice window has run — the desk enforces the rule, not memory.</p>
+<div class="card" style="margin-top:1.2rem;overflow-x:auto"><table>
+<thead><tr><th>Installment</th><th>Buyer</th><th>Unit</th><th>Amount</th><th>State</th><th>Actions</th></tr></thead>
+<tbody id="desk-rows"></tbody></table></div>
+<p class="out" id="desk-out" role="status"></p>
+</section>
+<!-- 4 LABS -->
+<section class="sec" id="sec-labs">
+<p class="kicker">Chapter 04 · Sales Labs</p><h2>Four open-maths labs</h2>
+<p class="lede">Every number shows its working. Invalid inputs are refused, not silently corrected. Demo models — not financial or legal advice.</p>
+<div class="grid2" style="margin-top:1.2rem">
+<div class="card lab"><h3>Lab 1 · Installment plan</h3>
+<label for="lab1-price">Unit price ($)</label><input id="lab1-price" type="number" value="120000">
+<label for="lab1-pct">Booking money (%)</label><input id="lab1-pct" type="number" value="10">
+<label for="lab1-months">Installments (months)</label><input id="lab1-months" type="number" value="36">
+<button class="btn" id="lab1-btn" type="button" style="margin-top:.8rem">Calculate plan</button>
+<div class="res" id="lab1-out"></div></div>
+<div class="card lab"><h3>Lab 2 · Late interest</h3>
+<label for="lab2-amt">Overdue amount ($)</label><input id="lab2-amt" type="number" value="3000">
+<label for="lab2-rate">Interest (% per year)</label><input id="lab2-rate" type="number" value="10">
+<label for="lab2-days">Days late</label><input id="lab2-days" type="number" value="45">
+<button class="btn" id="lab2-btn" type="button" style="margin-top:.8rem">Calculate interest</button>
+<div class="res" id="lab2-out"></div></div>
+<div class="card lab"><h3>Lab 3 · Channel commission</h3>
+<label for="lab3-price">Sale price ($)</label><input id="lab3-price" type="number" value="120000">
+<label for="lab3-rate">Commission (%)</label><input id="lab3-rate" type="number" value="2.5">
+<label for="lab3-split">Partner share of commission (%)</label><input id="lab3-split" type="number" value="80">
+<button class="btn" id="lab3-btn" type="button" style="margin-top:.8rem">Calculate commission</button>
+<div class="res" id="lab3-out"></div></div>
+<div class="card lab"><h3>Lab 4 · Handover-delay compensation</h3>
+<label for="lab4-paid">Amount buyer has paid ($)</label><input id="lab4-paid" type="number" value="96000">
+<label for="lab4-rate">Compensation (% of paid)</label><input id="lab4-rate" type="number" value="15">
+<label for="lab4-parts">Payable in installments</label><input id="lab4-parts" type="number" value="3">
+<button class="btn" id="lab4-btn" type="button" style="margin-top:.8rem">Calculate compensation</button>
+<div class="res" id="lab4-out"></div></div>
+</div>
+</section>
+<!-- 5 REGISTERS -->
+<section class="sec" id="sec-registers">
+<p class="kicker">Chapter 05 · Registers</p><h2 id="reg-title">Registers — Bookings</h2>
+<p class="lede">Twelve working registers. Search, filter by state, add with duplicate refusal, advance state, export CSV. Empty results say so honestly.</p>
+<div class="tabs" id="reg-tabs"></div>
+<div class="toolbar">
+<input id="reg-q" type="search" placeholder="Search this register…" aria-label="Search register">
+<select id="reg-filter" aria-label="Filter by state"><option value="">All states</option></select>
+<input id="reg-new-id" placeholder="New ID e.g. BK-7109" aria-label="New record ID">
+<button class="btn pine" id="reg-add" type="button">Add record</button>
+<button class="btn ghost" id="reg-csv" type="button">Export CSV</button>
+</div>
+<div class="card" style="overflow-x:auto"><table>
+<thead><tr><th>ID</th><th>Name / Buyer</th><th>City</th><th>Detail</th><th>Amount</th><th>State</th><th></th></tr></thead>
+<tbody id="reg-rows"></tbody></table>
+<p id="reg-empty" hidden style="padding:1rem;font-weight:700">No records match — nothing hidden, try a different search.</p></div>
+<p class="out" id="reg-out" role="status"></p>
+</section>
+<!-- 6 PHONE APP -->
+<section class="sec" id="sec-app">
+<p class="kicker">Chapter 06 · Buyer App</p><h2>The buyer’s pocket ledger</h2>
+<div class="phone-wrap" style="margin-top:1.2rem">
+<div class="phone"><div class="phone-in">
+<p class="bn" style="color:var(--brick);font-weight:600">আসসালামু আলাইকুম</p>
+<h3>Nusrat Jahan</h3>
+<p style="color:var(--mut);font-size:.86rem">Flat A-7B · Thikana Heights, Dhaka</p>
+<div class="app-card"><b>62% paid</b><div class="progress" style="margin:.45rem 0"><i></i></div>
+<span style="font-size:.85rem;color:var(--mut)">$74,400 of $120,000 · 22 of 36 installments</span></div>
+<div class="app-card"><b>Next installment $3,000</b><br><span style="font-size:.85rem;color:var(--mut)">Due on the 10th · bKash / Nagad / bank</span></div>
+<div class="app-card" id="app-note"><b>Handover on track</b><br><span style="font-size:.85rem;color:var(--mut)">Structure complete · finishing stage</span></div>
+<button class="btn" id="app-sync" type="button">Sync ledger</button>
+<nav class="app-tabs" id="app-tabs">
+<button type="button" class="on">Home</button><button type="button">Payments</button><button type="button">Documents</button><button type="button">More</button>
+</nav>
+</div></div>
+<div>
+<p class="lede">Buyers see exactly what the desk sees: paid percentage, next installment, documents and handover stage — in English and Bangla, no phone call to the sales office needed.</p>
+<div class="grid2" style="margin-top:1rem">
+<div class="card"><h3>Receipts, instantly</h3><p style="color:var(--mut)">Every payment posts a numbered receipt to the buyer app the moment the desk confirms it.</p></div>
+<div class="card"><h3>Notice, never surprise</h3><p style="color:var(--mut)">Due reminders arrive before the date; overdue notices show the interest maths openly.</p></div>
+</div>
+</div></div>
+</section>
+<!-- 7 VISIT -->
+<section class="sec" id="sec-visit">
+<p class="kicker">Chapter 07 · Site Visits</p><h2>Book a site visit</h2>
+<p class="lede">Dhaka, Chattogram, Khulna and Sylhet project offices. Past dates, bad mobile numbers and duplicate bookings are refused.</p>
+<div class="card" style="margin-top:1.2rem;max-width:640px">
+<label for="bk-name" style="font-weight:700;font-size:.85rem">Your name</label>
+<input id="bk-name" value="Nusrat Jahan" style="width:100%;margin:.3rem 0 .8rem">
+<label for="bk-phone" style="font-weight:700;font-size:.85rem">BD mobile</label>
+<input id="bk-phone" value="01712345678" style="width:100%;margin:.3rem 0 .8rem">
+<label for="bk-city" style="font-weight:700;font-size:.85rem">Project city</label>
+<select id="bk-city" style="width:100%;margin:.3rem 0 .8rem"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option></select>
+<label for="bk-date" style="font-weight:700;font-size:.85rem">Visit date</label>
+<input id="bk-date" type="date" style="width:100%;margin:.3rem 0 1rem">
+<button class="btn" id="bk-btn" type="button">Request visit</button>
+<p class="out" id="bk-out" role="status"></p>
+</div>
+</section>
+<!-- 8 LETTERS -->
+<section class="sec" id="sec-letters">
+<p class="kicker">Chapter 08 · Correspondence</p><h2>Letters in English &amp; Bangla</h2>
+<div class="grid2" style="margin-top:1.2rem">
+<div><div class="letter" id="letter-en">Dear Nusrat Jahan,
+Your installment of $3,000 for Flat A-7B (Thikana Heights, Dhaka) is due on the 10th. Pay by bKash, Nagad or bank transfer and your receipt will appear in the buyer app instantly.
+— THIKANA Sales Desk (demo letter)</div>
+<button class="btn ghost" data-copy="letter-en" type="button" style="margin-top:.7rem">Copy English</button></div>
+<div><div class="letter bn" id="letter-bn">প্রিয় নুসরাত জাহান,
+ঠিকানা হাইটস, ঢাকার ফ্ল্যাট A-7B-এর $3,000 কিস্তি আগামী ১০ তারিখে প্রাপ্য। বিকাশ, নগদ বা ব্যাংক ট্রান্সফারে পরিশোধ করলে রসিদ সঙ্গে সঙ্গে বায়ার অ্যাপে দেখা যাবে।
+— THIKANA সেলস ডেস্ক (ডেমো চিঠি)</div>
+<button class="btn ghost" data-copy="letter-bn" type="button" style="margin-top:.7rem">Copy Bangla</button></div>
+</div>
+<p class="out" id="copy-out" role="status"></p>
+</section>
+<!-- 9 SHOP -->
+<section class="sec" id="sec-shop">
+<p class="kicker">Chapter 09 · Modules Shop</p><h2>Add modules as you grow</h2>
+<div class="toolbar">
+<input id="shop-q" type="search" placeholder="Search modules…" aria-label="Search modules">
+<select id="shop-cat" aria-label="Module category"><option value="">All categories</option><option>Sales</option><option>Finance</option><option>Legal</option></select>
+<select id="shop-sort" aria-label="Sort modules"><option value="pop">Most popular</option><option value="low">Price: low first</option><option value="high">Price: high first</option></select>
+<span class="tag held" id="wish-count">Wishlist: 0</span>
+</div>
+<div class="grid3" id="shop-grid"></div>
+<p id="shop-empty" hidden style="font-weight:700;padding:1rem 0">No modules match — try another search.</p>
+<div class="grid3" style="margin-top:1.4rem">
+<div class="card"><p class="stars">★★★★★</p><p>“The double-booking lock alone paid for it.”</p><p style="color:var(--mut);font-size:.85rem">Demo review — sample copy, not real customer reviews.</p></div>
+<div class="card"><p class="stars">★★★★★</p><p>“Installment notices stopped being a spreadsheet.”</p><p style="color:var(--mut);font-size:.85rem">Demo review — sample copy, not real customer reviews.</p></div>
+<div class="card"><p class="stars">★★★★☆</p><p>“Buyers check the app instead of calling us.”</p><p style="color:var(--mut);font-size:.85rem">Demo review — sample copy, not real customer reviews.</p></div>
+</div>
+</section>
+<!-- 10 HOUSE BOOK -->
+<section class="sec" id="sec-house">
+<p class="kicker">Chapter 10 · House Book</p><h2>Rules of the house</h2>
+<div class="grid3" style="margin-top:1.2rem">
+<div class="card"><h3>One unit, one buyer</h3><p style="color:var(--mut)">A booked unit locks instantly. Releasing it needs a recorded cancellation — never a quiet overwrite.</p></div>
+<div class="card"><h3>Notice before penalty</h3><p style="color:var(--mut)">Overdue installments get a registered notice and a 60-day window before any cancellation step.</p></div>
+<div class="card"><h3>Deed after full payment</h3><p style="color:var(--mut)">Registration and handover are tracked as dated stages, visible to buyer and desk alike.</p></div>
+<div class="card"><h3>Honest demo data</h3><p style="color:var(--mut)">Every project, buyer and figure in this kit is fictional demo data, labelled as such.</p></div>
+<div class="card"><h3>Agency source included</h3><p style="color:var(--mut)">Agency licence includes full source code. Figma file in preparation for this kit.</p></div>
+<div class="card"><h3>Two languages</h3><p style="color:var(--mut)">Buyer letters and app greetings ship in English and Bangla out of the box.</p></div>
+</div>
+</section>
+<!-- 11 PRICING -->
+<section class="sec" id="sec-pricing">
+<p class="kicker">Chapter 11 · Pricing &amp; Checkout</p><h2>One price, Launch Offer −20%</h2>
+<div class="grid3" style="margin-top:1.2rem">
+<div class="card"><h3>Starter</h3><p class="price">$49</p><p style="color:var(--mut)">Unit board + bookings register for one project.</p></div>
+<div class="card" style="border:2.5px solid var(--brick)"><h3>Developer OS</h3><p class="price">$87</p><p style="color:var(--mut)">All 24 screens: board, desk, labs, 12 registers, buyer app. Launch Offer −20% applies in shop.</p></div>
+<div class="card"><h3>Agency</h3><p class="price">$149</p><p style="color:var(--mut)">Agency licence includes full source code for client builds.</p></div>
+</div>
+<div class="card" style="margin-top:1.2rem;max-width:640px">
+<h3>Demo checkout</h3>
+<p style="color:var(--mut)">Developer OS $87 → Launch Offer −20% → <b id="ck-total">$69.60</b></p>
+<div class="toolbar"><input id="ck-coupon" placeholder="Coupon code" aria-label="Coupon code">
+<button class="btn pine" id="ck-apply" type="button">Apply</button></div>
+<div class="toolbar">
+<button class="btn" data-pay="bKash" type="button">Pay with bKash</button>
+<button class="btn" data-pay="Nagad" type="button">Pay with Nagad</button>
+<button class="btn ghost" data-pay="Card" type="button">Pay with Card</button>
+</div>
+<p class="out" id="ck-out" role="status"></p>
+<p style="color:var(--mut);font-size:.85rem">Demo checkout — no real payment is taken on this page. Try coupon THIKANA10.</p>
+</div>
+</section>
+<!-- 12 SETTINGS -->
+<section class="sec" id="sec-settings">
+<p class="kicker">Chapter 12 · Settings</p><h2>Make it yours</h2>
+<div class="card" style="margin-top:1.2rem;max-width:640px">
+<p style="margin-bottom:.8rem"><b>Theme</b> — dark and light, remembered on this device.</p>
+<button class="btn ghost" id="set-theme" type="button">Toggle theme</button>
+<p style="margin:1.1rem 0 .8rem"><b>Currency</b> — USD / BDT at a demo rate of 122, remembered.</p>
+<button class="btn ghost" id="set-cur" type="button">Toggle currency</button>
+<p style="margin:1.1rem 0 .8rem"><b>Signature mascot</b> — the small crystal mark, removable any time.</p>
+<button class="btn ghost" id="set-mascot" type="button">Hide mascot</button>
+<p class="out" id="set-out" role="status"></p>
+</div>
+</section>
+</main>
+<footer>THIKANA — Developer Plot &amp; Flat Sales OS · UI/UX FORGE kit · Fictional demo data · Figma file in preparation · Agency licence includes full source code</footer>
+<nav class="dock" id="dock" aria-label="Quick navigation">
+<button type="button" data-goto="overview" class="on">Home</button>
+<button type="button" data-goto="board">Units</button>
+<button type="button" data-goto="desk">Desk</button>
+<button type="button" data-goto="registers">Registers</button>
+<button type="button" data-goto="shop">Shop</button>
+</nav>
+<div id="palette" role="dialog" aria-label="Screen directory"><div class="palette-box">
+<div class="toolbar" style="margin-top:0"><b class="serif" style="font-size:1.15rem">24-screen directory</b>
+<button class="mini" id="palette-close" type="button" style="margin-left:auto">Close ✕</button></div>
+<div id="palette-list"></div>
+</div></div>
+<!-- forge-signature-mascot : removable Blouver S signature. Delete this whole block to remove; nothing else depends on it. -->
+<div id="forge-signature-mascot" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 46 46"><defs><linearGradient id="cry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset=".55" stop-color="#7cc7e8"/><stop offset="1" stop-color="#3d7ea6"/></linearGradient></defs><polygon points="23,3 38,16 31,41 15,41 8,16" fill="url(#cry)" opacity=".92"/><polygon points="23,3 30,16 23,41 15,41 8,16" fill="#ffffff" opacity=".28"/><circle cx="18" cy="22" r="2.2" fill="#173f35"/><circle cx="28" cy="22" r="2.2" fill="#173f35"/><path d="M18 29 Q23 33 28 29" stroke="#173f35" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+<!-- /forge-signature-mascot -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const CHAPTERS=[['overview','Overview'],['board','Unit Board'],['desk','Installment Desk'],['labs','Sales Labs'],['registers','Registers'],['app','Buyer App'],['visit','Site Visits'],['letters','Letters'],['shop','Modules Shop'],['house','House Book'],['pricing','Pricing'],['settings','Settings']];
+const REGISTERS={
+'Projects':[['PR-101','Thikana Heights','Dhaka','240 flats · 14 floors','$120,000 avg','Selling'],['PR-102','Nodi View Plots','Khulna','180 plots · riverside','$38,500 avg','Selling'],['PR-103','Paharika Residences','Chattogram','160 flats · hill view','$96,000 avg','Launching'],['PR-104','Haor Garden City','Sylhet','220 plots · garden blocks','$31,200 avg','Selling']],
+'Units':[['U-7B','Flat A-7B · Thikana Heights','Dhaka','1,450 sq ft · 3 bed','$120,000','Booked'],['U-9C','Flat B-9C · Thikana Heights','Dhaka','1,280 sq ft · 3 bed','$104,500','Available'],['PL-44','Plot 44 · Nodi View','Khulna','5 katha · corner','$38,500','Held'],['U-3A','Flat A-3A · Paharika','Chattogram','1,150 sq ft · 2 bed','$96,000','Available']],
+'Bookings':[['BK-7101','Nusrat Jahan','Dhaka','Flat A-7B · Thikana Heights','$120,000','Active'],['BK-7102','Tanvir Ahmed','Chattogram','Flat A-3A · Paharika','$96,000','Active'],['BK-7103','Sharmin Akter','Khulna','Plot 44 · Nodi View','$38,500','Held'],['BK-7104','Rifat Hasan','Sylhet','Plot 12 · Haor Garden','$31,200','Active']],
+'Buyers':[['BY-501','Nusrat Jahan','Dhaka','62% paid · 22/36','$74,400 paid','Current'],['BY-502','Tanvir Ahmed','Chattogram','40% paid · 14/36','$38,400 paid','Current'],['BY-503','Sharmin Akter','Khulna','10% paid · booking','$3,850 paid','Held'],['BY-504','Rifat Hasan','Sylhet','85% paid · 30/36','$26,520 paid','Current']],
+'Installments':[['IN-9001','Nusrat Jahan','Dhaka','Installment 23 of 36','$3,000','Due'],['IN-9002','Tanvir Ahmed','Chattogram','Installment 15 of 36','$2,400','Overdue'],['IN-9003','Rifat Hasan','Sylhet','Installment 31 of 36','$780','Paid'],['IN-9004','Sharmin Akter','Khulna','Installment 2 of 36','$963','Due']],
+'Receipts':[['RC-3301','Nusrat Jahan','Dhaka','bKash · installment 22','$3,000','Issued'],['RC-3302','Rifat Hasan','Sylhet','Bank · installment 30','$780','Issued'],['RC-3303','Tanvir Ahmed','Chattogram','Nagad · installment 14','$2,400','Issued'],['RC-3304','Sharmin Akter','Khulna','Bank · booking money','$3,850','Issued']],
+'Channel Partners':[['CP-201','Padma Properties','Dhaka','42 bookings this year','$126,000 earned','Active'],['CP-202','Sagorika Realty','Chattogram','27 bookings this year','$71,400 earned','Active'],['CP-203','Rupsha Homes','Khulna','18 bookings this year','$34,900 earned','Active'],['CP-204','Surma Estates','Sylhet','15 bookings this year','$28,300 earned','Review']],
+'Site Visits':[['SV-801','Nusrat Jahan','Dhaka','Thikana Heights · model flat','—','Completed'],['SV-802','Ariful Islam','Dhaka','Thikana Heights · rooftop','—','Scheduled'],['SV-803','Mitu Rani','Khulna','Nodi View Plots · block C','—','Scheduled'],['SV-804','Hasan Mahmud','Sylhet','Haor Garden City · gate 2','—','Completed']],
+'Deeds & Handover':[['DH-601','Rifat Hasan','Sylhet','Plot 12 · deed registration','$1,560 fee','Registered'],['DH-602','Nusrat Jahan','Dhaka','Flat A-7B · handover stage','—','Finishing'],['DH-603','Tanvir Ahmed','Chattogram','Flat A-3A · deed queue','—','Queued'],['DH-604','Sharmin Akter','Khulna','Plot 44 · mutation','—','In progress']],
+'Notices':[['NT-401','Tanvir Ahmed','Chattogram','Registered notice · 60-day window','—','Sent'],['NT-402','Karim Uddin','Dhaka','Reminder · installment due','—','Sent'],['NT-403','Selina Parvin','Khulna','Registered notice · 60-day window','—','Window running'],['NT-404','Omar Faruk','Sylhet','Handover delay letter','—','Sent']],
+'Commissions':[['CM-301','Padma Properties','Dhaka','BK-7101 · 2.5% of $120,000','$3,000','Payable'],['CM-302','Sagorika Realty','Chattogram','BK-7102 · 2.5% of $96,000','$2,400','Paid'],['CM-303','Rupsha Homes','Khulna','BK-7103 · 2.5% of $38,500','$963','Held'],['CM-304','Surma Estates','Sylhet','BK-7104 · 2.5% of $31,200','$780','Payable']],
+'Audit Events':[['AU-101','System','Dhaka','Double-booking attempt refused · U-7B','—','Logged'],['AU-102','Sales Desk','Dhaka','Notice sent · NT-401','—','Logged'],['AU-103','System','Khulna','Hold expired · Plot 44 released','—','Logged'],['AU-104','Accounts','Sylhet','Receipt issued · RC-3302','—','Logged']]};
+const REG_FLOW=['New','Active','Current','Due','Selling','Available','Scheduled','Sent','Payable','Issued','Logged','Held','Overdue','Booked','Paid','Completed','Registered','Done'];
+/* nav + palette */
+const nav=$('#topnav');
+CHAPTERS.forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.goto=id;nav.appendChild(b)});
+function goto(id){const el=$('#sec-'+id);if(el)el.scrollIntoView({behavior:'smooth'});$$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.goto===id))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)goto(g.dataset.goto)});
+const pal=$('#palette'),palList=$('#palette-list');
+CHAPTERS.forEach(([id,label],i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+label;b.onclick=()=>{pal.classList.remove('open');goto(id)};palList.appendChild(b)});
+Object.keys(REGISTERS).forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(13+i)+'. Register — '+name;b.onclick=()=>{pal.classList.remove('open');setRegister(name);goto('registers')};palList.appendChild(b)});
+$('#palette-btn').onclick=()=>pal.classList.add('open');
+$('#palette-close').onclick=()=>pal.classList.remove('open');
+pal.addEventListener('click',e=>{if(e.target===pal)pal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.toggle('open')}});
+/* building */
+const building=$('#building');
+for(let f=0;f<6;f++){const d=document.createElement('div');d.className='floor';d.style.bottom=(f*58)+'px';d.style.setProperty('--i',f);
+let wins='';for(let w=0;w<4;w++){const cls=(f*4+w)%5===0?'sold':((f+w)%3===0?'lit':'');wins+='<span class="win '+cls+'"></span>'}
+d.innerHTML='<label>L'+(f+1)+'</label>'+wins;building.appendChild(d)}
+const stage=$('#stage');
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;building.style.transform='rotateY('+(x*26)+'deg) rotateX('+(-y*14)+'deg)'});
+stage.addEventListener('pointerleave',()=>building.style.transform='');
+/* reveal + bars */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%')}}),{threshold:.2});
+$$('.reveal').forEach(el=>io.observe(el))}else{$$('.reveal').forEach(el=>{el.classList.add('in');el.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%')})}
+$$('.card:not(.reveal) .bar i').forEach(i=>i.style.width=i.dataset.w+'%');
+/* board */
+const UNITS=[['U-7B','Flat A-7B','Thikana Heights · Dhaka · 1,450 sq ft','$120,000','Booked'],['U-9C','Flat B-9C','Thikana Heights · Dhaka · 1,280 sq ft','$104,500','Available'],['PL-44','Plot 44','Nodi View · Khulna · 5 katha corner','$38,500','Held'],['U-3A','Flat A-3A','Paharika · Chattogram · 1,150 sq ft','$96,000','Available'],['PL-12','Plot 12','Haor Garden · Sylhet · 4 katha','$31,200','Booked'],['U-11D','Flat C-11D','Thikana Heights · Dhaka · 1,690 sq ft','$138,000','Available'],['SH-02','Shop S-02','Thikana Heights · Dhaka · ground floor','$74,000','Held'],['PL-57','Plot 57','Nodi View · Khulna · 3 katha','$24,900','Available']];
+const NEXT={Available:'Held',Held:'Booked'};
+function renderUnits(){$('#units').innerHTML=UNITS.map((u,i)=>'<article class="unit"><h3>'+u[1]+'</h3><p class="meta">'+u[0]+' · '+u[2]+'</p><p class="price" style="font-size:1.15rem">'+u[3]+'</p><p style="margin:.5rem 0"><span class="tag '+(u[4]==='Available'?'avail':u[4]==='Held'?'held':'booked')+'">'+u[4]+'</span></p><button class="btn '+(u[4]==='Booked'?'ghost':'pine')+'" type="button" data-adv="'+i+'">'+(u[4]==='Booked'?'Try booking again':u[4]==='Available'?'Place hold':'Confirm booking')+'</button></article>').join('')}
+renderUnits();
+$('#units').addEventListener('click',e=>{const b=e.target.closest('[data-adv]');if(!b)return;const u=UNITS[+b.dataset.adv];const out=$('#board-out');
+if(u[4]==='Booked'){out.textContent='Refused: '+u[1]+' ('+u[0]+') is already booked — double-booking is locked.';out.className='out bad';return}
+u[4]=NEXT[u[4]];renderUnits();out.textContent=u[1]+' ('+u[0]+') advanced to '+u[4]+'.';out.className='out good'});
+/* desk */
+const DESK=[['IN-9001','Nusrat Jahan','Flat A-7B','$3,000','Due'],['IN-9002','Tanvir Ahmed','Flat A-3A','$2,400','Overdue'],['IN-9005','Karim Uddin','Flat B-9C','$2,900','Overdue'],['IN-9004','Sharmin Akter','Plot 44','$963','Due']];
+const noticed=new Set();
+function renderDesk(){$('#desk-rows').innerHTML=DESK.map((r,i)=>'<tr><td class="mono">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td><span class="tag '+(r[4]==='Overdue'?'late':'warn')+'">'+r[4]+'</span></td><td><button class="mini" type="button" data-notice="'+i+'">Send notice</button> <button class="mini" type="button" data-cancel="'+i+'">Cancel booking</button></td></tr>').join('')}
+renderDesk();
+$('#desk-rows').addEventListener('click',e=>{const out=$('#desk-out');
+const n=e.target.closest('[data-notice]'),c=e.target.closest('[data-cancel]');
+if(n){const r=DESK[+n.dataset.notice];
+if(noticed.has(r[0])){out.textContent='Refused: duplicate notice for '+r[0]+' — one registered notice per installment.';out.className='out bad';return}
+noticed.add(r[0]);out.textContent='Registered notice sent for '+r[0]+' ('+r[1]+'). 60-day window started.';out.className='out good'}
+if(c){const r=DESK[+c.dataset.cancel];
+out.textContent='Refused: '+r[1]+' cannot be cancelled before the 60-day registered-notice window runs out.';out.className='out bad'}});
+/* labs */
+function lab(id,fn){const run=()=>{const out=$('#'+id+'-out');const r=fn();out.textContent=r;out.style.color=r.startsWith('Refused')?'var(--bad)':''};$('#'+id+'-btn').onclick=run;run()}
+const num=id=>parseFloat($('#'+id).value);
+lab('lab1',()=>{const p=num('lab1-price'),pct=num('lab1-pct'),m=num('lab1-months');
+if(!(p>0)||!(pct>0&&pct<100)||!(m>=1&&m<=120))return 'Refused: price must be positive, booking 1–99%, months 1–120.';
+const book=p*pct/100,rest=p-book;return 'Booking money '+money(book)+' ('+pct+'% of '+money(p)+'). Remaining '+money(rest)+' ÷ '+m+' = '+money(rest/m)+'/month.'});
+lab('lab2',()=>{const a=num('lab2-amt'),r=num('lab2-rate'),d=num('lab2-days');
+if(!(a>0)||!(r>=0&&r<=50)||!(d>=0&&d<=3650))return 'Refused: amount must be positive, rate 0–50%, days 0–3650.';
+const i=a*r/100*d/365;return 'Interest '+money(a)+' × '+r+'% × '+d+'/365 = '+money(i)+'. Total payable '+money(a+i)+'.'});
+lab('lab3',()=>{const p=num('lab3-price'),r=num('lab3-rate'),s=num('lab3-split');
+if(!(p>0)||!(r>0&&r<=20)||!(s>0&&s<=100))return 'Refused: price positive, commission 0–20%, partner share 1–100%.';
+const total=p*r/100;return 'Commission '+money(p)+' × '+r+'% = '+money(total)+'. Partner receives '+money(total*s/100)+' ('+s+'%), house keeps '+money(total*(1-s/100))+'.'});
+lab('lab4',()=>{const p=num('lab4-paid'),r=num('lab4-rate'),n=num('lab4-parts');
+if(!(p>0)||!(r>0&&r<=100)||!(n>=1&&n<=12))return 'Refused: paid amount positive, rate 1–100%, installments 1–12.';
+const total=p*r/100;return 'Compensation '+money(p)+' × '+r+'% = '+money(total)+', payable as '+n+' × '+money(total/n)+'.'});
+/* registers */
+let curReg='Bookings';
+const regTabs=$('#reg-tabs');
+Object.keys(REGISTERS).forEach(name=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>setRegister(name);regTabs.appendChild(b)});
+function setRegister(name){curReg=name;$('#reg-title').textContent='Registers — '+name;
+$$('#reg-tabs button').forEach(b=>b.classList.toggle('on',b.textContent===name));
+const states=[...new Set(REGISTERS[name].map(r=>r[5]))];
+$('#reg-filter').innerHTML='<option value="">All states</option>'+states.map(s=>'<option>'+s+'</option>').join('');
+renderReg()}
+function renderReg(){const q=$('#reg-q').value.trim().toLowerCase(),f=$('#reg-filter').value;
+const rows=REGISTERS[curReg].filter(r=>(!f||r[5]===f)&&(!q||r.join(' ').toLowerCase().includes(q)));
+$('#reg-rows').innerHTML=rows.map(r=>'<tr><td class="mono">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td><span class="tag '+(r[5]==='Overdue'?'late':r[5]==='Held'||r[5]==='Due'?'warn':'ok')+'">'+r[5]+'</span></td><td><button class="mini" type="button" data-radv="'+r[0]+'">Advance</button></td></tr>').join('');
+$('#reg-empty').hidden=rows.length>0}
+$('#reg-q').addEventListener('input',renderReg);
+$('#reg-filter').addEventListener('change',renderReg);
+$('#reg-add').onclick=()=>{const id=$('#reg-new-id').value.trim();const out=$('#reg-out');
+if(!id){out.textContent='Refused: give the new record an ID first.';out.className='out bad';return}
+if(REGISTERS[curReg].some(r=>r[0].toLowerCase()===id.toLowerCase())){out.textContent='Refused: duplicate ID '+id+' already exists in '+curReg+'.';out.className='out bad';return}
+REGISTERS[curReg].push([id,'New entry','Dhaka','Added from register desk','—','New']);renderReg();
+out.textContent='Added '+id+' to '+curReg+'.';out.className='out good'};
+$('#reg-rows').addEventListener('click',e=>{const b=e.target.closest('[data-radv]');if(!b)return;
+const r=REGISTERS[curReg].find(x=>x[0]===b.dataset.radv);const i=REG_FLOW.indexOf(r[5]);
+r[5]=REG_FLOW[Math.min(i+1,REG_FLOW.length-1)]||'Done';renderReg();
+const out=$('#reg-out');out.textContent=r[0]+' advanced to: '+r[5]+'.';out.className='out good'});
+$('#reg-csv').onclick=()=>{const csv=['ID,Name,City,Detail,Amount,State'].concat(REGISTERS[curReg].map(r=>r.map(c=>'"'+c+'"').join(','))).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='thikana-'+curReg.toLowerCase().replace(/[^a-z]+/g,'-')+'.csv';a.click();
+const out=$('#reg-out');out.textContent='CSV exported for '+curReg+' ('+REGISTERS[curReg].length+' records).';out.className='out good'};
+setRegister('Bookings');
+/* buyer app */
+const APP_NOTES={Home:'<b>Handover on track</b><br><span style="font-size:.85rem;color:var(--mut)">Structure complete · finishing stage</span>',
+Payments:'<b>22 of 36 paid</b><br><span style="font-size:.85rem;color:var(--mut)">Next $3,000 due on the 10th · no overdue</span>',
+Documents:'<b>Deed queue position 4</b><br><span style="font-size:.85rem;color:var(--mut)">Agreement, receipts and allotment letter stored</span>',
+More:'<b>Sales desk</b><br><span style="font-size:.85rem;color:var(--mut)">Dhaka office · EN / Bangla support</span>'};
+$('#app-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$$('#app-tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#app-note').innerHTML=APP_NOTES[b.textContent]});
+$('#app-sync').onclick=()=>{$('#app-note').innerHTML='<b>Synced</b><br><span style="font-size:.85rem;color:var(--mut)">Ledger matches the sales desk · 62% paid</span>'};
+/* visit booking */
+const visits=new Set();
+$('#bk-btn').onclick=()=>{const out=$('#bk-out');const phone=$('#bk-phone').value.trim(),date=$('#bk-date').value,city=$('#bk-city').value,name=$('#bk-name').value.trim();
+if(!name){out.textContent='Refused: please add your name.';out.className='out bad';return}
+if(!/^01[3-9]\d{8}$/.test(phone)){out.textContent='Refused: enter a valid BD mobile (01XXXXXXXXX).';out.className='out bad';return}
+if(!date){out.textContent='Refused: pick a visit date.';out.className='out bad';return}
+if(new Date(date)<new Date(new Date().toISOString().slice(0,10))){out.textContent='Refused: that date is in the past.';out.className='out bad';return}
+const key=phone+'|'+city+'|'+date;
+if(visits.has(key)){out.textContent='Refused: duplicate visit already booked for that phone, city and date.';out.className='out bad';return}
+visits.add(key);out.textContent='Visit requested: '+name+' · '+city+' · '+date+'. Confirmation will follow by SMS (demo).';out.className='out good'};
+/* copy letters */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+try{await navigator.clipboard.writeText($('#'+b.dataset.copy).textContent)}catch(_){}
+const out=$('#copy-out');out.textContent='Copied — ready to send.';out.className='out good'});
+/* shop */
+const MODULES=[['Installment Ledger Pro','Finance',39,98],['Channel Partner Portal','Sales',29,91],['Deed & Mutation Tracker','Legal',34,87],['Buyer App White-label','Sales',49,95],['Notice & Legal Desk','Legal',24,83],['Collection Analytics','Finance',44,89]];
+const wishlist=new Set();
+function renderShop(){const q=$('#shop-q').value.trim().toLowerCase(),cat=$('#shop-cat').value,sort=$('#shop-sort').value;
+let items=MODULES.filter(m=>(!cat||m[1]===cat)&&(!q||m[0].toLowerCase().includes(q)));
+items.sort((a,b)=>sort==='low'?a[2]-b[2]:sort==='high'?b[2]-a[2]:b[3]-a[3]);
+$('#shop-grid').innerHTML=items.map(m=>'<article class="card shop-card"><span class="tag held">'+m[1]+'</span><h3 style="margin:.5rem 0">'+m[0]+'</h3><p class="price">$'+m[2]+'</p><p style="color:var(--mut);font-size:.86rem">Popularity '+m[3]+'/100 · demo module</p><button class="mini" type="button" data-wish="'+m[0]+'" style="margin-top:.6rem">'+(wishlist.has(m[0])?'♥ Wishlisted':'♡ Add to wishlist')+'</button></article>').join('');
+$('#shop-empty').hidden=items.length>0;$('#wish-count').textContent='Wishlist: '+wishlist.size}
+['shop-q','shop-cat','shop-sort'].forEach(id=>$('#'+id).addEventListener('input',renderShop));
+$('#shop-grid').addEventListener('click',e=>{const b=e.target.closest('[data-wish]');if(!b)return;
+wishlist.has(b.dataset.wish)?wishlist.delete(b.dataset.wish):wishlist.add(b.dataset.wish);renderShop()});
+renderShop();
+/* checkout */
+let coupon=false;
+$('#ck-apply').onclick=()=>{const out=$('#ck-out');
+if($('#ck-coupon').value.trim().toUpperCase()==='THIKANA10'){coupon=true;$('#ck-total').textContent='$62.64';
+out.textContent='THIKANA10 applied: $87 → $69.60 Launch Offer −20% → $62.64.';out.className='out good'}
+else{out.textContent='Refused: that coupon is not valid for this kit.';out.className='out bad'}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(!b)return;
+const out=$('#ck-out');out.textContent='Demo checkout via '+b.dataset.pay+' — total '+(coupon?'$62.64':'$69.60')+'. No real payment taken.';out.className='out good'});
+/* theme / currency / mascot */
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('thikana-theme',t);$('#theme-btn').textContent=t==='dark'?'Light':'Dark'}
+setTheme(localStorage.getItem('thikana-theme')||'light');
+const toggleTheme=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('#theme-btn').onclick=toggleTheme;$('#set-theme').onclick=()=>{toggleTheme();$('#set-out').textContent='Theme saved on this device.'};
+let cur=localStorage.getItem('thikana-cur')||'USD';
+function applyCur(){$('#cur-btn').textContent=cur;$$('[data-usd]').forEach(el=>{const v=+el.dataset.usd;
+el.textContent=cur==='USD'?'$'+(v/1000000).toFixed(2)+'M':'৳'+(v*122/10000000).toFixed(2)+' crore'})}
+applyCur();
+const toggleCur=()=>{cur=cur==='USD'?'BDT':'USD';localStorage.setItem('thikana-cur',cur);applyCur()};
+$('#cur-btn').onclick=toggleCur;$('#set-cur').onclick=()=>{toggleCur();$('#set-out').textContent='Currency: '+cur+' (demo rate of 122 BDT per USD).'};
+const mascot=$('#forge-signature-mascot');
+if(localStorage.getItem('thikana-mascot')==='hidden'&&mascot)mascot.style.display='none';
+$('#set-mascot').onclick=()=>{if(!mascot)return;const hide=mascot.style.display!=='none';
+mascot.style.display=hide?'none':'';localStorage.setItem('thikana-mascot',hide?'hidden':'shown');
+$('#set-mascot').textContent=hide?'Show mascot':'Hide mascot';$('#set-out').textContent=hide?'Signature mascot hidden.':'Signature mascot shown.'};
+</script>
+</body>
+</html>

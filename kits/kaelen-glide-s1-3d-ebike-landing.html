@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAELEN Glide S1 — 3D E-Bike Landing · UI/UX FORGE</title>
+<meta name="description" content="KAELEN Glide S1 animated 3D e-bike landing kit: 120 km range, 720 Wh battery, 85 Nm mid-drive, configurator, range and cost labs, test-ride booking. Original fictional brand, demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;800&family=Hind+Siliguri:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ead8;--paper:#fbf6ea;--ink:#141a33;--mut:#5d6178;--cob:#2440ff;--coral:#ff5a3c;--line:#e2d5ba;--card:#fffdf6;--chip:#141a33}
+body.dark{--bg:#0d1024;--paper:#12162f;--ink:#f2ecd9;--mut:#a7abc4;--line:#2a2f52;--card:#171c3a;--chip:#f4ead8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Hind Siliguri',sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(36,64,255,.05) 46px 47px)}
+h1,h2{font-family:Unbounded,sans-serif;line-height:1.04;margin:.2em 0}
+h1{font-size:clamp(38px,7vw,84px);font-weight:900}h2{font-size:clamp(26px,4.4vw,46px);font-weight:700}
+h1 em,h2 em{font-style:normal;color:var(--cob)}body.dark h1 em,body.dark h2 em{color:#8fa2ff}
+section{max-width:1180px;margin:0 auto;padding:64px 22px}
+.eyebrow{font-family:'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--coral);font-weight:700}
+.lead{color:var(--mut);font-size:18px;max-width:640px;line-height:1.6}
+.top{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:Unbounded;font-weight:900;letter-spacing:.08em}.logo span{color:var(--coral)}
+.btn{background:var(--cob);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer;font-size:15px}
+.btn:hover{transform:translateY(-1px)}.btn.coral{background:var(--coral)}.btn.small{padding:9px 16px;font-size:13px}
+.iconbtn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding-top:44px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{font-family:Unbounded;font-size:20px;display:block}.stat span{color:var(--mut);font-size:12px}
+.stage{position:relative;perspective:1100px;background:radial-gradient(600px 340px at 50% 30%,rgba(36,64,255,.18),transparent),var(--paper);border:1px solid var(--line);border-radius:28px;padding:34px 18px 54px;overflow:hidden}
+.sun{position:absolute;width:230px;height:230px;border-radius:50%;background:var(--coral);opacity:.9;right:34px;top:26px;box-shadow:0 0 80px rgba(255,90,60,.55)}
+.bikeWrap{position:relative;transform-style:preserve-3d;transition:transform .25s ease}
+.bikeWrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 22px rgba(20,26,51,.35))}
+.wheel{transform-origin:center;animation:spin 2.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.road{height:8px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--ink) 0 34px,transparent 34px 58px);animation:road 1s linear infinite;opacity:.75}
+@keyframes road{to{background-position:-58px 0}}
+.chip{position:absolute;background:var(--chip);color:var(--bg);border-radius:999px;padding:8px 14px;font-family:'JetBrains Mono';font-size:12px;font-weight:700;box-shadow:0 12px 26px rgba(0,0,0,.25);animation:float 4s ease-in-out infinite}
+body.dark .chip{color:#141a33}
+@keyframes float{50%{transform:translateY(-10px)}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h3{margin:.1em 0 .5em;font-family:Unbounded;font-size:17px}
+.card p{color:var(--mut);line-height:1.6}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-size:15px}
+.out{margin-top:14px;background:var(--paper);border:1px dashed var(--cob);border-radius:14px;padding:14px;font-family:'JetBrains Mono';font-size:14px;line-height:1.7;white-space:pre-line}
+.err{color:#d92d20;font-weight:700;min-height:20px;margin-top:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.pill{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700}
+.pill.on{background:var(--cob);color:#fff;border-color:var(--cob)}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);cursor:pointer;padding:0}
+.sw.on{border-color:var(--coral);transform:scale(1.12)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+tr.diff td{background:rgba(255,90,60,.09);font-weight:700}
+.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.prod .art{height:110px;border-radius:14px;display:grid;place-items:center;font-size:52px;margin-bottom:12px}
+.prod b{font-family:Unbounded;font-size:15px}.prod .pr{color:var(--cob);font-weight:800;font-size:18px}
+.phone{width:290px;margin:0 auto;background:#10142e;color:#f4ead8;border-radius:38px;padding:20px;border:6px solid #232a52;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.phone .bar{display:flex;justify-content:space-around;border-top:1px solid #2c3464;padding-top:12px;margin-top:16px;font-size:12px}
+.batt{height:12px;background:#2c3464;border-radius:99px;overflow:hidden}.batt i{display:block;height:100%;width:82%;background:linear-gradient(90deg,#2440ff,#ff5a3c)}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s ease}.reveal.in{opacity:1;transform:none}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:12px 0;font-family:Unbounded;font-weight:700;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.buybar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--chip);color:var(--bg);border-radius:18px;padding:12px 16px;align-items:center;justify-content:space-between;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+body.dark .buybar{color:#141a33}
+#palette{position:fixed;inset:0;background:rgba(10,12,30,.55);display:none;place-items:start center;padding-top:12vh;z-index:60}
+#palette .box{background:var(--card);color:var(--ink);width:min(520px,92vw);border-radius:20px;padding:18px}
+#paletteList button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 6px;cursor:pointer;color:var(--ink);font-size:15px}
+footer{border-top:1px solid var(--line);padding:34px 22px;color:var(--mut);max-width:1180px;margin:0 auto;line-height:1.7}
+/* === Blouver S signature mascot (delete this marked block + #forgeMascot to remove) === */
+#forgeMascot{position:fixed;right:18px;bottom:18px;z-index:50;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.6);background:linear-gradient(135deg,rgba(180,220,255,.85),rgba(255,255,255,.35));color:#2440ff;font-size:20px;cursor:pointer;box-shadow:0 14px 30px rgba(36,64,255,.35);animation:float 4.5s ease-in-out infinite}
+@media(max-width:860px){.hero,.grid2{grid-template-columns:1fr}.grid3,.shopgrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.buybar{display:flex}section{padding:44px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header class="top"><div class="logo">KAELEN<span>.</span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="iconbtn" onclick="openPalette()">⌘K Sections</button><button class="iconbtn" id="curBtn" onclick="toggleCurrency()">USD $</button><button class="iconbtn" onclick="toggleTheme()">◐ Theme</button><button class="btn small" onclick="document.getElementById('configurator').scrollIntoView({behavior:'smooth'})">Build yours — $1,899</button></div></header>
+
+<section class="hero" id="hero"><div>
+<div class="eyebrow">Glide S1 · City e-bike · 2026</div>
+<h1>The city, at <em>pedal speed.</em></h1>
+<p class="lead">A fictional flagship city e-bike with a 720 Wh battery, 85 Nm mid-drive and honest maths on every claim. No copied brand, no invented reviews — every number below can be checked in the labs.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn coral" onclick="document.getElementById('configurator').scrollIntoView({behavior:'smooth'})">Configure Glide S1</button><button class="iconbtn" onclick="document.getElementById('testride').scrollIntoView({behavior:'smooth'})">Book a test ride</button></div>
+<div class="stats">
+<div class="stat"><b>120 km</b><span>range, Eco assist</span></div>
+<div class="stat"><b>720 Wh</b><span>removable battery</span></div>
+<div class="stat"><b>85 Nm</b><span>mid-drive torque</span></div>
+<div class="stat"><b>21.4 kg</b><span>ready to ride</span></div>
+</div>
+<p style="color:var(--mut);font-size:13px">From <b id="heroPrice">$1,899</b> · <span id="curOut">$1,899 = ৳231,678 at demo rate 122</span></p>
+</div>
+<div class="stage" id="stage"><div class="sun"></div>
+<div class="chip" style="left:18px;top:22px">720 Wh · 120 km</div>
+<div class="chip" style="right:18px;top:120px;animation-delay:.8s">85 Nm mid-drive</div>
+<div class="chip" style="left:26px;bottom:64px;animation-delay:1.6s">0–80% in 3 h</div>
+<div class="bikeWrap" id="bikeWrap">
+<svg viewBox="0 0 640 360" role="img" aria-label="KAELEN Glide S1 side profile illustration">
+<g class="wheel" style="transform-origin:140px 268px"><circle cx="140" cy="268" r="72" fill="none" stroke="#141a33" stroke-width="13"/><circle cx="140" cy="268" r="58" fill="none" stroke="#2440ff" stroke-width="3" stroke-dasharray="8 10"/><circle cx="140" cy="268" r="10" fill="#ff5a3c"/></g>
+<g class="wheel" style="transform-origin:500px 268px"><circle cx="500" cy="268" r="72" fill="none" stroke="#141a33" stroke-width="13"/><circle cx="500" cy="268" r="58" fill="none" stroke="#2440ff" stroke-width="3" stroke-dasharray="8 10"/><circle cx="500" cy="268" r="10" fill="#ff5a3c"/></g>
+<path d="M140 268 L300 150 L470 150 L500 268 M300 150 L330 268 L140 268 M330 268 L470 150" fill="none" stroke="#2440ff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="318" y="196" width="118" height="34" rx="17" transform="rotate(24 377 213)" fill="#141a33"/>
+<text x="352" y="222" fill="#f4ead8" font-family="JetBrains Mono" font-size="15" font-weight="700" transform="rotate(24 377 213)">720Wh</text>
+<circle cx="330" cy="268" r="24" fill="none" stroke="#141a33" stroke-width="8"/>
+<path d="M470 150 L452 108 M428 104 L478 104" stroke="#141a33" stroke-width="12" stroke-linecap="round"/>
+<path d="M300 150 L288 112 M252 110 L318 110" stroke="#141a33" stroke-width="12" stroke-linecap="round"/>
+<rect x="238" y="96" width="86" height="16" rx="8" fill="#ff5a3c"/>
+</svg></div>
+<div class="road"></div>
+</div></section>
+<div class="marquee"><div>120 KM RANGE ✦ 720 WH ✦ 85 NM ✦ 21.4 KG ✦ REMOVABLE BATTERY ✦ 2-YEAR DEMO WARRANTY ✦&nbsp;120 KM RANGE ✦ 720 WH ✦ 85 NM ✦ 21.4 KG ✦ REMOVABLE BATTERY ✦ 2-YEAR DEMO WARRANTY ✦&nbsp;</div></div>
+
+<section id="story" class="reveal"><div class="eyebrow">01 · The ride</div><h2>Built for the <em>daily crossing.</em></h2>
+<p class="lead">Dhaka to anywhere in the city and back, without hunting for a charger. Glide S1 assists to 25 km/h, then gets out of your way.</p>
+<div class="grid3">
+<div class="card"><h3>🚦 Traffic, filtered</h3><p>85 Nm from a standstill means gaps at signals are yours. Torque sensor reads your pedalling 1,000 times a second in this demo spec.</p></div>
+<div class="card"><h3>🔋 Battery you carry</h3><p>The 720 Wh pack lifts out in one hand (3.9 kg) and charges from any wall socket — flat, office or café.</p></div>
+<div class="card"><h3>🌧 Monsoon-ready</h3><p>IPX6 sealing, full fenders available, and hydraulic discs that stop in the wet. Demo specification, honestly labelled.</p></div>
+</div></section>
+
+<section id="engineering" class="reveal"><div class="eyebrow">02 · Engineering</div><h2>Four numbers, <em>no fog.</em></h2>
+<div class="grid3">
+<div class="card"><h3>Mid-drive motor</h3><p>250 W nominal, 85 Nm peak torque, assistance to 25 km/h. Geared through the chain, so hills use the gears you already have.</p></div>
+<div class="card"><h3>720 Wh battery</h3><p>48 V × 15 Ah = 720 Wh. At Eco consumption of 6 Wh/km that is exactly the 120 km headline — check it in the Range Lab.</p></div>
+<div class="card"><h3>Charging</h3><p>4 A fast charger: 0–80% is 576 Wh ÷ 192 W = 3 hours. A full charge from empty is about 3.9 hours in this demo model.</p></div>
+</div></section>
+
+<section id="labs" class="reveal"><div class="eyebrow">03 · Honest labs</div><h2>The maths, <em>open on the table.</em></h2>
+<div class="grid2">
+<div class="card"><h3>Range Lab</h3>
+<label>Battery (Wh)</label><input id="labWh" type="number" value="720" min="200" max="1500">
+<label>Assist level</label><select id="labAssist"><option value="6">Eco — 6 Wh/km</option><option value="9">Tour — 9 Wh/km</option><option value="13">Sport — 13 Wh/km</option><option value="18">Turbo — 18 Wh/km</option></select>
+<label>Rider + cargo (kg)</label><input id="labKg" type="number" value="75" min="40" max="160">
+<label>Hilliness (% extra energy)</label><input id="labHill" type="number" value="0" min="0" max="80">
+<div class="err" id="rangeErr"></div><div class="out" id="rangeOut"></div></div>
+<div class="card"><h3>Running-Cost Lab</h3>
+<label>Electricity price ($/kWh)</label><input id="costKwh" type="number" value="0.18" step="0.01" min="0.02" max="2">
+<label>Petrol bike use (L/100 km)</label><input id="costLitres" type="number" value="2.5" step="0.1" min="0.5" max="10">
+<label>Petrol price ($/L)</label><input id="costPetrol" type="number" value="1.20" step="0.05" min="0.2" max="5">
+<label>Distance per year (km)</label><input id="costKm" type="number" value="5000" step="100" min="100" max="60000">
+<div class="err" id="costErr"></div><div class="out" id="costOut"></div></div>
+</div>
+<p style="color:var(--mut);font-size:13px">Demo models with stated assumptions — real range varies with wind, tyres, temperature and rider. Not a guarantee.</p></section>
+
+<section id="configurator" class="reveal"><div class="eyebrow">04 · Configurator</div><h2>Build your <em>Glide S1.</em></h2>
+<div class="grid2"><div class="card">
+<label>Frame size</label><div class="pills" id="sizePills">
+<button class="pill" onclick="pickSize(this,'S')">S · 155–168 cm</button>
+<button class="pill on" onclick="pickSize(this,'M')">M · 168–182 cm</button>
+<button class="pill" onclick="pickSize(this,'L')">L · 182–196 cm</button></div>
+<label>Colour — <span id="colorName">Cobalt Signal</span></label><div class="pills" id="colorPills">
+<button class="sw on" style="background:#2440ff" aria-label="Cobalt Signal" onclick="pickColor(this,'Cobalt Signal')"></button>
+<button class="sw" style="background:#ff5a3c" aria-label="Coral Rush" onclick="pickColor(this,'Coral Rush')"></button>
+<button class="sw" style="background:#e8dcc0" aria-label="Sandstone" onclick="pickColor(this,'Sandstone')"></button>
+<button class="sw" style="background:#23262e" aria-label="Graphite" onclick="pickColor(this,'Graphite')"></button></div>
+<label>Battery</label><div class="pills" id="battPills">
+<button class="pill" onclick="pickBatt(this,540,-150)">540 Wh · 90 km · −$150</button>
+<button class="pill on" onclick="pickBatt(this,720,0)">720 Wh · 120 km · included</button>
+<button class="pill" onclick="pickBatt(this,960,280)">960 Wh · 160 km · +$280</button></div>
+<label><input type="checkbox" id="accRack" style="width:auto" onchange="config()"> Rear cargo rack (+$79)</label>
+<label><input type="checkbox" id="accFender" style="width:auto" onchange="config()"> Full fender set (+$49)</label>
+<label><input type="checkbox" id="accGps" style="width:auto" onchange="config()"> GPS tracker + alarm (+$129)</label>
+<label><input type="checkbox" id="accHelmet" style="width:auto" onchange="config()"> Kaelen city helmet (+$89)</label>
+</div>
+<div class="card"><h3>Your Glide S1</h3><div class="out" id="configOut"></div>
+<button class="btn coral" style="margin-top:14px" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">Continue to demo checkout</button>
+<p style="color:var(--mut);font-size:13px">Demo configurator — no real order, payment or delivery. Range at Eco 6 Wh/km.</p></div>
+</div></section>
+
+<section id="compare" class="reveal"><div class="eyebrow">05 · Compare</div><h2>Glide S1 against <em>the street.</em></h2>
+<div class="card"><label><input type="checkbox" id="diffOnly" style="width:auto" onchange="compare()"> Highlight differences only</label>
+<table id="compareTable"><tr><th>Spec</th><th>Kaelen Glide S1</th><th>Rival City A (fictional)</th><th>Rival City B (fictional)</th></tr>
+<tr><td>Price</td><td>$1,899</td><td>$2,149</td><td>$1,649</td></tr>
+<tr><td>Battery</td><td>720 Wh removable</td><td>625 Wh fixed</td><td>500 Wh removable</td></tr>
+<tr><td>Eco range</td><td>120 km</td><td>104 km</td><td>83 km</td></tr>
+<tr><td>Torque</td><td>85 Nm</td><td>65 Nm</td><td>50 Nm</td></tr>
+<tr><td>Weight</td><td>21.4 kg</td><td>24.8 kg</td><td>22.9 kg</td></tr>
+<tr><td>Charge 0–80%</td><td>3 h</td><td>4.5 h</td><td>3.5 h</td></tr>
+<tr><td>Assist limit</td><td>25 km/h</td><td>25 km/h</td><td>25 km/h</td></tr></table>
+<p style="color:var(--mut);font-size:13px">Rivals are fictional demo models; range computed at the same 6 Wh/km Eco assumption for fairness.</p></div></section>
+
+<section id="fit" class="reveal"><div class="eyebrow">06 · Fit finder</div><h2>Sixty seconds to <em>your size.</em></h2>
+<div class="card"><div class="grid3">
+<div><label>Your height (cm)</label><input id="fitHeight" type="number" value="175" min="130" max="220"></div>
+<div><label>Daily distance (km)</label><input id="fitKm" type="number" value="24" min="1" max="200"></div>
+<div><label>Riding style</label><select id="fitStyle"><option value="eco">Mostly Eco</option><option value="tour">Mixed Tour</option><option value="turbo">Turbo everywhere</option></select></div>
+</div><button class="btn" style="margin-top:16px" onclick="fit()">Find my Glide</button>
+<div class="err" id="fitErr"></div><div class="out" id="fitOut">Tell us your height and daily distance — the demo recommendation appears here.</div></div></section>
+
+<section id="specs" class="reveal"><div class="eyebrow">07 · Specs &amp; geometry</div><h2>Every measurement, <em>published.</em></h2>
+<div class="card"><table>
+<tr><th>Item</th><th>Glide S1 (demo spec)</th></tr>
+<tr><td>Motor</td><td>250 W mid-drive, 85 Nm, assist to 25 km/h</td></tr>
+<tr><td>Battery</td><td>720 Wh (48 V × 15 Ah), removable, 3.9 kg</td></tr>
+<tr><td>Range</td><td>120 km Eco (6 Wh/km) · 80 km Tour · 55 km Sport · 40 km Turbo</td></tr>
+<tr><td>Frame</td><td>6061 aluminium, S/M/L, step-over and step-thru</td></tr>
+<tr><td>Brakes</td><td>Hydraulic disc, 180 mm rotors</td></tr>
+<tr><td>Gearing</td><td>9-speed, 11–36T cassette</td></tr>
+<tr><td>Tyres</td><td>27.5 × 2.2 in puncture-guard</td></tr>
+<tr><td>Weight</td><td>21.4 kg with 720 Wh battery</td></tr>
+<tr><td>Max load</td><td>120 kg rider + cargo</td></tr>
+<tr><td>Charging</td><td>4 A fast charger, 0–80% in 3 h</td></tr>
+</table></div></section>
+
+<section id="collection" class="reveal"><div class="eyebrow">08 · The collection</div><h2>Bikes &amp; kit, <em>kept honest.</em></h2>
+<div class="card" style="margin-bottom:16px"><div class="grid3">
+<input id="shopQ" placeholder="Search the collection…" oninput="shop()">
+<select id="shopCat" onchange="shop()"><option value="">All types</option><option>Bikes</option><option>Accessories</option></select>
+<select id="shopSort" onchange="shop()"><option value="pop">Most loved</option><option value="low">Price ↑</option><option value="high">Price ↓</option></select>
+</div></div>
+<div class="shopgrid" id="shopGrid"></div><p id="shopEmpty" style="color:var(--mut)"></p></section>
+
+<section id="testride" class="reveal"><div class="eyebrow">09 · Test ride</div><h2>Feel 85 Nm <em>yourself.</em></h2>
+<div class="card"><div class="grid2">
+<div><label>Your name</label><input id="bkName" placeholder="e.g. Arif Chowdhury">
+<label>BD mobile</label><input id="bkPhone" placeholder="01XXXXXXXXX"></div>
+<div><label>City</label><select id="bkCity"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option></select>
+<label>Preferred day</label><input id="bkDate" type="date"></div></div>
+<button class="btn coral" style="margin-top:16px" onclick="book()">Book demo test ride</button>
+<div class="err" id="bkErr"></div><div class="out" id="bkOut">Demo booking only — nothing is reserved and no message is sent.</div></div></section>
+
+<section id="app" class="reveal"><div class="eyebrow">10 · Companion app</div><h2>Your ride, <em>in your pocket.</em></h2>
+<div class="phone"><div style="display:flex;justify-content:space-between"><b>KAELEN.</b><span>🔋 82%</span></div>
+<p>Assalamu alaikum, <b>Arif Chowdhury</b><br><span style="color:#a7abc4">Glide S1 · Cobalt Signal · Dhaka</span></p>
+<div class="batt"><i></i></div>
+<p style="font-family:'JetBrains Mono'">Battery 82% · range left 98 km<br>Today 18.4 km · saved ৳42 vs petrol<br>আজকের রাইড — শুভ যাত্রা!</p>
+<button class="btn small" onclick="phoneNudge()">Send demo nudge</button>
+<div class="out" id="phoneOut" style="background:#171c3a;color:#f4ead8;border-color:#ff5a3c">Demo phone — no real bike is connected.</div>
+<div class="bar"><span>Home</span><span>Rides</span><span>Battery</span><span>More</span></div></div></section>
+
+<section id="reviews" class="reveal"><div class="eyebrow">11 · Reviews</div><h2>Demo words, <em>labelled as demo.</em></h2>
+<div class="grid3">
+<div class="card"><div class="eyebrow">DEMO REVIEW</div><p>“Placeholder text showing where a verified owner review will sit. No fake reviews — real ones replace this after launch.”</p><p><b>— Demo rider, Dhaka</b></p></div>
+<div class="card"><div class="eyebrow">DEMO REVIEW</div><p>“This card demonstrates layout only. The brand, bike and riders on this page are fictional.”</p><p><b>— Demo rider, Chattogram</b></p></div>
+<div class="card"><div class="eyebrow">DEMO REVIEW</div><p>“Star ratings appear here only when they come from real, verified purchases.”</p><p><b>— Demo rider, Sylhet</b></p></div>
+</div></section>
+
+<section id="faq" class="reveal"><div class="eyebrow">12 · FAQ</div><h2>Asked, <em>answered plainly.</em></h2>
+<div class="card">
+<p><b>Is KAELEN a real brand?</b><br><span style="color:var(--mut)">No — KAELEN and Glide S1 are original fictional creations for this UI kit. Specs are demo data.</span></p>
+<p><b>How is 120 km calculated?</b><br><span style="color:var(--mut)">720 Wh ÷ 6 Wh/km in Eco. Try your own numbers in the Range Lab above.</span></p>
+<p><b>What do I get with this kit?</b><br><span style="color:var(--mut)">This full animated landing page as editable HTML/source. Agency licence includes full source code. Figma in preparation.</span></p>
+<p><b>Can I remove the crystal mascot?</b><br><span style="color:var(--mut)">Yes — hide it in Settings or delete its one marked code block; nothing else breaks.</span></p>
+</div></section>
+
+<section id="checkout" class="reveal"><div class="eyebrow">13 · UI/UX FORGE demo checkout</div><h2>Own this <em>landing kit.</em></h2>
+<div class="card"><p>KAELEN Glide S1 3D E-Bike Landing — list <b>$87</b>, Launch Offer −20% in shop.</p>
+<label>Coupon (try KAELEN10)</label><input id="coupon" placeholder="KAELEN10">
+<label>Payment method (demo)</label><select id="payMethod"><option>bKash</option><option>Nagad</option><option>Binance Pay</option><option>Card</option></select>
+<button class="btn" style="margin-top:16px" onclick="checkout()">Demo checkout</button>
+<div class="err" id="checkoutErr"></div><div class="out" id="checkoutOut">This is a demo checkout, no real payment is taken.</div></div></section>
+
+<section id="settings" class="reveal"><div class="eyebrow">14 · Settings</div><h2>Make it <em>yours.</em></h2>
+<div class="card">
+<label><input type="checkbox" id="setMascot" checked style="width:auto" onchange="mascotToggle()"> Show signature mascot</label>
+<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="iconbtn" onclick="toggleTheme()">◐ Toggle theme</button><button class="iconbtn" onclick="toggleCurrency()">Toggle USD/BDT</button></div>
+<p style="color:var(--mut)">Theme and currency persist on this device. The crystal mascot is the removable Blouver S signature — hide it here or delete its marked code block; nothing else breaks.</p>
+</div></section>
+
+<footer><b>KAELEN.</b> — original fictional e-bike brand created for UI/UX FORGE. All specs, prices, riders and reviews on this page are demo data. No fake reviews. Agency licence includes full source code · Figma in preparation · Launch Offer −20% in shop.<br>UI/UX FORGE · Blouver S Software</footer>
+<div class="buybar"><span><b>Glide S1</b> · $1,899</span><button class="btn coral small" onclick="document.getElementById('configurator').scrollIntoView({behavior:'smooth'})">Build yours</button></div>
+<div id="palette"><div class="box"><input id="paletteQ" placeholder="Jump to a section…" oninput="paletteFilter()"><div id="paletteList"></div><button class="iconbtn" style="margin-top:10px" onclick="closePalette()">Close (Esc)</button></div></div>
+<!-- === Blouver S signature mascot (delete this marked block to remove) === -->
+<button id="forgeMascot" title="Blouver S signature" onclick="mascotWave()">◆</button>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sections=['hero','story','engineering','labs','configurator','compare','fit','specs','collection','testride','app','reviews','faq','checkout','settings'];
+/* labs */
+function rangeLab(){const wh=+$('#labWh').value,per=+$('#labAssist').value,kg=+$('#labKg').value,hill=+$('#labHill').value;const e=$('#rangeErr');
+ if(!(wh>=200&&wh<=1500)){e.textContent='Battery must be 200–1500 Wh.';return}
+ if(!(kg>=40&&kg<=160)){e.textContent='Rider + cargo must be 40–160 kg.';return}
+ if(!(hill>=0&&hill<=80)){e.textContent='Hilliness must be 0–80%.';return}
+ e.textContent='';const load=1+(kg-75)*0.004,eff=per*load*(1+hill/100),km=wh/eff;
+ $('#rangeOut').textContent=`${wh} Wh ÷ ${eff.toFixed(2)} Wh/km effective\n= ${km.toFixed(1)} km range (demo model)\nLoad factor ×${load.toFixed(3)} · hills +${hill}%`;}
+function costLab(){const kwh=+$('#costKwh').value,lit=+$('#costLitres').value,pet=+$('#costPetrol').value,km=+$('#costKm').value;const e=$('#costErr');
+ if(!(kwh>=0.02&&kwh<=2)){e.textContent='Electricity must be $0.02–$2.00/kWh.';return}
+ if(!(lit>=0.5&&lit<=10)||!(pet>=0.2&&pet<=5)){e.textContent='Check petrol figures (0.5–10 L/100 km, $0.20–$5/L).';return}
+ if(!(km>=100&&km<=60000)){e.textContent='Distance must be 100–60,000 km/year.';return}
+ e.textContent='';const full=0.72*kwh,per100=0.6*kwh,pet100=lit*pet,save100=pet100-per100,year=save100*km/100;
+ $('#costOut').textContent=`Full 720 Wh charge: ${money(full)}\nE-bike Eco: ${money(per100)} / 100 km\nPetrol bike: ${money(pet100)} / 100 km\nYou save ${money(save100)} / 100 km → ${money(year)} / year at ${km.toLocaleString()} km`;}
+['labWh','labAssist','labKg','labHill'].forEach(id=>document.getElementById(id).addEventListener('input',rangeLab));
+['costKwh','costLitres','costPetrol','costKm'].forEach(id=>document.getElementById(id).addEventListener('input',costLab));
+/* configurator */
+let cfg={size:'M',color:'Cobalt Signal',wh:720,battDelta:0};
+function pickSize(el,s){$$('#sizePills .pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');cfg.size=s;config();}
+function pickColor(el,c){$$('#colorPills .sw').forEach(p=>p.classList.remove('on'));el.classList.add('on');cfg.color=c;$('#colorName').textContent=c;config();}
+function pickBatt(el,wh,d){$$('#battPills .pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');cfg.wh=wh;cfg.battDelta=d;config();}
+function config(){const acc=(($('#accRack').checked?79:0)+($('#accFender').checked?49:0)+($('#accGps').checked?129:0)+($('#accHelmet').checked?89:0));
+ const total=1899+cfg.battDelta+acc,range=Math.round(cfg.wh/6);
+ $('#configOut').textContent=`Glide S1 · size ${cfg.size} · ${cfg.color}\nBattery ${cfg.wh} Wh · Eco range ${range} km\nBase $1,899 ${cfg.battDelta?((cfg.battDelta>0?'+ ':'− ')+'$'+Math.abs(cfg.battDelta)+' battery'):''}${acc?' + $'+acc+' accessories':''}\nTotal ${money(total)} (demo price)`;}
+/* compare */
+function compare(){const on=$('#diffOnly').checked;$$('#compareTable tr').forEach((tr,i)=>{if(!i)return;const c=[...tr.children].slice(1).map(td=>td.textContent);const diff=new Set(c).size>1;tr.classList.toggle('diff',on&&diff);});}
+/* fit */
+function fit(){const h=+$('#fitHeight').value,km=+$('#fitKm').value,st=$('#fitStyle').value;const e=$('#fitErr');
+ if(!(h>=130&&h<=220)){e.textContent='Height must be 130–220 cm.';return}
+ if(!(km>=1&&km<=200)){e.textContent='Daily distance must be 1–200 km.';return}
+ e.textContent='';const size=h<168?'S':h<=182?'M':'L';const per={eco:6,tour:9,turbo:18}[st];
+ const need=km*per,batt=need<=540?540:need<=720?720:960;
+ $('#fitOut').textContent=`Demo recommendation: size ${size} · ${batt} Wh battery\nYour day needs ≈ ${need} Wh (${km} km × ${per} Wh/km)\n${batt===960?'Consider the 960 Wh pack or a midday charge.':'One charge covers your day with margin.'}`;}
+/* shop */
+const products=[
+ {n:'Glide S1 — Cobalt Signal',c:'Bikes',p:1899,a:'🚲',bg:'#dbe2ff',pop:98},
+ {n:'Glide S1 Step-Thru — Sandstone',c:'Bikes',p:1949,a:'🚲',bg:'#f1e4c8',pop:91},
+ {n:'Rear Cargo Rack',c:'Accessories',p:79,a:'🧺',bg:'#ffe3da',pop:84},
+ {n:'Full Fender Set',c:'Accessories',p:49,a:'🌧',bg:'#d8f0e6',pop:77},
+ {n:'GPS Tracker + Alarm',c:'Accessories',p:129,a:'📍',bg:'#e6dcff',pop:88},
+ {n:'Kaelen City Helmet',c:'Accessories',p:89,a:'⛑',bg:'#fff3c4',pop:81}];
+function shop(){const q=$('#shopQ').value.toLowerCase(),cat=$('#shopCat').value,sort=$('#shopSort').value;
+ let list=products.filter(p=>(!cat||p.c===cat)&&p.n.toLowerCase().includes(q));
+ list.sort((a,b)=>sort==='low'?a.p-b.p:sort==='high'?b.p-a.p:b.pop-a.pop);
+ $('#shopGrid').innerHTML=list.map(p=>`<div class="prod"><div class="art" style="background:${p.bg}">${p.a}</div><b>${p.n}</b><p style="color:var(--mut)">${p.c} · demo product</p><div class="pr">$${p.p.toLocaleString()}</div></div>`).join('');
+ $('#shopEmpty').textContent=list.length?'':'No products match — try another search.';}
+/* booking */
+const bookings=new Set();
+function book(){const name=$('#bkName').value.trim(),phone=$('#bkPhone').value.trim(),city=$('#bkCity').value,date=$('#bkDate').value;const e=$('#bkErr');
+ if(name.length<3){e.textContent='Please enter your name.';return}
+ if(!/^01[3-9]\d{8}$/.test(phone)){e.textContent='Enter a valid BD mobile (01XXXXXXXXX).';return}
+ if(!date){e.textContent='Pick a preferred day.';return}
+ if(new Date(date)<new Date(new Date().toDateString())){e.textContent='That day is in the past — pick a future day.';return}
+ const key=phone+'|'+date;
+ if(bookings.has(key)){e.textContent='Duplicate refused — this mobile already has a demo test ride that day.';return}
+ bookings.add(key);e.textContent='';
+ $('#bkOut').textContent=`Demo test ride booked for ${name} in ${city} on ${date}.\nNothing real is reserved and no message is sent.`;}
+/* phone */
+function phoneNudge(){$('#phoneOut').textContent='Demo nudge shown on the mock phone — nothing real changed, no bike is connected.';}
+/* checkout */
+function checkout(){const code=$('#coupon').value.trim().toUpperCase();const e=$('#checkoutErr');
+ if(code&&code!=='KAELEN10'){e.textContent='Coupon not recognised — try KAELEN10.';return}
+ e.textContent='';const afterLaunch=87*0.8,total=code==='KAELEN10'?afterLaunch*0.9:afterLaunch;
+ $('#checkoutOut').textContent=`List $87.00 → Launch Offer −20% = ${money(afterLaunch)}${code?' → KAELEN10 −10% = '+money(total):''}\nPay via ${$('#payMethod').value} (demo) — demo checkout, no real payment is taken.`;}
+/* theme / currency / mascot */
+function toggleTheme(){document.body.classList.toggle('dark');try{localStorage.setItem('kaelen-theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}}
+let bdt=false;
+function toggleCurrency(){bdt=!bdt;$('#curBtn').textContent=bdt?'BDT ৳':'USD $';
+ $('#heroPrice').textContent=bdt?'৳231,678':'$1,899';
+ $('#curOut').textContent=bdt?'৳231,678 = $1,899 at demo rate 122':'$1,899 = ৳231,678 at demo rate 122';
+ try{localStorage.setItem('kaelen-cur',bdt?'bdt':'usd')}catch(e){}}
+function mascotToggle(){$('#forgeMascot').style.display=$('#setMascot').checked?'block':'none';}
+function mascotWave(){const m=$('#forgeMascot');m.textContent='✦';setTimeout(()=>m.textContent='◆',900);}
+/* palette */
+function openPalette(){$('#palette').style.display='grid';paletteFilter();$('#paletteQ').focus();}
+function closePalette(){$('#palette').style.display='none';}
+function paletteFilter(){const q=$('#paletteQ').value.toLowerCase();
+ $('#paletteList').innerHTML=sections.filter(s=>s.includes(q)).map(s=>`<button onclick="closePalette();document.getElementById('${s}').scrollIntoView({behavior:'smooth'})">${s}</button>`).join('')||'<p style="color:var(--mut)">No section matches.</p>';}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}if(e.key==='Escape')closePalette();});
+/* 3D tilt + reveal */
+const stage=$('#stage'),bike=$('#bikeWrap');
+if(stage&&matchMedia('(pointer:fine)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bike.style.transform=`rotateY(${x*16}deg) rotateX(${-y*10}deg)`;});
+stage.addEventListener('pointerleave',()=>bike.style.transform='');}
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')}),{threshold:.12}):null;
+$$('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+/* init */
+try{if(localStorage.getItem('kaelen-theme')==='dark')document.body.classList.add('dark');
+ if(localStorage.getItem('kaelen-cur')==='bdt')toggleCurrency();}catch(e){}
+rangeLab();costLab();config();shop();compare();
+</script></body></html>

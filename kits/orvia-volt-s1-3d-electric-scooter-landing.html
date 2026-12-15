@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORVIA Volt S1 — 3D Electric Scooter Landing · UI/UX FORGE</title>
+<meta name="description" content="ORVIA Volt S1 electric scooter: animated 3D product landing with configurator, range, charge, savings and EMI labs, accessories shop and demo checkout. Original fictional brand, demo data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#10151c;--bg2:#161e28;--card:#1a232f;--card2:#212d3c;--ink:#f3ead9;--mut:#a9b4a6;--line:#2c3a48;--mint:#2ee6a8;--coral:#ff6b4a;--sand:#f3ead9;--paint:#2ee6a8;--paint2:#0e8f66;--shadow:0 28px 64px rgba(0,0,0,.45)}
+html[data-theme=light]{--bg:#f3ead9;--bg2:#eadfc8;--card:#fffaf0;--card2:#f7efdd;--ink:#10151c;--mut:#5c6659;--line:#d8c9a8;--shadow:0 24px 50px rgba(80,64,30,.16)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk','Hind Siliguri',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.mono{font-family:'IBM Plex Mono',monospace}.bn{font-family:'Hind Siliguri',sans-serif}.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:70;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:13px 0}.logo{font-weight:700;font-size:25px;letter-spacing:.14em}.logo b{color:var(--mint)}html[data-theme=light] .logo b{color:#0e8f66}
+.logo small{display:block;font-size:9px;letter-spacing:.34em;color:var(--mut)}
+.nav .sp{margin-left:auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:14px;padding:12px 20px;font-weight:700;background:var(--mint);color:#07130d;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(46,230,168,.28)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.coral{background:var(--coral);color:#1c0b06}.btn.sm{padding:8px 14px;font-size:13px;border-radius:11px}
+#strip{display:flex;gap:7px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
+#strip button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg2);color:var(--mut);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+#strip button.on,#strip button:hover{background:var(--mint);color:#07130d;border-color:var(--mint)}
+section.sec{padding:78px 0;position:relative;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.kick{color:var(--mint);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px}html[data-theme=light] .kick{color:#0e8f66}
+.kick:before{content:"— "}
+h1,h2{line-height:.98;margin:14px 0;letter-spacing:-.02em}h1{font-size:clamp(46px,7.2vw,92px)}h2{font-size:clamp(34px,4.8vw,58px)}h2 .serif{color:var(--coral)}
+.lead{color:var(--mut);font-size:18px;line-height:1.65;max-width:660px}
+.chip{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.hero{padding:52px 0 76px;border-top:0;background:radial-gradient(760px 460px at 84% 12%,rgba(46,230,168,.20),transparent 65%),radial-gradient(560px 380px at 4% 92%,rgba(255,107,74,.16),transparent 60%)}
+.heroGrid{display:grid;grid-template-columns:1.02fr .98fr;gap:42px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:15px;background:color-mix(in srgb,var(--card) 72%,transparent)}
+.stat b{font-size:25px;display:block}.stat span{color:var(--mut);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.specrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+/* ===== CSS-3D SCOOTER ===== */
+.stage{perspective:1300px;min-height:580px;display:grid;place-items:center;position:relative}
+.orbit{position:absolute;width:500px;height:500px;border:1px dashed color-mix(in srgb,var(--mint) 55%,transparent);border-radius:50%;animation:spin 46s linear infinite}
+.orbit.o2{width:610px;height:610px;border-color:var(--line);animation-direction:reverse}
+.orbit i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--coral);top:8%;left:16%;box-shadow:0 0 18px var(--coral)}
+.orbit.o2 i{background:var(--mint);box-shadow:0 0 18px var(--mint);top:auto;bottom:6%;left:auto;right:14%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.road{position:absolute;bottom:52px;left:2%;right:2%;height:54px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 68%)}
+.road:after{content:"";position:absolute;left:6%;right:6%;top:50%;height:5px;background:repeating-linear-gradient(90deg,var(--sand) 0 34px,transparent 34px 62px);opacity:.5;border-radius:3px}
+.scooter{position:relative;width:540px;height:380px;transform-style:preserve-3d;transition:transform .28s ease-out;animation:bob 5.2s ease-in-out infinite}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-13px}}
+.wheel{position:absolute;bottom:18px;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle,#39434f 0 16%,#cfd8cf 17% 21%,#232b35 22% 34%,#0a0e13 35% 100%);border:7px solid #05080b;box-shadow:inset 0 0 0 5px #39434f,0 18px 30px rgba(0,0,0,.45);transform:translateZ(30px)}
+.wheel:before{content:"";position:absolute;inset:24px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#9fb3a4 0 7deg,transparent 7deg 45deg);opacity:.85;animation:spin 9s linear infinite}
+.wheel:after{content:"";position:absolute;inset:52px;border-radius:50%;background:var(--paint);box-shadow:0 0 14px var(--paint)}
+.wheel.rear{left:28px}.wheel.front{right:22px;width:118px;height:118px;bottom:23px}
+.deck{position:absolute;left:96px;right:104px;bottom:86px;height:34px;border-radius:18px 26px 12px 12px;background:linear-gradient(180deg,var(--paint),var(--paint2));transform:translateZ(46px);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 16px 26px rgba(0,0,0,.4)}
+.deck:after{content:"ORVIA · VOLT S1";position:absolute;left:0;right:0;top:8px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.32em;color:rgba(7,19,13,.75)}
+.battery{position:absolute;left:150px;bottom:52px;width:210px;height:40px;border-radius:12px;background:linear-gradient(180deg,#2b3644,#141b24);border:1px solid #3d4c5e;transform:translateZ(20px)}
+.battery i{display:block;height:8px;margin:15px 14px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--mint) 0 26px,#24303d 26px 32px)}
+.bodyPanel{position:absolute;left:64px;bottom:104px;width:230px;height:118px;border-radius:90px 46px 30px 44px;background:linear-gradient(150deg,var(--paint),var(--paint2) 72%);transform:translateZ(52px) rotate(-4deg);box-shadow:inset -22px -18px 34px rgba(0,0,0,.28),inset 10px 12px 22px rgba(255,255,255,.35)}
+.bodyPanel:after{content:"";position:absolute;left:26px;right:52px;top:30px;height:12px;border-radius:7px;background:rgba(255,255,255,.5)}
+.seat{position:absolute;left:78px;bottom:224px;width:216px;height:38px;border-radius:24px 34px 16px 16px;background:linear-gradient(180deg,#3a2d24,#1d1712);transform:translateZ(58px) rotate(-2deg);box-shadow:inset 0 3px 0 rgba(243,234,217,.35)}
+.seatPost{position:absolute;left:150px;bottom:168px;width:22px;height:66px;background:#2b3644;transform:translateZ(40px) rotate(8deg)}
+.stem{position:absolute;right:96px;bottom:118px;width:26px;height:238px;border-radius:13px;background:linear-gradient(90deg,#46566a,#1b242f 60%,#0e141c);transform:translateZ(54px) rotate(13deg);transform-origin:bottom}
+.cowl{position:absolute;right:64px;bottom:300px;width:104px;height:74px;border-radius:44px 52px 26px 30px;background:linear-gradient(150deg,var(--paint),var(--paint2));transform:translateZ(64px) rotate(-8deg);box-shadow:inset 8px 10px 18px rgba(255,255,255,.35)}
+.lamp{position:absolute;right:52px;bottom:322px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbe8,#ffe9a3 45%,#ffb84a);border:5px solid #141b24;transform:translateZ(78px);box-shadow:0 0 44px 14px rgba(255,214,120,.55)}
+.beam{position:absolute;right:-38px;bottom:296px;width:120px;height:74px;background:linear-gradient(90deg,rgba(255,233,163,.5),transparent);clip-path:polygon(0 38%,100% 0,100% 100%,0 62%);transform:translateZ(40px)}
+.bar{position:absolute;right:66px;bottom:378px;width:150px;height:16px;border-radius:9px;background:#141b24;transform:translateZ(66px) rotate(-5deg)}
+.bar:before,.bar:after{content:"";position:absolute;top:-3px;width:34px;height:22px;border-radius:11px;background:var(--coral)}.bar:before{left:-8px}.bar:after{right:-8px}
+.mirror{position:absolute;right:196px;bottom:398px;width:52px;height:34px;border-radius:50%;background:linear-gradient(140deg,#eaf6ef,#7fae9c);border:4px solid #141b24;transform:translateZ(70px) rotate(-14deg)}
+.fender{position:absolute;right:8px;bottom:112px;width:146px;height:66px;border:14px solid var(--paint);border-bottom:0;border-radius:80px 80px 0 0;transform:translateZ(38px)}
+.tail{position:absolute;left:34px;bottom:196px;width:58px;height:20px;border-radius:10px;background:var(--coral);box-shadow:0 0 26px var(--coral);transform:translateZ(60px)}
+.stand{position:absolute;left:210px;bottom:6px;width:10px;height:66px;background:#39434f;transform:rotate(24deg);transform-origin:top}
+.gchip{position:absolute;z-index:6;background:color-mix(in srgb,var(--card) 84%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:15px;padding:11px 15px;font-weight:700;box-shadow:var(--shadow);animation:bob 4.6s ease-in-out infinite}
+.gchip small{display:block;color:var(--mut);font-weight:600;font-size:11.5px}.gchip b{color:var(--mint);font-size:19px}html[data-theme=light] .gchip b{color:#0e8f66}
+.gc1{left:0;top:56px}.gc2{right:0;top:120px;animation-delay:.7s}.gc3{left:8px;bottom:118px;animation-delay:1.2s}.gc4{right:6px;bottom:52px;animation-delay:1.7s}
+.marquee{border-block:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap;font-weight:700;letter-spacing:.16em}
+.marquee div{display:inline-block;animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.card h3{margin:8px 0;font-size:20px}.card p{color:var(--mut);line-height:1.65}
+.num{font-family:'IBM Plex Mono',monospace;color:var(--mint);font-weight:600}html[data-theme=light] .num{color:#0e8f66}
+label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin:14px 0 6px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--mint)}input[type=checkbox]{width:auto;accent-color:var(--mint)}
+.pills{display:flex;flex-wrap:wrap;gap:9px}.pill{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer}
+.pill.on{background:var(--mint);color:#07130d;border-color:var(--mint)}
+.sw{width:46px;height:46px;border-radius:50%;border:3px solid var(--line);cursor:pointer;padding:0}.sw.on{border-color:var(--coral);transform:scale(1.14)}
+.out{margin-top:16px;border:1px dashed var(--line);border-radius:16px;padding:16px;line-height:1.7;background:var(--bg2)}
+.out b.big{font-size:30px}.warn{color:var(--coral);font-weight:700}.ok{color:var(--mint);font-weight:700}html[data-theme=light] .ok{color:#0e8f66}
+table{width:100%;border-collapse:collapse}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+.bar-track{height:12px;border-radius:7px;background:var(--bg2);overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,var(--mint),#7df0c6);border-radius:7px;transition:width .6s}
+.phone{width:300px;max-width:100%;margin:0 auto;border:10px solid #0a0e13;border-radius:42px;background:var(--bg2);padding:22px 18px;box-shadow:var(--shadow)}
+.phone .notch{width:96px;height:20px;background:#0a0e13;border-radius:0 0 14px 14px;margin:-22px auto 14px}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.ptabs button{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:11px;padding:9px 2px;font-size:12px;font-weight:700;cursor:pointer}
+.ptabs button.on{background:var(--mint);color:#07130d}
+.heart{border:1px solid var(--line);background:var(--bg2);color:var(--mut);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:17px}
+.heart.on{color:var(--coral);border-color:var(--coral)}
+.faq{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--card)}
+.faq button{width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:17px 19px;font-weight:700;cursor:pointer}
+.faq .ans{padding:0 19px 17px;color:var(--mut);line-height:1.65}
+#overlay{position:fixed;inset:0;z-index:120;background:rgba(5,8,12,.72);backdrop-filter:blur(8px);display:none;place-items:start center;padding:12vh 16px}
+#overlay.on{display:grid}
+.pal{width:min(620px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);max-height:70vh;overflow:auto}
+#pal-list{display:grid;gap:7px;margin-top:14px}#pal-list button{text-align:left;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:12px;padding:11px 14px;cursor:pointer;font-weight:600}
+#pal-list button:hover{border-color:var(--mint)}
+.dock{display:none}
+footer{border-top:1px solid var(--line);padding:44px 0 90px;color:var(--mut);line-height:1.7}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.in{opacity:1;transform:none}
+.hotspot{position:absolute;width:34px;height:34px;border-radius:50%;border:2px solid var(--mint);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--mint);font-weight:700;cursor:pointer;z-index:5}
+.hotspot.on{background:var(--mint);color:#07130d}
+@media(max-width:900px){.heroGrid,.grid2{grid-template-columns:1fr}.grid3,.grid4{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
+.stage{min-height:440px}.scooter{transform:scale(.66)}.orbit{width:360px;height:360px}.orbit.o2{width:440px;height:440px}
+.dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:80;gap:10px;align-items:center;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:18px;padding:11px 14px;backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.dock b{font-size:17px}.dock .btn{margin-left:auto}}
+@media(max-width:560px){.grid3,.grid4{grid-template-columns:1fr}.scooter{transform:scale(.54)}.gc2{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+body.nomotion *{animation:none!important;transition:none!important}
+</style></head><body>
+<header><div class="wrap">
+<div class="nav"><a class="logo" href="#sec-hero">ORVIA<b>.</b><small>VOLT S1 · ELECTRIC</small></a>
+<div class="sp"><span class="chip">Demo landing kit</span>
+<button class="btn ghost sm" id="kbtn" type="button">Ctrl+K Directory</button>
+<button class="btn ghost sm" id="curbtn" type="button">USD $</button>
+<button class="btn ghost sm" id="themebtn" type="button">Light mode</button>
+<button class="btn sm" type="button" data-go="configurator">Configure yours</button></div></div>
+<nav id="strip" aria-label="Chapters"></nav>
+</div></header>
+<main>
+<!-- 01 HERO -->
+<section class="sec hero" id="sec-hero"><div class="wrap"><div class="heroGrid">
+<div><span class="chip">Original fictional brand · demo data labelled</span>
+<h1>The city, at <span class="serif" style="color:var(--mint)">120 km</span> a charge.</h1>
+<p class="lead">ORVIA Volt S1 is a quiet electric scooter drawn for Dhaka mornings and midnight flyovers alike — a 3.4 kWh pack, a 6.5 kW peak motor and a deck low enough for every rider in the family. This is a UI/UX FORGE landing-page kit: every number below is demo data, every lab shows its maths.</p>
+<div class="pills" style="margin-top:22px"><button class="btn" type="button" data-go="configurator">Build your Volt S1 — <span data-usd="1899">$1,899</span></button>
+<button class="btn ghost" type="button" data-go="booking">Book a test ride</button>
+<button class="btn ghost" type="button" data-go="battery">Try the range lab</button></div>
+<div class="stats">
+<div class="stat"><b>120 km</b><span>Range per charge</span></div>
+<div class="stat"><b>95 km/h</b><span>Top speed</span></div>
+<div class="stat"><b>3.4 kWh</b><span>Battery pack</span></div>
+<div class="stat"><b>98 kg</b><span>Kerb weight</span></div></div>
+<div class="specrow"><span class="chip">6.5 kW peak motor</span><span class="chip">760 mm seat</span><span class="chip">28 L storage</span><span class="chip">IP65 sealed</span><span class="chip">0–50 in 3.2 s</span></div>
+<p class="bn" style="color:var(--mut);margin-top:18px">শহরের প্রতিটা সকাল, এক চার্জেই — ডেমো ডেটা, আসল পণ্য নয়।</p></div>
+<div class="stage" id="stage" aria-label="CSS 3D electric scooter, move pointer to tilt">
+<div class="orbit"><i></i></div><div class="orbit o2"><i></i></div><div class="road"></div>
+<div class="scooter" id="scooter"><div class="beam"></div><div class="stand"></div><div class="battery"><i></i></div>
+<div class="wheel rear"></div><div class="wheel front"></div><div class="deck"></div><div class="bodyPanel"></div>
+<div class="seatPost"></div><div class="seat"></div><div class="tail"></div><div class="fender"></div>
+<div class="stem"></div><div class="cowl"></div><div class="lamp"></div><div class="bar"></div><div class="mirror"></div></div>
+<div class="gchip gc1"><b>120 km</b><small>range · Eco mode</small></div>
+<div class="gchip gc2"><b>95 km/h</b><small>top speed · Sport</small></div>
+<div class="gchip gc3"><b>0–50 in 3.2 s</b><small>launch, demo figure</small></div>
+<div class="gchip gc4"><b>38 min charge</b><small>20–80% fast charge</small></div>
+</div></div></div></section>
+<div class="marquee" aria-hidden="true"><div>120 KM RANGE ✦ 95 KM/H ✦ 3.4 KWH ✦ 38 MIN FAST CHARGE ✦ IP65 ✦ 28 L STORAGE ✦ 120 KM RANGE ✦ 95 KM/H ✦ 3.4 KWH ✦ 38 MIN FAST CHARGE ✦ IP65 ✦ 28 L STORAGE ✦&nbsp;</div></div>
+
+<!-- 02 STORY -->
+<section class="sec" id="sec-story"><div class="wrap reveal">
+<p class="kick">02 · Story</p><h2>Built for the <span class="serif">jam,</span> tuned for the open road.</h2>
+<p class="lead">The Volt S1 story in this kit is a design narrative, not a factory claim: a low step-through deck for saris, panjabis and office shoes; a flat floor for a bazar bag; and torque that arrives before the rickshaw bell finishes ringing. Scroll the chapters — each one is a working screen a buyer can test.</p>
+<div class="grid4" style="margin-top:30px">
+<div class="card"><p class="num">01 / COMMUTE</p><h3>26 km round trip</h3><p>A Mirpur–Motijheel demo commute uses roughly a fifth of the pack, so one Sunday-night charge covers the working week in Eco.</p><button class="btn ghost sm" type="button" data-go="savings">See the savings lab</button></div>
+<div class="card"><p class="num">02 / FAMILY</p><h3>760 mm seat height</h3><p>Both feet flat at the signal. The 28 L under-seat bay swallows a helmet, a raincoat and the week's spice run.</p><button class="btn ghost sm" type="button" data-go="anatomy">Explore the anatomy</button></div>
+<div class="card"><p class="num">03 / MONSOON</p><h3>IP65, sealed core</h3><p>Motor, controller and pack are sealed against driven rain and waterlogged lanes in this demo specification.</p><button class="btn ghost sm" type="button" data-go="safety">Safety chapter</button></div>
+<div class="card"><p class="num">04 / NIGHT</p><h3>Follow-me-home light</h3><p>The headlamp stays lit 20 seconds after locking, and the app shows exactly where you parked.</p><button class="btn ghost sm" type="button" data-go="app">Phone app chapter</button></div></div>
+<div class="card" style="margin-top:18px"><h3>Demo week, one charge</h3><p>Mon–Fri commute 26 km × 5 = 130 km is more than one charge — so the honest demo plan is Eco mode plus a 38-minute top-up on Wednesday. Try your own numbers in the labs; nothing here hides its arithmetic.</p>
+<div class="bar-track"><div class="bar-fill" id="story-bar" style="width:82%"></div></div>
+<p class="mono" id="story-bar-txt">82% charge remaining after Monday (demo)</p>
+<div class="pills"><button class="pill on" type="button" data-story="82|82% charge remaining after Monday (demo)">Mon</button>
+<button class="pill" type="button" data-story="64|64% after Tuesday (demo)">Tue</button>
+<button class="pill" type="button" data-story="80|80% after Wednesday 38 min top-up (demo)">Wed + charge</button>
+<button class="pill" type="button" data-story="62|62% after Thursday (demo)">Thu</button>
+<button class="pill" type="button" data-story="44|44% after Friday — weekend ready (demo)">Fri</button></div></div>
+</div></section>
+
+<!-- 03 ANATOMY -->
+<section class="sec" id="sec-anatomy"><div class="wrap reveal">
+<p class="kick">03 · Anatomy</p><h2>Every part, <span class="serif">named.</span></h2>
+<p class="lead">Tap a hotspot on the diagram. The same scooter from the hero, annotated — because a landing page should teach, not just glow.</p>
+<div class="grid2" style="margin-top:28px;align-items:start">
+<div class="card" style="position:relative;min-height:340px;overflow:hidden">
+<div class="scooter" style="transform:scale(.62);margin:-40px auto -90px;animation:none"><div class="battery"><i></i></div><div class="wheel rear"></div><div class="wheel front"></div><div class="deck"></div><div class="bodyPanel"></div><div class="seatPost"></div><div class="seat"></div><div class="tail"></div><div class="fender"></div><div class="stem"></div><div class="cowl"></div><div class="lamp"></div><div class="bar"></div><div class="mirror"></div></div>
+<button class="hotspot on" type="button" style="left:12%;top:38%" data-part="seat">1</button>
+<button class="hotspot" type="button" style="left:42%;top:66%" data-part="pack">2</button>
+<button class="hotspot" type="button" style="right:12%;top:26%" data-part="lamp">3</button>
+<button class="hotspot" type="button" style="right:16%;bottom:14%" data-part="motor">4</button>
+<button class="hotspot" type="button" style="left:8%;bottom:12%" data-part="storage">5</button></div>
+<div class="card"><p class="num" id="part-kick">PART 1 / 5</p><h3 id="part-title">760 mm saddle</h3><p id="part-body">Low, wide and flat, with a grab rail cast into the tail. Demo spec: dual-density foam, water-shedding stitch, room for two.</p>
+<table><tr><th>Spec</th><th>Demo value</th></tr>
+<tr><td>Peak motor</td><td class="mono">6.5 kW</td></tr><tr><td>Seat height</td><td class="mono">760 mm</td></tr>
+<tr><td>Under-seat storage</td><td class="mono">28 L</td></tr><tr><td>Sealing</td><td class="mono">IP65</td></tr>
+<tr><td>Kerb weight</td><td class="mono">98 kg</td></tr><tr><td>Wheelbase</td><td class="mono">1,340 mm</td></tr></table></div></div>
+</div></section>
+
+<!-- 04 BATTERY LABS -->
+<section class="sec" id="sec-battery"><div class="wrap reveal">
+<p class="kick">04 · Battery labs</p><h2>Range and charge, <span class="serif">open maths.</span></h2>
+<p class="lead">Two labs, defaults prefilled with the headline figures. Change any input — invalid values are refused, never silently corrected. These are demo models, not engineering certification.</p>
+<div class="grid2" style="margin-top:28px;align-items:start">
+<div class="card"><p class="num">LAB A</p><h3>Range lab</h3>
+<label>Usable battery (kWh)</label><input id="rg-kwh" type="number" step="0.01" value="3.36">
+<label>Consumption (Wh/km)</label><input id="rg-wh" type="number" step="1" value="28">
+<label>Electricity price ($/kWh)</label><input id="rg-price" type="number" step="0.01" value="0.18">
+<p style="margin-top:16px"><button class="btn" type="button" id="rg-btn">Calculate range</button></p>
+<div class="out" id="rg-out">Press calculate — defaults give the headline 120.0 km.</div></div>
+<div class="card"><p class="num">LAB B</p><h3>Charge lab</h3>
+<label>Pack size (kWh)</label><input id="ch-cap" type="number" step="0.1" value="3.4">
+<label>Charge from (%)</label><input id="ch-from" type="number" step="1" value="20">
+<label>Charge to (%)</label><input id="ch-to" type="number" step="1" value="80">
+<label>Charger power (kW)</label><input id="ch-kw" type="number" step="0.1" value="3.2">
+<p style="margin-top:16px"><button class="btn coral" type="button" id="ch-btn">Calculate charge time</button></p>
+<div class="out" id="ch-out">Press calculate — 20–80% is the fast-charge window.</div></div></div>
+<div class="grid3" style="margin-top:18px">
+<div class="card"><h3>Why 3.36, not 3.4?</h3><p>The pack is 3.4 kWh nominal; the demo model keeps a small buffer, so 3.36 kWh is usable. 3,360 Wh ÷ 28 Wh/km = 120.0 km exactly.</p></div>
+<div class="card"><h3>Cost per 100 km</h3><p>28 Wh/km × 100 km = 2.8 kWh. At $0.18/kWh that is $0.504, shown as $0.50 per 100 km throughout this kit.</p></div>
+<div class="card"><h3>38 or 38.25?</h3><p>2.04 kWh ÷ 3.2 kW = 0.6375 h = 38.25 minutes. Headlines round to 38 min; the lab always shows both.</p></div></div>
+</div></section>
+
+<!-- 05 CONFIGURATOR -->
+<section class="sec" id="sec-configurator"><div class="wrap reveal">
+<p class="kick">05 · Configurator</p><h2>Build yours. <span class="serif">Watch it change.</span></h2>
+<p class="lead">Pick a variant, a colour and extras. The hero scooter repaints live, and the total updates with every tap. Demo prices in USD; BDT toggle uses a demo rate of 122.</p>
+<div class="grid2" style="margin-top:28px;align-items:start">
+<div class="card"><h3>1 · Variant</h3><div class="pills" id="cfg-variants">
+<button class="pill on" type="button" data-variant="Volt S1 City" data-price="1899" data-range="120 km" data-speed="95 km/h">Volt S1 City · <span data-usd="1899">$1,899</span></button>
+<button class="pill" type="button" data-variant="Volt S1 Pro" data-price="2299" data-range="150 km" data-speed="105 km/h">Volt S1 Pro · <span data-usd="2299">$2,299</span></button>
+<button class="pill" type="button" data-variant="Volt S1 Cargo" data-price="2049" data-range="110 km" data-speed="45 L cargo box">Volt S1 Cargo · <span data-usd="2049">$2,049</span></button></div>
+<h3 style="margin-top:24px">2 · Colour — <span id="cfg-colour-name">Mint Signal</span></h3>
+<div class="pills">
+<button class="sw on" type="button" style="background:#2ee6a8" data-colour="Mint Signal" data-paint="#2ee6a8" data-paint2="#0e8f66" aria-label="Mint Signal"></button>
+<button class="sw" type="button" style="background:#e6d3a3" data-colour="Sand Dune" data-paint="#e6d3a3" data-paint2="#b3924e" aria-label="Sand Dune"></button>
+<button class="sw" type="button" style="background:#ff6b4a" data-colour="Coral Rush" data-paint="#ff6b4a" data-paint2="#c23c1e" aria-label="Coral Rush"></button>
+<button class="sw" type="button" style="background:#3a4552" data-colour="Graphite" data-paint="#55636f" data-paint2="#232b35" aria-label="Graphite"></button></div>
+<p style="color:var(--mut);font-size:13px">Mint Signal · Sand Dune · Coral Rush · Graphite</p>
+<h3 style="margin-top:24px">3 · Extras</h3>
+<label><input type="checkbox" data-extra="Top box 35 L" value="129"> Top box 35 L — <span data-usd="129">$129</span></label>
+<label><input type="checkbox" data-extra="Fast charger 3.2 kW" value="89"> Fast charger 3.2 kW — <span data-usd="89">$89</span></label>
+<label><input type="checkbox" data-extra="ORVIA helmet" value="119"> ORVIA helmet — <span data-usd="119">$119</span></label>
+<label><input type="checkbox" data-extra="Phone mount" value="39"> Phone mount — <span data-usd="39">$39</span></label></div>
+<div class="card"><p class="num">YOUR BUILD</p><h3 id="cfg-name">Volt S1 City · Mint Signal</h3>
+<p id="cfg-spec">120 km range · 95 km/h · 3.4 kWh · 98 kg</p>
+<table><tr><td>Variant</td><td class="mono" id="cfg-base">$1,899</td></tr>
+<tr><td>Extras</td><td class="mono" id="cfg-extras">$0</td></tr>
+<tr><td><b>Total (demo)</b></td><td class="mono"><b class="big" id="cfg-total" style="font-size:26px">$1,899</b></td></tr></table>
+<p id="cfg-list" style="color:var(--mut)">No extras selected.</p>
+<div class="pills"><button class="btn" type="button" data-go="finance">Finance this build</button>
+<button class="btn ghost" type="button" id="cfg-reset">Reset build</button></div>
+<p class="mono" id="cfg-msg" style="color:var(--mut)"></p></div></div>
+</div></section>
+
+<!-- 06 COMPARE -->
+<section class="sec" id="sec-compare"><div class="wrap reveal">
+<p class="kick">06 · Compare variants</p><h2>Three Volts, <span class="serif">one honest table.</span></h2>
+<div class="card" style="margin-top:26px;overflow-x:auto"><table>
+<tr><th>Variant</th><th>Price (demo)</th><th>Range</th><th>Top speed / cargo</th><th>Best for</th><th></th></tr>
+<tr><td><b>Volt S1 City</b></td><td class="mono" data-usd="1899">$1,899</td><td>120 km</td><td>95 km/h</td><td>Daily commute</td><td><button class="btn sm" type="button" data-pick="Volt S1 City">Configure City</button></td></tr>
+<tr><td><b>Volt S1 Pro</b></td><td class="mono" data-usd="2299">$2,299</td><td>150 km</td><td>105 km/h</td><td>Highway weekends</td><td><button class="btn sm" type="button" data-pick="Volt S1 Pro">Configure Pro</button></td></tr>
+<tr><td><b>Volt S1 Cargo</b></td><td class="mono" data-usd="2049">$2,049</td><td>110 km</td><td>45 L cargo box</td><td>Delivery &amp; trade</td><td><button class="btn sm" type="button" data-pick="Volt S1 Cargo">Configure Cargo</button></td></tr>
+<tr><td>Battery</td><td colspan="4">3.4 kWh (City/Cargo) · 4.2 kWh (Pro, demo)</td><td></td></tr>
+<tr><td>Charge 20–80%</td><td colspan="4">38 min at 3.2 kW fast charge (demo model)</td><td></td></tr>
+<tr><td>Storage</td><td colspan="4">28 L under seat · Cargo adds a 45 L top box</td><td></td></tr></table></div>
+<p style="color:var(--mut)">All figures are demo data for this UI kit. Selecting a variant here syncs the configurator above.</p>
+</div></section>
+
+<!-- 07 SAVINGS -->
+<section class="sec" id="sec-savings"><div class="wrap reveal">
+<p class="kick">07 · Savings lab</p><h2>Petrol vs electrons, <span class="serif">per 100 km.</span></h2>
+<div class="grid2" style="margin-top:28px;align-items:start">
+<div class="card"><p class="num">LAB C</p><h3>Savings lab</h3>
+<label>Petrol scooter economy (km/L)</label><input id="sv-kmpl" type="number" step="1" value="40">
+<label>Petrol price ($/L)</label><input id="sv-fuel" type="number" step="0.01" value="1.20">
+<label>Electric cost ($/100 km)</label><input id="sv-elec" type="number" step="0.01" value="0.50">
+<label>Distance per month (km)</label><input id="sv-month" type="number" step="10" value="800">
+<p style="margin-top:16px"><button class="btn" type="button" id="sv-btn">Calculate savings</button></p>
+<div class="out" id="sv-out">Defaults: petrol $3.00/100 km vs electric $0.50/100 km.</div></div>
+<div class="card"><h3>Reading the result</h3>
+<p>Petrol: 100 km ÷ 40 km/L = 2.5 L × $1.20 = <b>$3.00 per 100 km</b>. Electric: <b>$0.50 per 100 km</b> from the range lab. Saving <b>$2.50 per 100 km</b>.</p>
+<p>At 800 km a month that is 8 × $2.50 = <b>$20.00/month</b> and <b>$240.00/year</b> — before maintenance, which this demo model deliberately excludes so the maths stays checkable.</p>
+<div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
+<p class="mono">Electric running cost ≈ 17% of petrol (demo)</p>
+<button class="btn ghost" type="button" data-go="finance">Now the EMI lab</button></div></div>
+</div></section>
+
+<!-- 08 FINANCE -->
+<section class="sec" id="sec-finance"><div class="wrap reveal">
+<p class="kick">08 · Finance EMI lab</p><h2>Own it monthly, <span class="serif">formula shown.</span></h2>
+<div class="grid2" style="margin-top:28px;align-items:start">
+<div class="card"><p class="num">LAB D</p><h3>EMI lab</h3>
+<label>Scooter price ($)</label><input id="em-price" type="number" step="1" value="1899">
+<label>Down payment (%)</label><input id="em-down" type="number" step="1" value="20">
+<label>APR (%)</label><input id="em-apr" type="number" step="0.1" value="12">
+<label>Term (months)</label><input id="em-months" type="number" step="1" value="24">
+<p style="margin-top:16px"><button class="btn coral" type="button" id="em-btn">Calculate EMI</button></p>
+<div class="out" id="em-out">Defaults: $1,899 with 20% down over 24 months at 12% APR.</div></div>
+<div class="card"><h3>The formula</h3>
+<p class="mono" style="line-height:1.9">down = price × down%<br>loan P = price − down<br>r = APR ÷ 12 ÷ 100<br>EMI = P × r ÷ (1 − (1 + r)^−n)</p>
+<p>With the defaults: down $379.80, loan $1,519.20, r = 0.01, n = 24 — EMI <b>$71.51/month</b>. This is a demo model, not a loan offer or financial advice; a real lender's fees would change it.</p>
+<button class="btn ghost" type="button" id="em-sync">Use my configured total</button>
+<p class="mono" id="em-sync-msg" style="color:var(--mut)"></p></div></div>
+</div></section>
+
+<!-- 09 RIDE MODES -->
+<section class="sec" id="sec-modes"><div class="wrap reveal">
+<p class="kick">09 · Ride modes</p><h2>Three moods, <span class="serif">one throttle.</span></h2>
+<div class="pills" style="margin:22px 0" id="mode-pills">
+<button class="pill on" type="button" data-mode="eco">Eco</button>
+<button class="pill" type="button" data-mode="city">City</button>
+<button class="pill" type="button" data-mode="sport">Sport</button>
+<button class="pill" type="button" data-mode="rain">Rain</button></div>
+<div class="card"><p class="num" id="mode-kick">ECO MODE</p><h3 id="mode-title">120 km, whisper-quiet</h3>
+<p id="mode-body">Torque softens, top speed caps at 60 km/h and regen is strongest. This is the mode behind the 120 km headline.</p>
+<div class="stats"><div class="stat"><b id="mode-range">120 km</b><span>Demo range</span></div>
+<div class="stat"><b id="mode-top">60 km/h</b><span>Top speed</span></div>
+<div class="stat"><b id="mode-regen">Strong</b><span>Regen braking</span></div>
+<div class="stat"><b id="mode-wh">28 Wh/km</b><span>Consumption</span></div></div></div>
+</div></section>
+
+<!-- 10 SAFETY -->
+<section class="sec" id="sec-safety"><div class="wrap reveal">
+<p class="kick">10 · Safety</p><h2>Calm hardware, <span class="serif">honest limits.</span></h2>
+<div class="grid3" style="margin-top:28px">
+<div class="card"><p class="num">BRAKING</p><h3>Combined brakes + regen</h3><p>Front disc, rear drum and motor regen blend together in this demo spec. Wet-road stopping still needs distance — the Rain mode says so on the dash.</p></div>
+<div class="card"><p class="num">SEALING</p><h3>IP65 core</h3><p>Pack, motor and controller sealed against driven rain. IP65 is not a submarine rating; deep waterlogging remains a no-go.</p></div>
+<div class="card"><p class="num">SECURITY</p><h3>App lock + alarm</h3><p>Motor lock, tilt alarm and last-parked location in the companion app. A demo feature set, shown working in chapter 11.</p></div></div>
+<div class="card" style="margin-top:18px"><h3>Pre-ride checklist (tap each)</h3>
+<div class="pills" id="checklist">
+<button class="pill" type="button" data-check>Tyres checked</button>
+<button class="pill" type="button" data-check>Helmet on</button>
+<button class="pill" type="button" data-check>Battery above 20%</button>
+<button class="pill" type="button" data-check>Mirrors set</button>
+<button class="pill" type="button" data-check>Lights working</button></div>
+<p class="mono" id="check-msg">0 of 5 done — demo checklist.</p></div>
+</div></section>
+
+<!-- 11 PHONE APP -->
+<section class="sec" id="sec-app"><div class="wrap reveal">
+<p class="kick">11 · Phone app</p><h2>Your scooter, <span class="serif">in your pocket.</span></h2>
+<div class="grid2" style="margin-top:28px;align-items:center">
+<div><p class="lead">A working demo of the companion app: battery, range left, lock state and last ride, with Ride / Battery / Trips / Lock tabs. The lock button really toggles.</p>
+<ul style="color:var(--mut);line-height:2"><li>82% battery · 98 km range left (demo)</li><li>Last ride 14.2 km · Mirpur → Banani (demo)</li><li>Charge alerts at 20% and 80%</li><li>Service reminder every 3,000 km</li></ul>
+<button class="btn ghost" type="button" data-go="accessories">Shop accessories</button></div>
+<div class="phone"><div class="notch"></div>
+<p class="bn" style="font-size:19px;font-weight:700;margin:0">আজকের রাইড শুরু করুন</p>
+<p style="color:var(--mut);margin:4px 0 14px">Volt S1 City · Mint Signal (demo)</p>
+<div class="card" style="padding:16px"><p class="num">BATTERY</p>
+<p style="font-size:34px;margin:4px 0"><b id="app-batt">82%</b> <span style="font-size:15px;color:var(--mut)">· 98 km range left</span></p>
+<div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+<p class="mono" id="app-lockstate">Locked · alarm armed</p>
+<p style="color:var(--mut)">Last ride: 14.2 km · 38 min · Eco</p></div>
+<p class="out" id="app-panel">Ride tab: press Start ride for a demo trip summary.</p>
+<div class="pills"><button class="btn sm" type="button" id="app-start">Start ride</button>
+<button class="btn ghost sm" type="button" id="app-lock">Unlock scooter</button></div>
+<div class="ptabs" id="app-tabs">
+<button class="on" type="button" data-tab="Ride">Ride</button>
+<button type="button" data-tab="Battery">Battery</button>
+<button type="button" data-tab="Trips">Trips</button>
+<button type="button" data-tab="Lock">Lock</button></div>
+</div></div></div></section>
+
+<!-- 12 ACCESSORIES -->
+<section class="sec" id="sec-accessories"><div class="wrap reveal">
+<p class="kick">12 · Accessories shop</p><h2>Kit for the kit, <span class="serif">searchable.</span></h2>
+<div class="grid3" style="margin:24px 0;align-items:end">
+<div><label>Search accessories</label><input id="shop-q" type="search" placeholder="helmet, charger, box…"></div>
+<div><label>Category</label><select id="shop-cat"><option value="">All categories</option><option>Storage</option><option>Charging</option><option>Safety</option><option>Mounts</option></select></div>
+<div><label>Sort</label><select id="shop-sort"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name A–Z</option></select></div></div>
+<div class="grid3" id="shop-grid"></div>
+<p class="out" id="shop-empty" hidden>No accessories match that search. Honest empty state — try “helmet” or clear the filters. <button class="btn ghost sm" type="button" id="shop-clear">Clear filters</button></p>
+<p class="mono" id="shop-msg" style="color:var(--mut)"></p>
+</div></section>
+
+<!-- 13 BOOKING -->
+<section class="sec" id="sec-booking"><div class="wrap reveal">
+<p class="kick">13 · Test-ride booking</p><h2>Ride it first, <span class="serif">demo desk.</span></h2>
+<div class="grid2" style="margin-top:28px;align-items:start">
+<div class="card"><h3>Book a demo test ride</h3>
+<label>Your name</label><input id="bk-name" type="text" placeholder="e.g. Arif Rahman">
+<label>BD mobile (01XXXXXXXXX)</label><input id="bk-phone" type="tel" placeholder="01712345678">
+<label>City</label><select id="bk-city"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option></select>
+<label>Date</label><input id="bk-date" type="date">
+<label>Slot</label><select id="bk-slot"><option>10:00</option><option>12:00</option><option>15:00</option><option>17:00</option></select>
+<p style="margin-top:16px"><button class="btn" type="button" id="bk-btn">Request test ride</button></p>
+<div class="out" id="bk-msg">Demo desk only — nothing is sent anywhere. Past dates and duplicate bookings are refused.</div></div>
+<div class="card"><h3>Demo booking register</h3><div id="bk-list"><p style="color:var(--mut)">No demo bookings yet this session.</p></div>
+<p style="color:var(--mut)">Studios (demo): Dhaka — Tejgaon; Chattogram — Agrabad; Khulna — Sonadanga; Sylhet — Zindabazar. Bring a licence for a real ride; this page books nothing real.</p></div></div>
+</div></section>
+
+<!-- 14 OWNER REGISTER -->
+<section class="sec" id="sec-register"><div class="wrap reveal">
+<p class="kick">14 · Owner register</p><h2>Serials on record, <span class="serif">duplicates refused.</span></h2>
+<div class="grid2" style="margin-top:28px;align-items:start">
+<div class="card"><h3>Register a demo owner</h3>
+<label>Serial (ORV-XXXX)</label><input id="rg2-serial" type="text" placeholder="ORV-1004">
+<label>Owner name</label><input id="rg2-name" type="text" placeholder="e.g. Nusrat Jahan">
+<label>Variant</label><select id="rg2-variant"><option>Volt S1 City</option><option>Volt S1 Pro</option><option>Volt S1 Cargo</option></select>
+<p style="margin-top:16px"><button class="btn coral" type="button" id="rg2-btn">Add to register</button></p>
+<div class="out" id="rg2-msg">Demo register in your browser only. ORV-1001 is already taken — try it and watch the refusal.</div></div>
+<div class="card"><h3>Register</h3>
+<label>Search register</label><input id="rg2-q" type="search" placeholder="serial or name">
+<table><tr><th>Serial</th><th>Owner</th><th>Variant</th></tr><tbody id="rg2-body"></tbody></table>
+<p class="out" id="rg2-empty" hidden>No owners match that search.</p></div></div>
+</div></section>
+
+<!-- 15 REVIEWS -->
+<section class="sec" id="sec-reviews"><div class="wrap reveal">
+<p class="kick">15 · Demo reviews</p><h2>Placeholder praise, <span class="serif">labelled as such.</span></h2>
+<p class="lead"><b>Demo reviews — not real customer reviews.</b> This kit ships with sample copy so buyers see the layout; a real store must replace these with genuine, verified reviews. No fake reviews, ever.</p>
+<div class="pills" style="margin:20px 0" id="rev-filter">
+<button class="pill on" type="button" data-stars="">All demo reviews</button>
+<button class="pill" type="button" data-stars="5">5-star samples</button>
+<button class="pill" type="button" data-stars="4">4-star samples</button></div>
+<div class="grid3" id="rev-grid"></div>
+</div></section>
+
+<!-- 16 FAQ -->
+<section class="sec" id="sec-faq"><div class="wrap reveal">
+<p class="kick">16 · FAQ</p><h2>Asked, <span class="serif">answered plainly.</span></h2>
+<div style="margin-top:26px" id="faq-list"></div>
+</div></section>
+
+<!-- 17 CHECKOUT -->
+<section class="sec" id="sec-checkout"><div class="wrap reveal">
+<p class="kick">17 · Demo checkout</p><h2>Buy the kit, <span class="serif">demo till.</span></h2>
+<div class="grid2" style="margin-top:28px;align-items:start">
+<div class="card"><h3>ORVIA Volt S1 landing kit</h3>
+<table><tr><td>Kit price</td><td class="mono" data-usd="87" data-dec="2">$87.00</td></tr>
+<tr><td>Launch Offer −20%</td><td class="mono" id="co-launch" data-usd="69.60" data-dec="2">$69.60</td></tr>
+<tr id="co-promo-row" hidden><td>Coupon ORVIA10 (−10%)</td><td class="mono" id="co-promo-amt" data-usd="62.64" data-dec="2">$62.64</td></tr>
+<tr><td><b>Total (demo)</b></td><td class="mono"><b id="co-total" data-usd="69.60" data-dec="2">$69.60</b></td></tr></table>
+<label>Coupon code (try ORVIA10)</label>
+<div style="display:flex;gap:9px"><input id="co-promo" type="text" placeholder="ORVIA10"><button class="btn ghost" type="button" id="co-apply" style="flex:0 0 auto">Apply</button></div>
+<p style="color:var(--mut)">Agency licence includes full source code. Figma file in preparation for this kit — HTML/source is the deliverable today.</p></div>
+<div class="card"><h3>Demo payment</h3>
+<div class="pills" id="co-methods">
+<button class="pill on" type="button" data-method="bKash">bKash (demo)</button>
+<button class="pill" type="button" data-method="Nagad">Nagad (demo)</button>
+<button class="pill" type="button" data-method="Card">Card (demo)</button></div>
+<label>Email for delivery</label><input id="co-email" type="email" placeholder="buyer@example.com">
+<p style="margin-top:16px"><button class="btn" type="button" id="co-pay">Place demo order</button></p>
+<div class="out" id="co-msg">Demo checkout — no real payment is taken and no card or wallet is charged.</div></div></div>
+</div></section>
+
+<!-- 18 SETTINGS -->
+<section class="sec" id="sec-settings"><div class="wrap reveal">
+<p class="kick">18 · Settings</p><h2>Make it <span class="serif">yours.</span></h2>
+<div class="grid2" style="margin-top:28px;align-items:start">
+<div class="card"><h3>Appearance &amp; currency</h3>
+<p>Theme and currency persist on this device (localStorage). BDT uses a demo rate of 122 per USD.</p>
+<div class="pills"><button class="btn ghost" type="button" id="set-theme">Toggle dark / light</button>
+<button class="btn ghost" type="button" id="set-cur">Toggle USD / BDT</button></div>
+<p class="mono" id="set-state"></p></div>
+<div class="card"><h3>Motion &amp; mascot</h3>
+<p>Reduced motion is respected from your system setting. The crystal signature mascot can be hidden here — or removed entirely by deleting its one marked code block.</p>
+<div class="pills"><button class="btn ghost" type="button" id="set-motion">Reduce motion: off</button>
+<button class="btn ghost" type="button" id="set-mascot">Hide signature mascot</button>
+<button class="btn ghost" type="button" id="set-reset">Reset demo data</button></div>
+<p class="mono" id="set-msg" style="color:var(--mut)"></p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p><b style="color:var(--ink)">ORVIA Volt S1</b> — a UI/UX FORGE 3D landing-page kit. Original fictional brand; no real logos or trademarks. All scooter figures, prices, reviews and registers are demo data.</p>
+<p>Kit price <span data-usd="87">$87</span> · Launch Offer −20% in shop · Agency licence includes full source code · Figma file in preparation.</p>
+<div class="pills"><button class="btn ghost sm" type="button" data-go="hero">Back to top</button>
+<button class="btn ghost sm" type="button" data-go="checkout">Demo checkout</button>
+<button class="btn ghost sm" type="button" data-go="faq">FAQ</button></div>
+</div></footer>
+<div class="dock"><div><b data-usd="1899">$1,899</b><br><small style="color:var(--mut)">Volt S1 City · demo</small></div>
+<button class="btn" type="button" data-go="configurator">Configure</button></div>
+<div id="overlay" role="dialog" aria-label="Chapter directory"><div class="pal">
+<h3 style="margin:0 0 6px">Chapter directory</h3><p style="color:var(--mut);margin:0">18 sections — type to filter, Enter jumps to the first match, Esc closes.</p>
+<label>Search chapters</label><input id="pal-q" type="search" placeholder="battery, booking, checkout…">
+<div id="pal-list"></div>
+<p style="margin-top:14px"><button class="btn ghost sm" type="button" id="pal-close">Close (Esc)</button></p>
+</div></div>
+<!-- ===== SIGNATURE MASCOT BLOCK (delete this whole block to remove the mascot) ===== -->
+<div id="mascot" title="Blouver S signature crystal" style="position:fixed;left:16px;bottom:16px;z-index:75;width:46px;height:58px;pointer-events:none;transition:transform .3s">
+<div style="width:34px;height:44px;margin:0 auto;background:linear-gradient(150deg,rgba(46,230,168,.85),rgba(243,234,217,.55) 55%,rgba(255,107,74,.8));clip-path:polygon(50% 0,100% 32%,78% 100%,22% 100%,0 32%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))"></div>
+<div style="text-align:center;font-size:9px;letter-spacing:.22em;color:var(--mut);margin-top:2px">BLS</div></div>
+<!-- ===== /SIGNATURE MASCOT BLOCK ===== -->
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var fmt=function(n,dec){return n.toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0})};
+var money=function(n,dec){return '$'+fmt(n,dec||0)};
+/* chapters */
+var CH=[['hero','01 Hero'],['story','02 Story'],['anatomy','03 Anatomy'],['battery','04 Battery labs'],['configurator','05 Configurator'],['compare','06 Compare'],['savings','07 Savings lab'],['finance','08 Finance EMI'],['modes','09 Ride modes'],['safety','10 Safety'],['app','11 Phone app'],['accessories','12 Accessories'],['booking','13 Test ride'],['register','14 Owner register'],['reviews','15 Demo reviews'],['faq','16 FAQ'],['checkout','17 Demo checkout'],['settings','18 Settings']];
+var strip=$('#strip'),pal=$('#pal-list');
+CH.forEach(function(c){
+ var b=document.createElement('button');b.type='button';b.textContent=c[1];b.setAttribute('data-go',c[0]);strip.appendChild(b);
+ var p=document.createElement('button');p.type='button';p.textContent=c[1];p.setAttribute('data-pal',c[0]);pal.appendChild(p);
+});
+function go(id){var el=document.getElementById('sec-'+id);if(!el)return;
+ $$('#strip button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===id)});
+ try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+ document.title='ORVIA Volt S1 — '+id+' · UI/UX FORGE';}
+document.addEventListener('click',function(e){
+ var t=e.target.closest?e.target.closest('[data-go]'):null;if(t)go(t.getAttribute('data-go'));
+ var p=e.target.closest?e.target.closest('[data-pal]'):null;
+ if(p){$('#overlay').classList.remove('on');go(p.getAttribute('data-pal'));}
+});
+/* palette */
+function openPal(){$('#overlay').classList.add('on');var q=$('#pal-q');if(q&&q.focus)q.focus();}
+$('#kbtn').addEventListener('click',openPal);
+$('#pal-close').addEventListener('click',function(){$('#overlay').classList.remove('on')});
+$('#overlay').addEventListener('click',function(e){if(e.target.id==='overlay')e.target.classList.remove('on')});
+document.addEventListener('keydown',function(e){
+ if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();openPal();}
+ if(e.key==='Escape')$('#overlay').classList.remove('on');
+ if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='pal-q'){
+  var vis=$$('#pal-list button').filter(function(b){return b.style.display!=='none'});
+  if(vis.length){$('#overlay').classList.remove('on');go(vis[0].getAttribute('data-pal'));}}});
+$('#pal-q').addEventListener('input',function(){
+ var q=this.value.toLowerCase();
+ $$('#pal-list button').forEach(function(b){b.style.display=b.textContent.toLowerCase().indexOf(q)>-1?'':'none'});});
+/* theme + currency */
+var cur=store.get('orvia-cur','USD');
+function applyCur(){
+ $$('[data-usd]').forEach(function(el){var v=parseFloat(el.getAttribute('data-usd')),dec=parseInt(el.getAttribute('data-dec')||'0',10);
+  el.textContent=cur==='BDT'?'৳'+fmt(Math.round(v*122)):'$'+fmt(v,dec);});
+ $('#curbtn').textContent=cur==='BDT'?'BDT ৳ (demo 122)':'USD $';paintCfg();setState();}
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);store.set('orvia-theme',t);
+ $('#themebtn').textContent=t==='dark'?'Light mode':'Dark mode';setState();}
+function setState(){var el=$('#set-state');if(el)el.textContent='Theme: '+document.documentElement.getAttribute('data-theme')+' · Currency: '+cur+(cur==='BDT'?' (demo rate 122)':'');}
+applyTheme(store.get('orvia-theme','dark'));
+function toggleTheme(){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');}
+function toggleCur(){cur=cur==='USD'?'BDT':'USD';store.set('orvia-cur',cur);applyCur();}
+$('#themebtn').addEventListener('click',toggleTheme);
+$('#set-theme').addEventListener('click',toggleTheme);
+$('#curbtn').addEventListener('click',toggleCur);
+$('#set-cur').addEventListener('click',toggleCur);
+/* hero tilt + mascot lean */
+var stage=$('#stage'),scooter=$('#scooter'),mascot=$('#mascot');
+if(stage)stage.addEventListener('pointermove',function(e){
+ var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ scooter.style.transform='rotateY('+(x*22)+'deg) rotateX('+(-y*12)+'deg)';
+ if(mascot)mascot.style.transform='rotate('+(x*16)+'deg) translateY('+(y*6)+'px)';});
+if(stage)stage.addEventListener('pointerleave',function(){scooter.style.transform='';if(mascot)mascot.style.transform='';});
+/* reveal */
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)en.target.classList.add('in')})},{threshold:.08});
+ $$('.reveal').forEach(function(el){io.observe(el)});}else{$$('.reveal').forEach(function(el){el.classList.add('in')});}
+/* story */
+$$('[data-story]').forEach(function(b){b.addEventListener('click',function(){
+ $$('[data-story]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ var p=b.getAttribute('data-story').split('|');$('#story-bar').style.width=p[0]+'%';$('#story-bar-txt').textContent=p[1];});});
+/* anatomy */
+var PARTS={seat:['PART 1 / 5','760 mm saddle','Low, wide and flat, with a grab rail cast into the tail. Demo spec: dual-density foam, water-shedding stitch, room for two.'],
+pack:['PART 2 / 5','3.4 kWh floor pack','The battery lives low in the deck for balance: 3.4 kWh nominal, 3.36 kWh usable in the range-lab model, IP65 sealed.'],
+lamp:['PART 3 / 5','LED headlamp','A round lamp in a painted cowl, with follow-me-home delay after locking. Demo output figures belong in a real spec sheet, not invented here.'],
+motor:['PART 4 / 5','6.5 kW peak hub motor','Rear hub motor, 6.5 kW peak in Sport. 0–50 km/h in 3.2 s is the demo launch figure shown on the hero chip.'],
+storage:['PART 5 / 5','28 L under-seat bay','Fits a full-face helmet in this demo layout; the Cargo variant adds a 45 L top box on the rear rack.']};
+$$('[data-part]').forEach(function(b){b.addEventListener('click',function(){
+ $$('[data-part]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ var p=PARTS[b.getAttribute('data-part')];$('#part-kick').textContent=p[0];$('#part-title').textContent=p[1];$('#part-body').textContent=p[2];});});
+/* labs */
+function num(id){return parseFloat(document.getElementById(id).value);}
+function refused(el,msg){el.innerHTML='<span class="warn">Refused:</span> '+msg;}
+$('#rg-btn').addEventListener('click',function(){var o=$('#rg-out'),kwh=num('rg-kwh'),wh=num('rg-wh'),pr=num('rg-price');
+ if(!(kwh>0)||!(wh>0)||!(pr>=0)){refused(o,'usable kWh and Wh/km must be above zero, price cannot be negative.');return;}
+ var range=kwh*1000/wh,cost=wh*100/1000*pr;
+ o.innerHTML='Range = '+fmt(kwh*1000)+' Wh ÷ '+wh+' Wh/km = <b class="big">'+range.toFixed(1)+' km</b><br>'+
+ 'Energy per 100 km = '+(wh*100/1000).toFixed(2)+' kWh × $'+pr.toFixed(2)+' = <b>$'+cost.toFixed(2)+' per 100 km</b> (exact $'+cost.toFixed(3)+'). Demo model.';});
+$('#ch-btn').addEventListener('click',function(){var o=$('#ch-out'),cap=num('ch-cap'),from=num('ch-from'),to=num('ch-to'),kw=num('ch-kw');
+ if(!(cap>0)||!(kw>0)||!(from>=0)||!(to<=100)||!(to>from)){refused(o,'pack and charger must be above zero, and charge-to must be above charge-from, within 0–100%.');return;}
+ var kwh=cap*(to-from)/100,mins=kwh/kw*60;
+ o.innerHTML='Energy = '+cap+' kWh × ('+to+'% − '+from+'%) = <b>'+kwh.toFixed(2)+' kWh</b><br>'+
+ 'Time = '+kwh.toFixed(2)+' kWh ÷ '+kw+' kW = <b class="big">'+Math.round(mins)+' min</b> (exact '+mins.toFixed(2)+' min). Demo model, before taper.';});
+$('#sv-btn').addEventListener('click',function(){var o=$('#sv-out'),kmpl=num('sv-kmpl'),fuel=num('sv-fuel'),elec=num('sv-elec'),mo=num('sv-month');
+ if(!(kmpl>0)||!(fuel>=0)||!(elec>=0)||!(mo>0)){refused(o,'economy and monthly distance must be above zero; prices cannot be negative.');return;}
+ var petrol=100/kmpl*fuel,save=petrol-elec;
+ o.innerHTML='Petrol = 100 ÷ '+kmpl+' km/L × $'+fuel.toFixed(2)+' = <b>$'+petrol.toFixed(2)+' per 100 km</b><br>'+
+ 'Electric = <b>$'+elec.toFixed(2)+' per 100 km</b> · saving <b>$'+save.toFixed(2)+' per 100 km</b><br>'+
+ 'At '+fmt(mo)+' km/month: <b class="big">$'+(save*mo/100).toFixed(2)+'/month</b> · $'+(save*mo/100*12).toFixed(2)+'/year. Demo model.';});
+$('#em-btn').addEventListener('click',function(){var o=$('#em-out'),price=num('em-price'),down=num('em-down'),apr=num('em-apr'),n=num('em-months');
+ if(!(price>0)||!(down>=0)||!(down<100)||!(apr>=0)||!(n>=1)||Math.floor(n)!==n){refused(o,'price above zero, down payment 0–99%, APR not negative, whole months only.');return;}
+ var downAmt=price*down/100,P=price-downAmt,r=apr/12/100;
+ var emi=r===0?P/n:P*r/(1-Math.pow(1+r,-n));
+ o.innerHTML='Down payment = <b>$'+downAmt.toFixed(2)+'</b> · loan P = <b>$'+fmt(P,2)+'</b> · r = '+r.toFixed(4)+' · n = '+n+'<br>'+
+ 'EMI = P × r ÷ (1 − (1 + r)^−n) = <b class="big">$'+emi.toFixed(2)+'/month</b><br>'+
+ 'Total paid on loan $'+fmt(emi*n,2)+' · interest $'+fmt(emi*n-P,2)+'. Demo model, not a loan offer.';});
+/* configurator */
+var cfg={name:'Volt S1 City',price:1899,range:'120 km',speed:'95 km/h',colour:'Mint Signal'};
+function extrasTotal(){var s=0,names=[];$$('[data-extra]').forEach(function(c){if(c.checked){s+=parseFloat(c.value);names.push(c.getAttribute('data-extra'));}});return{sum:s,names:names};}
+function paintCfg(){var ex=extrasTotal(),total=cfg.price+ex.sum;
+ var conv=function(v){return cur==='BDT'?'৳'+fmt(Math.round(v*122)):'$'+fmt(v)}; 
+ $('#cfg-name').textContent=cfg.name+' · '+cfg.colour;
+ $('#cfg-spec').textContent=cfg.range+' range · '+cfg.speed+' · 3.4 kWh · 98 kg';
+ $('#cfg-base').textContent=conv(cfg.price);$('#cfg-extras').textContent=conv(ex.sum);
+ $('#cfg-total').textContent=conv(total);
+ $('#cfg-list').textContent=ex.names.length?'Extras: '+ex.names.join(', ')+'.':'No extras selected.';}
+function pickVariant(name){$$('#cfg-variants [data-variant]').forEach(function(b){
+ var on=b.getAttribute('data-variant')===name;b.classList.toggle('on',on);
+ if(on){cfg.name=name;cfg.price=parseFloat(b.getAttribute('data-price'));cfg.range=b.getAttribute('data-range');cfg.speed=b.getAttribute('data-speed');}});
+ paintCfg();}
+$$('#cfg-variants [data-variant]').forEach(function(b){b.addEventListener('click',function(){pickVariant(b.getAttribute('data-variant'));$('#cfg-msg').textContent='Variant set to '+cfg.name+'.';});});
+$$('[data-pick]').forEach(function(b){b.addEventListener('click',function(){pickVariant(b.getAttribute('data-pick'));go('configurator');$('#cfg-msg').textContent='Variant set to '+cfg.name+' from the compare table.';});});
+$$('[data-colour]').forEach(function(b){b.addEventListener('click',function(){
+ $$('[data-colour]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ cfg.colour=b.getAttribute('data-colour');$('#cfg-colour-name').textContent=cfg.colour;
+ document.documentElement.style.setProperty('--paint',b.getAttribute('data-paint'));
+ document.documentElement.style.setProperty('--paint2',b.getAttribute('data-paint2'));
+ paintCfg();$('#cfg-msg').textContent='Hero scooter repainted '+cfg.colour+'. Scroll up to see it.';});});
+$$('[data-extra]').forEach(function(c){c.addEventListener('change',paintCfg);});
+$('#cfg-reset').addEventListener('click',function(){
+ $$('[data-extra]').forEach(function(c){c.checked=false});
+ pickVariant('Volt S1 City');
+ var first=$('[data-colour="Mint Signal"]');if(first)first.click();
+ $('#cfg-msg').textContent='Build reset to Volt S1 City · Mint Signal, no extras.';});
+$('#em-sync').addEventListener('click',function(){var total=cfg.price+extrasTotal().sum;
+ $('#em-price').value=total;$('#em-sync-msg').textContent='EMI price set to your build total $'+fmt(total)+'. Press Calculate EMI.';
+ go('finance');});
+/* ride modes */
+var MODES={eco:['ECO MODE','120 km, whisper-quiet','Torque softens, top speed caps at 60 km/h and regen is strongest. This is the mode behind the 120 km headline.','120 km','60 km/h','Strong','28 Wh/km'],
+city:['CITY MODE','Balanced for signals','Full torque off the line, sensible top speed, medium regen. The default every morning in this demo.','105 km','80 km/h','Medium','32 Wh/km'],
+sport:['SPORT MODE','95 km/h, full send','6.5 kW peak unlocked, 0–50 km/h in 3.2 s (demo). Range drops — physics keeps the receipt.','88 km','95 km/h','Light','38 Wh/km'],
+rain:['RAIN MODE','Gentle hands, wet roads','Throttle ramp softens and regen eases so the rear wheel keeps its grip on painted lines and manhole covers.','100 km','55 km/h','Gentle','30 Wh/km']};
+$$('#mode-pills [data-mode]').forEach(function(b){b.addEventListener('click',function(){
+ $$('#mode-pills [data-mode]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ var m=MODES[b.getAttribute('data-mode')];
+ $('#mode-kick').textContent=m[0];$('#mode-title').textContent=m[1];$('#mode-body').textContent=m[2];
+ $('#mode-range').textContent=m[3];$('#mode-top').textContent=m[4];$('#mode-regen').textContent=m[5];$('#mode-wh').textContent=m[6];});});
+/* checklist */
+$$('[data-check]').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on');
+ var n=$$('[data-check].on').length;
+ $('#check-msg').textContent=n+' of 5 done'+(n===5?' — ready to roll (demo).':' — demo checklist.');});});
+/* phone app */
+var locked=true;
+var TABS={Ride:'Ride tab: press Start ride for a demo trip summary.',
+Battery:'Battery tab: 82% · 98 km left · pack health 97% (demo) · charge limit 80%.',
+Trips:'Trips tab: last ride 14.2 km · yesterday 22.6 km · this week 96.4 km (demo).',
+Lock:'Lock tab: motor locked, tilt alarm armed, parked near Tejgaon (demo).'};
+$$('#app-tabs [data-tab]').forEach(function(b){b.addEventListener('click',function(){
+ $$('#app-tabs [data-tab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ $('#app-panel').textContent=TABS[b.getAttribute('data-tab')];});});
+$('#app-lock').addEventListener('click',function(){locked=!locked;
+ $('#app-lockstate').textContent=locked?'Locked · alarm armed':'Unlocked · ready to ride';
+ this.textContent=locked?'Unlock scooter':'Lock scooter';
+ $('#app-panel').textContent=locked?'Lock tab: motor locked, tilt alarm armed (demo).':'Unlocked from the app (demo). Ride safe.';});
+$('#app-start').addEventListener('click',function(){
+ $('#app-panel').textContent=locked?'Refused: scooter is Locked — unlock it first (demo).':'Ride started (demo): Eco mode, 98 km range left, destination Banani 14.2 km.';});
+/* accessories shop */
+var SHOP=[{n:'Top box 35 L',c:'Storage',p:129,d:'Lockable rear box, fits the Cargo rack and City tail.'},
+{n:'Fast charger 3.2 kW',c:'Charging',p:89,d:'The 38-minute 20–80% charger from the charge lab.'},
+{n:'ORVIA helmet',c:'Safety',p:119,d:'Full-face demo helmet in Mint Signal and Graphite.'},
+{n:'Phone mount',c:'Mounts',p:39,d:'Vibration-damped bar mount for navigation.'},
+{n:'Rain cover',c:'Storage',p:49,d:'Monsoon cover sized for the Volt S1 silhouette.'},
+{n:'Home wall charger',c:'Charging',p:149,d:'Garage wall unit with charge-limit scheduling.'}];
+var wish={};
+function renderShop(){var q=$('#shop-q').value.toLowerCase(),cat=$('#shop-cat').value,sort=$('#shop-sort').value;
+ var items=SHOP.filter(function(i){return(!cat||i.c===cat)&&(i.n.toLowerCase().indexOf(q)>-1||i.c.toLowerCase().indexOf(q)>-1||i.d.toLowerCase().indexOf(q)>-1);});
+ if(sort==='lo')items.sort(function(a,b){return a.p-b.p});
+ if(sort==='hi')items.sort(function(a,b){return b.p-a.p});
+ if(sort==='az')items.sort(function(a,b){return a.n<b.n?-1:1});
+ $('#shop-grid').innerHTML=items.map(function(i){
+  return '<div class="card plan"><div style="display:flex;justify-content:space-between;align-items:start"><p class="num">'+i.c.toUpperCase()+'</p>'+
+  '<button class="heart'+(wish[i.n]?' on':'')+'" type="button" data-wish="'+i.n+'" aria-label="Wishlist '+i.n+'">♥</button></div>'+
+  '<h3>'+i.n+'</h3><p>'+i.d+'</p><p><b data-usd="'+i.p+'">$'+i.p+'</b> <span style="color:var(--mut)">demo price</span></p>'+
+  '<button class="btn ghost sm" type="button" data-add-cart="'+i.n+'">Add to demo cart</button></div>';}).join('');
+ $('#shop-empty').hidden=items.length>0;
+ $$('#shop-grid [data-wish]').forEach(function(b){b.addEventListener('click',function(){
+  var n=b.getAttribute('data-wish');wish[n]=!wish[n];b.classList.toggle('on',!!wish[n]);
+  $('#shop-msg').textContent=(wish[n]?'Wishlisted: ':'Removed from wishlist: ')+n+' (demo).';});});
+ $$('#shop-grid [data-add-cart]').forEach(function(b){b.addEventListener('click',function(){
+  $('#shop-msg').textContent='Added to demo cart: '+b.getAttribute('data-add-cart')+'. No real order is placed.';});});
+ if(cur==='BDT')applyCurPrices();}
+function applyCurPrices(){$$('#shop-grid [data-usd]').forEach(function(el){
+ el.textContent='৳'+fmt(Math.round(parseFloat(el.getAttribute('data-usd'))*122));});}
+['shop-q','shop-cat','shop-sort'].forEach(function(id){
+ document.getElementById(id).addEventListener('input',renderShop);
+ document.getElementById(id).addEventListener('change',renderShop);});
+$('#shop-clear').addEventListener('click',function(){$('#shop-q').value='';$('#shop-cat').value='';$('#shop-sort').value='feat';renderShop();});
+renderShop();
+/* booking */
+var bookings=[];
+$('#bk-btn').addEventListener('click',function(){var o=$('#bk-msg');
+ var name=$('#bk-name').value.trim(),phone=$('#bk-phone').value.trim(),city=$('#bk-city').value,date=$('#bk-date').value,slot=$('#bk-slot').value;
+ if(!name){o.innerHTML='<span class="warn">Refused:</span> please enter your name.';return;}
+ if(!/^01[3-9]\d{8}$/.test(phone)){o.innerHTML='<span class="warn">Refused:</span> enter a valid BD mobile like 01712345678.';return;}
+ if(!date){o.innerHTML='<span class="warn">Refused:</span> pick a date for the test ride.';return;}
+ var today=new Date();today.setHours(0,0,0,0);
+ if(new Date(date+'T00:00:00')<=today){o.innerHTML='<span class="warn">Refused:</span> choose a future date — past dates cannot be booked.';return;}
+ var dup=bookings.some(function(b){return b.phone===phone&&b.date===date&&b.city===city;});
+ if(dup){o.innerHTML='<span class="warn">Refused:</span> '+phone+' already has a '+city+' booking on '+date+' (duplicate).';return;}
+ bookings.push({name:name,phone:phone,city:city,date:date,slot:slot});
+ o.innerHTML='<span class="ok">Demo requested:</span> '+name+', '+city+' studio, '+date+' at '+slot+'. Reference ORV-RIDE-'+(1000+bookings.length)+' (demo, nothing sent).';
+ $('#bk-list').innerHTML=bookings.map(function(b){return '<p class="mono">'+b.date+' '+b.slot+' · '+b.city+' · '+b.name+' · '+b.phone+'</p>';}).join('');});
+/* owner register */
+var owners=[{s:'ORV-1001',n:'Arif Rahman (demo)',v:'Volt S1 City'},
+{s:'ORV-1002',n:'Nusrat Jahan (demo)',v:'Volt S1 Pro'},
+{s:'ORV-1003',n:'Karim Traders (demo)',v:'Volt S1 Cargo'}];
+function renderOwners(){var q=$('#rg2-q').value.toLowerCase();
+ var rows=owners.filter(function(o){return o.s.toLowerCase().indexOf(q)>-1||o.n.toLowerCase().indexOf(q)>-1;});
+ $('#rg2-body').innerHTML=rows.map(function(o){return '<tr><td class="mono">'+o.s+'</td><td>'+o.n+'</td><td>'+o.v+'</td></tr>';}).join('');
+ $('#rg2-empty').hidden=rows.length>0;}
+$('#rg2-q').addEventListener('input',renderOwners);renderOwners();
+$('#rg2-btn').addEventListener('click',function(){var o=$('#rg2-msg');
+ var s=$('#rg2-serial').value.trim().toUpperCase(),n=$('#rg2-name').value.trim(),v=$('#rg2-variant').value;
+ if(!/^ORV-\d{4}$/.test(s)){o.innerHTML='<span class="warn">Refused:</span> serial must look like ORV-1004.';return;}
+ if(!n){o.innerHTML='<span class="warn">Refused:</span> enter the owner name.';return;}
+ if(owners.some(function(x){return x.s===s})){o.innerHTML='<span class="warn">Refused:</span> serial '+s+' already exists in the register (duplicate).';return;}
+ owners.push({s:s,n:n+' (demo)',v:v});renderOwners();
+ o.innerHTML='<span class="ok">Registered:</span> '+s+' · '+n+' · '+v+' (demo register).';});
+/* reviews */
+var REV=[{s:5,t:'“The configurator repainting the hero sold the layout to our client.”',w:'Sample copy — studio reviewer (demo)'},
+{s:5,t:'“Range lab maths checks out to the watt-hour. Rare honesty.”',w:'Sample copy — EV blogger (demo)'},
+{s:4,t:'“Charge lab shows 38 and 38.25. I wish real spec sheets did.”',w:'Sample copy — fleet manager (demo)'},
+{s:5,t:'“Booking refusal states are polite and clear in both languages.”',w:'Sample copy — UX reviewer (demo)'},
+{s:4,t:'“Phone app chapter feels like a real product, tabs and all.”',w:'Sample copy — product designer (demo)'},
+{s:5,t:'“Dark asphalt, warm sand, mint signal — a palette with a pulse.”',w:'Sample copy — art director (demo)'}];
+function renderRev(stars){var items=REV.filter(function(r){return!stars||r.s===parseInt(stars,10);});
+ $('#rev-grid').innerHTML=items.map(function(r){
+  return '<div class="card"><p class="num">'+'★'.repeat(r.s)+'☆'.repeat(5-r.s)+' · DEMO</p><p style="color:var(--ink)">'+r.t+'</p><p>'+r.w+'</p>'+
+  '<button class="btn ghost sm" type="button" data-helpful>Helpful (demo)</button></div>';}).join('')||
+  '<p class="out">No demo reviews at that rating.</p>';
+ $$('#rev-grid [data-helpful]').forEach(function(b){b.addEventListener('click',function(){b.textContent='Thanks — demo vote counted';b.disabled=true;});});}
+$$('#rev-filter [data-stars]').forEach(function(b){b.addEventListener('click',function(){
+ $$('#rev-filter [data-stars]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ renderRev(b.getAttribute('data-stars'));});});
+renderRev('');
+/* faq */
+var FAQ=[['Is ORVIA a real scooter brand?','No. ORVIA and the Volt S1 are an original fictional brand created for this UI/UX FORGE landing-page kit. No real logos or trademarks are used, and every figure is demo data.'],
+['What do I get when I buy the kit?','The complete HTML landing page with 18 sections, the CSS-3D scooter, configurator, four open-maths labs, shop, booking, register and demo checkout. The Agency licence includes full source code. The Figma file is in preparation for this kit.'],
+['Are the labs accurate?','They are demo models with shown arithmetic: 3,360 Wh ÷ 28 Wh/km = 120.0 km; 2.04 kWh ÷ 3.2 kW = 38.25 min; petrol $3.00 vs electric $0.50 per 100 km; EMI $71.51 on the defaults. Real range, charging and loans vary.'],
+['Can I really pay here?','No. Checkout is a demo till: bKash, Nagad and card buttons simulate an order, take no real payment and charge nothing.'],
+['Does it work on phones and in light mode?','Yes. Dark (asphalt charcoal) and light (warm sand) themes persist, USD/BDT toggles at a demo rate of 122, a sticky buy dock appears on phones, and reduced motion is respected.'],
+['How do I remove the mascot?','Hide it in Settings (chapter 18), or delete the one clearly marked signature mascot code block — the design works without it.']];
+$('#faq-list').innerHTML=FAQ.map(function(f,i){
+ return '<div class="faq"><button type="button" data-faq="'+i+'" aria-expanded="false">'+f[0]+'</button>'+
+ '<div class="ans" id="faq-a-'+i+'" hidden>'+f[1]+'</div></div>';}).join('');
+$$('[data-faq]').forEach(function(b){b.addEventListener('click',function(){
+ var a=document.getElementById('faq-a-'+b.getAttribute('data-faq'));
+ a.hidden=!a.hidden;b.setAttribute('aria-expanded',String(!a.hidden));});});
+/* checkout */
+var promo=false,method='bKash';
+$$('#co-methods [data-method]').forEach(function(b){b.addEventListener('click',function(){
+ $$('#co-methods [data-method]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ method=b.getAttribute('data-method');
+ $('#co-msg').textContent=method+' selected (demo) — no real payment is taken.';});});
+$('#co-apply').addEventListener('click',function(){var code=$('#co-promo').value.trim().toUpperCase();
+ if(code==='ORVIA10'){promo=true;$('#co-promo-row').hidden=false;
+  var t=$('#co-total');t.setAttribute('data-usd','62.64');applyCur();
+  $('#co-msg').innerHTML='<span class="ok">Coupon applied:</span> ORVIA10 takes the demo total to $62.64 ($87.00 → $69.60 Launch Offer −20% → $62.64).';}
+ else{$('#co-msg').innerHTML='<span class="warn">Refused:</span> that coupon is not recognised. Try ORVIA10.';}});
+$('#co-pay').addEventListener('click',function(){var email=$('#co-email').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('#co-msg').innerHTML='<span class="warn">Refused:</span> enter a valid email for delivery.';return;}
+ $('#co-msg').innerHTML='<span class="ok">Demo order confirmed</span> via '+method+' for '+(promo?'$62.64':'$69.60')+
+ ' — reference ORV-KIT-153 (demo). No real payment was taken; delivery would go to '+email+'.';});
+/* settings */
+$('#set-motion').addEventListener('click',function(){var on=document.body.classList.toggle('nomotion');
+ this.textContent='Reduce motion: '+(on?'on':'off');
+ $('#set-msg').textContent=on?'Motion reduced for this session.':'Motion restored.';});
+$('#set-mascot').addEventListener('click',function(){var m=$('#mascot');if(!m)return;
+ var hide=m.style.display!=='none';m.style.display=hide?'none':'block';
+ this.textContent=hide?'Show signature mascot':'Hide signature mascot';
+ $('#set-msg').textContent=hide?'Signature mascot hidden.':'Signature mascot shown.';});
+$('#set-reset').addEventListener('click',function(){
+ bookings=[];owners=owners.slice(0,3);wish={};renderOwners();renderShop();
+ $('#bk-list').innerHTML='<p style="color:var(--mut)">No demo bookings yet this session.</p>';
+ $('#set-msg').textContent='Demo data reset: bookings cleared, register back to ORV-1001…1003, wishlist emptied.';});
+applyCur();paintCfg();
+})();
+</script>
+</body></html>

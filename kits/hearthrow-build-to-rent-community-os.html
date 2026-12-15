@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEARTHROW — Build-to-Rent Community OS</title>
+<meta name="description" content="24-screen build-to-rent community operating system UI kit: lease-up, applications, rent labs, floorplans, resident app and 12 registers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Public+Sans:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#f6efe3;--paper:#fffaf0;--ink:#1e2a22;--mut:#5c6a5e;--brick:#b5502a;--brick2:#8f3c1e;--sage:#5f7161;--deep:#22392b;--gold:#c99a3c;--line:#e2d5bd;--card:#fffdf7;--soft:#efe4cd;--good:#2e7d4f;--warn:#b5502a;--shadow:0 18px 44px rgba(62,42,18,.14)}
+body.dark{--bg:#141b16;--paper:#1b251e;--ink:#f0e8d8;--mut:#a9b4a4;--line:#33453a;--card:#1e2a21;--soft:#26362b;--shadow:0 18px 44px rgba(0,0,0,.45)}
+body{margin:0;font-family:'Public Sans','Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);background-image:radial-gradient(circle at 85% -10%,rgba(201,154,60,.22),transparent 42%),radial-gradient(circle at -10% 30%,rgba(95,113,97,.18),transparent 40%)}
+h1,h2,h3,.serif{font-family:'Fraunces','Hind Siliguri',serif}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+label{font-size:.82rem;font-weight:600;color:var(--mut);display:grid;gap:6px}
+.shell{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+/* rail */
+.rail{background:linear-gradient(180deg,#22392b,#182a1f);color:#f3ead6;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.roofline{display:flex;align-items:flex-end;gap:3px;margin:2px 4px 10px}
+.roofline i{display:block;width:26px;background:#31493a;border-radius:3px 3px 0 0;position:relative}
+.roofline i:before{content:'';position:absolute;left:-3px;right:-3px;top:-9px;height:10px;background:var(--brick);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.roofline i:nth-child(1){height:26px}.roofline i:nth-child(2){height:38px}.roofline i:nth-child(3){height:30px}.roofline i:nth-child(4){height:44px}.roofline i:nth-child(5){height:34px}
+.brand{font-family:'Fraunces',serif;font-size:1.55rem;letter-spacing:.14em;margin:8px 4px 0}
+.brandsub{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#cdbd97;margin:2px 4px 16px}
+.rail h4{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#9db3a1;margin:18px 6px 8px}
+.rail nav{display:grid;gap:2px}
+.rail nav button{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;color:#e9dfc9;padding:8px 10px;border-radius:9px;font-size:.9rem}
+.rail nav button b{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--gold);min-width:22px}
+.rail nav button:hover{background:rgba(255,255,255,.07)}
+.rail nav button.on{background:var(--brick);color:#fff}.rail nav button.on b{color:#ffd9a8}
+.rail .regbtn{font-size:.82rem;padding:6px 10px;color:#cfd8c8}
+.railfoot{margin-top:20px;font-size:.75rem;color:#9db3a1;border-top:1px solid #33453a;padding-top:12px;line-height:1.5}
+/* main */
+main{padding:26px clamp(16px,3.4vw,44px) 110px;max-width:1240px;width:100%;margin:0 auto}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.topbar .crumb{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.pill{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.85rem}
+.tbtn.on{background:var(--deep);color:#f3ead6}
+section.sec{display:none;animation:rise .45s ease both}section.sec.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;background:linear-gradient(135deg,var(--paper),var(--soft));border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3.4vw,42px);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.28;pointer-events:none}
+.hero>*{position:relative}
+.eyebrow{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--brick);font-weight:700}
+h1{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.04;margin:.35em 0 .4em;font-weight:600}
+h1 em{color:var(--brick);font-style:italic}
+.lede{color:var(--mut);font-size:1.04rem;line-height:1.65;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:var(--deep);color:#f3ead6;border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:600}
+.chip.alt{background:transparent;color:var(--brick2);border:1px solid var(--brick)}
+body.dark .chip.alt{color:#f0b48f}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{background:var(--brick);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:700;box-shadow:0 10px 22px rgba(181,80,42,.32);transition:transform .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--sage);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:.86rem;border-radius:10px}
+/* 3D townhouse row */
+.stage{perspective:1100px;min-height:340px;display:grid;place-items:center}
+.street{transform-style:preserve-3d;transition:transform .25s ease-out;position:relative;width:min(430px,88vw)}
+.sun{position:absolute;top:-46px;right:6px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#ffd98a,#e8a83e);box-shadow:0 0 60px rgba(232,168,62,.65);animation:float 5s ease-in-out infinite}
+.orbit{position:absolute;inset:-26px -8px;border:1.5px dashed rgba(181,80,42,.45);border-radius:50%;transform:rotateX(64deg);pointer-events:none}
+.houses{display:flex;align-items:flex-end;gap:8px;transform:translateZ(30px)}
+.house{flex:1;border-radius:6px 6px 0 0;position:relative;padding:34px 10px 14px;box-shadow:inset -14px 0 24px rgba(0,0,0,.16),0 22px 30px rgba(62,42,18,.25)}
+.house:before{content:'';position:absolute;left:-7px;right:-7px;top:-30px;height:34px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.h1{background:linear-gradient(180deg,#e8dcc2,#d9c69e);height:238px}.h1:before{background:#8f3c1e}
+.h2{background:linear-gradient(180deg,#b5502a,#96401f);height:286px;color:#fff}.h2:before{background:#22392b}
+.h3{background:linear-gradient(180deg,#7d8f7a,#5f7161);height:252px;color:#fff}.h3:before{background:#5a2d18}
+.win{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.win i{height:34px;border-radius:4px;background:linear-gradient(160deg,#ffe9b0,#f2b84b);box-shadow:inset 0 0 0 3px rgba(62,42,18,.35);animation:glow 3.6s ease-in-out infinite}
+.win i:nth-child(2){animation-delay:.9s}.win i:nth-child(3){animation-delay:1.7s}
+@keyframes glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+.door{width:38px;height:64px;margin:6px auto 0;border-radius:19px 19px 3px 3px;background:#22392b;position:relative}
+.door:after{content:'';position:absolute;right:7px;top:32px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hnum{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.2em;margin-top:8px;opacity:.85}
+.ground{height:20px;background:linear-gradient(180deg,#8a9a7c,#66755c);border-radius:4px;margin-top:0;transform:translateZ(10px);box-shadow:0 18px 26px rgba(62,42,18,.3)}
+.tree{position:absolute;bottom:16px;width:14px;height:52px;background:#5a4028;border-radius:6px;z-index:2}
+.tree:before{content:'';position:absolute;left:50%;top:-46px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#93a983,#5f7161)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.floatcard{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:.82rem;font-weight:700;animation:float 6s ease-in-out infinite;z-index:3}
+.floatcard small{display:block;color:var(--mut);font-weight:600}
+.fc1{left:-8px;top:6px}.fc2{right:-4px;bottom:64px;animation-delay:1.4s}
+/* grids & cards */
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}}
+@media(max-width:640px){.g4,.g3,.g2{grid-template-columns:1fr}.shell{grid-template-columns:1fr}.rail{display:none}main{padding-bottom:130px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(62,42,18,.07)}
+.kpi b{font-family:'Fraunces',serif;font-size:2rem;display:block;line-height:1.1}
+.kpi span{color:var(--mut);font-size:.86rem;font-weight:600}
+.kpi .tag{float:right;background:var(--soft);color:var(--brick2);border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:800}
+body.dark .kpi .tag{color:#f0b48f}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:.2em 0 .3em;font-weight:600}
+.sub{color:var(--mut);line-height:1.6;max-width:72ch}
+.mt{margin-top:18px}.mb{margin-bottom:18px}
+.bar{height:12px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--gold));border-radius:999px;transition:width .8s ease}
+.rowline{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line)}
+.rowline:last-child{border-bottom:0}
+.mono{font-family:'IBM Plex Mono',monospace}
+.funnel{display:grid;gap:10px}
+.fstep{display:flex;align-items:center;gap:14px}
+.fstep .bar{flex:1;height:26px}.fstep .bar i{background:linear-gradient(90deg,var(--brick),var(--gold))}
+.fstep b{min-width:150px}.fstep span{min-width:110px;text-align:right;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:var(--soft)}
+.status{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.76rem;font-weight:800;background:var(--soft);color:var(--brick2)}
+body.dark .status{color:#f0b48f}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.toolbar input,.toolbar select{width:auto;flex:1;min-width:160px}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:30px;text-align:center;color:var(--mut)}
+.form{display:grid;gap:12px}.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.form .two{grid-template-columns:1fr}}
+.out{background:var(--deep);color:#f3ead6;border-radius:14px;padding:16px 18px;line-height:1.75;font-size:.95rem}
+.out b{color:#ffd98a}
+.err{background:#fbe9e2;color:#8f3c1e;border:1px solid #efc3b2;border-radius:12px;padding:12px 16px;font-weight:600}
+body.dark .err{background:#3a241c;color:#f0b48f}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:980px){.pipe{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pipe{grid-template-columns:1fr}}
+.pcol{background:var(--soft);border-radius:16px;padding:14px;min-height:150px}
+.pcol h4{margin:0 0 10px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 6px 16px rgba(62,42,18,.08)}
+.pcard b{display:block}.pcard small{color:var(--mut)}
+.shop .card{transition:transform .2s}.shop .card:hover{transform:translateY(-4px) rotate(-.3deg)}
+.planart{height:110px;border-radius:14px;margin-bottom:14px;position:relative;overflow:hidden}
+.planart:before{content:'';position:absolute;left:14%;right:14%;top:34px;height:76px;border:3px solid rgba(255,255,255,.85);border-radius:6px;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.5) 34px 37px),repeating-linear-gradient(0deg,transparent 0 24px,rgba(255,255,255,.4) 24px 27px)}
+.planart:after{content:'';position:absolute;left:8%;right:8%;top:6px;height:34px;background:rgba(34,57,43,.9);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.price{font-family:'Fraunces',serif;font-size:1.7rem}
+.heart{float:right;border:1px solid var(--line);background:var(--card);border-radius:50%;width:38px;height:38px;font-size:1rem;color:var(--mut)}
+.heart.on{background:var(--brick);color:#fff;border-color:var(--brick)}
+.plancard{cursor:pointer}.plancard.on{outline:2.5px solid var(--brick);outline-offset:2px}
+.phone{width:min(330px,88vw);margin:0 auto;background:#10160f;border-radius:44px;padding:14px;box-shadow:var(--shadow)}
+.screen{background:linear-gradient(180deg,#f8f1de,#efe2c8);border-radius:34px;padding:22px 18px;min-height:540px;color:#1e2a22;display:flex;flex-direction:column}
+.screen .notch{width:96px;height:22px;background:#10160f;border-radius:999px;margin:0 auto 16px}
+.appcard{background:#fffdf7;border:1px solid #e2d5bd;border-radius:16px;padding:14px;margin-bottom:12px}
+.apptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
+.apptabs button{border:0;background:#e7dcc0;border-radius:12px;padding:10px 2px;font-size:.78rem;font-weight:700;color:#5c4a2a}
+.apptabs button.on{background:#b5502a;color:#fff}
+.notice{border-left:4px solid var(--gold)}
+.stars{color:var(--gold);letter-spacing:2px}
+.faqitem{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card)}
+.faqitem button{width:100%;text-align:left;background:none;border:0;padding:16px 18px;font-weight:700;color:var(--ink)}
+.faqitem p{display:none;padding:0 18px 16px;color:var(--mut);line-height:1.65;margin:0}
+.faqitem.open p{display:block}
+.dock{display:none}
+@media(max-width:640px){.dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:12px;background:var(--deep);border-radius:20px;padding:8px;z-index:60;box-shadow:var(--shadow)}
+.dock button{background:none;border:0;color:#cfd8c8;font-size:.72rem;font-weight:700;padding:8px 2px;border-radius:12px}
+.dock button.on{background:var(--brick);color:#fff}}
+.palette{position:fixed;inset:0;background:rgba(20,27,22,.55);display:none;place-items:start center;padding-top:9vh;z-index:80}
+.palette.open{display:grid}
+.palbox{background:var(--card);border-radius:20px;width:min(560px,92vw);max-height:72vh;overflow:auto;padding:18px;box-shadow:var(--shadow)}
+.palbox button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 8px;color:var(--ink);font-weight:600}
+.palbox button:hover{background:var(--soft)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--deep);color:#f3ead6;padding:13px 22px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s ease}.reveal.in{opacity:1;transform:none}
+.foot{margin-top:34px;color:var(--mut);font-size:.85rem;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+/* forge-signature-mascot:start */
+.mascot{position:fixed;right:18px;bottom:18px;z-index:55;width:52px;height:52px;display:grid;place-items:center;pointer-events:none}
+.mascot .gem{width:30px;height:30px;background:linear-gradient(135deg,#bfe9ff,#7cc7e8 45%,#e6f7ff);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);filter:drop-shadow(0 8px 14px rgba(80,160,200,.45));animation:float 4.5s ease-in-out infinite;transition:transform .3s}
+.mascot small{position:absolute;bottom:-4px;font-size:.58rem;letter-spacing:.14em;color:var(--mut);font-weight:800}
+/* forge-signature-mascot:end */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head><body>
+<div class="shell">
+<aside class="rail">
+ <div class="roofline"><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="brand">HEARTHROW</div><div class="brandsub">Build-to-Rent OS</div>
+ <h4>Chapters</h4><nav><button data-go="overview" class="on"><b>01</b>Overview</button><button data-go="leaseup" class=""><b>02</b>Lease-Up Board</button><button data-go="pipeline" class=""><b>03</b>Application Pipeline</button><button data-go="labs" class=""><b>04</b>Rent & Yield Labs</button><button data-go="floorplans" class=""><b>05</b>Floorplan Shop</button><button data-go="plans" class=""><b>06</b>Operator Plans</button><button data-go="tours" class=""><b>07</b>Tour Booking</button><button data-go="residentapp" class=""><b>08</b>Resident Phone App</button><button data-go="notices" class=""><b>09</b>Notices EN / বাংলা</button><button data-go="guestbook" class=""><b>10</b>Guest Book</button><button data-go="faq" class=""><b>11</b>FAQ</button><button data-go="pricing" class=""><b>12</b>Kit Pricing & Settings</button></nav>
+ <h4>Registers</h4><nav><button data-go="reg-communities" class="regbtn"><b>R01</b>Communities</button><button data-go="reg-homes" class="regbtn"><b>R02</b>Homes</button><button data-go="reg-leases" class="regbtn"><b>R03</b>Leases</button><button data-go="reg-residents" class="regbtn"><b>R04</b>Residents</button><button data-go="reg-renewals" class="regbtn"><b>R05</b>Renewals</button><button data-go="reg-workorders" class="regbtn"><b>R06</b>Work Orders</button><button data-go="reg-turns" class="regbtn"><b>R07</b>Turns & Make-Ready</button><button data-go="reg-amenities" class="regbtn"><b>R08</b>Amenity Bookings</button><button data-go="reg-inspections" class="regbtn"><b>R09</b>Inspections</button><button data-go="reg-deposits" class="regbtn"><b>R10</b>Deposits</button><button data-go="reg-vendors" class="regbtn"><b>R11</b>Vendors</button><button data-go="reg-crew" class="regbtn"><b>R12</b>Crew & Staff</button></nav>
+ <div class="railfoot">24 screens · Ctrl+K directory<br>Fictional demo data, labelled.<br>Original fictional brand.</div>
+</aside>
+<main>
+<div class="topbar"><span class="crumb" id="crumb">Chapter 01 · Overview</span>
+<span style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="tbtn" id="cur-usd">USD $</button><button class="tbtn" id="cur-bdt">BDT ৳</button>
+<button class="tbtn" id="theme-btn">Dark mode</button><button class="tbtn" id="pal-btn">Ctrl+K · 24 screens</button>
+</span></div>
+
+<!-- 01 OVERVIEW -->
+<section class="sec on" id="sec-overview">
+<div class="hero">
+ <div>
+  <p class="eyebrow">Build-to-Rent Community OS · Est. 2019</p>
+  <h1>A street of homes, <em>run like one house.</em></h1>
+  <p class="lede">Hearthrow runs purpose-built rental communities end to end — lease-up, applications, rent collection, turns, amenities and the resident app — for operators who build homes to let, not to sell.</p>
+  <div class="chips"><span class="chip">486 homes, five communities</span><span class="chip">92.0% occupied</span><span class="chip alt">78.4% renewals</span></div>
+  <div class="cta"><button class="btn" data-go="leaseup">Open lease-up board</button><button class="btn ghost" data-go="floorplans">Browse floorplans</button></div>
+  <p class="sub" style="font-size:.85rem;margin-top:14px">Fictional demo data throughout — every name, home and figure is invented for this UI kit preview.</p>
+ </div>
+ <div class="stage" id="stage">
+  <div class="street" id="street">
+   <div class="sun"></div><div class="orbit"></div>
+   <div class="floatcard fc1">447 of 486<small>homes occupied today</small></div>
+   <div class="floatcard fc2">$306,195<small>monthly rent roll</small></div>
+   <div class="houses">
+    <div class="house h1"><div class="win"><i></i><i></i><i></i><i></i></div><div class="door"></div><div class="hnum">No. 12 · ASTER</div></div>
+    <div class="house h2"><div class="win"><i></i><i></i><i></i><i></i></div><div class="door"></div><div class="hnum">No. 14 · BIRCH</div></div>
+    <div class="house h3"><div class="win"><i></i><i></i><i></i><i></i></div><div class="door"></div><div class="hnum">No. 16 · CEDAR</div></div>
+   </div>
+   <div class="tree" style="left:-16px"></div><div class="tree" style="right:-14px"></div>
+   <div class="ground"></div>
+  </div>
+ </div>
+</div>
+
+<div class="grid g4 mt">
+ <div class="card kpi reveal"><span class="tag">5 communities</span><b>486</b><span>Homes under management</span></div>
+ <div class="card kpi reveal"><span class="tag">447 let</span><b>92.0%</b><span>Occupancy today</span></div>
+ <div class="card kpi reveal"><span class="tag">per month</span><b>$306,195</b><span>Rent roll (447 × $685 avg)</span></div>
+ <div class="card kpi reveal"><span class="tag">trailing 12 mo</span><b>78.4%</b><span>Lease renewal rate</span></div>
+</div>
+
+<div class="grid g2 mt">
+ <div class="card reveal"><h3 style="margin-top:0">Lease-up funnel — this quarter</h3>
+  <div class="funnel">
+   <div class="fstep"><b>Enquiries</b><div class="bar"><i style="width:100%"></i></div><span>2,400</span></div>
+   <div class="fstep"><b>Tours booked</b><div class="bar"><i style="width:60%"></i></div><span>1,440 · 60%</span></div>
+   <div class="fstep"><b>Applications</b><div class="bar"><i style="width:36%"></i></div><span>864 · 60%</span></div>
+   <div class="fstep"><b>Leases signed</b><div class="bar"><i style="width:27%"></i></div><span>648 · 75%</span></div>
+  </div>
+  <p class="sub" style="font-size:.88rem">Every step reconciles: 2,400 → 1,440 (60%) → 864 (60% of tours) → 648 signed (75% of applications).</p>
+ </div>
+ <div class="card reveal"><h3 style="margin-top:0">Home mix &amp; collections</h3>
+  <div class="rowline"><span>1-bed apartments</span><b>162 homes</b></div>
+  <div class="rowline"><span>2-bed apartments</span><b>216 homes</b></div>
+  <div class="rowline"><span>3-bed townhomes</span><b>108 homes</b></div>
+  <div class="rowline"><span>Total</span><b>486 homes</b></div>
+  <div class="rowline"><span>Rent billed this month</span><b>$306,195</b></div>
+  <div class="rowline"><span>Collected (97.0%)</span><b>$297,009</b></div>
+  <div class="rowline"><span>Arrears to chase</span><b>$9,186</b></div>
+ </div>
+</div>
+
+<div class="card mt reveal"><h3 style="margin-top:0">Twelve registers, one street</h3>
+<p class="sub">Communities, homes, leases, residents, renewals, work orders, turns, amenity bookings, inspections, deposits, vendors and crew — each searchable, filterable, exportable.</p>
+<div class="cta" id="reg-jumps"></div></div>
+</section>
+
+<!-- 02 LEASE-UP -->
+<section class="sec" id="sec-leaseup">
+<p class="eyebrow">Chapter 02</p><h2>Lease-Up Board</h2>
+<p class="sub">Five communities, one occupancy truth: 124 + 109 + 88 + 76 + 50 = 447 of 486 homes let (92.0%). Filter by city or search a community.</p>
+<div class="toolbar"><input id="lu-q" placeholder="Search communities…"><select id="lu-f"><option value="">All cities</option><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option><option>Khulna</option></select></div>
+<div class="grid g2" id="lu-grid"></div>
+<div class="empty mt" id="lu-empty" style="display:none">No community matches — honest empty state.</div>
+</section>
+
+<!-- 03 PIPELINE -->
+<section class="sec" id="sec-pipeline">
+<p class="eyebrow">Chapter 03</p><h2>Application Pipeline</h2>
+<p class="sub">Move each household from enquiry to signed lease. Advance a card and the stage counts update live.</p>
+<div class="pipe mt" id="pipe"></div>
+<p class="sub mt" id="pipe-note"></p>
+</section>
+
+<!-- 04 LABS -->
+<section class="sec" id="sec-labs">
+<p class="eyebrow">Chapter 04</p><h2>Rent &amp; Yield Labs</h2>
+<p class="sub">Three open-maths labs with defaults prefilled. Invalid inputs are refused with the reason shown. Demo models — not financial advice.</p>
+<div class="grid g3 mt">
+ <div class="card"><h3 style="margin-top:0">A · Net yield on a rental home</h3>
+  <form class="form" id="lab-a">
+   <label>Build / buy cost (USD)<input id="a-cost" type="number" value="96000"></label>
+   <label>Monthly rent (USD)<input id="a-rent" type="number" value="720"></label>
+   <label>Vacancy (%)<input id="a-vac" type="number" value="8"></label>
+   <label>Operating costs (% of effective rent)<input id="a-opex" type="number" value="25"></label>
+   <button class="btn small" type="submit" id="a-btn">Calculate yield</button>
+  </form><div class="out mt" id="a-out"></div></div>
+ <div class="card"><h3 style="margin-top:0">B · Rent vs buy for a resident</h3>
+  <form class="form" id="lab-b">
+   <label>Home price (USD)<input id="b-price" type="number" value="145000"></label>
+   <label>Deposit (%)<input id="b-dep" type="number" value="20"></label>
+   <label>Mortgage rate (% / year)<input id="b-rate" type="number" step="0.1" value="9"></label>
+   <label>Term (years)<input id="b-term" type="number" value="25"></label>
+   <label>Rent here (USD / month)<input id="b-rent" type="number" value="685"></label>
+   <button class="btn small" type="submit" id="b-btn">Compare monthly cost</button>
+  </form><div class="out mt" id="b-out"></div></div>
+ <div class="card"><h3 style="margin-top:0">C · Vacancy + turn cost</h3>
+  <form class="form" id="lab-c">
+   <label>Monthly rent (USD)<input id="c-rent" type="number" value="685"></label>
+   <label>Vacant days between leases<input id="c-days" type="number" value="21"></label>
+   <label>Paint (USD)<input id="c-paint" type="number" value="240"></label>
+   <label>Deep clean (USD)<input id="c-clean" type="number" value="90"></label>
+   <label>Repairs (USD)<input id="c-rep" type="number" value="310"></label>
+   <button class="btn small" type="submit" id="c-btn">Cost the turn</button>
+  </form><div class="out mt" id="c-out"></div></div>
+</div>
+</section>
+
+<!-- 05 FLOORPLANS -->
+<section class="sec" id="sec-floorplans">
+<p class="eyebrow">Chapter 05</p><h2>Floorplan Shop</h2>
+<p class="sub">Six fictional floorplans across the five communities. Search, filter by beds, sort by rent, wishlist with the heart. <b id="wish-count">Wishlist: 0</b></p>
+<div class="toolbar"><input id="fp-q" placeholder="Search floorplans…">
+<select id="fp-f"><option value="">All sizes</option><option value="1">1-bed</option><option value="2">2-bed</option><option value="3">3-bed townhome</option></select>
+<select id="fp-s"><option value="">Sort: featured</option><option value="lo">Rent low → high</option><option value="hi">Rent high → low</option><option value="sq">Largest first</option></select></div>
+<div class="grid g3 shop" id="fp-grid"></div>
+<div class="empty mt" id="fp-empty" style="display:none">No floorplan matches — honest empty state. Clear the search to see all six.</div>
+</section>
+
+<!-- 06 PLANS -->
+<section class="sec" id="sec-plans">
+<p class="eyebrow">Chapter 06</p><h2>Operator Plans</h2>
+<p class="sub">Priced per home per month for build-to-rent operators. Pick a plan, set your portfolio size — annual billing saves 10%.</p>
+<div class="grid g3 mt" id="plan-grid"></div>
+<div class="card mt"><div class="form"><label>Homes in your portfolio<input id="plan-homes" type="number" value="120" min="1" max="10000"></label></div>
+<div class="out mt" id="plan-out"></div></div>
+</section>
+
+<!-- 07 TOURS -->
+<section class="sec" id="sec-tours">
+<p class="eyebrow">Chapter 07</p><h2>Book a Tour</h2>
+<p class="sub">Demo booking for Dhaka, Chattogram, Khulna and Sylhet communities. Bangladeshi mobile format, past dates and duplicate bookings are refused.</p>
+<div class="grid g2 mt">
+<form class="card form" id="tour-form">
+ <label>Your name<input id="t-name" required placeholder="e.g. Nadia Rahman"></label>
+ <label>Mobile (BD)<input id="t-mobile" required placeholder="01XXXXXXXXX"></label>
+ <div class="two"><label>City<select id="t-city"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option></select></label>
+ <label>Community<select id="t-comm"><option>Hearthrow Uttara</option><option>Hearthrow Mirpur</option><option>Hearthrow Bay</option><option>Hearthrow Green</option><option>Hearthrow River</option></select></label></div>
+ <div class="two"><label>Date<input id="t-date" type="date" required></label>
+ <label>Floorplan<select id="t-plan"><option>Aster 1-bed</option><option selected>Birch 2-bed</option><option>Cedar Townhome</option><option>Dune 1-bed</option><option>Elm 2-bed</option><option>Fern 3-bed</option></select></label></div>
+ <button class="btn" type="submit">Book demo tour</button>
+ <div id="tour-msg"></div>
+</form>
+<div class="card"><h3 style="margin-top:0">Your demo bookings</h3><div id="tour-list"><p class="sub">No tour booked yet in this demo session.</p></div>
+<p class="sub" style="font-size:.88rem">Demo only — nothing is sent anywhere, no real appointment is made.</p></div>
+</div>
+</section>
+
+<!-- 08 RESIDENT APP -->
+<section class="sec" id="sec-residentapp">
+<p class="eyebrow">Chapter 08</p><h2>Resident Phone App</h2>
+<p class="sub" style="text-align:center;margin:0 auto 20px">The resident side of the same street — rent, repairs, amenities and notices in one phone.</p>
+<div class="phone"><div class="screen"><div class="notch"></div>
+ <p class="eyebrow" style="margin:0">Hearthrow Resident</p>
+ <h3 class="serif" style="font-size:1.5rem;margin:.3em 0">Assalamu alaikum, Nadia Rahman</h3>
+ <p style="color:#5c6a5e;margin:0 0 14px">Birch 2-bed · No. 14, Hearthrow Uttara, Dhaka</p>
+ <div class="appcard"><small style="color:#5c6a5e;font-weight:700">RENT DUE · 1ST OF MONTH</small>
+  <div class="price">$685 <small style="font-size:.9rem;color:#5c6a5e">/ month · bKash, Nagad or card (demo)</small></div>
+  <button class="btn small" id="app-pay">Pay rent (demo)</button> <span class="mono" id="app-pay-msg"></span></div>
+ <div class="appcard"><b>Lease</b><div class="rowline"><span>Renewal offer</span><b>$699 · +2.0%</b></div>
+ <div class="rowline"><span>Deposit held</span><b>$1,370</b></div>
+ <div class="rowline"><span>Open repairs</span><b>1 · kitchen tap</b></div></div>
+ <div class="appcard"><b>আগামী শনিবার কমিউনিটি ইফতার ও পরিচিতি সভা — সবাই আমন্ত্রিত।</b>
+ <p style="color:#5c6a5e;margin:6px 0 0">Community gathering this Saturday — all residents invited.</p></div>
+ <div class="apptabs"><button class="on">Home</button><button>Rent</button><button>Repairs</button><button>More</button></div>
+</div></div>
+</section>
+
+<!-- 09 NOTICES -->
+<section class="sec" id="sec-notices">
+<p class="eyebrow">Chapter 09</p><h2>Resident Notices</h2>
+<div class="toolbar"><button class="tbtn on" id="nt-en">English</button><button class="tbtn" id="nt-bn">বাংলা</button></div>
+<div class="grid g3" id="notice-grid"></div>
+</section>
+
+<!-- 10 GUEST BOOK -->
+<section class="sec" id="sec-guestbook">
+<p class="eyebrow">Chapter 10</p><h2>Guest Book</h2>
+<p class="sub"><b>Demo guest book — these are not real customer reviews.</b> Sample entries written for this UI kit; add your own demo entry below.</p>
+<div class="grid g3 mt" id="gb-grid"></div>
+<form class="card form mt" id="gb-form"><h3 style="margin:0">Add a demo entry</h3>
+<div class="two"><label>Name<input id="gb-name" required placeholder="Your name"></label>
+<label>Stars<select id="gb-stars"><option>5</option><option>4</option><option>3</option></select></label></div>
+<label>Message<textarea id="gb-msg" rows="2" required placeholder="What did the street feel like?"></textarea></label>
+<div><button class="btn small" type="submit">Add demo entry</button></div></form>
+</section>
+
+<!-- 11 FAQ -->
+<section class="sec" id="sec-faq">
+<p class="eyebrow">Chapter 11</p><h2>Frequently Asked Questions</h2>
+<div class="toolbar"><input id="faq-q" placeholder="Search questions…"></div>
+<div id="faq-list"></div>
+<div class="empty" id="faq-empty" style="display:none">No question matches — honest empty state.</div>
+</section>
+
+<!-- 12 PRICING -->
+<section class="sec" id="sec-pricing">
+<p class="eyebrow">Chapter 12</p><h2>Kit Pricing &amp; Settings</h2>
+<div class="grid g2 mt">
+<div class="card"><h3 style="margin-top:0">HEARTHROW — Build-to-Rent Community OS</h3>
+ <div class="rowline"><span>List price</span><b>$87</b></div>
+ <div class="rowline"><span>Launch Offer −20%</span><b>$69.60</b></div>
+ <div class="rowline"><span>With demo coupon HEARTH10</span><b id="price-final">$69.60</b></div>
+ <form class="form mt" id="coupon-form"><label>Demo coupon<input id="coupon" placeholder="Try HEARTH10"></label>
+ <div><button class="btn small ghost" type="submit">Apply coupon</button> <span class="mono" id="coupon-msg"></span></div></form>
+ <label class="mt">Licence<select id="licence"><option>Personal licence</option><option>Agency / Business licence — includes full source code</option></select></label>
+ <p class="sub" style="font-size:.9rem">Agency licence includes full source code. Figma file in preparation for this kit — HTML/source is the deliverable today.</p>
+ <label>Demo payment method<select id="pay-method"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></label>
+ <button class="btn mt" id="checkout-btn">Demo checkout — no real payment</button>
+ <div id="checkout-msg" class="mt"></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Settings</h3>
+ <div class="rowline"><span>Theme</span><button class="tbtn" id="set-theme">Toggle dark / light</button></div>
+ <div class="rowline"><span>Currency (demo rate of 122 BDT per USD)</span><span><button class="tbtn" id="set-usd">USD</button> <button class="tbtn" id="set-bdt">BDT</button></span></div>
+ <div class="rowline"><span>Signature mascot</span><button class="tbtn" id="set-mascot">Hide mascot</button></div>
+ <p class="sub" style="font-size:.9rem">The small crystal mascot is a removable Blouver S signature: hide it here, or delete the one marked code block (<span class="mono">forge-signature-mascot</span>) and the design keeps working. Theme and currency choices persist on this device.</p>
+ <h3>What is inside</h3>
+ <p class="sub" style="font-size:.92rem">24 screens: 12 chapters + 12 registers. Dashboard-first shell, pointer-tilt 3D townhouse street, dark + light, phone dock, Ctrl+K directory, reduced-motion respected, PC + phone layouts.</p>
+</div>
+</div>
+</section>
+
+
+<section class="sec" id="sec-reg-communities" data-reg="communities">
+ <p class="eyebrow">Register · Communities</p><h2>Communities</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-communities-q" placeholder="Search communities…" aria-label="Search Communities">
+ <select id="reg-communities-f" aria-label="Filter Communities"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-communities-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-communities-body"></tbody></table><div class="empty" id="reg-communities-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-communities-add"><h3 style="margin:0">Add to Communities</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-communities-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-homes" data-reg="homes">
+ <p class="eyebrow">Register · Homes</p><h2>Homes</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-homes-q" placeholder="Search homes…" aria-label="Search Homes">
+ <select id="reg-homes-f" aria-label="Filter Homes"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-homes-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-homes-body"></tbody></table><div class="empty" id="reg-homes-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-homes-add"><h3 style="margin:0">Add to Homes</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-homes-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-leases" data-reg="leases">
+ <p class="eyebrow">Register · Leases</p><h2>Leases</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-leases-q" placeholder="Search leases…" aria-label="Search Leases">
+ <select id="reg-leases-f" aria-label="Filter Leases"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-leases-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-leases-body"></tbody></table><div class="empty" id="reg-leases-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-leases-add"><h3 style="margin:0">Add to Leases</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-leases-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-residents" data-reg="residents">
+ <p class="eyebrow">Register · Residents</p><h2>Residents</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-residents-q" placeholder="Search residents…" aria-label="Search Residents">
+ <select id="reg-residents-f" aria-label="Filter Residents"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-residents-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-residents-body"></tbody></table><div class="empty" id="reg-residents-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-residents-add"><h3 style="margin:0">Add to Residents</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-residents-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-renewals" data-reg="renewals">
+ <p class="eyebrow">Register · Renewals</p><h2>Renewals</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-renewals-q" placeholder="Search renewals…" aria-label="Search Renewals">
+ <select id="reg-renewals-f" aria-label="Filter Renewals"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-renewals-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-renewals-body"></tbody></table><div class="empty" id="reg-renewals-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-renewals-add"><h3 style="margin:0">Add to Renewals</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-renewals-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-workorders" data-reg="workorders">
+ <p class="eyebrow">Register · Work Orders</p><h2>Work Orders</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-workorders-q" placeholder="Search work orders…" aria-label="Search Work Orders">
+ <select id="reg-workorders-f" aria-label="Filter Work Orders"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-workorders-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-workorders-body"></tbody></table><div class="empty" id="reg-workorders-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-workorders-add"><h3 style="margin:0">Add to Work Orders</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-workorders-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-turns" data-reg="turns">
+ <p class="eyebrow">Register · Turns & Make-Ready</p><h2>Turns & Make-Ready</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-turns-q" placeholder="Search turns & make-ready…" aria-label="Search Turns & Make-Ready">
+ <select id="reg-turns-f" aria-label="Filter Turns & Make-Ready"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-turns-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-turns-body"></tbody></table><div class="empty" id="reg-turns-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-turns-add"><h3 style="margin:0">Add to Turns & Make-Ready</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-turns-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-amenities" data-reg="amenities">
+ <p class="eyebrow">Register · Amenity Bookings</p><h2>Amenity Bookings</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-amenities-q" placeholder="Search amenity bookings…" aria-label="Search Amenity Bookings">
+ <select id="reg-amenities-f" aria-label="Filter Amenity Bookings"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-amenities-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-amenities-body"></tbody></table><div class="empty" id="reg-amenities-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-amenities-add"><h3 style="margin:0">Add to Amenity Bookings</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-amenities-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-inspections" data-reg="inspections">
+ <p class="eyebrow">Register · Inspections</p><h2>Inspections</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-inspections-q" placeholder="Search inspections…" aria-label="Search Inspections">
+ <select id="reg-inspections-f" aria-label="Filter Inspections"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-inspections-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-inspections-body"></tbody></table><div class="empty" id="reg-inspections-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-inspections-add"><h3 style="margin:0">Add to Inspections</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-inspections-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-deposits" data-reg="deposits">
+ <p class="eyebrow">Register · Deposits</p><h2>Deposits</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-deposits-q" placeholder="Search deposits…" aria-label="Search Deposits">
+ <select id="reg-deposits-f" aria-label="Filter Deposits"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-deposits-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-deposits-body"></tbody></table><div class="empty" id="reg-deposits-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-deposits-add"><h3 style="margin:0">Add to Deposits</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-deposits-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-vendors" data-reg="vendors">
+ <p class="eyebrow">Register · Vendors</p><h2>Vendors</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-vendors-q" placeholder="Search vendors…" aria-label="Search Vendors">
+ <select id="reg-vendors-f" aria-label="Filter Vendors"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-vendors-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-vendors-body"></tbody></table><div class="empty" id="reg-vendors-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-vendors-add"><h3 style="margin:0">Add to Vendors</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-vendors-msg"></span></div></form>
+</section>
+<section class="sec" id="sec-reg-crew" data-reg="crew">
+ <p class="eyebrow">Register · Crew & Staff</p><h2>Crew & Staff</h2>
+ <p class="sub">Search, filter by status, add a record (duplicates refused), advance status, or export CSV. Fictional demo data.</p>
+ <div class="toolbar"><input id="reg-crew-q" placeholder="Search crew & staff…" aria-label="Search Crew & Staff">
+ <select id="reg-crew-f" aria-label="Filter Crew & Staff"><option value="">All statuses</option></select>
+ <button class="btn small ghost" id="reg-crew-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table><thead><tr><th>Code</th><th>Record</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+ <tbody id="reg-crew-body"></tbody></table><div class="empty" id="reg-crew-empty" style="display:none">No records match — honest empty state. Try another search.</div></div>
+ <form class="card form mt" id="reg-crew-add"><h3 style="margin:0">Add to Crew & Staff</h3>
+ <div class="two"><label>Code<input name="code" required placeholder="e.g. HR-999"></label>
+ <label>Record name<input name="name" required placeholder="Name"></label></div>
+ <div class="two"><label>Detail<input name="detail" placeholder="Detail"></label>
+ <label>Amount (USD)<input name="amount" type="number" min="0" step="1" value="0"></label></div>
+ <div><button class="btn small" type="submit">Add record</button> <span class="mono" id="reg-crew-msg"></span></div></form>
+</section>
+
+<div class="foot">HEARTHROW is an original fictional brand created for this UI kit. All residents, homes, communities and figures are fictional demo data. Demo checkout only — no real payment is taken. Launch Offer −20% applies in the shop; Agency licence includes full source code; Figma file in preparation.</div>
+</main>
+</div>
+
+<nav class="dock" id="dock">
+<button data-go="overview" class="on">Home</button><button data-go="leaseup">Lease-up</button><button data-go="floorplans">Homes</button><button data-go="tours">Tours</button><button data-go="pricing">Kit</button>
+</nav>
+
+<div class="palette" id="palette"><div class="palbox">
+<input id="pal-q" placeholder="Jump to any of the 24 screens…">
+<div id="palette-list" class="mt"><button data-go="overview"><span>Overview</span><span class="mono">01</span></button><button data-go="leaseup"><span>Lease-Up Board</span><span class="mono">02</span></button><button data-go="pipeline"><span>Application Pipeline</span><span class="mono">03</span></button><button data-go="labs"><span>Rent & Yield Labs</span><span class="mono">04</span></button><button data-go="floorplans"><span>Floorplan Shop</span><span class="mono">05</span></button><button data-go="plans"><span>Operator Plans</span><span class="mono">06</span></button><button data-go="tours"><span>Tour Booking</span><span class="mono">07</span></button><button data-go="residentapp"><span>Resident Phone App</span><span class="mono">08</span></button><button data-go="notices"><span>Notices EN / বাংলা</span><span class="mono">09</span></button><button data-go="guestbook"><span>Guest Book</span><span class="mono">10</span></button><button data-go="faq"><span>FAQ</span><span class="mono">11</span></button><button data-go="pricing"><span>Kit Pricing & Settings</span><span class="mono">12</span></button><button data-go="reg-communities"><span>Communities register</span><span class="mono">R01</span></button><button data-go="reg-homes"><span>Homes register</span><span class="mono">R02</span></button><button data-go="reg-leases"><span>Leases register</span><span class="mono">R03</span></button><button data-go="reg-residents"><span>Residents register</span><span class="mono">R04</span></button><button data-go="reg-renewals"><span>Renewals register</span><span class="mono">R05</span></button><button data-go="reg-workorders"><span>Work Orders register</span><span class="mono">R06</span></button><button data-go="reg-turns"><span>Turns & Make-Ready register</span><span class="mono">R07</span></button><button data-go="reg-amenities"><span>Amenity Bookings register</span><span class="mono">R08</span></button><button data-go="reg-inspections"><span>Inspections register</span><span class="mono">R09</span></button><button data-go="reg-deposits"><span>Deposits register</span><span class="mono">R10</span></button><button data-go="reg-vendors"><span>Vendors register</span><span class="mono">R11</span></button><button data-go="reg-crew"><span>Crew & Staff register</span><span class="mono">R12</span></button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<!-- forge-signature-mascot:start -->
+<div class="mascot" id="mascot"><div class="gem" id="mascot-gem"></div><small>BLOUVER S</small></div>
+<!-- forge-signature-mascot:end -->
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+const fmt=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt0=n=>'$'+Number(n).toLocaleString('en-US');
+
+/* navigation */
+const TITLES={'overview':'Chapter 01 · Overview','leaseup':'Chapter 02 · Lease-Up Board','pipeline':'Chapter 03 · Application Pipeline','labs':'Chapter 04 · Rent & Yield Labs','floorplans':'Chapter 05 · Floorplan Shop','plans':'Chapter 06 · Operator Plans','tours':'Chapter 07 · Tour Booking','residentapp':'Chapter 08 · Resident Phone App','notices':'Chapter 09 · Notices EN / বাংলা','guestbook':'Chapter 10 · Guest Book','faq':'Chapter 11 · FAQ','pricing':'Chapter 12 · Kit Pricing & Settings','reg-communities':'Register · Communities','reg-homes':'Register · Homes','reg-leases':'Register · Leases','reg-residents':'Register · Residents','reg-renewals':'Register · Renewals','reg-workorders':'Register · Work Orders','reg-turns':'Register · Turns & Make-Ready','reg-amenities':'Register · Amenity Bookings','reg-inspections':'Register · Inspections','reg-deposits':'Register · Deposits','reg-vendors':'Register · Vendors','reg-crew':'Register · Crew & Staff'};
+function go(id){
+  $$('section.sec').forEach(s=>s.classList.toggle('on',s.id==='sec-'+id));
+  $$('.rail nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  $$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  $('#crumb').textContent=TITLES[id]||id;
+  $('#palette').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  requestAnimationFrame(()=>$$('#sec-'+id+' .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*70)));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$('#pal-btn').onclick=()=>{$('#palette').classList.add('open');$('#pal-q').focus()};
+$('#palette').addEventListener('click',e=>{if(e.target.id==='palette')$('#palette').classList.remove('open')});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#palette').classList.toggle('open');$('#pal-q').focus()}if(e.key==='Escape')$('#palette').classList.remove('open')});
+$('#pal-q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();$$('#palette-list button').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none')});
+
+/* theme + currency */
+function setTheme(dark){document.body.classList.toggle('dark',dark);store.set('hearthrow-theme',dark?'dark':'light');$('#theme-btn').textContent=dark?'Light mode':'Dark mode'}
+setTheme(store.get('hearthrow-theme','light')==='dark');
+$('#theme-btn').onclick=()=>setTheme(!document.body.classList.contains('dark'));
+$('#set-theme').onclick=()=>setTheme(!document.body.classList.contains('dark'));
+let CUR=store.get('hearthrow-cur','USD');
+function money(usd){return CUR==='BDT'?'৳'+Math.round(usd*122).toLocaleString('en-US'):fmt0(usd)}
+function setCur(c){CUR=c;store.set('hearthrow-cur',c);$('#cur-usd').classList.toggle('on',c==='USD');$('#cur-bdt').classList.toggle('on',c==='BDT');renderFloorplans();renderPlans()}
+$('#cur-usd').onclick=()=>setCur('USD');$('#cur-bdt').onclick=()=>setCur('BDT');
+$('#set-usd').onclick=()=>setCur('USD');$('#set-bdt').onclick=()=>setCur('BDT');
+
+/* mascot */
+let mascotOn=store.get('hearthrow-mascot','on')==='on';
+function renderMascot(){$('#mascot').style.display=mascotOn?'grid':'none';$('#set-mascot').textContent=mascotOn?'Hide mascot':'Show mascot'}
+$('#set-mascot').onclick=()=>{mascotOn=!mascotOn;store.set('hearthrow-mascot',mascotOn?'on':'off');renderMascot()};
+let lastY=scrollY;addEventListener('scroll',()=>{const g=$('#mascot-gem');if(g)g.style.transform='rotate('+(scrollY>lastY?14:-14)+'deg)';lastY=scrollY},{passive:true});
+renderMascot();
+
+/* 3D street tilt */
+const stage=$('#stage'),street=$('#street');
+if(stage&&matchMedia('(pointer:fine)').matches){
+ stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;street.style.transform='rotateY('+(x*16)+'deg) rotateX('+(-y*10)+'deg)'});
+ stage.addEventListener('pointerleave',()=>street.style.transform='');
+}
+
+/* reveal */
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12}):null;
+$$('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+/* lease-up board */
+const COMMUNITIES=[
+ {name:'Hearthrow Uttara',city:'Dhaka',homes:132,let:124,avg:712},
+ {name:'Hearthrow Mirpur',city:'Dhaka',homes:118,let:109,avg:664},
+ {name:'Hearthrow Bay',city:'Chattogram',homes:96,let:88,avg:698},
+ {name:'Hearthrow Green',city:'Sylhet',homes:84,let:76,avg:621},
+ {name:'Hearthrow River',city:'Khulna',homes:56,let:50,avg:588},
+];
+function renderLeaseup(){
+ const q=$('#lu-q').value.toLowerCase(),f=$('#lu-f').value;
+ const rows=COMMUNITIES.filter(c=>(!f||c.city===f)&&c.name.toLowerCase().includes(q));
+ $('#lu-grid').innerHTML=rows.map(c=>{const pct=(c.let/c.homes*100).toFixed(1);return `<article class="card"><span class="status">${c.city}</span>
+ <h3 class="serif" style="font-size:1.4rem;margin:.4em 0">${c.name}</h3>
+ <div class="rowline"><span>Occupied</span><b>${c.let} of ${c.homes} homes · ${pct}%</b></div>
+ <div class="bar" style="margin:10px 0"><i style="width:${pct}%"></i></div>
+ <div class="rowline"><span>Vacant &amp; turning</span><b>${c.homes-c.let} homes</b></div>
+ <div class="rowline"><span>Average rent</span><b>$${c.avg} / month</b></div></article>`}).join('');
+ $('#lu-empty').style.display=rows.length?'none':'block';
+}
+$('#lu-q').addEventListener('input',renderLeaseup);$('#lu-f').addEventListener('change',renderLeaseup);renderLeaseup();
+
+/* pipeline */
+const STAGES=['Enquiry','Tour','Application','Approved','Signed'];
+let pipe=[
+ {name:'Nadia Rahman',plan:'Birch 2-bed',stage:4},{name:'Tanvir Hasan',plan:'Cedar Townhome',stage:3},
+ {name:'Farhana Islam',plan:'Aster 1-bed',stage:2},{name:'Sajid Karim',plan:'Elm 2-bed',stage:2},
+ {name:'Mitu Chowdhury',plan:'Fern 3-bed',stage:1},{name:'Arif Chowdhury',plan:'Dune 1-bed',stage:0},
+ {name:'Sharmin Akter',plan:'Birch 2-bed',stage:3},{name:'Imran Hossain',plan:'Aster 1-bed',stage:1},
+];
+function renderPipe(){
+ $('#pipe').innerHTML=STAGES.map((s,si)=>{
+  const cards=pipe.map((p,i)=>({p,i})).filter(x=>x.p.stage===si);
+  return `<div class="pcol"><h4>${s} · ${cards.length}</h4>`+cards.map(x=>`<div class="pcard"><b>${x.p.name}</b><small>${x.p.plan}</small>
+  ${si<4?`<div class="mt" style="margin-top:8px"><button class="btn small" data-advance="${x.i}">Advance → ${STAGES[si+1]}</button></div>`:'<div style="margin-top:8px"><span class="status">Lease signed</span></div>'}</div>`).join('')+'</div>';
+ }).join('');
+ $('#pipe-note').textContent='In pipeline now: '+pipe.length+' households · '+pipe.filter(p=>p.stage===4).length+' signed in this demo board. Quarter funnel: 2,400 enquiries → 648 leases signed.';
+ $$('[data-advance]').forEach(b=>b.onclick=()=>{pipe[+b.dataset.advance].stage++;renderPipe();toast(pipe[+b.dataset.advance].name+' moved to '+STAGES[pipe[+b.dataset.advance].stage])});
+}
+renderPipe();
+
+/* labs */
+function refuse(el,msg){el.innerHTML='<b>Refused:</b> '+msg}
+$('#lab-a').addEventListener('submit',e=>{e.preventDefault();const o=$('#a-out');
+ const cost=+$('#a-cost').value,rent=+$('#a-rent').value,vac=+$('#a-vac').value,opex=+$('#a-opex').value;
+ if(!(cost>0&&rent>0&&vac>=0&&vac<60&&opex>=0&&opex<90))return refuse(o,'cost and rent must be positive, vacancy under 60%, operating costs under 90%.');
+ const gross=rent*12,eff=gross*(1-vac/100),noi=eff*(1-opex/100),y=noi/cost*100;
+ o.innerHTML=`Gross rent <b>${fmt(gross)}</b> a year → after ${vac}% vacancy <b>${fmt(eff)}</b> → after ${opex}% operating costs, net operating income <b>${fmt(noi)}</b>. Net yield on ${fmt0(cost)}: <b>${y.toFixed(2)}%</b>.`;});
+$('#lab-b').addEventListener('submit',e=>{e.preventDefault();const o=$('#b-out');
+ const price=+$('#b-price').value,dep=+$('#b-dep').value,rate=+$('#b-rate').value,term=+$('#b-term').value,rent=+$('#b-rent').value;
+ if(!(price>0&&dep>=0&&dep<90&&rate>0&&rate<30&&term>=1&&term<=40&&rent>0))return refuse(o,'check price, deposit under 90%, rate under 30% and term 1–40 years.');
+ const loan=price*(1-dep/100),r=rate/100/12,n=term*12,pay=loan*r/(1-Math.pow(1+r,-n));
+ o.innerHTML=`Loan <b>${fmt(loan)}</b> over ${term} years at ${rate}% = <b>${fmt(pay)}/month</b> mortgage, vs renting here at <b>${fmt(rent)}/month</b> — a difference of <b>${fmt(Math.abs(pay-rent))}/month</b> before maintenance, tax and insurance.`;});
+$('#lab-c').addEventListener('submit',e=>{e.preventDefault();const o=$('#c-out');
+ const rent=+$('#c-rent').value,days=+$('#c-days').value,paint=+$('#c-paint').value,clean=+$('#c-clean').value,rep=+$('#c-rep').value;
+ if(!(rent>0&&days>=0&&days<=180&&paint>=0&&clean>=0&&rep>=0))return refuse(o,'rent must be positive and vacant days between 0 and 180.');
+ const daily=rent/30,lost=daily*days,turn=paint+clean+rep;
+ o.innerHTML=`Daily rent <b>${fmt(daily)}</b> × ${days} vacant days = <b>${fmt(lost)}</b> rent lost. Turn works ${fmt0(paint)} + ${fmt0(clean)} + ${fmt0(rep)} = <b>${fmt(turn)}</b>. Total cost of one turn: <b>${fmt(lost+turn)}</b>.`;});
+['lab-a','lab-b','lab-c'].forEach(id=>$('#'+id).dispatchEvent(new Event('submit',{cancelable:true})));
+
+/* floorplans */
+const FLOORPLANS=[
+ {name:'Aster 1-bed',beds:1,sq:620,rent:545,comm:'Uttara · Mirpur',hue:'linear-gradient(135deg,#c99a3c,#b5502a)'},
+ {name:'Birch 2-bed',beds:2,sq:880,rent:685,comm:'All five communities',hue:'linear-gradient(135deg,#5f7161,#22392b)'},
+ {name:'Cedar Townhome',beds:3,sq:1240,rent:890,comm:'Uttara · Bay',hue:'linear-gradient(135deg,#8f3c1e,#5a2d18)'},
+ {name:'Dune 1-bed',beds:1,sq:660,rent:575,comm:'Bay · Green',hue:'linear-gradient(135deg,#d9a05b,#a86a2c)'},
+ {name:'Elm 2-bed',beds:2,sq:940,rent:720,comm:'Mirpur · River',hue:'linear-gradient(135deg,#7d8f7a,#46543f)'},
+ {name:'Fern 3-bed',beds:3,sq:1310,rent:940,comm:'Green · Uttara',hue:'linear-gradient(135deg,#3f5a46,#1e2a22)'},
+];
+let wish=new Set();
+function renderFloorplans(){
+ const q=$('#fp-q').value.toLowerCase(),f=$('#fp-f').value,s=$('#fp-s').value;
+ let rows=FLOORPLANS.map((p,i)=>({p,i})).filter(x=>(!f||x.p.beds===+f)&&x.p.name.toLowerCase().includes(q));
+ if(s==='lo')rows.sort((a,b)=>a.p.rent-b.p.rent);if(s==='hi')rows.sort((a,b)=>b.p.rent-a.p.rent);if(s==='sq')rows.sort((a,b)=>b.p.sq-a.p.sq);
+ $('#fp-grid').innerHTML=rows.map(x=>`<article class="card"><button class="heart ${wish.has(x.i)?'on':''}" data-wish="${x.i}" aria-label="Wishlist ${x.p.name}">♥</button>
+ <div class="planart" style="background:${x.p.hue}"></div>
+ <h3 class="serif" style="margin:.2em 0">${x.p.name}</h3>
+ <p class="sub" style="font-size:.9rem">${x.p.sq.toLocaleString()} sq ft · ${x.p.comm}</p>
+ <div class="price">${money(x.p.rent)} <small style="font-size:.85rem;color:var(--mut)">/ month</small></div>
+ <button class="btn small mt" data-go="tours">Book a tour</button></article>`).join('');
+ $('#fp-empty').style.display=rows.length?'none':'block';
+ $('#wish-count').textContent='Wishlist: '+wish.size;
+ $$('[data-wish]').forEach(b=>b.onclick=()=>{const i=+b.dataset.wish;wish.has(i)?wish.delete(i):wish.add(i);renderFloorplans()});
+}
+['fp-q','fp-f','fp-s'].forEach(id=>$('#'+id).addEventListener('input',renderFloorplans));
+
+/* plans */
+const PLANS=[
+ {name:'Starter',price:18,blurb:'Lease-up, applications and rent collection for a first community.'},
+ {name:'Community',price:29,blurb:'Everything in Starter, plus turns, amenities, resident app and notices.'},
+ {name:'Portfolio',price:44,blurb:'Everything in Community, plus yield labs, renewals engine and multi-city reporting.'},
+];
+let planIdx=1;
+function renderPlans(){
+ $('#plan-grid').innerHTML=PLANS.map((p,i)=>`<article class="card plancard ${i===planIdx?'on':''}" data-plan="${i}" tabindex="0">
+ <h3 class="serif" style="margin:.2em 0">${p.name}</h3><div class="price">${money(p.price)} <small style="font-size:.85rem;color:var(--mut)">/ home / month</small></div>
+ <p class="sub" style="font-size:.92rem">${p.blurb}</p>${i===planIdx?'<span class="status">Selected</span>':''}</article>`).join('');
+ $$('[data-plan]').forEach(c=>c.onclick=()=>{planIdx=+c.dataset.plan;renderPlans()});
+ const homes=Math.max(1,Math.min(10000,+$('#plan-homes').value||0));
+ const m=PLANS[planIdx].price*homes,y=m*12*0.9;
+ $('#plan-out').innerHTML=`<b>${PLANS[planIdx].name}</b> for <b>${homes.toLocaleString()} homes</b>: <b>${fmt(m)}/month</b> · annual billing with 10% saving = <b>${fmt(y)}/year</b> (saves ${fmt(m*12-y)}).`;
+}
+$('#plan-homes').addEventListener('input',renderPlans);
+
+/* tours */
+let tours=[];
+$('#tour-form').addEventListener('submit',e=>{e.preventDefault();const msg=$('#tour-msg');
+ const name=$('#t-name').value.trim(),mobile=$('#t-mobile').value.trim(),date=$('#t-date').value;
+ const fail=t=>msg.innerHTML='<div class="err">'+t+'</div>';
+ if(name.length<2)return fail('Refused: please give your name.');
+ if(!/^01[3-9]\d{8}$/.test(mobile))return fail('Refused: mobile must be a Bangladeshi number like 01XXXXXXXXX.');
+ if(!date)return fail('Refused: pick a tour date.');
+ const today=new Date();today.setHours(0,0,0,0);
+ if(new Date(date+'T00:00:00')<today)return fail('Refused: that date is in the past — pick a future day.');
+ const key=mobile+'|'+date+'|'+$('#t-comm').value;
+ if(tours.some(t=>t.key===key))return fail('Refused: this mobile already has a tour at that community on that date (duplicate).');
+ tours.push({key,name,mobile,date,city:$('#t-city').value,comm:$('#t-comm').value,plan:$('#t-plan').value});
+ msg.innerHTML='<div class="out">Demo tour booked for <b>'+name+'</b> — '+$('#t-plan').value+' at '+$('#t-comm').value+', '+$('#t-city').value+' on '+date+'. ধন্যবাদ! We will confirm by SMS (demo).</div>';
+ $('#tour-list').innerHTML=tours.map(t=>`<div class="rowline"><span>${t.name} · ${t.plan}</span><b>${t.comm} · ${t.date}</b></div>`).join('');
+ toast('Demo tour booked');
+});
+
+/* resident app */
+$('#app-pay').onclick=()=>{$('#app-pay-msg').textContent='Demo rent paid — receipt HR-RCPT-1042 (no real payment).';toast('Demo rent payment recorded')};
+$$('.apptabs button').forEach(b=>b.onclick=()=>{$$('.apptabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');toast(b.textContent+' tab — demo')});
+
+/* notices */
+const NOTICES={
+ en:[['Water tank cleaning','Friday 10am–1pm, Uttara blocks A–C. Please store water in the morning.'],
+     ['Community gathering','This Saturday evening in the courtyard — all residents invited, bring a neighbour.'],
+     ['Renewal offers open','Renew before month-end to lock the +2.0% offer instead of the standard rise.']],
+ bn:[['পানির ট্যাংক পরিষ্কার','শুক্রবার সকাল ১০টা–দুপুর ১টা, উত্তরা ব্লক A–C। সকালে পানি সংরক্ষণ করুন।'],
+     ['কমিউনিটি সভা','আগামী শনিবার সন্ধ্যায় আঙিনায় — সব বাসিন্দা আমন্ত্রিত, প্রতিবেশীকে সঙ্গে আনুন।'],
+     ['নবায়ন অফার চালু','মাস শেষের আগেই নবায়ন করলে +২.০% অফারে ভাড়া আটকে রাখুন।']]
+};
+function renderNotices(lang){
+ $('#nt-en').classList.toggle('on',lang==='en');$('#nt-bn').classList.toggle('on',lang==='bn');
+ $('#notice-grid').innerHTML=NOTICES[lang].map(n=>`<article class="card notice"><h3 class="serif" style="margin:.2em 0">${n[0]}</h3><p class="sub">${n[1]}</p></article>`).join('');
+}
+$('#nt-en').onclick=()=>renderNotices('en');$('#nt-bn').onclick=()=>renderNotices('bn');renderNotices('en');
+
+/* guest book */
+let guests=[
+ {name:'Demo guest — Rina',stars:5,msg:'The courtyard trees and the lit windows at dusk sold the street before the floorplan did.'},
+ {name:'Demo guest — Kamal',stars:5,msg:'Application to signed lease in nine days, every step visible in the pipeline.'},
+ {name:'Demo guest — Shila',stars:4,msg:'Turn was finished in six days; the new resident moved in the same week.'},
+];
+function renderGuests(){$('#gb-grid').innerHTML=guests.map(g=>`<article class="card"><div class="stars">${'★'.repeat(g.stars)}${'☆'.repeat(5-g.stars)}</div>
+ <p class="sub">“${g.msg}”</p><b>${g.name}</b></article>`).join('')}
+renderGuests();
+$('#gb-form').addEventListener('submit',e=>{e.preventDefault();
+ guests.unshift({name:'Demo guest — '+$('#gb-name').value.trim(),stars:+$('#gb-stars').value,msg:$('#gb-msg').value.trim()});
+ renderGuests();e.target.reset();toast('Demo guest-book entry added')});
+
+/* faq */
+const FAQS=[
+ ['What is build-to-rent?','Homes built to be let and professionally managed under one operator, instead of sold one by one. Hearthrow runs the whole street: lease-up, rent, repairs, turns and renewals.'],
+ ['How many screens are in this kit?','24 screens — 12 chapters plus 12 registers (communities, homes, leases, residents, renewals, work orders, turns, amenity bookings, inspections, deposits, vendors, crew).'],
+ ['Does the maths reconcile?','Yes: 447 of 486 homes let is 92.0%, rent roll is 447 × $685 = $306,195, and every lab shows its working with invalid inputs refused.'],
+ ['Can residents pay by bKash or Nagad?','The resident app and checkout show bKash, Nagad and card as demo methods. No real payment is taken in this preview.'],
+ ['Is a Figma file included?','Figma file in preparation for this kit. The deliverable today is the HTML/source; the Agency licence includes full source code.'],
+ ['Can I remove the crystal mascot?','Yes — hide it in Settings, or delete the one marked forge-signature-mascot code block. Nothing else depends on it.'],
+];
+function renderFaq(){
+ const q=$('#faq-q').value.toLowerCase();
+ const rows=FAQS.filter(f=>(f[0]+f[1]).toLowerCase().includes(q));
+ $('#faq-list').innerHTML=rows.map(f=>`<div class="faqitem"><button>${f[0]}</button><p>${f[1]}</p></div>`).join('');
+ $('#faq-empty').style.display=rows.length?'none':'block';
+ $$('.faqitem button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+}
+$('#faq-q').addEventListener('input',renderFaq);renderFaq();
+
+/* pricing / checkout */
+let couponOn=false;
+$('#coupon-form').addEventListener('submit',e=>{e.preventDefault();
+ const code=$('#coupon').value.trim().toUpperCase();
+ if(code==='HEARTH10'){couponOn=true;$('#price-final').textContent='$62.64';$('#coupon-msg').textContent='HEARTH10 applied: $87 → $69.60 → $62.64.'}
+ else{couponOn=false;$('#price-final').textContent='$69.60';$('#coupon-msg').textContent='That demo coupon is not valid here.'}});
+$('#checkout-btn').onclick=()=>{
+ const total=couponOn?'$62.64':'$69.60';
+ $('#checkout-msg').innerHTML='<div class="out">Demo checkout complete — <b>'+total+'</b> via '+$('#pay-method').value+', '+$('#licence').value+'. Order <b>HR-DEMO-163</b>. No real payment was taken.</div>';
+ toast('Demo checkout complete');};
+
+/* registers */
+const REGDATA={
+ communities:{cycle:['Lease-up','Stabilising','Stabilised','Expansion'],rows:[
+  ['HR-UTT','Hearthrow Uttara','Dhaka · 132 homes · 124 let',712,'Stabilised'],
+  ['HR-MIR','Hearthrow Mirpur','Dhaka · 118 homes · 109 let',664,'Stabilised'],
+  ['HR-BAY','Hearthrow Bay','Chattogram · 96 homes · 88 let',698,'Stabilising'],
+  ['HR-GRN','Hearthrow Green','Sylhet · 84 homes · 76 let',621,'Lease-up'],
+  ['HR-RIV','Hearthrow River','Khulna · 56 homes · 50 let',588,'Lease-up']]},
+ homes:{cycle:['Vacant','Turning','Listed','Occupied'],rows:[
+  ['HR-101','Birch 2-bed · No. 14','Uttara · 880 sq ft',685,'Occupied'],
+  ['HR-102','Aster 1-bed · No. 12','Uttara · 620 sq ft',545,'Occupied'],
+  ['HR-103','Cedar Townhome · No. 16','Bay · 1,240 sq ft',890,'Turning'],
+  ['HR-104','Elm 2-bed · No. 8','Mirpur · 940 sq ft',720,'Listed'],
+  ['HR-105','Fern 3-bed · No. 21','Green · 1,310 sq ft',940,'Vacant']]},
+ leases:{cycle:['Draft','Sent','Active','Renewal due'],rows:[
+  ['LS-2201','Nadia Rahman','Birch 2-bed · Uttara',685,'Active'],
+  ['LS-2202','Tanvir Hasan','Cedar Townhome · Bay',890,'Sent'],
+  ['LS-2203','Farhana Islam','Aster 1-bed · Mirpur',545,'Active'],
+  ['LS-2204','Sharmin Akter','Birch 2-bed · Green',685,'Renewal due']]},
+ residents:{cycle:['Applied','Verified','Resident','Alumni'],rows:[
+  ['RS-301','Nadia Rahman','No. 14 Uttara · since 2023',685,'Resident'],
+  ['RS-302','Imran Hossain','No. 8 Mirpur · since 2024',720,'Resident'],
+  ['RS-303','Mitu Chowdhury','Fern 3-bed · Green',940,'Verified'],
+  ['RS-304','Arif Chowdhury','Dune 1-bed · Bay',575,'Applied']]},
+ renewals:{cycle:['Offer sent','Negotiating','Accepted','Signed'],rows:[
+  ['RN-401','Sharmin Akter','+2.0% offer · $699',699,'Offer sent'],
+  ['RN-402','Nadia Rahman','+2.0% offer · $699',699,'Accepted'],
+  ['RN-403','Imran Hossain','+2.5% offer · $738',738,'Negotiating'],
+  ['RN-404','Farhana Islam','Flat renewal · $545',545,'Signed']]},
+ workorders:{cycle:['Open','Assigned','In progress','Done'],rows:[
+  ['WO-501','Kitchen tap leak','No. 14 Uttara · plumber',45,'In progress'],
+  ['WO-502','AC service','No. 8 Mirpur · HVAC',80,'Assigned'],
+  ['WO-503','Gate light','Bay courtyard · electrician',30,'Open'],
+  ['WO-504','Window seal','No. 21 Green · carpenter',60,'Done']]},
+ turns:{cycle:['Notice given','Works','Snagging','Ready'],rows:[
+  ['TN-601','Cedar Townhome No. 16','Paint + clean + repairs',640,'Works'],
+  ['TN-602','Fern 3-bed No. 21','Deep clean only',90,'Snagging'],
+  ['TN-603','Aster 1-bed No. 4','Full repaint',380,'Notice given'],
+  ['TN-604','Dune 1-bed No. 9','Ready to list',0,'Ready']]},
+ amenities:{cycle:['Requested','Confirmed','In use','Completed'],rows:[
+  ['AM-701','Courtyard gathering','Saturday evening · Uttara',0,'Confirmed'],
+  ['AM-702','Rooftop deck','Friday sunset · Bay',25,'Requested'],
+  ['AM-703','Community room','Study circle · Mirpur',0,'Completed'],
+  ['AM-704','Guest suite','2 nights · Green',70,'Confirmed']]},
+ inspections:{cycle:['Scheduled','In progress','Passed','Follow-up'],rows:[
+  ['IN-801','Quarterly safety walk','Uttara blocks A–C',0,'Scheduled'],
+  ['IN-802','Move-in inspection','No. 8 Mirpur',0,'Passed'],
+  ['IN-803','Fire equipment check','Bay · all floors',120,'In progress'],
+  ['IN-804','Move-out inspection','No. 16 Bay',0,'Follow-up']]},
+ deposits:{cycle:['Held','Deductions review','Released','Refunded'],rows:[
+  ['DP-901','Nadia Rahman deposit','2 months rent held',1370,'Held'],
+  ['DP-902','Outgoing No. 16','Paint deduction review',1780,'Deductions review'],
+  ['DP-903','Farhana Islam deposit','2 months rent held',1090,'Held'],
+  ['DP-904','Outgoing No. 4','Full release approved',1090,'Released']]},
+ vendors:{cycle:['Onboarding','Active','Paused','Renewal'],rows:[
+  ['VN-111','Dhaka Plumbing Co.','Work orders · Uttara/Mirpur',45,'Active'],
+  ['VN-112','Bay Clean Services','Turns · Chattogram',90,'Active'],
+  ['VN-113','GreenScape Gardens','Courtyards · all cities',300,'Renewal'],
+  ['VN-114','SecureGate Systems','Access & intercom',210,'Onboarding']]},
+ crew:{cycle:['On shift','On call','Leave','Training'],rows:[
+  ['CR-201','Rahim Uddin','Community manager · Uttara',0,'On shift'],
+  ['CR-202','Priya Das','Leasing lead · Bay',0,'On shift'],
+  ['CR-203','Kamal Hossain','Maintenance · Mirpur',0,'On call'],
+  ['CR-204','Anika Roy','Resident experience · Green',0,'Training']]},
+};
+function renderReg(key){
+ const d=REGDATA[key],q=$('#reg-'+key+'-q').value.toLowerCase(),f=$('#reg-'+key+'-f').value;
+ const rows=d.rows.map((r,i)=>({r,i})).filter(x=>(!f||x.r[4]===f)&&(x.r.join(' ').toLowerCase().includes(q)));
+ $('#reg-'+key+'-body').innerHTML=rows.map(x=>`<tr><td class="mono">${x.r[0]}</td><td><b>${x.r[1]}</b></td><td>${x.r[2]}</td>
+ <td>${x.r[3]?fmt0(x.r[3]):'—'}</td><td><span class="status">${x.r[4]}</span></td>
+ <td><button class="btn small ghost" data-reg-advance="${key}:${x.i}">Advance</button></td></tr>`).join('');
+ $('#reg-'+key+'-empty').style.display=rows.length?'none':'block';
+ $$('[data-reg-advance]').forEach(b=>{if(b.dataset.regAdvance.startsWith(key+':'))b.onclick=()=>{
+   const i=+b.dataset.regAdvance.split(':')[1],cyc=REGDATA[key].cycle;
+   REGDATA[key].rows[i][4]=cyc[(cyc.indexOf(REGDATA[key].rows[i][4])+1)%cyc.length];
+   syncRegFilter(key);renderReg(key);toast(REGDATA[key].rows[i][0]+' → '+REGDATA[key].rows[i][4]);}});
+}
+function syncRegFilter(key){
+ const sel=$('#reg-'+key+'-f'),cur=sel.value;
+ const stats=[...new Set(REGDATA[key].rows.map(r=>r[4]))];
+ sel.innerHTML='<option value="">All statuses</option>'+stats.map(s=>`<option ${s===cur?'selected':''}>${s}</option>`).join('');
+}
+Object.keys(REGDATA).forEach(key=>{
+ syncRegFilter(key);renderReg(key);
+ $('#reg-'+key+'-q').addEventListener('input',()=>renderReg(key));
+ $('#reg-'+key+'-f').addEventListener('change',()=>renderReg(key));
+ $('#reg-'+key+'-csv').onclick=()=>{
+  const csv='code,record,detail,amount,status\n'+REGDATA[key].rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='hearthrow-'+key+'.csv';a.click();
+  toast(key+' CSV exported (demo)');};
+ $('#reg-'+key+'-add').addEventListener('submit',e=>{e.preventDefault();
+  const fd=new FormData(e.target),code=String(fd.get('code')).trim().toUpperCase(),name=String(fd.get('name')).trim();
+  const msg=$('#reg-'+key+'-msg');
+  if(REGDATA[key].rows.some(r=>r[0].toUpperCase()===code)){msg.textContent='Refused: code '+code+' already exists (duplicate).';return}
+  REGDATA[key].rows.unshift([code,name,String(fd.get('detail')||'—'),+fd.get('amount')||0,REGDATA[key].cycle[0]]);
+  syncRegFilter(key);renderReg(key);e.target.reset();msg.textContent='Added '+code+'.';toast(code+' added to '+key);});
+});
+$('#reg-jumps').innerHTML=Object.keys(REGDATA).map(k=>`<button class="btn small ghost" data-go="reg-${k}">${k}</button>`).join('');
+
+setCur(CUR);
+go('overview');
+</script>
+</body></html>

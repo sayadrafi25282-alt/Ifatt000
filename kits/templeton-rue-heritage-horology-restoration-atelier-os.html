@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEMPLETON &amp; RUE — Heritage Horology Restoration Atelier OS | UI/UX FORGE</title>
+<meta name="description" content="24-screen heritage horology restoration atelier OS: commissions, bench board, authentication, valuations, consignment, atelier labs, client phone app. Original fictional brand, demo data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f3e8;--paper:#fffdf7;--ink:#2e3a42;--muted:#6d767d;--gold:#c2a15c;--gold2:#a8842c;--line:#e3d7bd;--chip:#f1e8d2;--good:#3f7a4e;--warn:#b97a1e;--bad:#a63d3d;--shadow:0 18px 44px rgba(46,58,66,.13)}
+[data-theme="dark"]{--bg:#171d21;--paper:#20282e;--ink:#f0e8d8;--muted:#a9b2b8;--gold:#cdb075;--gold2:#c2a15c;--line:#3a454d;--chip:#2a333a;--shadow:0 18px 44px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Work Sans','Hind Siliguri',sans-serif;line-height:1.55}
+.bn{font-family:'Hind Siliguri',sans-serif}
+.mono{font-family:'Spline Sans Mono',monospace}
+h1,h2,h3,.serif{font-family:'EB Garamond',serif;font-weight:500}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* masthead */
+.mast{border-top:3px double var(--gold);border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:40}
+.mast-in{max-width:1280px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{font-family:'EB Garamond',serif;letter-spacing:.34em;font-size:21px;white-space:nowrap}
+.brand small{display:block;letter-spacing:.28em;font-size:10px;color:var(--muted);font-family:'Work Sans',sans-serif;margin-top:2px}
+.topnav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.topnav button{background:none;border:0;padding:8px 12px;color:var(--muted);border-bottom:2px solid transparent}
+.topnav button.on{color:var(--ink);border-bottom-color:var(--gold)}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-size:13px}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-family:'EB Garamond',serif}
+.layout{max-width:1280px;margin:auto;display:grid;grid-template-columns:1fr 196px;gap:26px;padding:26px 22px 90px}
+/* right chapter rail — signature layout */
+.rail{position:sticky;top:104px;align-self:start;border-left:1px solid var(--line);padding-left:16px}
+.rail h4{letter-spacing:.26em;font-size:11px;color:var(--muted);margin-bottom:12px;font-weight:600}
+.rail button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:6px 4px;color:var(--muted);font-size:13.5px;border-radius:6px}
+.rail button .rn{font-family:'EB Garamond',serif;color:var(--gold2);min-width:30px}
+.rail button.on{color:var(--ink);font-weight:600;background:var(--chip)}
+section.scr{display:none;animation:fade .45s ease}
+section.scr.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.3em;font-size:11px;color:var(--gold2);text-transform:uppercase;font-weight:600}
+h2.title{font-size:clamp(38px,5vw,58px);line-height:1.05;margin:8px 0 6px}
+.sub{color:var(--muted);max-width:720px}
+.rule{height:5px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);margin:20px 0}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,84px);line-height:1.02}
+.hero .lede{font-family:'EB Garamond',serif;font-size:21px;color:var(--muted);margin:16px 0 22px}
+.btn{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:12px 24px;font-weight:600}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#241c08}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+/* 3D pocket watch */
+.stage{perspective:1100px;display:grid;place-items:center;min-height:430px;position:relative}
+.watch{width:320px;height:320px;border-radius:50%;position:relative;transform-style:preserve-3d;transition:transform .25s ease;
+background:radial-gradient(circle at 35% 30%,#fff8e6,#f3e5c3 55%,#d9bd7f);border:10px solid var(--gold);box-shadow:var(--shadow),inset 0 0 0 3px #fff6dd,inset 0 0 46px rgba(168,132,44,.45)}
+[data-theme="dark"] .watch{background:radial-gradient(circle at 35% 30%,#3a3325,#2a2519 55%,#191510)}
+.watch:before{content:"";position:absolute;top:-64px;left:50%;transform:translateX(-50%);width:58px;height:58px;border:9px solid var(--gold);border-radius:50%}
+.watch:after{content:"";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:34px;height:26px;background:repeating-linear-gradient(90deg,var(--gold) 0 4px,var(--gold2) 4px 8px);border-radius:6px}
+.numeral{position:absolute;left:50%;top:50%;font-family:'EB Garamond',serif;font-size:25px;color:var(--ink);transform:rotate(var(--a)) translateY(-128px) rotate(calc(-1*var(--a))) translate(-50%,-50%);transform-origin:0 0}
+.gear{position:absolute;border-radius:50%;border:7px dashed var(--gold2);opacity:.85;animation:spin 14s linear infinite}
+.gear.g1{width:118px;height:118px;left:96px;top:86px}
+.gear.g2{width:76px;height:76px;left:168px;top:158px;animation-direction:reverse;animation-duration:9s}
+.gear.g3{width:56px;height:56px;left:104px;top:178px;animation-duration:7s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hand{position:absolute;left:50%;bottom:50%;width:5px;background:var(--ink);border-radius:4px;transform-origin:50% 100%}
+.hand.h{height:78px;transform:translateX(-50%) rotate(305deg)}
+.hand.m{height:112px;width:3px;transform:translateX(-50%) rotate(55deg)}
+.pin{position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;background:var(--gold2);transform:translate(-50%,-50%)}
+.chip{position:absolute;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);font-size:14px;animation:float 5s ease-in-out infinite}
+.chip b{display:block;font-family:'EB Garamond',serif;font-size:19px}
+.chip.c1{right:-6px;top:26px}.chip.c2{right:-16px;top:196px;animation-delay:1.2s}.chip.c3{right:6px;bottom:8px;animation-delay:2.1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--paper);margin-top:30px}
+.kpi{padding:22px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi b{font-family:'EB Garamond',serif;font-size:40px;font-weight:500;display:block}
+.kpi span{color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 26px rgba(46,58,66,.06)}
+.card h3{font-size:27px;margin-bottom:8px}
+.bar{height:9px;background:var(--chip);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px;transition:width 1s ease}
+.rowline{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.rowline:last-child{border-bottom:0}
+.tag{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 11px;font-size:12.5px}
+.tag.good{background:#dcebd9;color:#2c5a38}.tag.warn{background:#f3e3c2;color:#7a5510}.tag.bad{background:#f0d4d4;color:#7c2d2d}
+[data-theme="dark"] .tag.good{background:#24382a;color:#a9d3ae}[data-theme="dark"] .tag.warn{background:#3d3220;color:#e5c887}[data-theme="dark"] .tag.bad{background:#3d2626;color:#e0a3a3}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.toolbar input[type=search]{min-width:230px;flex:1}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line)}
+th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:middle}
+th{letter-spacing:.14em;font-size:11px;text-transform:uppercase;color:var(--muted)}
+tr:hover td{background:color-mix(in srgb,var(--chip) 45%,transparent)}
+.adv{background:var(--gold);border:0;border-radius:8px;padding:7px 15px;font-weight:600;color:#241c08}
+.err{color:var(--bad);font-size:13.5px;min-height:20px;margin-top:8px}
+.ok{color:var(--good);font-size:14px;margin-top:8px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.col{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:170px}
+.col h4{font-family:'EB Garamond',serif;font-size:20px;margin-bottom:12px}
+.job{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.job b{font-family:'Spline Sans Mono',monospace;font-size:13px}
+.lab label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.lab input{width:100%}
+.out{font-family:'EB Garamond',serif;font-size:21px;margin-top:16px;border-top:1px dotted var(--line);padding-top:14px}
+.out b{color:var(--gold2)}
+.phone{width:330px;max-width:92vw;margin:auto;border:11px solid #22282d;border-radius:44px;background:var(--paper);padding:26px 22px 18px;box-shadow:var(--shadow)}
+.phone .ptabs{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;border-top:1px solid var(--line);padding-top:12px;margin-top:18px;font-size:13px;color:var(--muted)}
+.phone .ptabs b{color:var(--gold2)}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.prod{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+.prod .dial{height:120px;border-radius:12px;display:grid;place-items:center;font-family:'EB Garamond',serif;font-size:44px;color:var(--gold2);background:radial-gradient(circle,var(--chip),transparent 72%)}
+.wish{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.wish.on{background:var(--gold);border-color:var(--gold);color:#241c08}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}
+summary{font-family:'EB Garamond',serif;font-size:20px;cursor:pointer}
+.buybar{display:none}
+.cmdk{position:fixed;inset:0;background:rgba(23,29,33,.55);z-index:80;display:none;place-items:start center;padding-top:9vh}
+.cmdk.on{display:grid}
+.cmdk .box{background:var(--paper);border-radius:18px;width:min(560px,92vw);padding:22px;box-shadow:var(--shadow);max-height:74vh;overflow:auto}
+.cmdk button{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted var(--line);padding:11px 6px;color:var(--ink)}
+/* === Blouver S signature mascot — removable block: delete from here to "end mascot" === */
+.mascot{position:fixed;left:18px;bottom:18px;z-index:60;width:54px;height:54px;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(46,58,66,.3));transition:transform .4s ease}
+.mascot .gem{width:40px;height:40px;margin:auto;background:linear-gradient(135deg,rgba(194,225,255,.9),rgba(150,190,255,.45) 55%,rgba(255,255,255,.85));clip-path:polygon(50% 0,92% 32%,72% 100%,28% 100%,8% 32%)}
+.mascot .eyes{display:flex;gap:7px;justify-content:center;margin-top:-26px}
+.mascot .eyes i{width:6px;height:9px;border-radius:50%;background:#2e3a42;display:block}
+/* === end mascot === */
+footer{border-top:1px solid var(--line);padding:28px 22px;color:var(--muted);font-size:13.5px}
+.foot-in{max-width:1280px;margin:auto;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr;padding-bottom:110px}
+.rail{position:static;order:-1;border-left:0;padding-left:0;display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}
+.rail h4{display:none}.rail button{white-space:nowrap;width:auto}
+.hero{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpi{border-bottom:1px solid var(--line)}
+.grid2,.grid3,.shop{grid-template-columns:1fr}.board{grid-template-columns:1fr 1fr}
+.stage{min-height:400px}.watch{width:270px;height:270px}.numeral{transform:rotate(var(--a)) translateY(-106px) rotate(calc(-1*var(--a))) translate(-50%,-50%)}
+.chip.c1{right:0}.chip.c2{right:0}.tablewrap{overflow-x:auto}
+.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--paper);border-top:1px solid var(--line);padding:12px 18px;gap:14px;align-items:center;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="mast-in">
+<div class="brand">TEMPLETON &amp; RUE<small>EST. 1897 · HERITAGE HOROLOGY ATELIER</small></div>
+<nav class="topnav" aria-label="Primary">
+<button data-go="0" class="on">Dashboard</button><button data-go="1">Jobs</button><button data-go="5">Inventory</button><button data-go="13">Team</button>
+</nav>
+<div class="tools">
+<button class="pill" id="curBtn" onclick="toggleCur()">USD $</button>
+<button class="pill" id="themeBtn" onclick="toggleTheme()">Dark</button>
+<button class="pill" onclick="openCmd()">Ctrl+K</button>
+<div class="avatar" title="Henry Rue">HR</div><span>Henry Rue</span>
+</div></div></header>
+
+<div class="layout">
+<main id="main">
+<!-- 1 OVERVIEW -->
+<section class="scr on">
+<div class="hero"><div>
+<p class="eyebrow">Heritage Horology Atelier · Demo data</p>
+<h1>Time, restored to its first tick.</h1>
+<p class="lede">Restoring mechanical timepieces with precision and heritage craft. Bespoke Watch Restoration · Restoration Tracking · Client Portal.</p>
+<p class="sub">A 24-screen atelier operating system for restoration houses, certified pre-owned boutiques and independent watchmakers — commissions, bench workflow, authentication, valuations and consignment in one quiet ledger. Original fictional brand; every name and figure on this page is demo data.</p>
+<div class="toolbar"><button class="btn gold" data-go="1">Open commissions</button><button class="btn ghost" data-go="14">Try the atelier labs</button></div>
+<p class="bn" style="color:var(--muted)">আপনার ঘড়িটি যত্নে আছে। — ঢাকা, চট্টগ্রাম, খুলনা ও সিলেটে সার্ভিস ডেস্ক।</p>
+</div>
+<div class="stage" id="stage">
+<div class="watch" id="watch" aria-label="3D pocket watch with visible gears">
+<span class="numeral" style="--a:0deg">XII</span><span class="numeral" style="--a:30deg">I</span><span class="numeral" style="--a:60deg">II</span><span class="numeral" style="--a:90deg">III</span><span class="numeral" style="--a:120deg">IIII</span><span class="numeral" style="--a:150deg">V</span><span class="numeral" style="--a:180deg">VI</span><span class="numeral" style="--a:210deg">VII</span><span class="numeral" style="--a:240deg">VIII</span><span class="numeral" style="--a:270deg">IX</span><span class="numeral" style="--a:300deg">X</span><span class="numeral" style="--a:330deg">XI</span>
+<div class="gear g1"></div><div class="gear g2"></div><div class="gear g3"></div>
+<div class="hand h"></div><div class="hand m"></div><div class="pin"></div>
+</div>
+<div class="chip c1"><b>312 pieces</b>in the atelier</div>
+<div class="chip c2"><b>96.8%</b>on-time return</div>
+<div class="chip c3"><b>Since 1897</b>heritage craft</div>
+</div></div>
+<div class="kpis">
+<div class="kpi"><b data-count="312">312</b><span>Pieces in atelier</span></div>
+<div class="kpi"><b>96.8%</b><span>On-time return</span></div>
+<div class="kpi"><b data-count="28400">28,400</b><span>Movements serviced</span></div>
+<div class="kpi"><b data-count="18">18</b><span>Master watchmakers</span></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Work in hand, by craft</h3>
+<div class="rowline"><span>Full overhaul</span><b>46%</b></div><div class="bar"><i style="width:46%"></i></div>
+<div class="rowline"><span>Restoration</span><b>27%</b></div><div class="bar"><i style="width:27%"></i></div>
+<div class="rowline"><span>Authentication</span><b>17%</b></div><div class="bar"><i style="width:17%"></i></div>
+<div class="rowline"><span>Polishing &amp; finishing</span><b>10%</b></div><div class="bar"><i style="width:10%"></i></div>
+<p style="color:var(--muted);font-size:13.5px">46 + 27 + 17 + 10 = 100% of pieces in hand. Demo data.</p></div>
+<div class="card"><h3>Bench load, by house</h3>
+<div class="rowline"><span>Dhaka</span><b>128 pieces</b></div>
+<div class="rowline"><span>Chattogram</span><b>84 pieces</b></div>
+<div class="rowline"><span>Khulna</span><b>56 pieces</b></div>
+<div class="rowline"><span>Sylhet</span><b>44 pieces</b></div>
+<p style="color:var(--muted);font-size:13.5px">128 + 84 + 56 + 44 = 312 pieces in the atelier. Trusted restoration for heirloom timepieces since 1897.</p></div>
+</div>
+</section>
+<div id="regScreens"></div>
+<!-- BENCH BOARD -->
+<section class="scr" id="scr-bench">
+<p class="eyebrow">Chapter III · Workshop</p><h2 class="title">Bench Board</h2>
+<p class="sub">Live from the commissions register — advance a job here or in the register and both stay in step. Demo data.</p>
+<div class="board" id="board"></div>
+</section>
+<!-- LABS -->
+<section class="scr" id="scr-labs">
+<p class="eyebrow">Chapter XV · Calculator Labs</p><h2 class="title">Atelier Labs</h2>
+<p class="sub">Precision calculations for service estimates, accuracy testing, and turnaround planning. Demo models — open maths, invalid inputs refused.</p>
+<div class="grid3">
+<div class="card lab"><h3>Service Quote Lab</h3>
+<label>Overhaul ($)</label><input id="qBase" type="number" value="650">
+<label>Parts ($)</label><input id="qParts" type="number" value="180">
+<label>Polishing ($)</label><input id="qPolish" type="number" value="95">
+<label>Deposit (%)</label><input id="qDep" type="number" value="40">
+<div class="out" id="qOut"></div><p class="err" id="qErr"></p>
+<button class="btn gold" onclick="quoteLab()">Recalculate</button></div>
+<div class="card lab"><h3>Accuracy Lab</h3>
+<label>Rate (s/day, −30 to +30)</label><input id="aRate" type="number" value="4">
+<label>Amplitude (°)</label><input id="aAmp" type="number" value="285">
+<label>Beat error (ms)</label><input id="aBeat" type="number" step="0.1" value="0.2">
+<div class="out" id="aOut"></div><p class="err" id="aErr"></p>
+<button class="btn gold" onclick="accuracyLab()">Recalculate</button></div>
+<div class="card lab"><h3>Turnaround Lab</h3>
+<label>Bench-hours</label><input id="tHours" type="number" value="42">
+<label>Bench hours per day (1–12)</label><input id="tPer" type="number" value="6">
+<label>Parts wait (days)</label><input id="tWait" type="number" value="5">
+<div class="out" id="tOut"></div><p class="err" id="tErr"></p>
+<button class="btn gold" onclick="turnLab()">Recalculate</button></div>
+</div>
+<div class="card lab" style="margin-top:20px"><h3>Consignment Lab</h3>
+<p class="sub">What the seller keeps after house commission — open maths, demo model.</p>
+<div class="grid3" style="margin-top:6px">
+<div><label>Sale price ($)</label><input id="cPrice" type="number" value="12500"></div>
+<div><label>House commission (%)</label><input id="cPct" type="number" value="12"></div>
+<div><div class="out" id="cOut" style="border:0;margin-top:26px"></div><p class="err" id="cErr"></p></div>
+</div><button class="btn gold" onclick="consignLab()">Recalculate</button></div>
+</section>
+<!-- CORRESPONDENCE -->
+<section class="scr" id="scr-mail">
+<p class="eyebrow">Chapter XVI · Letters</p><h2 class="title">Correspondence</h2>
+<p class="sub">English and Bangla client letters, generated from the register. Demo templates — nothing is sent from this preview.</p>
+<div class="grid2">
+<div class="card"><h3>Estimate ready — English</h3>
+<p>Dear Farhana Islam,</p><p style="margin:10px 0">Your 1968 Chronograph (TR-7101) is on the bench in Dhaka. The estimate is <b data-usd="925">$925</b>; a deposit of <b data-usd="370">$370</b> has been received, leaving a balance of <b data-usd="555">$555</b> on return. Ready in 12 days.</p>
+<p class="serif" style="font-size:19px">— Henry Rue, Templeton &amp; Rue</p>
+<button class="btn ghost" onclick="copyLetter(this)">Copy letter</button><p class="ok"></p></div>
+<div class="card"><h3>Estimate ready — <span class="bn">বাংলা</span></h3>
+<p class="bn">প্রিয় ফারহানা ইসলাম,</p><p class="bn" style="margin:10px 0">আপনার ১৯৬৮ ক্রোনোগ্রাফ (TR-7101) ঢাকার বেঞ্চে আছে। মোট খরচ $925, জমা পেয়েছি $370, বাকি $555 ফেরতের সময়। ১২ দিনে তৈরি হবে। আপনার ঘড়িটি যত্নে আছে।</p>
+<p class="serif" style="font-size:19px">— Henry Rue, Templeton &amp; Rue</p>
+<button class="btn ghost" onclick="copyLetter(this)">Copy letter</button><p class="ok"></p></div>
+</div>
+</section>
+<!-- PHONE APP -->
+<section class="scr" id="scr-phone">
+<p class="eyebrow">Chapter XVII · Client Portal</p><h2 class="title">Repair Status</h2>
+<p class="sub" style="margin-bottom:22px">The client phone app — Bespoke Watch Restoration · Restoration Tracking · Client Portal. Demo data.</p>
+<div class="phone">
+<p class="serif" style="font-size:24px">Assalamu alaikum, Farhana Islam</p>
+<p style="color:var(--muted)">⌖ Dhaka</p>
+<div class="card" style="margin:16px 0;text-align:center">
+<p class="mono">TR-7101 · 1968 Chronograph</p>
+<p><span class="tag warn">● On bench</span></p>
+<p class="serif" style="font-size:54px;color:var(--gold2);line-height:1.1">◷</p>
+</div>
+<div class="rowline"><span>Quote</span><b data-usd="925">$925</b></div>
+<div class="rowline"><span>Deposit paid</span><b data-usd="370">$370</b></div>
+<div class="rowline"><span>Balance</span><b data-usd="555">$555</b></div>
+<div class="rowline"><span>◷ Ready in 12 days</span><b>96.8% on-time</b></div>
+<p class="bn" style="text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:14px">আপনার ঘড়িটি যত্নে আছে।</p>
+<div class="ptabs"><span><b>Home</b></span><span>Piece</span><span>Visit</span><span>More</span></div>
+</div>
+</section>
+<!-- SHOP -->
+<section class="scr" id="scr-shop">
+<p class="eyebrow">Chapter XVIII · The Cabinet</p><h2 class="title">Collection Shop</h2>
+<p class="sub">Certified pre-owned pieces and atelier accessories. Demo catalogue — fictional pieces, honest empty states.</p>
+<div class="toolbar">
+<input type="search" id="shopQ" placeholder="Search the cabinet…" oninput="drawShop()">
+<select id="shopCat" onchange="drawShop()"><option value="">All</option><option>Timepieces</option><option>Accessories</option></select>
+<select id="shopSort" onchange="drawShop()"><option value="feat">Featured</option><option value="lo">Price low → high</option><option value="hi">Price high → low</option></select>
+</div>
+<div class="shop" id="shopGrid"></div>
+</section>
+<!-- REVIEWS -->
+<section class="scr" id="scr-reviews">
+<p class="eyebrow">Chapter XIX · Word of Mouth</p><h2 class="title">Reviews</h2>
+<p class="sub"><span class="tag warn">Demo-labelled reviews</span> No fake reviews — these are layout placeholders. Real reviews come from real buyers after purchase.</p>
+<div class="grid3" id="reviewGrid"></div>
+</section>
+<!-- PRICING -->
+<section class="scr" id="scr-pricing">
+<p class="eyebrow">Chapter XX · Licence</p><h2 class="title">Pricing &amp; Licence</h2>
+<p class="sub">One kit, honest terms. Launch Offer −20% is applied in the shop.</p>
+<div class="grid3">
+<div class="card"><h3>Personal</h3><p class="serif" style="font-size:42px">$87</p><p>Launch Offer −20% → <b>$69.60</b> in shop. One project, HTML source included.</p></div>
+<div class="card" style="border-color:var(--gold)"><h3>Agency</h3><p class="serif" style="font-size:42px">$87</p><p>Agency licence includes full source code. Client projects, white-label ready.</p></div>
+<div class="card"><h3>Format</h3><p>HTML/CSS/JS single file, dark + light, PC + phone. Figma in preparation for this kit.</p></div>
+</div>
+<div class="toolbar"><button class="btn gold" data-go="20">Go to demo checkout</button></div>
+</section>
+<!-- CHECKOUT -->
+<section class="scr" id="scr-checkout">
+<p class="eyebrow">Chapter XXI · Demo Checkout</p><h2 class="title">Checkout</h2>
+<p class="sub">Demo checkout — no real payment is taken on this preview.</p>
+<div class="grid2">
+<div class="card"><h3>Templeton &amp; Rue — Atelier OS</h3>
+<div class="rowline"><span>List price</span><b>$87.00</b></div>
+<div class="rowline"><span>Launch Offer −20%</span><b>$69.60</b></div>
+<div class="rowline"><span>Coupon TEMPLE10 (−10%)</span><b id="ckCoupon">not applied</b></div>
+<div class="rowline"><span>Total</span><b id="ckTotal" class="serif" style="font-size:26px">$69.60</b></div>
+<div class="toolbar"><input id="ckCode" placeholder="Coupon code" style="flex:1"><button class="btn ghost" onclick="applyCoupon()">Apply</button></div>
+<p class="err" id="ckErr"></p></div>
+<div class="card"><h3>Payment (demo)</h3>
+<label style="display:block;margin:10px 0"><input type="radio" name="pay" checked> bKash (demo)</label>
+<label style="display:block;margin:10px 0"><input type="radio" name="pay"> Nagad (demo)</label>
+<label style="display:block;margin:10px 0"><input type="radio" name="pay"> Card (demo)</label>
+<button class="btn gold" onclick="demoPay()">Pay demo total</button>
+<p class="ok" id="payOk"></p>
+<p style="color:var(--muted);font-size:13.5px;margin-top:10px">Agency licence includes full source code. Figma in preparation. Delivery after payment verification in the live shop.</p></div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="scr" id="scr-faq">
+<p class="eyebrow">Chapter XXII · Questions</p><h2 class="title">FAQ</h2>
+<details open><summary>Is Templeton &amp; Rue a real atelier?</summary><p>No — it is an original fictional brand created for this UI kit. Every client, piece and figure is demo data, labelled as such.</p></details>
+<details><summary>What do I receive?</summary><p>The complete HTML/CSS/JS source of all 24 screens. Agency licence includes full source code. Figma in preparation for this kit.</p></details>
+<details><summary>Does it work on phone?</summary><p>Yes — responsive PC + phone layouts, a client phone app screen, and a sticky buy bar on small screens.</p></details>
+<details><summary>Can I remove the crystal mascot?</summary><p>Yes — hide it in Settings, or delete the one marked code block. Nothing else depends on it.</p></details>
+<details><summary>Are the reviews real?</summary><p>No fake reviews. Review cards here are demo-labelled placeholders until real buyers review the kit.</p></details>
+</section>
+<!-- SETTINGS -->
+<section class="scr" id="scr-settings">
+<p class="eyebrow">Chapter XXIII · Preferences</p><h2 class="title">Settings</h2>
+<div class="card" style="max-width:640px">
+<div class="rowline"><span>Theme</span><button class="pill" onclick="toggleTheme()">Toggle dark / light</button></div>
+<div class="rowline"><span>Currency (demo rate 122)</span><button class="pill" onclick="toggleCur()">Toggle USD / BDT</button></div>
+<div class="rowline"><span>Signature mascot</span><button class="pill" id="mascotBtn" onclick="toggleMascot()">Hide mascot</button></div>
+<div class="rowline"><span>Motion</span><span class="tag">Reduced-motion respected</span></div>
+<p class="ok" id="setOk"></p>
+</div>
+</section>
+<!-- DIRECTORY -->
+<section class="scr" id="scr-dir">
+<p class="eyebrow">Chapter XXIV · Index</p><h2 class="title">Directory</h2>
+<p class="sub">All 24 screens. Press Ctrl+K anywhere for the same index.</p>
+<div class="card" id="dirList" style="margin-top:18px"></div>
+</section>
+</main>
+<aside class="rail" aria-label="Chapters"><h4>CHAPTERS</h4><div id="railBtns"></div></aside>
+</div>
+
+<div class="cmdk" id="cmdk" role="dialog" aria-label="Screen directory">
+<div class="box"><h3 class="serif" style="font-size:26px;margin-bottom:8px">Directory — 24 screens</h3>
+<input type="search" id="cmdQ" placeholder="Search screens…" style="width:100%;margin-bottom:8px" oninput="drawCmd()">
+<div id="cmdList"></div>
+<button class="btn ghost" style="margin-top:14px" onclick="closeCmd()">Close (Esc)</button></div>
+</div>
+
+<div class="buybar"><span><b class="serif" style="font-size:20px">$69.60</b> <s style="color:var(--muted)">$87</s> Launch −20%</span>
+<button class="btn gold" data-go="20">Demo checkout</button></div>
+
+<!-- === Blouver S signature mascot — removable block: delete from here to "end mascot" === -->
+<div class="mascot" id="mascot" aria-hidden="true"><div class="gem"></div><div class="eyes"><i></i><i></i></div></div>
+<!-- === end mascot === -->
+
+<footer><div class="foot-in">
+<span>TEMPLETON &amp; RUE — original fictional brand. Demo data throughout; no fake reviews.</span>
+<span>UI/UX FORGE kit · 24 screens · Figma in preparation · Agency licence includes full source code</span>
+</div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let cur=localStorage.getItem('tr-cur')||'USD';
+const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV'];
+/* registers: key, chapter, title, cols, rows, statuses */
+const REGS=[
+['commissions','Commissions',['Commission ID','Client','Location','Watch','Service','Amount','Status'],[
+['TR-7101','Farhana Islam','Dhaka','1968 Chronograph','Full overhaul','$925','On bench'],
+['TR-7102','Arif Rahman','Chattogram','1974 Diver','Restoration','$1,480','Awaiting parts'],
+['TR-7103','Imran Hossain','Khulna','1959 Dress watch','Authentication','$240','Quality control'],
+['TR-7104','Sajid Karim','Sylhet','1981 GMT','Full overhaul','$1,120','Ready to return']],
+['On bench','Awaiting parts','Quality control','Ready to return','Returned']],
+['clients','Clients',['Client ID','Name','City','Pieces','Since','Status'],[
+['CL-2201','Farhana Islam','Dhaka','3 pieces','2019','Active'],
+['CL-2202','Arif Rahman','Chattogram','2 pieces','2021','Active'],
+['CL-2203','Imran Hossain','Khulna','1 piece','2023','Active'],
+['CL-2204','Sajid Karim','Sylhet','4 pieces','2017','Active']],
+['Active','Dormant','Archived']],
+['movements','Movements',['Movement ID','Calibre (fictional)','Type','Rate','Amplitude','Status'],[
+['MV-3301','Cal. TR-68','Manual chronograph','+4 s/day','285°','Regulated'],
+['MV-3302','Cal. TR-74','Automatic diver','−2 s/day','292°','On bench'],
+['MV-3303','Cal. TR-59','Manual dress','+6 s/day','271°','Quality control'],
+['MV-3304','Cal. TR-81','Automatic GMT','+3 s/day','288°','Regulated']],
+['On bench','Regulated','Quality control','Returned']],
+['parts','Parts Vault',['Part ID','Part','For calibre','Stock','Unit','Status'],[
+['PT-4401','Mainspring','Cal. TR-68','14','$85','In vault'],
+['PT-4402','Balance staff','Cal. TR-74','6','$120','In vault'],
+['PT-4403','Crown & tube','Cal. TR-81','22','$45','In vault'],
+['PT-4404','Sapphire crystal','Cal. TR-59','3','$160','Low stock']],
+['In vault','Low stock','On order','Fitted']],
+['authentication','Authentication',['Case ID','Piece','City','Checks','Verdict','Status'],[
+['AU-5501','1959 Dress watch','Khulna','42 checks','Genuine','Certified'],
+['AU-5502','1974 Diver','Chattogram','42 checks','Genuine, relumed dial','Certified'],
+['AU-5503','1968 Chronograph','Dhaka','42 checks','Under review','In review'],
+['AU-5504','1981 GMT','Sylhet','42 checks','Genuine','Certified']],
+['In review','Certified','Declined']],
+['valuations','Valuations',['Report ID','Piece','City','Estimate','Basis','Status'],[
+['VA-6601','1968 Chronograph','Dhaka','$12,500','Comparable sales','Issued'],
+['VA-6602','1974 Diver','Chattogram','$9,800','Comparable sales','Issued'],
+['VA-6603','1959 Dress watch','Khulna','$4,600','Condition grade','In review'],
+['VA-6604','1981 GMT','Sylhet','$11,200','Comparable sales','Issued']],
+['In review','Issued','Expired']],
+['consignment','Consignment',['Lot ID','Piece','Seller city','Asking','Commission','Status'],[
+['CN-7701','1968 Chronograph','Dhaka','$12,500','12%','In cabinet'],
+['CN-7702','1974 Diver','Chattogram','$9,800','12%','In cabinet'],
+['CN-7703','1959 Dress watch','Khulna','$4,600','10%','Reserved'],
+['CN-7704','1981 GMT','Sylhet','$11,200','12%','In cabinet']],
+['In cabinet','Reserved','Sold','Returned']],
+['warranties','Warranties',['Warranty ID','Piece','Owner city','Cover','Expires','Status'],[
+['WR-8801','1968 Chronograph','Dhaka','24 months','Jan 2028','Active'],
+['WR-8802','1974 Diver','Chattogram','24 months','Mar 2028','Active'],
+['WR-8803','1959 Dress watch','Khulna','12 months','Jun 2027','Active'],
+['WR-8804','1981 GMT','Sylhet','24 months','Nov 2027','Active']],
+['Active','Claim open','Expired']],
+['appointments','Appointments',['Visit ID','Client','City','Purpose','When','Status'],[
+['AP-9901','Farhana Islam','Dhaka','Estimate review','Saturday 11:00','Booked'],
+['AP-9902','Arif Rahman','Chattogram','Collection','Sunday 12:30','Booked'],
+['AP-9903','Imran Hossain','Khulna','Authentication','Monday 10:00','Booked'],
+['AP-9904','Sajid Karim','Sylhet','Return & fitting','Tuesday 16:00','Booked']],
+['Booked','Confirmed','Completed','Cancelled']],
+['transit','Insured Transit',['Parcel ID','Piece','Route','Insured value','Cover','Status'],[
+['IN-1101','1968 Chronograph','Dhaka → Atelier','$12,500','Full value','In transit'],
+['IN-1102','1974 Diver','Chattogram → Atelier','$9,800','Full value','Delivered'],
+['IN-1103','1959 Dress watch','Khulna → Atelier','$4,600','Full value','In transit'],
+['IN-1104','1981 GMT','Atelier → Sylhet','$11,200','Full value','Delivered']],
+['Booked','In transit','Delivered']],
+['invoices','Invoices',['Invoice ID','Client','City','Total','Deposit','Status'],[
+['IV-1201','Farhana Islam','Dhaka','$925','$370','Part paid'],
+['IV-1202','Arif Rahman','Chattogram','$1,480','$592','Part paid'],
+['IV-1203','Imran Hossain','Khulna','$240','$240','Paid'],
+['IV-1204','Sajid Karim','Sylhet','$1,120','$448','Part paid']],
+['Issued','Part paid','Paid','Overdue']],
+['watchmakers','Watchmakers',['Bench ID','Watchmaker','House','Craft','Load','Status'],[
+['WM-1301','Henry Rue','Dhaka','Master, chronographs','9 pieces','On bench'],
+['WM-1302','Ayesha Rahman','Dhaka','Restoration','11 pieces','On bench'],
+['WM-1303','Tanvir Hasan','Chattogram','Divers & GMT','8 pieces','On bench'],
+['WM-1304','Priya Das','Khulna','Authentication','6 pieces','Quality control']],
+['On bench','Quality control','On leave']]
+];
+const regState={};
+function regScreen(r,chapter){
+ const [key,title,cols,rows,statuses]=r;
+ regState[key]={rows:rows.map(x=>[...x]),statuses,filter:''};
+ return `<section class="scr" id="scr-${key}">
+ <p class="eyebrow">Chapter ${chapter} · Register · Demo data</p><h2 class="title">${title}</h2>
+ <p class="sub">Search, filter, add (duplicates refused), advance status, export CSV. Showing <span id="cnt-${key}"></span>.</p>
+ <div class="toolbar">
+ <input type="search" id="q-${key}" placeholder="Search ${title.toLowerCase()}…" oninput="drawReg('${key}')">
+ <select id="f-${key}" onchange="drawReg('${key}')"><option value="">All statuses</option>${statuses.map(s=>`<option>${s}</option>`).join('')}</select>
+ <input id="new-${key}" placeholder="New ID e.g. ${rows[0][0].slice(0,3)}7200" style="width:170px">
+ <button class="btn gold" onclick="addReg('${key}')">+ Add</button>
+ <button class="btn ghost" onclick="csvReg('${key}')">Export CSV</button>
+ </div>
+ <div class="tablewrap"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}<th>Action</th></tr></thead>
+ <tbody id="tb-${key}"></tbody></table></div>
+ <p class="err" id="err-${key}"></p><p class="ok" id="ok-${key}"></p>
+ ${key==='appointments'?bookingHTML():''}
+ </section>`;
+}
+function bookingHTML(){return `<div class="card lab" style="margin-top:22px;max-width:640px"><h3>Book a visit (demo)</h3>
+<label>City</label><select id="bkCity" style="width:100%"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option></select>
+<label>BD mobile (01XXXXXXXXX)</label><input id="bkPhone" placeholder="01XXXXXXXXX">
+<label>Date</label><input id="bkDate" type="date">
+<button class="btn gold" style="margin-top:14px" onclick="bookVisit()">Book demo visit</button>
+<p class="err" id="bkErr"></p><p class="ok" id="bkOk"></p></div>`}
+const booked=new Set();
+function bookVisit(){
+ const city=$('#bkCity').value,ph=$('#bkPhone').value.trim(),dt=$('#bkDate').value;
+ const err=$('#bkErr'),ok=$('#bkOk');err.textContent='';ok.textContent='';
+ if(!/^01[3-9]\d{8}$/.test(ph)){err.textContent='Enter a valid BD mobile: 01 followed by 9 digits.';return}
+ if(!dt){err.textContent='Choose a date.';return}
+ if(new Date(dt)<new Date(new Date().toDateString())){err.textContent='Past dates are refused — choose a future date.';return}
+ const k=ph+dt;if(booked.has(k)){err.textContent='Duplicate refused — this mobile already holds that date.';return}
+ booked.add(k);ok.innerHTML=`Booked (demo) — ${city}, ${dt}. <span class="bn">ধন্যবাদ, আপনার ভিজিট বুক হয়েছে।</span>`;
+}
+function drawReg(key){
+ const st=regState[key],q=($('#q-'+key).value||'').toLowerCase(),f=$('#f-'+key).value;
+ const rows=st.rows.map((r,i)=>[r,i]).filter(([r])=>(!f||r[r.length-1]===f)&&r.join(' ').toLowerCase().includes(q));
+ $('#tb-'+key).innerHTML=rows.length?rows.map(([r,i])=>`<tr>${r.map((c,j)=>j===r.length-1?`<td><span class="tag">${c}</span></td>`:`<td>${c}</td>`).join('')}<td><button class="adv" onclick="advReg('${key}',${i})">Advance</button></td></tr>`).join('')
+ :`<tr><td colspan="9">Honest empty — no records match. Clear the search to see the register again.</td></tr>`;
+ $('#cnt-'+key).textContent=rows.length+' of '+st.rows.length+' records';
+ if(key==='commissions')drawBoard();
+}
+function addReg(key){
+ const st=regState[key],id=$('#new-'+key).value.trim(),err=$('#err-'+key),ok=$('#ok-'+key);
+ err.textContent='';ok.textContent='';
+ if(!id){err.textContent='Enter an ID first.';return}
+ if(st.rows.some(r=>r[0].toLowerCase()===id.toLowerCase())){err.textContent='Duplicate refused — '+id+' already exists in this register.';return}
+ const tpl=[...st.rows[0]];tpl[0]=id;tpl[tpl.length-1]=st.statuses[0];
+ st.rows.push(tpl);$('#new-'+key).value='';drawReg(key);ok.textContent=id+' added (demo).';
+}
+function advReg(key,i){
+ const st=regState[key],r=st.rows[i],cur=st.statuses.indexOf(r[r.length-1]);
+ r[r.length-1]=st.statuses[Math.min(cur+1,st.statuses.length-1)];
+ drawReg(key);
+}
+function csvReg(key){
+ const st=regState[key],csv=st.rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=key+'-demo.csv';a.click();
+ $('#ok-'+key).textContent='CSV exported (demo data).';
+}
+function drawBoard(){
+ const cols=['On bench','Awaiting parts','Quality control','Ready to return'];
+ $('#board').innerHTML=cols.map(c=>`<div class="col"><h4>${c}</h4>${
+  regState.commissions.rows.map((r,i)=>[r,i]).filter(([r])=>r[6]===c)
+  .map(([r,i])=>`<div class="job"><b>${r[0]}</b><br>${r[3]}<br><span style="color:var(--muted)">${r[1]} · ${r[2]} · ${r[5]}</span><br><button class="adv" style="margin-top:8px" onclick="advReg('commissions',${i})">Advance</button></div>`).join('')
+  ||'<p style="color:var(--muted);font-size:13.5px">Honest empty — no pieces here.</p>'}</div>`).join('');
+}
+/* build register screens in chapter order */
+const order=['commissions',null,'clients','movements','parts','authentication','valuations','consignment','warranties','appointments','transit','invoices','watchmakers'];
+let regHTML='';
+order.forEach((k,idx)=>{if(k){const r=REGS.find(x=>x[0]===k);regHTML+=regScreen(r,roman[idx+1])}});
+$('#regScreens').innerHTML=regHTML;
+/* move bench board into chapter III position */
+const regWrap=$('#regScreens'),bench=$('#scr-bench');
+regWrap.insertBefore(bench,regWrap.children[1]);
+const screens=['Overview','Commissions','Bench Board','Clients','Movements','Parts Vault','Authentication','Valuations','Consignment','Warranties','Appointments','Insured Transit','Invoices','Watchmakers','Atelier Labs','Correspondence','Client Phone App','Collection Shop','Reviews','Pricing & Licence','Demo Checkout','FAQ','Settings','Directory'];
+function go(i){
+ $$('section.scr').forEach((s,j)=>s.classList.toggle('on',j===i));
+ $$('#railBtns button').forEach((b,j)=>b.classList.toggle('on',j===i));
+ $$('.topnav button').forEach(b=>b.classList.toggle('on',+b.dataset.go===i));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$('#railBtns').innerHTML=screens.map((s,i)=>`<button onclick="go(${i})" class="${i===0?'on':''}"><span class="rn">${roman[i]}</span>${s}</button>`).join('');
+$('#dirList').innerHTML=screens.map((s,i)=>`<div class="rowline"><span><span class="serif" style="color:var(--gold2)">${roman[i]}</span> · ${s}</span><button class="pill" onclick="go(${i})">Open</button></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+REGS.forEach(r=>drawReg(r[0]));
+/* labs */
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function quoteLab(){
+ const b=+$('#qBase').value,p=+$('#qParts').value,pol=+$('#qPolish').value,d=+$('#qDep').value;
+ const err=$('#qErr');err.textContent='';
+ if([b,p,pol].some(v=>!(v>=0&&v<=10000))){err.textContent='Amounts must be $0–$10,000.';return}
+ if(!(d>=0&&d<=100)){err.textContent='Deposit must be 0–100%.';return}
+ const total=b+p+pol;
+ $('#qOut').innerHTML=`Overhaul $${b} + Parts $${p} + Polishing $${pol}<br>Total <b>${fmt(total)}</b> · Deposit <b>${fmt(total*d/100)}</b> · Balance <b>${fmt(total-total*d/100)}</b>`;
+}
+function accuracyLab(){
+ const r=+$('#aRate').value,amp=+$('#aAmp').value,beat=+$('#aBeat').value;
+ const err=$('#aErr');err.textContent='';
+ if(!(r>=-30&&r<=30)){err.textContent='Rate must be −30 to +30 s/day.';return}
+ if(!(amp>=180&&amp<=330)){err.textContent='Amplitude must be 180–330°.';return}
+ if(!(beat>=0&&beat<=2)){err.textContent='Beat error must be 0–2.0 ms.';return}
+ const verdict=(r>=-4&&r<=6&&amp>=260&&beat<=0.5)?'Within house tolerance':'Regulation advised';
+ $('#aOut').innerHTML=`Rate <b>${r>=0?'+':''}${r} s/day</b> · Amplitude <b>${amp}°</b> · Beat error <b>${beat.toFixed(1)} ms</b><br>Weekly drift <b>${r>=0?'+':''}${r*7} s</b> · ${verdict} (demo tolerance +6/−4 s/day)`;
+}
+function turnLab(){
+ const h=+$('#tHours').value,per=+$('#tPer').value,wait=+$('#tWait').value;
+ const err=$('#tErr');err.textContent='';
+ if(!(h>0&&h<=400)){err.textContent='Bench-hours must be 1–400.';return}
+ if(!(per>=1&&per<=12)){err.textContent='Bench hours per day must be 1–12.';return}
+ if(!(wait>=0&&wait<=90)){err.textContent='Parts wait must be 0–90 days.';return}
+ const days=h/per;
+ $('#tOut').innerHTML=`${h} bench-hours ÷ ${per} h/day = <b>${days.toFixed(1)} working days</b><br>+ ${wait} days parts wait → Ready in <b>${(days+wait).toFixed(1)} days</b>`;
+}
+function consignLab(){
+ const p=+$('#cPrice').value,pct=+$('#cPct').value,err=$('#cErr');err.textContent='';
+ if(!(p>0&&p<=1000000)){err.textContent='Sale price must be $1–$1,000,000.';return}
+ if(!(pct>=0&&pct<=40)){err.textContent='Commission must be 0–40%.';return}
+ $('#cOut').innerHTML=`House keeps <b>${fmt(p*pct/100)}</b> · Seller nets <b>${fmt(p-p*pct/100)}</b>`;
+}
+quoteLab();accuracyLab();turnLab();consignLab();
+/* shop */
+const PRODUCTS=[
+['1968 Chronograph','Timepieces',12500,'XII'],['1974 Diver','Timepieces',9800,'◷'],
+['1959 Dress Watch','Timepieces',4600,'VI'],['1981 GMT','Timepieces',11200,'III'],
+['Travel Roll, Tan Leather','Accessories',149,'✦'],['Atelier Loupe ×5','Accessories',89,'◎']];
+const wishes=new Set();
+function drawShop(){
+ const q=$('#shopQ').value.toLowerCase(),cat=$('#shopCat').value,sort=$('#shopSort').value;
+ let list=PRODUCTS.filter(p=>(!cat||p[1]===cat)&&p[0].toLowerCase().includes(q));
+ if(sort==='lo')list=[...list].sort((a,b)=>a[2]-b[2]);
+ if(sort==='hi')list=[...list].sort((a,b)=>b[2]-a[2]);
+ $('#shopGrid').innerHTML=list.length?list.map(p=>`<div class="prod"><div class="dial">${p[3]}</div>
+ <h3 class="serif" style="font-size:24px">${p[0]}</h3><p style="color:var(--muted)">${p[1]} · Certified · Demo piece</p>
+ <div class="rowline"><b data-usd="${p[2]}">$${p[2].toLocaleString()}</b>
+ <button class="wish ${wishes.has(p[0])?'on':''}" onclick="toggleWish('${p[0]}')">${wishes.has(p[0])?'♥ Wished':'♡ Wishlist'}</button></div></div>`).join('')
+ :'<p>Honest empty — nothing in the cabinet matches. Clear the search.</p>';
+ applyCur();
+}
+function toggleWish(n){wishes.has(n)?wishes.delete(n):wishes.add(n);drawShop()}
+drawShop();
+/* reviews */
+$('#reviewGrid').innerHTML=[
+['Demo review','“Layout placeholder — a real buyer review will stand here.”','Demo buyer, Dhaka'],
+['Demo review','“Placeholder text only. No fake reviews are published for this kit.”','Demo buyer, Chattogram'],
+['Demo review','“Waiting for the first verified purchase review.”','Demo buyer, Sylhet']
+].map(r=>`<div class="card"><span class="tag warn">${r[0]}</span><p class="serif" style="font-size:20px;margin:12px 0">${r[1]}</p><p style="color:var(--muted)">${r[2]}</p></div>`).join('');
+/* checkout */
+let coupon=false;
+function applyCoupon(){
+ const code=$('#ckCode').value.trim().toUpperCase();
+ if(code==='TEMPLE10'){coupon=true;$('#ckCoupon').textContent='−$6.96';$('#ckTotal').textContent='$62.64';$('#ckErr').textContent=''}
+ else{$('#ckErr').textContent='That coupon is not recognised in this demo.'}
+}
+function demoPay(){$('#payOk').textContent='Demo order placed — no real payment taken. Total '+(coupon?'$62.64':'$69.60')+'.'}
+function copyLetter(btn){
+ const txt=btn.parentElement.innerText;
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+ btn.nextElementSibling.textContent='Copied (demo).';
+}
+/* theme + currency, persisted */
+function applyCur(){
+ $$('[data-usd]').forEach(el=>{const v=+el.dataset.usd;
+  el.textContent=cur==='BDT'?'৳'+Math.round(v*122).toLocaleString('en-IN'):'$'+v.toLocaleString('en-US')});
+ $('#curBtn').textContent=cur==='BDT'?'BDT ৳':'USD $';
+}
+function toggleCur(){cur=cur==='USD'?'BDT':'USD';localStorage.setItem('tr-cur',cur);applyCur()}
+function applyTheme(t){document.documentElement.dataset.theme=t;$('#themeBtn').textContent=t==='dark'?'Light':'Dark';localStorage.setItem('tr-theme',t)}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}
+applyTheme(localStorage.getItem('tr-theme')||'light');applyCur();
+function toggleMascot(){
+ const m=$('#mascot'),hidden=m.style.display==='none';
+ m.style.display=hidden?'':'none';
+ $('#mascotBtn').textContent=hidden?'Hide mascot':'Show mascot';
+ $('#setOk').textContent=hidden?'Mascot shown.':'Mascot hidden — or delete its marked code block to remove it entirely.';
+}
+/* Ctrl+K */
+function openCmd(){$('#cmdk').classList.add('on');drawCmd();setTimeout(()=>$('#cmdQ').focus(),30)}
+function closeCmd(){$('#cmdk').classList.remove('on')}
+function drawCmd(){
+ const q=($('#cmdQ').value||'').toLowerCase();
+ $('#cmdList').innerHTML=screens.map((s,i)=>[s,i]).filter(([s])=>s.toLowerCase().includes(q))
+ .map(([s,i])=>`<button onclick="closeCmd();go(${i})"><span class="serif" style="color:var(--gold2)">${roman[i]}</span>${s}</button>`).join('')
+ ||'<p style="padding:12px 6px;color:var(--muted)">Honest empty — no screen matches.</p>';
+}
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd()}
+ if(e.key==='Escape')closeCmd();
+});
+$('#cmdk').addEventListener('click',e=>{if(e.target.id==='cmdk')closeCmd()});
+/* 3D tilt + mascot gaze */
+const stage=$('#stage'),watch=$('#watch');
+if(stage&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+ stage.addEventListener('pointermove',e=>{
+  const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  watch.style.transform=`rotateY(${x*22}deg) rotateX(${-y*16}deg)`;
+ });
+ stage.addEventListener('pointerleave',()=>watch.style.transform='');
+ addEventListener('scroll',()=>{const m=$('#mascot');if(m)m.style.transform=`translateY(${Math.min(scrollY/40,14)}px)`},{passive:true});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JACHAI — Property Inspection, Snagging &amp; Handover OS · UI/UX FORGE</title>
+<meta name="description" content="JACHAI property inspection dashboard kit: bookings, checklists, defect registers with photo evidence, repair estimates, snagging, re-inspection, handover sign-off and warranty tracking. Original fictional platform, demo data.">
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/jachai-property-inspection-snagging-handover-os.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Hind+Siliguri:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ee;--paper:#fffdf6;--ink:#2b2118;--mut:#7a6a58;--brick:#c14a2e;--sage:#5f7161;--amber:#e9a13b;--line:#e6dbc6;--card:#fffdf6;--deep:#241a12}
+body.dark{--bg:#171310;--paper:#211a15;--ink:#f3ead9;--mut:#b8a88f;--brick:#e0704f;--sage:#93a894;--amber:#f0b45c;--line:#3a2f24;--card:#231c16;--deep:#100c09}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque','Hind Siliguri',sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(193,74,46,.05) 27px 28px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(95,113,97,.05) 27px 28px)}
+h1,h2,h3{margin:.15em 0;line-height:1.02;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.4vw,66px);font-weight:800}h2{font-size:34px;font-weight:800}h1 em,h2 em{font-style:normal;color:var(--brick);text-decoration:underline wavy var(--amber) 3px;text-underline-offset:8px}
+.eyebrow{font-family:'JetBrains Mono',monospace;letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:var(--sage);font-weight:700}
+.lead{color:var(--mut);line-height:1.65;max-width:640px}.mut{color:var(--mut);line-height:1.6}
+.ticker{background:var(--deep);color:#f3ead9;font-family:'JetBrains Mono',monospace;font-size:12px;padding:9px 18px;display:flex;gap:26px;overflow:hidden;white-space:nowrap}
+.ticker b{color:var(--amber)}
+.shell{display:grid;grid-template-columns:232px 1fr;max-width:1440px;margin:0 auto;min-height:100vh}
+aside{border-right:2px dashed var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-size:34px;font-weight:800;letter-spacing:.01em}.logo span{color:var(--brick)}
+.sub{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+.nav{display:grid;gap:5px}.nav button{text-align:left;background:none;border:1px solid transparent;color:var(--ink);font-family:inherit;font-size:14px;padding:8px 11px;border-radius:10px;cursor:pointer}
+.nav button:hover{border-color:var(--line);background:var(--card)}.nav button.on{background:var(--brick);color:#fff;font-weight:700}
+.railtools{display:grid;gap:7px;margin-top:18px}
+.main{padding:26px 30px 90px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 20px;font-family:inherit;font-weight:700;cursor:pointer}
+.btn.brick{background:var(--brick);color:#fff}.btn.small{padding:8px 14px;font-size:13px}
+.iconbtn{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-family:inherit;cursor:pointer;font-size:13px}
+.screen{display:none}.screen.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:18px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--brick);border-radius:14px;padding:16px}
+.kpi:nth-child(2){border-top-color:var(--sage)}.kpi:nth-child(3){border-top-color:var(--amber)}.kpi:nth-child(4){border-top-color:var(--ink)}
+.kpi b{font-size:29px;display:block}.kpi span{color:var(--mut);font-size:13px;line-height:1.4;display:block}
+.stage{position:relative;perspective:1100px;min-height:430px}
+.housewrap{position:absolute;inset:24px 8px;transform-style:preserve-3d;transition:transform .35s ease}
+.floor{position:absolute;left:6%;right:6%;bottom:8%;height:64%;background:linear-gradient(145deg,#f3e3c2,#e8cf9f);border:3px solid var(--ink);border-radius:8px;transform:rotateX(52deg) rotateZ(-24deg);box-shadow:34px 44px 0 rgba(43,33,24,.16)}
+body.dark .floor{background:linear-gradient(145deg,#4a3826,#332619)}
+.room{position:absolute;border:2.5px solid var(--ink);background:rgba(255,253,246,.55)}
+.r1{left:4%;top:6%;width:44%;height:42%}.r2{right:4%;top:6%;width:40%;height:30%}.r3{right:4%;bottom:6%;width:40%;height:44%}.r4{left:4%;bottom:6%;width:44%;height:38%}
+.room i{position:absolute;left:8px;top:6px;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--ink)}
+.pin{position:absolute;width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--brick);border:2.5px solid #fff;box-shadow:0 10px 20px rgba(0,0,0,.3);animation:bob 3s ease-in-out infinite}
+.pin.sage{background:var(--sage)}.pin.amber{background:var(--amber)}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-11px}}
+.chip{position:absolute;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:700;font-size:13.5px;box-shadow:0 14px 30px rgba(43,33,24,.18);animation:bob 4s ease-in-out infinite;z-index:3}
+.c1{top:2%;left:0}.c2{top:34%;right:0;animation-delay:.7s}.c3{bottom:2%;left:12%;animation-delay:1.3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.rowline{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin:2px 0 8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--amber),var(--brick));border-radius:99px;transition:width .8s ease}
+.pill{display:inline-block;background:color-mix(in srgb,var(--sage) 18%,transparent);color:var(--sage);border:1px solid var(--sage);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+input,select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;font-family:inherit;font-size:14px}
+.tablewrap{overflow:auto;border:1.5px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:12px 14px;border-bottom:1px dashed var(--line);font-size:14px}
+th{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:34px;text-align:center;color:var(--mut)}
+.err{color:var(--brick);font-weight:700;min-height:22px;margin:6px 0}
+.labout{font-family:'JetBrains Mono',monospace;white-space:pre-wrap;background:var(--deep);color:#f3ead9;border-radius:14px;padding:16px;line-height:1.7;font-size:13.5px;margin-top:10px}
+.phone{width:min(350px,92vw);margin:20px auto;background:var(--deep);border-radius:44px;padding:13px;box-shadow:0 34px 70px rgba(43,33,24,.35)}
+.phonein{background:var(--paper);border-radius:34px;padding:24px 20px;min-height:560px}
+.phnav{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;border-top:1.5px dashed var(--line);padding-top:14px;margin-top:22px;font-size:13px}
+.palette{display:none;position:fixed;inset:0;background:rgba(20,14,8,.55);z-index:80;padding:9vh 16px}
+.palette.on{display:block}.palbox{max-width:560px;margin:0 auto;background:var(--paper);border-radius:20px;padding:18px;max-height:72vh;overflow:auto}
+.palbox button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px dashed var(--line);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 6px;cursor:pointer}
+.bottomnav{display:none}
+/* ===== Blouver S signature mascot — removable: hide in Settings or delete this marked block ===== */
+.mascot{position:fixed;right:18px;bottom:18px;width:52px;height:52px;z-index:60;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(43,33,24,.4));transition:transform .4s}
+.mascot i{display:block;width:100%;height:100%;background:linear-gradient(135deg,#ffffffcc,#e9a13b88 45%,#c14a2e99);clip-path:polygon(50% 0,88% 32%,72% 100%,28% 100%,12% 32%)}
+/* ===== /mascot ===== */
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:2px dashed var(--line)}
+.nav{display:flex;overflow-x:auto;padding-bottom:6px}.nav button{flex:0 0 auto}.railtools{display:flex;flex-wrap:wrap}
+.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.main{padding:18px 16px 110px}
+.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--deep);color:#f3ead9;padding:10px 4px calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:11px}
+.bottomnav button{background:none;border:0;color:inherit;font-family:inherit;font-size:11px;cursor:pointer}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="ticker"><span>JACHAI <b>LIVE DEMO</b></span><span>1,284 inspections this month</span><span>18,642 defects logged</span><span>94.2% reports in 24h</span><span>312 handovers signed</span><span>Dhaka · Chattogram · Sylhet</span></div>
+<div class="shell">
+<aside><div class="logo">JACHAI<span>.</span></div><div class="sub">Inspect · Snag · Handover</div>
+<nav class="nav" id="nav"></nav>
+<div class="railtools"><button class="iconbtn" onclick="openPal()">Ctrl+K · 24 screens</button>
+<button class="iconbtn" id="curBtn" onclick="toggleCur()">USD $</button>
+<button class="iconbtn" id="themeBtn" onclick="toggleTheme()">Dark</button>
+<button class="btn small brick" onclick="go('checkout')">Buy this kit · <span data-usd="87">$87</span></button></div></aside>
+<div class="main">
+<div class="topbar"><span class="eyebrow" id="crumb">Overview</span><span class="mut">Fictional platform · demo data</span></div>
+
+<section class="screen on" id="scr-overview">
+<div class="hero"><div><span class="eyebrow">Property inspection · snagging · handover</span>
+<h1>Every defect, <em>found before</em> the keys change hands.</h1>
+<p class="lead">An inspection operating system for surveyors, developers and buyers: bookings, room-by-room checklists, photo-evidenced defect registers, repair estimates with the maths shown, snagging, re-inspection and signed handover.</p>
+<p class="lead" lang="bn">চাবি বুঝে পাওয়ার আগেই প্রতিটি ত্রুটি ধরা পড়ুক — ছবিসহ প্রমাণ।</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn brick" onclick="go('defects')">Open defect register</button><button class="btn" onclick="go('lab')">Estimate lab</button></div>
+<div class="kpis">
+<div class="kpi"><b>1,284</b><span>inspections this month</span></div>
+<div class="kpi"><b>18,642</b><span>defects logged with photos</span></div>
+<div class="kpi"><b>94.2%</b><span>reports delivered in 24 hours</span></div>
+<div class="kpi"><b>312</b><span>handovers signed this month</span></div>
+</div></div>
+<div class="stage" id="stage"><div class="housewrap" id="housewrap"><div class="floor">
+<div class="room r1"><i>LIVING</i></div><div class="room r2"><i>KITCHEN</i></div><div class="room r3"><i>BATH</i></div><div class="room r4"><i>BED 1</i></div>
+<span class="pin" style="top:16%;left:22%"></span><span class="pin amber" style="top:24%;right:18%"></span>
+<span class="pin sage" style="bottom:20%;right:24%"></span><span class="pin" style="bottom:16%;left:30%"></span>
+</div></div>
+<span class="chip c1">18,642 defects logged</span><span class="chip c2">94.2% reports in 24h</span><span class="chip c3">312 handovers signed</span></div></div>
+<div class="grid">
+<div class="card"><h3>Defects this month, by trade</h3><div id="mix"></div><p class="mut">4,812 + 3,906 + 4,274 + 2,318 + 3,332 = 18,642 defects. Counts reconcile with the defect register.</p></div>
+<div class="card"><h3>This week on site</h3>
+<div class="rowline"><span>Inspections completed</span><b>318</b></div>
+<div class="rowline"><span>Urgent defects escalated</span><b>214</b></div>
+<div class="rowline"><span>Snags closed by developers</span><b>2,406</b></div>
+<div class="rowline"><span>Re-inspections passed</span><b>176 of 214</b></div>
+<div class="rowline"><span>Handovers awaiting signature</span><b>38</b></div>
+<p class="mut">Demo activity for a fictional platform — no real clients, no fake reviews.</p></div>
+<div class="card"><h3>Demo reviews</h3><p class="mut"><span class="pill">DEMO REVIEW</span> “The buyer saw every crack before the deed, with a price beside it.” — fictional surveyor, demo data.</p>
+<p class="mut"><span class="pill">DEMO REVIEW</span> “Snag closure jumped once developers could see the same list.” — fictional developer, demo data.</p>
+<p class="mut">No fake reviews: every quote here is labelled demo.</p></div>
+</div></section>
+
+<div id="registers"></div>
+
+<section class="screen" id="scr-lab"><span class="eyebrow">Open maths · demo models, not a survey</span><h2>The <em>estimate</em> lab</h2>
+<div class="grid">
+<div class="card"><h3>1 · Repair estimate</h3>
+<label class="mut">Plumbing defects × $85</label><br><input id="estPlumb" type="number" value="6">
+<label class="mut">Electrical defects × $120</label><br><input id="estElec" type="number" value="4">
+<label class="mut">Finish defects × $45</label><br><input id="estFin" type="number" value="9">
+<p><button class="btn small brick" onclick="estLab()">Estimate it</button></p><div class="err" id="estErr"></div><div class="labout" id="estOut"></div></div>
+<div class="card"><h3>2 · Inspection fee</h3>
+<label class="mut">Floor area (sq ft)</label><br><input id="feeArea" type="number" value="1450">
+<label class="mut">Thermal imaging add-on ($)</label><br><input id="feeTherm" type="number" value="79">
+<p><button class="btn small brick" onclick="feeLab()">Price it</button></p><div class="err" id="feeErr"></div><div class="labout" id="feeOut"></div></div>
+<div class="card"><h3>3 · Handover readiness</h3>
+<label class="mut">Total snags raised</label><br><input id="handTotal" type="number" value="214">
+<label class="mut">Snags closed &amp; verified</label><br><input id="handClosed" type="number" value="176">
+<p><button class="btn small brick" onclick="handLab()">Check readiness</button></p><div class="err" id="handErr"></div><div class="labout" id="handOut"></div></div>
+</div><p class="mut">Demo models with every step shown. Real defects, rates and sign-off follow your licensed surveyor and contract — this kit is a design, not an inspection.</p></section>
+
+<section class="screen" id="scr-phone"><span class="eyebrow">Inspector companion</span><h2>The site, in <em>your pocket</em></h2>
+<div class="phone"><div class="phonein"><span class="eyebrow">Jachai · Inspector app</span>
+<h3>Assalamu alaikum,<br>Rifat Chowdhury</h3><p class="mut">Senior inspector · Dhaka north</p>
+<div class="card" style="margin:8px 0"><span class="mut">Now inspecting</span><h3>Uttara Sector 11 · Flat 8B</h3><p class="mut">42 defects logged · 6 urgent</p></div>
+<div class="rowline"><span>Report due</span><b>Today 6:00 PM</b></div>
+<div class="rowline"><span>Photos captured</span><b>128</b></div>
+<div class="rowline"><span>Next booking</span><b>Mirpur DOHS · 4:30 PM</b></div>
+<p class="mut" lang="bn">ছবি তুলুন, ত্রুটি লিখুন — রিপোর্ট নিজেই তৈরি।</p>
+<div class="phnav"><span><b>Today</b></span><span>Defects</span><span>Reports</span><span>More</span></div>
+</div></div></section>
+
+<section class="screen" id="scr-checkout"><span class="eyebrow">UI/UX FORGE · demo checkout, no real payment</span><h2>Own this <em>kit</em></h2>
+<div class="grid"><div class="card"><h3>JACHAI — Property Inspection, Snagging &amp; Handover OS</h3>
+<p class="mut">24 screens · HTML · dark + light · PC + phone. Agency licence includes full source code. Figma in preparation — stated honestly until the file exists.</p>
+<div class="rowline"><span>List price</span><b>$87.00</b></div>
+<div class="rowline"><span>Launch Offer −20%</span><b>$69.60</b></div>
+<div class="rowline"><span>Coupon JACHAI10 (−10%)</span><b id="ckTotal">$62.64</b></div>
+<div class="tools"><input id="coupon" placeholder="Coupon code" value="JACHAI10"><button class="btn small" onclick="coupon()">Apply</button></div>
+<div class="err" id="ckErr"></div>
+<p class="mut">Pay by bKash, Nagad or Binance Pay at the real shop checkout. This preview is a demo checkout, no real payment is taken here.</p>
+<button class="btn brick" onclick="document.getElementById('ckErr').textContent='Demo only — complete purchase in the UI/UX FORGE shop.'">Demo checkout</button></div></div></section>
+
+<section class="screen" id="scr-settings"><span class="eyebrow">Desk settings</span><h2>Settings</h2>
+<div class="grid"><div class="card"><h3>Appearance</h3><p class="mut">Theme and currency persist on this device.</p>
+<div class="tools"><button class="iconbtn" onclick="toggleTheme()">Toggle dark / light</button><button class="iconbtn" onclick="toggleCur()">Toggle USD / BDT</button></div>
+<p class="mut">BDT shown at a demo rate of 122 per USD.</p></div>
+<div class="card"><h3>Signature mascot</h3><p class="mut">The crystal mascot is a removable Blouver S signature — hide it here or delete its marked code block; nothing breaks.</p>
+<select id="mascotSel" onchange="setMascot(this.value)"><option value="show">Show mascot</option><option value="hide">Hide mascot</option></select></div></div></section>
+</div></div>
+
+<nav class="bottomnav">
+<button onclick="go('overview')">Home</button><button onclick="go('defects')">Defects</button><button onclick="go('lab')">Lab</button><button onclick="go('phone')">Phone</button><button onclick="go('settings')">More</button></nav>
+<div class="palette" id="palette"><div class="palbox"><input id="palQ" placeholder="Jump to a screen…" style="width:100%" oninput="palFilter()"><div id="palList"></div></div></div>
+<!-- ===== Blouver S signature mascot (removable) ===== -->
+<div class="mascot" id="mascot" aria-hidden="true"><i></i></div>
+<!-- ===== /mascot ===== -->
+<script>
+const SCREENS=[['overview','Overview'],['bookings','Bookings'],['properties','Properties'],['inspectors','Inspectors'],['checklists','Checklists'],['defects','Defect Register'],['evidence','Photo Evidence'],['reports','Reports'],['snagging','Snagging'],['handover','Handover Sign-off'],['clients','Clients'],['developers','Developers'],['quotes','Quotes'],['invoices','Invoices'],['warranties','Warranties'],['reinspections','Re-inspections'],['thermal','Thermal & Drone'],['compliance','Compliance'],['teams','Teams & Roster'],['integrations','Integrations'],['lab','Estimate Lab'],['phone','Inspector Phone App'],['checkout','Checkout'],['settings','Settings']];
+const REG={
+bookings:['Bookings','1,284 inspections this month — buyer, seller, new-build and rental-entry surveys.',[['BKG-1284','Uttara Sector 11 Flat 8B','Buyer inspection','Today 11:00','Rifat Chowdhury','On site'],['BKG-1283','Mirpur DOHS House 14','Snagging survey','Today 16:30','S. Akter','Scheduled'],['BKG-1282','Chattogram Khulshi Flat 5A','Seller inspection','Tomorrow 10:00','M. Hasan','Scheduled'],['BKG-1281','Sylhet Upashahar Flat 3C','Rental entry','Yesterday','T. Rahman','Reported']]],
+properties:['Properties','Every unit inspected, with its defect history following the address.',[['PROP-8841','Uttara Sector 11 Flat 8B','1,450 sq ft · 3 bed','Dhaka','42 defects','Inspecting'],['PROP-8840','Bashundhara R/A Block C','2,180 sq ft · 4 bed','Dhaka','18 defects','Reported'],['PROP-8839','Khulshi Flat 5A','1,120 sq ft · 2 bed','Chattogram','27 defects','Scheduled'],['PROP-8838','Upashahar Flat 3C','980 sq ft · 2 bed','Sylhet','9 defects','Handed over']]],
+inspectors:['Inspectors','Licensed surveyors, trades covered and report turnaround per person.',[['INS-31','Rifat Chowdhury','Senior · structure','318 reports','96% in 24h','On site'],['INS-30','Sharmin Akter','Electrical & thermal','264 reports','95% in 24h','Scheduled'],['INS-29','Mahmud Hasan','Plumbing & damp','241 reports','93% in 24h','On site'],['INS-28','Tanvir Rahman','Finishes & snagging','229 reports','94% in 24h','Reporting']]],
+checklists:['Checklists','Room-by-room templates, versioned — nothing checked from memory.',[['CHK-12','Apartment buyer survey','214 checkpoints','v9','42 defects avg','Active'],['CHK-11','New-build snagging','386 checkpoints','v7','96 snags avg','Active'],['CHK-10','Rental entry condition','128 checkpoints','v5','14 defects avg','Active'],['CHK-09','Commercial unit survey','472 checkpoints','v4','In review','Testing']]],
+defects:['Defect register','18,642 defects this month, each pinned to a room with photo evidence.',[['DEF-18642','Bathroom waste leak','Plumbing · Bath','Urgent','Est. $85','Open'],['DEF-18641','DB board no earth','Electrical · Living','Urgent','Est. $120','Open'],['DEF-18640','Hairline wall crack','Structure · Bed 1','Monitor','Est. $45','Open'],['DEF-18639','Kitchen damp patch','Damp · Kitchen','Repair soon','Est. $210','Quoted']]],
+evidence:['Photo evidence','128 photos on the current inspection — timestamped, room-tagged, unedited.',[['EVD-9912','Bath waste trap leak','Uttara 8B · Bath','Today 11:42','4 photos','Sealed'],['EVD-9911','DB board interior','Uttara 8B · Living','Today 11:31','3 photos','Sealed'],['EVD-9910','Thermal damp scan','Uttara 8B · Kitchen','Today 11:18','2 scans','Sealed'],['EVD-9909','Balcony rail corrosion','Bashundhara C','Yesterday','5 photos','Sealed']]],
+reports:['Reports','94.2% delivered within 24 hours — plain language, priced defects, photo proof.',[['REP-1279','Uttara Sector 11 Flat 8B','42 defects · 6 urgent','Due today 18:00','Rifat Chowdhury','Drafting'],['REP-1278','Bashundhara R/A Block C','18 defects · 1 urgent','Delivered 19h','S. Akter','Delivered'],['REP-1277','Dhanmondi Flat 12D','31 defects · 3 urgent','Delivered 22h','M. Hasan','Delivered'],['REP-1276','Khulshi Flat 5A','Survey tomorrow','—','M. Hasan','Scheduled']]],
+snagging:['Snagging','214 snags on the current development — developer sees the same list as the buyer.',[['SNG-214','Paint runs, living wall','Finishes','Developer: fictional','Day 6 open','Open'],['SNG-213','Wardrobe door misaligned','Joinery','Developer: fictional','Day 6 open','In repair'],['SNG-212','Shower sealant missing','Plumbing','Developer: fictional','Closed day 4','Verified'],['SNG-211','Socket faceplate cracked','Electrical','Developer: fictional','Closed day 2','Verified']]],
+handover:['Handover sign-off','312 handovers signed this month — keys move only when snags clear the bar.',[['HND-312','Upashahar Flat 3C','Snags 100% closed','Signed yesterday','Keys released','Signed'],['HND-311','Bashundhara R/A Block C','Snags 98% closed','Signing tomorrow','2 cosmetic left','Ready'],['HND-310','Uttara Sector 11 Flat 8B','Snags 82.2% closed','Not ready','28 to close','Blocked'],['HND-309','Dhanmondi Flat 12D','Snags 100% closed','Signed Monday','Keys released','Signed']]],
+clients:['Clients','Buyers, sellers and landlords — who gets which report, and when.',[['CLI-640','First-time buyer, Uttara','Buyer inspection','Report due today','Paid $382','Active'],['CLI-639','Seller, Bashundhara','Pre-sale survey','Report delivered','Paid $449','Complete'],['CLI-638','Landlord, Sylhet','Rental entry','Handover signed','Paid $249','Complete'],['CLI-637','Buyer, Chattogram','Buyer inspection','Survey tomorrow','Deposit paid','Active']]],
+developers:['Developers','Handover quality per builder — snag counts and closure speed, honestly ranked.',[['DEV-18','Fictional Homes Ltd','4 projects','96 snags avg','11 days to close','Active'],['DEV-17','Fictional Estates','2 projects','74 snags avg','8 days to close','Active'],['DEV-16','Fictional Builders','3 projects','121 snags avg','17 days to close','Watch'],['DEV-15','Fictional Living','1 project','58 snags avg','6 days to close','Active']]],
+quotes:['Quotes','Repair quotes tied to defect IDs — no defect, no line item.',[['QUO-442','Uttara 8B urgent repairs','6 defects','Estimate $1,534.50','2 contractors','Quoted'],['QUO-441','Bashundhara damp works','3 defects','Estimate $640','1 contractor','Accepted'],['QUO-440','Dhanmondi electrical','4 defects','Estimate $480','2 contractors','Quoted'],['QUO-439','Upashahar finishes','9 defects','Estimate $405','Done','Complete']]],
+invoices:['Invoices','Inspection fees and add-ons, reconciled to bookings.',[['INV-1284','Uttara 8B inspection','1,450 sq ft + thermal','$382.00','Due on report','Issued'],['INV-1283','Bashundhara pre-sale','$449.00','Paid','bKash demo','Paid'],['INV-1282','Khulshi buyer survey','$303.00','Deposit $100','Balance on site','Issued'],['INV-1281','Upashahar rental entry','$249.00','Paid','Card demo','Paid']]],
+warranties:['Warranties','Defect-liability periods tracked after handover, claims attached to evidence.',[['WAR-118','Upashahar Flat 3C','12 months from handover','Month 2','0 claims','Active'],['WAR-117','Dhanmondi Flat 12D','12 months from handover','Month 5','1 claim closed','Active'],['WAR-116','Bashundhara Block C','24 months structure','Starts tomorrow','—','Pending'],['WAR-115','Mirpur DOHS House 14','12 months from handover','Month 11','2 claims closed','Active']]],
+reinspections:['Re-inspections','176 of 214 snags verified closed this week — closed means seen, not promised.',[['REI-214','Uttara 8B snag batch','176 verified','38 still open','82.2% closed','In progress'],['REI-213','Bashundhara Block C','98% verified','2 cosmetic','Signing tomorrow','Ready'],['REI-212','Dhanmondi Flat 12D','100% verified','0 open','Handover signed','Complete'],['REI-211','Upashahar Flat 3C','100% verified','0 open','Handover signed','Complete']]],
+thermal:['Thermal & drone','Moisture, heat loss and roof condition — scans attached to the defect they prove.',[['THM-88','Kitchen damp scan','Uttara 8B','Moisture 18%','Defect DEF-18639','Sealed'],['THM-87','Roof drone survey','Mirpur DOHS','3 slipped tiles','Report attached','Delivered'],['THM-86','DB board heat scan','Bashundhara C','Hot spot 61°C','Urgent defect','Escalated'],['THM-85','Facade drone survey','Khulshi','Scheduled tomorrow','—','Scheduled']]],
+compliance:['Compliance','Licences, insurance and standards — an auditor can replay any report.',[['CMP-31','Surveyor licences','14 inspectors','All current','Renewal in 8 mo','Current'],['CMP-30','Professional indemnity','Policy demo','Cover $500k','Renewal in 5 mo','Current'],['CMP-29','Checklist standard','CHK v9','Reviewed quarterly','Next review Jan','Current'],['CMP-28','Photo evidence policy','Unedited originals','Sealed on capture','Audit passed','Current']]],
+teams:['Teams & roster','14 inspectors across Dhaka, Chattogram and Sylhet — load balanced by trade.',[['TEAM-DHK','Dhaka north','6 inspectors','318 inspections','94% in 24h','On shift'],['TEAM-DHS','Dhaka south','4 inspectors','241 inspections','93% in 24h','On shift'],['TEAM-CTG','Chattogram','2 inspectors','128 inspections','95% in 24h','On shift'],['TEAM-SYL','Sylhet','2 inspectors','96 inspections','96% in 24h','On shift']]],
+integrations:['Integrations','Booking, payments, maps and report delivery — health at a glance.',[['INT-01','Online booking','Calendar sync','Latency 0.6s','1,284 bookings','Healthy'],['INT-02','Payment gateway','bKash · Nagad · card','Demo mode','Fees reconciled','Healthy'],['INT-03','Maps & routing','Inspector routes','Traffic aware','14 routes today','Healthy'],['INT-04','Report delivery','Email + client portal','94.2% in 24h','312 handovers','Healthy']]]};
+const state={};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function buildRegisters(){const host=document.getElementById('registers');
+Object.keys(REG).forEach(k=>{const[t,sub,rows]=REG[k];state[k]={rows:rows.map(r=>r.slice()),q:'',f:'All'};
+const sec=document.createElement('section');sec.className='screen';sec.id='scr-'+k;
+sec.innerHTML=`<span class="eyebrow">Jachai · register</span><h2>${t}</h2><p class="lead">${sub}</p>
+<div class="tools"><input placeholder="Search…" oninput="regQ('${k}',this.value)"><select onchange="regF('${k}',this.value)"><option>All</option>${[...new Set(rows.map(r=>r[5]))].map(s=>`<option>${s}</option>`).join('')}</select>
+<input id="add-${k}" placeholder="New entry name…"><button class="btn small brick" onclick="regAdd('${k}')">Add entry</button>
+<button class="iconbtn" onclick="regCSV('${k}')">Export CSV</button></div><div class="err" id="err-${k}"></div><div id="tbl-${k}"></div>`;
+host.appendChild(sec);drawReg(k);});}
+function drawReg(k){const s=state[k];const rows=s.rows.filter(r=>(s.f==='All'||r[5]===s.f)&&r.join(' ').toLowerCase().includes(s.q.toLowerCase()));
+const host=document.getElementById('tbl-'+k);
+if(!rows.length){host.innerHTML='<div class="empty">No entries match — the register is honestly empty for this search.</div>';return;}
+host.innerHTML='<div class="tablewrap"><table><tr><th>Ref</th><th>Entry</th><th>Detail</th><th>Detail</th><th>Value</th><th>Status</th><th></th></tr>'+
+rows.map(r=>`<tr>${r.map((c,i)=>i===5?`<td><span class="pill">${esc(c)}</span></td>`:`<td>${esc(c)}</td>`).join('')}<td><button class="iconbtn" onclick="regAdvance('${k}','${esc(r[0])}')">Advance</button></td></tr>`).join('')+'</table></div>';}
+function regQ(k,v){state[k].q=v;drawReg(k)}function regF(k,v){state[k].f=v;drawReg(k)}
+function regAdd(k){const inp=document.getElementById('add-'+k),name=inp.value.trim(),err=document.getElementById('err-'+k);
+if(!name){err.textContent='Name the entry first — blank entries are refused.';return;}
+if(state[k].rows.some(r=>r[1].toLowerCase()===name.toLowerCase())){err.textContent='That entry already exists — duplicates are refused.';return;}
+err.textContent='';state[k].rows.unshift(['NEW-'+(state[k].rows.length+1),name,'—','—','—','Open']);inp.value='';drawReg(k);}
+function regAdvance(k,ref){const flow=['Scheduled','On site','Inspecting','Drafting','Quoted','In repair','In progress','Open','Escalated','Watch','Pending','Blocked','Ready','Verified','Delivered','Reported','Handed over','Signed','Paid','Accepted','Complete','Current','Healthy','Active','Sealed'];
+const r=state[k].rows.find(x=>x[0]===ref);if(!r)return;const i=flow.indexOf(r[5]);r[5]=flow[Math.min(i+1,flow.length-1)]||'Complete';drawReg(k);}
+function regCSV(k){const csv=state[k].rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=k+'.csv';a.click();}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+document.getElementById('crumb').textContent=(SCREENS.find(s=>s[0]===id)||[])[1]||id;window.scrollTo({top:0,behavior:'smooth'});}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function estLab(){const p=+document.getElementById('estPlumb').value,e=+document.getElementById('estElec').value,f=+document.getElementById('estFin').value,err=document.getElementById('estErr');
+if(![p,e,f].every(v=>v>=0&&v<=500)){err.textContent='Defect counts must be 0–500 per trade.';return;}err.textContent='';
+const sub=p*85+e*120+f*45,cont=sub*0.10;
+document.getElementById('estOut').textContent=`Plumbing ${p} × $85 = ${money(p*85)}\nElectrical ${e} × $120 = ${money(e*120)}\nFinishes ${f} × $45 = ${money(f*45)}\nSubtotal ${money(sub)} + 10% contingency ${money(cont)}\nRepair estimate: ${money(sub+cont)} (demo rates)`;}
+function feeLab(){const a=+document.getElementById('feeArea').value,t=+document.getElementById('feeTherm').value,err=document.getElementById('feeErr');
+if(!(a>=200&&a<=20000)||!(t>=0&&t<=500)){err.textContent='Area 200–20,000 sq ft; thermal add-on $0–$500.';return;}err.textContent='';
+const over=Math.max(0,a-1000),fee=249+over*0.12;
+document.getElementById('feeOut').textContent=`Base fee (first 1,000 sq ft): $249.00\nExtra ${over.toLocaleString()} sq ft × $0.12 = ${money(over*0.12)}\nInspection fee: ${money(fee)}\n+ thermal imaging ${money(t)} = ${money(fee+t)} total (demo pricing)`;}
+function handLab(){const tot=+document.getElementById('handTotal').value,cl=+document.getElementById('handClosed').value,err=document.getElementById('handErr');
+if(!(tot>=1&&tot<=10000)||!(cl>=0&&cl<=tot)){err.textContent='Closed snags cannot exceed total snags raised.';return;}err.textContent='';
+const pct=cl/tot*100,need=Math.max(0,Math.ceil(tot*0.95)-cl);
+document.getElementById('handOut').textContent=`${cl} of ${tot} snags closed & verified\nClosure: ${pct.toFixed(1)}% · ${tot-cl} still open\nHandover bar: 95% closed\n${need===0?'READY: handover can be signed (demo model)':'NOT READY: close '+need+' more snags to reach 95% (demo model)'}`;}
+function coupon(){const c=document.getElementById('coupon').value.trim().toUpperCase(),err=document.getElementById('ckErr');
+if(c==='JACHAI10'){document.getElementById('ckTotal').textContent='$62.64';err.textContent='JACHAI10 applied: $87.00 → $69.60 Launch Offer → $62.64.';}
+else{document.getElementById('ckTotal').textContent='$69.60';err.textContent='That coupon is not recognised — Launch Offer price $69.60 stands.';}}
+let cur=localStorage.getItem('jc-cur')||'USD';
+function applyCur(){document.querySelectorAll('[data-usd]').forEach(el=>{const v=+el.dataset.usd;
+el.textContent=cur==='USD'?('$'+v.toLocaleString('en-US',{maximumFractionDigits:v%1?2:0})):('৳'+Math.round(v*122).toLocaleString('en-US'));});
+document.getElementById('curBtn').textContent=cur==='USD'?'USD $':'BDT ৳';localStorage.setItem('jc-cur',cur);}
+function toggleCur(){cur=cur==='USD'?'BDT':'USD';applyCur();}
+function toggleTheme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');
+document.getElementById('themeBtn').textContent=d?'Light':'Dark';localStorage.setItem('jc-theme',d?'dark':'light');}
+function setMascot(v){document.getElementById('mascot').style.display=v==='hide'?'none':'block';localStorage.setItem('jc-mascot',v);}
+function openPal(){document.getElementById('palette').classList.add('on');palFilter();document.getElementById('palQ').focus();}
+function palFilter(){const q=document.getElementById('palQ').value.toLowerCase();
+document.getElementById('palList').innerHTML=SCREENS.filter(s=>s[1].toLowerCase().includes(q)).map(s=>`<button onclick="document.getElementById('palette').classList.remove('on');go('${s[0]}')">${s[1]}</button>`).join('')||'<p class="mut">No screen matches.</p>';}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal();}
+if(e.key==='Escape')document.getElementById('palette').classList.remove('on');});
+document.getElementById('palette').addEventListener('click',e=>{if(e.target.id==='palette')e.target.classList.remove('on');});
+const MIX=[['Plumbing',4812],['Finishes',4274],['Electrical',3906],['Damp & ventilation',3332],['Structure',2318]];
+document.getElementById('mix').innerHTML=MIX.map(([n,v])=>`<div class="rowline"><span>${n}</span><b>${v.toLocaleString()}</b></div><div class="bar"><i style="width:${(v/4812*100).toFixed(1)}%"></i></div>`).join('');
+document.getElementById('nav').innerHTML=SCREENS.map(s=>`<button data-id="${s[0]}" onclick="go('${s[0]}')">${s[1]}</button>`).join('');
+buildRegisters();
+if(localStorage.getItem('jc-theme')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='Light';}
+if(localStorage.getItem('jc-mascot')==='hide'){document.getElementById('mascot').style.display='none';document.getElementById('mascotSel').value='hide';}
+applyCur();estLab();feeLab();handLab();go('overview');
+const stage=document.getElementById('stage'),house=document.getElementById('housewrap');
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+house.style.transform=`rotateY(${x*26}deg) rotateX(${-y*14}deg)`;
+document.getElementById('mascot').style.transform=`translateX(${x*14}px) rotate(${x*10}deg)`;});
+stage.addEventListener('pointerleave',()=>{house.style.transform='';});
+</script></body></html>

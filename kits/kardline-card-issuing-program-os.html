@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KARDLINE — Card Issuing Program OS</title>
+<meta name="description" content="KARDLINE is a fictional-demo card issuing program OS UI kit: issuance board, spend controls, interchange labs, 12 registers, cardholder phone app, booking, letters, modules shop and demo checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f0fa;--surface:#ffffff;--surface2:#e9e4f7;--ink:#23202e;--muted:#6b6580;--violet:#4c1d95;--violet2:#6d28d9;--mint:#2ee6a8;--mintink:#065f46;--line:#ddd5f2;--bad:#be123c;--good:#047857;--shadow:0 18px 44px rgba(76,29,149,.14)}
+html[data-theme="dark"]{--bg:#14101f;--surface:#1e1830;--surface2:#2a2144;--ink:#f1edfd;--muted:#b3aad0;--line:#3a2f5e;--shadow:0 18px 44px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Hind Siliguri",sans-serif}
+.bn{font-family:"Hind Siliguri",Inter,sans-serif}
+h1,h2,h3,.sg{font-family:"Space Grotesk",Inter,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit;padding:.62rem .75rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);width:100%}
+label{font-size:.8rem;font-weight:700;color:var(--muted);display:block;margin:.5rem 0 .3rem}
+/* narrow left icon rail */
+.rail{position:fixed;left:0;top:0;bottom:0;width:64px;background:linear-gradient(180deg,var(--violet),#2e1065);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:10px;z-index:70}
+.rail .mark{width:40px;height:40px;border-radius:13px;background:var(--mint);color:#2e1065;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:1.25rem}
+.rail button{width:42px;height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:1.05rem}
+.rail button:hover,.rail button.on{background:var(--mint);color:#2e1065}
+.rail .sp{flex:1}.rail .vert{writing-mode:vertical-rl;color:#cdbcf5;font-size:.62rem;letter-spacing:.28em;font-weight:700}
+main{margin-left:64px}
+.topbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:auto;display:flex;gap:.6rem;align-items:center;padding:.7rem 1rem;flex-wrap:wrap}
+.logo{display:flex;gap:.6rem;align-items:center;font-family:"Space Grotesk";font-weight:700;letter-spacing:.06em}
+.logo small{display:block;font-size:.58rem;letter-spacing:.3em;color:var(--violet2)}
+html[data-theme="dark"] .logo small{color:var(--mint)}
+.chips-nav{display:flex;gap:.4rem;flex-wrap:wrap;flex:1;justify-content:center}
+.chips-nav button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.42rem .8rem;font-size:.8rem;font-weight:700}
+.chips-nav button.on{background:var(--violet2);color:#fff;border-color:var(--violet2)}
+.pillbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.45rem .85rem;font-weight:800;font-size:.82rem}
+.wrap{max-width:1240px;margin:auto;padding:1.2rem 1rem 5rem}
+.sec{padding:2.2rem 0 1rem;scroll-margin-top:90px}
+.eyebrow{color:var(--violet2);font-weight:800;letter-spacing:.22em;font-size:.7rem;text-transform:uppercase}
+html[data-theme="dark"] .eyebrow{color:var(--mint)}
+.sec h2{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:.3rem 0 .5rem;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:760px;line-height:1.65}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;padding-top:1rem}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.03em;margin:.5rem 0}
+.hero h1 em{font-style:normal;color:var(--violet2)}
+html[data-theme="dark"] .hero h1 em{color:var(--mint)}
+.btn{background:var(--violet2);color:#fff;border:0;border-radius:999px;padding:.8rem 1.4rem;font-weight:800;box-shadow:var(--shadow)}
+.btn.mint{background:var(--mint);color:#2e1065}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.tag{display:inline-block;background:var(--surface2);color:var(--violet);border-radius:999px;padding:.3rem .75rem;font-size:.74rem;font-weight:800}
+html[data-theme="dark"] .tag{color:var(--mint)}
+/* fanned 3D cards */
+.stage{position:relative;min-height:430px;perspective:1100px}
+.fan{position:absolute;inset:8% 4%;transform-style:preserve-3d;transition:transform .35s ease}
+.pcard{position:absolute;width:min(360px,82%);aspect-ratio:1.586;border-radius:24px;padding:1.2rem;color:#fff;box-shadow:0 30px 60px rgba(46,16,101,.35);display:flex;flex-direction:column;justify-content:space-between}
+.pcard .brand{font-family:"Space Grotesk";font-weight:700;letter-spacing:.18em}
+.pcard .num{font-family:"JetBrains Mono";letter-spacing:.14em;font-size:1rem}
+.pcard .row{display:flex;justify-content:space-between;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.chipcard{width:44px;height:32px;border-radius:8px;background:linear-gradient(135deg,#fde68a,#f59e0b)}
+.pc1{background:linear-gradient(135deg,#6d28d9,#4c1d95 60%,#2e1065);left:16%;top:16%;transform:rotate(-7deg) translateZ(60px);z-index:3}
+.pc2{background:linear-gradient(135deg,#2ee6a8,#0ea47a);color:#06382a;left:4%;top:34%;transform:rotate(-16deg) translateZ(20px);z-index:2}
+.pc3{background:linear-gradient(135deg,#23202e,#4b4560);left:30%;top:2%;transform:rotate(5deg) translateZ(0);z-index:1}
+.fchip{position:absolute;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.55rem .9rem;font-weight:800;box-shadow:var(--shadow);animation:float 5s ease-in-out infinite}
+.fchip small{display:block;color:var(--muted);font-weight:600;font-size:.68rem}
+.fc1{left:0;top:6%}.fc2{right:0;top:38%;animation-delay:1.2s}.fc3{left:8%;bottom:2%;animation-delay:2.1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.4rem 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.1rem;box-shadow:var(--shadow)}
+.kpi b{font-family:"Space Grotesk";font-size:1.7rem;display:block}
+.kpi span{color:var(--muted);font-size:.82rem;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.25rem;box-shadow:var(--shadow)}
+.card h3{margin:.1rem 0 .6rem}
+.bar-row{display:grid;grid-template-columns:190px 1fr 110px;gap:.7rem;align-items:center;margin:.55rem 0;font-size:.88rem}
+.bar{height:14px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet2),var(--mint))}
+.note{color:var(--muted);font-size:.85rem;line-height:1.6}
+.out{margin-top:.8rem;background:var(--surface2);border-radius:14px;padding:.85rem 1rem;font-size:.92rem;line-height:1.65;min-height:3rem}
+.out b{color:var(--violet)}html[data-theme="dark"] .out b{color:var(--mint)}
+.mini{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.42rem .85rem;font-weight:700;font-size:.82rem}
+.mini.solid{background:var(--violet2);color:#fff;border-color:var(--violet2)}
+.mini.mintb{background:var(--mint);color:#2e1065;border-color:var(--mint)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.65rem .6rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.status{font-weight:800;font-size:.78rem;border-radius:999px;padding:.22rem .65rem;background:var(--surface2);color:var(--violet)}
+html[data-theme="dark"] .status{color:var(--mint)}
+.status.frozen{background:#ffe4e6;color:var(--bad)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.bitem{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.1rem;box-shadow:var(--shadow)}
+.bitem .stage-name{font-family:"JetBrains Mono";font-size:.72rem;letter-spacing:.16em;color:var(--violet2);text-transform:uppercase}
+html[data-theme="dark"] .bitem .stage-name{color:var(--mint)}
+.steps{display:flex;gap:.3rem;margin:.7rem 0}.steps i{flex:1;height:6px;border-radius:99px;background:var(--surface2)}.steps i.on{background:var(--mint)}
+.tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.5rem .95rem;font-weight:700;font-size:.85rem}
+.tabs button.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:.6rem;margin-bottom:.8rem;align-items:end}
+.shop-card{display:flex;flex-direction:column;gap:.4rem}
+.shop-card .price{font-family:"Space Grotesk";font-size:1.4rem;font-weight:700}
+.phone-wrap{display:grid;grid-template-columns:380px 1fr;gap:2rem;align-items:start}
+.phone{width:min(360px,100%);margin:auto;background:#17122a;border-radius:44px;padding:14px;box-shadow:0 34px 70px rgba(46,16,101,.4)}
+.screen{background:linear-gradient(180deg,#f6f3ff,#ece6fb);border-radius:34px;padding:1.2rem 1.1rem 1rem;color:#23202e;min-height:600px;display:flex;flex-direction:column}
+.screen .bal{font-family:"Space Grotesk";font-size:2.1rem;font-weight:700}
+.mini-card{background:linear-gradient(135deg,#6d28d9,#2e1065);color:#fff;border-radius:20px;padding:1rem;margin:.9rem 0}
+.mini-card.frozen{filter:grayscale(.85);opacity:.75}
+.app-tabs{display:flex;justify-content:space-around;border-top:1px solid #ddd5f2;padding-top:.7rem;margin-top:auto}
+.app-tabs button{background:none;border:0;font-weight:800;color:#6b6580;font-size:.8rem}
+.app-tabs button.on{color:#6d28d9}
+.act{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px dashed #ddd5f2;font-size:.88rem}
+.dock{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:66;background:#2e1065;border-radius:999px;padding:.4rem;gap:.2rem;box-shadow:var(--shadow)}
+.dock button{background:none;border:0;color:#efe9ff;font-weight:800;font-size:.74rem;padding:.45rem .7rem;border-radius:999px}
+.dock button.on{background:var(--mint);color:#2e1065}
+.palette{position:fixed;inset:0;background:rgba(23,16,45,.55);z-index:90;display:none;place-items:start center;padding-top:8vh}
+.palette.open{display:grid}
+.palette-box{background:var(--surface);color:var(--ink);width:min(620px,92vw);border-radius:24px;padding:1.2rem;max-height:76vh;overflow:auto}
+.palette-box button.dir{display:block;width:100%;text-align:left;border:0;background:none;padding:.6rem .7rem;border-radius:12px;color:var(--ink);font-weight:600}
+.palette-box button.dir:hover{background:var(--surface2)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.letter{background:var(--surface2);border-radius:16px;padding:1rem;line-height:1.7;font-size:.93rem;white-space:pre-line}
+footer{border-top:1px solid var(--line);padding:2rem 1rem;color:var(--muted);text-align:center;font-size:.86rem}
+#forge-signature-mascot{position:fixed;right:16px;bottom:16px;z-index:65;width:54px;height:54px;display:grid;place-items:center;filter:drop-shadow(0 8px 16px rgba(76,29,149,.35));animation:float 5s ease-in-out infinite}
+@media(max-width:980px){.hero,.phone-wrap{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.grid3,.grid2,.board{grid-template-columns:1fr}.chips-nav{display:none}.dock{display:flex}.toolbar{grid-template-columns:1fr 1fr}.stage{min-height:380px}}
+@media(max-width:540px){.kpis{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:120px 1fr 84px}.rail{width:52px}main{margin-left:52px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="Kardline icon rail">
+<div class="mark">K</div>
+<button type="button" data-goto="overview" title="Overview">▦</button>
+<button type="button" data-goto="board" title="Issuance board">▤</button>
+<button type="button" data-goto="desk" title="Spend controls">⚑</button>
+<button type="button" data-goto="labs" title="Program labs">ƒx</button>
+<button type="button" data-goto="registers" title="Registers">☰</button>
+<button type="button" data-goto="app" title="Cardholder app">▯</button>
+<div class="sp"></div><div class="vert">KARDLINE · CARD OS</div>
+<button type="button" data-goto="settings" title="Settings">⚙</button>
+</nav>
+<main>
+<header class="topbar"><div class="topbar-in">
+<div class="logo"><span>KARDLINE<small>CARD ISSUING PROGRAM OS</small></span></div>
+<nav class="chips-nav" id="chips-nav" aria-label="Chapters"></nav>
+<button class="pillbtn" id="palette-btn" type="button">Ctrl+K Screens</button>
+<button class="pillbtn" id="theme-btn" type="button">Dark</button>
+<button class="pillbtn" id="cur-btn" type="button">USD</button>
+</div></header>
+<div class="wrap">
+
+<section class="sec" id="overview">
+<div class="hero">
+<div>
+<span class="tag">Banking &amp; Finance · 24 screens · fictional demo data</span>
+<h1>Every card issued. <em>Every swipe controlled.</em></h1>
+<p class="lede">KARDLINE is the operating system for modern card programs — prepaid, debit and credit issuance, KYC, spend controls, authorizations, disputes and settlement in one dashboard-first shell. All people, programs and figures on this page are fictional demo data, labelled as such.</p>
+<p><button class="btn" type="button" data-goto="board">Open issuance board</button>
+<button class="btn mint" type="button" data-goto="labs">Run program labs</button>
+<button class="btn ghost" type="button" data-goto="pricing">See pricing — $87</button></p>
+<p class="note">Launch Offer −20% applies in the shop. Agency licence includes full source code. Figma file in preparation.</p>
+</div>
+<div class="stage" id="stage" aria-label="Fanned stack of three Kardline payment cards">
+<div class="fan" id="fan">
+<div class="pcard pc3"><div class="row"><span class="brand">KARDLINE</span><span>Credit</span></div><div class="chipcard"></div><div class="num">•••• •••• •••• 8104</div><div class="row"><span>Rifat Hasan</span><span>12/29</span></div></div>
+<div class="pcard pc2"><div class="row"><span class="brand">KARDLINE</span><span>Debit</span></div><div class="chipcard"></div><div class="num">•••• •••• •••• 8102</div><div class="row"><span>Arif Chowdhury</span><span>09/29</span></div></div>
+<div class="pcard pc1"><div class="row"><span class="brand">KARDLINE</span><span>Prepaid</span></div><div class="chipcard"></div><div class="num">•••• •••• •••• 4421</div><div class="row"><span>Farhana Rahman</span><span>06/30</span></div></div>
+</div>
+<div class="fchip fc1">38,400 active<small>80% of issued cards</small></div>
+<div class="fchip fc2">96.5% auth approval<small>authorizations, demo</small></div>
+<div class="fchip fc3">$96.0M spend<small>program to date, demo</small></div>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi"><b>48,000</b><span>cards issued</span></div>
+<div class="kpi"><b>38,400</b><span>active cards (80%)</span></div>
+<div class="kpi"><b>$96.0M</b><span>total program spend</span></div>
+<div class="kpi"><b>312</b><span>open disputes</span></div>
+</div>
+<div class="grid2">
+<div class="card reveal"><h3>Issuance funnel — reconciled</h3>
+<div class="bar-row"><span>Applications 60,000</span><div class="bar"><i style="width:100%"></i></div><b>60,000</b></div>
+<div class="bar-row"><span>KYC approved 51,000 (85%)</span><div class="bar"><i style="width:85%"></i></div><b>51,000 (85%)</b></div>
+<div class="bar-row"><span>Issued 48,000 (80%)</span><div class="bar"><i style="width:80%"></i></div><b>48,000 (80%)</b></div>
+<div class="bar-row"><span>Declined 9,000 (15%)</span><div class="bar"><i style="width:15%"></i></div><b>9,000 (15%)</b></div>
+<p class="note">60,000 applications → 51,000 KYC approved (85%) → 48,000 issued (80%); declined 9,000 (15%). Active 38,400 is 80% of 48,000 issued. Fictional demo data.</p></div>
+<div class="card reveal"><h3>Program mix &amp; spend — reconciled</h3>
+<div class="bar-row"><span>Prepaid 24,000 (50%)</span><div class="bar"><i style="width:50%"></i></div><b>$48.0M</b></div>
+<div class="bar-row"><span>Debit 14,400 (30%)</span><div class="bar"><i style="width:30%"></i></div><b>$28.8M</b></div>
+<div class="bar-row"><span>Credit 9,600 (20%)</span><div class="bar"><i style="width:20%"></i></div><b>$19.2M</b></div>
+<p class="note">24,000 + 14,400 + 9,600 = 48,000 cards. Spend $48.0M + $28.8M + $19.2M = $96.0M.</p>
+<h3>Cities</h3>
+<div class="bar-row"><span>Dhaka 19,200 (40%)</span><div class="bar"><i style="width:40%"></i></div><b>19,200</b></div>
+<div class="bar-row"><span>Chattogram 12,000 (25%)</span><div class="bar"><i style="width:25%"></i></div><b>12,000</b></div>
+<div class="bar-row"><span>Khulna 9,600 (20%)</span><div class="bar"><i style="width:20%"></i></div><b>9,600</b></div>
+<div class="bar-row"><span>Sylhet 7,200 (15%)</span><div class="bar"><i style="width:15%"></i></div><b>7,200</b></div>
+<p class="note">19,200 + 12,000 + 9,600 + 7,200 = 48,000.</p></div>
+</div>
+</section>
+
+<section class="sec" id="board">
+<p class="eyebrow">Chapter 02 · Issuance board</p><h2>Applied → KYC → Issued → Active</h2>
+<p class="lede">Advance each application one stage at a time. A frozen card is locked: activation is refused until the freeze is lifted by the risk desk — no silent overrides.</p>
+<div class="board" id="board-grid"></div>
+<div class="out" id="board-out">Board ready. Advance a card to see the stage change; try activating the frozen card to see the refusal.</div>
+</section>
+
+<section class="sec" id="desk">
+<p class="eyebrow">Chapter 03 · Spend-controls desk</p><h2>MCC &amp; velocity rules, with hard caps</h2>
+<p class="lede">Add a merchant-category (MCC) or velocity rule for a program. Duplicate rules are refused, and no daily limit may exceed the program cap of $5,000.</p>
+<div class="grid2">
+<div class="card"><h3>New control rule</h3>
+<label for="rule-name">Rule name</label><input id="rule-name" value="Fuel stations daily cap">
+<label for="rule-mcc">MCC (4 digits)</label><input id="rule-mcc" value="5541">
+<label for="rule-limit">Daily limit (USD, cap $5,000)</label><input id="rule-limit" type="number" value="300">
+<p><button class="mini solid" id="rule-add" type="button">Add rule</button></p>
+<div class="out" id="desk-out">Rules desk ready. Existing MCCs: 5411, 5812, 6011. Try adding 5411 again, or a limit above $5,000.</div></div>
+<div class="card"><h3>Active rules (demo)</h3><div id="rule-list"></div>
+<p class="note">Velocity guard also on: max 20 transactions/day per card; ATM MCC 6011 capped at $500/day. Fictional demo data.</p></div>
+</div>
+</section>
+
+<section class="sec" id="labs">
+<p class="eyebrow">Chapter 04 · Program labs</p><h2>Four labs, open maths</h2>
+<p class="lede">Defaults are prefilled and every step is shown. Invalid inputs are refused. These are demo models, not financial advice.</p>
+<div class="grid2">
+<div class="card"><h3>Lab 1 · Interchange split</h3>
+<label for="lab1-spend">Card spend (USD)</label><input id="lab1-spend" type="number" value="2500000">
+<label for="lab1-rate">Interchange rate (%)</label><input id="lab1-rate" type="number" step="0.01" value="1.65">
+<label for="lab1-share">Program share (%)</label><input id="lab1-share" type="number" value="70">
+<p><button class="mini solid" id="lab1-btn" type="button">Calculate interchange</button></p>
+<div class="out" id="lab1-out"></div></div>
+<div class="card"><h3>Lab 2 · Card unit cost</h3>
+<label for="lab2-count">Cards</label><input id="lab2-count" type="number" value="10000">
+<label for="lab2-prod">Physical production / card (USD)</label><input id="lab2-prod" type="number" step="0.01" value="4.20">
+<label for="lab2-deliv">Delivery / card (USD)</label><input id="lab2-deliv" type="number" step="0.01" value="1.80">
+<label for="lab2-virt">Virtual card cost (USD)</label><input id="lab2-virt" type="number" step="0.01" value="0.35">
+<p><button class="mini solid" id="lab2-btn" type="button">Calculate unit cost</button></p>
+<div class="out" id="lab2-out"></div></div>
+<div class="card"><h3>Lab 3 · Fraud loss &amp; controls</h3>
+<label for="lab3-tx">Transactions</label><input id="lab3-tx" type="number" value="1200000">
+<label for="lab3-rate">Fraud rate (%)</label><input id="lab3-rate" type="number" step="0.01" value="0.08">
+<label for="lab3-avg">Average fraud value (USD)</label><input id="lab3-avg" type="number" value="85">
+<label for="lab3-cut">Controls cut fraud by (%)</label><input id="lab3-cut" type="number" value="65">
+<p><button class="mini solid" id="lab3-btn" type="button">Calculate fraud loss</button></p>
+<div class="out" id="lab3-out"></div></div>
+<div class="card"><h3>Lab 4 · FX markup</h3>
+<label for="lab4-spend">Cross-border spend (USD)</label><input id="lab4-spend" type="number" value="480000">
+<label for="lab4-markup">FX markup (%)</label><input id="lab4-markup" type="number" step="0.1" value="1.5">
+<label for="lab4-fee">Network fee (%)</label><input id="lab4-fee" type="number" step="0.1" value="1.0">
+<p><button class="mini solid" id="lab4-btn" type="button">Calculate FX net</button></p>
+<div class="out" id="lab4-out"></div></div>
+</div>
+<p class="note">Demo model only — not financial advice. Rates are fictional demo inputs you can change; the maths is shown in full.</p>
+</section>
+
+<section class="sec" id="registers">
+<p class="eyebrow">Chapter 05 · Registers</p><h2>12 registers, one ledger discipline</h2>
+<p class="lede">Programs, cards, cardholders, BINs &amp; sponsors, authorizations, settlements, disputes, tokens &amp; wallets, fees, replacements, webhooks and audit events. Each register supports search, status filter, add with duplicate-ID refusal, advance status and CSV export. Fictional demo data.</p>
+<div class="tabs" id="reg-tabs"></div>
+<div class="card">
+<h3 id="reg-title">Cards register</h3>
+<div class="toolbar">
+<div><label for="reg-q">Search</label><input id="reg-q" placeholder="Search ID, name, city…"></div>
+<div><label for="reg-filter">Status filter</label><select id="reg-filter"><option value="">All statuses</option></select></div>
+<div><label for="reg-new-id">New ID</label><input id="reg-new-id" placeholder="KL-8109"></div>
+<div><button class="mini solid" id="reg-add" type="button">Add row</button></div>
+<div><button class="mini" id="reg-csv" type="button">Export CSV</button></div>
+</div>
+<div style="overflow:auto"><table><thead><tr><th>ID</th><th>Name</th><th>City</th><th>Detail</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+<tbody id="reg-rows"></tbody></table></div>
+<p class="note" id="reg-empty" hidden>No rows match — honest empty state. Clear the search or filter to see the register again.</p>
+<div class="out" id="reg-out">Register ready.</div>
+</div>
+</section>
+
+<section class="sec" id="app">
+<p class="eyebrow">Chapter 06 · Cardholder phone app</p><h2>The card in the cardholder's hand</h2>
+<div class="phone-wrap">
+<div class="phone"><div class="screen">
+<p class="bn" style="margin:0;font-weight:700">আসসালামু আলাইকুম, Farhana Rahman</p>
+<p class="note" style="margin:.2rem 0">Dhaka · Prepaid card ending 4421</p>
+<div class="mini-card" id="app-card"><div class="row" style="display:flex;justify-content:space-between"><b>KARDLINE</b><span id="app-card-state">Active</span></div>
+<p class="mono">•••• 4421</p><p style="margin:0">Farhana Rahman · Dhaka</p></div>
+<span class="note">Balance</span><div class="bal">$2,450</div>
+<p class="note">Spent this month <b>$1,180</b> of $3,000 limit (39.3%). Remaining $1,820.</p>
+<div class="bar"><i style="width:39.3%"></i></div>
+<div id="app-body">
+<div class="act"><span>Grocery store · Dhaka</span><b>−$64.20</b></div>
+<div class="act"><span>Metro top-up</span><b>−$12.00</b></div>
+<div class="act"><span>Salary load</span><b>+$1,500.00</b></div>
+</div>
+<p><button class="mini solid" id="app-freeze" type="button">Freeze card</button>
+<button class="mini" id="app-sync" type="button">Sync</button></p>
+<div class="out" id="app-note">Home: balance $2,450, spent $1,180 of $3,000 limit. Demo data.</div>
+<nav class="app-tabs" id="app-tabs">
+<button type="button" class="on">Home</button><button type="button">Cards</button><button type="button">Activity</button><button type="button">More</button>
+</nav>
+</div></div>
+<div>
+<h3>Controls the cardholder actually uses</h3>
+<p class="lede">Freeze and unfreeze in one tap, per-card limits, MCC blocks inherited from the spend-controls desk, instant transaction alerts, and Bangla-first greetings. The freeze toggle on this demo phone works — try it, then check the card state.</p>
+<div class="grid2">
+<div class="card"><h3>Freeze that sticks</h3><p class="note">A frozen card declines authorizations instantly and cannot be activated from the issuance board until unfrozen.</p></div>
+<div class="card"><h3>Limits in plain language</h3><p class="note">$1,180 spent of a $3,000 monthly limit, remaining $1,820 — no jargon, no surprises.</p></div>
+<div class="card"><h3>Tokens &amp; wallets</h3><p class="note">Device tokens for wallet pay, each revocable without reissuing the plastic.</p></div>
+<div class="card"><h3>Disputes in-app</h3><p class="note">312 open disputes program-wide; cardholders raise and track them from Activity.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="booking">
+<p class="eyebrow">Chapter 07 · Program-launch review</p><h2>Book a launch review</h2>
+<p class="lede">For fintechs, neobanks, program managers and BIN sponsors planning a launch. Dhaka, Chattogram, Khulna or Sylhet. Demo booking — nothing is sent anywhere.</p>
+<div class="card" style="max-width:640px">
+<label for="bk-name">Your name</label><input id="bk-name" value="Farhana Rahman">
+<label for="bk-phone">BD mobile (01XXXXXXXXX)</label><input id="bk-phone" value="01712345678">
+<label for="bk-city">City</label><select id="bk-city"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option></select>
+<label for="bk-date">Preferred date</label><input id="bk-date" type="date">
+<p><button class="btn" id="bk-btn" type="button">Request launch review</button></p>
+<div class="out" id="bk-out">Pick a future date. Past dates, invalid BD mobiles and duplicate requests are refused.</div>
+</div>
+</section>
+
+<section class="sec" id="letters">
+<p class="eyebrow">Chapter 08 · Cardholder letters</p><h2>English &amp; Bangla, ready to copy</h2>
+<div class="grid2">
+<div class="card"><h3>Welcome letter (EN)</h3>
+<div class="letter" id="letter-en">Dear Farhana Rahman,
+
+Welcome to KARDLINE. Your prepaid card ending 4421 is active with a balance of $2,450 and a monthly limit of $3,000.
+
+You can freeze or unfreeze your card anytime in the app. If a transaction looks wrong, raise a dispute from Activity and we will track it with you.
+
+— Kardline Program Team (fictional demo)</div>
+<p><button class="mini solid" type="button" data-copy="letter-en">Copy English letter</button></p></div>
+<div class="card"><h3 class="bn">স্বাগত পত্র (বাংলা)</h3>
+<div class="letter bn" id="letter-bn">প্রিয় Farhana Rahman,
+
+আসসালামু আলাইকুম। KARDLINE-এ স্বাগতম। আপনার 4421 দিয়ে শেষ হওয়া প্রিপেইড কার্ডটি সক্রিয় আছে; ব্যালেন্স $2,450 এবং মাসিক লিমিট $3,000।
+
+অ্যাপ থেকে যেকোনো সময় কার্ড ফ্রিজ বা আনফ্রিজ করতে পারবেন। কোনো লেনদেন ভুল মনে হলে Activity থেকে ডিসপিউট তুলুন।
+
+— Kardline Program Team (কাল্পনিক ডেমো)</div>
+<p><button class="mini solid" type="button" data-copy="letter-bn">Copy Bangla letter</button></p></div>
+</div>
+<div class="out" id="letter-out">Copy a letter to reuse it in your own program.</div>
+</section>
+
+<section class="sec" id="shop">
+<p class="eyebrow">Chapter 09 · Modules shop</p><h2>Extend the program OS</h2>
+<p class="lede">Six add-on modules. Search, filter, sort and wishlist — with an honest empty state when nothing matches. Wishlist: <b id="wish-count">0 items</b></p>
+<div class="toolbar" style="grid-template-columns:2fr 1fr 1fr">
+<div><label for="shop-q">Search modules</label><input id="shop-q" placeholder="Search…"></div>
+<div><label for="shop-cat">Category</label><select id="shop-cat"><option value="">All</option><option>Risk</option><option>Growth</option><option>Ops</option></select></div>
+<div><label for="shop-sort">Sort</label><select id="shop-sort"><option value="name">Name</option><option value="low">Price low</option><option value="high">Price high</option></select></div>
+</div>
+<div class="grid3" id="shop-grid"></div>
+<p class="note" id="shop-empty" hidden>No modules match — honest empty state. Try a different search.</p>
+</section>
+
+<section class="sec" id="house">
+<p class="eyebrow">Chapter 10 · Program book</p><h2>How programs run on Kardline</h2>
+<div class="grid3">
+<div class="card reveal"><h3>Issuance without spreadsheets</h3><p class="note">Applications, KYC and activation in one board. 60,000 applications became 48,000 issued cards in the demo program — every decline reasoned, every freeze locked.</p></div>
+<div class="card reveal"><h3>Controls before losses</h3><p class="note">MCC and velocity rules with hard caps, duplicate-rule refusal, and fraud labs that show the maths before you sign anything.</p></div>
+<div class="card reveal"><h3>Settlement you can audit</h3><p class="note">Authorizations, settlements, fees and webhooks in registers with CSV export and an audit trail for every status change.</p></div>
+</div>
+<h3 style="margin-top:1.6rem">Demo reviews</h3>
+<p class="note">These are demo-labelled sample reviews for layout only — not real customer reviews.</p>
+<div class="grid3">
+<div class="card"><p>“Demo review: the issuance board alone replaced three spreadsheets.”</p><p class="note">— Sample program manager (fictional)</p></div>
+<div class="card"><p>“Demo review: interchange maths shown in full, nothing hidden.”</p><p class="note">— Sample fintech founder (fictional)</p></div>
+<div class="card"><p>“Demo review: freeze, limits and Bangla letters our cardholders understand.”</p><p class="note">— Sample neobank ops lead (fictional)</p></div>
+</div>
+</section>
+
+<section class="sec" id="pricing">
+<p class="eyebrow">Chapter 11 · Pricing &amp; demo checkout</p><h2>One kit, honest price</h2>
+<div class="grid2">
+<div class="card"><h3>KARDLINE — Card Issuing Program OS</h3>
+<p class="price sg" style="font-size:2rem"><span data-usd="87">$87</span> <span class="tag">Launch Offer −20%</span></p>
+<p class="note">24 screens (12 chapters + 12 registers), dashboard-first shell, 4 open-maths labs, issuance board, spend-controls desk, cardholder phone app, booking, EN/Bangla letters, modules shop. Agency licence includes full source code. Figma file in preparation.</p>
+<ul class="note">
+<li>Single-file HTML, inline CSS/JS — drop it into any stack</li>
+<li>Dark + light themes, USD/BDT toggle at a demo rate of 122</li>
+<li>Removable signature mascot — hide in Settings or delete one marked code block</li>
+</ul></div>
+<div class="card"><h3>Demo checkout</h3>
+<p class="note">List price $87.00 → Launch Offer −20% → <b>$69.60</b>. Try coupon <span class="mono">KARDLINE10</span> for a further 10%.</p>
+<label for="ck-coupon">Coupon</label><input id="ck-coupon" placeholder="KARDLINE10">
+<p><button class="mini solid" id="ck-apply" type="button">Apply coupon</button></p>
+<p>Total: <b id="ck-total" class="sg" style="font-size:1.5rem">$69.60</b></p>
+<p>
+<button class="mini" type="button" data-pay="bKash">bKash (demo)</button>
+<button class="mini" type="button" data-pay="Nagad">Nagad (demo)</button>
+<button class="mini" type="button" data-pay="Card">Card (demo)</button>
+</p>
+<div class="out" id="ck-out">Demo checkout — no real payment is taken here.</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="settings">
+<p class="eyebrow">Chapter 12 · Settings</p><h2>Make it yours</h2>
+<div class="card" style="max-width:640px">
+<p><button class="mini solid" id="set-theme" type="button">Toggle dark / light</button>
+<button class="mini solid" id="set-cur" type="button">Toggle USD / BDT</button>
+<button class="mini solid" id="set-mascot" type="button">Hide mascot</button></p>
+<p class="note">Theme and currency persist on this device. Currency converts at a demo rate of 122 BDT per USD — a demo rate of 122, not a live market rate. The signature mascot is removable: hide it here, or delete its one marked code block and nothing else breaks.</p>
+<div class="out" id="set-out">Settings ready.</div>
+</div>
+</section>
+</div>
+<footer>KARDLINE — Card Issuing Program OS · UI/UX FORGE kit · Fictional demo data throughout; original fictional brand and people. No real payment is taken on this page.</footer>
+</main>
+
+<nav class="dock" aria-label="Phone dock">
+<button type="button" data-goto="overview">Home</button>
+<button type="button" data-goto="board">Board</button>
+<button type="button" data-goto="registers">Registers</button>
+<button type="button" data-goto="app">App</button>
+<button type="button" data-goto="pricing">Buy $87</button>
+</nav>
+
+<div class="palette" id="palette" role="dialog" aria-label="Screen directory">
+<div class="palette-box">
+<div style="display:flex;align-items:center;gap:.6rem"><h3 style="margin:0">24-screen directory</h3>
+<button class="mini" id="palette-close" type="button" style="margin-left:auto">Close ✕</button></div>
+<p class="note">12 chapters + 12 registers. Press Ctrl+K anywhere to open.</p>
+<div id="palette-list"></div>
+</div></div>
+
+<!-- forge-signature-mascot : removable Blouver S signature. Delete this whole block to remove; nothing else depends on it. -->
+<div id="forge-signature-mascot" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 46 46"><defs><linearGradient id="cry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset=".55" stop-color="#7cc7e8"/><stop offset="1" stop-color="#3d7ea6"/></linearGradient></defs><polygon points="23,3 38,16 31,41 15,41 8,16" fill="url(#cry)" opacity=".92"/><polygon points="23,3 30,16 23,41 15,41 8,16" fill="#ffffff" opacity=".28"/><circle cx="18" cy="22" r="2.2" fill="#2e1065"/><circle cx="28" cy="22" r="2.2" fill="#2e1065"/><path d="M18 29 Q23 33 28 29" stroke="#2e1065" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+<!-- /forge-signature-mascot -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const CHAPTERS=[['overview','Overview'],['board','Issuance Board'],['desk','Spend Controls'],['labs','Program Labs'],['registers','Registers'],['app','Cardholder App'],['booking','Launch Review'],['letters','Letters'],['shop','Modules Shop'],['house','Program Book'],['pricing','Pricing'],['settings','Settings']];
+const REGISTERS={
+'Programs':[['PG-101','Kardline Prepaid Core','Dhaka','Prepaid · 24,000 cards','$48.0M spend','Active'],['PG-102','Kardline Debit Plus','Chattogram','Debit · 14,400 cards','$28.8M spend','Active'],['PG-103','Kardline Credit Select','Khulna','Credit · 9,600 cards','$19.2M spend','Active'],['PG-104','Kardline Youth Starter','Sylhet','Prepaid · pilot cohort','$0.4M spend','Pending']],
+'Cards':[['KL-8101','Farhana Rahman','Dhaka','Prepaid · ending 4421','$2,450','Active'],['KL-8102','Arif Chowdhury','Chattogram','Debit · ending 8102','$1,860','Active'],['KL-8103','Sharmin Akter','Khulna','Prepaid · ending 8103','$640','Frozen'],['KL-8104','Rifat Hasan','Sylhet','Credit · ending 8104','$3,120','Active']],
+'Cardholders':[['CH-501','Farhana Rahman','Dhaka','Prepaid · KYC verified','$2,450','Active'],['CH-502','Arif Chowdhury','Chattogram','Debit · KYC verified','$1,860','Active'],['CH-503','Sharmin Akter','Khulna','Prepaid · card frozen','$640','Review'],['CH-504','Rifat Hasan','Sylhet','Credit · KYC verified','$3,120','Active']],
+'BINs & sponsors':[['BIN-601','Kardline BIN 601','Dhaka','Prepaid range · sponsor bank A','24,000 cards','Active'],['BIN-602','Kardline BIN 602','Chattogram','Debit range · sponsor bank B','14,400 cards','Active'],['BIN-603','Kardline BIN 603','Khulna','Credit range · sponsor bank A','9,600 cards','Active'],['BIN-604','Kardline BIN 604','Sylhet','Pilot range · sponsor review','—','Pending']],
+'Authorizations':[['AU-9001','Farhana Rahman','Dhaka','Grocery · approved 96.5% pool','$64.20','Approved'],['AU-9002','Arif Chowdhury','Chattogram','Fuel · approved','$42.00','Approved'],['AU-9003','Sharmin Akter','Khulna','Online · declined, card frozen','$18.50','Declined'],['AU-9004','Rifat Hasan','Sylhet','Airline · approved','$310.00','Approved']],
+'Settlements':[['ST-3301','Prepaid Core batch','Dhaka','Daily settlement file','$412,000','Settled'],['ST-3302','Debit Plus batch','Chattogram','Daily settlement file','$268,500','Settled'],['ST-3303','Credit Select batch','Khulna','Daily settlement file','$154,200','Pending'],['ST-3304','Youth pilot batch','Sylhet','Daily settlement file','$9,600','Settled']],
+'Disputes':[['DP-701','Farhana Rahman','Dhaka','Duplicate charge claim','$64.20','Open'],['DP-702','Arif Chowdhury','Chattogram','ATM not dispensed','$100.00','Open'],['DP-703','Sharmin Akter','Khulna','Unknown online charge','$18.50','Review'],['DP-704','Rifat Hasan','Sylhet','Refund not received','$85.00','Open']],
+'Tokens & wallets':[['TK-201','Farhana Rahman','Dhaka','Phone wallet token','$2,450 limit','Active'],['TK-202','Arif Chowdhury','Chattogram','Phone wallet token','$1,860 limit','Active'],['TK-203','Sharmin Akter','Khulna','Watch token · suspended','$640 limit','Frozen'],['TK-204','Rifat Hasan','Sylhet','Phone wallet token','$3,120 limit','Active']],
+'Fees':[['FE-401','Monthly program fee','Dhaka','Prepaid Core · 24,000 cards','$24,000','Invoiced'],['FE-402','Interchange share','Chattogram','Debit Plus · 70% program share','$28,875','Settled'],['FE-403','FX markup net','Khulna','Cross-border · net of network fee','$2,400','Settled'],['FE-404','Replacement fee','Sylhet','Lost card reissue','$6.00','Pending']],
+'Replacements':[['RP-301','Sharmin Akter','Khulna','Frozen card · review before reissue','$6.00','Review'],['RP-302','Arif Chowdhury','Chattogram','Damaged chip','$6.00','Shipped'],['RP-303','Farhana Rahman','Dhaka','Design upgrade','$6.00','Pending'],['RP-304','Rifat Hasan','Sylhet','Expiring card renewal','$0.00','Shipped']],
+'Webhooks':[['WH-801','authorization.approved','Dhaka','Program endpoint · 200 OK','12,480/day','Active'],['WH-802','card.frozen','Khulna','Program endpoint · 200 OK','312/day','Active'],['WH-803','dispute.opened','Chattogram','Program endpoint · retrying','48/day','Review'],['WH-804','settlement.completed','Sylhet','Program endpoint · 200 OK','4/day','Active']],
+'Audit events':[['AE-1001','Ops admin','Dhaka','Card KL-8103 frozen by risk desk','—','Logged'],['AE-1002','System','Chattogram','Velocity rule 5411 updated','—','Logged'],['AE-1003','Ops admin','Khulna','BIN-604 sponsor review opened','—','Logged'],['AE-1004','System','Sylhet','Settlement ST-3304 completed','—','Logged']]};
+const REG_NAMES=Object.keys(REGISTERS);
+/* nav */
+const chips=$('#chips-nav');
+CHAPTERS.forEach(([id,label],i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(i===0)b.className='on';
+b.onclick=()=>{goto(id);$$('#chips-nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};chips.appendChild(b)});
+function goto(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.goto)));
+/* palette 24 */
+const pal=$('#palette'),palList=$('#palette-list');
+CHAPTERS.forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.className='dir';b.textContent='Chapter · '+label;
+b.onclick=()=>{pal.classList.remove('open');goto(id)};palList.appendChild(b)});
+REG_NAMES.forEach(name=>{const b=document.createElement('button');b.type='button';b.className='dir';b.textContent='Register · '+name;
+b.onclick=()=>{pal.classList.remove('open');selectRegister(name);goto('registers')};palList.appendChild(b)});
+$('#palette-btn').onclick=()=>pal.classList.add('open');
+$('#palette-close').onclick=()=>pal.classList.remove('open');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.toggle('open')}});
+/* hero tilt */
+const stage=$('#stage'),fan=$('#fan');
+if(stage&&fan&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+fan.style.transform='rotateY('+(x*16)+'deg) rotateX('+(-y*12)+'deg)'});
+stage.addEventListener('pointerleave',()=>fan.style.transform='');}
+/* reveal */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el))}else $$('.reveal').forEach(el=>el.classList.add('in'));
+/* board */
+const STAGES=['Applied','KYC','Issued','Active'];
+let board=[
+{id:'KL-8201',name:'Nabila Islam',city:'Dhaka',type:'Prepaid',stage:0,frozen:false},
+{id:'KL-8202',name:'Tanvir Ahmed',city:'Chattogram',type:'Debit',stage:1,frozen:false},
+{id:'KL-8203',name:'Imran Hossain',city:'Khulna',type:'Credit',stage:2,frozen:false},
+{id:'KL-8103',name:'Sharmin Akter',city:'Khulna',type:'Prepaid',stage:2,frozen:true}];
+function renderBoard(){$('#board-grid').innerHTML=board.map((c,i)=>
+'<div class="bitem"><div class="stage-name">'+STAGES[c.stage]+(c.frozen?' · Frozen':'')+'</div>'+
+'<h3>'+c.id+' · '+c.name+'</h3><p class="note">'+c.city+' · '+c.type+' card</p>'+
+'<div class="steps">'+STAGES.map((s,j)=>'<i class="'+(j<=c.stage?'on':'')+'"></i>').join('')+'</div>'+
+'<button class="mini solid" type="button" data-adv="'+i+'">'+(c.stage>=3?'Active ✓':'Advance to '+STAGES[c.stage+1])+'</button></div>').join('');
+$$('[data-adv]').forEach(b=>b.onclick=()=>advance(+b.dataset.adv));}
+function advance(i){const c=board[i];const out=$('#board-out');
+if(c.frozen){out.innerHTML='<b>Refused:</b> '+c.id+' is frozen — a frozen card cannot be activated until the risk desk lifts the freeze.';return}
+if(c.stage>=3){out.innerHTML='<b>'+c.id+'</b> is already Active — no further stage.';return}
+c.stage++;renderBoard();out.innerHTML='<b>'+c.id+' '+c.name+'</b> advanced to '+STAGES[c.stage]+'.';}
+renderBoard();
+/* desk rules */
+let rules=[{name:'Groceries daily cap',mcc:'5411',limit:500},{name:'Restaurants daily cap',mcc:'5812',limit:400},{name:'ATM cash cap',mcc:'6011',limit:500}];
+function renderRules(){$('#rule-list').innerHTML=rules.map(r=>'<div class="act"><span>'+r.name+' · MCC '+r.mcc+'</span><b>$'+r.limit+'/day</b></div>').join('')}
+renderRules();
+$('#rule-add').onclick=()=>{const name=$('#rule-name').value.trim(),mcc=$('#rule-mcc').value.trim(),limit=+$('#rule-limit').value,out=$('#desk-out');
+if(!name||!/^\d{4}$/.test(mcc)||!(limit>0)){out.innerHTML='<b>Refused:</b> enter a rule name, a 4-digit MCC and a positive daily limit.';return}
+if(rules.some(r=>r.mcc===mcc)){out.innerHTML='<b>Refused:</b> duplicate rule — MCC '+mcc+' already has an active control rule.';return}
+if(limit>5000){out.innerHTML='<b>Refused:</b> limit $'+limit.toLocaleString()+' is above the program cap of $5,000/day.';return}
+rules.push({name,mcc,limit});renderRules();
+out.innerHTML='<b>Rule added:</b> '+name+' · MCC '+mcc+' · $'+limit+'/day.';};
+/* labs */
+const num=id=>+document.getElementById(id).value;
+function lab1(){const s=num('lab1-spend'),r=num('lab1-rate'),sh=num('lab1-share'),o=$('#lab1-out');
+if(!(s>0&&s<=1e10&&r>0&&r<=10&&sh>0&&sh<100)){o.innerHTML='<b>Refused:</b> spend must be positive, rate 0–10%, share between 0 and 100%.';return}
+const gross=s*r/100,prog=gross*sh/100,spon=gross-prog;
+o.innerHTML='Spend '+money(s)+' × '+r+'% = <b>'+money(gross)+' gross interchange</b>.<br>Program share '+sh+'% = <b>'+money(prog)+'</b> · Sponsor share = <b>'+money(spon)+'</b>.'}
+function lab2(){const c=num('lab2-count'),p=num('lab2-prod'),d=num('lab2-deliv'),v=num('lab2-virt'),o=$('#lab2-out');
+if(!(c>0&&c<=1e7&&p>=0&&p<=100&&d>=0&&d<=100&&v>=0&&v<=100)){o.innerHTML='<b>Refused:</b> card count must be positive and unit costs within $0–$100.';return}
+const unit=p+d,phys=c*unit,virt=c*v;
+o.innerHTML=c.toLocaleString()+' physical cards × ('+money(p)+' production + '+money(d)+' delivery = '+money(unit)+') = <b>'+money(phys)+'</b>.<br>Virtual: '+c.toLocaleString()+' × '+money(v)+' = <b>'+money(virt)+'</b> · Saving <b>'+money(phys-virt)+'</b>.'}
+function lab3(){const t=num('lab3-tx'),r=num('lab3-rate'),a=num('lab3-avg'),cut=num('lab3-cut'),o=$('#lab3-out');
+if(!(t>0&&t<=1e10&&r>=0&&r<=5&&a>0&&a<=100000&&cut>=0&&cut<=100)){o.innerHTML='<b>Refused:</b> transactions and average value must be positive, fraud rate 0–5%, cut 0–100%.';return}
+const ft=t*r/100,loss=ft*a,saved=loss*cut/100;
+o.innerHTML=t.toLocaleString()+' transactions × '+r+'% fraud rate = <b>'+ft.toLocaleString()+' fraud transactions</b> × '+money(a)+' = <b>'+money(loss)+'</b>.<br>Controls cut '+cut+'% saves <b>'+money(saved)+'</b> · Residual loss <b>'+money(loss-saved)+'</b>.'}
+function lab4(){const s=num('lab4-spend'),m=num('lab4-markup'),f=num('lab4-fee'),o=$('#lab4-out');
+if(!(s>0&&s<=1e10&&m>=0&&m<=10&&f>=0&&f<=10)){o.innerHTML='<b>Refused:</b> spend must be positive and markup/fee within 0–10%.';return}
+const mk=s*m/100,fee=s*f/100;
+o.innerHTML='Cross-border spend '+money(s)+' × '+m+'% markup = <b>'+money(mk)+'</b>.<br>Network fee '+f+'% = <b>'+money(fee)+'</b> · Net FX income <b>'+money(mk-fee)+'</b>.'}
+$('#lab1-btn').onclick=lab1;$('#lab2-btn').onclick=lab2;$('#lab3-btn').onclick=lab3;$('#lab4-btn').onclick=lab4;
+lab1();lab2();lab3();lab4();
+/* registers */
+let curReg='Cards';
+const NEXT={Pending:'Active',Active:'Review',Review:'Active',Frozen:'Review',Open:'Review',Approved:'Settled',Declined:'Review',Settled:'Logged',Invoiced:'Settled',Shipped:'Active',Logged:'Logged'};
+function renderRegTabs(){$('#reg-tabs').innerHTML=REG_NAMES.map(n=>'<button type="button" class="'+(n===curReg?'on':'')+'" data-reg="'+n+'">'+n+'</button>').join('');
+$$('#reg-tabs button').forEach(b=>b.onclick=()=>selectRegister(b.dataset.reg));}
+function selectRegister(name){curReg=name;renderRegTabs();$('#reg-title').textContent=name+' register';
+const statuses=[...new Set(REGISTERS[name].map(r=>r[5]))];
+$('#reg-filter').innerHTML='<option value="">All statuses</option>'+statuses.map(s=>'<option>'+s+'</option>').join('');
+renderRows();}
+function renderRows(){const q=$('#reg-q').value.trim().toLowerCase(),f=$('#reg-filter').value;
+const rows=REGISTERS[curReg].filter(r=>(!f||r[5]===f)&&(!q||r.join(' ').toLowerCase().includes(q)));
+$('#reg-rows').innerHTML=rows.map(r=>'<tr><td class="mono">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td>'+
+'<td><span class="status'+(r[5]==='Frozen'?' frozen':'')+'">'+r[5]+'</span></td>'+
+'<td><button class="mini" type="button" data-radv="'+r[0]+'">Advance</button></td></tr>').join('');
+$('#reg-empty').hidden=rows.length>0;
+$$('[data-radv]').forEach(b=>b.onclick=()=>{const row=REGISTERS[curReg].find(r=>r[0]===b.dataset.radv);
+if(!row)return;row[5]=NEXT[row[5]]||'Active';renderRows();
+$('#reg-out').innerHTML='<b>'+row[0]+'</b> advanced to: '+row[5]+'.';});}
+$('#reg-q').addEventListener('input',renderRows);
+$('#reg-filter').addEventListener('change',renderRows);
+$('#reg-add').onclick=()=>{const id=$('#reg-new-id').value.trim(),out=$('#reg-out');
+if(!id){out.innerHTML='<b>Refused:</b> enter a new ID first.';return}
+if(REGISTERS[curReg].some(r=>r[0]===id)){out.innerHTML='<b>Refused:</b> duplicate ID '+id+' already exists in the '+curReg+' register.';return}
+REGISTERS[curReg].push([id,'New demo entry','Dhaka','Added in demo','$0','Pending']);
+$('#reg-q').value='';$('#reg-filter').value='';renderRows();
+out.innerHTML='<b>'+id+'</b> added to '+curReg+' as Pending.';};
+$('#reg-csv').onclick=()=>{const csv=['id,name,city,detail,amount,status'].concat(REGISTERS[curReg].map(r=>r.join(','))).join('\n');
+try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+a.download=curReg.toLowerCase().replace(/[^a-z]+/g,'-')+'-register.csv';a.click()}catch(e){}
+$('#reg-out').innerHTML='<b>CSV exported:</b> '+REGISTERS[curReg].length+' rows from the '+curReg+' register.';};
+selectRegister('Cards');
+/* phone app */
+let frozen=false;
+const APP_NOTES={Home:'Home: balance $2,450, spent $1,180 of $3,000 limit. Demo data.',
+Cards:'Cards: Prepaid ending 4421, balance $2,450, monthly limit $3,000.',
+Activity:'Activity: grocery −$64.20, metro −$12.00, salary load +$1,500.00.',
+More:'More: limits, MCC blocks, dispute tracking and Bangla support.'};
+$$('#app-tabs button').forEach(b=>b.onclick=()=>{$$('#app-tabs button').forEach(x=>x.classList.remove('on'));
+b.classList.add('on');$('#app-note').textContent=APP_NOTES[b.textContent.trim()];});
+$('#app-freeze').onclick=()=>{frozen=!frozen;
+$('#app-card').classList.toggle('frozen',frozen);
+$('#app-card-state').textContent=frozen?'Frozen':'Active';
+$('#app-freeze').textContent=frozen?'Unfreeze card':'Freeze card';
+$('#app-note').textContent=frozen?'Card ending 4421 is now Frozen — authorizations will decline.':'Card ending 4421 is Active again.';};
+$('#app-sync').onclick=()=>{$('#app-note').textContent='Synced just now: balance $2,450, spent $1,180 of $3,000.'};
+/* booking */
+const bookings=new Set();
+$('#bk-btn').onclick=()=>{const name=$('#bk-name').value.trim(),phone=$('#bk-phone').value.trim(),
+city=$('#bk-city').value,date=$('#bk-date').value,out=$('#bk-out');
+if(!name){out.innerHTML='<b>Refused:</b> enter your name.';return}
+if(!/^01[3-9]\d{8}$/.test(phone)){out.innerHTML='<b>Refused:</b> enter a valid BD mobile like 01712345678.';return}
+if(!date){out.innerHTML='<b>Refused:</b> pick a date for the launch review.';return}
+const today=new Date();today.setHours(0,0,0,0);
+if(new Date(date+'T00:00:00')<today){out.innerHTML='<b>Refused:</b> that date is in the past — pick a future date.';return}
+const key=phone+'|'+city+'|'+date;
+if(bookings.has(key)){out.innerHTML='<b>Refused:</b> duplicate request — this mobile already booked '+city+' on '+date+'.';return}
+bookings.add(key);
+out.innerHTML='<b>Launch review requested:</b> '+name+', '+city+', '+date+'. Demo only — nothing was sent.';};
+/* letters copy */
+$$('[data-copy]').forEach(b=>b.onclick=()=>{const text=document.getElementById(b.dataset.copy).textContent;
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(()=>{});
+$('#letter-out').textContent='Copied: '+(b.dataset.copy==='letter-en'?'English':'Bangla')+' cardholder letter.';});
+/* shop */
+const MODULES=[
+{name:'Fraud Shield Rules',cat:'Risk',price:39,desc:'Velocity, MCC and geo rules with duplicate-rule refusal.'},
+{name:'KYC Onboarding Flow',cat:'Growth',price:29,desc:'Application to issued card, decline reasons included.'},
+{name:'Dispute Desk Pro',cat:'Ops',price:34,desc:'Chargeback queue, evidence packs and deadlines.'},
+{name:'Interchange Optimizer',cat:'Growth',price:44,desc:'Program vs sponsor split labs and fee forecasting.'},
+{name:'Token Vault',cat:'Risk',price:27,desc:'Wallet tokens, revoke without reissuing plastic.'},
+{name:'Settlement Reconciler',cat:'Ops',price:31,desc:'Daily files matched to authorizations, CSV out.'}];
+let wish=new Set();
+function renderShop(){const q=$('#shop-q').value.trim().toLowerCase(),cat=$('#shop-cat').value,sort=$('#shop-sort').value;
+let items=MODULES.filter(m=>(!cat||m.cat===cat)&&(!q||(m.name+' '+m.desc).toLowerCase().includes(q)));
+if(sort==='low')items=[...items].sort((a,b)=>a.price-b.price);
+if(sort==='high')items=[...items].sort((a,b)=>b.price-a.price);
+if(sort==='name')items=[...items].sort((a,b)=>a.name.localeCompare(b.name));
+$('#shop-grid').innerHTML=items.map(m=>'<div class="card shop-card"><span class="tag">'+m.cat+'</span><h3>'+m.name+'</h3>'+
+'<p class="note">'+m.desc+'</p><span class="price">$'+m.price+'</span>'+
+'<button class="mini '+(wish.has(m.name)?'mintb':'')+'" type="button" data-wish="'+m.name+'">'+(wish.has(m.name)?'Wishlisted ✓':'Add to wishlist')+'</button></div>').join('');
+$('#shop-empty').hidden=items.length>0;
+$$('#shop-grid [data-wish]').forEach(b=>b.onclick=()=>{const n=b.dataset.wish;
+wish.has(n)?wish.delete(n):wish.add(n);
+$('#wish-count').textContent=wish.size+(wish.size===1?' item':' items');renderShop();});}
+$('#shop-q').addEventListener('input',renderShop);
+$('#shop-cat').addEventListener('change',renderShop);
+$('#shop-sort').addEventListener('change',renderShop);
+renderShop();
+/* checkout */
+let total=69.60;
+$('#ck-apply').onclick=()=>{const code=$('#ck-coupon').value.trim().toUpperCase(),out=$('#ck-out');
+if(code==='KARDLINE10'){total=62.64;$('#ck-total').textContent='$62.64';
+out.innerHTML='Coupon KARDLINE10 applied: $87.00 → $69.60 Launch Offer −20% → <b>$62.64</b>. Demo checkout — no real payment.';}
+else{total=69.60;$('#ck-total').textContent='$69.60';
+out.innerHTML='<b>Refused:</b> coupon not recognised. Total stays $69.60 after Launch Offer −20%. Demo checkout — no real payment.'}};
+$$('[data-pay]').forEach(b=>b.onclick=()=>{$('#ck-out').innerHTML='<b>'+b.dataset.pay+' (demo):</b> total $'+total.toFixed(2)+'. No real payment is taken — this is a demo checkout.'});
+/* theme + currency + mascot */
+let theme=localStorage.getItem('kardline-theme')||'light';
+function applyTheme(){document.documentElement.dataset.theme=theme;$('#theme-btn').textContent=theme==='dark'?'Light':'Dark'}
+const toggleTheme=()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('kardline-theme',theme);applyTheme()};
+applyTheme();
+$('#theme-btn').onclick=toggleTheme;
+$('#set-theme').onclick=()=>{toggleTheme();$('#set-out').textContent='Theme: '+theme+' (persisted).'};
+let cur=localStorage.getItem('kardline-cur')||'USD';
+function applyCur(){$('#cur-btn').textContent=cur;
+$$('[data-usd]').forEach(el=>{const v=+el.dataset.usd;
+el.textContent=cur==='BDT'?'৳'+Math.round(v*122).toLocaleString('en-US'):'$'+v.toLocaleString('en-US')});}
+applyCur();
+const toggleCur=()=>{cur=cur==='USD'?'BDT':'USD';localStorage.setItem('kardline-cur',cur);applyCur()};
+$('#cur-btn').onclick=toggleCur;
+$('#set-cur').onclick=()=>{toggleCur();$('#set-out').textContent='Currency: '+cur+' (demo rate of 122 BDT per USD).';};
+const mascot=$('#forge-signature-mascot');
+if(localStorage.getItem('kardline-mascot')==='hidden'&&mascot)mascot.style.display='none';
+$('#set-mascot').onclick=()=>{if(!mascot)return;const hide=mascot.style.display!=='none';
+mascot.style.display=hide?'none':'';localStorage.setItem('kardline-mascot',hide?'hidden':'shown');
+$('#set-mascot').textContent=hide?'Show mascot':'Hide mascot';
+$('#set-out').textContent=hide?'Signature mascot hidden.':'Signature mascot shown.'};
+</script>
+</body>
+</html>

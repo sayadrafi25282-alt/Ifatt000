@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALDORNE — Private Aviation Charter &amp; Fractional OS | UI/UX FORGE</title>
+<meta name="description" content="24-screen old-money private aviation OS: charter desk, fleet board, fractional shares, jet cards, empty legs, crew, maintenance, aviation labs and member phone app. Original fictional brand, demo data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e3;--paper:#fffaf0;--ink:#2a1c1e;--muted:#7d6a63;--burg:#4a1420;--burg2:#631c2c;--navy:#16283f;--gold:#b08d4f;--goldbg:#f3e7cf;--mint:#1e7a5a;--mintbg:#e0efe6;--rose:#b03a48;--rosebg:#f7e3e0;--line:#e2d3b8;--chip:#efe3cb;--shadow:0 24px 50px rgba(74,20,32,.16)}
+[data-theme="dark"]{--bg:#160d12;--paper:#22141b;--ink:#f3e8d5;--muted:#bfa794;--burg:#e8b7c2;--burg2:#3a1622;--navy:#a9c4e4;--gold:#d4af6e;--goldbg:#33270f;--mint:#5fd3a5;--mintbg:#123528;--rose:#ff93a2;--rosebg:#3d1620;--line:#46303a;--chip:#2e1e26;--shadow:0 24px 50px rgba(0,0,0,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Jost','Hind Siliguri',sans-serif;line-height:1.55}
+.bn{font-family:'Hind Siliguri',sans-serif}.mono{font-family:'IBM Plex Mono',monospace}.serif{font-family:'Cormorant Garamond',serif}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:9px 12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* centred newspaper masthead — signature layout */
+.masthead{border-top:6px double var(--gold);border-bottom:1px solid var(--line);text-align:center;padding:20px 18px 14px;background:var(--paper)}
+.masthead .est{letter-spacing:.42em;font-size:10px;font-weight:600;color:var(--gold);text-transform:uppercase}
+.brand{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,6vw,58px);font-weight:700;letter-spacing:.22em;color:var(--burg);line-height:1.05}
+.brand small{display:block;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.38em;color:var(--muted);font-weight:600;margin-top:4px}
+.mast-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tbtn{background:transparent;color:var(--burg);border:1px solid var(--gold);border-radius:99px;padding:6px 16px;font-weight:600;font-size:13px;letter-spacing:.06em}
+.tbtn.buy{background:var(--burg2);color:#f7ecd4;border-color:var(--burg2)}
+[data-theme="dark"] .tbtn.buy{color:#f7ecd4}
+.ledger{position:sticky;top:0;z-index:50;display:flex;gap:2px;overflow-x:auto;background:var(--burg2);padding:8px 12px;scrollbar-width:none}
+.ledger::-webkit-scrollbar{display:none}
+.ledger button{flex:0 0 auto;background:transparent;border:1px solid transparent;color:#e9d9bd;padding:7px 13px;border-radius:3px;font-size:13px;letter-spacing:.08em;font-weight:500}
+.ledger button i{font-family:'Cormorant Garamond',serif;font-style:normal;color:var(--gold);margin-right:6px;font-weight:700}
+.ledger button.on{background:rgba(247,236,212,.14);border-color:var(--gold);color:#fff8e8}
+main{max-width:1220px;margin:0 auto;padding:26px 18px 110px}
+section.sec{display:none;animation:rise .45s ease}
+section.sec.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.34em;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6.4vw,72px);line-height:1.02;font-weight:600;color:var(--burg)}
+h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.4vw,44px);font-weight:600;color:var(--burg);line-height:1.1}
+h3{font-size:17px;letter-spacing:.04em}
+.lede{color:var(--muted);max-width:640px;margin-top:12px;font-size:17px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);padding:16px}
+.kpi b{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--burg);display:block;line-height:1}
+.kpi span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card{background:var(--paper);border:1px solid var(--line);padding:22px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.bar-row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--burg2),var(--gold));border-radius:99px;transition:width .8s ease}
+.btn{background:var(--burg2);color:#f7ecd4;border:1px solid var(--burg2);padding:10px 20px;border-radius:3px;font-weight:600;letter-spacing:.06em}
+.btn.ghost{background:transparent;color:var(--burg);border-color:var(--gold)}
+.btn.sm{padding:6px 13px;font-size:13px}
+.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:600;background:var(--goldbg);color:var(--burg)}
+.pill.ok{background:var(--mintbg);color:var(--mint)}.pill.warn{background:var(--rosebg);color:var(--rose)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;letter-spacing:.12em;font-size:11px;text-transform:uppercase;color:var(--gold);padding:10px 8px;border-bottom:2px solid var(--gold)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tblwrap{overflow-x:auto}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.tools input[type=search]{flex:1;min-width:180px}
+.msg{margin-top:12px;font-weight:600}.msg.err{color:var(--rose)}.msg.ok{color:var(--mint)}
+.reggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:860px){.reggrid{grid-template-columns:repeat(2,1fr)}}
+.reggrid button{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);padding:15px;text-align:left;color:var(--ink)}
+.reggrid button b{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--burg);display:block}
+.reggrid button span{font-size:12.5px;color:var(--muted)}
+/* CSS-3D private jet centrepiece */
+.stage{perspective:1100px;background:linear-gradient(180deg,#1b2c47,#3c2a3a 62%,#6b3a3a);border:1px solid var(--gold);min-height:380px;position:relative;overflow:hidden;display:grid;place-items:center}
+.stage .sun{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#ffe9b8,#e8b96a 60%,transparent 72%);top:36px;right:44px;opacity:.9}
+.stage .cloud{position:absolute;background:rgba(255,250,240,.75);border-radius:99px;filter:blur(2px);animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(20px)}}
+.orbit{position:absolute;width:430px;height:430px;border:1px dashed rgba(232,201,140,.55);border-radius:50%;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.jetwrap{transform-style:preserve-3d;transition:transform .25s ease;position:relative;z-index:2;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-14px}}
+.jet{position:relative;width:400px;max-width:82vw;height:150px}
+.fuselage{position:absolute;left:20px;top:56px;width:350px;height:52px;background:linear-gradient(180deg,#fffaf0,#e9dcc2 55%,#c9b48c);border-radius:60px 90px 70px 40px;box-shadow:0 26px 34px rgba(0,0,0,.4)}
+.stripe{position:absolute;left:34px;top:92px;width:320px;height:7px;background:linear-gradient(90deg,var(--burg2),var(--gold));border-radius:99px}
+.cockpit{position:absolute;right:52px;top:64px;width:52px;height:20px;background:#16283f;border-radius:60px 80px 20px 20px;transform:skewX(-18deg)}
+.win{position:absolute;top:74px;width:13px;height:13px;border-radius:50%;background:#22364f;border:2px solid #b08d4f}
+.tailfin{position:absolute;left:14px;top:2px;width:64px;height:66px;background:linear-gradient(160deg,#631c2c,#4a1420);clip-path:polygon(78% 100%,18% 100%,46% 0,92% 0);color:#e8c98c;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;display:grid;place-items:center}
+.tailwing{position:absolute;left:6px;top:96px;width:78px;height:16px;background:#e9dcc2;clip-path:polygon(0 30%,100% 0,88% 100%,12% 100%)}
+.wing{position:absolute;left:150px;top:100px;width:150px;height:34px;background:linear-gradient(180deg,#f3e7cf,#b49b6e);clip-path:polygon(0 0,72% 22%,100% 100%,26% 82%)}
+.engine{position:absolute;left:238px;top:112px;width:54px;height:24px;background:linear-gradient(180deg,#fffaf0,#c9b48c);border-radius:99px;border:2px solid #8a6f42}
+.jetname{position:absolute;left:120px;top:66px;letter-spacing:.34em;font-size:12px;font-weight:700;color:#4a1420}
+.fchip{position:absolute;z-index:3;background:rgba(255,250,240,.92);color:#4a1420;border:1px solid var(--gold);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600;box-shadow:0 12px 24px rgba(0,0,0,.3);animation:floaty 6s ease-in-out infinite}
+.lab label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:10px 0 4px}
+.lab input{width:100%}
+.lab .out{margin-top:14px;background:var(--goldbg);border:1px solid var(--line);padding:14px;font-size:15px;min-height:52px}
+.phone{width:300px;max-width:88vw;margin:0 auto;background:#160d12;border-radius:38px;padding:14px;box-shadow:var(--shadow)}
+.phone .scr{background:linear-gradient(180deg,#2c1220,#4a1420);color:#f7ecd4;border-radius:28px;padding:22px 18px;min-height:480px;display:flex;flex-direction:column}
+.phone .tabs{display:flex;gap:6px;margin-top:auto;padding-top:16px}
+.phone .tabs button{flex:1;background:rgba(247,236,212,.12);color:#f7ecd4;border:1px solid rgba(232,201,140,.5);border-radius:99px;padding:7px 2px;font-size:12px;font-weight:600}
+.phone .tabs button.on{background:var(--gold);color:#2a1c1e}
+.plan{display:flex;flex-direction:column;gap:8px}.plan b{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--burg)}
+.plan .price{font-size:24px;font-weight:700}
+.dock{display:none}
+@media(max-width:700px){.dock{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--burg2);border:1px solid var(--gold);border-radius:99px;padding:7px;gap:4px}
+.dock button{flex:1;background:transparent;border:0;color:#e9d9bd;font-size:12px;font-weight:600;padding:8px 2px;border-radius:99px}
+.dock button.buy{background:var(--gold);color:#2a1c1e}}
+.overlay{display:none;position:fixed;inset:0;background:rgba(22,13,18,.62);z-index:90;place-items:start center;padding:70px 16px}
+.overlay.on{display:grid}
+.palette{background:var(--paper);border:1px solid var(--gold);max-width:620px;width:100%;padding:22px;max-height:74vh;overflow:auto}
+.palette button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 6px;color:var(--ink)}
+.palette button i{font-family:'Cormorant Garamond',serif;color:var(--gold);margin-right:10px;font-weight:700}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:26px 18px 90px;font-size:13.5px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="masthead">
+<div class="est">Est. 1962 · Dhaka · Chattogram · Khulna · Sylhet</div>
+<div class="brand">VALDORNE<small>PRIVATE AVIATION · CHARTER &amp; FRACTIONAL OS</small></div>
+<div class="mast-tools">
+<button class="tbtn" id="theme-btn">Dark</button>
+<button class="tbtn" id="cur-btn">USD $</button>
+<button class="tbtn" id="cmdk-btn">Ctrl+K · 24 screens</button>
+<button class="tbtn buy" data-go="checkout">Buy this kit — <span data-usd="69.60">$69.60</span></button>
+</div>
+</header>
+<nav class="ledger" id="ledger" aria-label="Screens"></nav>
+<main>
+<section class="sec" id="scr-overview">
+<div class="hero">
+<div>
+<div class="eyebrow">Charter desk · Fractional · Jet card</div>
+<h1>The sky, kept <em>like an estate.</em></h1>
+<p class="lede">One quiet ledger for charter bookings, fractional shares, jet-card hours, empty legs, crew and maintenance — run the way an old house runs its grounds: nothing hurried, nothing lost. Demo data is fictional and labelled.</p>
+<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-go="booking">Book a charter</button><button class="btn ghost" data-go="labs">Open aviation labs</button></p>
+</div>
+<div class="stage" id="stage" aria-label="3D private jet">
+<div class="sun"></div><div class="orbit"></div>
+<div class="cloud" style="width:150px;height:34px;left:36px;top:70px"></div>
+<div class="cloud" style="width:110px;height:26px;right:60px;bottom:64px;animation-delay:-4s"></div>
+<div class="jetwrap" id="jetwrap"><div class="jet">
+<div class="tailfin">V</div><div class="tailwing"></div><div class="fuselage"></div><div class="stripe"></div><div class="cockpit"></div>
+<div class="jetname">VALDORNE</div>
+<span class="win" style="left:150px"></span><span class="win" style="left:182px"></span><span class="win" style="left:214px"></span><span class="win" style="left:246px"></span><span class="win" style="left:278px"></span>
+<div class="wing"></div><div class="engine"></div>
+</div></div>
+<span class="fchip" style="left:18px;top:18px">48 aircraft, four bases</span>
+<span class="fchip" style="right:18px;top:120px;animation-delay:-2s">96.4% on-time departures</span>
+<span class="fchip" style="left:24px;bottom:20px;animation-delay:-3s">Since 1962</span>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi"><b>48</b><span>Aircraft in fleet</span></div>
+<div class="kpi"><b>96.4%</b><span>On-time departures</span></div>
+<div class="kpi"><b>12,480</b><span>Flight hours / year</span></div>
+<div class="kpi"><b>214</b><span>Member families</span></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Fleet by cabin class</h3>
+<div class="bar-row"><span>Light jets</span><div class="bar"><i style="width:29%"></i></div><b>14</b></div>
+<div class="bar-row"><span>Midsize jets</span><div class="bar"><i style="width:38%"></i></div><b>18</b></div>
+<div class="bar-row"><span>Heavy jets</span><div class="bar"><i style="width:23%"></i></div><b>11</b></div>
+<div class="bar-row"><span>Ultra-long-range</span><div class="bar"><i style="width:10%"></i></div><b>5</b></div>
+<p class="mono" style="color:var(--muted);font-size:13px">14 + 18 + 11 + 5 = 48 aircraft</p></div>
+<div class="card"><h3>Flight hours by programme</h3>
+<div class="bar-row"><span>Charter · 60%</span><div class="bar"><i style="width:60%"></i></div><b>7,488</b></div>
+<div class="bar-row"><span>Fractional · 30%</span><div class="bar"><i style="width:30%"></i></div><b>3,744</b></div>
+<div class="bar-row"><span>Jet card · 10%</span><div class="bar"><i style="width:10%"></i></div><b>1,248</b></div>
+<p class="mono" style="color:var(--muted);font-size:13px">7,488 + 3,744 + 1,248 = 12,480 hours</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>House registers — twelve ledgers, each with search, filter, add, advance and CSV export</h3>
+<div class="reggrid" id="reggrid"></div></div>
+</section>
+
+<section class="sec" id="scr-board">
+<div class="eyebrow">Fleet board</div><h2>Four bases, one board.</h2>
+<p class="lede">Aircraft by home base. The board and the fleet register stay in step — advance a tail in the register and its status follows here.</p>
+<div class="kpis">
+<div class="kpi"><b>18</b><span>Dhaka base</span></div>
+<div class="kpi"><b>12</b><span>Chattogram base</span></div>
+<div class="kpi"><b>10</b><span>Sylhet base</span></div>
+<div class="kpi"><b>8</b><span>Khulna base</span></div>
+</div>
+<p class="mono" style="color:var(--muted);font-size:13px;margin-bottom:14px">18 + 12 + 10 + 8 = 48 aircraft</p>
+<div class="card tblwrap"><table><thead><tr><th>Tail</th><th>Aircraft</th><th>Base</th><th>Next sector</th><th>Status</th></tr></thead>
+<tbody id="board-rows"></tbody></table></div>
+</section>
+
+<section class="sec" id="scr-member">
+<div class="eyebrow">Member 360</div><h2>Farhana Islam, member since 2019.</h2>
+<p class="lede">One page for the member, the share, the card balance and the next departure — the same figures the phone app shows.</p>
+<div class="kpis">
+<div class="kpi"><b>1/8</b><span>Fractional share</span></div>
+<div class="kpi"><b>$111,250</b><span>Jet-card balance</span></div>
+<div class="kpi"><b>100 h</b><span>Share hours / year</span></div>
+<div class="kpi"><b>VD-4101</b><span>Next charter</span></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Next departure</h3>
+<p style="margin-top:10px"><b>VD-4101</b> · Dhaka → Cox's Bazar · departs <b>09:30</b><br>
+Aircraft <span class="mono">VD-204</span> · Midsize cabin, 8 seats<br>
+Charter value <b data-usd="18400">$18,400</b> · Status <span class="pill ok">Confirmed</span><br>
+Catering confirmed · Ground car at 08:15</p>
+<p class="bn" style="margin-top:10px">আপনার বিমান প্রস্তুত — সকাল ৯:৩০-এ ছাড়বে।</p></div>
+<div class="card"><h3>House notes</h3>
+<p style="margin-top:10px">Prefers window seat 2A, still water, no coriander. Grandchildren travel in December — two child seats held. Renewal of the 1/8 share falls due in March; the steward writes in February, never by surprise.</p>
+<p style="margin-top:12px"><button class="btn sm" data-go="phone">See member phone app</button> <button class="btn sm ghost" data-go="letters">Write to member</button></p></div>
+</div>
+</section>
+
+<section class="sec" id="scr-register">
+<div class="eyebrow" id="reg-eyebrow">Register</div><h2 id="reg-title">Register</h2>
+<p class="lede" id="reg-lede"></p>
+<div class="tools">
+<input type="search" id="reg-search" placeholder="Search this register…" aria-label="Search register">
+<select id="reg-filter" aria-label="Filter by status"></select>
+<button class="btn ghost sm" id="reg-csv">Export CSV</button>
+</div>
+<div class="card tblwrap"><table><thead><tr id="reg-head"></tr></thead><tbody id="reg-rows"></tbody></table>
+<p class="msg" id="reg-empty" hidden>No entries match — the ledger is honestly empty for that search.</p></div>
+<form class="card" id="reg-add" style="margin-top:16px">
+<h3>Add an entry</h3>
+<div class="tools">
+<input id="add-id" placeholder="Reference (e.g. VD-4105)" required>
+<input id="add-name" placeholder="Name / title" required>
+<input id="add-detail" placeholder="Detail" required>
+<input id="add-amount" placeholder="Amount $" type="number" min="0" step="0.01" required>
+<button class="btn sm" type="submit">Add to ledger</button>
+</div>
+<p class="msg" id="reg-msg" role="status"></p>
+</form>
+</section>
+<section class="sec" id="scr-labs">
+<div class="eyebrow">Aviation labs</div><h2>Four sums, shown in the open.</h2>
+<p class="lede">Every figure a member is quoted can be worked in front of them. Defaults are prefilled; impossible inputs are refused, never quietly corrected.</p>
+<div class="grid2" style="margin-top:20px">
+<div class="card lab"><h3>Charter quote</h3>
+<label>Flight hours</label><input id="q-hours" type="number" step="0.1" value="2.5">
+<label>Hourly rate $</label><input id="q-rate" type="number" value="6800">
+<label>Landing &amp; handling $</label><input id="q-land" type="number" value="1200">
+<label>Catering $</label><input id="q-cat" type="number" value="200">
+<p style="margin-top:14px"><button class="btn sm" id="q-btn">Work the quote</button></p>
+<div class="out" id="q-out">Press the button — the working appears here.</div></div>
+<div class="card lab"><h3>Fractional share</h3>
+<label>Aircraft value $</label><input id="f-value" type="number" value="12000000">
+<label>Share denominator (1/n)</label><input id="f-n" type="number" value="8">
+<label>Aircraft hours / year</label><input id="f-hours" type="number" value="800">
+<label>Monthly management $</label><input id="f-mgmt" type="number" value="9600">
+<p style="margin-top:14px"><button class="btn sm" id="f-btn">Work the share</button></p>
+<div class="out" id="f-out">Press the button — the working appears here.</div></div>
+<div class="card lab"><h3>Empty-leg saving</h3>
+<label>List charter price $</label><input id="e-list" type="number" value="22000">
+<label>Empty-leg price $</label><input id="e-price" type="number" value="13200">
+<p style="margin-top:14px"><button class="btn sm" id="e-btn">Work the saving</button></p>
+<div class="out" id="e-out">Press the button — the working appears here.</div></div>
+<div class="card lab"><h3>Jet-card burn</h3>
+<label>Card deposit $</label><input id="j-dep" type="number" value="250000">
+<label>Hourly rate $</label><input id="j-rate" type="number" value="7500">
+<label>Hours flown</label><input id="j-flown" type="number" step="0.1" value="18.5">
+<p style="margin-top:14px"><button class="btn sm" id="j-btn">Work the balance</button></p>
+<div class="out" id="j-out">Press the button — the working appears here.</div></div>
+</div>
+</section>
+
+<section class="sec" id="scr-phone">
+<div class="eyebrow">Member phone app</div><h2>The house, in her pocket.</h2>
+<p class="lede" style="margin-bottom:22px">The same departure, balance and share as Member 360 — nothing restated, nothing invented.</p>
+<div class="phone"><div class="scr">
+<div style="letter-spacing:.34em;font-size:10px;color:#e8c98c;font-weight:700">VALDORNE · MEMBER</div>
+<div class="serif" style="font-size:30px;margin-top:8px">Assalamu alaikum,<br>Farhana Islam</div>
+<p class="bn" style="margin-top:6px;color:#e9d9bd">আপনার বিমান প্রস্তুত</p>
+<div style="background:rgba(247,236,212,.1);border:1px solid rgba(232,201,140,.5);padding:16px;margin-top:18px">
+<div class="mono" style="font-size:12px;color:#e8c98c">VD-4101 · CONFIRMED</div>
+<div class="serif" style="font-size:26px">Dhaka → Cox's Bazar</div>
+<p>Departs <b>09:30</b> · Aircraft VD-204<br>Charter <b>$18,400</b> · Catering confirmed</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+<div style="background:rgba(247,236,212,.1);padding:12px"><div class="mono" style="font-size:11px;color:#e8c98c">JET CARD</div><b style="font-size:20px">$111,250</b><br><span style="font-size:13px">14.8 h remaining</span></div>
+<div style="background:rgba(247,236,212,.1);padding:12px"><div class="mono" style="font-size:11px;color:#e8c98c">SHARE</div><b style="font-size:20px">1/8 · 100 h</b><br><span style="font-size:13px">per year</span></div>
+</div>
+<p class="msg" id="app-msg" role="status" style="color:#e8c98c"></p>
+<p style="margin-top:12px"><button class="btn" id="app-checkin" style="width:100%">Check in for VD-4101</button></p>
+<div class="tabs" id="app-tabs">
+<button class="on" data-tab="Flights">Flights</button><button data-tab="Aircraft">Aircraft</button><button data-tab="Concierge">Concierge</button><button data-tab="More">More</button>
+</div>
+</div></div>
+</section>
+
+<section class="sec" id="scr-booking">
+<div class="eyebrow">Charter booking</div><h2>Request a departure.</h2>
+<p class="lede">A demo desk — no real flight is booked and no payment is taken. Bangladeshi mobile numbers are checked, past dates and duplicate requests are refused.</p>
+<form class="card" id="book-form" style="margin-top:20px;max-width:640px">
+<div class="lab">
+<label>Full name</label><input id="bk-name" required placeholder="e.g. Arif Rahman">
+<label>Mobile (BD)</label><input id="bk-mobile" required placeholder="01XXXXXXXXX">
+<label>Home base</label><select id="bk-base"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option></select>
+<label>Destination</label><input id="bk-dest" required placeholder="e.g. Cox's Bazar">
+<label>Departure date</label><input id="bk-date" type="date" required>
+</div>
+<p style="margin-top:16px"><button class="btn" type="submit">Send charter request</button></p>
+<p class="msg" id="bk-msg" role="status"></p>
+</form>
+</section>
+
+<section class="sec" id="scr-letters">
+<div class="eyebrow">Correspondence</div><h2>Letters, in two tongues.</h2>
+<p class="lede" style="margin-bottom:16px">The steward writes properly — English for the file, Bangla for the family.</p>
+<p style="display:flex;gap:8px;margin-bottom:16px"><button class="btn sm" id="let-en">English</button><button class="btn sm ghost" id="let-bn">বাংলা</button></p>
+<div class="card" style="max-width:680px">
+<p class="mono" style="font-size:12px;color:var(--gold)">VD-4101 · DHAKA → COX'S BAZAR</p>
+<div id="let-body" style="margin-top:10px;font-size:17px"></div>
+</div>
+</section>
+<section class="sec" id="scr-plans">
+<div class="eyebrow">Programmes</div><h2>Ways to hold the sky.</h2>
+<p class="lede">Demo programme prices, shown so a buyer of this kit can see the shop working — search, filter, sort and wishlist included.</p>
+<div class="tools">
+<input type="search" id="plan-search" placeholder="Search programmes…" aria-label="Search programmes">
+<select id="plan-filter" aria-label="Filter programmes"><option value="">All programmes</option><option>Jet card</option><option>Fractional</option><option>Membership</option></select>
+<select id="plan-sort" aria-label="Sort programmes"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+</div>
+<div class="grid3" id="plan-grid"></div>
+<p class="msg" id="plan-empty" hidden>No programme matches — honestly empty, try another word.</p>
+</section>
+
+<section class="sec" id="scr-reviews">
+<div class="eyebrow">House book</div><h2>What members write.</h2>
+<p class="lede">Demo entries written for this kit — these are not real customer reviews, and the live shop carries no fake reviews.</p>
+<div class="grid3" style="margin-top:20px">
+<div class="card"><div class="serif" style="font-size:24px;color:var(--burg)">“The board never lies about a tail.”</div><p style="color:var(--muted);margin-top:8px">Demo entry · Fractional member, Dhaka</p></div>
+<div class="card"><div class="serif" style="font-size:24px;color:var(--burg)">“Empty legs paid for our winter.”</div><p style="color:var(--muted);margin-top:8px">Demo entry · Charter desk, Chattogram</p></div>
+<div class="card"><div class="serif" style="font-size:24px;color:var(--burg)">“My card balance, to the taka.”</div><p style="color:var(--muted);margin-top:8px">Demo entry · Jet-card member, Sylhet</p></div>
+</div>
+</section>
+
+<section class="sec" id="scr-pricing">
+<div class="eyebrow">This kit</div><h2>VALDORNE, for your house.</h2>
+<p class="lede">24 screens: charter desk, fleet board, member 360, twelve registers, aviation labs, member phone app, booking, correspondence, programmes shop, house book, pricing, checkout and settings.</p>
+<div class="grid3" style="margin-top:22px">
+<div class="card plan"><b>Starter</b><span class="price" data-usd="87">$87</span><span>Single project licence, HTML source, dark + light.</span><button class="btn ghost sm" data-go="checkout">Choose Starter</button></div>
+<div class="card plan" style="border-top:3px solid var(--gold)"><b>Studio</b><span class="price" data-usd="147">$147</span><span>Client projects, Figma file in preparation, priority updates.</span><button class="btn sm" data-go="checkout">Choose Studio</button></div>
+<div class="card plan"><b>Agency</b><span class="price" data-usd="247">$247</span><span>Agency licence includes full source code and resale of finished client work.</span><button class="btn ghost sm" data-go="checkout">Choose Agency</button></div>
+</div>
+<p style="margin-top:16px;color:var(--muted)">Launch Offer −20% is applied at checkout. Figma file in preparation for this kit — HTML is complete today.</p>
+</section>
+
+<section class="sec" id="scr-checkout">
+<div class="eyebrow">Demo checkout</div><h2>Settle the account.</h2>
+<p class="lede">A demonstration only — no real payment is taken here.</p>
+<div class="card" style="margin-top:20px;max-width:560px">
+<table><tbody>
+<tr><td>VALDORNE kit (Starter)</td><td style="text-align:right" data-usd="87">$87.00</td></tr>
+<tr><td>Launch Offer −20%</td><td style="text-align:right" id="co-launch">−$17.40</td></tr>
+<tr><td><b>Subtotal</b></td><td style="text-align:right"><b id="co-sub">$69.60</b></td></tr>
+<tr id="co-coupon-row" hidden><td>Coupon VALDORNE10 −10%</td><td style="text-align:right">−$6.96</td></tr>
+<tr><td><b>Total</b></td><td style="text-align:right"><b id="co-total">$69.60</b></td></tr>
+</tbody></table>
+<div class="tools"><input id="co-code" placeholder="Coupon code (try VALDORNE10)"><button class="btn sm ghost" id="co-apply">Apply</button></div>
+<div class="tools" role="radiogroup" aria-label="Payment method">
+<button class="btn sm ghost pay" data-pay="bKash">bKash (demo)</button>
+<button class="btn sm ghost pay" data-pay="Nagad">Nagad (demo)</button>
+<button class="btn sm ghost pay" data-pay="Card">Card (demo)</button>
+</div>
+<p><button class="btn" id="co-pay">Pay <span id="co-pay-amt">$69.60</span> — demo</button></p>
+<p class="msg" id="co-msg" role="status"></p>
+</div>
+</section>
+
+<section class="sec" id="scr-settings">
+<div class="eyebrow">Settings</div><h2>House preferences.</h2>
+<div class="card" style="margin-top:20px;max-width:560px">
+<p style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><span>Theme</span><button class="btn sm ghost" id="set-theme">Toggle dark / light</button></p>
+<p style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><span>Currency (demo rate of 122 BDT per USD)</span><button class="btn sm ghost" id="set-cur">Toggle USD / BDT</button></p>
+<p style="display:flex;justify-content:space-between;align-items:center;padding:10px 0"><span>Signature mascot</span><button class="btn sm ghost" id="set-mascot">Hide mascot</button></p>
+<p class="msg" id="set-msg" role="status"></p>
+<p style="color:var(--muted);margin-top:10px">Preferences persist on this device. The mascot is a removable signature — hide it here, or delete its marked code block; the design stands without it.</p>
+</div>
+</section>
+</main>
+<footer>VALDORNE is an original fictional brand; all people, aircraft and figures are demo data. Built for UI/UX FORGE · Figma file in preparation · Agency licence includes full source code.</footer>
+<div class="overlay" id="overlay"><div class="palette">
+<h3>24 screens — go anywhere</h3>
+<div id="palette-list" style="margin-top:10px"></div>
+<p style="margin-top:12px"><button class="btn sm ghost" id="palette-close">Close (Esc)</button></p>
+</div></div>
+<nav class="dock" aria-label="Phone dock">
+<button data-go="overview">Desk</button><button data-go="board">Fleet</button><button data-go="labs">Labs</button><button data-go="phone">App</button><button class="buy" data-go="checkout">Buy</button>
+</nav>
+<!-- ===== Blouver S signature mascot — removable block: delete from here to the closing marker and the design works unchanged ===== -->
+<div id="mascot" aria-hidden="true" style="position:fixed;right:16px;bottom:76px;z-index:55;width:44px;height:44px;pointer-events:none;transition:transform .3s ease">
+<div style="width:30px;height:30px;margin:7px auto;background:linear-gradient(145deg,#dff6ff,#9fd8ef 45%,#5aa7c9);clip-path:polygon(50% 0,100% 38%,72% 100%,28% 100%,0 38%);box-shadow:0 10px 20px rgba(22,40,63,.35)"></div>
+<div style="display:flex;justify-content:center;gap:7px;margin-top:-19px"><span style="width:5px;height:5px;border-radius:50%;background:#16283f"></span><span style="width:5px;height:5px;border-radius:50%;background:#16283f"></span></div>
+</div>
+<!-- ===== /signature mascot ===== -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const SCREENS=[['overview','I','Charter Desk'],['board','II','Fleet Board'],['member','III','Member 360'],['register','IV','Registers'],['labs','V','Aviation Labs'],['phone','VI','Member App'],['booking','VII','Booking'],['letters','VIII','Letters'],['plans','IX','Programmes'],['reviews','X','House Book'],['pricing','XI','Pricing'],['checkout','XII','Checkout'],['settings','XIII','Settings']];
+/* 12 sections + 12 registers = 24 screens in the directory */
+const REGS={
+charters:{t:'Charter Book',d:'Every booked sector, from request to wheels-up.',cols:['Reference','Member','Sector','Value','Status'],flow:['Requested','Confirmed','Boarding','Departed'],rows:[
+['VD-4101','Farhana Islam','Dhaka → Cox\'s Bazar',18400,'Confirmed'],
+['VD-4102','Arif Rahman','Chattogram → Dhaka',12400,'Requested'],
+['VD-4103','Imran Hossain','Dhaka → Sylhet',9800,'Boarding'],
+['VD-4104','Sajid Karim','Khulna → Dhaka',11200,'Departed']]},
+fleet:{t:'Fleet Register',d:'Tails, cabins and where each aircraft sleeps tonight.',cols:['Tail','Aircraft','Base · cabin','Value','Status'],flow:['Available','Booked','Maintenance','Available'],rows:[
+['VD-204','Valdorne Midsize 8','Dhaka · 8 seats',12400000,'Booked'],
+['VD-118','Valdorne Light 6','Chattogram · 6 seats',7400000,'Available'],
+['VD-312','Valdorne Heavy 12','Sylhet · 12 seats',19800000,'Available'],
+['VD-097','Valdorne Light 6','Khulna · 6 seats',7100000,'Maintenance']]},
+members:{t:'Member Roll',d:'214 member families and the programme each one holds.',cols:['Member no.','Family','Programme','Annual value','Status'],flow:['Active','Renewal due','Active'],rows:[
+['VM-001','Farhana Islam','Fractional 1/8 + jet card',115200,'Active'],
+['VM-002','Arif Rahman','Jet card 25 h',187500,'Active'],
+['VM-003','Imran Hossain','Membership',24000,'Renewal due'],
+['VM-004','Sajid Karim','Fractional 1/16',57600,'Active']]},
+shares:{t:'Fractional Shares',d:'Shares in named aircraft, hours and management in the open.',cols:['Share','Holder','Aircraft','Share value','Status'],flow:['Held','Renewal due','Held'],rows:[
+['VS-801','Farhana Islam','VD-204 · 1/8 · 100 h/yr',1500000,'Held'],
+['VS-802','Sajid Karim','VD-312 · 1/16 · 50 h/yr',1237500,'Held'],
+['VS-803','Nusrat Jahan','VD-118 · 1/8 · 100 h/yr',925000,'Renewal due'],
+['VS-804','Tanvir Ahmed','VD-204 · 1/4 · 200 h/yr',3000000,'Held']]},
+cards:{t:'Jet Cards',d:'Prepaid hours, burned down to the minute, never rounded against the member.',cols:['Card','Holder','Balance','Deposit','Status'],flow:['Active','Low balance','Active'],rows:[
+['JC-501','Farhana Islam','$111,250 · 14.8 h',250000,'Active'],
+['JC-502','Arif Rahman','$62,500 · 8.3 h',187500,'Active'],
+['JC-503','Nusrat Jahan','$9,000 · 1.2 h',125000,'Low balance'],
+['JC-504','Tanvir Ahmed','$300,000 · 40.0 h',375000,'Active']]},
+empty:{t:'Empty Legs',d:'Repositioning sectors sold honestly below list — the saving is shown, not implied.',cols:['Leg','Sector','Saving','Price','Status'],flow:['Open','Held','Sold'],rows:[
+['EL-301','Cox\'s Bazar → Dhaka','Save $8,800 · 40%',13200,'Open'],
+['EL-302','Sylhet → Dhaka','Save $5,400 · 36%',9600,'Open'],
+['EL-303','Dhaka → Chattogram','Save $4,200 · 35%',7800,'Held'],
+['EL-304','Khulna → Sylhet','Save $6,100 · 38%',9900,'Sold']]},
+crew:{t:'Crew Roster',d:'Captains and cabin crew, duty hours kept inside the rule.',cols:['Crew','Name','Role · base','Duty h / mo','Status'],flow:['On duty','Resting','On duty'],rows:[
+['CR-11','Capt. Rahman Chowdhury','Captain · Dhaka',62,'On duty'],
+['CR-12','Capt. Sharmin Akter','Captain · Chattogram',58,'On duty'],
+['CR-13','Faridul Islam','Cabin lead · Dhaka',71,'Resting'],
+['CR-14','Capt. Nabil Hasan','Captain · Sylhet',49,'On duty']]},
+maint:{t:'Maintenance Ledger',d:'Checks, snags and return-to-service, signed in order.',cols:['Job','Aircraft','Work','Cost','Status'],flow:['Booked','In hangar','Released'],rows:[
+['MX-701','VD-097','Annual inspection',48200,'In hangar'],
+['MX-702','VD-204','Tyre & brake change',6400,'Released'],
+['MX-703','VD-312','Avionics update',18900,'Booked'],
+['MX-704','VD-118','Cabin deep clean & polish',2100,'Released']]},
+catering:{t:'Catering Orders',d:'From the house kitchen to the cabin, confirmed before wheels-up.',cols:['Order','Flight','Menu','Cost','Status'],flow:['Ordered','Confirmed','Delivered'],rows:[
+['CT-901','VD-4101','Bengali breakfast for 6',200,'Confirmed'],
+['CT-902','VD-4103','Light lunch for 4',160,'Delivered'],
+['CT-903','VD-4102','Evening tea & dates',95,'Ordered'],
+['CT-904','VD-4104','Family dinner for 8',340,'Delivered']]},
+ground:{t:'Ground Transfers',d:'Cars at the steps, drivers who know the family.',cols:['Transfer','Member','Route','Cost','Status'],flow:['Booked','Car dispatched','Completed'],rows:[
+['GT-601','Farhana Islam','Gulshan → Dhaka hangar · 08:15',85,'Car dispatched'],
+['GT-602','Arif Rahman','Chattogram hangar → Agrabad',60,'Booked'],
+['GT-603','Imran Hossain','Sylhet hangar → Zindabazar',45,'Completed'],
+['GT-604','Sajid Karim','Khulna hangar → Sonadanga',40,'Booked']]},
+invoices:{t:'Invoices',d:'Every taka accounted — charter, management and card top-ups.',cols:['Invoice','Member','For','Amount','Status'],flow:['Issued','Paid','Paid'],rows:[
+['INV-2201','Farhana Islam','VD-4101 charter',18400,'Paid'],
+['INV-2202','Arif Rahman','Jet card top-up',62500,'Issued'],
+['INV-2203','Sajid Karim','Monthly management',4800,'Paid'],
+['INV-2204','Nusrat Jahan','Empty leg EL-303',7800,'Issued']]},
+safety:{t:'Safety Audits',d:'Independent audits, findings closed in writing.',cols:['Audit','Scope','Finding','Cost','Status'],flow:['Scheduled','In progress','Closed'],rows:[
+['SA-41','Dhaka base','All findings closed',12000,'Closed'],
+['SA-42','Chattogram base','Fuel farm signage',8500,'In progress'],
+['SA-43','Sylhet base','Crew rest records',8200,'Scheduled'],
+['SA-44','Khulna base','Hangar fire drill',7900,'Closed']]}
+};
+const REGKEYS=Object.keys(REGS);
+let curReg='charters';
+function go(id){$$('section.sec').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+$$('#ledger button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+document.title='VALDORNE — '+id+' | UI/UX FORGE';window.scrollTo(0,0);}
+$('#ledger').innerHTML=SCREENS.map(([id,r,n])=>`<button data-go="${id}"><i>${r}</i>${n}</button>`).join('');
+$('#reggrid').innerHTML=REGKEYS.map(k=>`<button data-reg="${k}"><b>${REGS[k].t}</b><span>${REGS[k].d}</span></button>`).join('');
+document.addEventListener('click',e=>{
+const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return;}
+const r=e.target.closest('[data-reg]');if(r){openReg(r.dataset.reg);}});
+function renderBoard(){$('#board-rows').innerHTML=REGS.fleet.rows.map((r,i)=>
+`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td>${r[2].split(' · ')[0]}</td><td>${['VD-4101 Dhaka → Cox\'s Bazar','VD-4102 Chattogram → Dhaka','—','Hangar, annual check'][i]||'—'}</td><td><span class="pill ${r[4]==='Available'?'ok':r[4]==='Maintenance'?'warn':''}">${r[4]}</span></td></tr>`).join('');}
+function openReg(k){curReg=k;const R=REGS[k];
+$('#reg-eyebrow').textContent='Register · '+(REGKEYS.indexOf(k)+1)+' of 12';
+$('#reg-title').textContent=R.t;$('#reg-lede').textContent=R.d;
+$('#reg-head').innerHTML=R.cols.map(c=>`<th>${c}</th>`).join('')+'<th>Advance</th>';
+$('#reg-filter').innerHTML='<option value="">All statuses</option>'+[...new Set(R.rows.map(r=>r[4]))].map(s=>`<option>${s}</option>`).join('');
+$('#reg-search').value='';$('#reg-msg').textContent='';renderReg();go('register');}
+function renderReg(){const R=REGS[curReg],q=$('#reg-search').value.trim().toLowerCase(),f=$('#reg-filter').value;
+const rows=R.rows.map((r,i)=>[r,i]).filter(([r])=>(!f||r[4]===f)&&(!q||r.join(' ').toLowerCase().includes(q)));
+$('#reg-rows').innerHTML=rows.map(([r,i])=>`<tr><td class="mono">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${typeof r[3]==='number'?money(r[3]):r[3]}</td><td><span class="pill ${/Confirmed|Active|Held|Open|Available|Paid|Closed|Released|Delivered|Completed/.test(r[4])?'ok':/Maintenance|Low|Renewal/.test(r[4])?'warn':''}">${r[4]}</span></td><td><button class="btn sm ghost" data-adv="${i}">Advance</button></td></tr>`).join('');
+$('#reg-empty').hidden=rows.length>0;
+$$('#reg-rows [data-adv]').forEach(b=>b.onclick=()=>{const R2=REGS[curReg],row=R2.rows[+b.dataset.adv];
+const ix=R2.flow.indexOf(row[4]);row[4]=R2.flow[Math.min(ix+1,R2.flow.length-1)];
+$('#reg-msg').className='msg ok';$('#reg-msg').textContent=row[0]+' advanced to '+row[4]+'.';
+renderReg();renderBoard();});}
+$('#reg-search').addEventListener('input',renderReg);
+$('#reg-filter').addEventListener('change',renderReg);
+$('#reg-add').addEventListener('submit',e=>{e.preventDefault();const R=REGS[curReg];
+const id=$('#add-id').value.trim(),name=$('#add-name').value.trim(),det=$('#add-detail').value.trim(),amt=parseFloat($('#add-amount').value);
+const m=$('#reg-msg');
+if(R.rows.some(r=>r[0].toLowerCase()===id.toLowerCase())){m.className='msg err';m.textContent='Refused — '+id+' is already in this ledger. References are never reused.';return;}
+if(!(amt>=0)){m.className='msg err';m.textContent='Refused — the amount must be zero or more.';return;}
+R.rows.push([id,name,det,amt,R.flow[0]]);e.target.reset();renderReg();renderBoard();
+m.className='msg ok';m.textContent=id+' entered in the '+R.t+' as '+R.flow[0]+'.';});
+$('#reg-csv').onclick=()=>{const R=REGS[curReg];
+const csv=[R.cols.join(','),...R.rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(','))].join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+a.download='valdorne-'+curReg+'.csv';a.click();};
+/* labs */
+const refuse=(el,why)=>{el.innerHTML='<b>Refused.</b> '+why;};
+$('#q-btn').onclick=()=>{const h=+$('#q-hours').value,r=+$('#q-rate').value,l=+$('#q-land').value,c=+$('#q-cat').value,o=$('#q-out');
+if(!(h>0&&r>0&&l>=0&&c>=0))return refuse(o,'Hours and rate must be above zero; fees cannot be negative.');
+o.innerHTML=`${h} h × ${money(r)}/h = <b>${money(h*r)}</b>, plus landing ${money(l)} and catering ${money(c)}.<br>Charter total: <b>${money(h*r+l+c)}</b> — the VD-4101 figure, to the dollar.`;};
+$('#f-btn').onclick=()=>{const v=+$('#f-value').value,n=+$('#f-n').value,h=+$('#f-hours').value,m=+$('#f-mgmt').value,o=$('#f-out');
+if(!(v>0&&n>=2&&h>0&&m>=0))return refuse(o,'A share needs an aircraft value, a denominator of 2 or more, and real hours.');
+o.innerHTML=`1/${n} of ${money(v)} = <b>${money(v/n)}</b> share value.<br>${h} h ÷ ${n} = <b>${(h/n).toFixed(0)} h/year</b> of flying; management ${money(m)}/month = <b>${money(m*12)}/year</b>.`;};
+$('#e-btn').onclick=()=>{const l=+$('#e-list').value,p=+$('#e-price').value,o=$('#e-out');
+if(!(l>0&&p>0&&p<l))return refuse(o,'An empty leg must cost less than list — otherwise it is not a saving.');
+o.innerHTML=`List ${money(l)} − empty leg ${money(p)} = <b>${money(l-p)} saved</b>, which is <b>${((l-p)/l*100).toFixed(0)}%</b> below list.`;};
+$('#j-btn').onclick=()=>{const d=+$('#j-dep').value,r=+$('#j-rate').value,f=+$('#j-flown').value,o=$('#j-out');
+if(!(d>0&&r>0&&f>=0&&f*r<=d))return refuse(o,'Flown hours cannot burn more than the deposit holds.');
+const bal=d-f*r;o.innerHTML=`${f} h × ${money(r)}/h = <b>${money(f*r)}</b> flown.<br>Balance <b>${money(bal)}</b> = <b>${(bal/r).toFixed(1)} h</b> remaining on the card.`;};
+/* phone */
+$('#app-checkin').onclick=()=>{$('#app-msg').textContent='Checked in — VD-4101, seat 2A. The car comes at 08:15.';$('#app-checkin').textContent='Checked in ✓';};
+$$('#app-tabs button').forEach(b=>b.onclick=()=>{$$('#app-tabs button').forEach(x=>x.classList.toggle('on',x===b));
+$('#app-msg').textContent=b.dataset.tab==='Flights'?'VD-4101 Dhaka → Cox\'s Bazar, 09:30, confirmed.':b.dataset.tab==='Aircraft'?'VD-204 · Midsize cabin, 8 seats, Dhaka base.':b.dataset.tab==='Concierge'?'Catering confirmed; ground car at 08:15.':'Share 1/8 · 100 h/year · jet card $111,250.';});
+/* booking */
+const booked=new Set();
+$('#book-form').addEventListener('submit',e=>{e.preventDefault();const m=$('#bk-msg');
+const name=$('#bk-name').value.trim(),mob=$('#bk-mobile').value.trim(),base=$('#bk-base').value,dest=$('#bk-dest').value.trim(),date=$('#bk-date').value;
+if(!/^01[3-9]\d{8}$/.test(mob)){m.className='msg err';m.textContent='Refused — enter a valid Bangladeshi mobile (01XXXXXXXXX).';return;}
+if(!date||new Date(date)<new Date(new Date().toDateString())){m.className='msg err';m.textContent='Refused — the departure date is in the past.';return;}
+const key=mob+'|'+date+'|'+dest.toLowerCase();
+if(booked.has(key)){m.className='msg err';m.textContent='Refused — that request is already on the desk for this number, date and destination.';return;}
+booked.add(key);m.className='msg ok';
+m.innerHTML=`Request received, ${name} — ${base} → ${dest} on ${date}. <span class="bn">আমাদের চার্টার ডেস্ক শীঘ্রই কল করবে।</span> (Demo — no real flight booked.)`;});
+/* letters */
+const LETTERS={
+en:`Dear Mrs Islam,<br><br>Your aircraft <b>VD-204</b> departs Dhaka for Cox's Bazar at <b>09:30</b> under charter <b>VD-4101</b> (${money(18400)}, confirmed). Catering is aboard, seat 2A is held, and the car will call at Gulshan at 08:15.<br><br>Your jet-card balance stands at <b>$111,250</b> (14.8 hours).<br><br>With respect,<br><i class="serif">The Valdorne Charter Desk</i>`,
+bn:`<span class="bn">প্রিয় ফারহানা ইসলাম,<br><br>আপনার বিমান <b>VD-204</b> সকাল <b>৯:৩০</b>-এ ঢাকা থেকে কক্সবাজারের উদ্দেশে ছাড়বে (চার্টার <b>VD-4101</b>, নিশ্চিত)। খাবার প্রস্তুত, আসন 2A রাখা আছে, গাড়ি সকাল ৮:১৫-তে গুলশানে পৌঁছবে।<br><br>আপনার জেট-কার্ড ব্যালেন্স <b>$111,250</b> (১৪.৮ ঘণ্টা)।<br><br>শ্রদ্ধাসহ,<br>ভালডোর্ন চার্টার ডেস্ক</span>`};
+$('#let-body').innerHTML=LETTERS.en;
+$('#let-en').onclick=()=>{$('#let-body').innerHTML=LETTERS.en;};
+$('#let-bn').onclick=()=>{$('#let-body').innerHTML=LETTERS.bn;};
+/* programmes shop */
+const PLANS=[
+['Jet Card 25','Jet card',187500,'25 prepaid hours at $7,500/h, guaranteed availability.'],
+['Jet Card 50','Jet card',375000,'50 prepaid hours, two guest passes a year.'],
+['Fractional 1/8','Fractional',1500000,'100 h/year in a named midsize aircraft.'],
+['Fractional 1/16','Fractional',750000,'50 h/year, same house, smaller share.'],
+['House Membership','Membership',24000,'Empty-leg first refusal and member rates.'],
+['Family Membership','Membership',42000,'Four named flyers, concierge line day and night.']];
+const wish=new Set();
+function renderPlans(){const q=$('#plan-search').value.trim().toLowerCase(),f=$('#plan-filter').value,s=$('#plan-sort').value;
+let list=PLANS.filter(p=>(!f||p[1]===f)&&(!q||p.join(' ').toLowerCase().includes(q)));
+if(s==='lo')list=[...list].sort((a,b)=>a[2]-b[2]);if(s==='hi')list=[...list].sort((a,b)=>b[2]-a[2]);
+$('#plan-grid').innerHTML=list.map(p=>`<div class="card plan"><span class="pill">${p[1]}</span><b>${p[0]}</b><span class="price">${money(p[2])}</span><span>${p[3]}</span>
+<p style="display:flex;gap:8px"><button class="btn sm" data-go="booking">Enquire</button><button class="btn sm ghost" data-wish="${p[0]}">${wish.has(p[0])?'♥ Wished':'♡ Wishlist'}</button></p></div>`).join('');
+$('#plan-empty').hidden=list.length>0;
+$$('#plan-grid [data-wish]').forEach(b=>b.onclick=()=>{wish.has(b.dataset.wish)?wish.delete(b.dataset.wish):wish.add(b.dataset.wish);renderPlans();});}
+['plan-search','plan-filter','plan-sort'].forEach(id=>$('#'+id).addEventListener('input',renderPlans));
+renderPlans();
+/* checkout */
+let coupon=false,payMethod='bKash';
+function renderCheckout(){const total=coupon?62.64:69.60;
+$('#co-coupon-row').hidden=!coupon;$('#co-total').textContent=money(total);$('#co-pay-amt').textContent=money(total);}
+$('#co-apply').onclick=()=>{const code=$('#co-code').value.trim().toUpperCase(),m=$('#co-msg');
+if(code==='VALDORNE10'){coupon=true;m.className='msg ok';m.textContent='VALDORNE10 applied — a further 10% off the Launch price.';}
+else{coupon=false;m.className='msg err';m.textContent='That code is not in the house book.';}
+renderCheckout();};
+$$('.pay').forEach(b=>b.onclick=()=>{payMethod=b.dataset.pay;$('#co-msg').className='msg';$('#co-msg').textContent=payMethod+' selected (demo).';});
+$('#co-pay').onclick=()=>{const m=$('#co-msg');m.className='msg ok';
+m.textContent='Demo order placed via '+payMethod+' for '+money(coupon?62.64:69.60)+' — no real payment was taken.';};
+renderCheckout();
+/* theme / currency / mascot */
+const store={get(k,d){try{return localStorage.getItem('valdorne-'+k)||d}catch(e){return d}},
+set(k,v){try{localStorage.setItem('valdorne-'+k,v)}catch(e){}}};
+function applyTheme(t){document.documentElement.dataset.theme=t;$('#theme-btn').textContent=t==='dark'?'Light':'Dark';store.set('theme',t);}
+function applyCur(c){$('#cur-btn').textContent=c==='BDT'?'BDT ৳':'USD $';store.set('cur',c);
+$$('[data-usd]').forEach(el=>{const v=parseFloat(el.dataset.usd);
+el.textContent=c==='BDT'?'৳'+Math.round(v*122).toLocaleString('en-US'):money(v);});}
+applyTheme(store.get('theme','light'));applyCur(store.get('cur','USD'));
+$('#theme-btn').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('#set-theme').onclick=()=>{$('#theme-btn').click();$('#set-msg').textContent='Theme saved on this device.';};
+$('#cur-btn').onclick=()=>applyCur(store.get('cur','USD')==='USD'?'BDT':'USD');
+$('#set-cur').onclick=()=>{$('#cur-btn').click();$('#set-msg').textContent='Currency saved — demo rate of 122 BDT per USD.';};
+function applyMascot(hide){$('#mascot').style.display=hide?'none':'';$('#set-mascot').textContent=hide?'Show mascot':'Hide mascot';store.set('mascot',hide?'hide':'show');}
+applyMascot(store.get('mascot','show')==='hide');
+$('#set-mascot').onclick=()=>applyMascot($('#mascot').style.display!=='none');
+/* Ctrl+K directory: 12 sections + 12 registers = 24 */
+const DIR=[...SCREENS.filter(([id])=>id!=='register').map(([id,r,n])=>({r,n,act:()=>go(id)})),
+...REGKEYS.map((k,i)=>({r:'R'+(i+1),n:REGS[k].t+' register',act:()=>openReg(k)}))];
+$('#palette-list').innerHTML=DIR.map((d,i)=>`<button data-dir="${i}"><i>${d.r}</i>${d.n}</button>`).join('');
+$$('#palette-list button').forEach(b=>b.onclick=()=>{$('#overlay').classList.remove('on');DIR[+b.dataset.dir].act();});
+$('#cmdk-btn').onclick=()=>$('#overlay').classList.add('on');
+$('#palette-close').onclick=()=>$('#overlay').classList.remove('on');
+document.addEventListener('keydown',e=>{
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#overlay').classList.toggle('on');}
+if(e.key==='Escape')$('#overlay').classList.remove('on');});
+/* jet tilt + mascot gaze */
+const stage=$('#stage');
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+$('#jetwrap').style.transform=`rotateY(${x*22}deg) rotateX(${-y*14}deg)`;
+$('#mascot').style.transform=`translate(${x*10}px,${y*6}px) rotate(${x*10}deg)`;});
+stage.addEventListener('pointerleave',()=>{$('#jetwrap').style.transform='';});
+renderBoard();go('overview');
+</script>
+</body>
+</html>

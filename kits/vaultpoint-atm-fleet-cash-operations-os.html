@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAULTPOINT — ATM Fleet &amp; Cash Operations OS</title>
+<meta name="description" content="VAULTPOINT is a 24-screen ATM fleet and cash operations dashboard UI kit: fleet board, incident pipeline, cash forecasting labs, CIT runs, terminal shop, service plans and technician phone app. Fictional demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&family=Hind+Siliguri:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#eef2fb;--panel:#ffffff;--panel2:#f4f7ff;--ink:#0a1633;--muted:#5a6a8f;--line:#d7e0f4;
+--cobalt:#2456e6;--cyan:#0aa6c2;--mint:#0d9d6c;--amber:#d97706;--red:#dc2626;--navy:#081426;
+--shadow:0 18px 44px rgba(10,30,90,.13);--r:18px}
+[data-theme="dark"]{--bg:#060d1f;--panel:#0b1730;--panel2:#0e1d3d;--ink:#e8efff;--muted:#93a7cf;--line:#1d3060;--shadow:0 18px 44px rgba(0,0,0,.5)}
+body{margin:0;font-family:Inter,"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:.2em 0}
+.mono,.kicker,.pill,.ticker{font-family:"JetBrains Mono",monospace}
+a{color:var(--cobalt)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+padding:10px 20px;background:var(--navy);color:#e8efff;border-bottom:3px solid var(--cobalt)}
+.brand{font-family:"Space Grotesk";font-weight:700;font-size:22px;letter-spacing:.06em}
+.brand b{color:#37e0b0}.brand small{display:block;font-size:10px;letter-spacing:.28em;color:#8fb0e8;font-weight:500}
+.ticker{font-size:11px;color:#9fd8ff;flex:1;min-width:220px;overflow:hidden;white-space:nowrap}
+.topbar button,.topbar select{background:#10244d;color:#e8efff;border:1px solid #2a4a8f;border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit;font-size:13px}
+.layout{display:grid;grid-template-columns:196px 1fr;gap:0;max-width:1440px;margin:0 auto}
+.rail{padding:22px 12px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}
+.rail nav{display:grid;gap:4px}
+.rail button{display:flex;gap:10px;align-items:baseline;text-align:left;background:none;border:0;border-radius:12px;
+padding:9px 12px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer}
+.rail button b{font-family:"JetBrains Mono";font-size:11px;color:var(--cyan)}
+.rail button:hover{background:var(--panel2);color:var(--ink)}
+.rail button.on{background:var(--cobalt);color:#fff}.rail button.on b{color:#bfe3ff}
+.rail .rail-note{font-size:11px;color:var(--muted);padding:14px 12px;line-height:1.6}
+main{padding:26px 28px 110px;min-width:0}
+.sec{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-size:11px;letter-spacing:.3em;color:var(--cyan);font-weight:700}
+.sec-head h2{font-size:clamp(28px,4vw,44px)}
+.sec-head p,.lead{color:var(--muted);max-width:72ch;line-height:1.65}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+background:linear-gradient(135deg,var(--panel),var(--panel2));border:1px solid var(--line);
+border-radius:26px;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:
+radial-gradient(520px 300px at 88% -10%,rgba(36,86,230,.22),transparent 60%),
+radial-gradient(420px 260px at -10% 110%,rgba(55,224,176,.18),transparent 60%);pointer-events:none}
+.hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--cobalt)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.chip{background:var(--navy);color:#cfe6ff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.chip b{color:#37e0b0}
+.btn{background:var(--cobalt);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}.btn.ghost{background:transparent;color:var(--cobalt);border:1.5px solid var(--cobalt)}
+.mini{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:12px}
+.stage{perspective:1100px;display:grid;place-items:center;min-height:380px;position:relative}
+.orbit{position:absolute;width:340px;height:340px;border:1.5px dashed rgba(36,86,230,.45);border-radius:50%;animation:spin 26s linear infinite}
+.orbit i{position:absolute;width:12px;height:12px;border-radius:50%;background:#37e0b0;top:6px;left:50%;box-shadow:0 0 16px #37e0b0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.atm{width:230px;height:360px;border-radius:26px;position:relative;transform-style:preserve-3d;
+background:linear-gradient(160deg,#1b3a7d,#081426 62%);border:1px solid #3a63b8;
+box-shadow:0 44px 80px rgba(4,16,48,.45),inset 0 1px 0 rgba(255,255,255,.25);padding:22px;color:#e8efff;
+transition:transform .25s ease;animation:float 5.5s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.atm .screen{background:linear-gradient(150deg,#0aa6c2,#2456e6);border-radius:14px;height:132px;padding:14px;
+box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
+.atm .screen b{font-family:"Space Grotesk";font-size:19px;display:block}
+.atm .screen span{font-size:11px;opacity:.9}
+.atm .bars{display:flex;gap:4px;align-items:flex-end;height:44px;margin-top:12px}
+.atm .bars i{flex:1;background:rgba(255,255,255,.85);border-radius:3px 3px 0 0}
+.slot{height:10px;border-radius:6px;background:#02081a;margin:18px 0 8px;box-shadow:inset 0 2px 5px #000}
+.slot-label{font-size:10px;letter-spacing:.24em;color:#8fb0e8}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:16px}
+.keypad i{height:22px;border-radius:7px;background:#132c5e;border:1px solid #2a4a8f}
+.cashout{position:absolute;left:34px;right:34px;bottom:44px;height:34px;border-radius:6px;
+background:repeating-linear-gradient(90deg,#b8f0d4 0 26px,#8fe3bc 26px 52px);color:#065f46;
+display:grid;place-items:center;font-family:"JetBrains Mono";font-weight:700;font-size:13px;
+box-shadow:0 10px 22px rgba(0,0,0,.35);transform:translateZ(38px)}
+.float-chip{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+padding:10px 14px;box-shadow:var(--shadow);font-size:13px;font-weight:600;animation:float 6s ease-in-out infinite}
+.float-chip b{color:var(--mint);display:block;font-size:17px}
+.fc1{top:16px;left:0}.fc2{bottom:26px;right:0;animation-delay:1.4s}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
+.kpi,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.kpi b{font-family:"Space Grotesk";font-size:34px;display:block}
+.kpi span{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.bar-row{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.bar{height:14px;background:var(--panel2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cobalt),#37e0b0);border-radius:99px;transition:width 1s ease}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.14em;color:var(--muted);background:var(--panel2)}
+.pill{font-size:11px;font-weight:700;background:rgba(13,157,108,.14);color:var(--mint);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.addform{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.form-msg{font-size:13px;color:var(--amber);font-weight:600}
+.empty{color:var(--muted);background:var(--panel2);border:1px dashed var(--line);border-radius:14px;padding:18px}
+.fleet{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.term h3{font-size:20px}.term .meta{color:var(--muted);font-size:13px;line-height:1.7}
+.cashbar{height:16px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:12px 0 6px}
+.cashbar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#37e0b0)}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pipe-col{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-height:190px}
+.pipe-col h3{font-size:13px;font-family:"JetBrains Mono";letter-spacing:.12em;color:var(--muted)}
+.ticket{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--cobalt);border-radius:12px;padding:12px;margin:10px 0;font-size:13px}
+.ticket b{display:block;font-size:14px}
+.lab label{display:grid;gap:6px;font-size:13px;color:var(--muted);margin:10px 0}
+.lab .out{background:var(--navy);color:#cfe6ff;border-radius:14px;padding:16px;font-family:"JetBrains Mono";font-size:14px;line-height:1.8;margin-top:14px;white-space:pre-line}
+.shop-card .price{font-family:"Space Grotesk";font-size:28px;font-weight:700}
+.shop-card .tag{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.16em;color:var(--cyan)}
+.wish.on{background:#ffe4ec;border-color:#f9a8c9;color:#be185d}
+.phone{width:300px;max-width:92vw;margin:0 auto;background:var(--navy);border-radius:42px;padding:14px;
+box-shadow:0 36px 70px rgba(4,16,48,.4)}
+.phone .scr{background:var(--panel);border-radius:32px;padding:22px;min-height:520px}
+.phone nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px}
+.phone nav button{border:0;background:var(--panel2);border-radius:11px;padding:9px 2px;font:inherit;font-size:12px;cursor:pointer;color:var(--muted)}
+.phone nav button.on{background:var(--cobalt);color:#fff}
+.route-stop{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.route-stop i{width:30px;height:30px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.letter{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;line-height:1.85;box-shadow:var(--shadow)}
+.bn{font-family:"Hind Siliguri",Inter,sans-serif}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}
+.faq-item summary{cursor:pointer;font-weight:600}
+.faq-item p{color:var(--muted);line-height:1.7}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.price-card{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.price-card.hot{border-color:var(--cobalt);outline:3px solid rgba(36,86,230,.18)}
+.price-card .amt{font-family:"Space Grotesk";font-size:36px;font-weight:700}
+.price-card ul{color:var(--muted);line-height:1.9;padding-left:18px}
+.regdir{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.regdir button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font:inherit;cursor:pointer;color:var(--ink)}
+.regdir button b{display:block;margin-bottom:4px}.regdir button span{color:var(--muted);font-size:13px}
+.palette{position:fixed;inset:0;background:rgba(4,12,32,.62);z-index:80;display:grid;place-items:start center;padding:12vh 16px}
+.palette[hidden]{display:none}
+.palette-box{background:var(--panel);border-radius:20px;width:min(620px,94vw);padding:18px;box-shadow:var(--shadow);max-height:70vh;overflow:auto}
+.palette-box input{width:100%;margin-bottom:12px}
+#palette-list{display:grid;gap:4px}
+#palette-list button{text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+#palette-list button:hover{background:var(--panel2)}
+.dock{display:none}
+footer{color:var(--muted);font-size:13px;line-height:1.8;padding:30px 4px;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.rail{display:none}main{padding:20px 16px 120px}
+.hero{grid-template-columns:1fr;padding:24px}.kpis{grid-template-columns:repeat(2,1fr)}
+.grid2,.grid3,.fleet,.pipe,.price-grid,.regdir{grid-template-columns:1fr}
+.dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
+background:var(--navy);border-radius:18px;padding:8px;z-index:50;box-shadow:var(--shadow)}
+.dock button{background:none;border:0;color:#cfe6ff;font:inherit;font-size:11px;padding:8px 2px;cursor:pointer;border-radius:11px}
+.dock button.on{background:var(--cobalt);color:#fff}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="topbar"><div class="brand">VAULT<b>POINT</b><small>ATM FLEET &amp; CASH OPERATIONS</small></div>
+<div class="ticker" aria-label="Fleet status ticker">● 1,284 terminals live · uptime 98.6% · cash-out risk 0.4% · 18 CIT runs on route · fictional demo data</div>
+<button type="button" id="palette-open">Ctrl+K · 24 screens</button>
+<button type="button" id="theme-btn">Dark mode</button>
+<button type="button" id="currency-btn">USD → BDT</button></header>
+<div class="layout"><aside class="rail"><nav aria-label="Chapters"><button type="button" data-go="overview"><b>01</b>Overview</button><button type="button" data-go="fleet"><b>02</b>Fleet board</button><button type="button" data-go="pipeline"><b>03</b>Incident pipeline</button><button type="button" data-go="labs"><b>04</b>Cash labs</button><button type="button" data-go="shop"><b>05</b>Terminal shop</button><button type="button" data-go="plans"><b>06</b>Service plans</button><button type="button" data-go="booking"><b>07</b>Site survey</button><button type="button" data-go="phone"><b>08</b>Technician app</button><button type="button" data-go="letters"><b>09</b>Notices EN/Bangla</button><button type="button" data-go="guestbook"><b>10</b>Guest book</button><button type="button" data-go="faq"><b>11</b>FAQ</button><button type="button" data-go="pricing"><b>12</b>Kit pricing & settings</button></nav>
+<p class="rail-note">12 chapters + 12 registers = 24 screens. Press Ctrl+K for the full directory. All names, terminals and figures are fictional demo data.</p></aside>
+<main>
+
+<section class="sec" id="overview">
+<div class="hero"><div>
+<span class="kicker">VAULTPOINT · CONTROL ROOM</span>
+<h1>Every terminal. Every note. <em>Accounted for.</em></h1>
+<p class="lead">A dashboard-first operations OS for banks, ATM deployers and managed-service providers: live fleet health, cash forecasting, incident triage, CIT routing and field-engineer dispatch in one calm control room.</p>
+<div class="chips"><span class="chip"><b>1,284</b> terminals live</span><span class="chip"><b>98.6%</b> fleet uptime</span><span class="chip"><b>0.4%</b> cash-out risk</span></div>
+<button type="button" class="btn" data-go="fleet">Open the fleet board</button>
+<button type="button" class="btn ghost" data-go="labs">Try the cash labs</button>
+</div>
+<div class="stage" id="stage"><div class="orbit"><i></i></div>
+<div class="atm" id="atm3d" aria-label="3D VaultPoint recycler terminal illustration">
+<div class="screen"><b>VAULTPOINT R9</b><span>Gulshan Avenue · VP-1042 · Online</span><div class="bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:86%"></i><i style="height:74%"></i><i style="height:96%"></i><i style="height:80%"></i><i style="height:100%"></i></div></div>
+<div class="slot"></div><div class="slot-label">CARD · CONTACTLESS · QR</div>
+<div class="keypad"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="cashout">৳ 20,000 · DISPENSED</div></div>
+<div class="float-chip fc1">Cash in fleet<b>$18.4M</b></div>
+<div class="float-chip fc2">CIT runs this month<b>342 runs</b></div>
+</div></div>
+<div class="kpis">
+<div class="kpi"><b data-count="1284">1,284</b><span>terminals under management</span></div>
+<div class="kpi"><b>98.6%</b><span>fleet uptime, rolling 30 days</span></div>
+<div class="kpi"><b>$18.4M</b><span>cash sitting in the fleet</span></div>
+<div class="kpi"><b>342</b><span>CIT runs completed this month</span></div></div>
+<div class="grid2">
+<div class="card"><span class="kicker">ALERT FUNNEL · DEMO</span><h3>From alert to answer</h3>
+<div class="bar-row"><span>Alerts raised</span><div class="bar"><i style="width:100%"></i></div><b>4,820</b></div>
+<div class="bar-row"><span>Triaged in 15 min</span><div class="bar"><i style="width:89%"></i></div><b>4,290 · 89.0%</b></div>
+<div class="bar-row"><span>Resolved remotely</span><div class="bar"><i style="width:62%"></i></div><b>3,003 · 70.0%</b></div>
+<p class="lead">Remote resolution first: reboots, cassette checks and software pushes clear most faults before a van rolls.</p></div>
+<div class="card"><span class="kicker">CASH MOVED · DEMO</span><h3>Where the notes went</h3>
+<div class="bar-row"><span>On-us withdrawals</span><div class="bar"><i style="width:100%"></i></div><b>$86.4M</b></div>
+<div class="bar-row"><span>Off-us withdrawals</span><div class="bar"><i style="width:50%"></i></div><b>$43.2M</b></div>
+<div class="bar-row"><span>Cash deposits</span><div class="bar"><i style="width:33%"></i></div><b>$28.8M</b></div>
+<p class="lead">Total moved <b>$158.4M</b> this month across withdrawals and recycler deposits. Fictional demo data.</p></div>
+</div></section>
+
+<section class="sec" id="fleet" hidden>
+<div class="sec-head"><span class="kicker">02 · FLEET BOARD</span><h2>The fleet, at a glance</h2>
+<p>Search and filter live terminal cards. Cash bars show cassette fill; anything under 25% is flagged for the next CIT run. Fictional demo terminals.</p></div>
+<div class="toolbar"><input type="search" id="fleet-q" placeholder="Search site or terminal ID…" aria-label="Search terminals">
+<select id="fleet-f" aria-label="Filter by status"><option value="">All statuses</option><option>Online</option><option>Cash low</option><option>In service</option></select></div>
+<div class="fleet" id="fleet-grid"></div>
+<p class="empty" id="fleet-empty" hidden>No terminals match — clear the search or choose another status.</p>
+</section>
+
+<section class="sec" id="pipeline" hidden>
+<div class="sec-head"><span class="kicker">03 · INCIDENT PIPELINE</span><h2>Faults move, nothing festers</h2>
+<p>Advance each incident one stage at a time — New → Triaged → Engineer assigned → Resolved. Demo tickets only.</p></div>
+<div class="pipe" id="pipe"></div>
+</section>
+
+<section class="sec" id="labs" hidden>
+<div class="sec-head"><span class="kicker">04 · CASH LABS</span><h2>Three open-maths labs</h2>
+<p>Every formula is shown, defaults are prefilled, and invalid inputs are refused. Demo models for planning — not financial advice.</p></div>
+<div class="grid3">
+<div class="card lab"><span class="kicker">LAB A</span><h3>Cash load forecast</h3>
+<label>Average daily withdrawals ($)<input id="a-daily" type="number" value="4800"></label>
+<label>Days until next CIT run<input id="a-days" type="number" value="7"></label>
+<label>Safety factor (1.0–2.0)<input id="a-safety" type="number" step="0.05" value="1.25"></label>
+<button type="button" class="btn" id="a-btn">Calculate load</button><div class="out" id="a-out" role="status"></div></div>
+<div class="card lab"><span class="kicker">LAB B</span><h3>Downtime fee loss</h3>
+<label>Downtime hours / month<input id="b-hours" type="number" value="36"></label>
+<label>Transactions per hour<input id="b-txn" type="number" value="42"></label>
+<label>Fee per transaction ($)<input id="b-fee" type="number" step="0.05" value="1.85"></label>
+<button type="button" class="btn" id="b-btn">Calculate loss</button><div class="out" id="b-out" role="status"></div></div>
+<div class="card lab"><span class="kicker">LAB C</span><h3>CIT route saving</h3>
+<label>Stops per run<input id="c-stops" type="number" value="18"></label>
+<label>Cost per stop ($)<input id="c-cost" type="number" value="64"></label>
+<label>Optimisation saving % (0–60)<input id="c-save" type="number" value="15"></label>
+<button type="button" class="btn" id="c-btn">Calculate saving</button><div class="out" id="c-out" role="status"></div></div>
+</div></section>
+
+<section class="sec" id="shop" hidden>
+<div class="sec-head"><span class="kicker">05 · TERMINAL SHOP</span><h2>Hardware that earns its pavement</h2>
+<p>Six fictional VaultPoint terminal models. Search, filter, sort and wishlist — demo catalogue, no real orders.</p></div>
+<div class="toolbar"><input type="search" id="shop-q" placeholder="Search models…" aria-label="Search terminal models">
+<select id="shop-f" aria-label="Filter by type"><option value="">All types</option><option>Recycler</option><option>Lobby</option><option>Drive-thru</option><option>Compact</option></select>
+<select id="shop-sort" aria-label="Sort models"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+<div class="grid3" id="shop-grid"></div>
+<p class="empty" id="shop-empty" hidden>No models match — try another search or type.</p>
+</section>
+
+<section class="sec" id="plans" hidden>
+<div class="sec-head"><span class="kicker">06 · SERVICE PLANS</span><h2>Managed fleet, priced per terminal</h2>
+<p>Configure a demo service plan. Annual billing saves 10%. Demo pricing only — nothing is charged.</p></div>
+<div class="price-grid" id="plan-grid"></div>
+<div class="card lab"><h3>Plan configurator</h3>
+<label>Terminals under management<input id="plan-n" type="number" value="25" min="1"></label>
+<label>Billing<select id="plan-bill"><option value="monthly">Monthly</option><option value="annual">Annual (−10%)</option></select></label>
+<button type="button" class="btn" id="plan-btn">Calculate plan</button>
+<div class="out" id="plan-out" role="status"></div></div>
+</section>
+
+<section class="sec" id="booking" hidden>
+<div class="sec-head"><span class="kicker">07 · SITE SURVEY</span><h2>Book a new ATM site survey</h2>
+<p>Demo booking for a fictional survey team. Bangladeshi mobile numbers only; past dates and duplicate bookings are refused.</p></div>
+<div class="grid2"><form class="card lab" id="book-form">
+<label>Your name<input id="bk-name" required placeholder="e.g. Farhana Rahman"></label>
+<label>City<select id="bk-city"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option></select></label>
+<label>Proposed site<input id="bk-site" required placeholder="e.g. Uttara Sector 11, near metro station"></label>
+<label>Mobile (01XXXXXXXXX)<input id="bk-mobile" required placeholder="01712345678"></label>
+<label>Survey date<input id="bk-date" type="date" required></label>
+<button type="submit" class="btn">Request survey</button>
+<div class="out" id="bk-out" role="status">No survey requested yet in this demo session.</div></form>
+<div class="card"><span class="kicker">WHAT WE CHECK</span><h3>Power, network, footfall, safety</h3>
+<p class="lead">Every survey scores mains + UPS capacity, fibre and 4G fallback, pedestrian footfall by hour, lighting and camera sight-lines, and CIT van access. You receive a scored report with a go / no-go recommendation before any concrete is poured.</p>
+<p class="lead bn">জরিপের পর বাংলায় সারসংক্ষেপসহ পূর্ণ রিপোর্ট পাঠানো হয়।</p></div></div>
+</section>
+
+<section class="sec" id="phone" hidden>
+<div class="sec-head"><span class="kicker">08 · TECHNICIAN APP</span><h2>The route in a pocket</h2>
+<p>Field-engineer phone app preview — fictional demo person and route.</p></div>
+<div class="phone"><div class="scr">
+<span class="kicker">VAULTPOINT FIELD</span><h3>Arif Chowdhury</h3>
+<p class="lead" style="margin:0">Field engineer · Dhaka North · 6 stops today</p>
+<div id="phone-body"></div>
+<nav aria-label="Phone tabs">
+<button type="button" data-ptab="route" class="on">Route</button>
+<button type="button" data-ptab="terminal">Terminal</button>
+<button type="button" data-ptab="tasks">Tasks</button>
+<button type="button" data-ptab="more">More</button></nav>
+</div></div>
+</section>
+
+<section class="sec" id="letters" hidden>
+<div class="sec-head"><span class="kicker">09 · NOTICES</span><h2>Customer notices, EN / Bangla</h2>
+<p>Template notices for planned maintenance and cash-load windows. Switch language — both versions say the same thing.</p></div>
+<div class="toolbar"><button type="button" class="btn" id="letter-en">English</button>
+<button type="button" class="btn ghost" id="letter-bn">বাংলা</button></div>
+<div class="letter" id="letter-body"></div>
+</section>
+
+<section class="sec" id="guestbook" hidden>
+<div class="sec-head"><span class="kicker">10 · GUEST BOOK</span><h2>Demo guest book</h2>
+<p>Entries below are fictional demo data written for this preview — they are not real customer reviews, and no real reviews are claimed anywhere in this kit.</p></div>
+<div id="guest-list"></div>
+<form class="addform" id="guest-form"><input id="guest-name" placeholder="Your name" required aria-label="Your name">
+<input id="guest-msg" placeholder="Leave a demo note…" required aria-label="Your note" style="flex:1;min-width:220px">
+<button type="submit" class="btn">Add demo note</button></form>
+</section>
+
+<section class="sec" id="faq" hidden>
+<div class="sec-head"><span class="kicker">11 · FAQ</span><h2>Questions, answered plainly</h2></div>
+<div class="toolbar"><input type="search" id="faq-q" placeholder="Search questions…" aria-label="Search FAQ" style="flex:1"></div>
+<div id="faq-list"></div>
+<p class="empty" id="faq-empty" hidden>No questions match that search.</p>
+</section>
+
+<section class="sec" id="pricing" hidden>
+<div class="sec-head"><span class="kicker">12 · KIT PRICING &amp; SETTINGS</span><h2>Own the control room</h2>
+<p>VAULTPOINT is a UI kit by UI/UX FORGE. Launch Offer −20% applies in the shop. Agency licence includes full source code. Figma file in preparation for this kit.</p></div>
+<div class="price-grid">
+<div class="price-card"><span class="kicker">PERSONAL</span><div class="amt" data-usd="87">$87</div>
+<p class="lead">Launch Offer −20% in shop</p><ul><li>24 screens, HTML/CSS/JS</li><li>Dark + light themes</li><li>Phone dock + technician app</li><li>Demo data, clearly labelled</li></ul></div>
+<div class="price-card hot"><span class="kicker">AGENCY / BUSINESS</span><div class="amt" data-usd="174">$174</div>
+<p class="lead">Launch Offer −20% in shop</p><ul><li>Everything in Personal</li><li>Agency licence includes full source code</li><li>Use in client projects</li><li>Figma file in preparation</li></ul></div>
+<div class="price-card"><span class="kicker">DEMO CHECKOUT</span><h3>Try the maths</h3>
+<label style="display:grid;gap:6px;font-size:13px;color:var(--muted)">Coupon code
+<input id="coupon" placeholder="Try VAULT10"></label>
+<label style="display:grid;gap:6px;font-size:13px;color:var(--muted);margin-top:10px">Demo payment method
+<select id="pay-method"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></label>
+<button type="button" class="btn" id="checkout-btn" style="margin-top:14px">Calculate demo total</button>
+<div class="out lab" id="checkout-out" role="status" style="background:var(--navy);color:#cfe6ff;border-radius:14px;padding:16px;font-family:'JetBrains Mono';font-size:14px;line-height:1.8;margin-top:14px;white-space:pre-line">Personal licence $87 → Launch Offer −20% = $69.60. Demo only — no real payment is taken.</div></div>
+</div>
+<div class="card"><span class="kicker">SETTINGS</span><h3>Preview settings</h3>
+<label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="mascot-toggle" checked> Signature mascot (small UI/UX FORGE crystal mark)</label>
+<p class="lead">Currency toggle uses a demo rate of 122 BDT per USD and is remembered on this device. Theme choice is remembered too.</p></div>
+<h3 style="margin-top:30px">Register directory — 12 more screens</h3>
+<div class="regdir"><button type="button" data-go="reg-terminals"><b>Terminal register</b><span>Every ATM and recycler in the fleet, its site and its state.</span></button><button type="button" data-go="reg-cassettes"><b>Cassette register</b><span>Denomination cassettes, note counts and reject bins reconciled.</span></button><button type="button" data-go="reg-cit"><b>CIT runs</b><span>Cash-in-transit runs with dual custody and seal numbers.</span></button><button type="button" data-go="reg-incidents"><b>Incident register</b><span>Faults from first alert to verified fix — fictional demo tickets.</span></button><button type="button" data-go="reg-parts"><b>Spare parts</b><span>Dispensers, readers and printers stocked by region.</span></button><button type="button" data-go="reg-surveys"><b>Site surveys</b><span>New ATM sites surveyed for power, network and footfall.</span></button><button type="button" data-go="reg-software"><b>Software versions</b><span>Terminal application and OS versions across the fleet.</span></button><button type="button" data-go="reg-keys"><b>Keys & seals</b><span>Combination holders, seal stock and dual-custody pairs.</span></button><button type="button" data-go="reg-vendors"><b>Service vendors</b><span>CIT carriers, maintenance partners and network providers.</span></button><button type="button" data-go="reg-slas"><b>SLA ledger</b><span>Uptime and response commitments measured monthly.</span></button><button type="button" data-go="reg-cashorders"><b>Cash orders</b><span>Branch and central-bank cash orders against forecast.</span></button><button type="button" data-go="reg-crew"><b>Crew & engineers</b><span>Field engineers, CIT crews and control-room operators.</span></button></div>
+</section>
+<section class="sec" id="reg-terminals" data-reg="reg-terminals" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>Terminal register</h2><p>Every ATM and recycler in the fleet, its site and its state. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-terminals" placeholder="Search terminal register…" aria-label="Search Terminal register">
+<select data-reg-filter="reg-terminals" aria-label="Filter by status"><option value="">All statuses</option><option>Online</option><option>Cash low</option><option>In service</option><option>Offline</option><option>Decommissioned</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-terminals">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Terminal</th><th>Site</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-terminals"><tr data-id="VP-1042"><td>VP-1042</td><td>Gulshan Avenue, Dhaka</td><td>Recycler R9</td><td><span class="pill">Online</span></td><td><button type="button" class="mini" data-advance="reg-terminals">Advance</button></td></tr><tr data-id="VP-0871"><td>VP-0871</td><td>Agrabad, Chattogram</td><td>Lobby L4</td><td><span class="pill">Online</span></td><td><button type="button" class="mini" data-advance="reg-terminals">Advance</button></td></tr><tr data-id="VP-2210"><td>VP-2210</td><td>Zindabazar, Sylhet</td><td>Drive-thru D7</td><td><span class="pill">Cash low</span></td><td><button type="button" class="mini" data-advance="reg-terminals">Advance</button></td></tr><tr data-id="VP-3305"><td>VP-3305</td><td>Sonadanga, Khulna</td><td>Mini M2</td><td><span class="pill">In service</span></td><td><button type="button" class="mini" data-advance="reg-terminals">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-terminals" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-terminals"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>Online</option><option>Cash low</option><option>In service</option><option>Offline</option><option>Decommissioned</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-cassettes" data-reg="reg-cassettes" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>Cassette register</h2><p>Denomination cassettes, note counts and reject bins reconciled. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-cassettes" placeholder="Search cassette register…" aria-label="Search Cassette register">
+<select data-reg-filter="reg-cassettes" aria-label="Filter by status"><option value="">All statuses</option><option>Empty</option><option>Loaded</option><option>Low</option><option>In transit</option><option>Quarantined</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-cassettes">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Cassette</th><th>Terminal</th><th>Notes</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-cassettes"><tr data-id="VP-CS-11"><td>VP-CS-11</td><td>VP-1042 · ৳1,000</td><td>1,840</td><td><span class="pill">Loaded</span></td><td><button type="button" class="mini" data-advance="reg-cassettes">Advance</button></td></tr><tr data-id="VP-CS-12"><td>VP-CS-12</td><td>VP-1042 · ৳500</td><td>2,260</td><td><span class="pill">Loaded</span></td><td><button type="button" class="mini" data-advance="reg-cassettes">Advance</button></td></tr><tr data-id="VP-CS-21"><td>VP-CS-21</td><td>VP-0871 · ৳1,000</td><td>940</td><td><span class="pill">Low</span></td><td><button type="button" class="mini" data-advance="reg-cassettes">Advance</button></td></tr><tr data-id="VP-CS-31"><td>VP-CS-31</td><td>VP-2210 · ৳100</td><td>3,120</td><td><span class="pill">In transit</span></td><td><button type="button" class="mini" data-advance="reg-cassettes">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-cassettes" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-cassettes"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>Empty</option><option>Loaded</option><option>Low</option><option>In transit</option><option>Quarantined</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-cit" data-reg="reg-cit" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>CIT runs</h2><p>Cash-in-transit runs with dual custody and seal numbers. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-cit" placeholder="Search cit runs…" aria-label="Search CIT runs">
+<select data-reg-filter="reg-cit" aria-label="Filter by status"><option value="">All statuses</option><option>Scheduled</option><option>Loading</option><option>On route</option><option>Completed</option><option>Aborted</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-cit">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Run</th><th>Route</th><th>Stops</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-cit"><tr data-id="VP-RUN-481"><td>VP-RUN-481</td><td>Dhaka North loop</td><td>18</td><td><span class="pill">On route</span></td><td><button type="button" class="mini" data-advance="reg-cit">Advance</button></td></tr><tr data-id="VP-RUN-482"><td>VP-RUN-482</td><td>Chattogram port loop</td><td>12</td><td><span class="pill">Loading</span></td><td><button type="button" class="mini" data-advance="reg-cit">Advance</button></td></tr><tr data-id="VP-RUN-483"><td>VP-RUN-483</td><td>Sylhet city loop</td><td>9</td><td><span class="pill">Scheduled</span></td><td><button type="button" class="mini" data-advance="reg-cit">Advance</button></td></tr><tr data-id="VP-RUN-480"><td>VP-RUN-480</td><td>Khulna loop</td><td>11</td><td><span class="pill">Completed</span></td><td><button type="button" class="mini" data-advance="reg-cit">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-cit" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-cit"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>Scheduled</option><option>Loading</option><option>On route</option><option>Completed</option><option>Aborted</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-incidents" data-reg="reg-incidents" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>Incident register</h2><p>Faults from first alert to verified fix — fictional demo tickets. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-incidents" placeholder="Search incident register…" aria-label="Search Incident register">
+<select data-reg-filter="reg-incidents" aria-label="Filter by status"><option value="">All statuses</option><option>New</option><option>Triaged</option><option>Engineer assigned</option><option>Resolved remotely</option><option>Closed</option><option>Monitoring</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-incidents">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Incident</th><th>Terminal</th><th>Fault</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-incidents"><tr data-id="VP-INC-9021"><td>VP-INC-9021</td><td>VP-2210</td><td>Cash low warning</td><td><span class="pill">Triaged</span></td><td><button type="button" class="mini" data-advance="reg-incidents">Advance</button></td></tr><tr data-id="VP-INC-9022"><td>VP-INC-9022</td><td>VP-3305</td><td>Card reader jam</td><td><span class="pill">Engineer assigned</span></td><td><button type="button" class="mini" data-advance="reg-incidents">Advance</button></td></tr><tr data-id="VP-INC-9018"><td>VP-INC-9018</td><td>VP-0871</td><td>Receipt printer empty</td><td><span class="pill">Resolved remotely</span></td><td><button type="button" class="mini" data-advance="reg-incidents">Advance</button></td></tr><tr data-id="VP-INC-9015"><td>VP-INC-9015</td><td>VP-1042</td><td>Camera offline</td><td><span class="pill">Monitoring</span></td><td><button type="button" class="mini" data-advance="reg-incidents">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-incidents" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-incidents"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>New</option><option>Triaged</option><option>Engineer assigned</option><option>Resolved remotely</option><option>Closed</option><option>Monitoring</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-parts" data-reg="reg-parts" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>Spare parts</h2><p>Dispensers, readers and printers stocked by region. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-parts" placeholder="Search spare parts…" aria-label="Search Spare parts">
+<select data-reg-filter="reg-parts" aria-label="Filter by status"><option value="">All statuses</option><option>In stock</option><option>Low</option><option>On order</option><option>Obsolete</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-parts">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>Depot</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-parts"><tr data-id="VP-SP-101"><td>VP-SP-101</td><td>Dispenser module · Dhaka</td><td>14</td><td><span class="pill">In stock</span></td><td><button type="button" class="mini" data-advance="reg-parts">Advance</button></td></tr><tr data-id="VP-SP-102"><td>VP-SP-102</td><td>Card reader · Dhaka</td><td>6</td><td><span class="pill">Low</span></td><td><button type="button" class="mini" data-advance="reg-parts">Advance</button></td></tr><tr data-id="VP-SP-103"><td>VP-SP-103</td><td>Receipt printer · Chattogram</td><td>9</td><td><span class="pill">In stock</span></td><td><button type="button" class="mini" data-advance="reg-parts">Advance</button></td></tr><tr data-id="VP-SP-104"><td>VP-SP-104</td><td>EPP keypad · Sylhet</td><td>3</td><td><span class="pill">On order</span></td><td><button type="button" class="mini" data-advance="reg-parts">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-parts" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-parts"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>In stock</option><option>Low</option><option>On order</option><option>Obsolete</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-surveys" data-reg="reg-surveys" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>Site surveys</h2><p>New ATM sites surveyed for power, network and footfall. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-surveys" placeholder="Search site surveys…" aria-label="Search Site surveys">
+<select data-reg-filter="reg-surveys" aria-label="Filter by status"><option value="">All statuses</option><option>Requested</option><option>Surveying</option><option>Report due</option><option>Approved</option><option>Rejected</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-surveys">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Survey</th><th>Location</th><th>Footfall</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-surveys"><tr data-id="VP-SV-61"><td>VP-SV-61</td><td>Uttara Sector 11, Dhaka</td><td>High</td><td><span class="pill">Approved</span></td><td><button type="button" class="mini" data-advance="reg-surveys">Advance</button></td></tr><tr data-id="VP-SV-62"><td>VP-SV-62</td><td>GEC Circle, Chattogram</td><td>High</td><td><span class="pill">Surveying</span></td><td><button type="button" class="mini" data-advance="reg-surveys">Advance</button></td></tr><tr data-id="VP-SV-63"><td>VP-SV-63</td><td>Amberkhana, Sylhet</td><td>Medium</td><td><span class="pill">Report due</span></td><td><button type="button" class="mini" data-advance="reg-surveys">Advance</button></td></tr><tr data-id="VP-SV-64"><td>VP-SV-64</td><td>New Market, Khulna</td><td>Medium</td><td><span class="pill">Approved</span></td><td><button type="button" class="mini" data-advance="reg-surveys">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-surveys" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-surveys"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>Requested</option><option>Surveying</option><option>Report due</option><option>Approved</option><option>Rejected</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-software" data-reg="reg-software" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>Software versions</h2><p>Terminal application and OS versions across the fleet. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-software" placeholder="Search software versions…" aria-label="Search Software versions">
+<select data-reg-filter="reg-software" aria-label="Filter by status"><option value="">All statuses</option><option>Draft</option><option>Pilot</option><option>Rolling out</option><option>Current</option><option>Superseded</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-software">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Release</th><th>Scope</th><th>Terminals</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-software"><tr data-id="VP-SW-7.4"><td>VP-SW-7.4</td><td>ATM application</td><td>1,102</td><td><span class="pill">Rolling out</span></td><td><button type="button" class="mini" data-advance="reg-software">Advance</button></td></tr><tr data-id="VP-SW-7.3"><td>VP-SW-7.3</td><td>ATM application</td><td>182</td><td><span class="pill">Superseded</span></td><td><button type="button" class="mini" data-advance="reg-software">Advance</button></td></tr><tr data-id="VP-SW-OS12"><td>VP-SW-OS12</td><td>Terminal OS</td><td>1,284</td><td><span class="pill">Current</span></td><td><button type="button" class="mini" data-advance="reg-software">Advance</button></td></tr><tr data-id="VP-SW-SEC9"><td>VP-SW-SEC9</td><td>Security agent</td><td>1,284</td><td><span class="pill">Current</span></td><td><button type="button" class="mini" data-advance="reg-software">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-software" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-software"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>Draft</option><option>Pilot</option><option>Rolling out</option><option>Current</option><option>Superseded</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-keys" data-reg="reg-keys" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>Keys & seals</h2><p>Combination holders, seal stock and dual-custody pairs. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-keys" placeholder="Search keys & seals…" aria-label="Search Keys & seals">
+<select data-reg-filter="reg-keys" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>Counted</option><option>Rotation due</option><option>Revoked</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-keys">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Holder pair</th><th>Region</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-keys"><tr data-id="VP-KEY-01"><td>VP-KEY-01</td><td>R. Uddin + S. Akter</td><td>Dhaka North</td><td><span class="pill">Active</span></td><td><button type="button" class="mini" data-advance="reg-keys">Advance</button></td></tr><tr data-id="VP-KEY-02"><td>VP-KEY-02</td><td>M. Hasan + T. Begum</td><td>Chattogram</td><td><span class="pill">Active</span></td><td><button type="button" class="mini" data-advance="reg-keys">Advance</button></td></tr><tr data-id="VP-KEY-03"><td>VP-KEY-03</td><td>Seal stock 400 pcs</td><td>Central vault</td><td><span class="pill">Counted</span></td><td><button type="button" class="mini" data-advance="reg-keys">Advance</button></td></tr><tr data-id="VP-KEY-04"><td>VP-KEY-04</td><td>A. Chowdhury + N. Islam</td><td>Sylhet</td><td><span class="pill">Rotation due</span></td><td><button type="button" class="mini" data-advance="reg-keys">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-keys" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-keys"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>Active</option><option>Counted</option><option>Rotation due</option><option>Revoked</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-vendors" data-reg="reg-vendors" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>Service vendors</h2><p>CIT carriers, maintenance partners and network providers. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-vendors" placeholder="Search service vendors…" aria-label="Search Service vendors">
+<select data-reg-filter="reg-vendors" aria-label="Filter by status"><option value="">All statuses</option><option>Prospect</option><option>Active</option><option>Review</option><option>Suspended</option><option>Closed</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-vendors">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Vendor</th><th>Service</th><th>SLA</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-vendors"><tr data-id="VP-VN-01"><td>VP-VN-01</td><td>SecureMove Logistics</td><td>CIT · 4h</td><td><span class="pill">Active</span></td><td><button type="button" class="mini" data-advance="reg-vendors">Advance</button></td></tr><tr data-id="VP-VN-02"><td>VP-VN-02</td><td>TechServe BD</td><td>Maintenance · 8h</td><td><span class="pill">Active</span></td><td><button type="button" class="mini" data-advance="reg-vendors">Advance</button></td></tr><tr data-id="VP-VN-03"><td>VP-VN-03</td><td>NetLink Fibre</td><td>Connectivity · 99.5%</td><td><span class="pill">Active</span></td><td><button type="button" class="mini" data-advance="reg-vendors">Advance</button></td></tr><tr data-id="VP-VN-04"><td>VP-VN-04</td><td>GuardPoint</td><td>Site security</td><td><span class="pill">Review</span></td><td><button type="button" class="mini" data-advance="reg-vendors">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-vendors" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-vendors"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>Prospect</option><option>Active</option><option>Review</option><option>Suspended</option><option>Closed</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-slas" data-reg="reg-slas" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>SLA ledger</h2><p>Uptime and response commitments measured monthly. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-slas" placeholder="Search sla ledger…" aria-label="Search SLA ledger">
+<select data-reg-filter="reg-slas" aria-label="Filter by status"><option value="">All statuses</option><option>Met</option><option>At risk</option><option>Breached</option><option>Waived</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-slas">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Contract</th><th>Commitment</th><th>Measured</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-slas"><tr data-id="VP-SLA-01"><td>VP-SLA-01</td><td>Fleet uptime 98.5%</td><td>98.6%</td><td><span class="pill">Met</span></td><td><button type="button" class="mini" data-advance="reg-slas">Advance</button></td></tr><tr data-id="VP-SLA-02"><td>VP-SLA-02</td><td>Cash-out below 0.5%</td><td>0.4%</td><td><span class="pill">Met</span></td><td><button type="button" class="mini" data-advance="reg-slas">Advance</button></td></tr><tr data-id="VP-SLA-03"><td>VP-SLA-03</td><td>Engineer on site 8h</td><td>7.2h avg</td><td><span class="pill">Met</span></td><td><button type="button" class="mini" data-advance="reg-slas">Advance</button></td></tr><tr data-id="VP-SLA-04"><td>VP-SLA-04</td><td>CIT window ±30 min</td><td>±22 min</td><td><span class="pill">Met</span></td><td><button type="button" class="mini" data-advance="reg-slas">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-slas" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-slas"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>Met</option><option>At risk</option><option>Breached</option><option>Waived</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-cashorders" data-reg="reg-cashorders" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>Cash orders</h2><p>Branch and central-bank cash orders against forecast. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-cashorders" placeholder="Search cash orders…" aria-label="Search Cash orders">
+<select data-reg-filter="reg-cashorders" aria-label="Filter by status"><option value="">All statuses</option><option>Requested</option><option>Approved</option><option>In transit</option><option>Received</option><option>Cancelled</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-cashorders">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Order</th><th>Source</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-cashorders"><tr data-id="VP-CO-771"><td>VP-CO-771</td><td>Central vault, Dhaka</td><td>$420,000</td><td><span class="pill">Approved</span></td><td><button type="button" class="mini" data-advance="reg-cashorders">Advance</button></td></tr><tr data-id="VP-CO-772"><td>VP-CO-772</td><td>Chattogram branch</td><td>$180,000</td><td><span class="pill">In transit</span></td><td><button type="button" class="mini" data-advance="reg-cashorders">Advance</button></td></tr><tr data-id="VP-CO-773"><td>VP-CO-773</td><td>Sylhet branch</td><td>$96,000</td><td><span class="pill">Requested</span></td><td><button type="button" class="mini" data-advance="reg-cashorders">Advance</button></td></tr><tr data-id="VP-CO-770"><td>VP-CO-770</td><td>Khulna branch</td><td>$120,000</td><td><span class="pill">Received</span></td><td><button type="button" class="mini" data-advance="reg-cashorders">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-cashorders" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-cashorders"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>Requested</option><option>Approved</option><option>In transit</option><option>Received</option><option>Cancelled</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<section class="sec" id="reg-crew" data-reg="reg-crew" hidden>
+<div class="sec-head"><span class="kicker">REGISTER · VAULTPOINT</span><h2>Crew & engineers</h2><p>Field engineers, CIT crews and control-room operators. Fictional demo data.</p></div>
+<div class="toolbar"><input type="search" data-reg-search="reg-crew" placeholder="Search crew & engineers…" aria-label="Search Crew & engineers">
+<select data-reg-filter="reg-crew" aria-label="Filter by status"><option value="">All statuses</option><option>On shift</option><option>On route</option><option>On leave</option><option>Off duty</option></select>
+<button type="button" class="btn ghost" data-reg-csv="reg-crew">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Person</th><th>Role</th><th>Region</th><th>Status</th><th>Action</th></tr></thead><tbody data-reg-body="reg-crew"><tr data-id="VP-P01"><td>VP-P01</td><td>Arif Chowdhury</td><td>Field engineer</td><td>Dhaka North</td><td><span class="pill">On route</span></td><td><button type="button" class="mini" data-advance="reg-crew">Advance</button></td></tr><tr data-id="VP-P02"><td>VP-P02</td><td>Sharmin Akter</td><td>Control room lead</td><td>Central</td><td><span class="pill">On shift</span></td><td><button type="button" class="mini" data-advance="reg-crew">Advance</button></td></tr><tr data-id="VP-P03"><td>VP-P03</td><td>Rahim Uddin</td><td>CIT crew lead</td><td>Dhaka North</td><td><span class="pill">On route</span></td><td><button type="button" class="mini" data-advance="reg-crew">Advance</button></td></tr><tr data-id="VP-P04"><td>VP-P04</td><td>Tanvir Hasan</td><td>Field engineer</td><td>Chattogram</td><td><span class="pill">On leave</span></td><td><button type="button" class="mini" data-advance="reg-crew">Advance</button></td></tr></tbody></table></div>
+<p class="empty" data-reg-empty="reg-crew" hidden>No records match — try a different search or status.</p>
+<form class="addform" data-reg-add="reg-crew"><input name="id" placeholder="New ID e.g. VP-9999" required aria-label="New record ID">
+<input name="name" placeholder="Name / site / detail" required aria-label="New record name">
+<select name="status" aria-label="New record status"><option>On shift</option><option>On route</option><option>On leave</option><option>Off duty</option></select>
+<button type="submit" class="btn">Add record</button><span class="form-msg" role="status"></span></form>
+</section>
+<footer>VAULTPOINT — ATM Fleet &amp; Cash Operations OS · 24 screens · UI/UX FORGE kit preview.<br>
+All terminals, people, routes and figures on this page are fictional demo data. Demo checkout only — no real payment is taken.
+Agency licence includes full source code. Figma file in preparation.</footer>
+</main></div>
+<nav class="dock" aria-label="Phone navigation">
+<button type="button" data-go="overview">Home</button><button type="button" data-go="fleet">Fleet</button>
+<button type="button" data-go="labs">Labs</button><button type="button" data-go="phone">App</button>
+<button type="button" data-go="pricing">Pricing</button></nav>
+<div class="palette" id="palette" hidden><div class="palette-box">
+<input type="search" id="palette-q" placeholder="Jump to any of the 24 screens…" aria-label="Screen directory search">
+<div id="palette-list"></div></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+/* navigation */
+const SCREENS=[["overview","01 · Overview"],["fleet","02 · Fleet board"],["pipeline","03 · Incident pipeline"],
+["labs","04 · Cash labs"],["shop","05 · Terminal shop"],["plans","06 · Service plans"],["booking","07 · Site survey"],
+["phone","08 · Technician app"],["letters","09 · Notices EN/Bangla"],["guestbook","10 · Guest book"],
+["faq","11 · FAQ"],["pricing","12 · Kit pricing & settings"]];
+const REG_TITLES=[["reg-terminals", "Register \u00b7 Terminal register"], ["reg-cassettes", "Register \u00b7 Cassette register"], ["reg-cit", "Register \u00b7 CIT runs"], ["reg-incidents", "Register \u00b7 Incident register"], ["reg-parts", "Register \u00b7 Spare parts"], ["reg-surveys", "Register \u00b7 Site surveys"], ["reg-software", "Register \u00b7 Software versions"], ["reg-keys", "Register \u00b7 Keys & seals"], ["reg-vendors", "Register \u00b7 Service vendors"], ["reg-slas", "Register \u00b7 SLA ledger"], ["reg-cashorders", "Register \u00b7 Cash orders"], ["reg-crew", "Register \u00b7 Crew & engineers"]];
+REG_TITLES.forEach(r=>SCREENS.push(r));
+function go(id){$$('section.sec').forEach(s=>s.hidden=s.id!==id);
+$$('.rail button,.dock button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+$('#palette').hidden=true;window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+/* palette */
+const plist=$('#palette-list');
+function renderPalette(q=''){plist.innerHTML=SCREENS.filter(s=>s[1].toLowerCase().includes(q.toLowerCase()))
+.map(s=>`<button type="button" data-go="${s[0]}">${s[1]}</button>`).join('')||'<p class="empty">No screen matches.</p>';}
+renderPalette();
+$('#palette-open').onclick=()=>{$('#palette').hidden=false;$('#palette-q').focus();};
+$('#palette-q').addEventListener('input',e=>renderPalette(e.target.value));
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#palette').hidden=false;$('#palette-q').focus();}
+if(e.key==='Escape')$('#palette').hidden=true;});
+$('#palette').addEventListener('click',e=>{if(e.target.id==='palette')e.target.hidden=true;});
+/* theme + currency */
+const root=document.documentElement;
+function setTheme(t){root.dataset.theme=t;localStorage.setItem('vaultpoint-theme',t);$('#theme-btn').textContent=t==='dark'?'Light mode':'Dark mode';}
+setTheme(localStorage.getItem('vaultpoint-theme')||'light');
+$('#theme-btn').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+let cur=localStorage.getItem('vaultpoint-currency')||'USD';
+function setCur(c){cur=c;localStorage.setItem('vaultpoint-currency',c);
+$('#currency-btn').textContent=c==='USD'?'USD → BDT':'BDT → USD';
+$$('[data-usd]').forEach(el=>{const v=+el.dataset.usd;el.textContent=c==='USD'?'$'+v:'৳'+(v*122).toLocaleString('en-US');});}
+setCur(cur);$('#currency-btn').onclick=()=>setCur(cur==='USD'?'BDT':'USD');
+/* 3D tilt */
+const stage=$('#stage'),atm=$('#atm3d');
+if(stage&&atm&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+atm.style.transform=`rotateY(${x*26}deg) rotateX(${-y*18}deg)`;});
+stage.addEventListener('pointerleave',()=>atm.style.transform='');}
+/* fleet board */
+const FLEET=[
+{id:'VP-1042',site:'Gulshan Avenue, Dhaka',type:'Recycler R9',status:'Online',cash:78,uptime:'99.4%'},
+{id:'VP-0871',site:'Agrabad, Chattogram',type:'Lobby L4',status:'Online',cash:64,uptime:'98.9%'},
+{id:'VP-2210',site:'Zindabazar, Sylhet',type:'Drive-thru D7',status:'Cash low',cash:18,uptime:'97.8%'},
+{id:'VP-3305',site:'Sonadanga, Khulna',type:'Mini M2',status:'In service',cash:41,uptime:'96.2%'},
+{id:'VP-1188',site:'Uttara Sector 11, Dhaka',type:'Recycler R9',status:'Online',cash:86,uptime:'99.1%'},
+{id:'VP-0920',site:'GEC Circle, Chattogram',type:'Lobby L4',status:'Cash low',cash:22,uptime:'98.1%'}];
+function renderFleet(){const q=$('#fleet-q').value.toLowerCase(),f=$('#fleet-f').value;
+const rows=FLEET.filter(t=>(!f||t.status===f)&&(t.site.toLowerCase().includes(q)||t.id.toLowerCase().includes(q)));
+$('#fleet-grid').innerHTML=rows.map(t=>`<article class="term"><span class="kicker">${t.id} · ${t.type}</span>
+<h3>${t.site}</h3><div class="meta">Status <span class="pill">${t.status}</span> · Uptime ${t.uptime}</div>
+<div class="cashbar"><i style="width:${t.cash}%"></i></div><div class="meta">Cassette fill <b>${t.cash}%</b>${t.cash<25?' · flagged for next CIT run':''}</div></article>`).join('');
+$('#fleet-empty').hidden=rows.length>0;}
+$('#fleet-q').addEventListener('input',renderFleet);$('#fleet-f').addEventListener('change',renderFleet);renderFleet();
+/* pipeline */
+const STAGES=['New','Triaged','Engineer assigned','Resolved'];
+let tickets=[{id:'VP-INC-9031',t:'VP-2210 Zindabazar',f:'Cash low warning',s:0},
+{id:'VP-INC-9022',t:'VP-3305 Sonadanga',f:'Card reader jam',s:2},
+{id:'VP-INC-9021',t:'VP-2210 Zindabazar',f:'Cassette sensor fault',s:1},
+{id:'VP-INC-9018',t:'VP-0871 Agrabad',f:'Receipt printer empty',s:3}];
+function renderPipe(){$('#pipe').innerHTML=STAGES.map((st,i)=>`<div class="pipe-col"><h3>${st.toUpperCase()}</h3>${
+tickets.filter(t=>t.s===i).map(t=>`<div class="ticket"><b>${t.id}</b>${t.t}<br>${t.f}<br>${
+i<3?`<button type="button" class="mini" data-ticket="${t.id}">Advance →</button>`:'<span class="pill">Done</span>'}</div>`).join('')||'<p class="lead">Empty</p>'}</div>`).join('');}
+$('#pipe').addEventListener('click',e=>{const b=e.target.closest('[data-ticket]');if(!b)return;
+const t=tickets.find(x=>x.id===b.dataset.ticket);if(t&&t.s<3)t.s++;renderPipe();});
+renderPipe();
+/* labs */
+function labA(){const d=+$('#a-daily').value,days=+$('#a-days').value,s=+$('#a-safety').value;
+if(!(d>0&&days>0&&s>=1&&s<=2)){$('#a-out').textContent='Refused: daily withdrawals and days must be positive, safety factor between 1.0 and 2.0.';return;}
+const load=d*days*s;$('#a-out').textContent=`${money(d)} × ${days} days × ${s} safety\n= ${money(load)} recommended load\n≈ ${Math.round(load/20).toLocaleString('en-US')} notes at $20 average`;}
+function labB(){const h=+$('#b-hours').value,t=+$('#b-txn').value,f=+$('#b-fee').value;
+if(!(h>=0&&t>0&&f>0)){$('#b-out').textContent='Refused: hours cannot be negative; transactions and fee must be positive.';return;}
+const lost=h*t*f;$('#b-out').textContent=`${h} h × ${t} txn/h × ${money(f)}\n= ${(h*t).toLocaleString('en-US')} lost transactions\n= ${money(lost)} fees lost per month`;}
+function labC(){const n=+$('#c-stops').value,c=+$('#c-cost').value,p=+$('#c-save').value;
+if(!(n>0&&c>0&&p>=0&&p<=60)){$('#c-out').textContent='Refused: stops and cost must be positive; saving between 0% and 60%.';return;}
+const base=n*c,saved=base*p/100,now=base-saved;
+$('#c-out').textContent=`${n} stops × ${money(c)} = ${money(base)} per run\n− ${p}% optimisation = −${money(saved)}\n= ${money(now)} per run · ${money(now*22)} for 22 runs/month`;}
+$('#a-btn').onclick=labA;$('#b-btn').onclick=labB;$('#c-btn').onclick=labC;labA();labB();labC();
+/* shop */
+const MODELS=[
+{name:'VaultPoint Recycler R9',type:'Recycler',price:18400,note:'Cash recycling, 4 cassettes, note validation'},
+{name:'VaultPoint Lobby L4',type:'Lobby',price:9650,note:'Through-wall lobby unit, contactless + QR'},
+{name:'VaultPoint Drive-thru D7',type:'Drive-thru',price:14280,note:'Weather-sealed drive-thru, voice guidance'},
+{name:'VaultPoint Mini M2',type:'Compact',price:5940,note:'Counter-top compact for agent points'},
+{name:'VaultPoint Solar S1',type:'Compact',price:7320,note:'Solar + battery off-grid terminal'},
+{name:'VaultPoint Teller T6',type:'Recycler',price:21900,note:'Video teller + recycler flagship'}];
+let wish=new Set();
+function renderShop(){const q=$('#shop-q').value.toLowerCase(),f=$('#shop-f').value,sort=$('#shop-sort').value;
+let rows=MODELS.filter(m=>(!f||m.type===f)&&m.name.toLowerCase().includes(q));
+if(sort==='low')rows=[...rows].sort((a,b)=>a.price-b.price);
+if(sort==='high')rows=[...rows].sort((a,b)=>b.price-a.price);
+$('#shop-grid').innerHTML=rows.map(m=>`<article class="card shop-card"><span class="tag">${m.type.toUpperCase()}</span>
+<h3>${m.name}</h3><p class="lead">${m.note}</p><div class="price">$${m.price.toLocaleString('en-US')}</div>
+<button type="button" class="mini wish ${wish.has(m.name)?'on':''}" data-wish="${m.name}">${wish.has(m.name)?'♥ Wishlisted':'♡ Wishlist'}</button></article>`).join('');
+$('#shop-empty').hidden=rows.length>0;}
+$('#shop-q').addEventListener('input',renderShop);$('#shop-f').addEventListener('change',renderShop);$('#shop-sort').addEventListener('change',renderShop);
+$('#shop-grid').addEventListener('click',e=>{const b=e.target.closest('[data-wish]');if(!b)return;
+wish.has(b.dataset.wish)?wish.delete(b.dataset.wish):wish.add(b.dataset.wish);renderShop();});
+renderShop();
+/* plans */
+const PLANS=[{name:'Essential',price:49,feats:['Remote monitoring','Cash-low alerts','Monthly uptime report']},
+{name:'Operations',price:89,feats:['Everything in Essential','Cash forecasting + CIT planning','Incident pipeline + dispatch']},
+{name:'Command',price:149,feats:['Everything in Operations','24/7 control room','SLA ledger + vendor management']}];
+let plan=PLANS[1];
+function renderPlans(){$('#plan-grid').innerHTML=PLANS.map(p=>`<div class="price-card ${p.name===plan.name?'hot':''}">
+<span class="kicker">${p.name.toUpperCase()}</span><div class="amt">$${p.price}</div><p class="lead">per terminal / month</p>
+<ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
+<button type="button" class="btn ${p.name===plan.name?'':'ghost'}" data-plan="${p.name}">${p.name===plan.name?'Selected':'Select '+p.name}</button></div>`).join('');}
+function calcPlan(){const n=+$('#plan-n').value,annual=$('#plan-bill').value==='annual';
+if(!(n>=1&&n<=100000)){$('#plan-out').textContent='Refused: terminal count must be at least 1.';return;}
+const monthly=plan.price*n;
+$('#plan-out').textContent=annual?`${plan.name} · ${n} terminals × $${plan.price} × 12 months = ${money(monthly*12)}\n− 10% annual saving = ${money(monthly*12*0.9)} per year`
+:`${plan.name} · ${n} terminals × $${plan.price} = ${money(monthly)} per month\nAnnual billing would be ${money(monthly*12*0.9)} (−10%)`;}
+$('#plan-grid').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;
+plan=PLANS.find(p=>p.name===b.dataset.plan);renderPlans();calcPlan();});
+$('#plan-btn').onclick=calcPlan;renderPlans();calcPlan();
+/* booking */
+const booked=new Set();
+$('#book-form').addEventListener('submit',e=>{e.preventDefault();
+const name=$('#bk-name').value.trim(),city=$('#bk-city').value,site=$('#bk-site').value.trim(),
+mob=$('#bk-mobile').value.trim(),date=$('#bk-date').value,out=$('#bk-out');
+if(!/^01[3-9]\d{8}$/.test(mob)){out.textContent='Refused: enter a valid Bangladeshi mobile number (01XXXXXXXXX).';return;}
+if(!date||new Date(date)<new Date(new Date().toDateString())){out.textContent='Refused: survey date cannot be in the past.';return;}
+const key=mob+'|'+date+'|'+site.toLowerCase();
+if(booked.has(key)){out.textContent='Refused: this survey is already booked for that mobile, site and date.';return;}
+booked.add(key);
+out.textContent=`Survey requested ✓ ${name} · ${site}, ${city} · ${date}\nধন্যবাদ! আপনার সাইট জরিপের অনুরোধ গ্রহণ করা হয়েছে। (Demo booking — no real team is dispatched.)`;});
+/* phone app */
+const PHONE={
+route:`<div class="route-stop"><i>1</i><div><b>Gulshan Avenue VP-1042</b><br>Cassette check · 78% fill</div></div>
+<div class="route-stop"><i>2</i><div><b>Uttara Sector 11 VP-1188</b><br>Software update 7.4</div></div>
+<div class="route-stop"><i>3</i><div><b>Banani VP-1215</b><br>Receipt printer refill</div></div>
+<p class="lead bn">পরের স্টপ: গুলশান অ্যাভিনিউ — ক্যাসেট যাচাই।</p>`,
+terminal:`<p class="lead"><b>VP-1042 · Gulshan Avenue</b><br>Recycler R9 · Online<br>Cassette fill 78% · Uptime 99.4%<br>Last CIT run VP-RUN-481, seals verified.</p>`,
+tasks:`<div class="route-stop"><i>✓</i><div>Morning cassette count signed</div></div>
+<div class="route-stop"><i>2</i><div>Replace reject bin at VP-1188</div></div>
+<div class="route-stop"><i>3</i><div>Photo-verify camera at VP-1215</div></div>`,
+more:`<p class="lead"><b>Arif Chowdhury</b> · Field engineer<br>Region Dhaka North · Shift 08:00–16:00<br>Dual-custody pair: R. Uddin<br><span class="bn">নিরাপত্তা আগে — সিল নম্বর মিলিয়ে নিন।</span></p>`};
+function setPhone(tab){$('#phone-body').innerHTML=PHONE[tab];
+$$('[data-ptab]').forEach(b=>b.classList.toggle('on',b.dataset.ptab===tab));}
+$$('[data-ptab]').forEach(b=>b.onclick=()=>setPhone(b.dataset.ptab));setPhone('route');
+/* letters */
+const LETTER_EN=`<h3>Planned maintenance notice</h3><p>Dear customer,</p>
+<p>The VaultPoint ATM at <b>Gulshan Avenue (VP-1042)</b> will be offline for scheduled maintenance on <b>Sunday, 02:00–04:00</b>. Cash loading and a software update (version 7.4) will be completed in the same window.</p>
+<p>The nearest alternative terminals are Uttara Sector 11 (VP-1188) and Banani (VP-1215). We apologise for the inconvenience — this notice is a fictional demo template.</p>
+<p>— VaultPoint Operations (demo)</p>`;
+const LETTER_BN=`<h3 class="bn">পরিকল্পিত রক্ষণাবেক্ষণের নোটিশ</h3><p class="bn">প্রিয় গ্রাহক,</p>
+<p class="bn"><b>গুলশান অ্যাভিনিউ (VP-1042)</b> এটিএমটি <b>রবিবার রাত ২টা–৪টা</b> নির্ধারিত রক্ষণাবেক্ষণের জন্য বন্ধ থাকবে। একই সময়ে নগদ লোড ও সফটওয়্যার আপডেট (সংস্করণ ৭.৪) সম্পন্ন হবে।</p>
+<p class="bn">নিকটতম বিকল্প এটিএম: উত্তরা সেক্টর ১১ (VP-1188) ও বনানী (VP-1215)। অসুবিধার জন্য দুঃখিত — এটি একটি কাল্পনিক ডেমো টেমপ্লেট।</p>
+<p class="bn">— ভল্টপয়েন্ট অপারেশনস (ডেমো)</p>`;
+$('#letter-body').innerHTML=LETTER_EN;
+$('#letter-en').onclick=()=>{$('#letter-body').innerHTML=LETTER_EN;};
+$('#letter-bn').onclick=()=>{$('#letter-body').innerHTML=LETTER_BN;};
+/* guest book */
+let guests=[{n:'Demo visitor — Dhaka',m:'The cash-load lab maths is beautifully clear. (fictional demo entry)'},
+{n:'Demo visitor — Chattogram',m:'Fleet board cash bars would save our mornings. (fictional demo entry)'}];
+function renderGuests(){$('#guest-list').innerHTML=guests.map(g=>`<div class="faq-item"><b>${g.n}</b><p>${g.m}</p></div>`).join('');}
+$('#guest-form').addEventListener('submit',e=>{e.preventDefault();
+guests.unshift({n:$('#guest-name').value.trim()+' (demo note)',m:$('#guest-msg').value.trim()});
+e.target.reset();renderGuests();});
+renderGuests();
+/* faq */
+const FAQS=[['Is the data in this preview real?','No. Every terminal, person, route and figure is fictional demo data, labelled as such on each screen.'],
+['Does the demo checkout take real payment?','No real payment is taken. The checkout only demonstrates the Launch Offer −20% maths with demo bKash, Nagad and card options.'],
+['What does the Agency licence include?','Agency licence includes full source code for use in client projects. The Figma file for this kit is in preparation.'],
+['Can the signature mascot be removed?','Yes — hide it in Settings, or delete the one marked code block. Nothing else depends on it.'],
+['Does it work on phones?','Yes. Layouts collapse to a single column with a bottom dock, and the technician app screen previews the field workflow.']];
+function renderFaq(){const q=$('#faq-q').value.toLowerCase();
+const rows=FAQS.filter(f=>(f[0]+f[1]).toLowerCase().includes(q));
+$('#faq-list').innerHTML=rows.map(f=>`<details class="faq-item"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+$('#faq-empty').hidden=rows.length>0;}
+$('#faq-q').addEventListener('input',renderFaq);renderFaq();
+/* checkout */
+$('#checkout-btn').onclick=()=>{const code=$('#coupon').value.trim().toUpperCase(),m=$('#pay-method').value;
+let total=87*0.8,line=`Personal licence $87 → Launch Offer −20% = ${money(total)}`;
+if(code==='VAULT10'){total*=0.9;line+=`\nVAULT10 −10% = ${money(total)}`;}
+else if(code)line+=`\nCoupon "${code}" not recognised — total unchanged.`;
+line+=`\nMethod: ${m} · Demo only — no real payment is taken.`;
+$('#checkout-out').textContent=line;};
+/* registers */
+const REG_STATUSES={"reg-terminals": ["Online", "Cash low", "In service", "Offline", "Decommissioned"], "reg-cassettes": ["Empty", "Loaded", "Low", "In transit", "Quarantined"], "reg-cit": ["Scheduled", "Loading", "On route", "Completed", "Aborted"], "reg-incidents": ["New", "Triaged", "Engineer assigned", "Resolved remotely", "Closed", "Monitoring"], "reg-parts": ["In stock", "Low", "On order", "Obsolete"], "reg-surveys": ["Requested", "Surveying", "Report due", "Approved", "Rejected"], "reg-software": ["Draft", "Pilot", "Rolling out", "Current", "Superseded"], "reg-keys": ["Active", "Counted", "Rotation due", "Revoked"], "reg-vendors": ["Prospect", "Active", "Review", "Suspended", "Closed"], "reg-slas": ["Met", "At risk", "Breached", "Waived"], "reg-cashorders": ["Requested", "Approved", "In transit", "Received", "Cancelled"], "reg-crew": ["On shift", "On route", "On leave", "Off duty"]};
+function regRows(rid){return $$(`[data-reg-body="${rid}"] tr`);}
+function regApply(rid){const q=document.querySelector(`[data-reg-search="${rid}"]`).value.toLowerCase();
+const f=document.querySelector(`[data-reg-filter="${rid}"]`).value;let visible=0;
+regRows(rid).forEach(tr=>{const show=tr.textContent.toLowerCase().includes(q)&&(!f||tr.querySelector('.pill').textContent===f);
+tr.hidden=!show;if(show)visible++;});
+document.querySelector(`[data-reg-empty="${rid}"]`).hidden=visible>0;}
+Object.keys(REG_STATUSES).forEach(rid=>{
+document.querySelector(`[data-reg-search="${rid}"]`).addEventListener('input',()=>regApply(rid));
+document.querySelector(`[data-reg-filter="${rid}"]`).addEventListener('change',()=>regApply(rid));
+document.querySelector(`[data-reg-csv="${rid}"]`).onclick=()=>{
+const lines=[...regRows(rid)].filter(tr=>!tr.hidden).map(tr=>[...tr.querySelectorAll('td')].slice(0,-1).map(td=>'"'+td.textContent.replace(/"/g,'""')+'"').join(','));
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));
+a.download=rid+'.csv';a.click();};
+document.querySelector(`[data-reg-add="${rid}"]`).addEventListener('submit',e=>{e.preventDefault();
+const fd=new FormData(e.target),id=String(fd.get('id')).trim(),name=String(fd.get('name')).trim(),st=String(fd.get('status'));
+const msg=e.target.querySelector('.form-msg');
+if(regRows(rid).some(tr=>tr.dataset.id.toLowerCase()===id.toLowerCase())){msg.textContent='Refused: ID '+id+' already exists in this register.';return;}
+const tr=document.createElement('tr');tr.dataset.id=id;
+tr.innerHTML=`<td>${id}</td><td>${name}</td><td>—</td><td><span class="pill">${st}</span></td><td><button type="button" class="mini" data-advance="${rid}">Advance</button></td>`;
+document.querySelector(`[data-reg-body="${rid}"]`).appendChild(tr);
+msg.textContent='Added '+id+' (demo session only).';e.target.reset();regApply(rid);});});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-advance]');if(!b)return;
+const rid=b.dataset.advance,pill=b.closest('tr').querySelector('.pill'),list=REG_STATUSES[rid];
+const i=list.indexOf(pill.textContent);pill.textContent=list[Math.min(i+1,list.length-1)];regApply(rid);});
+go('overview');
+</script>
+<!-- FORGE SIGNATURE MASCOT: remove this block to delete -->
+<style>
+#forge-mascot{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:76px;z-index:60;
+pointer-events:none;text-align:center;font-family:Inter,sans-serif}
+#forge-mascot .body{pointer-events:auto;cursor:pointer;animation:fm-float 3.6s ease-in-out infinite;position:relative}
+#forge-mascot .gem{width:52px;height:52px;margin:0 auto;background:linear-gradient(145deg,#bfe9ff,#5ec8f2 55%,#2b8fd9);
+clip-path:polygon(50% 0,92% 32%,74% 100%,26% 100%,8% 32%);position:relative;opacity:.94;
+filter:drop-shadow(0 10px 16px rgba(43,143,217,.4))}
+#forge-mascot .eye{position:absolute;top:24px;width:6px;height:8px;border-radius:50%;background:#08304d;transition:transform .15s}
+#forge-mascot .eye.l{left:17px}#forge-mascot .eye.r{right:17px}
+#forge-mascot .smile{position:absolute;left:50%;top:34px;width:14px;height:8px;transform:translateX(-50%);
+border-bottom:3px solid #08304d;border-radius:50%}
+#forge-mascot .chip{display:inline-block;margin-top:5px;background:rgba(8,20,38,.82);color:#cfe6ff;
+font-size:8.5px;letter-spacing:.14em;padding:3px 7px;border-radius:99px;pointer-events:auto}
+#forge-mascot .x{position:absolute;top:-6px;right:2px;width:18px;height:18px;border-radius:50%;border:0;
+background:#0a1633;color:#fff;cursor:pointer;font-size:11px;line-height:1;pointer-events:auto;opacity:0}
+#forge-mascot:hover .x{opacity:1}
+#forge-mascot .tip{position:absolute;right:70px;bottom:34px;width:170px;background:#0a1633;color:#e8efff;
+border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5;text-align:left;pointer-events:auto}
+#forge-mascot .tip[hidden]{display:none}
+@keyframes fm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:980px){#forge-mascot{width:56px;bottom:calc(92px + env(safe-area-inset-bottom))}#forge-mascot .gem{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){#forge-mascot .body{animation:none}}
+</style>
+<div id="forge-mascot" aria-label="UI/UX FORGE signature mascot">
+<div class="tip" id="fm-tip" hidden></div>
+<div class="body" id="fm-body" title="UI/UX FORGE">
+<button type="button" class="x" id="fm-x" aria-label="Hide mascot">×</button>
+<div class="gem"><span class="eye l"></span><span class="eye r"></span><span class="smile"></span></div>
+<span class="chip">UI/UX FORGE</span></div></div>
+<script>
+(function(){var KEY='forge-signature-mascot',root=document.getElementById('forge-mascot'),
+toggle=document.getElementById('mascot-toggle'),tip=document.getElementById('fm-tip'),ti=0;
+var TIPS=['24 screens — press Ctrl+K for the directory.','Cash labs show every formula. Try Lab A.','Dark + light, USD/BDT — top bar.','Hide me anytime in Settings.'];
+function apply(){var on=localStorage.getItem(KEY)!=='off';root.style.display=on?'':'none';if(toggle)toggle.checked=on;}
+apply();
+if(toggle)toggle.addEventListener('change',function(){localStorage.setItem(KEY,toggle.checked?'on':'off');apply();});
+document.getElementById('fm-x').addEventListener('click',function(e){e.stopPropagation();localStorage.setItem(KEY,'off');apply();});
+document.getElementById('fm-body').addEventListener('click',function(){tip.hidden=!tip.hidden;tip.textContent=TIPS[ti++%TIPS.length];});
+document.addEventListener('pointermove',function(e){var dx=(e.clientX/innerWidth-.5)*5,dy=(e.clientY/innerHeight-.5)*4;
+root.querySelectorAll('.eye').forEach(function(eye){eye.style.transform='translate('+dx+'px,'+dy+'px)';});});
+})();
+</script>
+<!-- /FORGE SIGNATURE MASCOT -->
+</body></html>
