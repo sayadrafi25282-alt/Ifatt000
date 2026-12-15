@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIVORA — Auto Loan &amp; Vehicle Finance OS</title>
+<meta name="description" content="DRIVORA demo kit: auto loan origination, credit decisioning, dealer network, collections, EV finance and borrower portal for banks, NBFIs, captive finance and dealers. Fictional demo data, not financial advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101418;--bg2:#161c22;--panel:#1a2129;--panel2:#202932;--ink:#f2f5f7;--mut:#9fb0bd;--line:#2c3844;--red:#e63b2e;--amber:#f5a623;--chrome:#c7d2db;--green:#2fbf71;--blue:#3ea6ff;--shadow:0 18px 44px rgba(0,0,0,.45);--radius:18px}
+html[data-theme="light"]{--bg:#eef1f4;--bg2:#e3e9ee;--panel:#ffffff;--panel2:#f4f7f9;--ink:#141a20;--mut:#55636f;--line:#cfd9e1;--chrome:#5a6b78;--shadow:0 18px 40px rgba(20,30,40,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;background-image:repeating-linear-gradient(115deg,transparent 0 46px,rgba(230,59,46,.045) 46px 48px,transparent 48px 96px),radial-gradient(900px 480px at 85% -10%,rgba(245,166,35,.14),transparent 60%),radial-gradient(800px 500px at -10% 0%,rgba(230,59,46,.12),transparent 55%)}
+h1,h2,h3,.sg{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.mono{font-family:"JetBrains Mono",monospace}
+.bn{font-family:"Hind Siliguri",Inter,sans-serif}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+a{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+/* topbar */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:10px 18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:22px;letter-spacing:.14em}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--red),#8f1d14);display:grid;place-items:center;color:#fff;font-size:18px;box-shadow:0 8px 20px rgba(230,59,46,.4)}
+.logo small{display:block;font-size:9px;letter-spacing:.22em;color:var(--mut);font-family:Inter;font-weight:600}
+.topbar .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-size:13px;font-weight:600;transition:.2s}
+.pill:hover{border-color:var(--amber);transform:translateY(-1px)}
+.pill.on{background:var(--red);border-color:var(--red);color:#fff}
+.demo-badge{background:linear-gradient(90deg,var(--amber),#ffcf6b);color:#231600;font-weight:800;font-size:11px;padding:5px 10px;border-radius:999px;letter-spacing:.08em}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:var(--panel);color:var(--mut);border:0;padding:6px 14px;font-weight:700;font-size:13px}
+.seg button.on{background:var(--amber);color:#231600}
+/* layout */
+.shell{display:grid;grid-template-columns:248px 1fr;max-width:1440px;margin:0 auto;min-height:calc(100vh - 57px)}
+.rail{border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto;background:linear-gradient(180deg,transparent,rgba(230,59,46,.04))}
+.rail h4{font-size:11px;letter-spacing:.2em;color:var(--mut);padding:4px 10px 10px}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--mut);padding:8px 10px;border-radius:12px;font-size:13.5px;font-weight:600;transition:.18s}
+.navbtn .num{font-family:"JetBrains Mono";font-size:11px;color:var(--amber);background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:2px 6px;min-width:34px;text-align:center}
+.navbtn:hover{color:var(--ink);background:var(--panel)}
+.navbtn.on{color:#fff;background:linear-gradient(90deg,rgba(230,59,46,.9),rgba(230,59,46,.55));border-color:rgba(230,59,46,.6)}
+html[data-theme="light"] .navbtn.on{color:#fff}
+.navbtn.on .num{color:#fff;background:rgba(0,0,0,.25);border-color:transparent}
+main{padding:22px 26px 90px;min-width:0}
+.sec{display:none;animation:fadeUp .45s ease both}
+.sec.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:16px}
+.sec-head .kicker{font-family:"JetBrains Mono";color:var(--red);font-size:12px;font-weight:700;letter-spacing:.18em}
+.sec-head h2{font-size:clamp(24px,3.4vw,36px);line-height:1.05}
+.sec-head p{color:var(--mut);max-width:720px;font-size:14.5px;line-height:1.55}
+.card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1020px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.kpi .lab{font-size:12px;letter-spacing:.14em;color:var(--mut);font-weight:700;text-transform:uppercase}
+.kpi .val{font-family:"Space Grotesk";font-size:32px;font-weight:700;margin:6px 0 2px}
+.kpi .sub{color:var(--mut);font-size:13px}
+.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}.amb{color:var(--amber);font-weight:700}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-bottom:16px}
+@media(max-width:980px){.hero{grid-template-columns:1fr}}
+.hero-copy{padding:26px;position:relative;overflow:hidden}
+.hero-copy::after{content:"";position:absolute;inset:auto -40px -70px auto;width:280px;height:280px;border-radius:50%;background:conic-gradient(from 210deg,var(--red) 0 18%,var(--amber) 18% 30%,transparent 30% 100%);opacity:.22;filter:blur(2px)}
+.greet{font-family:"Hind Siliguri";color:var(--amber);font-weight:700;font-size:17px}
+.hero-copy h1{font-size:clamp(34px,5vw,58px);line-height:.98;margin:8px 0 12px}
+.hero-copy h1 em{font-style:normal;color:var(--red)}
+.hero-copy p{color:var(--mut);line-height:1.6;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+.chip b{font-family:"JetBrains Mono";color:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-size:14px;background:linear-gradient(90deg,var(--red),#c22a1e);color:#fff;box-shadow:0 10px 24px rgba(230,59,46,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.amber{background:linear-gradient(90deg,var(--amber),#e08e00);color:#231600;box-shadow:0 10px 24px rgba(245,166,35,.3)}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+.tilt-wrap{perspective:1100px}
+.tilt{position:relative;border-radius:22px;padding:22px;background:linear-gradient(150deg,#232d37,#12181f 55%,#1d1410);border:1px solid #39485a;color:#f2f5f7;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease;box-shadow:var(--shadow);min-height:340px}
+html[data-theme="light"] .tilt{background:linear-gradient(150deg,#2a3540,#141b23 55%,#241a12)}
+.tilt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 34px,rgba(255,255,255,.05) 34px 36px);pointer-events:none}
+.tilt .car{transform:translateZ(46px);filter:drop-shadow(0 26px 22px rgba(0,0,0,.55))}
+.float-chip{position:absolute;background:rgba(16,20,24,.82);border:1px solid rgba(245,166,35,.55);color:#fff;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;backdrop-filter:blur(6px);animation:floaty 4.5s ease-in-out infinite;z-index:2}
+.float-chip b{color:var(--amber);font-family:"JetBrains Mono"}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.speedo{position:absolute;right:14px;top:12px;width:104px;height:104px;opacity:.95}
+.hero-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;position:relative;z-index:2}
+.hero-specs div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px}
+.hero-specs .l{font-size:10.5px;letter-spacing:.14em;color:#aebfcc;font-weight:700}
+.hero-specs .v{font-family:"JetBrains Mono";font-weight:700;font-size:16px;margin-top:3px}
+@media(max-width:560px){.hero-specs{grid-template-columns:repeat(2,1fr)}}
+/* bars / mix */
+.mixrow{display:grid;grid-template-columns:130px 1fr 118px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.mixrow:last-child{border-bottom:0}
+.bar{height:12px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--amber));transition:width 1s ease}
+.mixrow .amt{font-family:"JetBrains Mono";text-align:right;font-weight:700}
+.note{color:var(--mut);font-size:12.5px;line-height:1.55}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s ease}
+.reveal.vis{opacity:1;transform:none}
+/* ledger */
+.ledger-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.search{flex:1;min-width:200px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;transition:.18s}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--amber);color:#231600;border-color:var(--amber)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th{text-align:left;padding:11px 13px;background:var(--bg2);color:var(--mut);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:.15s}tbody tr:hover{background:color-mix(in srgb,var(--amber) 6%,transparent)}
+.status{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(62,166,255,.15);color:var(--blue);border:1px solid rgba(62,166,255,.35)}
+.status.s-amber{background:rgba(245,166,35,.14);color:var(--amber);border-color:rgba(245,166,35,.4)}
+.status.s-red{background:rgba(230,59,46,.14);color:#ff7a6e;border-color:rgba(230,59,46,.45)}
+.status.s-green{background:rgba(47,191,113,.14);color:var(--green);border-color:rgba(47,191,113,.4)}
+.empty{padding:34px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+.addrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.addrow input{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink)}
+.addrow .grow{flex:1;min-width:180px}
+.msg{font-size:13px;font-weight:700;min-height:18px}
+.msg.err{color:#ff7a6e}.msg.ok{color:var(--green)}
+/* labs */
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr}}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink)}
+.out{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:16px}
+.out .big{font-family:"Space Grotesk";font-size:36px;font-weight:700}
+.out-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.out-row:last-child{border-bottom:0}
+.out-row b{font-family:"JetBrains Mono"}
+/* phone portal */
+.phone{width:min(340px,100%);margin:0 auto;background:#0b0f13;border:2px solid #39485a;border-radius:38px;padding:14px;color:#f2f5f7;box-shadow:var(--shadow)}
+.phone .notch{width:110px;height:22px;background:#0b0f13;border:1px solid #39485a;border-top:0;border-radius:0 0 14px 14px;margin:-14px auto 12px}
+.phone .app{background:linear-gradient(165deg,#1d262f,#12181f);border-radius:26px;padding:18px;min-height:520px}
+.progress{height:10px;background:#2a3540;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--amber))}
+/* letters / pricing */
+.letter{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.7;font-size:14.5px;white-space:pre-line}
+.price-big{font-family:"Space Grotesk";font-size:54px;font-weight:700}
+.strike{text-decoration:line-through;color:var(--mut)}
+.paymethods{display:flex;flex-wrap:wrap;gap:8px}
+.paybtn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 16px;font-weight:800}
+.paybtn.on{border-color:var(--amber);background:rgba(245,166,35,.14);color:var(--amber)}
+ul.tick{list-style:none;display:grid;gap:8px;font-size:14px}
+ul.tick li::before{content:"▸ ";color:var(--red);font-weight:800}
+/* directory overlay */
+.overlay{position:fixed;inset:0;background:rgba(6,9,12,.72);backdrop-filter:blur(6px);z-index:100;display:none;place-items:start center;padding:8vh 16px 16px}
+.overlay.open{display:grid}
+.dir{width:min(680px,100%);max-height:78vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.dir-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+@media(max-width:560px){.dir-grid{grid-template-columns:1fr}}
+.dirbtn{display:flex;gap:10px;align-items:center;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 13px;font-weight:600;font-size:13.5px}
+.dirbtn:hover{border-color:var(--amber)}
+.dirbtn .num{font-family:"JetBrains Mono";color:var(--amber);font-size:12px}
+/* toast, dock, buybar, mascot */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#141a20;color:#fff;border:1px solid var(--amber);padding:12px 20px;border-radius:14px;font-weight:700;font-size:14px;z-index:200;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.dock{display:none}
+.buybar{display:none}
+.forge-signature-mascot{position:fixed;right:16px;bottom:16px;z-index:80;width:52px;height:52px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));animation:floaty 5s ease-in-out infinite;pointer-events:none}
+@media(max-width:860px){
+ .shell{grid-template-columns:1fr}
+ .rail{display:none}
+ main{padding:16px 14px 150px}
+ .topbar{flex-wrap:wrap}
+ .dock{display:flex;position:fixed;left:10px;right:10px;bottom:64px;z-index:70;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:8px;justify-content:space-around;box-shadow:var(--shadow)}
+ .dock button{background:transparent;border:0;color:var(--mut);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:12px}
+ .dock button.on{color:var(--amber)}
+ .dock .ic{font-size:18px}
+ .buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:71;align-items:center;gap:12px;padding:10px 16px;background:var(--panel);border-top:1px solid var(--line)}
+ .buybar .p{font-family:"Space Grotesk";font-weight:700;font-size:20px}
+ .buybar .btn{flex:1;justify-content:center}
+ .forge-signature-mascot{bottom:150px;width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-15) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/drivora-auto-loan-vehicle-finance-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="DRIVORA — Auto Loan &amp; Vehicle Finance OS">
+<meta property="og:description" content="DRIVORA demo kit: auto loan origination, credit decisioning, dealer network, collections, EV finance and borrower portal for banks, NBFIs, captive finance and dealers. Fictional demo data, not financial advice.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/drivora-auto-loan-vehicle-finance-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p188.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DRIVORA — Auto Loan &amp; Vehicle Finance OS">
+<meta name="twitter:description" content="DRIVORA demo kit: auto loan origination, credit decisioning, dealer network, collections, EV finance and borrower portal for banks, NBFIs, captive finance and dealers. Fictional demo data, not financial advice.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p188.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "DRIVORA — Auto Loan & Vehicle Finance OS", "description": "DRIVORA demo kit: auto loan origination, credit decisioning, dealer network, collections, EV finance and borrower portal for banks, NBFIs, captive finance and dealers. Fictional demo data, not financial advice.", "category": "Banking & Finance", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p188.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/drivora-auto-loan-vehicle-finance-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/drivora-auto-loan-vehicle-finance-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo"><span class="mark">D</span><span>DRIVORA<small>AUTO LOAN &amp; VEHICLE FINANCE OS</small></span></div>
+  <span class="demo-badge">DEMO DATA</span>
+  <div class="sp"></div>
+  <div class="seg" role="group" aria-label="Currency">
+    <button type="button" id="curUSD" class="on">USD $</button>
+    <button type="button" id="curBDT">BDT ৳</button>
+  </div>
+  <button type="button" class="pill" id="dirBtn">⌘ Directory <span class="mono">Ctrl+K</span></button>
+  <button type="button" class="pill" id="themeBtn" aria-label="Toggle dark and light mode">◐ Theme</button>
+</header>
+
+<div class="shell">
+<nav class="rail" aria-label="DRIVORA screens">
+  <h4>24 SCREENS · DEMO</h4>
+  <div id="railNav"></div>
+  <p class="note" style="padding:14px 10px">Fictional demo for banks, NBFIs, captive finance &amp; dealers. Not financial advice. Currency uses demo rate 122.</p>
+</nav>
+<main id="main">
+<!-- 01 OVERVIEW -->
+<section class="sec on" data-title="Overview">
+  <div class="hero">
+    <div class="card hero-copy reveal">
+      <div class="greet">শুভ সকাল — আজকের পোর্টফোলিও এক নজরে</div>
+      <h1>Drive today. <br>Pay with <em>confidence.</em></h1>
+      <p>DRIVORA is the auto-loan operating system for banks, NBFIs, captive-finance arms and dealer groups — origination, credit decisioning, valuation, disbursement, collections and resale in one carbon-and-chrome console. All figures on this page are fictional demo data.</p>
+      <div class="chips">
+        <span class="chip">Portfolio <b>$142.6M</b></span>
+        <span class="chip"><b>28,940</b> active loans</span>
+        <span class="chip"><b>71%</b> approval</span>
+        <span class="chip"><b>2.8%</b> PAR30</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2">
+        <button type="button" class="btn" data-goto="1">Review applications →</button>
+        <button type="button" class="btn ghost" data-goto="4">Open LTV &amp; Pricing Lab</button>
+      </div>
+      <p class="note" style="margin-top:14px">Demo only — not financial advice, not a lending offer. USD/BDT toggle uses demo rate 122.</p>
+    </div>
+    <div class="tilt-wrap reveal">
+      <div class="tilt" id="heroTilt">
+        <svg class="speedo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#39485a" stroke-width="9"/><path d="M18 84 A50 50 0 0 1 96 30" fill="none" stroke="#e63b2e" stroke-width="9" stroke-linecap="round"/><path d="M96 30 A50 50 0 0 1 104 66" fill="none" stroke="#f5a623" stroke-width="9" stroke-linecap="round"/><line x1="60" y1="60" x2="88" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#f5a623"/><text x="60" y="98" text-anchor="middle" fill="#aebfcc" font-size="11" font-family="JetBrains Mono">EMI $537.65</text></svg>
+        <span class="float-chip" style="left:16px;top:16px">LTV <b>80%</b></span>
+        <span class="float-chip" style="right:16px;bottom:118px;animation-delay:1.2s">APR <b>9.5%</b> · 60 mo</span>
+        <div class="sg" style="font-size:13px;letter-spacing:.2em;color:#f5a623;font-weight:700">FEATURED DEMO VEHICLE</div>
+        <div class="sg" style="font-size:30px;font-weight:700;margin:4px 0 2px">Vantara S9 Hybrid</div>
+        <div style="color:#aebfcc;font-size:13px">Original fictional model · price <span class="mono">$32,000</span></div>
+        <svg class="car" viewBox="0 0 560 190" role="img" aria-label="Original illustration of the fictional Vantara S9 Hybrid" style="width:100%;margin-top:8px">
+          <defs><linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e63b2e"/><stop offset=".55" stop-color="#a82318"/><stop offset="1" stop-color="#5d130c"/></linearGradient><linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#33506b"/></linearGradient></defs>
+          <ellipse cx="280" cy="168" rx="240" ry="14" fill="#000" opacity=".45"/>
+          <path d="M28 138 C60 118 96 110 140 104 L196 62 C214 48 244 42 292 42 L356 42 C398 42 428 58 458 84 L512 100 C536 106 544 118 542 134 L538 146 L470 146 A52 52 0 0 0 366 146 L196 146 A52 52 0 0 0 92 146 L34 146 Z" fill="url(#bodyG)"/>
+          <path d="M210 66 C226 54 250 50 288 50 L300 50 L300 96 L176 100 Z" fill="url(#glassG)" opacity=".92"/>
+          <path d="M312 50 L352 50 C388 50 414 64 440 86 L312 96 Z" fill="url(#glassG)" opacity=".92"/>
+          <path d="M40 128 L530 118" stroke="#f5a623" stroke-width="4" stroke-linecap="round"/>
+          <path d="M500 108 L538 120 L532 132 L498 126 Z" fill="#ffe9a8"/>
+          <circle cx="144" cy="146" r="34" fill="#101418"/><circle cx="144" cy="146" r="19" fill="none" stroke="#c7d2db" stroke-width="5"/><circle cx="144" cy="146" r="5" fill="#f5a623"/>
+          <circle cx="418" cy="146" r="34" fill="#101418"/><circle cx="418" cy="146" r="19" fill="none" stroke="#c7d2db" stroke-width="5"/><circle cx="418" cy="146" r="5" fill="#f5a623"/>
+          <path d="M120 176 L440 176" stroke="#f5a623" stroke-width="3" stroke-dasharray="26 18" stroke-linecap="round"/>
+        </svg>
+        <div class="hero-specs">
+          <div><div class="l">PRICE</div><div class="v">$32,000</div></div>
+          <div><div class="l">DOWN 20%</div><div class="v">$6,400</div></div>
+          <div><div class="l">LOAN</div><div class="v">$25,600</div></div>
+          <div><div class="l">EMI / MO</div><div class="v">$537.65</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card kpi reveal"><div class="lab">Portfolio</div><div class="val">$142.6M</div><div class="sub"><span class="up">▲ 4.1%</span> vs last quarter (demo)</div></div>
+    <div class="card kpi reveal"><div class="lab">Active loans</div><div class="val">28,940</div><div class="sub">avg ticket <span class="mono">$4,927</span> (demo)</div></div>
+    <div class="card kpi reveal"><div class="lab">Approval rate</div><div class="val">71%</div><div class="sub">median decision <span class="amb">3.2 hrs</span></div></div>
+    <div class="card kpi reveal"><div class="lab">PAR30</div><div class="val">2.8%</div><div class="sub"><span class="down">▲ 0.2 pt</span> — collections watch</div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3 style="margin-bottom:6px">Portfolio mix — $142.60M</h3>
+      <p class="note" style="margin-bottom:8px">Shares sum to 100%; amounts are rounded demo figures.</p>
+      <div class="mixrow"><span>New cars</span><div class="bar"><i style="width:42%"></i></div><span class="amt">42% · $59.89M</span></div>
+      <div class="mixrow"><span>Used cars</span><div class="bar"><i style="width:31%"></i></div><span class="amt">31% · $44.21M</span></div>
+      <div class="mixrow"><span>EV</span><div class="bar"><i style="width:14%"></i></div><span class="amt">14% · $19.96M</span></div>
+      <div class="mixrow"><span>Commercial</span><div class="bar"><i style="width:9%"></i></div><span class="amt">9% · $12.83M</span></div>
+      <div class="mixrow"><span>Motorcycle</span><div class="bar"><i style="width:4%"></i></div><span class="amt">4% · $5.70M</span></div>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:10px">Today’s lane (demo)</h3>
+      <ul class="tick">
+        <li>214 applications in queue — 38 awaiting documents</li>
+        <li>61 disbursements scheduled, $1.84M total</li>
+        <li>PAR30 at 2.8% — 412 accounts in early collections</li>
+        <li>EV book $19.96M (14%) — battery-health checks due on 96 units</li>
+        <li>Dealer payouts this week: $486,200 across 132 dealers</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button type="button" class="btn sm" data-goto="10">Collections board</button>
+        <button type="button" class="btn sm ghost" data-goto="19">Reports</button>
+        <button type="button" class="btn sm ghost" data-goto="20">Borrower portal</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 02 APPLICATIONS -->
+<section class="sec" data-title="Applications">
+  <div class="sec-head"><div><div class="kicker">SCREEN 02 / 24</div><h2>Applications</h2><p>Every auto-loan application from dealer, branch and online channels — search, filter by stage, advance the workflow, export CSV. Demo applicants only.</p></div></div>
+  <div class="card reveal"><div data-ledger="applications"></div></div>
+</section>
+<!-- 03 CREDIT DECISIONING -->
+<section class="sec" data-title="Credit Decisioning">
+  <div class="sec-head"><div><div class="kicker">SCREEN 03 / 24</div><h2>Credit Decisioning</h2><p>Scorecards, bureau pulls and policy rules with human override trails. Demo scores — never a real credit decision.</p></div></div>
+  <div class="card reveal"><div data-ledger="credit"></div></div>
+</section>
+<!-- 04 VEHICLE VALUATION -->
+<section class="sec" data-title="Vehicle Valuation">
+  <div class="sec-head"><div><div class="kicker">SCREEN 04 / 24</div><h2>Vehicle Valuation</h2><p>Depreciation and residual-value lab for collateral haircuts. Demo assumptions, not an appraisal.</p></div></div>
+
+  <div class="lab-grid">
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">Depreciation / residual lab</h3>
+      <div class="field"><label for="depValue">Vehicle value (USD)</label><input id="depValue" type="number" value="32000" min="1"></div>
+      <div class="field"><label for="depRate">Depreciation per year (%)</label><input id="depRate" type="number" value="15" min="0" max="90" step="0.1"></div>
+      <div class="field"><label for="depYears">Years</label><input id="depYears" type="number" value="3" min="0" max="30" step="1"></div>
+      <button type="button" class="btn" id="depCalc">Calculate residual</button>
+      <p class="msg" id="depMsg" style="margin-top:10px"></p>
+      <p class="note">Default: Vantara S9 Hybrid at $32,000, 15%/yr for 3 years. Invalid inputs are refused — no silent maths.</p>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">Residual value</h3>
+      <div class="out">
+        <div class="note">RESIDUAL AFTER <span id="depYearsOut">3</span> YEARS</div>
+        <div class="big" id="depOut">$19,652.00</div>
+        <div class="out-row"><span>Starting value</span><b id="depStart">$32,000.00</b></div>
+        <div class="out-row"><span>Total depreciation</span><b id="depLoss">$12,348.00</b></div>
+        <div class="out-row"><span>Value retained</span><b id="depKeep">61.4%</b></div>
+      </div>
+      <ul class="tick" style="margin-top:16px">
+        <li>Collateral haircut policy (demo): lend against min(price, valuation)</li>
+        <li>EV battery state-of-health below 80% adds a 5% haircut</li>
+        <li>Used-car valuation refreshed every 6 months on PAR accounts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card kpi reveal"><div class="lab">Valuations this month</div><div class="val">3,418</div><div class="sub">median turnaround 5.6 hrs (demo)</div></div>
+    <div class="card kpi reveal"><div class="lab">Avg haircut</div><div class="val">8.4%</div><div class="sub">used cars 11.2% · new cars 3.1%</div></div>
+    <div class="card kpi reveal"><div class="lab">Revaluation due</div><div class="val">96</div><div class="sub">EV units awaiting battery check</div></div>
+  </div>
+
+</section>
+<!-- 05 LTV & PRICING LAB -->
+<section class="sec" data-title="LTV & Pricing Lab">
+  <div class="sec-head"><div><div class="kicker">SCREEN 05 / 24</div><h2>LTV & Pricing Lab</h2><p>EMI, LTV and debt-to-income pricing lab. Defaults match the Vantara S9 Hybrid hero deal exactly.</p></div></div>
+
+  <div class="lab-grid">
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">EMI &amp; LTV lab — Vantara S9 Hybrid defaults</h3>
+      <div class="field"><label for="emiPrice">Vehicle price (USD)</label><input id="emiPrice" type="number" value="32000" min="1"></div>
+      <div class="field"><label for="emiDown">Down payment (USD)</label><input id="emiDown" type="number" value="6400" min="0"></div>
+      <div class="field"><label for="emiApr">APR (%)</label><input id="emiApr" type="number" value="9.5" min="0" max="40" step="0.1"></div>
+      <div class="field"><label for="emiMonths">Tenure (months)</label><input id="emiMonths" type="number" value="60" min="1" max="120" step="1"></div>
+      <button type="button" class="btn" id="emiCalc">Calculate EMI</button>
+      <p class="msg" id="emiMsg" style="margin-top:10px"></p>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">Your demo deal</h3>
+      <div class="out">
+        <div class="note">MONTHLY EMI</div>
+        <div class="big" id="emiOut">$537.65</div>
+        <div class="out-row"><span>Loan amount</span><b id="emiLoan">$25,600.00</b></div>
+        <div class="out-row"><span>LTV</span><b id="emiLtv">80%</b></div>
+        <div class="out-row"><span>Total payable</span><b id="emiTotal">$32,258.86</b></div>
+        <div class="out-row"><span>Total interest</span><b id="emiInterest">$6,658.86</b></div>
+      </div>
+      <p class="note" style="margin-top:12px">Price $32,000 · down payment $6,400 (20%) · loan $25,600 · 9.5% APR · 60 months · LTV 80%. Demo maths, not a loan offer.</p>
+    </div>
+  </div>
+  <div class="lab-grid" style="margin-top:16px">
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">DTI lab — affordability check</h3>
+      <div class="field"><label for="dtiIncome">Monthly income (USD)</label><input id="dtiIncome" type="number" value="2400" min="1"></div>
+      <div class="field"><label for="dtiExisting">Existing monthly debt (USD)</label><input id="dtiExisting" type="number" value="180" min="0"></div>
+      <div class="field"><label for="dtiEmi">New EMI (USD)</label><input id="dtiEmi" type="number" value="537.65" min="0" step="0.01"></div>
+      <button type="button" class="btn amber" id="dtiCalc">Check DTI</button>
+      <p class="msg" id="dtiMsg" style="margin-top:10px"></p>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">Affordability result</h3>
+      <div class="out">
+        <div class="note">DEBT-TO-INCOME</div>
+        <div class="big" id="dtiOut">29.9%</div>
+        <div class="out-row"><span>Income</span><b id="dtiIncomeOut">$2,400.00</b></div>
+        <div class="out-row"><span>Existing debt</span><b id="dtiExistingOut">$180.00</b></div>
+        <div class="out-row"><span>New EMI</span><b id="dtiEmiOut">$537.65</b></div>
+        <div class="out-row"><span>Total debt</span><b id="dtiTotal">$717.65</b></div>
+        <div class="out-row"><span>Policy guide (demo)</span><b>≤ 45% DTI</b></div>
+      </div>
+      <p class="note" style="margin-top:12px">$180 + $537.65 = $717.65 total debt on $2,400 income = 29.9% DTI. Demo policy only.</p>
+    </div>
+  </div>
+
+</section>
+<!-- 06 DEALER NETWORK -->
+<section class="sec" data-title="Dealer Network">
+  <div class="sec-head"><div><div class="kicker">SCREEN 06 / 24</div><h2>Dealer Network</h2><p>Franchise, independent and EV dealers feeding applications — conversion, fraud flags and payout tiers.</p></div></div>
+  <div class="card reveal"><div data-ledger="dealers"></div></div>
+</section>
+<!-- 07 KYC & DOCUMENTS -->
+<section class="sec" data-title="KYC & Documents">
+  <div class="sec-head"><div><div class="kicker">SCREEN 07 / 24</div><h2>KYC & Documents</h2><p>Identity, income and vehicle papers with expiry tracking. Fictional document records.</p></div></div>
+  <div class="card reveal"><div data-ledger="kyc"></div></div>
+</section>
+<!-- 08 INSURANCE & REGISTRATION -->
+<section class="sec" data-title="Insurance & Registration">
+  <div class="sec-head"><div><div class="kicker">SCREEN 08 / 24</div><h2>Insurance & Registration</h2><p>Comprehensive cover, hypothecation and registration renewals tied to each loan.</p></div></div>
+  <div class="card reveal"><div data-ledger="insurance"></div></div>
+</section>
+<!-- 09 DISBURSEMENT -->
+<section class="sec" data-title="Disbursement">
+  <div class="sec-head"><div><div class="kicker">SCREEN 09 / 24</div><h2>Disbursement</h2><p>Maker-checker release of loan funds to dealers and sellers, with UTR-style demo references.</p></div></div>
+  <div class="card reveal"><div data-ledger="disbursement"></div></div>
+</section>
+<!-- 10 REPAYMENT SCHEDULE -->
+<section class="sec" data-title="Repayment Schedule">
+  <div class="sec-head"><div><div class="kicker">SCREEN 10 / 24</div><h2>Repayment Schedule</h2><p>Amortisation calendars, due dates and mandate status across the 28,940-loan demo book.</p></div></div>
+  <div class="card reveal"><div data-ledger="repayment"></div></div>
+</section>
+<!-- 11 COLLECTIONS -->
+<section class="sec" data-title="Collections">
+  <div class="sec-head"><div><div class="kicker">SCREEN 11 / 24</div><h2>Collections</h2><p>Early-bucket calling queues, promises to pay and field-visit outcomes.</p></div></div>
+  <div class="card reveal"><div data-ledger="collections"></div></div>
+</section>
+<!-- 12 DELINQUENCY & PAR -->
+<section class="sec" data-title="Delinquency & PAR">
+  <div class="sec-head"><div><div class="kicker">SCREEN 12 / 24</div><h2>Delinquency & PAR</h2><p>PAR30 at 2.8% — bucket migration, roll rates and cure tracking for the demo portfolio.</p></div></div>
+  <div class="card reveal"><div data-ledger="delinquency"></div></div>
+</section>
+<!-- 13 REPOSSESSION & RESALE -->
+<section class="sec" data-title="Repossession & Resale">
+  <div class="sec-head"><div><div class="kicker">SCREEN 13 / 24</div><h2>Repossession & Resale</h2><p>Legal notices, yard inventory and auction resale with recovery accounting. Demo cases only.</p></div></div>
+  <div class="card reveal"><div data-ledger="repossession"></div></div>
+</section>
+<!-- 14 EV & BATTERY FINANCE -->
+<section class="sec" data-title="EV & Battery Finance">
+  <div class="sec-head"><div><div class="kicker">SCREEN 14 / 24</div><h2>EV & Battery Finance</h2><p>Battery health, charging-cost savings and residual guarantees for the $19.96M EV book.</p></div></div>
+  <div class="card reveal"><div data-ledger="ev"></div></div>
+</section>
+<!-- 15 FLEET LOANS -->
+<section class="sec" data-title="Fleet Loans">
+  <div class="sec-head"><div><div class="kicker">SCREEN 15 / 24</div><h2>Fleet Loans</h2><p>Corporate fleets, ride-hailing operators and logistics buyers with bulk schedules.</p></div></div>
+  <div class="card reveal"><div data-ledger="fleet"></div></div>
+</section>
+<!-- 16 REFINANCING LAB -->
+<section class="sec" data-title="Refinancing Lab">
+  <div class="sec-head"><div><div class="kicker">SCREEN 16 / 24</div><h2>Refinancing Lab</h2><p>Rate-switch savings and early-settlement maths with unearned-interest rebate. Demo figures.</p></div></div>
+
+  <div class="lab-grid">
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">Refinance savings lab</h3>
+      <div class="field"><label for="refBalance">Outstanding balance (USD)</label><input id="refBalance" type="number" value="18400" min="1"></div>
+      <div class="field"><label for="refOld">Current APR (%)</label><input id="refOld" type="number" value="11.5" min="0" max="40" step="0.1"></div>
+      <div class="field"><label for="refNew">New APR (%)</label><input id="refNew" type="number" value="8.9" min="0" max="40" step="0.1"></div>
+      <div class="field"><label for="refMonths">Remaining months</label><input id="refMonths" type="number" value="36" min="1" max="120" step="1"></div>
+      <button type="button" class="btn" id="refCalc">Calculate savings</button>
+      <p class="msg" id="refMsg" style="margin-top:10px"></p>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">Monthly saving</h3>
+      <div class="out">
+        <div class="note">YOU SAVE PER MONTH</div>
+        <div class="big" id="refSave">$22.50</div>
+        <div class="out-row"><span>Current EMI (11.5%)</span><b id="refOldEmi">$606.76</b></div>
+        <div class="out-row"><span>New EMI (8.9%)</span><b id="refNewEmi">$584.26</b></div>
+        <div class="out-row"><span>Total saving · 36 months</span><b id="refTotalSave">$810.00</b></div>
+      </div>
+      <p class="note" style="margin-top:12px">Balance $18,400 · 11.5% → 8.9% · 36 months: $606.76 → $584.26. Demo maths before fees.</p>
+    </div>
+  </div>
+  <div class="lab-grid" style="margin-top:16px">
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">Early settlement lab</h3>
+      <div class="field"><label for="setBalance">Outstanding balance (USD)</label><input id="setBalance" type="number" value="18400" min="1"></div>
+      <div class="field"><label for="setUnearned">Unearned interest (USD)</label><input id="setUnearned" type="number" value="1200" min="0"></div>
+      <div class="field"><label for="setRebate">Rebate on unearned interest (%)</label><input id="setRebate" type="number" value="75" min="0" max="100" step="1"></div>
+      <button type="button" class="btn amber" id="setCalc">Calculate settlement</button>
+      <p class="msg" id="setMsg" style="margin-top:10px"></p>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">Settlement amount</h3>
+      <div class="out">
+        <div class="note">PAY TO CLOSE TODAY (DEMO)</div>
+        <div class="big" id="setOut">$17,500.00</div>
+        <div class="out-row"><span>Balance</span><b id="setBalOut">$18,400.00</b></div>
+        <div class="out-row"><span>Less rebate (75% × $1,200)</span><b id="setRebateOut">−$900.00</b></div>
+      </div>
+      <p class="note" style="margin-top:12px">$18,400 − 75% × $1,200 unearned rebate = $17,500.00. Demo formula — real settlement follows your contract.</p>
+    </div>
+  </div>
+
+</section>
+<!-- 17 TOP-UP & RESTRUCTURE -->
+<section class="sec" data-title="Top-up & Restructure">
+  <div class="sec-head"><div><div class="kicker">SCREEN 17 / 24</div><h2>Top-up & Restructure</h2><p>Top-up eligibility, tenure extension and hardship restructure queues.</p></div></div>
+  <div class="card reveal"><div data-ledger="topup"></div></div>
+</section>
+<!-- 18 DEALER PAYOUTS -->
+<section class="sec" data-title="Dealer Payouts">
+  <div class="sec-head"><div><div class="kicker">SCREEN 18 / 24</div><h2>Dealer Payouts</h2><p>Commission, volume bonuses and clawbacks — $486,200 due this demo week.</p></div></div>
+  <div class="card reveal"><div data-ledger="payouts"></div></div>
+</section>
+<!-- 19 RISK & FRAUD -->
+<section class="sec" data-title="Risk & Fraud">
+  <div class="sec-head"><div><div class="kicker">SCREEN 19 / 24</div><h2>Risk & Fraud</h2><p>Duplicate applications, document forgery signals and dealer concentration limits.</p></div></div>
+  <div class="card reveal"><div data-ledger="risk"></div></div>
+</section>
+<!-- 20 REPORTS -->
+<section class="sec" data-title="Reports">
+  <div class="sec-head"><div><div class="kicker">SCREEN 20 / 24</div><h2>Reports</h2><p>Portfolio, vintage, dealer and collections reporting packs with CSV export.</p></div></div>
+  <div class="card reveal"><div data-ledger="reports"></div></div>
+</section>
+<!-- 21 BORROWER PORTAL -->
+<section class="sec" data-title="Borrower Portal">
+  <div class="sec-head"><div><div class="kicker">SCREEN 21 / 24</div><h2>Borrower Portal</h2><p>The borrower’s phone view — balance, next EMI and demo bKash / Nagad pay buttons. No real payment.</p></div></div>
+
+  <div class="grid g2">
+    <div class="reveal">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="app">
+          <div class="bn" style="color:#f5a623;font-weight:700">শুভ সকাল,</div>
+          <div class="sg" style="font-size:24px;font-weight:700">Ariful Islam</div>
+          <div style="color:#9fb0bd;font-size:13px">Dhaka · Loan <span class="mono">AL-8841</span> · demo account</div>
+          <div style="background:linear-gradient(135deg,#e63b2e,#8f1d14);border-radius:18px;padding:16px;margin:16px 0">
+            <div style="font-size:11px;letter-spacing:.16em;font-weight:700">VANTARA S9 HYBRID</div>
+            <div class="sg" style="font-size:30px;font-weight:700">$537.65<span style="font-size:14px">/mo</span></div>
+            <div style="font-size:13px;opacity:.9">Next EMI due 05 Jan · auto-debit on (demo)</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>18/60 paid</span><span class="mono">30%</span></div>
+          <div class="progress"><i style="width:30%"></i></div>
+          <div class="out-row" style="border-color:#2c3844"><span>Outstanding balance</span><b>$19,146.95</b></div>
+          <div class="out-row" style="border-color:#2c3844"><span>Loan / APR / tenure</span><b>$25,600 · 9.5% · 60 mo</b></div>
+          <div class="out-row" style="border-color:#2c3844"><span>Insurance renewal</span><b>14 Mar (demo)</b></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+            <button type="button" class="btn" data-pay="bKash">Pay bKash</button>
+            <button type="button" class="btn amber" data-pay="Nagad">Pay Nagad</button>
+          </div>
+          <button type="button" class="btn ghost" style="width:100%;justify-content:center;margin-top:10px;background:#202932;color:#fff;border-color:#39485a" id="portalStatement">Download statement (demo)</button>
+          <p style="color:#9fb0bd;font-size:12px;margin-top:12px;text-align:center">Demo buttons — no real payment is taken.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:12px">Same loan, every screen</h3>
+      <ul class="tick">
+        <li>Ariful Islam · Dhaka · loan AL-8841</li>
+        <li>Vantara S9 Hybrid — $32,000 price, $6,400 down (20%)</li>
+        <li>Loan $25,600 at 9.5% APR over 60 months, LTV 80%</li>
+        <li>EMI $537.65/mo — 18/60 paid, balance $19,146.95</li>
+        <li>Pay early, top up, or restructure from the same portal</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button type="button" class="btn sm" data-goto="15">Refinancing lab</button>
+        <button type="button" class="btn sm ghost" data-goto="21">Letters EN/Bangla</button>
+      </div>
+      <p class="note" style="margin-top:14px">Fictional borrower and account. bKash / Nagad buttons are visual demo controls only.</p>
+    </div>
+  </div>
+
+</section>
+<!-- 22 LETTERS EN/BANGLA -->
+<section class="sec" data-title="Letters EN/Bangla">
+  <div class="sec-head"><div><div class="kicker">SCREEN 22 / 24</div><h2>Letters EN/Bangla</h2><p>Sanction, reminder and settlement letters in English and Bangla, ready to copy.</p></div></div>
+
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3 style="margin-bottom:12px">Sanction letter — English</h3>
+      <div class="letter" id="letterEN">Dear Ariful Islam,
+
+শুভ সকাল and congratulations. Your auto loan AL-8841 for a Vantara S9 Hybrid is approved in this demo: loan $25,600, 9.5% APR, 60 months, EMI $537.65 per month, LTV 80%.
+
+Please keep insurance and registration current for the full tenure. This is a fictional demo letter — not a real sanction or financial advice.
+
+— DRIVORA Demo Lending Desk, Dhaka</div>
+      <button type="button" class="btn sm" style="margin-top:14px" data-copy="letterEN">Copy English letter</button>
+    </div>
+    <div class="card reveal">
+      <h3 class="bn" style="margin-bottom:12px">অনুমোদন পত্র — বাংলা</h3>
+      <div class="letter bn" id="letterBN">প্রিয় আরিফুল ইসলাম,
+
+শুভ সকাল ও অভিনন্দন। এই ডেমোতে আপনার Vantara S9 Hybrid গাড়ির জন্য AL-8841 নম্বর অটো লোন অনুমোদিত হয়েছে: লোন $25,600, সুদ 9.5% APR, মেয়াদ 60 মাস, মাসিক EMI $537.65, LTV 80%।
+
+পুরো মেয়াদে বীমা ও রেজিস্ট্রেশন হালনাগাদ রাখুন। এটি একটি কাল্পনিক ডেমো পত্র — আসল অনুমোদন বা আর্থিক পরামর্শ নয়।
+
+— DRIVORA ডেমো লেন্ডিং ডেস্ক, ঢাকা</div>
+      <button type="button" class="btn sm amber bn" style="margin-top:14px" data-copy="letterBN">বাংলা পত্র কপি করুন</button>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card kpi reveal"><div class="lab">Templates</div><div class="val">18</div><div class="sub">sanction · reminder · settlement · NOC</div></div>
+    <div class="card kpi reveal"><div class="lab">Languages</div><div class="val">EN + বাংলা</div><div class="sub">Hind Siliguri typesetting included</div></div>
+    <div class="card kpi reveal"><div class="lab">Sent this month</div><div class="val">9,640</div><div class="sub">demo count across 28,940 loans</div></div>
+  </div>
+
+</section>
+<!-- 23 KIT PRICING & DEMO CHECKOUT -->
+<section class="sec" data-title="Kit Pricing & Demo Checkout">
+  <div class="sec-head"><div><div class="kicker">SCREEN 23 / 24</div><h2>Kit Pricing & Demo Checkout</h2><p>Buy this DRIVORA kit design — demo checkout, no real payment is taken on this page.</p></div></div>
+
+  <div class="grid g2">
+    <div class="card reveal">
+      <div class="demo-badge">UI/UX FORGE KIT</div>
+      <h3 class="sg" style="font-size:28px;margin:12px 0 6px">DRIVORA — Auto Loan &amp; Vehicle Finance OS</h3>
+      <p class="note">24 screens: origination to resale, EMI/DTI/depreciation/refinance labs, borrower portal, EN/Bangla letters. Dark + light, PC + phone, Ctrl+K directory.</p>
+      <div style="margin:18px 0">
+        <span class="strike mono" style="font-size:20px">$87</span>
+        <span class="price-big" id="priceNow">$69.60</span>
+        <span class="amb">Launch Offer −20%</span>
+      </div>
+      <ul class="tick">
+        <li>List price $87 → Launch Offer −20% = $69.60</li>
+        <li>Demo coupon <span class="mono">DRIV10</span> takes a further 10% → $62.64</li>
+        <li><span class="mono">$87 = ৳10,614</span> at demo rate 122</li>
+        <li>Agency licence includes full source code</li>
+        <li>Figma file in preparation</li>
+      </ul>
+      <p class="note" style="margin-top:14px">Demo reviews: none shown — this kit carries no real reviews yet, and we do not invent them.</p>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">Demo checkout</h3>
+      <div class="out-row"><span>DRIVORA kit (list)</span><b>$87.00</b></div>
+      <div class="out-row"><span>Launch Offer −20%</span><b>−$17.40</b></div>
+      <div class="out-row"><span>Coupon</span><b id="couponLine">—</b></div>
+      <div class="out-row"><span>Total due</span><b id="checkoutTotal" style="font-size:20px">$69.60</b></div>
+      <div class="field" style="margin-top:16px"><label for="couponInput">Coupon code (try DRIV10)</label><input id="couponInput" type="text" placeholder="DRIV10" autocomplete="off"></div>
+      <button type="button" class="btn ghost" id="couponApply">Apply coupon</button>
+      <p class="msg" id="couponMsg" style="margin-top:10px"></p>
+      <div class="field" style="margin-top:8px"><label>Pay with (demo)</label>
+        <div class="paymethods">
+          <button type="button" class="paybtn on" data-method="bKash">bKash</button>
+          <button type="button" class="paybtn" data-method="Nagad">Nagad</button>
+          <button type="button" class="paybtn" data-method="Card">Card</button>
+        </div>
+      </div>
+      <button type="button" class="btn" id="buyBtn" style="width:100%;justify-content:center;margin-top:8px">Complete demo checkout</button>
+      <p class="note" style="margin-top:12px;text-align:center"><b>No real payment</b> is taken on this page. Agency licence includes full source code. Figma file in preparation.</p>
+    </div>
+  </div>
+
+</section>
+<!-- 24 SETTINGS & HELP -->
+<section class="sec" data-title="Settings & Help">
+  <div class="sec-head"><div><div class="kicker">SCREEN 24 / 24</div><h2>Settings & Help</h2><p>Theme, currency, signature mascot and help for this demo kit.</p></div></div>
+
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3 style="margin-bottom:16px">Preferences</h3>
+      <div class="out-row"><span>Theme</span><button type="button" class="btn sm ghost" id="setTheme">Toggle dark / light</button></div>
+      <div class="out-row"><span>Currency (demo rate 122)</span><span><button type="button" class="btn sm ghost" id="setUSD">USD $</button> <button type="button" class="btn sm ghost" id="setBDT">BDT ৳</button></span></div>
+      <div class="out-row"><span>Signature crystal mascot</span><button type="button" class="btn sm ghost" id="mascotToggle">Hide mascot</button></div>
+      <p class="note" style="margin-top:14px">Theme, currency and mascot choices persist in your browser (localStorage). The mascot lives in one marked code block — buyers can delete that block, or switch it off here, without breaking the design.</p>
+      <p class="note" style="margin-top:10px">$87 = ৳10,614 at demo rate 122. Reduced-motion preferences are respected automatically.</p>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:14px">Help &amp; honest notes</h3>
+      <ul class="tick">
+        <li>Press <span class="mono">Ctrl+K</span> for the 24-screen directory</li>
+        <li>Every ledger supports search, status filters, workflow advance, add-row and CSV export</li>
+        <li>All people, vehicles, dealers and figures are fictional demo data</li>
+        <li>Nothing here is financial advice or a lending offer</li>
+        <li>Checkout is a demo — no real payment, no card is charged</li>
+        <li>Agency licence includes full source code · Figma file in preparation</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button type="button" class="btn sm" data-goto="0">Back to overview</button>
+        <button type="button" class="btn sm ghost" data-goto="22">Kit pricing</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+</main>
+</div>
+
+<nav class="dock" aria-label="Phone navigation">
+  <button type="button" data-goto="0" class="on"><span class="ic">⌂</span>Home</button>
+  <button type="button" data-goto="1"><span class="ic">▤</span>Apply</button>
+  <button type="button" data-goto="4"><span class="ic">%</span>Labs</button>
+  <button type="button" data-goto="20"><span class="ic">◉</span>Portal</button>
+  <button type="button" data-goto="22"><span class="ic">৳</span>Buy kit</button>
+</nav>
+<div class="buybar">
+  <div><div class="note" style="font-size:11px">DRIVORA KIT · LAUNCH −20%</div><div class="p">$69.60 <span class="strike" style="font-size:14px">$87</span></div></div>
+  <button type="button" class="btn" data-goto="22">Demo checkout</button>
+</div>
+
+<div class="overlay" id="dirOverlay" role="dialog" aria-modal="true" aria-label="Screen directory">
+  <div class="dir">
+    <div style="display:flex;align-items:center;gap:12px"><h3 class="sg" style="font-size:22px;flex:1">24-screen directory</h3><button type="button" class="pill" id="dirClose">✕ Close</button></div>
+    <input class="search" id="dirSearch" type="search" placeholder="Search screens…" style="width:100%;margin-top:14px">
+    <div class="dir-grid" id="dirGrid"></div>
+    <p class="note" style="margin-top:14px">Tip: press Ctrl+K anywhere. Demo data only.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- forge-signature-mascot:start — removable Blouver S signature crystal; delete this whole block to remove -->
+<div class="forge-signature-mascot" id="forgeMascot" aria-hidden="true">
+  <svg viewBox="0 0 100 100"><defs><linearGradient id="cryG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dff4ff"/><stop offset=".5" stop-color="#8fd0ff"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs><path d="M50 4 L82 38 L64 92 L36 92 L18 38 Z" fill="url(#cryG)" opacity=".92"/><path d="M50 4 L50 92 M18 38 L82 38 M50 4 L36 92 M50 4 L64 92" stroke="#ffffff" stroke-width="2" opacity=".65" fill="none"/><circle cx="42" cy="52" r="4" fill="#101418"/><circle cx="58" cy="52" r="4" fill="#101418"/><path d="M42 66 Q50 72 58 66" stroke="#101418" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+</div>
+<!-- forge-signature-mascot:end -->
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function fmt(n,dec){return Number(n).toLocaleString("en-US",{minimumFractionDigits:dec==null?2:dec,maximumFractionDigits:dec==null?2:dec})}
+function money(n){return "$"+fmt(n,2)}
+var toastTimer=null;
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},2600)}
+
+/* ---------- navigation ---------- */
+var secs=$$(".sec"), titles=secs.map(function(s){return s.getAttribute("data-title")});
+var rail=$("#railNav"), dirGrid=$("#dirGrid");
+titles.forEach(function(t,i){
+  var b=document.createElement("button");b.type="button";b.className="navbtn"+(i===0?" on":"");
+  b.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span><span>'+t+'</span>';
+  b.addEventListener("click",function(){go(i)});rail.appendChild(b);
+  var d=document.createElement("button");d.type="button";d.className="dirbtn";d.setAttribute("data-dir-title",t.toLowerCase());
+  d.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span><span>'+t+'</span>';
+  d.addEventListener("click",function(){closeDir();go(i)});dirGrid.appendChild(d);
+});
+function go(i){
+  secs.forEach(function(s,j){s.classList.toggle("on",j===i)});
+  $$(".navbtn").forEach(function(b,j){b.classList.toggle("on",j===i)});
+  $$(".dock button").forEach(function(b){b.classList.toggle("on",Number(b.getAttribute("data-goto"))===i)});
+  try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}
+  revealScan();
+}
+$$("[data-goto]").forEach(function(b){b.addEventListener("click",function(){go(Number(b.getAttribute("data-goto")))})});
+
+/* directory */
+var overlay=$("#dirOverlay");
+function openDir(){overlay.classList.add("open");var s=$("#dirSearch");if(s&&s.focus)s.focus()}
+function closeDir(){overlay.classList.remove("open")}
+$("#dirBtn").addEventListener("click",openDir);
+$("#dirClose").addEventListener("click",closeDir);
+overlay.addEventListener("click",function(e){if(e.target===overlay)closeDir()});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();overlay.classList.contains("open")?closeDir():openDir()}
+  if(e.key==="Escape")closeDir();
+});
+$("#dirSearch").addEventListener("input",function(){
+  var q=this.value.toLowerCase();
+  $$(".dirbtn").forEach(function(b){b.style.display=b.getAttribute("data-dir-title").indexOf(q)>-1?"":"none"});
+});
+
+/* theme / currency / mascot */
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);store.set("drivora-theme",t)}
+setTheme(store.get("drivora-theme")==="light"?"light":"dark");
+function toggleTheme(){setTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");toast("Theme: "+document.documentElement.getAttribute("data-theme"))}
+$("#themeBtn").addEventListener("click",toggleTheme);
+$("#setTheme").addEventListener("click",toggleTheme);
+
+var RATE=122, cur=store.get("drivora-currency")==="BDT"?"BDT":"USD";
+var checkoutUSD=69.60, couponApplied=false, payMethod="bKash";
+function curFmt(usd){return cur==="BDT"?"৳"+fmt(usd*RATE,2):money(usd)}
+function renderCurrency(){
+  $("#curUSD").classList.toggle("on",cur==="USD");
+  $("#curBDT").classList.toggle("on",cur==="BDT");
+  $("#checkoutTotal").textContent=curFmt(checkoutUSD);
+  $("#priceNow").textContent=curFmt(checkoutUSD);
+  store.set("drivora-currency",cur);
+}
+function setCur(c){cur=c;renderCurrency();toast(c==="BDT"?"BDT at demo rate 122":"USD")}
+$("#curUSD").addEventListener("click",function(){setCur("USD")});
+$("#curBDT").addEventListener("click",function(){setCur("BDT")});
+$("#setUSD").addEventListener("click",function(){setCur("USD")});
+$("#setBDT").addEventListener("click",function(){setCur("BDT")});
+renderCurrency();
+
+var mascot=$("#forgeMascot");
+function renderMascot(){var off=store.get("drivora-mascot")==="off";if(mascot)mascot.style.display=off?"none":"";$("#mascotToggle").textContent=off?"Show mascot":"Hide mascot"}
+$("#mascotToggle").addEventListener("click",function(){store.set("drivora-mascot",store.get("drivora-mascot")==="off"?"on":"off");renderMascot();toast("Signature mascot "+(store.get("drivora-mascot")==="off"?"hidden":"shown"))});
+renderMascot();
+
+/* hero tilt + reveal */
+var tilt=$("#heroTilt"), reduced=false;
+try{reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+if(tilt&&!reduced){
+  tilt.addEventListener("pointermove",function(e){
+    var r=tilt.getBoundingClientRect();if(!r.width)return;
+    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    tilt.style.transform="rotateY("+(x*10)+"deg) rotateX("+(-y*8)+"deg)";
+  });
+  tilt.addEventListener("pointerleave",function(){tilt.style.transform=""});
+}
+function revealScan(){
+  var els=$$(".sec.on .reveal");
+  if(reduced||typeof IntersectionObserver==="undefined"){els.forEach(function(el){el.classList.add("vis")});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("vis");io.unobserve(x.target)}})},{threshold:.08});
+  els.forEach(function(el){io.observe(el)});
+}
+revealScan();
+
+/* ---------- ledgers ---------- */
+var LEDGERS={
+applications:{cols:["Applicant","Vehicle","Loan","Status"],flow:["New","Credit check","Documents","Approved","Disbursed"],rows:[
+ ["Ariful Islam","Vantara S9 Hybrid",25600,"Approved"],
+ ["Nusrat Jahan","Kestrel City EV",18900,"Credit check"],
+ ["Tanvir Hasan","Roadan Pickup 4x4",31400,"Documents"],
+ ["Farhana Rahman","Vantara S9 Hybrid",25600,"New"],
+ ["Imran Chowdhury","Sable Tourer Wagon",22100,"Disbursed"]]},
+credit:{cols:["Applicant","Score & bureau","Requested","Status"],flow:["Queued","Scoring","Manual review","Approved","Declined"],rows:[
+ ["Ariful Islam","Score 742 · bureau clean",25600,"Approved"],
+ ["Nusrat Jahan","Score 688 · thin file",18900,"Manual review"],
+ ["Tanvir Hasan","Score 715 · 1 late card",31400,"Scoring"],
+ ["Sharmin Akter","Score 801 · prime",19800,"Approved"],
+ ["Rifat Hossain","Score 592 · 2 defaults",15400,"Declined"]]},
+dealers:{cols:["Dealer","City & type","Monthly volume","Status"],flow:["Onboarding","Active","Watch","Suspended"],rows:[
+ ["Dhaka Motors Gallery","Dhaka · franchise",486000,"Active"],
+ ["Chattogram Auto Hub","Chattogram · independent",212000,"Active"],
+ ["GreenVolt EV Studio","Dhaka · EV specialist",168000,"Onboarding"],
+ ["Sylhet Wheels Ltd","Sylhet · independent",94000,"Watch"],
+ ["Khulna Truck Centre","Khulna · commercial",301000,"Active"]]},
+kyc:{cols:["Customer","Documents","Loan","Status"],flow:["Pending","Verifying","Verified","Expired"],rows:[
+ ["Ariful Islam","NID · payslips · bank stmt",25600,"Verified"],
+ ["Nusrat Jahan","NID · trade licence",18900,"Verifying"],
+ ["Tanvir Hasan","NID · TIN · utility bill",31400,"Pending"],
+ ["Farhana Rahman","Passport · salary cert",25600,"Verified"],
+ ["Imran Chowdhury","NID · address proof",22100,"Expired"]]},
+insurance:{cols:["Customer","Policy & vehicle","Premium","Status"],flow:["Quoted","Bound","Renewal due","Lapsed"],rows:[
+ ["Ariful Islam","Comprehensive · Vantara S9 Hybrid",612,"Bound"],
+ ["Nusrat Jahan","EV battery cover · Kestrel City EV",438,"Bound"],
+ ["Tanvir Hasan","Commercial · Roadan Pickup 4x4",905,"Renewal due"],
+ ["Sharmin Akter","Comprehensive · Sable Tourer",520,"Quoted"],
+ ["Rifat Hossain","Third-party · City hatch",210,"Lapsed"]]},
+disbursement:{cols:["Beneficiary","Loan & vehicle","Amount","Status"],flow:["Queued","Maker check","Released","Settled"],rows:[
+ ["Dhaka Motors Gallery","AL-8841 · Vantara S9 Hybrid",25600,"Settled"],
+ ["GreenVolt EV Studio","AL-8842 · Kestrel City EV",18900,"Maker check"],
+ ["Khulna Truck Centre","AL-8843 · Roadan Pickup 4x4",31400,"Queued"],
+ ["Chattogram Auto Hub","AL-8844 · Sable Tourer Wagon",22100,"Released"],
+ ["Sylhet Wheels Ltd","AL-8845 · City hatch",12400,"Queued"]]},
+repayment:{cols:["Borrower","Loan & due date","EMI","Status"],flow:["Scheduled","Due","Paid","Overdue"],rows:[
+ ["Ariful Islam","AL-8841 · due 05 Jan",537.65,"Scheduled"],
+ ["Nusrat Jahan","AL-8842 · due 08 Jan",412.30,"Due"],
+ ["Tanvir Hasan","AL-8843 · due 02 Jan",688.90,"Overdue"],
+ ["Farhana Rahman","AL-8846 · due 11 Jan",537.65,"Paid"],
+ ["Sharmin Akter","AL-8847 · due 14 Jan",431.20,"Scheduled"]]},
+collections:{cols:["Borrower","Bucket & promise","Overdue","Status"],flow:["Early call","Promise to pay","Field visit","Cured"],rows:[
+ ["Tanvir Hasan","1–30 DPD · promise Fri",688.90,"Promise to pay"],
+ ["Rifat Hossain","31–60 DPD · no contact",842.10,"Field visit"],
+ ["Mamun Sheikh","1–30 DPD · salary delay",391.40,"Early call"],
+ ["Priya Das","1–30 DPD · paid part",205.00,"Cured"],
+ ["Hasan Mahmud","61–90 DPD · restructure talk",1290.75,"Field visit"]]},
+delinquency:{cols:["Segment","Bucket","Exposure","Status"],flow:["Monitor","Watchlist","Provisioned","Written off"],rows:[
+ ["Used cars","PAR30 · 3.9%",1720000,"Watchlist"],
+ ["New cars","PAR30 · 2.1%",1258000,"Monitor"],
+ ["EV","PAR30 · 1.8%",359000,"Monitor"],
+ ["Commercial","PAR30 · 4.6%",590000,"Provisioned"],
+ ["Motorcycle","PAR90 · 6.2%",354000,"Provisioned"]]},
+repossession:{cols:["Case","Vehicle & yard","Recovery est.","Status"],flow:["Legal notice","Seized","Auction","Sold"],rows:[
+ ["RP-2210","City hatch · Gazipur yard",6800,"Auction"],
+ ["RP-2211","Roadan Pickup 4x4 · Khulna yard",18900,"Legal notice"],
+ ["RP-2212","Sable Tourer · Dhaka yard",14200,"Seized"],
+ ["RP-2213","Kestrel City EV · Chattogram yard",11400,"Sold"],
+ ["RP-2214","Motorcycle 160cc · Sylhet yard",1900,"Auction"]]},
+ev:{cols:["Customer","EV & battery health","Loan","Status"],flow:["Assessing","Approved","Charging plan","Active"],rows:[
+ ["Nusrat Jahan","Kestrel City EV · SoH 94%",18900,"Approved"],
+ ["Ariful Islam","Vantara S9 Hybrid · SoH 96%",25600,"Active"],
+ ["GreenVolt Fleet","12× city EV · SoH 91%",148000,"Charging plan"],
+ ["Tania Sultana","Voltin Mini EV · SoH 88%",13200,"Assessing"],
+ ["Rahim Uddin","Kestrel City EV · SoH 82%",17100,"Assessing"]]},
+fleet:{cols:["Company","Fleet","Facility","Status"],flow:["Proposal","Credit review","Approved","Active"],rows:[
+ ["SwiftLog Logistics","42 delivery vans",486000,"Active"],
+ ["CityRide Partners","120 ride-hailing cars",920000,"Credit review"],
+ ["GreenVolt Fleet","12 city EVs",148000,"Approved"],
+ ["NorthBridge Foods","18 refrigerated trucks",365000,"Proposal"],
+ ["Delta Couriers","65 motorcycles",98000,"Active"]]},
+topup:{cols:["Borrower","Request","Amount","Status"],flow:["Requested","Eligibility","Approved","Disbursed"],rows:[
+ ["Ariful Islam","Top-up after 18/60 paid",4000,"Eligibility"],
+ ["Farhana Rahman","Tenure +12 months",0,"Requested"],
+ ["Imran Chowdhury","Top-up for insurance",1200,"Approved"],
+ ["Mamun Sheikh","Hardship restructure",0,"Requested"],
+ ["Sharmin Akter","Top-up · home charger",850,"Disbursed"]]},
+payouts:{cols:["Dealer","Period","Payout","Status"],flow:["Calculated","Approved","Paid","Clawback"],rows:[
+ ["Dhaka Motors Gallery","December · 86 loans",18400,"Approved"],
+ ["Khulna Truck Centre","December · 41 loans",11250,"Calculated"],
+ ["Chattogram Auto Hub","December · 52 loans",9870,"Paid"],
+ ["GreenVolt EV Studio","December · 29 loans",6420,"Calculated"],
+ ["Sylhet Wheels Ltd","November clawback",-1150,"Clawback"]]},
+risk:{cols:["Case","Signal","Exposure","Status"],flow:["Flagged","Investigating","Cleared","Blocked"],rows:[
+ ["FR-1042","Duplicate NID across 2 apps",18900,"Investigating"],
+ ["FR-1043","Inflated dealer invoice",31400,"Flagged"],
+ ["FR-1044","Income doc mismatch",15400,"Blocked"],
+ ["FR-1045","Same phone, 5 applicants",22100,"Investigating"],
+ ["FR-1046","GPS tracker removed",25600,"Cleared"]]},
+reports:{cols:["Report","Scope","Records","Status"],flow:["Draft","Ready","Exported","Scheduled"],prefix:"",rows:[
+ ["Portfolio summary","$142.6M · 28,940 loans",28940,"Ready"],
+ ["Vintage curves","2023–2026 cohorts",48,"Exported"],
+ ["Dealer scorecard","132 dealers",132,"Ready"],
+ ["PAR30 pack","2.8% · bucket migration",412,"Draft"],
+ ["EV battery report","$19.96M EV book",3912,"Scheduled"]]}
+};
+function statusClass(s){if(/Approved|Paid|Verified|Active|Cured|Sold|Settled|Released|Bound|Cleared|Ready|Exported|Disbursed/.test(s))return "s-green";if(/Overdue|Lapsed|Declined|Blocked|Suspended|Expired|Clawback|Written/.test(s))return "s-red";if(/check|Documents|review|Watch|Due|Pending|Queued|Flagged|Investigating|notice|Promise|visit|Eligibility|Maker|Calculated|Draft|Assessing|Proposal|Requested|Verifying|Renewal|Provisioned|Watchlist/.test(s))return "s-amber";return ""}
+function buildLedger(mount,key){
+  var cfg=LEDGERS[key];if(!cfg)return;
+  var rows=cfg.rows.map(function(r){return{name:r[0],detail:r[1],amount:r[2],status:r[3]}});
+  var filter="All",query="";
+  mount.innerHTML=
+   '<div class="ledger-tools"><input class="search" type="search" placeholder="Search '+key+'…" aria-label="Search">'
+   +'<button type="button" class="btn sm ghost" data-act="export">⬇ Export CSV</button></div>'
+   +'<div class="tabs"></div><div class="tbl-wrap"><table><thead><tr>'
+   +cfg.cols.map(function(c){return "<th>"+c+"</th>"}).join("")+'<th>Workflow</th></tr></thead><tbody></tbody></table></div>'
+   +'<div class="empty" style="display:none">No records match — try a different search or filter. (Demo data)</div>'
+   +'<div class="addrow"><input class="grow" data-f="name" type="text" placeholder="New '+cfg.cols[0].toLowerCase()+' name">'
+   +'<input data-f="amount" type="number" placeholder="Amount (USD)" style="width:170px">'
+   +'<button type="button" class="btn sm" data-act="add">+ Add record</button></div>'
+   +'<p class="msg" data-f="msg" style="margin-top:8px"></p>';
+  var tabs=$(".tabs",mount),tbody=$("tbody",mount),empty=$(".empty",mount),msg=$('[data-f="msg"]',mount);
+  ["All"].concat(cfg.flow).forEach(function(f){
+    var t=document.createElement("button");t.type="button";t.className="tab"+(f==="All"?" on":"");t.textContent=f;
+    t.addEventListener("click",function(){filter=f;$$(".tab",mount).forEach(function(x){x.classList.toggle("on",x===t)});render()});
+    tabs.appendChild(t);
+  });
+  function visible(){return rows.filter(function(r){
+    return (filter==="All"||r.status===filter)&&((r.name+" "+r.detail+" "+r.status).toLowerCase().indexOf(query)>-1);
+  })}
+  function amt(v){return (cfg.prefix==null?"$":cfg.prefix)+fmt(v,Math.round(v)===v?0:2)}
+  function render(){
+    var vis=visible();tbody.innerHTML="";
+    vis.forEach(function(r){
+      var tr=document.createElement("tr");
+      var idx=cfg.flow.indexOf(r.status), last=idx>=cfg.flow.length-1;
+      tr.innerHTML="<td><b>"+r.name+"</b></td><td>"+r.detail+'</td><td class="mono">'+amt(r.amount)+'</td><td><span class="status '+statusClass(r.status)+'">'+r.status+"</span></td>";
+      var td=document.createElement("td"),b=document.createElement("button");
+      b.type="button";b.className="btn sm ghost";b.textContent=last?"Done ✓":"Advance →";b.disabled=last;
+      b.addEventListener("click",function(){if(idx<cfg.flow.length-1){r.status=cfg.flow[idx+1];toast(r.name+" → "+r.status);render()}});
+      td.appendChild(b);tr.appendChild(td);tbody.appendChild(tr);
+    });
+    empty.style.display=vis.length?"none":"";
+    $(".tbl-wrap",mount).style.display=vis.length?"":"none";
+  }
+  $(".search",mount).addEventListener("input",function(){query=this.value.toLowerCase();render()});
+  $('[data-act="add"]',mount).addEventListener("click",function(){
+    var name=$('[data-f="name"]',mount).value.trim();
+    var amount=parseFloat($('[data-f="amount"]',mount).value);
+    msg.className="msg";
+    if(name.length<3){msg.textContent="✕ Enter a name (at least 3 characters).";msg.classList.add("err");return}
+    if(!isFinite(amount)||amount<=0){msg.textContent="✕ Enter an amount greater than 0.";msg.classList.add("err");return}
+    if(rows.some(function(r){return r.name.toLowerCase()===name.toLowerCase()})){msg.textContent="✕ “"+name+"” already exists — duplicates are blocked.";msg.classList.add("err");return}
+    rows.unshift({name:name,detail:"Added in demo",amount:amount,status:cfg.flow[0]});
+    $('[data-f="name"]',mount).value="";$('[data-f="amount"]',mount).value="";
+    msg.textContent="✓ Added "+name+" as "+cfg.flow[0]+".";msg.classList.add("ok");render();
+  });
+  $('[data-act="export"]',mount).addEventListener("click",function(){
+    var lines=[cfg.cols.join(",")].concat(visible().map(function(r){
+      return [r.name,r.detail,r.amount,r.status].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(",");
+    }));
+    try{
+      var blob=new Blob([lines.join("\n")],{type:"text/csv"});
+      var url=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=url;a.download="drivora-"+key+".csv";document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){try{URL.revokeObjectURL(url)}catch(e){}},500);
+      toast("CSV exported — "+visible().length+" demo rows");
+    }catch(e){toast("CSV prepared — "+visible().length+" demo rows (download unavailable here)")}
+  });
+  render();
+}
+$$("[data-ledger]").forEach(function(m){buildLedger(m,m.getAttribute("data-ledger"))});
+
+/* ---------- labs ---------- */
+function num(id){return parseFloat(document.getElementById(id).value)}
+function emiCalc(p,apr,n){var r=apr/100/12;if(r===0)return p/n;return p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)}
+function labMsg(id,text,ok){var m=document.getElementById(id);m.textContent=text;m.className="msg "+(ok?"ok":"err")}
+
+$("#emiCalc").addEventListener("click",function(){
+  var price=num("emiPrice"),down=num("emiDown"),apr=num("emiApr"),n=num("emiMonths");
+  if(!isFinite(price)||price<=0||!isFinite(down)||down<0||down>=price||!isFinite(apr)||apr<0||apr>40||!isFinite(n)||n<1||n>120||Math.round(n)!==n){
+    labMsg("emiMsg","✕ Refused: price must be > 0, down payment below price, APR 0–40%, tenure 1–120 whole months.");return}
+  var loan=price-down,e=emiCalc(loan,apr,n);
+  $("#emiOut").textContent=money(e);
+  $("#emiLoan").textContent=money(loan);
+  $("#emiLtv").textContent=fmt(loan/price*100,loan/price*100%1===0?0:1)+"%";
+  $("#emiTotal").textContent=money(e*n);
+  $("#emiInterest").textContent=money(e*n-loan);
+  labMsg("emiMsg","✓ EMI updated — demo maths, not a loan offer.",true);
+});
+$("#dtiCalc").addEventListener("click",function(){
+  var inc=num("dtiIncome"),ex=num("dtiExisting"),e=num("dtiEmi");
+  if(!isFinite(inc)||inc<=0||!isFinite(ex)||ex<0||!isFinite(e)||e<0){
+    labMsg("dtiMsg","✕ Refused: income must be > 0 and debts cannot be negative.");return}
+  var total=ex+e;
+  $("#dtiOut").textContent=fmt(total/inc*100,1)+"%";
+  $("#dtiIncomeOut").textContent=money(inc);
+  $("#dtiExistingOut").textContent=money(ex);
+  $("#dtiEmiOut").textContent=money(e);
+  $("#dtiTotal").textContent=money(total);
+  labMsg("dtiMsg","✓ DTI "+fmt(total/inc*100,1)+"% — demo policy guide ≤ 45%.",true);
+});
+$("#depCalc").addEventListener("click",function(){
+  var v=num("depValue"),r=num("depRate"),y=num("depYears");
+  if(!isFinite(v)||v<=0||!isFinite(r)||r<0||r>90||!isFinite(y)||y<0||y>30||Math.round(y)!==y){
+    labMsg("depMsg","✕ Refused: value > 0, depreciation 0–90%/yr, years 0–30 whole.");return}
+  var res=v*Math.pow(1-r/100,y);
+  $("#depOut").textContent=money(res);
+  $("#depStart").textContent=money(v);
+  $("#depLoss").textContent=money(v-res);
+  $("#depKeep").textContent=fmt(res/v*100,1)+"%";
+  $("#depYearsOut").textContent=y;
+  labMsg("depMsg","✓ Residual updated — demo assumption, not an appraisal.",true);
+});
+$("#refCalc").addEventListener("click",function(){
+  var bal=num("refBalance"),o=num("refOld"),nw=num("refNew"),n=num("refMonths");
+  if(!isFinite(bal)||bal<=0||!isFinite(o)||o<0||o>40||!isFinite(nw)||nw<0||nw>40||!isFinite(n)||n<1||n>120||Math.round(n)!==n){
+    labMsg("refMsg","✕ Refused: balance > 0, APRs 0–40%, months 1–120 whole.");return}
+  var eo=Math.round(emiCalc(bal,o,n)*100)/100, en=Math.round(emiCalc(bal,nw,n)*100)/100;
+  var save=Math.round((eo-en)*100)/100;
+  $("#refOldEmi").textContent=money(eo);
+  $("#refNewEmi").textContent=money(en);
+  $("#refSave").textContent=money(save);
+  $("#refTotalSave").textContent=money(save*n);
+  labMsg("refMsg",save>0?"✓ Switching saves "+money(save)+"/mo before fees (demo).":"Note: new rate does not save money on these inputs.",save>0);
+});
+$("#setCalc").addEventListener("click",function(){
+  var bal=num("setBalance"),un=num("setUnearned"),reb=num("setRebate");
+  if(!isFinite(bal)||bal<=0||!isFinite(un)||un<0||un>bal||!isFinite(reb)||reb<0||reb>100){
+    labMsg("setMsg","✕ Refused: balance > 0, unearned interest within balance, rebate 0–100%.");return}
+  var rebate=un*reb/100;
+  $("#setOut").textContent=money(bal-rebate);
+  $("#setBalOut").textContent=money(bal);
+  $("#setRebateOut").textContent="−"+money(rebate);
+  labMsg("setMsg","✓ Settlement updated — demo formula.",true);
+});
+
+/* portal + letters */
+$$("[data-pay]").forEach(function(b){b.addEventListener("click",function(){toast(b.getAttribute("data-pay")+" demo — no real payment taken")})});
+$("#portalStatement").addEventListener("click",function(){toast("Demo statement for AL-8841 — balance $19,146.95")});
+$$("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+  var text=document.getElementById(b.getAttribute("data-copy")).textContent;
+  function done(){toast("Letter copied ✓")}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){toast("Copy unavailable here — select the letter text")})}
+    else toast("Copy unavailable here — select the letter text");
+  }catch(e){toast("Copy unavailable here — select the letter text")}
+})});
+
+/* checkout */
+$$(".paybtn").forEach(function(b){b.addEventListener("click",function(){
+  payMethod=b.getAttribute("data-method");
+  $$(".paybtn").forEach(function(x){x.classList.toggle("on",x===b)});
+  toast(payMethod+" selected (demo)");
+})});
+$("#couponApply").addEventListener("click",function(){
+  var code=$("#couponInput").value.trim().toUpperCase(),m=$("#couponMsg");
+  if(code==="DRIV10"){
+    couponApplied=true;checkoutUSD=62.64;
+    $("#couponLine").textContent="DRIV10 −10%";
+    m.textContent="✓ DRIV10 applied — total $62.64.";m.className="msg ok";
+  }else{
+    couponApplied=false;checkoutUSD=69.60;
+    $("#couponLine").textContent="—";
+    m.textContent="✕ Coupon refused — try the demo code DRIV10.";m.className="msg err";
+  }
+  renderCurrency();
+});
+$("#buyBtn").addEventListener("click",function(){
+  toast("Demo checkout via "+payMethod+" — "+curFmt(checkoutUSD)+" · No real payment taken");
+});
+})();
+</script>
+</body>
+</html>

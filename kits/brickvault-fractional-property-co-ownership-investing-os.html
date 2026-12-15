@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRICKVAULT — Fractional Property Co-Ownership Investing OS Kit | UI/UX FORGE</title>
+<meta name="description" content="BRICKVAULT fractional property co-ownership investing OS — 24-screen dashboard kit: property marketplace, 100-brick share grid, invest desk, portfolio, rent distributions, secondary market, wallet, KYC, investor phone app and yield labs. Original fictional platform, demo data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;600&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe4;--panel:#fffaf0;--panel2:#f1e4cf;--ink:#1c2430;--mut:#6d6252;--brick:#b5502a;--brick2:#8f3c1e;--sand:#e3cfa8;--ok:#1e7a4f;--bad:#b3261e;--line:#ddc9a6;--chip:#fff3df;--shadow:0 18px 44px rgba(90,50,20,.16)}
+[data-theme=dark]{--bg:#171310;--panel:#221b16;--panel2:#2c231b;--ink:#f3e9d8;--mut:#b8a88f;--brick:#e07a4a;--brick2:#c45f33;--sand:#5a4630;--ok:#4cc38a;--bad:#ff8a80;--line:#43352a;--chip:#2c231b;--shadow:0 18px 44px rgba(0,0,0,.5)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Libre Franklin',system-ui,sans-serif}
+.bn{font-family:'Hind Siliguri',sans-serif}.mono{font-family:'IBM Plex Mono',monospace}
+.ticker{background:var(--ink);color:#f6efe4;overflow:hidden;white-space:nowrap;padding:7px 0;font-family:'IBM Plex Mono',monospace;font-size:12px}
+[data-theme=dark] .ticker{background:#000}
+.ticker span{display:inline-block;padding-right:48px;animation:tick 36s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--brick)}
+.hbar{max-width:1240px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:19px}
+.logo .bricks{display:grid;grid-template-columns:repeat(3,9px);gap:2px}
+.logo .bricks i{height:6px;background:var(--brick);border-radius:1px}.logo .bricks i:nth-child(2){background:var(--sand)}
+.logo small{display:block;font-weight:600;letter-spacing:.06em;color:var(--mut);font-size:10px}
+nav.chips{max-width:1240px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:0 18px 12px;scrollbar-width:none}
+nav.chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 12.5px 'Libre Franklin';cursor:pointer}
+nav.chips button.on{background:var(--brick);color:#fff;border-color:var(--brick)}
+main{max-width:1240px;margin:auto;padding:22px 18px 130px}
+.screen{display:none}.screen.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.02;margin:6px 0 10px;font-weight:900;letter-spacing:-.02em}
+h2{font-size:26px;margin:4px 0 8px;font-weight:900}h3{margin:0 0 8px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;letter-spacing:.22em;font-size:11px;color:var(--brick);text-transform:uppercase}
+.lede{color:var(--mut);max-width:680px;line-height:1.55}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.kpi{font-size:30px;font-weight:900}.kpi small{font-size:13px;color:var(--mut);font-weight:600}
+.tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.btn{background:var(--brick);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:800 14px 'Libre Franklin';cursor:pointer}
+.btn:hover{background:var(--brick2)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--brick)}.btn.small{padding:7px 12px;font-size:12.5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px}
+label{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);display:block;margin:12px 0 5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--mut);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.mut{color:var(--mut)}
+.bar{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brick),#e09a4a);border-radius:99px;transition:width .8s ease}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.stage{perspective:900px}
+.building{position:relative;transform-style:preserve-3d;transition:transform .25s ease;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.tower{margin:8px auto;width:190px;background:linear-gradient(180deg,#c65f36,#9c4525);border-radius:8px 8px 3px 3px;padding:14px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;box-shadow:inset -22px 0 0 rgba(0,0,0,.18),0 24px 34px rgba(90,50,20,.35)}
+.tower i{height:17px;background:#ffe9b8;border-radius:2px;opacity:.92}.tower i.off{background:#7c3a20}
+.roof{width:214px;height:12px;background:var(--ink);border-radius:4px;margin:0 auto}
+.float-chip{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:8px 12px;font-weight:800;font-size:12.5px;box-shadow:var(--shadow);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.brickgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.brickgrid i{height:26px;border-radius:4px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;transition:.15s}
+.brickgrid i.sold{background:repeating-linear-gradient(0deg,#c65f36 0 8px,#a84c28 8px 10px);border-color:#8f3c1e;cursor:not-allowed}
+.brickgrid i.mine{background:#1e7a4f;border-color:#145c3a}
+.brickgrid i.sel{background:#e09a4a;border-color:#b5502a;transform:scale(1.08)}
+.phone{width:290px;max-width:88vw;margin:auto;background:var(--ink);border-radius:38px;padding:12px;box-shadow:var(--shadow)}
+.phone .scr{background:var(--bg);border-radius:29px;padding:18px 16px 12px;min-height:480px;display:flex;flex-direction:column}
+.phone .tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:11px;font-weight:800;border-top:1px solid var(--line);padding-top:10px}
+.phone .tabs b{color:var(--brick)}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px;gap:4px}
+.dock button{border:0;background:transparent;color:var(--ink);font:800 11px 'Libre Franklin';padding:8px 11px;border-radius:12px;cursor:pointer}
+.dock button.on{background:var(--brick);color:#fff}
+.buybar{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--panel);border:1.5px solid var(--brick);border-radius:16px;box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:14px;align-items:center}
+.mascot{position:fixed;right:16px;bottom:96px;z-index:54;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:27px;background:radial-gradient(circle at 35% 30%,#fff8,#b5502a88),var(--chip);border:1px solid var(--brick);box-shadow:var(--shadow);animation:float 6s ease-in-out infinite;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(20,12,6,.55);z-index:80;display:none;place-items:start center;padding:8vh 16px}
+.modal.on{display:grid}.modal .box{background:var(--panel);border-radius:18px;max-width:560px;width:100%;padding:18px;max-height:76vh;overflow:auto}
+.modal .box button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:10px;border-radius:10px;font:700 14px 'Libre Franklin';cursor:pointer}
+.modal .box button:hover{background:var(--panel2)}
+.reveal{opacity:0;transform:translateY(16px);transition:.6s ease}.reveal.vis{opacity:1;transform:none}
+@media(max-width:760px){.dock{display:flex}.buybar{bottom:84px}.mascot{bottom:158px}table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style><!-- SEO: canonical/OG/structured data (2026-12-15) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/brickvault-fractional-property-co-ownership-investing-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="BRICKVAULT — Fractional Property Co-Ownership Investing OS">
+<meta property="og:description" content="BRICKVAULT fractional property co-ownership investing OS — 24-screen dashboard kit: property marketplace, 100-brick share grid, invest desk, portfolio, rent distributions, secondary market, wallet, KYC, investor phone app and yield labs. Original fictional platform, demo data labelled.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/brickvault-fractional-property-co-ownership-investing-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p184.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BRICKVAULT — Fractional Property Co-Ownership Investing OS">
+<meta name="twitter:description" content="BRICKVAULT fractional property co-ownership investing OS — 24-screen dashboard kit: property marketplace, 100-brick share grid, invest desk, portfolio, rent distributions, secondary market, wallet, KYC, investor phone app and yield labs. Original fictional platform, demo data labelled.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p184.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "BRICKVAULT — Fractional Property Co-Ownership Investing OS", "description": "BRICKVAULT fractional property co-ownership investing OS — 24-screen dashboard kit: property marketplace, 100-brick share grid, invest desk, portfolio, rent distributions, secondary market, wallet, KYC, investor phone app and yield labs. Original fictional platform, demo data labelled.", "category": "Real Estate", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p184.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/brickvault-fractional-property-co-ownership-investing-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/brickvault-fractional-property-co-ownership-investing-os.html", "priceCurrency": "USD", "price": "71.20", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><span id="tick"></span></div>
+<header><div class="hbar">
+<div class="logo"><span class="bricks"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>BRICKVAULT<small>Fractional Property Co-Ownership OS · demo data</small></span></div>
+<span style="flex:1"></span>
+<button class="btn ghost small" id="cur-btn">USD $</button>
+<button class="btn ghost small" id="theme-btn">Dark</button>
+<button class="btn ghost small" id="dir-btn">Ctrl+K · 24 screens</button>
+<button class="btn small" data-go="11">Get kit · <span class="kit-price">$89</span></button>
+</div><nav class="chips" id="nav"></nav></header>
+<main id="main">
+
+<section class="screen on" data-screen="0">
+<div class="hero"><div>
+<p class="eyebrow">Fractional property · co-ownership platform</p>
+<h1>Own the building,<br>one brick at a time.</h1>
+<p class="lede">BRICKVAULT lets everyday investors co-own rent-producing property from a single $50 share — marketplace, 100-brick ownership grid, invest desk, monthly rent distributions, a secondary resale market, wallet and KYC, all in one dashboard-first kit. Original fictional platform; every figure is labelled demo data.</p>
+<p><span class="tag">Investors 18,420</span> <span class="tag">Properties 96</span> <span class="tag">Shares issued 412,600</span> <span class="tag">Avg net yield 8.4%</span></p>
+<p><button class="btn" data-go="1">Browse marketplace</button> <button class="btn ghost" data-go="3">Open invest desk</button></p>
+<p class="mut bn">অল্প টাকায় বড় প্রপার্টির অংশীদার হোন — প্রতি মাসে ভাড়ার ভাগ সরাসরি ওয়ালেটে।</p>
+</div>
+<div class="stage"><div class="building" id="tilt">
+<div class="roof"></div><div class="tower" id="tower"></div>
+<p style="text-align:center;margin:12px 0 2px"><b>Gulshan Courtyard Residences</b><br><span class="mut">BV-P01 · Dhaka · 82% funded</span></p>
+<div class="float-chip" style="top:16px;left:14px">Share $100</div>
+<div class="float-chip" style="top:64px;right:12px;animation-delay:1.2s">Yield 8.4%</div>
+<div class="float-chip" style="bottom:54px;left:10px;animation-delay:2.1s">Rent monthly</div>
+</div></div></div>
+<div class="grid g4" style="margin-top:20px">
+<div class="card reveal"><div class="kpi">18,420</div><small class="mut">Registered investors</small></div>
+<div class="card reveal"><div class="kpi">96</div><small class="mut">Properties on platform</small></div>
+<div class="card reveal"><div class="kpi">412,600</div><small class="mut">Shares issued</small></div>
+<div class="card reveal"><div class="kpi">8.4%</div><small class="mut">Average net rental yield (demo)</small></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card reveal"><h3>Portfolio mix by asset class</h3><div id="mix"></div><p class="mut">Residential 46% + Commercial 27% + Industrial 17% + Mixed-use 10% = 100%</p></div>
+<div class="card reveal"><h3>Properties by city</h3><div id="cities"></div><p class="mut">Dhaka 34 + Chattogram 22 + Khulna 18 + Sylhet 22 = 96 properties</p></div>
+</div>
+<div class="card reveal" style="margin-top:16px"><h3>Latest investor activity (demo)</h3>
+<table><tr><th>Ref</th><th>Investor</th><th>City</th><th>Position</th><th>Status</th></tr>
+<tr><td class="mono">BV-2001</td><td>Arif Chowdhury</td><td>Dhaka</td><td>$2,540 · 25 shares BV-P01</td><td><span class="tag">Active</span></td></tr>
+<tr><td class="mono">BV-2002</td><td>Nusrat Jahan</td><td>Chattogram</td><td>$5,080 · 50 shares BV-P01</td><td><span class="tag">Verified</span></td></tr>
+<tr><td class="mono">BV-2003</td><td>Tanvir Ahmed</td><td>Khulna</td><td>$1,270 · 12 shares BV-P03</td><td><span class="tag">KYC pending</span></td></tr>
+<tr><td class="mono">BV-2004</td><td>Sharmin Akter</td><td>Sylhet</td><td>$7,620 · 75 shares BV-P01</td><td><span class="tag">Active</span></td></tr></table></div>
+</section>
+
+<section class="screen" data-screen="1">
+<p class="eyebrow">Marketplace</p><h2>Properties open for co-ownership</h2>
+<p class="lede">Search, filter by city and asset class, sort by yield or share price. Funding bars and yields are demo figures.</p>
+<div class="grid g3"><div><label>Search</label><input id="mk-q" placeholder="Name, city, ref…"></div>
+<div><label>City</label><select id="mk-city"><option>All cities</option><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option></select></div>
+<div><label>Sort</label><select id="mk-sort"><option value="yield">Highest yield</option><option value="price">Lowest share price</option><option value="funded">Most funded</option></select></div></div>
+<div class="grid g3" id="mk-grid" style="margin-top:16px"></div>
+<p id="mk-empty" class="mut" style="display:none">No property matches — try a different search or city. (Honest empty state.)</p>
+</section>
+
+<section class="screen" data-screen="2">
+<p class="eyebrow">Property · BV-P01</p><h2>Gulshan Courtyard Residences — the 100-brick grid</h2>
+<p class="lede">Every property is drawn as 100 bricks. Each brick stands for 48 shares; brick-red is already owned, green is yours, sand is still open. Click open bricks to stage them for the invest desk.</p>
+<div class="grid g2"><div class="card"><div class="brickgrid" id="brickgrid"></div>
+<p class="mut" style="margin-top:12px"><span class="tag">82 bricks owned</span> <span class="tag">1 brick yours (Arif, 25 shares)</span> <span class="tag" id="staged-tag">0 staged</span></p>
+<p id="brick-out" aria-live="polite"></p>
+<button class="btn" data-go="3">Take staged bricks to invest desk</button></div>
+<div class="card"><h3>Property facts (demo)</h3>
+<table>
+<tr><td>Valuation</td><td><b>$480,000</b></td></tr>
+<tr><td>Total shares</td><td><b>4,800 × $100</b></td></tr>
+<tr><td>Shares sold</td><td><b>3,936 (82%)</b></td></tr>
+<tr><td>Shares remaining</td><td><b>864</b></td></tr>
+<tr><td>Net rental yield</td><td><b>8.4% / year</b></td></tr>
+<tr><td>Rent distribution</td><td><b>Monthly, to wallet</b></td></tr>
+<tr><td>Minimum entry</td><td><b>1 share · $100</b></td></tr>
+<tr><td>Exit</td><td><b>Secondary market or 5-year sale vote</b></td></tr></table>
+<p class="mut">Ownership is held through a property SPV; share certificates and the deed pack live in Documents. Demo model — not an offer of securities.</p></div></div>
+</section>
+
+<section class="screen" data-screen="3">
+<p class="eyebrow">Invest desk</p><h2>Buy shares in BV-P01</h2>
+<p class="lede">Priced line by line. The desk refuses more shares than remain (864), zero or fractional shares, and investors whose KYC is still pending.</p>
+<div class="grid g2"><form class="card" id="invest-form">
+<label>Investor</label><select id="inv-who"><option value="Arif Chowdhury|active">BV-2001 · Arif Chowdhury (Active)</option><option value="Nusrat Jahan|active">BV-2002 · Nusrat Jahan (Verified)</option><option value="Tanvir Ahmed|pending">BV-2003 · Tanvir Ahmed (KYC pending)</option><option value="Sharmin Akter|active">BV-2004 · Sharmin Akter (Active)</option></select>
+<label>Shares (× $100)</label><input id="inv-shares" type="number" value="25" min="1" step="1">
+<label>Pay from</label><select id="inv-pay"><option>BRICKVAULT wallet</option><option>bKash (demo)</option><option>Nagad (demo)</option><option>Bank transfer (demo)</option></select>
+<div id="inv-lines" style="margin-top:14px"></div>
+<p><button class="btn" type="submit">Confirm demo investment</button></p>
+<p id="inv-out" aria-live="polite"></p></form>
+<div class="card"><h3>What 25 shares earn (demo model)</h3>
+<table><tr><td>Invested</td><td><b>$2,500.00</b></td></tr>
+<tr><td>Net yield</td><td><b>8.4% / year</b></td></tr>
+<tr><td>Rent per year</td><td><b>$210.00</b></td></tr>
+<tr><td>Rent per month</td><td><b>$17.50</b></td></tr>
+<tr><td>Ownership</td><td><b>25 / 4,800 shares</b></td></tr></table>
+<p class="mut">Default order: 25 × $100 = $2,500.00 + platform fee 1% $25.00 + legal &amp; registry $15.00 = <b>$2,540.00</b> — the same position Arif holds on the overview, portfolio and phone app. Yields are illustrative, never guaranteed.</p></div></div>
+</section>
+
+<section class="screen" data-screen="4">
+<p class="eyebrow">Portfolio</p><h2>Arif Chowdhury — holdings</h2>
+<div class="grid g4">
+<div class="card"><div class="kpi">$2,540</div><small class="mut">Total invested</small></div>
+<div class="card"><div class="kpi">25</div><small class="mut">Shares · BV-P01</small></div>
+<div class="card"><div class="kpi">$17.50</div><small class="mut">Rent per month (demo)</small></div>
+<div class="card"><div class="kpi">$210</div><small class="mut">Rent per year at 8.4%</small></div></div>
+<div class="card" style="margin-top:16px"><h3>Holdings</h3>
+<table><tr><th>Property</th><th>City</th><th>Shares</th><th>Invested</th><th>Yield</th><th>Monthly rent</th></tr>
+<tr><td>BV-P01 Gulshan Courtyard Residences</td><td>Dhaka</td><td>25</td><td>$2,540.00</td><td>8.4%</td><td>$17.50</td></tr></table>
+<p class="mut">One property so far — diversification guidance suggests spreading across cities and asset classes. Demo data.</p>
+<button class="btn ghost" data-go="1">Add a second property</button></div>
+<h3 style="margin-top:22px">Monthly rent distributions</h3>
+<div class="card"><table><tr><th>Month</th><th>Property</th><th>Gross rent share</th><th>Management 8%</th><th>Paid to wallet</th><th>Status</th></tr>
+<tr><td>2026-07</td><td>BV-P01</td><td>$19.02</td><td>−$1.52</td><td><b>$17.50</b></td><td><span class="tag">Paid</span></td></tr>
+<tr><td>2026-08</td><td>BV-P01</td><td>$19.02</td><td>−$1.52</td><td><b>$17.50</b></td><td><span class="tag">Paid</span></td></tr>
+<tr><td>2026-09</td><td>BV-P01</td><td>$19.02</td><td>−$1.52</td><td><b>$17.50</b></td><td><span class="tag">Paid</span></td></tr>
+<tr><td>2026-10</td><td>BV-P01</td><td>$19.02</td><td>−$1.52</td><td><b>$17.50</b></td><td><span class="tag">Scheduled</span></td></tr></table>
+<p class="mut">Three paid months = $52.50 received. Demo figures; real rent varies with occupancy.</p></div>
+</section>
+
+
+
+<section class="screen" data-screen="5">
+<p class="eyebrow">Secondary market</p><h2>Resale share listings</h2>
+<p class="lede">Investors resell shares to each other. You cannot buy your own listing, and a listing cannot be bought twice.</p>
+<div class="grid g3" id="resale-grid"></div>
+<p id="resale-out" aria-live="polite"></p>
+</section>
+
+<section class="screen" data-screen="6">
+<p class="eyebrow">Wallet</p><h2>Wallet &amp; funding</h2>
+<div class="grid g2"><div class="card"><div class="kpi">$1,240.00</div><small class="mut">Available balance (demo)</small>
+<table style="margin-top:14px"><tr><th>Ref</th><th>Movement</th><th>Amount</th></tr>
+<tr><td class="mono">BV-W01</td><td>Rent · BV-P01 · Sep</td><td class="ok">+$17.50</td></tr>
+<tr><td class="mono">BV-W02</td><td>Rent · BV-P01 · Aug</td><td class="ok">+$17.50</td></tr>
+<tr><td class="mono">BV-W03</td><td>Deposit · bKash (demo)</td><td class="ok">+$1,205.00</td></tr></table></div>
+<form class="card" id="wallet-form"><h3>Deposit (demo)</h3>
+<label>Method</label><select id="wal-method"><option>bKash</option><option>Nagad</option><option>Bank transfer</option><option>Card</option></select>
+<label>BD mobile (bKash / Nagad)</label><input id="wal-mobile" placeholder="01XXXXXXXXX" value="01712345678">
+<label>Amount USD (min $50 · max $10,000)</label><input id="wal-amt" type="number" value="250">
+<p><button class="btn" type="submit">Deposit demo funds</button></p>
+<p id="wal-out" aria-live="polite"></p></form></div>
+</section>
+
+<section class="screen" data-screen="7">
+<p class="eyebrow">Onboarding</p><h2>KYC &amp; investor verification</h2>
+<p class="lede">Four steps before the first investment. Tanvir Ahmed (BV-2003) is paused at step 3 — the invest desk refuses his orders until it clears.</p>
+<div class="card"><div class="bar"><i id="kyc-bar" style="width:50%"></i></div>
+<p><b id="kyc-label">2 of 4 steps complete</b></p>
+<div id="kyc-steps"></div>
+<p id="kyc-out" aria-live="polite"></p></div>
+</section>
+
+<section class="screen" data-screen="8">
+<p class="eyebrow">Investor app</p><h2>Phone app — same figures, pocket size</h2>
+<div class="phone"><div class="scr">
+<p class="mut" style="margin:0">Assalamu alaikum,</p><h3 style="font-size:20px">Arif Chowdhury</h3>
+<p class="bn mut">আপনার বিনিয়োগ ও ভাড়ার আপডেট</p>
+<div class="card" style="padding:14px"><small class="mut">Portfolio value</small><div class="kpi">$2,540</div>
+<small class="mut">25 shares · BV-P01 Gulshan Courtyard</small></div>
+<div class="grid g2" style="gap:10px;margin-top:10px">
+<div class="card" style="padding:12px"><b>$17.50</b><br><small class="mut">Rent / month</small></div>
+<div class="card" style="padding:12px"><b>$1,240</b><br><small class="mut">Wallet balance</small></div></div>
+<p style="margin-top:14px"><span class="tag">bKash demo</span> <span class="tag">Nagad demo</span> <span class="tag">Next rent · 5th</span></p>
+<div class="tabs"><span><b>Home</b></span><span>Invest</span><span>Rent</span><span>More</span></div>
+</div></div>
+<p class="mut" style="text-align:center">$2,540 invested · 25 shares · $17.50/month · $1,240 wallet — identical to overview, portfolio and wallet screens.</p>
+</section>
+
+<section class="screen" data-screen="9">
+<p class="eyebrow">Yield labs</p><h2>Four open-maths calculators</h2>
+<p class="lede">Defaults prefilled, every step shown, invalid inputs refused. Demo models — not financial advice.</p>
+<div class="grid g2">
+<form class="card lab" data-lab="yield"><h3>1 · Rent yield</h3>
+<label>Invested USD</label><input name="a" type="number" value="2500">
+<label>Net yield % / year</label><input name="b" type="number" value="8.4" step="0.1">
+<p><button class="btn small">Calculate</button></p><p class="lab-out" aria-live="polite"></p></form>
+<form class="card lab" data-lab="goal"><h3>2 · Capital for a monthly rent goal</h3>
+<label>Target rent USD / month</label><input name="a" type="number" value="500">
+<label>Net yield % / year</label><input name="b" type="number" value="8.4" step="0.1">
+<p><button class="btn small">Calculate</button></p><p class="lab-out" aria-live="polite"></p></form>
+<form class="card lab" data-lab="growth"><h3>3 · Property appreciation</h3>
+<label>Invested USD</label><input name="a" type="number" value="2500">
+<label>Growth % / year</label><input name="b" type="number" value="6" step="0.1">
+<label>Years</label><input name="c" type="number" value="5">
+<p><button class="btn small">Calculate</button></p><p class="lab-out" aria-live="polite"></p></form>
+<form class="card lab" data-lab="exit"><h3>4 · Secondary-market exit</h3>
+<label>Sale value USD</label><input name="a" type="number" value="2500">
+<label>Exit fee %</label><input name="b" type="number" value="2" step="0.1">
+<p><button class="btn small">Calculate</button></p><p class="lab-out" aria-live="polite"></p></form>
+</div></section>
+
+<section class="screen" data-screen="10">
+<p class="eyebrow">Add-on shop</p><h2>Platform add-ons</h2>
+<div class="grid g3"><div><label>Search</label><input id="shop-q" placeholder="Valuation, legal, API…"></div>
+<div><label>Category</label><select id="shop-cat"><option>All</option><option>Reports</option><option>Legal</option><option>Platform</option></select></div>
+<div><label>Sort</label><select id="shop-sort"><option value="low">Price low → high</option><option value="high">Price high → low</option></select></div></div>
+<div class="grid g3" id="shop-grid" style="margin-top:16px"></div>
+<p id="shop-empty" class="mut" style="display:none">Nothing matches — honest empty state, no filler products.</p>
+<div class="grid g2" style="margin-top:18px">
+<div class="card"><h3>Investor welcome letter (EN)</h3>
+<p id="letter-en">Dear Arif Chowdhury, welcome to BRICKVAULT. Your 25 shares in Gulshan Courtyard Residences (BV-P01) are registered, and your first rent distribution of $17.50 arrives on the 5th. — The BRICKVAULT team (demo letter)</p>
+<button class="btn ghost small copy-btn" data-copy="letter-en">Copy letter</button></div>
+<div class="card"><h3 class="bn">বিনিয়োগকারী স্বাগতপত্র (বাংলা)</h3>
+<p id="letter-bn" class="bn">প্রিয় আরিফ চৌধুরী, BRICKVAULT-এ স্বাগতম। গুলশান কোর্টইয়ার্ড রেসিডেন্সেস (BV-P01)-এ আপনার ২৫টি শেয়ার নিবন্ধিত হয়েছে, প্রথম ভাড়ার ভাগ $17.50 আসবে মাসের ৫ তারিখে। — BRICKVAULT টিম (ডেমো চিঠি)</p>
+<button class="btn ghost small copy-btn" data-copy="letter-bn">Copy letter</button></div></div>
+<p id="letter-out" aria-live="polite"></p>
+</section>
+
+<section class="screen" data-screen="11">
+<p class="eyebrow">Kit pricing</p><h2>BRICKVAULT kit — <span class="kit-price">$89</span></h2>
+<div class="grid g3">
+<div class="card"><h3>Starter</h3><div class="kpi">$49</div><p class="mut">HTML screens, marketplace + invest desk, demo data.</p></div>
+<div class="card" style="border:2px solid var(--brick)"><h3>Pro · this kit</h3><div class="kpi"><span class="kit-price">$89</span></div><p class="mut">All 24 screens, brick grid, labs, registers, phone app, dark + light. Launch Offer −20% in shop.</p></div>
+<div class="card"><h3>Agency</h3><div class="kpi">$199</div><p class="mut">Everything in Pro plus full source code and client-use licence.</p></div></div>
+<p class="mut">Figma file in preparation for this kit — HTML/source is what ships today. No fake reviews: the notes below are labelled demo.</p>
+<div class="grid g2">
+<form class="card" id="checkout"><h3>Demo checkout</h3>
+<label>Name</label><input id="co-name" placeholder="Your name">
+<label>Coupon</label><input id="co-coupon" placeholder="Try BRICK10">
+<label>Method</label><select id="co-method"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select>
+<p><button class="btn" type="submit">Place demo order</button></p>
+<p id="co-out" aria-live="polite"></p></form>
+<div class="card"><h3>Demo reviews (not real)</h3>
+<p>★★★★★ “The 100-brick grid sells the idea in five seconds.” <span class="mut">— demo review, fictional</span></p>
+<p>★★★★★ “Invest desk refusals feel like a real compliance flow.” <span class="mut">— demo review, fictional</span></p>
+<p class="mut">Real reviews will come from real buyers only.</p></div></div>
+</section>
+
+<section class="screen" data-screen="12">
+<p class="eyebrow">Settings</p><h2>Preferences</h2>
+<div class="card">
+<p><button class="btn ghost small" id="set-theme">Toggle dark / light</button>
+<button class="btn ghost small" id="set-cur">Toggle USD / BDT (demo rate 122)</button>
+<button class="btn ghost small" id="set-mascot">Toggle signature mascot</button></p>
+<p class="mut" id="set-out" aria-live="polite">Theme, currency and mascot choices persist on this device. The mascot is a removable Blouver S signature: hide it here, or delete its one marked code block — the design works without it. Reduced-motion is respected; layout works on PC and phone with a dock and sticky buy bar.</p>
+<p class="mut">Kit price today: <b class="kit-price">$89</b> · Launch Offer −20% applied in shop · Agency licence includes full source code · Figma file in preparation.</p>
+</div></section>
+
+<div id="registers"></div>
+</main>
+<div class="dock" id="dock"></div>
+<div class="buybar"><span><b>BRICKVAULT kit</b><br><small>Launch Offer −20% in shop</small></span><button class="btn small" data-go="11"><span class="kit-price">$89</span></button></div>
+<!-- forge-signature-mascot:start (removable: delete this whole block, or hide in Settings) -->
+<div class="mascot forge-signature-mascot" id="mascot" title="Blouver S signature — removable in Settings">◆</div>
+<!-- forge-signature-mascot:end -->
+<div class="modal" id="dir"><div class="box"><h3>24-screen directory</h3><input id="dir-q" placeholder="Jump to a screen…"><div id="dir-list"></div></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const SCREENS=['Overview','Marketplace','Brick Grid','Invest Desk','Portfolio & Distributions','Secondary Market','Wallet','KYC','Investor App','Yield Labs','Add-on Shop','Kit Pricing','Settings','Investors Register','Properties Register','Share Orders Register','Distributions Register','Resale Register','KYC Cases Register','Wallet Register','Valuations Register','Documents Register','Support Register','Audit Archive'];
+/* registers data */
+const REG=[
+['Investors','BV-2001|Arif Chowdhury|Dhaka · 25 shares BV-P01|$2,540|Active','BV-2002|Nusrat Jahan|Chattogram · 50 shares BV-P01|$5,080|Verified','BV-2003|Tanvir Ahmed|Khulna · 12 shares BV-P03|$1,270|KYC pending','BV-2004|Sharmin Akter|Sylhet · 75 shares BV-P01|$7,620|Active'],
+['Properties','BV-P01|Gulshan Courtyard Residences|Dhaka · Residential · 82% funded|$480,000|Open','BV-P02|Chattogram Portside Warehouses|Chattogram · Industrial · 64% funded|$720,000|Open','BV-P03|Khulna Riverfront Retail Arcade|Khulna · Commercial · 71% funded|$390,000|Open','BV-P04|Sylhet Tea-Garden Villas|Sylhet · Residential · 45% funded|$265,000|Open'],
+['Share Orders','BV-O01|Arif Chowdhury|25 shares BV-P01|$2,540|Settled','BV-O02|Nusrat Jahan|50 shares BV-P01|$5,080|Settled','BV-O03|Tanvir Ahmed|12 shares BV-P03|$1,270|Held — KYC','BV-O04|Sharmin Akter|75 shares BV-P01|$7,620|Settled'],
+['Distributions','BV-D01|Arif Chowdhury|BV-P01 · Sep rent|$17.50|Paid','BV-D02|Nusrat Jahan|BV-P01 · Sep rent|$35.00|Paid','BV-D03|Sharmin Akter|BV-P01 · Sep rent|$52.50|Paid','BV-D04|Arif Chowdhury|BV-P01 · Oct rent|$17.50|Scheduled'],
+['Resale Listings','BV-3001|Nusrat Jahan|10 shares BV-P01 @ $104|$1,040|Open','BV-3002|Tanvir Ahmed|40 shares BV-P03 @ $98|$3,920|Open','BV-3003|Arif Chowdhury|5 shares BV-P01 @ $105|$525|Open','BV-3004|Sharmin Akter|20 shares BV-P01 @ $102|$2,040|Sold'],
+['KYC Cases','BV-K01|Arif Chowdhury|NID + selfie + address|—|Approved','BV-K02|Nusrat Jahan|NID + selfie + address|—|Approved','BV-K03|Tanvir Ahmed|Address proof missing|—|Pending','BV-K04|Sharmin Akter|NID + selfie + address|—|Approved'],
+['Wallet Movements','BV-W01|Arif Chowdhury|Rent BV-P01 Sep|+$17.50|Posted','BV-W02|Arif Chowdhury|Rent BV-P01 Aug|+$17.50|Posted','BV-W03|Arif Chowdhury|Deposit bKash demo|+$1,205.00|Posted','BV-W04|Nusrat Jahan|Deposit bank demo|+$2,500.00|Posted'],
+['Valuations','BV-V01|Gulshan Courtyard Residences|Independent valuer · 2026|$480,000|Current','BV-V02|Chattogram Portside Warehouses|Independent valuer · 2026|$720,000|Current','BV-V03|Khulna Riverfront Retail Arcade|Independent valuer · 2026|$390,000|Current','BV-V04|Sylhet Tea-Garden Villas|Independent valuer · 2026|$265,000|Current'],
+['Documents','BV-DOC1|BV-P01 SPV deed pack|Registered deed + SPV charter|—|Filed','BV-DOC2|Arif share certificate|25 shares BV-P01|—|Issued','BV-DOC3|Nusrat share certificate|50 shares BV-P01|—|Issued','BV-DOC4|BV-P03 title report|Khulna arcade title chain|—|Filed'],
+['Support Tickets','BV-S01|Arif Chowdhury|Rent date question|—|Answered','BV-S02|Tanvir Ahmed|KYC address proof help|—|Open','BV-S03|Nusrat Jahan|Resale listing edit|—|Answered','BV-S04|Sharmin Akter|Tax statement request|—|Open'],
+['Audit Archive','BV-A01|Q3 distribution run|96 properties reconciled|—|Archived','BV-A02|Share registry snapshot|412,600 shares issued|—|Archived','BV-A03|KYC audit sample|200 cases reviewed|—|Archived','BV-A04|Valuation cycle 2026|96 properties revalued|—|Archived']];
+const FLOW=['Open','In review','Approved','Settled','Done'];
+$('#registers').innerHTML=REG.map((r,i)=>{const rows=r.slice(1).map(x=>{const c=x.split('|');return `<tr><td class="mono">${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td><td><span class="tag st">${c[4]}</span></td><td><button class="btn ghost small adv">Advance</button></td></tr>`}).join('');
+const stats=[...new Set(r.slice(1).map(x=>x.split('|')[4]))];
+return `<section class="screen" data-screen="${14+i}"><p class="eyebrow">Register ${i+1} of 11</p><h2>${r[0]} register</h2>
+<div class="grid g3"><div><label>Search</label><input class="reg-q" placeholder="Ref, name, city…"></div>
+<div><label>Status</label><select class="reg-f"><option>All statuses</option>${stats.map(s=>`<option>${s}</option>`).join('')}</select></div>
+<div><label>Export</label><button class="btn ghost reg-csv" type="button">Download CSV</button></div></div>
+<div class="card" style="margin-top:14px"><table><thead><tr><th>Ref</th><th>Entry</th><th>Detail</th><th>Value</th><th>Status</th><th></th></tr></thead><tbody class="reg-body">${rows}</tbody></table>
+<p class="reg-empty mut" style="display:none">No entries match — honest empty state.</p></div>
+<form class="card reg-add" style="margin-top:14px"><h3>Add entry</h3><div class="grid g3">
+<div><label>Ref</label><input class="ra-id" placeholder="BV-XXXX"></div>
+<div><label>Name</label><input class="ra-name" placeholder="Entry name"></div>
+<div><label>&nbsp;</label><button class="btn" type="submit">Add (duplicates refused)</button></div></div>
+<p class="reg-out" aria-live="polite"></p></form></section>`}).join('');
+/* navigation */
+let cur=0;
+function go(n){cur=n;$$('.screen').forEach(s=>s.classList.toggle('on',+s.dataset.screen===n));
+$$('#nav button').forEach((b,i)=>b.classList.toggle('on',i===n));
+$$('#dock button').forEach(b=>b.classList.toggle('on',+b.dataset.go===n));
+window.scrollTo({top:0,behavior:'smooth'});observeReveals();}
+$('#nav').innerHTML=SCREENS.map((s,i)=>`<button data-go="${i}">${i+1}. ${s}</button>`).join('');
+$('#dock').innerHTML=[[0,'Home'],[1,'Market'],[3,'Invest'],[4,'Portfolio'],[9,'App']].map(x=>`<button data-go="${x[0]}">${x[1]}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go);});
+/* directory */
+function dirList(q=''){$('#dir-list').innerHTML=SCREENS.map((s,i)=>({s,i})).filter(x=>x.s.toLowerCase().includes(q.toLowerCase())).map(x=>`<button data-go="${x.i}">${x.i+1}. ${x.s}</button>`).join('')||'<p class="mut">No screen matches.</p>';}
+$('#dir-btn').onclick=()=>{$('#dir').classList.add('on');dirList();$('#dir-q').focus();};
+$('#dir-q').oninput=e=>dirList(e.target.value);
+$('#dir').addEventListener('click',e=>{if(e.target.id==='dir'||e.target.closest('[data-go]'))$('#dir').classList.remove('on');});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#dir-btn').click();}
+if(e.key==='Escape')$('#dir').classList.remove('on');});
+/* ticker + tower + mix */
+const tick='BV-P01 Gulshan Courtyard $100/share · 8.4% yield · 82% funded ✦ BV-P02 Portside Warehouses $120 · 9.1% ✦ BV-P03 Riverfront Arcade $75 · 7.8% ✦ BV-P04 Tea-Garden Villas $50 · 8.9% ✦ BV-P05 Student Suites $62 · 9.4% ✦ BV-P06 Bayview Offices $90 · 7.5% ✦ Demo data — yields illustrative, never guaranteed ✦ ';
+$('#tick').textContent=tick+tick;
+$('#tower').innerHTML=Array.from({length:24},(_,i)=>`<i class="${i%5===3?'off':''}"></i>`).join('');
+const bars=(el,rows)=>{el.innerHTML=rows.map(r=>`<p style="margin:10px 0 4px"><b>${r[0]}</b> <span class="mut">${r[2]}</span></p><div class="bar"><i style="width:${r[1]}%"></i></div>`).join('');};
+bars($('#mix'),[['Residential',46,'46%'],['Commercial',27,'27%'],['Industrial',17,'17%'],['Mixed-use',10,'10%']]);
+bars($('#cities'),[['Dhaka',94,'34 properties'],['Chattogram',61,'22 properties'],['Sylhet',61,'22 properties'],['Khulna',50,'18 properties']]);
+/* tilt */
+const tilt=$('#tilt');
+tilt.addEventListener('pointermove',e=>{const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+tilt.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`;});
+tilt.addEventListener('pointerleave',()=>tilt.style.transform='');
+/* reveal */
+function observeReveals(){if(!('IntersectionObserver' in window)){$$('.reveal').forEach(el=>el.classList.add('vis'));return;}const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('vis')}),{threshold:.12});
+$$('.reveal:not(.vis)').forEach(el=>io.observe(el));}
+observeReveals();
+</script>
+<script>
+/* marketplace */
+const PROPS=[
+{id:'BV-P01',name:'Gulshan Courtyard Residences',city:'Dhaka',cls:'Residential',value:480000,share:100,shares:4800,funded:82,yield:8.4},
+{id:'BV-P02',name:'Chattogram Portside Warehouses',city:'Chattogram',cls:'Industrial',value:720000,share:120,shares:6000,funded:64,yield:9.1},
+{id:'BV-P03',name:'Khulna Riverfront Retail Arcade',city:'Khulna',cls:'Commercial',value:390000,share:75,shares:5200,funded:71,yield:7.8},
+{id:'BV-P04',name:'Sylhet Tea-Garden Villas',city:'Sylhet',cls:'Residential',value:265000,share:50,shares:5300,funded:45,yield:8.9},
+{id:'BV-P05',name:'Dhaka Mirpur Student Suites',city:'Dhaka',cls:'Mixed-use',value:310000,share:62,shares:5000,funded:58,yield:9.4},
+{id:'BV-P06',name:'Chattogram Bayview Offices',city:'Chattogram',cls:'Commercial',value:540000,share:90,shares:6000,funded:67,yield:7.5}];
+function renderMarket(){const q=$('#mk-q').value.toLowerCase(),city=$('#mk-city').value,sort=$('#mk-sort').value;
+let list=PROPS.filter(p=>(city==='All cities'||p.city===city)&&(p.name+' '+p.city+' '+p.id+' '+p.cls).toLowerCase().includes(q));
+list.sort((a,b)=>sort==='yield'?b.yield-a.yield:sort==='price'?a.share-b.share:b.funded-a.funded);
+$('#mk-grid').innerHTML=list.map(p=>`<div class="card"><p class="eyebrow">${p.id} · ${p.cls}</p><h3>${p.name}</h3>
+<p class="mut">${p.city} · valuation ${money(p.value)} · ${p.shares.toLocaleString()} shares</p>
+<p><span class="tag">Share ${money(p.share)}</span> <span class="tag">Yield ${p.yield}%</span> <span class="tag">${p.funded}% funded</span></p>
+<div class="bar"><i style="width:${p.funded}%"></i></div>
+<p><button class="btn small" data-go="${p.id==='BV-P01'?2:3}">${p.id==='BV-P01'?'Open brick grid':'Invest desk'}</button></p></div>`).join('');
+$('#mk-empty').style.display=list.length?'none':'block';}
+['mk-q','mk-city','mk-sort'].forEach(id=>$('#'+id).addEventListener('input',renderMarket));renderMarket();
+/* brick grid: 82 sold, 1 mine (index 41), 17 open */
+let staged=0;
+$('#brickgrid').innerHTML=Array.from({length:100},(_,i)=>`<i data-brick="${i}" class="${i===41?'mine':i<82?'sold':''}" title="Brick ${i+1}"></i>`).join('');
+$('#brickgrid').addEventListener('click',e=>{const b=e.target.closest('[data-brick]');if(!b)return;
+if(b.classList.contains('sold')){$('#brick-out').innerHTML='<span class="bad">Refused: that brick is already owned by another investor.</span>';return;}
+if(b.classList.contains('mine')){$('#brick-out').innerHTML='<span class="ok">That green brick is yours — Arif, 25 shares of BV-P01.</span>';return;}
+b.classList.toggle('sel');staged=$$('#brickgrid i.sel').length;
+$('#staged-tag').textContent=staged+' staged';
+$('#brick-out').innerHTML=`<span class="ok">${staged} brick(s) staged ≈ ${staged*48} shares (${money(staged*4800)} at $100/share) — confirm on the invest desk.</span>`;});
+/* invest desk */
+function invLines(){const n=Number($('#inv-shares').value);
+if(!Number.isInteger(n)||n<1){$('#inv-lines').innerHTML='<span class="bad">Enter a whole number of shares, at least 1.</span>';return null;}
+const base=n*100,fee=base*.01,legal=15,total=base+fee+legal;
+$('#inv-lines').innerHTML=`<table><tr><td>${n} shares × $100</td><td>${money(base)}</td></tr>
+<tr><td>Platform fee 1%</td><td>${money(fee)}</td></tr><tr><td>Legal &amp; registry</td><td>${money(legal)}</td></tr>
+<tr><td><b>Total</b></td><td><b>${money(total)}</b></td></tr>
+<tr><td>Est. rent at 8.4%</td><td>${money(base*.084/12)} / month</td></tr></table>`;
+return total;}
+$('#inv-shares').addEventListener('input',invLines);invLines();
+$('#invest-form').onsubmit=e=>{e.preventDefault();const[who,status]=$('#inv-who').value.split('|'),n=Number($('#inv-shares').value),out=$('#inv-out');
+if(status==='pending'){out.innerHTML=`<span class="bad">Refused: ${who}'s KYC is still pending — finish verification first.</span>`;return;}
+if(!Number.isInteger(n)||n<1){out.innerHTML='<span class="bad">Refused: shares must be a whole number of at least 1.</span>';return;}
+if(n>864){out.innerHTML=`<span class="bad">Refused: only 864 shares remain in BV-P01 — ${n} requested.</span>`;return;}
+out.innerHTML=`<span class="ok">Demo investment confirmed for ${who}: ${n} shares, total ${money(invLines())} via ${$('#inv-pay').value}. Certificate queued in Documents. No real payment.</span>`;};
+/* secondary market */
+const RESALE=[{id:'BV-3001',seller:'Nusrat Jahan',shares:10,price:104,own:false,sold:false},
+{id:'BV-3002',seller:'Tanvir Ahmed',shares:40,price:98,own:false,sold:false},
+{id:'BV-3003',seller:'Arif Chowdhury (you)',shares:5,price:105,own:true,sold:false}];
+function renderResale(){$('#resale-grid').innerHTML=RESALE.map((r,i)=>`<div class="card"><p class="eyebrow">${r.id} · BV-P01</p>
+<h3>${r.shares} shares @ ${money(r.price)}</h3><p class="mut">Seller ${r.seller} · total ${money(r.shares*r.price)}</p>
+<p><span class="tag">${r.sold?'Sold':'Open'}</span></p>
+<button class="btn small" data-resale="${i}" ${r.sold?'disabled':''}>Buy listing</button></div>`).join('');}
+renderResale();
+$('#resale-grid').addEventListener('click',e=>{const b=e.target.closest('[data-resale]');if(!b)return;const r=RESALE[+b.dataset.resale],out=$('#resale-out');
+if(r.own){out.innerHTML='<span class="bad">Refused: you cannot buy your own listing BV-3003.</span>';return;}
+if(r.sold){out.innerHTML=`<span class="bad">Refused: ${r.id} is already sold.</span>`;return;}
+r.sold=true;renderResale();
+out.innerHTML=`<span class="ok">Demo purchase complete: ${r.shares} shares from ${r.seller} for ${money(r.shares*r.price)}. Registry updated.</span>`;});
+/* wallet */
+$('#wallet-form').onsubmit=e=>{e.preventDefault();const m=$('#wal-method').value,mob=$('#wal-mobile').value.trim(),amt=Number($('#wal-amt').value),out=$('#wal-out');
+if((m==='bKash'||m==='Nagad')&&!/^01[3-9]\d{8}$/.test(mob)){out.innerHTML=`<span class="bad">Refused: enter a valid BD mobile for ${m} (01XXXXXXXXX).</span>`;return;}
+if(!(amt>=50)){out.innerHTML='<span class="bad">Refused: minimum demo deposit is $50.</span>';return;}
+if(amt>10000){out.innerHTML='<span class="bad">Refused: maximum demo deposit is $10,000 per transaction.</span>';return;}
+out.innerHTML=`<span class="ok">Demo deposit of ${money(amt)} via ${m} accepted — new balance ${money(1240+amt)}. No real money moved.</span>`;};
+/* KYC */
+const KYC=[['National ID (NID)','Front and back photo',true],['Selfie liveness','Face match against NID',true],['Address proof','Utility bill under 3 months old',false],['Source of funds','Bank or mobile-money statement',false]];
+function renderKyc(){const done=KYC.filter(k=>k[2]).length;
+$('#kyc-bar').style.width=(done/4*100)+'%';$('#kyc-label').textContent=`${done} of 4 steps complete`;
+$('#kyc-steps').innerHTML=KYC.map((k,i)=>`<p style="display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0">
+<span class="tag">${k[2]?'Done':'Pending'}</span><span style="flex:1"><b>${i+1}. ${k[0]}</b><br><small class="mut">${k[1]}</small></span>
+${k[2]?'':`<button class="btn ghost small" data-kyc="${i}">Mark uploaded (demo)</button>`}</p>`).join('');}
+renderKyc();
+$('#kyc-steps').addEventListener('click',e=>{const b=e.target.closest('[data-kyc]');if(!b)return;KYC[+b.dataset.kyc][2]=true;renderKyc();
+$('#kyc-out').innerHTML=KYC.every(k=>k[2])?'<span class="ok">All 4 steps complete — investor verified, invest desk unlocked (demo).</span>':'<span class="ok">Step uploaded — under review (demo).</span>';});
+/* labs */
+$$('.lab').forEach(f=>f.onsubmit=e=>{e.preventDefault();const a=Number(f.querySelector('[name=a]').value),b=Number(f.querySelector('[name=b]').value),out=f.querySelector('.lab-out'),kind=f.dataset.lab;
+const bad=m=>out.innerHTML=`<span class="bad">Refused: ${m}</span>`;
+if(!(a>0)||!(b>0))return bad('both inputs must be positive numbers.');
+if(kind==='yield'){const yr=a*b/100;out.innerHTML=`<span class="ok">${money(a)} × ${b}% = ${money(yr)} rent per year = ${money(yr/12)} per month.</span>`;}
+if(kind==='goal'){const cap=a*12/(b/100);out.innerHTML=`<span class="ok">${money(a)}/month = ${money(a*12)}/year ÷ ${b}% → capital needed ${money(cap)}.</span>`;}
+if(kind==='growth'){const y=Number(f.querySelector('[name=c]').value);if(!(y>0&&y<=50))return bad('years must be between 1 and 50.');
+const end=a*Math.pow(1+b/100,y);out.innerHTML=`<span class="ok">${money(a)} growing ${b}% for ${y} years → ${money(end)} (gain ${money(end-a)}).</span>`;}
+if(kind==='exit'){if(b>=100)return bad('exit fee must be under 100%.');
+const fee=a*b/100;out.innerHTML=`<span class="ok">Sale ${money(a)} − ${b}% fee ${money(fee)} = net ${money(a-fee)} to wallet.</span>`;}});
+/* shop */
+const SHOP=[{n:'Valuation report pack',c:'Reports',p:19},{n:'Legal deed review',c:'Legal',p:49},{n:'Portfolio API access',c:'Platform',p:29},{n:'Tax statement pack',c:'Reports',p:15},{n:'Exit concierge',c:'Legal',p:39},{n:'White-label theme',c:'Platform',p:79}];
+const wish=new Set();
+function renderShop(){const q=$('#shop-q').value.toLowerCase(),c=$('#shop-cat').value,s=$('#shop-sort').value;
+let list=SHOP.filter(x=>(c==='All'||x.c===c)&&x.n.toLowerCase().includes(q)).sort((a,b)=>s==='low'?a.p-b.p:b.p-a.p);
+$('#shop-grid').innerHTML=list.map(x=>`<div class="card"><p class="eyebrow">${x.c}</p><h3>${x.n}</h3><div class="kpi">$${x.p}</div>
+<p><button class="btn ghost small" data-wish="${x.n}">${wish.has(x.n)?'♥ Wishlisted':'♡ Wishlist'}</button></p></div>`).join('');
+$('#shop-empty').style.display=list.length?'none':'block';}
+['shop-q','shop-cat','shop-sort'].forEach(id=>$('#'+id).addEventListener('input',renderShop));renderShop();
+$('#shop-grid').addEventListener('click',e=>{const b=e.target.closest('[data-wish]');if(!b)return;
+wish.has(b.dataset.wish)?wish.delete(b.dataset.wish):wish.add(b.dataset.wish);renderShop();});
+/* letters */
+$$('.copy-btn').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).textContent;
+try{await navigator.clipboard.writeText(t);$('#letter-out').innerHTML='<span class="ok">Copied exactly as written.</span>';}
+catch(e){$('#letter-out').textContent=t;}});
+/* checkout */
+$('#checkout').onsubmit=e=>{e.preventDefault();const name=$('#co-name').value.trim(),coupon=$('#co-coupon').value.trim().toUpperCase(),out=$('#co-out');
+if(!name){out.innerHTML='<span class="bad">Refused: a name is required for the demo order.</span>';return;}
+let total=89*.8,note='$89.00 → $71.20 with Launch Offer −20%';
+if(coupon==='BRICK10'){total*=.9;note+=' → $64.08 with BRICK10';}
+else if(coupon){out.innerHTML=`<span class="bad">Refused: coupon ${coupon} is not recognised.</span>`;return;}
+out.innerHTML=`<span class="ok">Demo order placed for ${name} via ${$('#co-method').value}: ${note}. Total ${money(total)}. No real payment.</span>`;};
+/* registers logic */
+$$('.screen').forEach(sec=>{const body=sec.querySelector('.reg-body');if(!body)return;
+const q=sec.querySelector('.reg-q'),f=sec.querySelector('.reg-f'),empty=sec.querySelector('.reg-empty');
+function filter(){let shown=0;[...body.rows].forEach(r=>{const ok=r.textContent.toLowerCase().includes(q.value.toLowerCase())&&(f.value==='All statuses'||r.querySelector('.st').textContent===f.value);
+r.style.display=ok?'':'none';if(ok)shown++;});empty.style.display=shown?'none':'block';}
+q.addEventListener('input',filter);f.addEventListener('change',filter);
+body.addEventListener('click',e=>{const b=e.target.closest('.adv');if(!b)return;const st=b.closest('tr').querySelector('.st');
+const i=FLOW.indexOf(st.textContent);st.textContent=FLOW[Math.min(i+1,FLOW.length-1)]||'Done';filter();});
+sec.querySelector('.reg-csv').onclick=()=>{const lines=[...body.rows].filter(r=>r.style.display!=='none').map(r=>[...r.cells].slice(0,5).map(c=>'"'+c.textContent.trim()+'"').join(','));
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Ref,Entry,Detail,Value,Status\n'+lines.join('\n')],{type:'text/csv'}));a.download='brickvault-register.csv';a.click();};
+sec.querySelector('.reg-add').onsubmit=e=>{e.preventDefault();const id=sec.querySelector('.ra-id').value.trim(),name=sec.querySelector('.ra-name').value.trim(),out=sec.querySelector('.reg-out');
+if(!id||!name){out.innerHTML='<span class="bad">Refused: a ref and a name are required.</span>';return;}
+if([...body.rows].some(r=>r.cells[0].textContent.trim().toLowerCase()===id.toLowerCase())){out.innerHTML=`<span class="bad">Refused: ${id} already stands in this register.</span>`;return;}
+const tr=document.createElement('tr');tr.innerHTML=`<td class="mono">${id}</td><td>${name}</td><td>New entry</td><td>—</td><td><span class="tag st">Open</span></td><td><button class="btn ghost small adv">Advance</button></td>`;
+body.appendChild(tr);filter();out.innerHTML=`<span class="ok">Added ${id} — ${name}.</span>`;};});
+/* theme / currency / mascot */
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set('brickvault-theme',t);$('#theme-btn').textContent=t==='dark'?'Light':'Dark';}
+applyTheme(store.get('brickvault-theme','light'));
+$('#theme-btn').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('#set-theme').onclick=()=>$('#theme-btn').click();
+let curMode=store.get('brickvault-cur','USD');
+function applyCur(){$$('.kit-price').forEach(el=>el.textContent=curMode==='USD'?'$89':'৳10,858');
+$('#cur-btn').textContent=curMode==='USD'?'USD $':'BDT ৳';store.set('brickvault-cur',curMode);}
+applyCur();
+function toggleCur(){curMode=curMode==='USD'?'BDT':'USD';applyCur();
+$('#set-out').textContent=curMode==='BDT'?'BDT shown at demo rate 122: $89 = ৳10,858. Persisted on this device.':'USD shown. Persisted on this device.';}
+$('#cur-btn').onclick=toggleCur;$('#set-cur').onclick=toggleCur;
+function applyMascot(){$('#mascot').style.display=store.get('forge-signature-mascot','on')==='off'?'none':'grid';}
+applyMascot();
+$('#set-mascot').onclick=()=>{const next=store.get('forge-signature-mascot','on')==='off'?'on':'off';
+store.set('forge-signature-mascot',next);applyMascot();
+$('#set-out').textContent='Signature mascot '+next+' — persisted on this device.';};
+$('#mascot').onclick=()=>{$('#set-out').textContent='Blouver S signature — hide it in Settings or delete its marked code block.';go(12);};
+go(0);
+</script>
+</body></html>

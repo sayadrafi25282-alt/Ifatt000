@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>METERLEDGER — Utility Submetering &amp; RUBS Billing OS</title>
+<meta name="description" content="METERLEDGER is a utility submetering and RUBS billing operating system UI kit for multifamily portfolios: meter reads, ratio allocation, recovery ledger, leak alerts, resident app and compliance — 24 screens, dashboard-first. Fictional demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef1f4;--panel:#ffffff;--ink:#101820;--muted:#5b6b7a;--line:#d8e0e8;--blue:#2f6bff;--lime:#b8e62e;--lime-ink:#3d5a00;--amber:#ffb020;--red:#e5484d;--teal:#0e9f8a;--rail:#101820;--rail-ink:#cfe0f2;--shadow:0 18px 44px rgba(16,24,32,.13);--r:16px}
+[data-theme="dark"]{--paper:#0b1118;--panel:#131c26;--ink:#e9f1f8;--muted:#93a7ba;--line:#24344a;--rail:#070c12;--shadow:0 18px 44px rgba(0,0,0,.5)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Space Grotesk","Hind Siliguri",sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;overflow-x:hidden}
+.mono{font-family:"IBM Plex Mono",monospace}
+.bn{font-family:"Hind Siliguri",sans-serif}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+/* ticker */
+.ticker{background:var(--ink);color:#dcebf7;overflow:hidden;white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:12px;padding:7px 0;position:sticky;top:0;z-index:70}
+[data-theme="dark"] .ticker{background:#05090f}
+.ticker .track{display:inline-block;animation:tick 46s linear infinite}
+.ticker span{margin:0 26px}.ticker b{color:var(--lime);font-weight:600}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* layout */
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:calc(100vh - 31px)}
+.rail{background:var(--rail);color:var(--rail-ink);padding:20px 14px 90px;position:sticky;top:31px;height:calc(100vh - 31px);overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand .dial{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg,var(--lime) 0 62%,var(--blue) 62% 85%,#33475e 85% 100%);position:relative;flex:none;animation:spinSlow 14s linear infinite}
+.brand .dial::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--rail)}
+.brand .dial i{position:absolute;left:50%;top:50%;width:2px;height:11px;background:#fff;transform-origin:bottom center;transform:translate(-50%,-100%) rotate(38deg);z-index:1;border-radius:2px}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.brand h1{font-size:17px;letter-spacing:.14em;color:#fff}
+.brand small{display:block;font-size:10px;letter-spacing:.22em;color:#8fb0d0;font-family:"IBM Plex Mono",monospace}
+.rail h4{font-size:10px;letter-spacing:.24em;color:#7d97b2;margin:18px 8px 8px;font-family:"IBM Plex Mono",monospace;font-weight:500}
+.rail nav button{display:flex;width:100%;text-align:left;background:none;border:0;color:var(--rail-ink);padding:8px 10px;border-radius:9px;font-size:13.5px;gap:9px;align-items:center}
+.rail nav button:hover{background:rgba(255,255,255,.07)}
+.rail nav button.on{background:var(--blue);color:#fff}
+.rail nav button .n{font-family:"IBM Plex Mono",monospace;font-size:10px;opacity:.65;width:18px;flex:none}
+main{padding:26px 30px 120px;max-width:1240px;width:100%;margin:0 auto}
+.screen{display:none;animation:rise .45s ease both}
+.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.26em;color:var(--blue);text-transform:uppercase}
+h2{font-size:clamp(28px,4.4vw,46px);line-height:1.08;letter-spacing:-.01em;margin:8px 0 10px}
+h2 .hl{background:linear-gradient(transparent 62%,var(--lime) 62%);padding:0 4px}
+[data-theme="dark"] h2 .hl{color:#101820}
+.lede{color:var(--muted);max-width:640px;font-size:16px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,1fr);margin:22px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 2px 10px rgba(16,24,32,.05)}
+.kpi .v{font-size:32px;font-weight:700;letter-spacing:-.02em}
+.kpi .l{color:var(--muted);font-size:13px}
+.kpi .d{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--teal);margin-top:6px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;margin-top:6px}
+/* 3D meter tower */
+.stage{perspective:1100px;display:flex;justify-content:center;padding:10px 0}
+.tower{position:relative;width:300px;height:340px;transform-style:preserve-3d;transition:transform .25s ease}
+.floor{position:absolute;left:50%;width:230px;height:64px;margin-left:-115px;background:linear-gradient(135deg,var(--panel),color-mix(in srgb,var(--panel) 70%,var(--blue) 30%));border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);transform:rotateX(58deg) rotateZ(-38deg);display:flex;align-items:center;gap:12px;padding:0 16px;font-family:"IBM Plex Mono",monospace;font-size:12px}
+.floor b{font-size:16px}
+.floor .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.big-dial{position:absolute;left:50%;top:-6px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:conic-gradient(from 210deg,var(--lime) 0 62%,var(--blue) 62% 85%,#c9d6e2 85% 100%);box-shadow:var(--shadow);display:grid;place-items:center;animation:floaty 5s ease-in-out infinite alternate;z-index:3}
+.big-dial .face{width:112px;height:112px;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center;position:relative}
+.big-dial .face b{font-size:26px;display:block;line-height:1}
+.big-dial .face small{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.18em;color:var(--muted)}
+.needle{position:absolute;left:50%;bottom:50%;width:3px;height:44px;background:var(--ink);border-radius:3px;transform-origin:bottom center;animation:needle 5s ease-in-out infinite alternate}
+@keyframes needle{from{transform:translateX(-50%) rotate(-52deg)}to{transform:translateX(-50%) rotate(64deg)}}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.chip{position:absolute;background:var(--ink);color:#eaf3fb;font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:7px 12px;border-radius:999px;box-shadow:var(--shadow);z-index:4;animation:floaty 4.2s ease-in-out infinite alternate;white-space:nowrap}
+[data-theme="dark"] .chip{background:#1d2c3f}
+.chip b{color:var(--lime)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:11px;padding:11px 18px;font-weight:600;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(47,107,255,.35)}
+.btn.lime{background:var(--lime);color:var(--lime-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:7px 13px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--lime));transition:width .8s ease}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;color:var(--muted);padding:10px 10px;border-bottom:1px solid var(--line);text-transform:uppercase}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:color-mix(in srgb,var(--blue) 5%,transparent)}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal);font-weight:600}
+.pill.warn{background:color-mix(in srgb,var(--amber) 22%,transparent);color:#9a6700}
+[data-theme="dark"] .pill.warn{color:var(--amber)}
+.pill.bad{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+.pill.info{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.toolbar{display:grid;grid-template-columns:1fr 180px auto auto;gap:10px;margin:16px 0}
+.empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:34px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:var(--ink);color:#eaf3fb;padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:90;font-size:14px;max-width:92vw;text-align:center}
+[data-theme="dark"] .toast{background:#1d2c3f}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.step{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--panel);position:relative}
+.step.on{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 30%,transparent)}
+.step.done{border-color:var(--teal)}
+.step .sn{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.step h3{font-size:16px;margin:4px 0}
+.step p{font-size:13px;color:var(--muted)}
+.lab label{font-size:12.5px;color:var(--muted);display:block;margin:10px 0 4px;font-family:"IBM Plex Mono",monospace}
+.lab .out{font-family:"IBM Plex Mono",monospace;background:color-mix(in srgb,var(--lime) 18%,transparent);border:1px dashed color-mix(in srgb,var(--lime) 65%,var(--ink));border-radius:12px;padding:14px;margin-top:14px;font-size:13.5px;white-space:pre-line}
+.phone{width:300px;max-width:100%;margin:0 auto;background:var(--ink);border-radius:38px;padding:12px;box-shadow:var(--shadow)}
+.phone .scr{background:var(--paper);border-radius:28px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.phone .ph{padding:20px 18px 12px;background:linear-gradient(150deg,var(--blue),#1746b8);color:#fff}
+.phone .pb{padding:16px;flex:1}
+.phone .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--panel)}
+.phone .tabs button{background:none;border:0;padding:11px 0 13px;font-size:11.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.phone .tabs button.on{color:var(--blue);font-weight:600}
+.shop-grid{grid-template-columns:repeat(3,1fr)}
+.price-card{text-align:left}
+.price-card .amt{font-size:38px;font-weight:700}
+.letter{white-space:pre-line;font-size:14.5px;background:color-mix(in srgb,var(--panel) 60%,var(--paper));border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.dock{display:none}
+.buybar{display:none}
+.cmdk{position:fixed;inset:0;background:rgba(8,14,20,.55);z-index:100;display:none;place-items:start center;padding:12vh 16px 16px}
+.cmdk.open{display:grid}
+.cmdk .box{background:var(--panel);border-radius:18px;width:min(560px,100%);box-shadow:var(--shadow);overflow:hidden}
+.cmdk .box input{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:16px}
+.cmdk .list{max-height:46vh;overflow:auto}
+.cmdk .list button{display:flex;width:100%;gap:12px;text-align:left;background:none;border:0;padding:12px 18px;color:var(--ink);font-size:14.5px}
+.cmdk .list button:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.reveal{opacity:0;transform:translateY(16px);transition:.6s ease}
+.reveal.in{opacity:1;transform:none}
+/* FORGE SIGNATURE MASCOT — removable: hide in Settings or delete this marked block (CSS + HTML + JS) */
+#forge-signature-mascot{position:fixed;right:18px;bottom:18px;z-index:60;width:46px;height:46px;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(47,107,255,.4))}
+#forge-signature-mascot .gem{width:34px;height:34px;margin:6px auto;background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(150,200,255,.55) 45%,rgba(47,107,255,.8));clip-path:polygon(50% 0,92% 32%,72% 100%,28% 100%,8% 32%);animation:floaty 3.6s ease-in-out infinite alternate}
+/* /FORGE SIGNATURE MASCOT */
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.shop-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+.shell{grid-template-columns:1fr}.rail{display:none}main{padding:20px 16px 170px}
+.toolbar{grid-template-columns:1fr 1fr}.shop-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+.tower{width:260px}.floor{width:200px;margin-left:-100px}
+.dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);z-index:65;padding-bottom:env(safe-area-inset-bottom)}
+.dock button{background:none;border:0;padding:10px 0 12px;font-size:11px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.dock button.on{color:var(--blue);font-weight:600}
+.buybar{display:flex;position:fixed;left:12px;right:12px;bottom:66px;z-index:64;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+.buybar b{font-size:18px}.buybar small{display:block;color:#9db8d2;font-size:11px}
+#forge-signature-mascot{bottom:150px}
+table{font-size:12.5px}th,td{padding:9px 7px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-15) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/meterledger-utility-submetering-rubs-billing-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="METERLEDGER — Utility Submetering &amp; RUBS Billing OS">
+<meta property="og:description" content="METERLEDGER is a utility submetering and RUBS billing operating system UI kit for multifamily portfolios: meter reads, ratio allocation, recovery ledger, leak alerts, resident app and compliance — 24 screens, dashboard-first. Fictional demo data.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/meterledger-utility-submetering-rubs-billing-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p170.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="METERLEDGER — Utility Submetering &amp; RUBS Billing OS">
+<meta name="twitter:description" content="METERLEDGER is a utility submetering and RUBS billing operating system UI kit for multifamily portfolios: meter reads, ratio allocation, recovery ledger, leak alerts, resident app and compliance — 24 screens, dashboard-first. Fictional demo data.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p170.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "METERLEDGER — Utility Submetering & RUBS Billing OS", "description": "METERLEDGER is a utility submetering and RUBS billing operating system UI kit for multifamily portfolios: meter reads, ratio allocation, recovery ledger, leak alerts, resident app and compliance — 24 screens, dashboard-first. Fictional demo data.", "category": "Real Estate", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p170.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/meterledger-utility-submetering-rubs-billing-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/meterledger-utility-submetering-rubs-billing-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><div class="track" id="ticker-track"></div></div>
+<div class="shell">
+<aside class="rail">
+  <div class="brand"><div class="dial"><i></i></div><div><h1>METERLEDGER<small>SUBMETER · RUBS · RECOVERY</small></h1></div></div>
+  <h4>CHAPTERS</h4><nav id="nav-chapters"></nav>
+  <h4>REGISTERS</h4><nav id="nav-registers"></nav>
+  <h4>DEMO DATA</h4>
+  <p style="font-size:12px;color:#8fb0d0;padding:0 8px">Fictional portfolio, residents and readings. No real meters, bills or payments.</p>
+</aside>
+<main id="main">
+<!-- 1 OVERVIEW -->
+<section class="screen" data-screen="overview">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Utility submetering &amp; RUBS billing OS · 24 screens</p>
+      <h2>Every unit pays for <span class="hl">what it uses.</span></h2>
+      <p class="lede">METERLEDGER turns one master utility bill into fair, auditable resident bills — submetered where meters exist, ratio-allocated (RUBS) where they don't — and recovers the cost owners used to absorb.</p>
+      <div class="row" style="margin-top:20px">
+        <button class="btn" data-go="billing">Open June billing run</button>
+        <button class="btn ghost" data-go="labs">Try the allocation labs</button>
+      </div>
+      <p class="mono" style="font-size:12px;color:var(--muted);margin-top:14px">Press Ctrl+K for the 24-screen directory · fictional demo data</p>
+    </div>
+    <div class="stage"><div class="tower" id="tower">
+      <div class="big-dial"><div class="face"><div><b>90%</b><small>COST RECOVERED</small></div><div class="needle"></div></div></div>
+      <div class="floor" style="bottom:150px"><span class="dot" style="background:var(--lime)"></span><span>7B · Nadia</span><b>342 kWh</b></div>
+      <div class="floor" style="bottom:96px"><span class="dot" style="background:var(--blue)"></span><span>12A · Water</span><b>18.4 m³</b></div>
+      <div class="floor" style="bottom:42px"><span class="dot" style="background:var(--amber)"></span><span>3C · Gas</span><b>41 m³</b></div>
+      <div class="floor" style="bottom:-12px"><span class="dot" style="background:var(--teal)"></span><span>MASTER</span><b>$1.62M</b></div>
+      <div class="chip" style="left:-46px;top:118px"><b>41,310</b> submetered units</div>
+      <div class="chip" style="right:-40px;top:196px;animation-delay:.7s"><b>7,290</b> RUBS units</div>
+      <div class="chip" style="left:-30px;bottom:6px;animation-delay:1.3s"><b>98.0%</b> meters reporting</div>
+    </div></div>
+  </div>
+  <div class="grid kpis">
+    <div class="card kpi reveal"><div class="v" data-count="48600">0</div><div class="l">Units under billing</div><div class="d">Dhaka 40% · Chattogram 25%</div></div>
+    <div class="card kpi reveal"><div class="v" data-count="41310">0</div><div class="l">Submetered units (85%)</div><div class="d">RUBS covers the other 7,290</div></div>
+    <div class="card kpi reveal"><div class="v">$1.458M</div><div class="l">Recovered monthly</div><div class="d">$30.00 average per unit</div></div>
+    <div class="card kpi reveal"><div class="v">90%</div><div class="l">Recovery rate</div><div class="d">of $1.62M master utility cost</div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr" id="mix-grid">
+    <div class="card reveal"><h3 style="margin-bottom:14px">Recovered by utility — $1,458,000 / month</h3><div id="utility-mix"></div></div>
+    <div class="card reveal"><h3 style="margin-bottom:14px">Units by chapter — 48,600 total</h3><div id="city-mix"></div>
+      <p class="bn" style="margin-top:14px;color:var(--muted)">প্রতিটি ইউনিট নিজের ব্যবহারের বিলই দেবে — ন্যায্য, স্বচ্ছ, যাচাইযোগ্য।</p></div>
+  </div>
+</section>
+
+<!-- 2 BILLING RUN BOARD -->
+<section class="screen" data-screen="billing">
+  <p class="eyebrow">Chapter 02 · Billing run</p>
+  <h2>June run, <span class="hl">no bill leaves unvalidated.</span></h2>
+  <p class="lede">Run BR-2606 covers 48,600 units. Bills cannot be issued while meter reads are still unvalidated — the board refuses, exactly like a real billing desk should.</p>
+  <div class="steps" id="run-steps"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div><b class="mono" id="run-state">BR-2606 · Draft</b><p style="color:var(--muted);font-size:13.5px" id="run-note">214 reads are still unvalidated (826 silent meters, 612 already estimated).</p></div>
+      <div class="row">
+        <button class="btn ghost small" id="run-validate">Validate remaining reads</button>
+        <button class="btn small" id="run-advance">Advance run</button>
+        <button class="btn ghost small" id="run-reset">Reset demo</button>
+      </div>
+    </div>
+    <div class="bar" style="margin-top:16px"><i id="run-bar" style="width:25%"></i></div>
+    <p class="mono" style="font-size:12px;color:var(--muted);margin-top:8px" id="run-meta">Master cost $1,620,000 · recoverable $1,458,000 (90%) · common-area deduction applied per property</p>
+  </div>
+</section>
+
+<!-- 3 METER HEALTH -->
+<section class="screen" data-screen="health">
+  <p class="eyebrow">Chapter 03 · Meter health</p>
+  <h2>Silent meters <span class="hl">get found, not billed blind.</span></h2>
+  <p class="lede">Of 41,310 submeters, 40,484 reported in the last cycle (98.0%). The 826 silent meters are estimated, flagged, and queued for a site visit — never quietly billed at zero.</p>
+  <div class="grid kpis">
+    <div class="card kpi"><div class="v">40,484</div><div class="l">Reporting on time</div><div class="d">98.0% of submeters</div></div>
+    <div class="card kpi"><div class="v">826</div><div class="l">Silent this cycle</div><div class="d" style="color:var(--amber)">612 estimated · 214 pending</div></div>
+    <div class="card kpi"><div class="v">312</div><div class="l">Leak alerts this month</div><div class="d">486 L/day vs 210 baseline flagged</div></div>
+    <div class="card kpi"><div class="v">7,290</div><div class="l">RUBS units (no meter)</div><div class="d">15% of portfolio, ratio-allocated</div></div>
+  </div>
+  <div class="card"><h3 style="margin-bottom:12px">Attention queue</h3>
+    <div style="overflow-x:auto"><table><thead><tr><th>Meter</th><th>Unit</th><th>Issue</th><th>Since</th><th>Status</th><th></th></tr></thead>
+    <tbody id="health-rows"></tbody></table></div>
+  </div>
+</section>
+
+<!-- 4 RECOVERY LEDGER -->
+<section class="screen" data-screen="ledger">
+  <p class="eyebrow">Chapter 04 · Recovery ledger</p>
+  <h2>The owner stops <span class="hl">absorbing the master bill.</span></h2>
+  <p class="lede">Master cost $1,620,000 a month; $1,458,000 (90%) is recovered from residents, $162,000 stays with the owner as common-area and vacancy share. Every taka reconciles.</p>
+  <div class="card" style="overflow-x:auto"><table>
+    <thead><tr><th>Utility</th><th>Master cost</th><th>Recovered</th><th>Owner share</th><th>Rate</th></tr></thead>
+    <tbody id="ledger-rows"></tbody>
+  </table></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:16px">
+    <div class="card"><h3>Method split</h3><p style="color:var(--muted);font-size:14px;margin-top:8px">Submetered 41,310 units (85%) bill on actual reads. RUBS 7,290 units (15%) bill on a documented hybrid formula — square footage plus occupancy — with the common-area deduction taken out first.</p></div>
+    <div class="card"><h3>Why it matters</h3><p style="color:var(--muted);font-size:14px;margin-top:8px">Recovered utility cost lifts net operating income close to dollar-for-dollar. At a 5.5% cap rate, the labs show what a single property's recovery is worth in value.</p></div>
+  </div>
+</section>
+
+<!-- 5 LABS -->
+<section class="screen" data-screen="labs">
+  <p class="eyebrow">Chapter 05 · Allocation labs</p>
+  <h2>Open maths, <span class="hl">nothing hidden in a formula.</span></h2>
+  <p class="lede">Four calculators with the defaults prefilled. Invalid inputs are refused with a reason — try a negative bill or a unit bigger than the building.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:20px" id="lab-grid">
+    <div class="card lab"><h3>RUBS allocation</h3>
+      <label>Master bill ($)</label><input id="lab1-bill" type="number" value="8400">
+      <label>Common-area deduction (%)</label><input id="lab1-cad" type="number" value="15">
+      <label>Unit size (sq ft)</label><input id="lab1-unit" type="number" value="900">
+      <label>Total billable area (sq ft)</label><input id="lab1-total" type="number" value="60000">
+      <button class="btn small" id="lab1-btn" style="margin-top:14px">Calculate share</button>
+      <div class="out" id="lab1-out"></div></div>
+    <div class="card lab"><h3>Submetered bill</h3>
+      <label>Usage (kWh)</label><input id="lab2-use" type="number" value="342">
+      <label>Tariff ($ / kWh)</label><input id="lab2-rate" type="number" step="0.01" value="0.18">
+      <label>Service fee ($)</label><input id="lab2-fee" type="number" step="0.01" value="4.50">
+      <button class="btn small" id="lab2-btn" style="margin-top:14px">Calculate bill</button>
+      <div class="out" id="lab2-out"></div></div>
+    <div class="card lab"><h3>Recovery uplift &amp; value</h3>
+      <label>Monthly utility cost ($)</label><input id="lab3-cost" type="number" value="96000">
+      <label>Recovery rate (%)</label><input id="lab3-rate" type="number" value="82">
+      <label>Cap rate (%)</label><input id="lab3-cap" type="number" step="0.1" value="5.5">
+      <button class="btn small" id="lab3-btn" style="margin-top:14px">Calculate uplift</button>
+      <div class="out" id="lab3-out"></div></div>
+    <div class="card lab"><h3>Leak excess cost</h3>
+      <label>Baseline use (L/day)</label><input id="lab4-base" type="number" value="210">
+      <label>Actual use (L/day)</label><input id="lab4-actual" type="number" value="486">
+      <label>Water price ($ / m³)</label><input id="lab4-price" type="number" step="0.01" value="2.40">
+      <button class="btn small" id="lab4-btn" style="margin-top:14px">Calculate excess</button>
+      <div class="out" id="lab4-out"></div></div>
+  </div>
+</section>
+<!-- 6 RESIDENT PHONE APP -->
+<section class="screen" data-screen="phone">
+  <p class="eyebrow">Chapter 06 · Resident app</p>
+  <h2>Residents see the read, <span class="hl">not just the charge.</span></h2>
+  <p class="lede" style="margin-bottom:22px">Nadia's June electricity bill is 342 kWh at $0.18 plus the $4.50 service fee — $66.06, the same maths as the labs. Usage, tariff and formula are one tap away, which is what stops disputes.</p>
+  <div class="phone"><div class="scr">
+    <div class="ph"><p class="mono" style="font-size:11px;letter-spacing:.2em;opacity:.85">METERLEDGER RESIDENT</p>
+      <h3 style="font-size:21px;margin-top:4px">Nadia Islam</h3>
+      <p style="font-size:13px;opacity:.9">Unit 7B · Mirpur Heights, Dhaka · Meter ML-7001</p>
+      <p class="bn" style="font-size:13px;margin-top:6px">আসসালামু আলাইকুম, নাদিয়া — জুনের বিল তৈরি।</p></div>
+    <div class="pb" id="phone-body"></div>
+    <div class="tabs" id="phone-tabs">
+      <button class="on" data-tab="home">Home</button><button data-tab="bills">Bills</button><button data-tab="usage">Usage</button><button data-tab="more">More</button>
+    </div>
+  </div></div>
+</section>
+
+<!-- 7 DEMO BOOKING -->
+<section class="screen" data-screen="booking">
+  <p class="eyebrow">Chapter 07 · Book a demo</p>
+  <h2>See your portfolio's <span class="hl">recovery number.</span></h2>
+  <p class="lede">A 30-minute walkthrough with your own unit mix. Past dates, bad mobile numbers and duplicate bookings are refused.</p>
+  <div class="card" style="max-width:560px;margin-top:20px">
+    <label class="mono" style="font-size:12px;color:var(--muted)">NAME</label><input id="bk-name" placeholder="Your name" style="margin:6px 0 14px">
+    <label class="mono" style="font-size:12px;color:var(--muted)">BD MOBILE (01XXXXXXXXX)</label><input id="bk-mobile" placeholder="01XXXXXXXXX" style="margin:6px 0 14px">
+    <label class="mono" style="font-size:12px;color:var(--muted)">CHAPTER</label>
+    <select id="bk-city" style="margin:6px 0 14px"><option>Dhaka</option><option>Chattogram</option><option>Khulna</option><option>Sylhet</option><option>Remote</option></select>
+    <label class="mono" style="font-size:12px;color:var(--muted)">DATE</label><input id="bk-date" type="date" style="margin:6px 0 18px">
+    <button class="btn" id="bk-btn">Book demo</button>
+    <p id="bk-msg" style="margin-top:14px;font-size:14px"></p>
+  </div>
+</section>
+
+<!-- 8 LETTERS -->
+<section class="screen" data-screen="letters">
+  <p class="eyebrow">Chapter 08 · Resident notices</p>
+  <h2>Notices residents <span class="hl">actually understand.</span></h2>
+  <p class="lede" style="margin-bottom:20px">English and Bangla versions of the two letters every billing program needs: the RUBS methodology disclosure and the leak alert.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr" id="letter-grid">
+    <div><div class="letter" id="letter-en">Dear Resident,
+
+From July, your water charge is calculated by ratio allocation (RUBS): the building's master bill, minus a 15% common-area deduction, is shared by unit size and occupancy. Your unit's share this month is $107.10 (900 of 60,000 sq ft).
+
+The full formula is in your resident app. Questions: billing desk, Mirpur Heights office.
+
+— METERLEDGER Billing Desk (demo letter)</div>
+    <button class="btn ghost small" data-copy="letter-en" style="margin-top:12px">Copy English notice</button></div>
+    <div><div class="letter bn" id="letter-bn">প্রিয় বাসিন্দা,
+
+জুলাই থেকে আপনার পানির বিল অনুপাত-ভিত্তিক (RUBS) পদ্ধতিতে হিসাব হবে: ভবনের মূল বিল থেকে ১৫% সাধারণ এলাকার অংশ বাদ দিয়ে, ইউনিটের আকার ও বাসিন্দা সংখ্যা অনুযায়ী ভাগ করা হবে। এই মাসে আপনার অংশ $107.10 (৬০,০০০ বর্গফুটের মধ্যে ৯০০)।
+
+সম্পূর্ণ সূত্রটি আপনার রেসিডেন্ট অ্যাপে আছে। প্রশ্ন থাকলে বিলিং ডেস্কে যোগাযোগ করুন।
+
+— METERLEDGER বিলিং ডেস্ক (ডেমো চিঠি)</div>
+    <button class="btn ghost small" data-copy="letter-bn" style="margin-top:12px">বাংলা নোটিশ কপি করুন</button></div>
+  </div>
+</section>
+
+<!-- 9 MODULES SHOP -->
+<section class="screen" data-screen="shop">
+  <p class="eyebrow">Chapter 09 · Modules</p>
+  <h2>Add modules <span class="hl">as the portfolio grows.</span></h2>
+  <div class="toolbar" style="grid-template-columns:1fr 180px 180px">
+    <input id="shop-q" placeholder="Search modules…">
+    <select id="shop-cat"><option value="">All types</option><option>Billing</option><option>Meters</option><option>Resident</option><option>Compliance</option></select>
+    <select id="shop-sort"><option value="name">Sort: name</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+  </div>
+  <div class="grid shop-grid" id="shop-grid"></div>
+  <div class="empty" id="shop-empty" style="display:none">No module matches that search. <button class="btn ghost small" id="shop-clear">Clear filters</button></div>
+</section>
+
+<!-- 10 REVIEWS & FAQ -->
+<section class="screen" data-screen="reviews">
+  <p class="eyebrow">Chapter 10 · Reviews &amp; FAQ</p>
+  <h2>Demo reviews, <span class="hl">labelled as demo.</span></h2>
+  <p class="lede">These are sample entries shipped with the kit — not real customer reviews. Replace them with your own verified reviews before launch.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:20px" id="review-grid"></div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-bottom:10px">FAQ</h3>
+    <p style="font-size:14.5px"><b>RUBS or submeters?</b> Submeters bill actual use and typically recover 85–95%; RUBS needs no retrofit and recovers roughly 70–85% where the law allows it. METERLEDGER runs both side by side.</p>
+    <p style="font-size:14.5px;margin-top:10px"><b>Is RUBS legal everywhere?</b> No — rules vary by jurisdiction and some places restrict or prohibit residential RUBS. The compliance register tracks disclosure duties per property; check local law before billing.</p>
+    <p style="font-size:14.5px;margin-top:10px"><b>What format is the kit?</b> HTML dashboard kit, 24 screens. Agency licence includes full source code. Figma file in preparation.</p>
+  </div>
+</section>
+
+<!-- 12 PRICING / CHECKOUT / SETTINGS -->
+<section class="screen" data-screen="pricing">
+  <p class="eyebrow">Chapter 12 · Pricing &amp; settings</p>
+  <h2>One kit, <span class="hl">honest licence.</span></h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:20px" id="price-grid">
+    <div class="card price-card"><p class="eyebrow">METERLEDGER OS</p>
+      <div class="amt">$87 <span style="font-size:16px;color:var(--muted);text-decoration:line-through">$87</span></div>
+      <p style="color:var(--muted);font-size:14px">Launch Offer −20% applies in the shop: <b style="color:var(--ink)">$69.60</b>. Personal licence for one product; Agency/Business licence includes the full source code. Figma file in preparation.</p>
+      <label class="mono" style="font-size:12px;color:var(--muted);display:block;margin:16px 0 6px">DEMO COUPON (TRY METER10)</label>
+      <div class="row"><input id="coupon" placeholder="Coupon code" style="flex:1"><button class="btn ghost small" id="coupon-btn">Apply</button></div>
+      <p class="mono" id="checkout-out" style="margin-top:14px;font-size:14px">Total today (demo): $69.60</p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" data-pay="bKash">Pay with bKash (demo)</button>
+        <button class="btn ghost small" data-pay="Nagad">Nagad (demo)</button>
+        <button class="btn ghost small" data-pay="Card">Card (demo)</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:10px">Demo checkout — no real payment is taken in this preview.</p>
+    </div>
+    <div class="card"><h3 style="margin-bottom:14px">Settings</h3>
+      <div class="row" style="justify-content:space-between;margin-bottom:14px"><span>Theme</span><button class="btn ghost small" id="set-theme">Toggle dark / light</button></div>
+      <div class="row" style="justify-content:space-between;margin-bottom:14px"><span>Currency (demo rate 122)</span><button class="btn ghost small" id="set-cur">Show BDT ৳</button></div>
+      <div class="row" style="justify-content:space-between;margin-bottom:14px"><span>Signature mascot</span><button class="btn ghost small" id="set-mascot">Hide signature mascot</button></div>
+      <p class="mono" id="cur-out" style="font-size:13px;color:var(--muted)">June electricity bill: $66.06</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:14px">Preferences persist on this device. The mascot is a removable UI/UX FORGE signature — hide it here or delete one marked code block.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 RETROFIT PLANNER -->
+<section class="screen" data-screen="retrofit">
+  <p class="eyebrow">Chapter 11 · Retrofit planner</p>
+  <h2>When RUBS should <span class="hl">become real meters.</span></h2>
+  <p class="lede">Submetering typically recovers 85–95% against RUBS at 70–85%. This planner prices the retrofit for a 540-unit RUBS building and shows the payback before anyone signs.</p>
+  <div class="card lab" style="max-width:560px;margin-top:20px">
+    <label>Units to retrofit</label><input id="rt-units" type="number" value="540">
+    <label>Installed cost per unit ($)</label><input id="rt-cost" type="number" value="420">
+    <label>Monthly master utility bill ($)</label><input id="rt-bill" type="number" value="21600">
+    <label>Expected recovery after retrofit (%)</label><input id="rt-rate" type="number" value="88">
+    <button class="btn small" id="rt-btn" style="margin-top:14px">Calculate payback</button>
+    <div class="out" id="rt-out"></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:12px">Demo figures. Check local submetering and RUBS law before billing residents — rules vary by jurisdiction.</p>
+  </div>
+</section>
+
+<!-- REGISTER TEMPLATE -->
+<section class="screen" data-screen="register">
+  <p class="eyebrow" id="reg-eyebrow">Register</p>
+  <h2 id="reg-title">Register</h2>
+  <p class="lede" id="reg-lede"></p>
+  <div class="toolbar">
+    <input id="reg-q" placeholder="Search this register…">
+    <select id="reg-filter"></select>
+    <button class="btn ghost small" id="reg-add">Add row</button>
+    <button class="btn ghost small" id="reg-csv">Export CSV</button>
+  </div>
+  <div class="card" style="overflow-x:auto;padding:6px 12px"><table>
+    <thead id="reg-head"></thead><tbody id="reg-body"></tbody>
+  </table></div>
+  <div class="empty" id="reg-empty" style="display:none;margin-top:16px">Nothing matches. This register is honestly empty for that search — clear it to see every row.</div>
+</section>
+</main>
+</div>
+
+<nav class="dock" id="dock">
+  <button data-go="overview" class="on">Home</button><button data-go="billing">Run</button><button data-go="labs">Labs</button><button data-go="phone">App</button><button data-go="pricing">Buy</button>
+</nav>
+<div class="buybar"><div><b>$69.60</b><small>$87 · Launch Offer −20%</small></div><button class="btn lime small" data-go="pricing">Get the kit</button></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="cmdk" id="cmdk"><div class="box">
+  <input id="cmdk-q" placeholder="Jump to any of the 24 screens…">
+  <div class="list" id="cmdk-list"></div>
+</div></div>
+<!-- FORGE SIGNATURE MASCOT — removable: hide in Settings or delete this marked block -->
+<div id="forge-signature-mascot" aria-hidden="true"><div class="gem"></div></div>
+<!-- /FORGE SIGNATURE MASCOT -->
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=n=>n.toLocaleString("en-US");
+let toastTimer;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3400);}
+
+/* ---------- screens ---------- */
+const CHAPTERS=[
+ ["overview","Overview"],["billing","Billing Run"],["health","Meter Health"],["ledger","Recovery Ledger"],
+ ["labs","Allocation Labs"],["phone","Resident App"],["booking","Book a Demo"],["letters","Resident Notices"],
+ ["shop","Modules"],["reviews","Reviews & FAQ"],["retrofit","Retrofit Planner"],["pricing","Pricing & Settings"]];
+const REGISTERS={
+ properties:{t:"Properties",lede:"Every building under billing, its method and chapter.",cols:["ID","Property","Chapter","Units","Method","Status"],filter:5,
+  rows:[["PR-101","Mirpur Heights","Dhaka","1,240","Submetered","Active"],["PR-102","Bayview Residences","Chattogram","860","Hybrid","Active"],["PR-103","Khulna River Court","Khulna","540","RUBS","Active"],["PR-104","Sylhet Tea Garden Homes","Sylhet","420","Submetered","Onboarding"]],
+  stages:["Onboarding","Active","Paused"]},
+ meters:{t:"Meters",lede:"Submeter fleet with last read and reporting state.",cols:["ID","Unit","Chapter","Utility","Last read","Status"],filter:5,
+  rows:[["ML-7001","Unit 7B · Mirpur Heights","Dhaka","Electricity","342 kWh","Online"],["ML-7002","Unit 12A · Bayview","Chattogram","Water","18.4 m³","Online"],["ML-7003","Unit 3C · River Court","Khulna","Gas","41 m³","Offline"],["ML-7004","Unit 9D · Tea Garden Homes","Sylhet","Electricity","287 kWh","Online"]],
+  stages:["Offline","Estimated","Online"]},
+ reads:{t:"Meter Reads",lede:"Cycle reads awaiting validation before bills issue.",cols:["ID","Meter","Cycle","Read","Source","Status"],filter:5,
+  rows:[["RD-9001","ML-7001","2026-06","342 kWh","AMI","Validated"],["RD-9002","ML-7002","2026-06","18.4 m³","AMI","Validated"],["RD-9003","ML-7003","2026-06","41 m³","Manual","Pending"],["RD-9004","ML-7004","2026-06","287 kWh","AMI","Validated"]],
+  stages:["Pending","Validated","Locked"]},
+ bills:{t:"Utility Bills",lede:"Resident bills issued from the June run.",cols:["ID","Resident","Utility","Amount","Due","Status"],filter:5,
+  rows:[["BL-5001","Nadia Islam · 7B","Electricity","$66.06","2026-07-10","Issued"],["BL-5002","Arif Chowdhury · 12A","Water","$42.18","2026-07-10","Paid"],["BL-5003","Sharmin Akter · 3C","Gas","$38.90","2026-07-10","Issued"],["BL-5004","Rifat Hasan · 9D","Electricity","$56.16","2026-07-10","Overdue"]],
+  stages:["Draft","Issued","Paid"]},
+ formulas:{t:"RUBS Formulas",lede:"Documented allocation formulas per property — the legal backbone of RUBS.",cols:["ID","Property","Basis","CAD","Disclosed","Status"],filter:5,
+  rows:[["FM-201","Khulna River Court","Sq ft + occupancy","15%","Lease addendum","Active"],["FM-202","Bayview Residences","Sq ft","12%","Lease addendum","Active"],["FM-203","Mirpur Heights","Submetered","10%","Resident app","Active"],["FM-204","Tea Garden Homes","Occupancy","15%","Pending signature","Review"]],
+  stages:["Review","Active","Retired"]},
+ residents:{t:"Residents",lede:"Billed households and their method.",cols:["ID","Resident","Unit","Chapter","Method","Status"],filter:5,
+  rows:[["RS-301","Nadia Islam","7B · Mirpur Heights","Dhaka","Submetered","Active"],["RS-302","Arif Chowdhury","12A · Bayview","Chattogram","Submetered","Active"],["RS-303","Sharmin Akter","3C · River Court","Khulna","RUBS","Active"],["RS-304","Rifat Hasan","9D · Tea Garden Homes","Sylhet","Submetered","Moved out"]],
+  stages:["Active","Notice given","Moved out"]},
+ payments:{t:"Payments",lede:"Collections against issued bills (demo rails).",cols:["ID","Bill","Rail","Amount","Date","Status"],filter:5,
+  rows:[["PY-801","BL-5002","bKash","$42.18","2026-06-28","Settled"],["PY-802","BL-5001","Nagad","$66.06","2026-06-29","Pending"],["PY-803","BL-5003","Card","$38.90","2026-06-29","Pending"],["PY-804","BL-5004","bKash","$56.16","2026-06-20","Failed"]],
+  stages:["Pending","Settled","Refunded"]},
+ leaks:{t:"Leak Alerts",lede:"Continuous-flow alerts from water submeters.",cols:["ID","Unit","Baseline","Actual","Excess cost","Status"],filter:5,
+  rows:[["LK-401","Unit 12A · Bayview","210 L/day","486 L/day","$19.87/mo","Open"],["LK-402","Unit 7B · Mirpur Heights","180 L/day","205 L/day","$1.80/mo","Watching"],["LK-403","Unit 3C · River Court","240 L/day","612 L/day","$26.78/mo","Open"],["LK-404","Unit 9D · Tea Garden Homes","195 L/day","198 L/day","$0.22/mo","Resolved"]],
+  stages:["Open","Watching","Resolved"]},
+ disputes:{t:"Disputes",lede:"Resident billing questions with the read attached.",cols:["ID","Resident","Topic","Bill","Opened","Status"],filter:5,
+  rows:[["DP-601","Rifat Hasan","High June read","BL-5004","2026-06-24","Open"],["DP-602","Sharmin Akter","RUBS formula","BL-5003","2026-06-25","Answered"],["DP-603","Nadia Islam","Service fee","BL-5001","2026-06-26","Answered"],["DP-604","Arif Chowdhury","Leak adjustment","BL-5002","2026-06-27","Open"]],
+  stages:["Open","Answered","Closed"]},
+ compliance:{t:"Compliance Filings",lede:"Disclosure and methodology duties per jurisdiction — RUBS rules vary, track them here.",cols:["ID","Property","Duty","Authority","Due","Status"],filter:5,
+  rows:[["CF-701","Khulna River Court","RUBS disclosure","City housing office","2026-07-01","Filed"],["CF-702","Bayview Residences","Formula audit","Utility regulator","2026-07-15","Due"],["CF-703","Mirpur Heights","Meter accuracy sample","Standards bureau","2026-08-01","Due"],["CF-704","Tea Garden Homes","Lease addendum","Internal legal","2026-07-05","Filed"]],
+  stages:["Due","Filed","Accepted"]},
+ visits:{t:"Site Visits",lede:"Technician queue for silent meters and retrofits.",cols:["ID","Property","Reason","Window","Crew","Status"],filter:5,
+  rows:[["SV-111","River Court","826 silent meters (batch)","Sat 09:00","Crew A","Scheduled"],["SV-112","Bayview","Leak LK-401 check","Sat 11:00","Crew B","Scheduled"],["SV-113","Mirpur Heights","New meter installs","Sun 10:00","Crew A","Done"],["SV-114","Tea Garden Homes","Retrofit survey","Mon 09:30","Crew C","Scheduled"]],
+  stages:["Scheduled","On site","Done"]},
+ audit:{t:"Audit Events",lede:"Who changed what in the billing run.",cols:["ID","Actor","Event","Scope","When","Status"],filter:5,
+  rows:[["AU-001","Billing desk","Run BR-2606 created","48,600 units","2026-06-25 09:12","Logged"],["AU-002","System","214 reads flagged unvalidated","826 silent meters","2026-06-25 09:14","Logged"],["AU-003","Manager","CAD set to 15%","River Court","2026-06-26 11:02","Logged"],["AU-004","System","Leak LK-401 raised","Unit 12A","2026-06-27 03:40","Logged"]],
+  stages:["Logged","Reviewed","Archived"]}
+};
+const REG_KEYS=Object.keys(REGISTERS);
+let current="overview", currentReg=null;
+
+function buildNav(){
+ $("#nav-chapters").innerHTML=CHAPTERS.map((c,i)=>`<button data-go="${c[0]}"><span class="n">${String(i+1).padStart(2,"0")}</span>${c[1]}</button>`).join("");
+ $("#nav-registers").innerHTML=REG_KEYS.map((k,i)=>`<button data-reg="${k}"><span class="n">${String(i+13).padStart(2,"0")}</span>${REGISTERS[k].t}</button>`).join("");
+}
+function go(id){
+ current=id; currentReg=null;
+ $$(".screen").forEach(s=>s.classList.toggle("on",s.dataset.screen===id));
+ $$("#nav-chapters button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+ $$("#nav-registers button").forEach(b=>b.classList.remove("on"));
+ $$("#dock button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+ window.scrollTo({top:0,behavior:"smooth"}); observeReveals();
+}
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]"); if(g){go(g.dataset.go);return;}
+ const r=e.target.closest("[data-reg]"); if(r){openRegister(r.dataset.reg);return;}
+});
+
+/* ---------- ticker / counters / mixes ---------- */
+(function(){
+ const items=[["ML-7001","342 kWh"],["ML-7002","18.4 m³"],["RECOVERY","90%"],["UNITS","48,600"],["SUBMETERED","41,310"],["RUBS","7,290"],["REPORTING","98.0%"],["RECOVERED","$1.458M/mo"],["LEAK ALERTS","312"],["MASTER","$1.62M"]];
+ const html=items.map(i=>`<span>${i[0]} <b>${i[1]}</b></span>`).join("");
+ $("#ticker-track").innerHTML=html+html;
+})();
+function counters(){
+ $$("[data-count]").forEach(el=>{
+  const target=+el.dataset.count; let v=0; const step=Math.max(1,Math.round(target/48));
+  const iv=setInterval(()=>{v+=step; if(v>=target){v=target;clearInterval(iv);} el.textContent=num(v);},24);
+ });
+}
+function mix(el,rows){
+ el.innerHTML=rows.map(r=>`<div style="margin-bottom:14px"><div class="row" style="justify-content:space-between;font-size:13.5px"><span>${r[0]}</span><b class="mono">${r[1]}</b></div><div class="bar" style="margin-top:6px"><i style="width:${r[2]}%"></i></div></div>`).join("");
+}
+mix($("#utility-mix"),[["Water & sewer","$583,200 · 40%",40],["Electricity","$510,300 · 35%",35],["Gas & heating","$218,700 · 15%",15],["Trash","$145,800 · 10%",10]]);
+mix($("#city-mix"),[["Dhaka","19,440 · 40%",40],["Chattogram","12,150 · 25%",25],["Khulna","9,720 · 20%",20],["Sylhet","7,290 · 15%",15]]);
+function observeReveals(){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
+ $$(".reveal:not(.in)").forEach(el=>io.observe(el));
+}
+/* 3D tower tilt */
+(function(){
+ const tower=$("#tower"); if(!tower) return;
+ const stage=tower.parentElement;
+ stage.addEventListener("pointermove",e=>{
+  const r=stage.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  tower.style.transform=`rotateY(${x*16}deg) rotateX(${-y*10}deg)`;
+ });
+ stage.addEventListener("pointerleave",()=>tower.style.transform="");
+})();
+
+/* ---------- billing run board ---------- */
+const RUN_STAGES=[["Draft","Reads imported for 48,600 units."],["Validated","Every read checked or estimated."],["Issued","Bills sent to residents."],["Collected","Payments reconciled to the ledger."]];
+let runStage=0, readsValidated=false;
+function renderRun(){
+ $("#run-steps").innerHTML=RUN_STAGES.map((s,i)=>`<div class="step ${i===runStage?"on":i<runStage?"done":""}"><div class="sn">STEP ${i+1}${i<runStage?" · DONE":""}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+ $("#run-state").textContent="BR-2606 · "+RUN_STAGES[runStage][0];
+ $("#run-bar").style.width=((runStage+1)*25)+"%";
+ $("#run-note").textContent=readsValidated?"All 48,600 reads validated (612 estimated, flagged). The run may issue.":"214 reads are still unvalidated (826 silent meters, 612 already estimated).";
+ $("#run-validate").disabled=readsValidated;
+ $("#run-advance").textContent=runStage>=3?"Run complete":"Advance to "+RUN_STAGES[runStage+1][0];
+ $("#run-advance").disabled=runStage>=3;
+}
+$("#run-validate").addEventListener("click",()=>{readsValidated=true;renderRun();toast("214 reads validated against estimates — run is clear to issue.");});
+$("#run-advance").addEventListener("click",()=>{
+ if(runStage===0&&!readsValidated){toast("Refused: 214 reads are unvalidated. Validate them before issuing bills.");return;}
+ if(runStage<3){runStage++;renderRun();toast("BR-2606 moved to "+RUN_STAGES[runStage][0]+".");}
+});
+$("#run-reset").addEventListener("click",()=>{runStage=0;readsValidated=false;renderRun();toast("Demo run reset to Draft.");});
+renderRun();
+
+/* ---------- meter health + ledger ---------- */
+const HEALTH=[["ML-7003","Unit 3C · River Court","Silent 6 days","2026-06-24","Offline"],["ML-7019","Unit 5A · Bayview","Leak flow 486 L/day","2026-06-27","Open"],["ML-7042","Unit 2D · Mirpur Heights","Battery low","2026-06-26","Watching"],["ML-7057","Unit 9D · Tea Garden Homes","Read drift +8%","2026-06-25","Watching"]];
+function pillClass(s){return /offline|open|overdue|failed/i.test(s)?"bad":/watch|pending|due|review|estimated|scheduled/i.test(s)?"warn":/info|issued/i.test(s)?"info":"";}
+function renderHealth(){
+ $("#health-rows").innerHTML=HEALTH.map((r,i)=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="mono">${r[3]}</td><td><span class="pill ${pillClass(r[4])}">${r[4]}</span></td><td><button class="btn ghost small" data-health="${i}">Queue visit</button></td></tr>`).join("");
+}
+$("#health-rows").addEventListener("click",e=>{
+ const b=e.target.closest("[data-health]"); if(!b)return;
+ const r=HEALTH[+b.dataset.health]; r[4]="Scheduled"; renderHealth();
+ toast("Site visit queued for "+r[0]+" ("+r[1]+").");
+});
+renderHealth();
+(function(){
+ const rows=[["Water & sewer",648000,583200],["Electricity",567000,510300],["Gas & heating",243000,218700],["Trash",162000,145800]];
+ $("#ledger-rows").innerHTML=rows.map(r=>`<tr><td><b>${r[0]}</b></td><td class="mono">${money(r[1])}</td><td class="mono">${money(r[2])}</td><td class="mono">${money(r[1]-r[2])}</td><td><span class="pill">90%</span></td></tr>`).join("")
+  +`<tr><td><b>Total</b></td><td class="mono"><b>${money(1620000)}</b></td><td class="mono"><b>${money(1458000)}</b></td><td class="mono"><b>${money(162000)}</b></td><td><span class="pill">90%</span></td></tr>`;
+})();
+
+/* ---------- labs ---------- */
+function labOut(id,txt){$("#"+id).textContent=txt;}
+function runLab1(){
+ const bill=+$("#lab1-bill").value,cad=+$("#lab1-cad").value,unit=+$("#lab1-unit").value,total=+$("#lab1-total").value;
+ if(!(bill>0)||cad<0||cad>=100||!(unit>0)||!(total>0))return labOut("lab1-out","Refused: bill and areas must be positive, CAD between 0–99%.");
+ if(unit>total)return labOut("lab1-out","Refused: the unit ("+num(unit)+" sq ft) is bigger than the whole building ("+num(total)+" sq ft).");
+ const rec=bill*(1-cad/100),share=unit/total*100;
+ labOut("lab1-out",`Master bill ${money(bill)} − ${cad}% common area = recoverable ${money(rec)}\nUnit share ${num(unit)} ÷ ${num(total)} sq ft = ${share.toFixed(2)}%\nThis unit pays ${money(rec*unit/total)}`);
+}
+function runLab2(){
+ const use=+$("#lab2-use").value,rate=+$("#lab2-rate").value,fee=+$("#lab2-fee").value;
+ if(!(use>=0)||!(rate>0)||!(fee>=0))return labOut("lab2-out","Refused: usage and fee cannot be negative; tariff must be positive.");
+ labOut("lab2-out",`${num(use)} kWh × ${money(rate)} = ${money(use*rate)}\n+ service fee ${money(fee)}\nBill total ${money(use*rate+fee)}`);
+}
+function runLab3(){
+ const cost=+$("#lab3-cost").value,rate=+$("#lab3-rate").value,cap=+$("#lab3-cap").value;
+ if(!(cost>0)||rate<=0||rate>100||!(cap>0))return labOut("lab3-out","Refused: cost and cap rate must be positive; recovery between 1–100%.");
+ const mo=cost*rate/100,yr=mo*12;
+ labOut("lab3-out",`Recovered ${money(mo)}/month = ${money(yr)}/year of NOI\nCapitalised at ${cap}% cap rate ≈ ${money(yr/(cap/100))} of value`);
+}
+function runLab4(){
+ const base=+$("#lab4-base").value,act=+$("#lab4-actual").value,price=+$("#lab4-price").value;
+ if(!(base>=0)||!(act>=0)||!(price>0))return labOut("lab4-out","Refused: flows cannot be negative; price must be positive.");
+ const excess=Math.max(0,act-base),litres=excess*30;
+ labOut("lab4-out",`Excess ${num(excess)} L/day × 30 days = ${num(litres)} L (${(litres/1000).toFixed(2)} m³)\nWasted cost ${money(litres/1000*price)}/month until fixed`);
+}
+[["lab1-btn",runLab1],["lab2-btn",runLab2],["lab3-btn",runLab3],["lab4-btn",runLab4]].forEach(([id,fn])=>$("#"+id).addEventListener("click",fn));
+runLab1();runLab2();runLab3();runLab4();
+
+/* ---------- resident phone app ---------- */
+const PHONE={
+ home:`<div class="card" style="margin-bottom:12px"><p class="mono" style="font-size:11px;color:var(--muted)">JUNE ELECTRICITY · ML-7001</p><div style="font-size:34px;font-weight:700">$66.06</div><p style="font-size:13px;color:var(--muted)">342 kWh × $0.18 + $4.50 service fee · due 10 July</p><button class="btn small" style="margin-top:12px" data-phone-pay>Pay now (demo)</button></div>
+ <div class="card" style="margin-bottom:12px"><b>Water</b><p style="font-size:13px;color:var(--muted)">18.4 m³ this cycle · $42.18 · no leak flow detected</p></div>
+ <div class="card"><b>Your building</b><p style="font-size:13px;color:var(--muted)">Mirpur Heights recovered 90% of June utility cost. Common areas are paid by the owner, not you.</p></div>`,
+ bills:`<div class="card" style="margin-bottom:12px"><b>BL-5001 · Electricity</b><p class="mono" style="font-size:13px">$66.06 · Issued · due 2026-07-10</p></div>
+ <div class="card" style="margin-bottom:12px"><b>Water · June</b><p class="mono" style="font-size:13px">$42.18 · Issued · due 2026-07-10</p></div>
+ <div class="card"><b>May electricity</b><p class="mono" style="font-size:13px">$58.74 · Paid 2026-06-08</p></div>`,
+ usage:`<div class="card" style="margin-bottom:12px"><b>Electricity — last 4 cycles</b><div id="usage-bars" style="margin-top:12px"></div></div>
+ <div class="card"><b>How your bill is built</b><p style="font-size:13px;color:var(--muted)">Actual meter read × published tariff + service fee. No ratio, no estimate this cycle — your meter reported on time.</p></div>`,
+ more:`<div class="card" style="margin-bottom:12px"><b>Meter ML-7001</b><p style="font-size:13px;color:var(--muted)">Online · last read 342 kWh · battery 87%</p></div>
+ <div class="card" style="margin-bottom:12px"><b>Formula &amp; disclosure</b><p style="font-size:13px;color:var(--muted)">Submetered property. Common-area deduction 10%, paid by owner.</p></div>
+ <div class="card"><b class="bn">সাহায্য</b><p class="bn" style="font-size:13px;color:var(--muted)">বিল নিয়ে প্রশ্ন থাকলে বিলিং ডেস্কে মেসেজ করুন — রিডসহ উত্তর পাবেন।</p></div>`};
+function renderPhone(tab){
+ $("#phone-body").innerHTML=PHONE[tab];
+ $$("#phone-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+ if(tab==="usage")mix($("#usage-bars"),[["March","268 kWh",62],["April","291 kWh",68],["May","315 kWh",78],["June","342 kWh",100]]);
+}
+$("#phone-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)renderPhone(b.dataset.tab);});
+$("#phone-body").addEventListener("click",e=>{if(e.target.closest("[data-phone-pay]"))toast("Demo payment — no real charge. Bill BL-5001 would settle via bKash/Nagad.");});
+renderPhone("home");
+
+/* ---------- booking ---------- */
+const bookings=new Set();
+$("#bk-btn").addEventListener("click",()=>{
+ const name=$("#bk-name").value.trim(),mob=$("#bk-mobile").value.trim(),city=$("#bk-city").value,date=$("#bk-date").value;
+ const msg=$("#bk-msg");
+ const fail=t=>{msg.textContent=t;msg.style.color="var(--red)";};
+ if(name.length<2)return fail("Please enter your name.");
+ if(!/^01[3-9]\d{8}$/.test(mob))return fail("Enter a valid BD mobile number (01XXXXXXXXX).");
+ if(!date)return fail("Pick a date for the demo.");
+ const today=new Date();today.setHours(0,0,0,0);
+ if(new Date(date+"T00:00:00")<today)return fail("That date is in the past — pick a future date.");
+ const key=mob+"|"+date;
+ if(bookings.has(key))return fail("That mobile already has a demo booked on "+date+".");
+ bookings.add(key);
+ msg.style.color="var(--teal)";
+ msg.textContent=`Booked: ${name}, ${city} chapter demo on ${date}. We will confirm on ${mob}. (Demo — nothing was sent.)`;
+ toast("Demo booked for "+date+" ("+city+").");
+});
+
+/* ---------- letters copy ---------- */
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-copy]");if(!b)return;
+ const text=document.getElementById(b.dataset.copy).innerText;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast("Notice copied — paste it into your resident channel."),()=>toast("Copy blocked by the browser; select the text manually."));}
+ else toast("Clipboard unavailable here; select the text manually.");
+});
+
+/* ---------- modules shop ---------- */
+const MODULES=[
+ ["AMI Meter Ingestion","Meters",149,"Hourly reads from 41,310 submeters with silent-meter detection."],
+ ["RUBS Formula Engine","Billing",129,"Hybrid sq-ft + occupancy allocation with CAD and audit trail."],
+ ["Leak Flow Alerts","Meters",89,"Continuous-flow detection before the master bill lands."],
+ ["Resident App & Notices","Resident",119,"EN/Bangla bills, usage history and dispute threads."],
+ ["Recovery Ledger","Billing",99,"Master cost vs recovered vs owner share, reconciled monthly."],
+ ["Compliance Tracker","Compliance",79,"Jurisdiction disclosure duties and filing deadlines per property."]];
+const wishlist=new Set();
+function renderShop(){
+ const q=$("#shop-q").value.trim().toLowerCase(),cat=$("#shop-cat").value,sort=$("#shop-sort").value;
+ let rows=MODULES.filter(m=>(!cat||m[1]===cat)&&(!q||(m[0]+" "+m[3]).toLowerCase().includes(q)));
+ if(sort==="low")rows=[...rows].sort((a,b)=>a[2]-b[2]);
+ if(sort==="high")rows=[...rows].sort((a,b)=>b[2]-a[2]);
+ if(sort==="name")rows=[...rows].sort((a,b)=>a[0].localeCompare(b[0]));
+ $("#shop-grid").innerHTML=rows.map(m=>`<div class="card"><p class="eyebrow">${m[1]}</p><h3 style="margin:6px 0">${m[0]}</h3><p style="color:var(--muted);font-size:13.5px">${m[3]}</p><div class="row" style="justify-content:space-between;margin-top:14px"><b class="mono">$${m[2]}</b><button class="btn ghost small" data-wish="${m[0]}">${wishlist.has(m[0])?"Wishlisted ✓":"Add to wishlist"}</button></div></div>`).join("");
+ $("#shop-empty").style.display=rows.length?"none":"block";
+}
+["shop-q","shop-cat","shop-sort"].forEach(id=>$("#"+id).addEventListener("input",renderShop));
+$("#shop-clear").addEventListener("click",()=>{$("#shop-q").value="";$("#shop-cat").value="";renderShop();});
+$("#shop-grid").addEventListener("click",e=>{
+ const b=e.target.closest("[data-wish]");if(!b)return;
+ const name=b.dataset.wish;
+ wishlist.has(name)?wishlist.delete(name):wishlist.add(name);
+ renderShop();toast(wishlist.has(name)?name+" added to wishlist.":name+" removed from wishlist.");
+});
+renderShop();
+
+/* ---------- reviews (demo, labelled) ---------- */
+(function(){
+ const rows=[["Sample review — property manager, Dhaka","“The unvalidated-read refusal alone saved our June run. Bills only issue when every read is checked.”"],
+ ["Sample review — asset manager","“Recovery went from absorbing the master bill to 90% with the formula disclosed in every lease.”"],
+ ["Sample review — resident (demo)","“I can see 342 kWh, the tariff and the fee. No mystery charge, no dispute.”"],
+ ["Sample review — billing vendor","“RUBS and submetered buildings in one ledger is exactly the mixed portfolio we run.”"]];
+ $("#review-grid").innerHTML=rows.map(r=>`<div class="card"><p style="font-size:15px">${r[1]}</p><p class="mono" style="font-size:11.5px;color:var(--muted);margin-top:10px">${r[0].toUpperCase()} · NOT A REAL REVIEW</p></div>`).join("");
+})();
+
+/* ---------- retrofit planner ---------- */
+function runRetrofit(){
+ const units=+$("#rt-units").value,cost=+$("#rt-cost").value,bill=+$("#rt-bill").value,rate=+$("#rt-rate").value;
+ const out=$("#rt-out");
+ if(!(units>0)||!(cost>=0)||!(bill>0)||rate<=0||rate>100){out.textContent="Refused: units and bill must be positive; recovery between 1–100%.";return;}
+ const capex=units*cost,monthly=bill*rate/100,payback=monthly>0?capex/monthly:0;
+ out.textContent=`Retrofit capex ${num(units)} units × ${money(cost)} = ${money(capex)}\nRecovered ${money(monthly)}/month at ${rate}%\nSimple payback ${payback.toFixed(1)} months (${(payback/12).toFixed(1)} years)`;
+}
+const rtBtn=$("#rt-btn"); if(rtBtn){rtBtn.addEventListener("click",runRetrofit);runRetrofit();}
+
+/* ---------- pricing / checkout / settings ---------- */
+let couponApplied=false;
+function renderCheckout(){
+ const base=87,launch=base*0.8,total=couponApplied?launch*0.9:launch;
+ $("#checkout-out").textContent=couponApplied
+  ?`$87.00 → Launch Offer −20% = ${money(launch)} → METER10 −10% = ${money(total)} (demo)`
+  :`Total today (demo): ${money(total)} — $87 with Launch Offer −20%`;
+}
+$("#coupon-btn").addEventListener("click",()=>{
+ const code=$("#coupon").value.trim().toUpperCase();
+ if(code==="METER10"){couponApplied=true;renderCheckout();toast("METER10 applied — extra 10% off the Launch Offer price.");}
+ else toast("That coupon is not valid in this demo. Try METER10.");
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-pay]");if(!b)return;
+ toast("Demo checkout via "+b.dataset.pay+" — no real payment is taken in this preview.");
+});
+renderCheckout();
+function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("meterledger-theme",t);}catch(e){}}
+try{const t=localStorage.getItem("meterledger-theme");if(t)applyTheme(t);}catch(e){}
+$("#set-theme").addEventListener("click",()=>{
+ const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+ applyTheme(next);toast(next==="dark"?"Dark theme on.":"Light theme on.");
+});
+let showBDT=false;
+try{showBDT=localStorage.getItem("meterledger-cur")==="bdt";}catch(e){}
+function renderCur(){
+ $("#cur-out").textContent=showBDT?"June electricity bill: ৳"+num(Math.round(66.06*122))+" (demo rate 122)":"June electricity bill: $66.06";
+ $("#set-cur").textContent=showBDT?"Show USD $":"Show BDT ৳";
+}
+$("#set-cur").addEventListener("click",()=>{
+ showBDT=!showBDT;try{localStorage.setItem("meterledger-cur",showBDT?"bdt":"usd");}catch(e){}
+ renderCur();toast(showBDT?"Showing BDT at the demo rate of 122.":"Showing USD.");
+});
+renderCur();
+function applyMascot(){
+ let off=false;try{off=localStorage.getItem("forge-signature-mascot")==="off";}catch(e){}
+ const m=$("#forge-signature-mascot");if(m)m.style.display=off?"none":"";
+ $("#set-mascot").textContent=off?"Show signature mascot":"Hide signature mascot";
+}
+$("#set-mascot").addEventListener("click",()=>{
+ let off=false;try{off=localStorage.getItem("forge-signature-mascot")==="off";localStorage.setItem("forge-signature-mascot",off?"on":"off");}catch(e){}
+ applyMascot();toast(off?"Signature mascot shown.":"Signature mascot hidden — re-enable here any time.");
+});
+applyMascot();
+
+/* ---------- register engine ---------- */
+function openRegister(key){
+ currentReg=key;current="register";
+ const reg=REGISTERS[key];
+ $$(".screen").forEach(s=>s.classList.toggle("on",s.dataset.screen==="register"));
+ $$("#nav-registers button").forEach(b=>b.classList.toggle("on",b.dataset.reg===key));
+ $$("#nav-chapters button,#dock button").forEach(b=>b.classList.remove("on"));
+ $("#reg-eyebrow").textContent="Register "+(REG_KEYS.indexOf(key)+13)+" of 24 screens";
+ $("#reg-title").textContent=reg.t;
+ $("#reg-lede").textContent=reg.lede+" Search, filter, add (duplicates refused), advance status, or export CSV.";
+ const statuses=[...new Set(reg.rows.map(r=>r[reg.filter]))];
+ $("#reg-filter").innerHTML=`<option value="">All statuses</option>`+statuses.map(s=>`<option>${s}</option>`).join("");
+ $("#reg-q").value="";
+ renderRegister();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function regFiltered(){
+ const reg=REGISTERS[currentReg],q=$("#reg-q").value.trim().toLowerCase(),f=$("#reg-filter").value;
+ return reg.rows.filter(r=>(!f||r[reg.filter]===f)&&(!q||r.join(" ").toLowerCase().includes(q)));
+}
+function renderRegister(){
+ const reg=REGISTERS[currentReg],rows=regFiltered();
+ $("#reg-head").innerHTML="<tr>"+reg.cols.map(c=>`<th>${c}</th>`).join("")+"<th></th></tr>";
+ $("#reg-body").innerHTML=rows.map(r=>{
+  const idx=reg.rows.indexOf(r);
+  return "<tr>"+r.map((c,i)=>i===reg.filter?`<td><span class="pill ${pillClass(c)}">${c}</span></td>`:i===0?`<td class="mono">${c}</td>`:`<td>${c}</td>`).join("")
+   +`<td><button class="btn ghost small" data-advance="${idx}">Advance</button></td></tr>`;
+ }).join("");
+ $("#reg-empty").style.display=rows.length?"none":"block";
+}
+$("#reg-q").addEventListener("input",renderRegister);
+$("#reg-filter").addEventListener("input",renderRegister);
+$("#reg-body").addEventListener("click",e=>{
+ const b=e.target.closest("[data-advance]");if(!b||!currentReg)return;
+ const reg=REGISTERS[currentReg],row=reg.rows[+b.dataset.advance];
+ const i=reg.stages.indexOf(row[reg.filter]);
+ if(i===-1||i>=reg.stages.length-1){toast(row[0]+" is already at its final stage ("+row[reg.filter]+").");return;}
+ row[reg.filter]=reg.stages[i+1];renderRegister();
+ toast(row[0]+" advanced to "+row[reg.filter]+".");
+});
+$("#reg-add").addEventListener("click",()=>{
+ if(!currentReg)return;
+ const reg=REGISTERS[currentReg];
+ const first=reg.rows.find(r=>!r[0].endsWith("-COPY"))||reg.rows[0];
+ if(reg.rows.some(r=>r[0]===first[0]+"-COPY")){toast("Refused: a copy of "+first[0]+" already exists in "+reg.t+".");return;}
+ const copy=[...first];copy[0]=first[0]+"-COPY";copy[reg.filter]=reg.stages[0];
+ reg.rows.unshift(copy);openRegister(currentReg);
+ toast("Added "+copy[0]+" to "+reg.t+" (demo row).");
+});
+$("#reg-csv").addEventListener("click",()=>{
+ if(!currentReg)return;
+ const reg=REGISTERS[currentReg],rows=regFiltered();
+ const csv=[reg.cols.join(",")].concat(rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(","))).join("\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="meterledger-"+currentReg+".csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ toast("Exported "+rows.length+" rows from "+reg.t+" as CSV.");
+});
+
+/* ---------- command palette ---------- */
+const ALL_SCREENS=CHAPTERS.map(c=>({id:c[0],label:c[1],reg:false})).concat(REG_KEYS.map(k=>({id:k,label:REGISTERS[k].t+" (register)",reg:true})));
+function renderCmdk(){
+ const q=$("#cmdk-q").value.trim().toLowerCase();
+ const rows=ALL_SCREENS.filter(s=>!q||s.label.toLowerCase().includes(q));
+ $("#cmdk-list").innerHTML=rows.length?rows.map((s,i)=>`<button data-cmdk="${s.id}" data-isreg="${s.reg?1:0}"><span class="mono" style="color:var(--muted)">${String(ALL_SCREENS.indexOf(s)+1).padStart(2,"0")}</span>${s.label}</button>`).join("")
+  :`<p style="padding:16px 18px;color:var(--muted)">No screen matches “${q}”.</p>`;
+}
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#cmdk").classList.add("open");$("#cmdk-q").value="";renderCmdk();$("#cmdk-q").focus();}
+ if(e.key==="Escape")$("#cmdk").classList.remove("open");
+});
+$("#cmdk-q").addEventListener("input",renderCmdk);
+$("#cmdk").addEventListener("click",e=>{
+ if(e.target.id==="cmdk"){$("#cmdk").classList.remove("open");return;}
+ const b=e.target.closest("[data-cmdk]");if(!b)return;
+ $("#cmdk").classList.remove("open");
+ b.dataset.isreg==="1"?openRegister(b.dataset.cmdk):go(b.dataset.cmdk);
+});
+
+/* ---------- init ---------- */
+buildNav();go("overview");counters();observeReveals();
+</script>
+</body>
+</html>

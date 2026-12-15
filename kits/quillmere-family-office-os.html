@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUILLMERE — Private Family Office OS Kit | UI/UX FORGE</title>
+<meta name="description" content="QUILLMERE private family office OS — 24-screen old-money dashboard kit: consolidated balance sheet, trusts, philanthropy, governance, succession, document vault and wealth labs. Original fictional brand, demo data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5efe3;--bg2:#ece1cb;--card:#fffaf0;--ink:#262019;--mut:#7d6f5a;--ox:#571e26;--ox2:#7a2b36;--brass:#b08d4f;--sage:#5c6b4c;--line:#ddd0b4;--chip:#f3e8d2;--shadow:0 24px 55px rgba(87,30,38,.16)}
+[data-theme="dark"]{--bg:#171310;--bg2:#201913;--card:#241c15;--ink:#f0e6d2;--mut:#b3a284;--ox:#c96a76;--ox2:#e08a94;--brass:#cfa964;--sage:#a3b18a;--line:#3d3222;--chip:#2e251a;--shadow:0 24px 55px rgba(0,0,0,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans','Hind Siliguri',sans-serif;background:radial-gradient(900px 480px at 88% -5%,rgba(176,141,79,.22),transparent 60%),radial-gradient(800px 500px at -10% 25%,rgba(87,30,38,.14),transparent 60%),var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+.bn{font-family:'Hind Siliguri',sans-serif}.mono{font-family:'IBM Plex Mono',monospace}
+h1,h2,h3,.serif{font-family:'Libre Caslon Text',serif;line-height:1.08;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:14px;padding:11px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.24em}
+.crest{width:40px;height:46px;background:linear-gradient(160deg,var(--ox2),var(--ox));color:#f3e3bd;display:grid;place-items:center;font-family:'Libre Caslon Text',serif;font-size:21px;clip-path:polygon(50% 0,100% 14%,100% 68%,50% 100%,0 68%,0 14%);border:1px solid var(--brass)}
+.logo small{display:block;letter-spacing:.3em;font-size:9px;color:var(--mut);font-weight:700}
+.top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--ox);color:#fdf6e7;border:0;border-radius:4px;padding:10px 18px;font-weight:700;box-shadow:var(--shadow)}
+.btn:hover{background:var(--ox2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:7px 13px;font-size:13px}
+.pill{display:inline-flex;gap:6px;align-items:center;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700}
+.layout{max-width:1280px;margin:auto;display:grid;grid-template-columns:248px 1fr;gap:22px;padding:22px 18px 110px}
+.rail{position:sticky;top:78px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 10px;box-shadow:var(--shadow);max-height:calc(100vh - 100px);overflow:auto}
+.rail h4{font-size:10.5px;letter-spacing:.28em;color:var(--mut);padding:4px 10px 10px}
+.rail button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:7px 10px;border-radius:0 4px 4px 0;font-size:13.5px;font-weight:600;color:var(--ink)}
+.rail button .rn{font-family:'Libre Caslon Text',serif;color:var(--brass);font-size:12px;min-width:34px}
+.rail button:hover{background:var(--chip)}
+.rail button.on{background:var(--chip);border-left-color:var(--ox);color:var(--ox2)}
+.screen{display:none;animation:rise .45s ease both}
+.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{letter-spacing:.3em;font-size:11px;font-weight:800;color:var(--brass);text-transform:uppercase}
+.screen h2{font-size:clamp(28px,4vw,42px);margin:6px 0 8px}
+.lede{color:var(--mut);max-width:720px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;padding:14px 0 8px}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:8px 0 12px}
+.hero h1 em{color:var(--ox2);font-style:italic}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.stage{perspective:1100px;min-height:380px;display:grid;place-items:center;position:relative}
+.ledger{width:min(400px,92%);transform-style:preserve-3d;transition:transform .25s ease;position:relative}
+.ledger-card{background:linear-gradient(155deg,var(--card),var(--bg2));border:1px solid var(--brass);border-radius:6px;padding:26px;box-shadow:var(--shadow);transform:translateZ(46px)}
+.ledger-card .rule{height:1px;background:var(--brass);margin:14px 0;position:relative}
+.ledger-card .rule:after{content:"◆";position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:var(--card);padding:0 8px;color:var(--brass);font-size:11px}
+.alloc-row{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px dotted var(--line)}
+.alloc-row b{font-family:'IBM Plex Mono',monospace}
+.float-chip{position:absolute;background:var(--card);border:1px solid var(--brass);border-radius:4px;padding:9px 13px;font-size:12.5px;font-weight:700;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite;z-index:2}
+.float-chip small{display:block;color:var(--mut);font-weight:600}
+.fc1{top:6%;left:0}.fc2{bottom:10%;right:0;animation-delay:-2.4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.orbit{position:absolute;width:430px;height:430px;max-width:96%;aspect-ratio:1;border:1px dashed var(--brass);border-radius:50%;opacity:.55;animation:spin 46s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:6px;padding:18px}
+.kpi b{font-family:'Libre Caslon Text',serif;font-size:30px;display:block}
+.kpi span{color:var(--mut);font-size:13px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;box-shadow:0 10px 30px rgba(87,30,38,.07)}
+.card h3{font-size:21px;margin-bottom:8px}
+.bar-row{margin:11px 0}.bar-row .lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}
+.bar{height:9px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ox),var(--brass));transition:width 1s ease}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;align-items:center}
+.toolbar input,.toolbar select,.field input,.field select,.field textarea{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 13px}
+.toolbar input[type=search]{flex:1;min-width:180px}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th{text-align:left;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:12px 14px;border-bottom:1px solid var(--brass)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.tag.good{color:var(--sage)}.tag.warn{color:var(--ox2)}
+.empty{padding:26px;text-align:center;color:var(--mut);font-weight:600}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:13px;font-weight:700}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.out{margin-top:12px;background:var(--chip);border:1px solid var(--line);border-radius:4px;padding:13px 15px;font-size:14px}
+.out b{font-family:'IBM Plex Mono',monospace}
+.note{color:var(--mut);font-size:13px;margin-top:10px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;cursor:pointer}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.price-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px}
+.price-card.hot{border:2px solid var(--ox)}
+.price-card .amt{font-family:'Libre Caslon Text',serif;font-size:38px}
+.dock{display:none}
+.palette{position:fixed;inset:0;background:rgba(20,14,8,.55);z-index:90;display:none;place-items:start center;padding:12vh 16px}
+.palette.on{display:grid}
+.palette-box{background:var(--card);border:1px solid var(--brass);border-radius:8px;width:min(560px,100%);padding:18px;box-shadow:var(--shadow);max-height:70vh;overflow:auto}
+.palette-box button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:10px;border-radius:4px;font-weight:600;color:var(--ink)}
+.palette-box button:hover{background:var(--chip)}
+footer{border-top:1px solid var(--line);padding:26px 18px 120px;text-align:center;color:var(--mut);font-size:13.5px}
+/* === forge-signature-mascot : removable block START (delete this whole block + the mascot div to remove) === */
+.mascot{position:fixed;right:16px;bottom:96px;z-index:65;width:56px;text-align:center;pointer-events:none;animation:floaty 4.5s ease-in-out infinite}
+.mascot .gem{font-size:34px;filter:drop-shadow(0 8px 14px rgba(80,160,220,.45))}
+.mascot small{display:block;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:99px;font-size:8.5px;letter-spacing:.14em;font-weight:800;color:#335;padding:2px 4px}
+.mascot[hidden]{display:none}
+/* === forge-signature-mascot : removable block END === */
+@media(max-width:900px){
+.layout{grid-template-columns:1fr;padding-bottom:120px}
+.rail{display:none}
+.hero,.grid2,.grid3,.price-grid{grid-template-columns:1fr}
+.kpis{grid-template-columns:1fr 1fr}
+.form-grid{grid-template-columns:1fr}
+.dock{display:flex;position:fixed;left:10px;right:10px;bottom:12px;z-index:70;background:var(--card);border:1px solid var(--brass);border-radius:12px;box-shadow:var(--shadow);padding:8px;gap:4px}
+.dock button{flex:1;background:none;border:0;padding:9px 2px;font-size:11.5px;font-weight:800;color:var(--mut);border-radius:8px}
+.dock button.on{background:var(--chip);color:var(--ox2)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-15) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/quillmere-family-office-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="QUILLMERE — Private Family Office OS">
+<meta property="og:description" content="QUILLMERE private family office OS — 24-screen old-money dashboard kit: consolidated balance sheet, trusts, philanthropy, governance, succession, document vault and wealth labs. Original fictional brand, demo data labelled.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/quillmere-family-office-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p176.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QUILLMERE — Private Family Office OS">
+<meta name="twitter:description" content="QUILLMERE private family office OS — 24-screen old-money dashboard kit: consolidated balance sheet, trusts, philanthropy, governance, succession, document vault and wealth labs. Original fictional brand, demo data labelled.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p176.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "QUILLMERE — Private Family Office OS", "description": "QUILLMERE private family office OS — 24-screen old-money dashboard kit: consolidated balance sheet, trusts, philanthropy, governance, succession, document vault and wealth labs. Original fictional brand, demo data labelled.", "category": "Banking & Finance", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p176.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/quillmere-family-office-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/quillmere-family-office-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<div class="logo"><div class="crest">Q</div><div>QUILLMERE<small>PRIVATE FAMILY OFFICE</small></div></div>
+<div class="top-actions">
+<span class="pill">Fictional demo data</span>
+<button class="btn ghost small" id="palette-btn" type="button">Ctrl+K · 24 screens</button>
+<button class="btn ghost small" id="cur-btn" type="button">USD</button>
+<button class="btn ghost small" id="theme-btn" type="button">Dark</button>
+<button class="btn small" data-goto="pricing" type="button">Get the kit · $87</button>
+</div></div></header>
+
+<div class="layout">
+<nav class="rail" aria-label="Screens"><h4>THE LEDGER · XXIV</h4><div id="rail"></div></nav>
+<main id="main">
+
+<section class="screen on" id="scr-overview">
+<div class="hero">
+<div>
+<p class="kicker">Est. for four generations · Dhaka — Singapore — London</p>
+<h1>Wealth, kept in <em>good order.</em></h1>
+<p class="lede">One quiet ledger for the whole family: balance sheet, trusts, houses, giving, governance and succession — consolidated across 14 entities, with nothing left in a spreadsheet.</p>
+<div class="chips"><span class="pill">Net worth $48.6M</span><span class="pill">14 entities</span><span class="pill">4 generations</span><span class="pill">Giving $612k / yr</span></div>
+<button class="btn" data-goto="members" type="button">Open the family register</button>
+<button class="btn ghost" data-goto="labs" type="button">Try the wealth labs</button>
+<p class="note">Original fictional brand and family. Demo figures only — not financial advice.</p>
+</div>
+<div class="stage" id="stage">
+<div class="orbit" aria-hidden="true"></div>
+<div class="float-chip fc1">Spending rate 3.2%<small>$129,600 / month</small></div>
+<div class="float-chip fc2">Giving this year<small>$612,000 pledged</small></div>
+<div class="ledger" id="ledger"><div class="ledger-card">
+<p class="kicker">Consolidated position</p>
+<h3 style="font-size:26px;margin-top:4px">The Rahman–Chowdhury Family</h3>
+<div class="rule"></div>
+<div class="alloc-row"><span>Public markets</span><b>38% · $18.47M</b></div>
+<div class="alloc-row"><span>Private equity</span><b>24% · $11.66M</b></div>
+<div class="alloc-row"><span>Real estate</span><b>21% · $10.21M</b></div>
+<div class="alloc-row"><span>Cash &amp; T-bills</span><b>10% · $4.86M</b></div>
+<div class="alloc-row"><span>Collectibles</span><b>7% · $3.40M</b></div>
+<div class="rule"></div>
+<div class="alloc-row"><span><b>Net worth</b></span><b>$48.60M</b></div>
+</div></div>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi"><b data-count="48.6" data-prefix="$" data-suffix="M">$48.6M</b><span>Consolidated net worth</span></div>
+<div class="kpi"><b data-count="14">14</b><span>Entities &amp; trusts</span></div>
+<div class="kpi"><b data-count="4">4</b><span>Generations served</span></div>
+<div class="kpi"><b data-count="612" data-prefix="$" data-suffix="k">$612k</b><span>Giving pledged this year</span></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Allocation against policy</h3>
+<div class="bar-row"><div class="lab"><span>Public markets</span><span>38%</span></div><div class="bar"><i style="width:38%"></i></div></div>
+<div class="bar-row"><div class="lab"><span>Private equity</span><span>24%</span></div><div class="bar"><i style="width:24%"></i></div></div>
+<div class="bar-row"><div class="lab"><span>Real estate</span><span>21%</span></div><div class="bar"><i style="width:21%"></i></div></div>
+<div class="bar-row"><div class="lab"><span>Cash &amp; T-bills</span><span>10%</span></div><div class="bar"><i style="width:10%"></i></div></div>
+<div class="bar-row"><div class="lab"><span>Collectibles</span><span>7%</span></div><div class="bar"><i style="width:7%"></i></div></div>
+<p class="note">Policy bands ±3 points. Public markets drifted to 40.0% — see the drift lab.</p></div>
+<div class="card"><h3>This quarter, in brief</h3>
+<div class="alloc-row"><span>Distributions paid</span><b>$600,000</b></div>
+<div class="alloc-row"><span>Capital called (private)</span><b>$420,000</b></div>
+<div class="alloc-row"><span>Household &amp; staff costs</span><b>$186,400</b></div>
+<div class="alloc-row"><span>Giving disbursed</span><b>$408,000 of $612,000</b></div>
+<div class="alloc-row"><span>Fees, all-in</span><b>0.85% · $413,100 / yr</b></div>
+<p class="note">Every figure above is worked in the open in the Wealth Labs screen.</p></div>
+</div>
+</section>
+
+<section class="screen" id="scr-members">
+<p class="kicker">II · The family register</p><h2>Family members</h2>
+<p class="lede">Four generations, one register. Search, filter by generation, add a member (duplicates refused), advance their standing, or export the register as CSV.</p>
+<div class="toolbar">
+<input type="search" id="reg-q" placeholder="Search name, city or ID…" aria-label="Search members">
+<select id="reg-f" aria-label="Filter generation"><option value="">All generations</option><option>Generation 2</option><option>Generation 3</option><option>Generation 4</option></select>
+<button class="btn ghost small" id="reg-csv" type="button">Export CSV</button>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Member</th><th>City</th><th>Generation</th><th>Standing</th><th></th></tr></thead>
+<tbody id="reg-rows"></tbody></table><div class="empty" id="reg-empty" hidden>No member matches — the register is honestly empty for that search.</div></div>
+<form class="card" id="reg-add" style="margin-top:16px"><h3>Enter a new member</h3>
+<div class="form-grid">
+<div class="field"><label for="add-id">Member ID</label><input id="add-id" value="QM-1005" required></div>
+<div class="field"><label for="add-name">Full name</label><input id="add-name" value="Farah Rahman" required></div>
+<div class="field"><label for="add-city">City</label><input id="add-city" value="Dhaka" required></div>
+</div>
+<button class="btn" type="submit">Add to register</button>
+<div class="out" id="add-out">New members enter as <b>Introduced</b>, then advance to Active, then Council.</div>
+</form>
+</section>
+
+<div id="generic"></div>
+
+<section class="screen" id="scr-labs">
+<p class="kicker">XXII · Wealth labs</p><h2>Open-maths wealth labs</h2>
+<p class="lede">Four calculators with the working shown. Defaults are prefilled from the overview; impossible inputs are refused, not silently corrected. Demo models — not financial advice.</p>
+<div class="grid2">
+<div class="card"><h3>1 · Sustainable spending</h3>
+<div class="form-grid">
+<div class="field"><label for="lab1-nw">Net worth ($)</label><input id="lab1-nw" type="number" value="48600000"></div>
+<div class="field"><label for="lab1-rate">Spending rate (%)</label><input id="lab1-rate" type="number" step="0.1" value="3.2"></div>
+</div><button class="btn small" id="lab1-btn" type="button">Calculate</button>
+<div class="out" id="lab1-out"></div></div>
+<div class="card"><h3>2 · Allocation drift</h3>
+<div class="form-grid">
+<div class="field"><label for="lab2-hold">Public markets held ($)</label><input id="lab2-hold" type="number" value="19440000"></div>
+<div class="field"><label for="lab2-target">Policy target (%)</label><input id="lab2-target" type="number" step="0.5" value="38"></div>
+</div><button class="btn small" id="lab2-btn" type="button">Calculate</button>
+<div class="out" id="lab2-out"></div></div>
+<div class="card"><h3>3 · Distribution split</h3>
+<div class="form-grid">
+<div class="field"><label for="lab3-total">Distribution ($)</label><input id="lab3-total" type="number" value="600000"></div>
+<div class="field"><label for="lab3-shares">Shares % (comma list)</label><input id="lab3-shares" value="50,30,20"></div>
+</div><button class="btn small" id="lab3-btn" type="button">Calculate</button>
+<div class="out" id="lab3-out"></div></div>
+<div class="card"><h3>4 · Fee drag</h3>
+<div class="form-grid">
+<div class="field"><label for="lab4-now">Fees now (%)</label><input id="lab4-now" type="number" step="0.05" value="0.85"></div>
+<div class="field"><label for="lab4-alt">Negotiated (%)</label><input id="lab4-alt" type="number" step="0.05" value="0.45"></div>
+</div><button class="btn small" id="lab4-btn" type="button">Calculate</button>
+<div class="out" id="lab4-out"></div></div>
+</div>
+</section>
+
+<section class="screen" id="scr-letters">
+<p class="kicker">XXIII · Correspondence</p><h2>Letters, in two languages</h2>
+<p class="lede">The office writes formally, in English and in Bangla. Copy either letter with one tap.</p>
+<div class="grid2">
+<div class="card"><h3>Quarterly letter — English</h3>
+<p id="letter-en">Dear family council, the consolidated position stands at $48.6M across 14 entities. Distributions of $600,000 were paid this quarter, and $408,000 of our $612,000 giving pledge has been disbursed. The full ledger follows. — The Quillmere Office</p>
+<button class="btn small" data-copy="letter-en" type="button" style="margin-top:12px">Copy letter</button></div>
+<div class="card"><h3 class="bn">ত্রৈমাসিক চিঠি — বাংলা</h3>
+<p id="letter-bn" class="bn">আসসালামু আলাইকুম। প্রিয় পরিবার পরিষদ, ১৪টি প্রতিষ্ঠান মিলিয়ে আমাদের মোট সম্পদ এখন ৪৮.৬ মিলিয়ন ডলার। এই ত্রৈমাসিকে ৬,০০,০০০ ডলার বণ্টন করা হয়েছে এবং ৬,১২,০০০ ডলারের দান প্রতিশ্রুতির মধ্যে ৪,০৮,০০০ ডলার দেওয়া হয়েছে। — কুইলমিয়ার অফিস</p>
+<button class="btn small" data-copy="letter-bn" type="button" style="margin-top:12px">Copy letter</button></div>
+</div>
+<div class="out" id="copy-out">Nothing copied yet.</div>
+</section>
+
+<section class="screen" id="scr-pricing">
+<p class="kicker">XXIV · The kit itself</p><h2>Kit pricing, checkout &amp; settings</h2>
+<p class="lede">QUILLMERE is a 24-screen HTML dashboard kit. Launch Offer −20% applies automatically in the shop; the demo coupon below is this kit's own.</p>
+<div class="price-grid">
+<div class="price-card"><p class="kicker">Personal</p><p class="amt">$87</p><p>HTML kit, all 24 screens, dark + light, phone dock.</p></div>
+<div class="price-card hot"><p class="kicker">Agency / Business</p><p class="amt">$87</p><p>Agency licence includes full source code for client work.</p></div>
+<div class="price-card"><p class="kicker">Format</p><p class="amt serif" style="font-size:26px;padding:8px 0">HTML now</p><p>Figma file in preparation — claimed only when complete.</p></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Demo checkout</h3>
+<div class="alloc-row"><span>Kit price</span><b>$87.00</b></div>
+<div class="alloc-row"><span>Launch Offer −20%</span><b>$69.60</b></div>
+<div class="field"><label for="coupon">Coupon (try QUILL10)</label><input id="coupon" placeholder="QUILL10"></div>
+<div class="alloc-row"><span>Total</span><b id="checkout-total">$69.60</b></div>
+<p class="note" id="checkout-bdt"></p>
+<div class="toolbar"><button class="btn small" id="pay-bkash" type="button">bKash (demo)</button><button class="btn ghost small" id="pay-nagad" type="button">Nagad (demo)</button><button class="btn ghost small" id="pay-card" type="button">Card (demo)</button></div>
+<div class="out" id="pay-out">Demo checkout — no real payment is taken here.</div></div>
+<div class="card"><h3>Settings</h3>
+<label class="check"><input type="checkbox" id="set-dark"><span><b>Dark theme</b> — persisted on this device</span></label>
+<label class="check"><input type="checkbox" id="set-bdt"><span><b>Show BDT</b> — demo rate of 122 per USD, persisted</span></label>
+<label class="check"><input type="checkbox" id="set-mascot"><span><b>Hide signature mascot</b> — or delete its one marked code block</span></label>
+<p class="note">Demo reviews, where shown in this kit family, are labelled as demo and are not real customer reviews. No fake reviews, ever.</p></div>
+</div>
+</section>
+
+</main></div>
+
+<nav class="dock" aria-label="Phone">
+<button data-goto="overview" class="on" type="button">Overview</button>
+<button data-goto="members" type="button">Family</button>
+<button data-goto="balance" type="button">Ledger</button>
+<button data-goto="labs" type="button">Labs</button>
+<button data-goto="pricing" type="button">Kit</button>
+</nav>
+
+<div class="palette" id="palette" role="dialog" aria-label="Screen directory">
+<div class="palette-box"><p class="kicker">Directory · 24 screens</p>
+<input type="search" id="palette-q" placeholder="Search screens…" style="width:100%;margin:12px 0;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:var(--card)">
+<div id="palette-list"></div>
+<button class="btn ghost small" id="palette-close" type="button" style="margin-top:10px">Close (Esc)</button></div>
+</div>
+
+<footer>QUILLMERE Family Office OS — a UI/UX FORGE kit by Blouver S Software. Original fictional brand, family and figures; demo data labelled, not financial advice. Launch Offer −20% in shop.</footer>
+
+<!-- === forge-signature-mascot : removable block START (delete this div + its CSS block to remove) === -->
+<div class="mascot" id="forge-signature-mascot" title="Blouver S signature mascot" aria-hidden="true"><div class="gem">💎</div><small>UI/UX FORGE</small></div>
+<!-- === forge-signature-mascot : removable block END === -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:0});
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV'];
+/* Generic ledger screens: [id,title,lede,stats,columns,rows,statusFlow] */
+const GENERIC=[
+['balance','Consolidated balance sheet','Every entity, one page. Assets $51.2M less liabilities $2.6M equals the $48.6M net worth on the overview.',[['Assets','$51.2M'],['Liabilities','$2.6M'],['Net worth','$48.6M']],['Entity','Type','Assets','Liabilities'],[
+['Quillmere Holdings Ltd','Holding company','$22.4M','$1.1M','Reconciled'],
+['Rahman Family Trust','Trust','$14.8M','$0.2M','Reconciled'],
+['Chowdhury Properties','Real estate','$10.2M','$1.3M','Review'],
+['Quillmere Foundation','Charitable','$3.8M','$0.0M','Reconciled']],['Review','Reconciled','Filed']],
+['portfolios','Portfolios & custodians','Public markets of $18.47M (38%) across three custodians, reconciled nightly against statements.',[['Public markets','$18.47M'],['Custodians','3'],['Drift','40.0% held']],['Custodian','Mandate','Value','Share'],[
+['Meridian Custody (fictional)','Global equity','$9.60M','52%','Reconciled'],
+['Northgate Securities (fictional)','Bonds & T-bills','$5.42M','29%','Reconciled'],
+['Harbourline Bank (fictional)','Cash & FX','$3.45M','19%','Review']],['Review','Reconciled','Filed']],
+['private','Private investments','Private equity of $11.66M (24%): commitments, calls and distributions tracked deal by deal.',[['Private equity','$11.66M'],['Uncalled','$2.10M'],['Called this quarter','$420k']],['Fund / deal','Vintage','Committed','Called'],[
+['Atlas Growth Fund IV (fictional)','2022','$4.00M','$3.10M','Investing'],
+['Delta Logistics Co-invest (fictional)','2023','$2.50M','$1.90M','Investing'],
+['Solargrid Infrastructure (fictional)','2021','$3.00M','$2.85M','Harvesting'],
+['Medtech Ventures II (fictional)','2024','$2.00M','$0.80M','Investing']],['Screening','Investing','Harvesting','Exited']],
+['realestate','Real estate holdings','Property of $10.21M (21%): Dhaka, Chattogram, Singapore and London, with rent and valuation history.',[['Property','$10.21M'],['Homes & units','9'],['Rent / yr','$486k']],['Property','City','Value','Rent / yr'],[
+['Gulshan Family House','Dhaka','$3.90M','—','Held'],
+['Marina View Residences (2 units)','Singapore','$3.10M','$168k','Let'],
+['Kensington Flat','London','$2.05M','$96k','Let'],
+['Chattogram Commercial Floor','Chattogram','$1.16M','$222k','Let']],['Held','Let','Under offer','Sold']],
+['trusts','Trusts & estates','Four trusts and two estates, with trustees, protectors and review dates kept current.',[['Trusts','4'],['Estates','2'],['Next review','Mar 2027']],['Instrument','Trustee','Beneficiaries','Review'],[
+['Rahman Family Trust','Quillmere Trustees','Gen 3–4','Mar 2027','Active'],
+['Education Trust','Independent trustee','Gen 4','Sep 2026','Active'],
+['Foundation Endowment','Family council','Charitable','Jan 2027','Active'],
+['Estate of H. Rahman','Executor office','Gen 2–3','Jun 2026','In probate']],['Draft','Active','In probate','Closed']],
+['giving','Philanthropy & giving','Pledges of $250k + $180k + $102k + $80k make the $612,000 giving year; $408,000 already disbursed.',[['Pledged','$612k'],['Disbursed','$408k'],['Remaining','$204k']],['Cause','Pledge','Disbursed','Focus'],[
+['Girls’ STEM scholarships','250,000','180,000','Education','Disbursing'],
+['Flood-resilient housing','180,000','120,000','Housing','Disbursing'],
+['Rural clinics fund','102,000','68,000','Health','Disbursing'],
+['Heritage archive digitisation','80,000','40,000','Culture','Pledged']],['Pledged','Disbursing','Complete']],
+['governance','Governance & family council','The council meets quarterly; decisions, votes and the family constitution live here, not in email threads.',[['Council seats','7'],['Meetings / yr','4'],['Open decisions','3']],['Matter','Owner','Due','Vote'],[
+['Approve 2027 spending rate 3.2%','Council','Feb 2027','5–2 carried','Decided'],
+['New education trustee','Ayesha Rahman','Mar 2027','Pending','Open'],
+['Foundation focus review','Nusrat Chowdhury','Apr 2027','Pending','Open'],
+['Constitution, generation-4 clause','Council','Jun 2027','Pending','Open']],['Open','Decided','Archived']],
+['succession','Succession plan','Who leads, who signs, who learns — mapped for the next two transitions, reviewed every year.',[['Transitions mapped','2'],['Next-gen in training','3'],['Review','Annual']],['Role','Now','Next','Ready'],[
+['Family council chair','Ayesha Rahman','Tanvir Rahman','2028','Preparing'],
+['Chief investment oversight','External CIO','Nusrat Chowdhury','2029','Preparing'],
+['Foundation chair','Ayesha Rahman','Farah Rahman','2027','Ready']],['Preparing','Ready','In post']],
+['vault','Documents vault','Wills, deeds, policies and passports — indexed, expiry-watched, access-logged.',[['Documents','1,284'],['Expiring < 90 days','6'],['Access log','On']],['Document','Entity','Expires','Access'],[
+['Family constitution (signed)','Council','—','Council only','Filed'],
+['Gulshan house deed','Properties','—','Trustees','Filed'],
+['Key-person policy','Holdings','Aug 2026','Office','Renew soon'],
+['Singapore residence permits','Family','Nov 2026','Office','Renew soon']],['Renew soon','Filed','Archived']],
+['tax','Tax & compliance','Filings across three jurisdictions on one calendar, with evidence attached before deadlines bite.',[['Jurisdictions','3'],['Filings / yr','23'],['Overdue','0']],['Filing','Jurisdiction','Due','Owner'],[
+['Corporate return — Holdings','Bangladesh','Apr 2027','Office','Preparing'],
+['Trust return — Family Trust','Singapore','Mar 2027','Trustees','Preparing'],
+['Property income — London flat','United Kingdom','Jan 2027','Advisor','Filed'],
+['Foundation annual report','Bangladesh','Jun 2027','Office','Preparing']],['Preparing','Filed','Accepted']],
+['cashflow','Cashflow & distributions','The $600,000 quarterly distribution splits 50 / 30 / 20 — worked openly in the labs.',[['Distribution','$600k'],['Split','50/30/20'],['Buffer','18 months']],['Recipient branch','Share','Amount','Paid'],[
+['Dhaka branch','50%','$300,000','Yes','Paid'],
+['Singapore branch','30%','$180,000','Yes','Paid'],
+['London branch','20%','$120,000','Yes','Paid']],['Scheduled','Paid','Reconciled']],
+['credit','Credit lines & loans','Liabilities of $2.6M against $51.2M of assets — modest, deliberate, and never a surprise.',[['Liabilities','$2.6M'],['Facilities','3'],['Avg rate','5.4%']],['Facility','Lender','Drawn','Rate'],[
+['Property term loan','Harbourline Bank (fictional)','$1.30M','5.9%','Servicing'],
+['Portfolio credit line','Meridian Custody (fictional)','$0.90M','4.8%','Servicing'],
+['Working capital','Northgate Securities (fictional)','$0.40M','5.5%','Servicing']],['Approved','Servicing','Repaid']],
+['insurance','Insurance & risk','Houses, people, art and liability — cover mapped to the assets it protects, renewals watched.',[['Policies','17'],['Cover','$38M'],['Renewals < 90d','2']],['Policy','Covers','Sum insured','Renewal'],[
+['Property all-risks','9 properties','$14.0M','May 2027','In force'],
+['Fine art & collectibles','Collection','$3.40M','Feb 2027','Renew soon'],
+['Key-person','Holdings','$5.0M','Aug 2026','Renew soon'],
+['Umbrella liability','Family','$15.0M','Oct 2027','In force']],['Renew soon','In force','Lapsed']],
+['staff','Household staff & payroll','Fourteen staff across three homes: contracts, payroll and leave handled with the same care as capital.',[['Staff','14'],['Homes','3'],['Payroll / mo','$18,600']],['Role','Home','Contract','Payroll'],[
+['House manager','Dhaka','Permanent','Monthly','Active'],
+['Chef','Dhaka','Permanent','Monthly','Active'],
+['Driver (2)','Dhaka / Singapore','Permanent','Monthly','Active'],
+['Housekeeper (3)','London / Singapore','Contract','Monthly','Active']],['Onboarding','Active','On leave']],
+['operations','Property operations','Maintenance, service charges and projects for nine properties — $186,400 of household costs this quarter.',[['Properties','9'],['Open jobs','5'],['Quarter cost','$186,400']],['Job','Property','Budget','Due'],[
+['Roof & drainage works','Gulshan House','$24,000','Mar 2027','Scheduled'],
+['Lift service contract','Chattogram Floor','$6,400','Feb 2027','Scheduled'],
+['Garden restoration','Gulshan House','$9,800','Apr 2027','Quoted'],
+['Boiler replacement','Kensington Flat','$7,200','Jan 2027','In progress']],['Quoted','Scheduled','In progress','Done']],
+['collectibles','Art & collectibles','Collectibles of $3.40M (7%): provenance, valuation and insurance in one register.',[['Collectibles','$3.40M'],['Pieces','86'],['On loan','4']],['Piece','Category','Value','Location'],[
+['Bengal School canvas (fictional)','Painting','$420,000','Dhaka','Held'],
+['Mughal miniature set (fictional)','Works on paper','$260,000','Vault','Held'],
+['Heritage watch collection','Horology','$510,000','Singapore','Held'],
+['Antique silver service','Silver','$95,000','London','On loan']],['Held','On loan','For sale']],
+['passion','Passion assets','The enjoyable ledger: a boat share, classic cars and club memberships, costs kept honest.',[['Assets','6'],['Running cost / yr','$142k'],['Usage logged','Yes']],['Asset','Share','Value','Cost / yr'],[
+['Sailing yacht share','25%','$380,000','$46,000','In use'],
+['Classic car pair','100%','$290,000','$31,000','In use'],
+['Golf & club memberships','Family','—','$38,000','In use'],
+['Vineyard allocation','Minority','$210,000','$27,000','Held']],['Held','In use','For sale']],
+['advisors','Advisors directory','Lawyers, accountants and bankers — who advises what, and what they charge. All firms fictional.',[['Advisors','11'],['Fees','0.85% all-in'],['Reviews','Annual']],['Advisor','Discipline','Scope','Fee basis'],[
+['Sterling & Vane LLP (fictional)','Legal','Trusts & estates','Retainer','Engaged'],
+['Ledgerline Partners (fictional)','Accounting','Consolidation & tax','Fixed','Engaged'],
+['Meridian Custody (fictional)','Custody','Public markets','bps','Engaged'],
+['Independent CIO office (fictional)','Investments','Policy & managers','bps','Under review']],['Under review','Engaged','Former']],
+['reports','Reports & statements','The quarterly pack the council actually reads: position, performance, giving and decisions.',[['Packs / yr','4'],['Pages','18'],['Next pack','Feb 2027']],['Report','Period','Pages','Sent to'],[
+['Consolidated position pack','Q4 2026','18','Council','Sent'],
+['Giving impact note','2026','6','Family','Sent'],
+['Private investments review','H2 2026','12','Council','Preparing'],
+['Fee & cost review','2026','4','Council','Preparing']],['Preparing','Sent','Archived']]
+];
+const SCREENS=[['overview','Overview'],['members','Family members'],...GENERIC.map(g=>[g[0],g[1]]),['labs','Wealth labs'],['letters','Correspondence'],['pricing','Kit pricing & settings']];
+/* render generic screens */
+$('#generic').innerHTML=GENERIC.map((g,i)=>{
+const [id,title,lede,stats,cols,rows]=g;
+return `<section class="screen" id="scr-${id}">
+<p class="kicker">${ROMAN[i+2]} · Quillmere ledger</p><h2>${title}</h2><p class="lede">${lede}</p>
+<div class="kpis" style="grid-template-columns:repeat(3,1fr)">${stats.map(s=>`<div class="kpi"><b style="font-size:26px">${s[1]}</b><span>${s[0]}</span></div>`).join('')}</div>
+<div class="toolbar"><input type="search" data-q="${id}" placeholder="Search ${title.toLowerCase()}…" aria-label="Search ${title}">
+<button class="btn ghost small" data-csv="${id}" type="button">Export CSV</button></div>
+<div class="tbl-wrap"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}<th>Status</th><th></th></tr></thead>
+<tbody data-rows="${id}"></tbody></table><div class="empty" data-empty="${id}" hidden>Nothing matches that search.</div></div>
+<p class="note">Fictional demo data. Advance a status to walk the workflow; export takes the visible rows.</p></section>`}).join('');
+const state={};GENERIC.forEach(g=>state[g[0]]=g[5].map(r=>[...r]));
+function renderGeneric(id){
+const g=GENERIC.find(x=>x[0]===id);const q=($(`[data-q="${id}"]`).value||'').toLowerCase();
+const rows=state[id].filter(r=>r.join(' ').toLowerCase().includes(q));
+$(`[data-rows="${id}"]`).innerHTML=rows.map(r=>{const idx=state[id].indexOf(r);
+return `<tr>${r.slice(0,-1).map(c=>`<td>${c}</td>`).join('')}<td><span class="tag">${r[r.length-1]}</span></td>
+<td><button class="btn ghost small" data-adv="${id}:${idx}" type="button">Advance</button></td></tr>`}).join('');
+$(`[data-empty="${id}"]`).hidden=rows.length>0;
+}
+GENERIC.forEach(g=>{renderGeneric(g[0]);
+$(`[data-q="${g[0]}"]`).addEventListener('input',()=>renderGeneric(g[0]));
+$(`[data-csv="${g[0]}"]`).addEventListener('click',()=>download(g[0]+'.csv',[g[4].join(',')+',Status',...state[g[0]].map(r=>r.map(c=>'"'+c+'"').join(','))].join('\n')));});
+document.addEventListener('click',e=>{
+const adv=e.target.closest('[data-adv]');if(adv){const [id,idx]=adv.dataset.adv.split(':');
+const flow=GENERIC.find(g=>g[0]===id)[6];const cur=state[id][+idx].at(-1);
+const next=flow[Math.min(flow.indexOf(cur)+1,flow.length-1)];state[id][+idx][state[id][+idx].length-1]=next;renderGeneric(id);}
+const go=e.target.closest('[data-goto]');if(go)show(go.dataset.goto);
+const cp=e.target.closest('[data-copy]');if(cp){const t=$('#'+cp.dataset.copy).textContent;
+if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});
+$('#copy-out').innerHTML='Copied: <b>'+t.slice(0,60)+'…</b>';}
+});
+function download(name,text){const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();}
+/* navigation */
+$('#rail').innerHTML=SCREENS.map((s,i)=>`<button data-goto="${s[0]}" class="${i===0?'on':''}" type="button"><span class="rn">${ROMAN[i]}</span>${s[1]}</button>`).join('');
+function show(id){
+$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+$$('#rail button').forEach((b,i)=>b.classList.toggle('on',SCREENS[i][0]===id));
+$$('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.goto===id));
+window.scrollTo({top:0,behavior:'smooth'});
+}
+/* palette */
+function renderPalette(q=''){
+const list=SCREENS.map((s,i)=>[s,i]).filter(([s])=>s[1].toLowerCase().includes(q.toLowerCase()));
+$('#palette-list').innerHTML=list.map(([s,i])=>`<button data-pal="${s[0]}" type="button"><span class="rn serif" style="color:var(--brass);min-width:36px">${ROMAN[i]}</span>${s[1]}</button>`).join('')||'<p class="empty">No screen matches.</p>';
+$$('#palette-list button').forEach(b=>b.onclick=()=>{show(b.dataset.pal);$('#palette').classList.remove('on')});
+}
+$('#palette-btn').onclick=()=>{$('#palette').classList.add('on');renderPalette();$('#palette-q').focus()};
+$('#palette-close').onclick=()=>$('#palette').classList.remove('on');
+$('#palette-q').addEventListener('input',e=>renderPalette(e.target.value));
+document.addEventListener('keydown',e=>{
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#palette').classList.add('on');renderPalette()}
+if(e.key==='Escape')$('#palette').classList.remove('on');});
+/* family register */
+let members=[
+['QM-1001','Ayesha Rahman','Dhaka','Generation 2','Council'],
+['QM-1002','Tanvir Rahman','Singapore','Generation 3','Council'],
+['QM-1003','Nusrat Chowdhury','London','Generation 3','Active'],
+['QM-1004','Arif Rahman','Dhaka','Generation 4','Introduced']];
+const FLOW=['Introduced','Active','Council'];
+function renderMembers(){
+const q=$('#reg-q').value.toLowerCase(),f=$('#reg-f').value;
+const rows=members.filter(m=>(!f||m[3]===f)&&m.join(' ').toLowerCase().includes(q));
+$('#reg-rows').innerHTML=rows.map(m=>`<tr><td class="mono">${m[0]}</td><td><b>${m[1]}</b></td><td>${m[2]}</td><td>${m[3]}</td>
+<td><span class="tag ${m[4]==='Council'?'good':''}">${m[4]}</span></td>
+<td><button class="btn ghost small" data-advance="${m[0]}" type="button">Advance</button></td></tr>`).join('');
+$('#reg-empty').hidden=rows.length>0;
+$$('[data-advance]').forEach(b=>b.onclick=()=>{const m=members.find(x=>x[0]===b.dataset.advance);
+m[4]=FLOW[Math.min(FLOW.indexOf(m[4])+1,2)];renderMembers();});
+}
+$('#reg-q').addEventListener('input',renderMembers);
+$('#reg-f').addEventListener('change',renderMembers);
+$('#reg-csv').onclick=()=>download('quillmere-register.csv',['ID,Member,City,Generation,Standing',...members.map(m=>m.join(','))].join('\n'));
+$('#reg-add').addEventListener('submit',e=>{e.preventDefault();
+const id=$('#add-id').value.trim(),name=$('#add-name').value.trim(),city=$('#add-city').value.trim();
+if(members.some(m=>m[0].toLowerCase()===id.toLowerCase())){
+$('#add-out').innerHTML='Refused: <b>'+id+'</b> is already in the register — IDs must be unique.';return;}
+members.push([id,name,city,'Generation 4','Introduced']);renderMembers();
+$('#add-out').innerHTML='Entered <b>'+id+' · '+name+'</b> ('+city+') as Introduced.';});
+renderMembers();
+/* labs */
+const num=id=>parseFloat($('#'+id).value);
+function lab1(){const nw=num('lab1-nw'),r=num('lab1-rate');
+if(!(nw>0)||!(r>0&&r<=10)){$('#lab1-out').innerHTML='Refused: net worth must be positive and the rate between 0 and 10%.';return;}
+const yr=nw*r/100;$('#lab1-out').innerHTML=`${money(nw)} × ${r}% = <b>${money(yr)} per year</b>, which is <b>${money(yr/12)} per month</b>.`;}
+function lab2(){const hold=num('lab2-hold'),t=num('lab2-target'),nw=48600000;
+if(!(hold>0&&hold<=nw)||!(t>0&&t<100)){$('#lab2-out').innerHTML='Refused: holding must be within the $48.6M net worth and target under 100%.';return;}
+const pct=hold/nw*100,target=nw*t/100,diff=hold-target;
+$('#lab2-out').innerHTML=`Held ${money(hold)} ÷ $48,600,000 = <b>${pct.toFixed(1)}%</b> against a ${t}% target (${money(target)}): drift <b>${(pct-t)>=0?'+':''}${(pct-t).toFixed(1)} points</b>, so ${diff>=0?'trim':'add'} <b>${money(Math.abs(diff))}</b> to rebalance.`;}
+function lab3(){const total=num('lab3-total');
+const shares=$('#lab3-shares').value.split(',').map(s=>parseFloat(s));
+if(!(total>0)||shares.some(s=>!(s>0))||Math.abs(shares.reduce((a,b)=>a+b,0)-100)>0.001){
+$('#lab3-out').innerHTML='Refused: shares must be positive and sum to exactly 100%.';return;}
+$('#lab3-out').innerHTML=money(total)+' split '+shares.join(' / ')+' = <b>'+shares.map(s=>money(total*s/100)).join(' · ')+'</b>.';}
+function lab4(){const now=num('lab4-now'),alt=num('lab4-alt'),nw=48600000;
+if(!(now>0&&now<5)||!(alt>=0&&alt<now)){$('#lab4-out').innerHTML='Refused: the negotiated rate must be lower than today’s fee.';return;}
+$('#lab4-out').innerHTML=`Fees now ${now}% × $48,600,000 = <b>${money(nw*now/100)} / yr</b>; at ${alt}% they fall to <b>${money(nw*alt/100)} / yr</b> — a saving of <b>${money(nw*(now-alt)/100)} every year</b>.`;}
+[['lab1',lab1],['lab2',lab2],['lab3',lab3],['lab4',lab4]].forEach(([id,fn])=>{$('#'+id+'-btn').onclick=fn;fn();});
+/* checkout + settings (persisted) */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let bdt=store.get('quillmere-bdt',false);
+function checkout(){const code=$('#coupon').value.trim().toUpperCase();
+const total=code==='QUILL10'?62.64:69.60;
+$('#checkout-total').textContent='$'+total.toFixed(2)+(code==='QUILL10'?' (QUILL10 −10% applied)':'');
+$('#checkout-bdt').textContent=bdt?('≈ ৳'+Math.round(total*122).toLocaleString('en-US')+' at the demo rate of 122 per USD.'):'';
+$('#cur-btn').textContent=bdt?'BDT':'USD';$('#set-bdt').checked=bdt;}
+$('#coupon').addEventListener('input',checkout);
+['bkash','nagad','card'].forEach(m=>$('#pay-'+m).onclick=()=>{
+$('#pay-out').innerHTML='Demo '+m+' checkout opened for <b>'+$('#checkout-total').textContent+'</b> — no real payment is taken here.';});
+function applyTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';
+$('#theme-btn').textContent=dark?'Light':'Dark';$('#set-dark').checked=dark;store.set('quillmere-theme',dark?'dark':'light');}
+$('#theme-btn').onclick=()=>applyTheme(document.documentElement.dataset.theme!=='dark');
+$('#set-dark').onchange=e=>applyTheme(e.target.checked);
+$('#cur-btn').onclick=()=>{bdt=!bdt;store.set('quillmere-bdt',bdt);checkout();};
+$('#set-bdt').onchange=e=>{bdt=e.target.checked;store.set('quillmere-bdt',bdt);checkout();};
+function applyMascot(hide){$('#forge-signature-mascot').hidden=hide;$('#set-mascot').checked=hide;
+store.set('forge-signature-mascot',hide?'off':'on');}
+$('#set-mascot').onchange=e=>applyMascot(e.target.checked);
+applyTheme(store.get('quillmere-theme','light')==='dark');
+applyMascot(store.get('forge-signature-mascot','on')==='off');
+checkout();
+/* 3D ledger tilt + counters */
+const stage=$('#stage'),ledger=$('#ledger');
+if(stage&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ledger.style.transform=`rotateY(${x*16}deg) rotateX(${-y*13}deg)`;});
+stage.addEventListener('pointerleave',()=>ledger.style.transform='');}
+$$('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count),pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+let t0=null;const step=t=>{if(!t0)t0=t;const p=Math.min((t-t0)/1100,1);
+const v=end*p;el.textContent=pre+(Number.isInteger(end)?Math.round(v):v.toFixed(1))+suf;
+if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);});
+</script>
+</body>
+</html>

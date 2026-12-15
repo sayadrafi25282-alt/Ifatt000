@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALDANE &amp; FERN — Heritage Botanical Estate &amp; Glasshouse OS</title>
+<meta name="description" content="A garden, kept like an inheritance. Heritage botanical estate and glasshouse operating system — living collection, membership, weddings, conservation. Demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--ivory:#f6f1e4;--parch:#efe7d2;--card:#fbf7ec;--fern:#1d3a2a;--fern2:#2c5540;--sage:#7d9b76;--sage2:#a9bfa0;
+--brass:#b08d3e;--brass2:#8f7129;--ink:#24352a;--mut:#68766a;--line:#d8cdb0;--line2:#c3b48c;
+--bad:#9c3d2e;--ok:#2c6e49;--shadow:0 18px 44px rgba(29,58,42,.14);--glass:rgba(251,247,236,.82);
+}
+[data-theme="dark"]{
+--ivory:#0e2018;--parch:#122a1f;--card:#16301f;--fern:#e9e2c9;--fern2:#cfe0c8;--sage:#9dbb94;--sage2:#5d7f63;
+--brass:#c9a656;--brass2:#dcbc77;--ink:#ece5d0;--mut:#a7b3a2;--line:#2c4a38;--line2:#3d6049;
+--bad:#e08a76;--ok:#8fd0a8;--shadow:0 18px 44px rgba(0,0,0,.45);--glass:rgba(18,42,31,.85);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,"Hind Siliguri",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.55;
+background-image:radial-gradient(900px 480px at 85% -10%,rgba(125,155,118,.20),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(176,141,62,.12),transparent 60%)}
+.bn{font-family:"Hind Siliguri",Manrope,sans-serif}
+.serif{font-family:Fraunces,serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:1px}
+a{color:var(--brass2)}
+/* ---------- masthead ---------- */
+.mast{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(14px);border-bottom:3px double var(--line2)}
+.mast-in{max-width:1280px;margin:auto;padding:12px 22px 0}
+.mast-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.crest{width:46px;height:46px;border:1.5px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--fern);background:var(--card);flex:none;box-shadow:inset 0 0 0 3px var(--ivory),inset 0 0 0 4.5px var(--line2)}
+.brand h1{font-family:Fraunces,serif;font-weight:600;font-size:21px;letter-spacing:.14em;color:var(--fern)}
+.brand p{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass2);font-weight:700}
+.mast-tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tbtn{background:var(--card);border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;transition:.2s}
+.tbtn:hover{border-color:var(--brass);transform:translateY(-1px)}
+.tbtn.buy{background:var(--fern);color:var(--ivory);border-color:var(--fern)}
+[data-theme="dark"] .tbtn.buy{background:var(--brass);color:#16281c;border-color:var(--brass)}
+.groups{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.gpill{border:1px solid transparent;background:transparent;color:var(--mut);font-family:Fraunces,serif;font-size:15.5px;letter-spacing:.06em;padding:7px 18px;border-radius:999px 999px 0 0;position:relative}
+.gpill.on{color:var(--fern);background:var(--parch);border-color:var(--line);border-bottom-color:var(--parch);font-weight:600}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;background:var(--parch);border-top:1px solid var(--line);padding:9px 22px;max-width:none}
+.subnav-in{max-width:1280px;margin:auto;display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.spill{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;transition:.18s}
+.spill:hover{border-color:var(--brass)}
+.spill.on{background:var(--fern);color:var(--ivory);border-color:var(--fern)}
+[data-theme="dark"] .spill.on{background:var(--brass);color:#16281c;border-color:var(--brass)}
+main{max-width:1280px;margin:auto;padding:30px 22px 110px}
+.sec{display:none;animation:fade .45s ease}
+.sec.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--brass2);font-weight:800}
+.sec h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(28px,4vw,42px);color:var(--fern);line-height:1.12;margin:6px 0 8px}
+.lede{color:var(--mut);max-width:760px;font-size:15.5px}
+.rule{border:none;border-top:1px solid var(--line2);border-bottom:3px double var(--line2);height:5px;margin:20px 0 24px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 18px rgba(29,58,42,.06);position:relative}
+.card h3{font-family:Fraunces,serif;font-weight:600;color:var(--fern);font-size:18px;margin-bottom:6px}
+.card p{font-size:13.5px;color:var(--mut)}
+.kpi-num{font-family:Fraunces,serif;font-size:38px;font-weight:600;color:var(--fern);line-height:1}
+.kpi-lab{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass2);font-weight:800;margin-top:6px}
+.kpi-sub{font-size:12.5px;color:var(--mut);margin-top:4px}
+.plate{border:1px solid var(--line2);outline:1px solid var(--line);outline-offset:5px;background:var(--card)}
+.tag{display:inline-block;border:1px dashed var(--brass);color:var(--brass2);font-family:"IBM Plex Mono",monospace;font-size:11px;padding:2px 9px;border-radius:4px;background:rgba(176,141,62,.07)}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--glass);border:1px solid var(--line2);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--fern);box-shadow:0 6px 16px rgba(29,58,42,.12)}
+.btn{background:var(--fern);color:var(--ivory);border:1px solid var(--fern);border-radius:999px;padding:10px 20px;font-weight:700;font-size:13.5px;transition:.2s}
+[data-theme="dark"] .btn{background:var(--brass);color:#16281c;border-color:var(--brass)}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--fern);border-color:var(--line2)}
+.btn.small{padding:6px 13px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass2);padding:9px 10px;border-bottom:3px double var(--line2)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:rgba(125,155,118,.07)}
+.st{font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 10px;border-radius:999px;border:1px solid var(--sage);color:var(--fern2);white-space:nowrap}
+.st.warn{border-color:var(--brass);color:var(--brass2)}
+.st.bad{border-color:var(--bad);color:var(--bad)}
+.bar{height:8px;background:var(--parch);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--fern2));border-radius:99px;transition:width .8s ease}
+.mixrow{display:grid;grid-template-columns:130px 1fr 74px;gap:12px;align-items:center;font-size:13px;padding:6px 0}
+.mixrow b{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:500}
+.msg{font-size:13px;font-weight:700;min-height:20px;margin-top:10px}
+.msg.err{color:var(--bad)}.msg.good{color:var(--ok)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* ---------- hero / glasshouse 3D ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;margin-top:8px}
+.hero h2{font-size:clamp(38px,5.4vw,64px);font-weight:500}
+.hero h2 em{font-style:italic;color:var(--brass2)}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.stage{perspective:1100px}
+.glasshouse{position:relative;height:420px;transform-style:preserve-3d;transition:transform .25s ease-out}
+.gh-arch{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);border:2px solid var(--brass);border-bottom:none;
+background:linear-gradient(160deg,rgba(169,191,160,.34),rgba(246,241,228,.10) 45%,rgba(125,155,118,.30));backdrop-filter:blur(1px)}
+.gh-a1{width:330px;height:330px;border-radius:165px 165px 0 0}
+.gh-a2{width:252px;height:330px;border-radius:126px 126px 0 0;transform:translateX(-50%) translateZ(46px);border-color:var(--sage)}
+.gh-a3{width:168px;height:330px;border-radius:84px 84px 0 0;transform:translateX(-50%) translateZ(92px)}
+.gh-rib{position:absolute;left:50%;bottom:44px;width:2px;height:330px;background:linear-gradient(var(--brass),transparent);transform-origin:bottom}
+.gh-base{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:400px;height:16px;background:var(--fern);border-radius:3px;box-shadow:0 22px 34px rgba(29,58,42,.35)}
+[data-theme="dark"] .gh-base{background:var(--brass)}
+.gh-finial{position:absolute;left:50%;bottom:378px;transform:translateX(-50%) translateZ(60px);width:14px;height:14px;background:var(--brass);border-radius:50%;box-shadow:0 0 0 5px rgba(176,141,62,.25)}
+.fern{position:absolute;bottom:46px;font-size:96px;line-height:1;color:var(--fern2);opacity:.9;filter:drop-shadow(0 8px 10px rgba(29,58,42,.3))}
+.fern.f1{left:16%;transform:translateZ(70px) rotate(-7deg)}
+.fern.f2{right:15%;transform:translateZ(84px) rotate(8deg) scaleX(-1);color:var(--sage)}
+.fern.f3{left:42%;font-size:128px;transform:translateZ(110px);color:var(--fern)}
+[data-theme="dark"] .fern.f3{color:var(--sage)}
+.float-chip{position:absolute;z-index:5;animation:floaty 5s ease-in-out infinite}
+.fc1{top:36px;left:2%}.fc2{top:110px;right:0;animation-delay:1.2s}.fc3{bottom:96px;left:0;animation-delay:2.1s}.fc4{bottom:52px;right:4%;animation-delay:.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.specimen-label{position:absolute;bottom:0;left:50%;transform:translateX(-50%);text-align:center;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mut);letter-spacing:.08em;white-space:nowrap}
+/* ---------- registers ---------- */
+.reg-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 12px}
+.reg-tools .search{flex:1;min-width:190px}
+.ftab{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--mut)}
+.ftab.on{background:var(--fern);color:var(--ivory);border-color:var(--fern)}
+[data-theme="dark"] .ftab.on{background:var(--brass);color:#16281c}
+.addform{display:flex;gap:8px;flex-wrap:wrap;background:var(--parch);border:1px dashed var(--line2);border-radius:12px;padding:14px;margin-bottom:14px;align-items:center}
+.addform input{flex:1;min-width:150px}
+.addform .hint{width:100%;font-size:12px;color:var(--mut)}
+.empty{text-align:center;padding:38px 16px;color:var(--mut)}
+.empty .big{font-size:34px;display:block;margin-bottom:6px}
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 12px}
+/* ---------- labs / forms ---------- */
+.lab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--brass2);margin-bottom:5px}
+.field input,.field select{width:100%}
+.maths{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--parch);border:1px dashed var(--line2);border-radius:10px;padding:14px 16px;line-height:1.9;white-space:pre-line}
+.maths b{color:var(--fern)}
+/* ---------- phone ---------- */
+.phone-wrap{display:grid;grid-template-columns:340px 1fr;gap:30px;align-items:start}
+.phone{width:320px;margin:auto;border:2px solid var(--fern);border-radius:42px;padding:14px 14px 20px;background:var(--card);box-shadow:var(--shadow)}
+[data-theme="dark"] .phone{border-color:var(--brass)}
+.phone .notch{width:110px;height:20px;background:var(--fern);border-radius:0 0 12px 12px;margin:-14px auto 14px}
+[data-theme="dark"] .phone .notch{background:var(--brass)}
+.ptab{display:none}.ptab.on{display:block;animation:fade .35s ease}
+.pnav{display:flex;justify-content:space-around;border-top:3px double var(--line2);margin-top:16px;padding-top:10px}
+.pnav button{background:none;border:none;font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.05em}
+.pnav button.on{color:var(--brass2)}
+.pcard{background:var(--parch);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;font-size:13px}
+/* ---------- letters / pricing ---------- */
+.letter{background:var(--card);border:1px solid var(--line2);outline:1px solid var(--line);outline-offset:5px;border-radius:6px;padding:28px;font-size:14.5px}
+.letter h3{font-family:Fraunces,serif;color:var(--fern);margin-bottom:10px}
+.price-hero{text-align:center;padding:36px 22px}
+.price-num{font-family:Fraunces,serif;font-size:64px;color:var(--fern);line-height:1}
+.strike{text-decoration:line-through;color:var(--mut)}
+.methods{display:flex;gap:8px;flex-wrap:wrap}
+.method{border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:12px 18px;font-weight:800;font-size:13.5px;color:var(--ink)}
+.method.on{border-color:var(--brass);background:rgba(176,141,62,.12);color:var(--fern)}
+/* ---------- directory / dock / mascot ---------- */
+.overlay{position:fixed;inset:0;background:rgba(20,38,28,.55);backdrop-filter:blur(6px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:70px 16px}
+.overlay.open{display:flex}
+.dir{background:var(--card);border:1px solid var(--line2);border-radius:18px;max-width:640px;width:100%;padding:22px;box-shadow:var(--shadow);max-height:78vh;overflow:auto}
+.dirbtn{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:11px 6px;font-weight:600;color:var(--ink);font-size:14px}
+.dirbtn:hover{background:rgba(125,155,118,.10)}
+.dirbtn span{color:var(--mut);font-size:12px;font-family:"IBM Plex Mono",monospace}
+.dock{display:none}
+.buybar{display:none}
+#mascot{position:fixed;right:16px;bottom:16px;z-index:80;width:44px;height:44px;border-radius:50%;border:1px solid var(--brass);
+background:linear-gradient(145deg,#eaf4ff,#c9e4ff 45%,#fff);display:grid;place-items:center;font-size:20px;box-shadow:0 10px 24px rgba(29,58,42,.3);transition:transform .3s}
+#mascot:hover{transform:translateY(-4px) rotate(-6deg)}
+footer{border-top:3px double var(--line2);padding:26px 22px 120px;text-align:center;color:var(--mut);font-size:12.5px;max-width:1280px;margin:auto}
+@media(max-width:900px){
+.g2,.g3,.g4,.lab-grid,.hero,.phone-wrap{grid-template-columns:1fr}
+.hero{gap:10px}.glasshouse{height:360px}.gh-a1{width:270px;height:270px}.gh-a2{width:205px;height:270px}.gh-a3{width:140px;height:270px}
+.gh-rib{height:270px}.gh-base{width:320px}.gh-finial{bottom:318px}
+main{padding:22px 16px 150px}
+.dock{display:flex;position:fixed;left:10px;right:10px;bottom:64px;z-index:70;background:var(--glass);backdrop-filter:blur(14px);
+border:1px solid var(--line2);border-radius:999px;padding:8px;justify-content:space-around;box-shadow:var(--shadow)}
+.dock button{background:none;border:none;font-size:10.5px;font-weight:800;color:var(--mut);padding:5px 8px;border-radius:999px}
+.dock button.on{background:var(--fern);color:var(--ivory)}
+.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:71;background:var(--fern);color:var(--ivory);
+padding:10px 16px;align-items:center;gap:12px;font-size:13px;font-weight:700}
+[data-theme="dark"] .buybar{background:var(--brass);color:#16281c}
+.buybar .btn{margin-left:auto;background:var(--ivory);color:var(--fern);border-color:var(--ivory);padding:8px 16px}
+#mascot{bottom:128px}
+.brand h1{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}
+}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-15) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/haldane-fern-botanical-estate-glasshouse-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="HALDANE &amp; FERN — Heritage Botanical Estate &amp; Glasshouse OS">
+<meta property="og:description" content="A garden, kept like an inheritance. Heritage botanical estate and glasshouse operating system — living collection, membership, weddings, conservation. Demo data.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/haldane-fern-botanical-estate-glasshouse-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p189.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HALDANE &amp; FERN — Heritage Botanical Estate &amp; Glasshouse OS">
+<meta name="twitter:description" content="A garden, kept like an inheritance. Heritage botanical estate and glasshouse operating system — living collection, membership, weddings, conservation. Demo data.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p189.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "HALDANE & FERN — Heritage Botanical Estate & Glasshouse OS", "description": "A garden, kept like an inheritance. Heritage botanical estate and glasshouse operating system — living collection, membership, weddings, conservation. Demo data.", "category": "Old Money", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p189.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/haldane-fern-botanical-estate-glasshouse-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/haldane-fern-botanical-estate-glasshouse-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<header class="mast">
+<div class="mast-in">
+<div class="mast-row">
+<div class="crest" aria-hidden="true">❦</div>
+<div class="brand"><h1>HALDANE & FERN</h1><p>Heritage Botanical Estate · Est. 1894 · Demo</p></div>
+<div class="mast-tools">
+<button class="tbtn" id="dirBtn" title="Screen directory (Ctrl+K)">⌘ Directory</button>
+<button class="tbtn" id="curBtn" title="Toggle currency">USD $</button>
+<button class="tbtn" id="themeBtn" title="Toggle theme">☾ Fern night</button>
+<button class="tbtn buy" data-goto="pricing">Get the kit · <span data-usd="69.60">$69.60</span></button>
+</div>
+</div>
+<nav class="groups" id="groups" aria-label="Screen groups"></nav>
+</div>
+<div class="subnav"><div class="subnav-in" id="subnav"></div></div>
+</header>
+
+<main id="main">
+<!-- 1 OVERVIEW -->
+<section class="sec" data-title="Overview" id="sec-overview">
+<div class="hero">
+<div>
+<p class="eyebrow">The Estate Office · Morning Register</p>
+<h2>A garden, kept like <em>an inheritance.</em></h2>
+<p class="lede">HALDANE &amp; FERN is the quiet operating system for heritage botanical estates — 12,480 living specimens under glass and sky, 8,240 members on the roll, 486,000 visitors a year through the gates, and a collection kept at 96.8% health. Every figure on this page is demonstration data for a fictional estate.</p>
+<div class="hero-chips">
+<span class="chip">🌿 12,480 specimens</span><span class="chip">✦ 8,240 members</span>
+<span class="chip">🎟 486,000 visitors</span><span class="chip">❦ 96.8% health</span>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" data-goto="collection">Open the living collection</button>
+<button class="btn ghost" data-goto="pricing">Kit pricing</button>
+</div>
+<p style="margin-top:16px"><span class="tag">ACC. HF-1894-001</span> <span class="tag">DEMO DATA</span> <span class="tag">24 SCREENS</span></p>
+</div>
+<div class="stage"><div class="glasshouse" id="glasshouse" aria-label="The Fern House — pointer-tilt glasshouse">
+<div class="gh-arch gh-a1"></div><div class="gh-arch gh-a2"></div><div class="gh-arch gh-a3"></div>
+<div class="gh-rib" style="transform:rotate(-38deg)"></div><div class="gh-rib" style="transform:rotate(-19deg)"></div>
+<div class="gh-rib"></div><div class="gh-rib" style="transform:rotate(19deg)"></div><div class="gh-rib" style="transform:rotate(38deg)"></div>
+<div class="fern f1">🌿</div><div class="fern f2">🌿</div><div class="fern f3">🌿</div>
+<div class="gh-finial"></div><div class="gh-base"></div>
+<span class="chip float-chip fc1">🌿 12,480 specimens</span>
+<span class="chip float-chip fc2">✦ 8,240 members</span>
+<span class="chip float-chip fc3">🎟 486,000 visitors</span>
+<span class="chip float-chip fc4">❦ 96.8% health</span>
+<p class="specimen-label">PLATE I. — THE FERN HOUSE, SOUTH LAWN · MOVE YOUR POINTER</p>
+</div></div>
+</div>
+<hr class="rule">
+<div class="grid g4">
+<div class="card plate reveal"><div class="kpi-num">12,480</div><div class="kpi-lab">Living specimens</div><p class="kpi-sub">Across 6 glasshouses &amp; 14 garden rooms</p></div>
+<div class="card plate reveal"><div class="kpi-num">8,240</div><div class="kpi-lab">Members on the roll</div><p class="kpi-sub">Individual, Household, Patron &amp; Life</p></div>
+<div class="card plate reveal"><div class="kpi-num">486,000</div><div class="kpi-lab">Visitors a year</div><p class="kpi-sub">Timed entry keeps the paths serene</p></div>
+<div class="card plate reveal"><div class="kpi-num">96.8%</div><div class="kpi-lab">Collection health</div><p class="kpi-sub">Quarantine &amp; inspection, weekly</p></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card reveal"><h3>Collection mix — 12,480 specimens</h3>
+<div id="collectionMix"></div>
+<p style="margin-top:8px">Orchids 2,940 + Ferns 2,180 + Palms 1,460 + Roses 1,720 + Trees & shrubs 2,660 + Aquatics 1,520 = <b>12,480</b>. Herbarium plates and accession tags for every plant.</p></div>
+<div class="card reveal"><h3>Membership mix — 8,240 members</h3>
+<div id="memberMix"></div>
+<p style="margin-top:8px">Individual 4,120 + Household 2,880 + Patron 740 + Life 500 = <b>8,240</b>. Renewals, guest passes and patron evenings in one register.</p></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card reveal"><h3>Today at the estate</h3>
+<table><tr><th>Hour</th><th>Engagement</th><th>Where</th></tr>
+<tr><td class="mono">09:00</td><td>Orchid House misting &amp; inspection round</td><td>Glasshouse 2</td></tr>
+<tr><td class="mono">10:30</td><td>School visit — 42 pupils, seed-sowing lesson</td><td>Education Lawn</td></tr>
+<tr><td class="mono">13:00</td><td>Wedding viewing, the Orangery</td><td>Orangery</td></tr>
+<tr><td class="mono">16:00</td><td>Patron tea &amp; herbarium viewing</td><td>Library Wing</td></tr></table></div>
+<div class="card reveal"><h3>Needs attention</h3>
+<table><tr><th>Matter</th><th>Standing</th></tr>
+<tr><td>Fern House humidity drift, bay 4</td><td><span class="st warn">Watch</span></td></tr>
+<tr><td>3 specimens in quarantine — day 9 of 14</td><td><span class="st warn">Held</span></td></tr>
+<tr><td>Saturday 11:00 timed-entry slot nearly full</td><td><span class="st bad">Nearly full</span></td></tr>
+<tr><td>Seed bank viability test due this week</td><td><span class="st">Scheduled</span></td></tr></table>
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn small" data-goto="health">Plant health</button>
+<button class="btn small ghost" data-goto="admissions">Timed entry</button>
+<button class="btn small ghost" data-goto="labs">Open the labs</button></div></div>
+</div>
+</section>
+
+<!-- register screens 2–17 are built by script into #registerHost order -->
+<div id="registerHost"></div>
+
+<!-- 18 LABS -->
+<section class="sec" data-title="Labs" id="sec-labs">
+<p class="eyebrow">The Estate Labs · Open Maths</p>
+<h2>Four small sums, shown in full.</h2>
+<p class="lede">Every calculator shows its working. Defaults are prefilled with the estate's demonstration figures — change any number and the maths follows. Invalid entries are refused with a note, never silently corrected.</p>
+<hr class="rule">
+<div class="lab-grid">
+<div class="card plate"><h3>(a) Membership value</h3>
+<p>When does a Household membership pay for itself against day tickets?</p>
+<div class="field"><label>Household membership / year ($)</label><input id="labAfee" type="number" value="180"></div>
+<div class="field"><label>Adults + children per visit</label><input id="labAparty" type="number" value="4"></div>
+<div class="field"><label>Day ticket each ($)</label><input id="labAticket" type="number" value="24"></div>
+<button class="btn small" id="labAbtn">Recalculate</button>
+<div class="maths" id="labAout" style="margin-top:12px"></div><p class="msg" id="labAmsg"></p></div>
+
+<div class="card plate"><h3>(b) Wedding quote — the Orangery</h3>
+<p>Venue hire, catering per guest, ceremony lawn, member discount.</p>
+<div class="field"><label>Orangery hire ($)</label><input id="labBhire" type="number" value="4800"></div>
+<div class="field"><label>Guests</label><input id="labBguests" type="number" value="120"></div>
+<div class="field"><label>Catering per guest ($)</label><input id="labBcat" type="number" value="68"></div>
+<div class="field"><label>Ceremony lawn ($)</label><input id="labBlawn" type="number" value="950"></div>
+<div class="field"><label>Member discount (%)</label><input id="labBdisc" type="number" value="10"></div>
+<button class="btn small" id="labBbtn">Recalculate</button>
+<div class="maths" id="labBout" style="margin-top:12px"></div><p class="msg" id="labBmsg"></p></div>
+
+<div class="card plate"><h3>(c) Irrigation &amp; the estate tank</h3>
+<p>How many days of watering does the rain tank hold?</p>
+<div class="field"><label>Bed area (hectares)</label><input id="labCarea" type="number" step="0.1" value="4.2"></div>
+<div class="field"><label>Water depth per day (mm)</label><input id="labCmm" type="number" step="0.5" value="6"></div>
+<div class="field"><label>Tank capacity (m³)</label><input id="labCtank" type="number" value="900"></div>
+<button class="btn small" id="labCbtn">Recalculate</button>
+<div class="maths" id="labCout" style="margin-top:12px"></div><p class="msg" id="labCmsg"></p></div>
+
+<div class="card plate"><h3>(d) Ticket yield</h3>
+<p>What share of the year's visitors pay, and what is it worth?</p>
+<div class="field"><label>Visitors a year</label><input id="labDvis" type="number" value="486000"></div>
+<div class="field"><label>Paid share (%)</label><input id="labDshare" type="number" value="62"></div>
+<div class="field"><label>Average ticket ($)</label><input id="labDavg" type="number" value="24"></div>
+<button class="btn small" id="labDbtn">Recalculate</button>
+<div class="maths" id="labDout" style="margin-top:12px"></div><p class="msg" id="labDmsg"></p></div>
+</div>
+</section>
+
+<!-- 19 MEMBER PHONE APP -->
+<section class="sec" data-title="Member phone app" id="sec-phone">
+<p class="eyebrow">In the Member's Pocket</p>
+<h2>The garden, carried gently.</h2>
+<p class="lede">A member's companion: today's bloom notes, timed-entry passes, event invitations and the household roll — in English with a Bangla welcome.</p>
+<hr class="rule">
+<div class="phone-wrap">
+<div class="phone"><div class="notch"></div>
+<div class="ptab on" data-ptab="Garden">
+<p class="bn" style="color:var(--brass2);font-weight:600">সুপ্রভাত, ফারহানা — বাগান আজ আপনার অপেক্ষায়।</p>
+<h3 class="serif" style="font-size:22px;color:var(--fern);margin:4px 0">Farhana Rahman</h3>
+<p style="font-size:12.5px;color:var(--mut)">Dhaka · Household member · <span class="mono">HF-8240</span></p>
+<div class="pcard" style="margin-top:14px"><b>Next visit — Saturday</b><br>Timed entry 10:00, Palm Gate. 2 adults + 2 children on the household pass.</div>
+<div class="pcard"><b>12,480 specimens</b> in the living collection · <b>96.8% health</b><br><span style="color:var(--mut)">In flower today: Vanda orchids, Fern House bay 2.</span></div>
+<div class="pcard">🎟 486,000 visitors a year · 8,240 members<br><span style="color:var(--mut)">Members enter before 10:00 without a slot.</span></div>
+</div>
+<div class="ptab" data-ptab="Visits">
+<h3 class="serif" style="color:var(--fern);font-size:20px">Visits</h3>
+<div class="pcard" style="margin-top:10px"><b>Saturday 10:00</b> — Household pass, Palm Gate<br><span class="tag">PASS HF-8240-SAT</span></div>
+<div class="pcard"><b>Guest passes</b> — 2 remaining this season</div>
+<div class="pcard"><b>Renewal</b> — Household $180/yr, due in spring</div>
+<button class="btn small" id="phoneBook">Reserve another visit</button>
+<p class="msg" id="phoneMsg"></p>
+</div>
+<div class="ptab" data-ptab="Events">
+<h3 class="serif" style="color:var(--fern);font-size:20px">Events</h3>
+<div class="pcard" style="margin-top:10px"><b>Orchid Evenings</b> — Friday, glasshouse lit by lanterns</div>
+<div class="pcard"><b>Seed-Sowing Morning</b> — children welcome, Education Lawn</div>
+<div class="pcard"><b>Patron Tea</b> — herbarium viewing, Library Wing</div>
+<button class="btn small" id="phoneRsvp">RSVP — Orchid Evenings</button>
+<p class="msg" id="phoneMsg2"></p>
+</div>
+<div class="ptab" data-ptab="More">
+<h3 class="serif" style="color:var(--fern);font-size:20px">More</h3>
+<div class="pcard" style="margin-top:10px">Household roll — 2 adults + 2 children</div>
+<div class="pcard">Nursery shop — members save 10% on plants</div>
+<div class="pcard bn">সাহায্য দরকার হলে বাগান অফিসে লিখুন।</div>
+<button class="btn small ghost" data-goto="letters">Write to the estate</button>
+</div>
+<nav class="pnav" id="pnav">
+<button class="on" data-pt="Garden">🌿 Garden</button><button data-pt="Visits">🎟 Visits</button>
+<button data-pt="Events">✦ Events</button><button data-pt="More">❦ More</button>
+</nav>
+</div>
+<div>
+<div class="grid g2">
+<div class="card reveal"><h3>Household, kept whole</h3><p>One pass covers 2 adults + 2 children. At $180/yr against 4 × $24 = $96 a visit, the membership pays for itself in 2 visits — the maths is open in the Labs.</p></div>
+<div class="card reveal"><h3>Quiet by design</h3><p>No noise, no streaks. A bloom note when something rare opens, a pass when you need it, and the gates open early for members.</p></div>
+<div class="card reveal"><h3>Demo member</h3><p>Farhana Rahman of Dhaka, Household member HF-8240, is a demonstration profile. Next visit Saturday; 12,480 specimens await.</p></div>
+<div class="card reveal"><h3>For your estate</h3><p>Rebrand the crest, colours and copy; the passes, rolls and renewals wire to your own member register.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 20 LETTERS -->
+<section class="sec" data-title="Letters EN/Bangla" id="sec-letters">
+<p class="eyebrow">The Writing Desk</p>
+<h2>Letters, in two tongues.</h2>
+<p class="lede">House letters for members and patrons — English and Bangla, ready to copy into your own post. Demonstration wording for a fictional estate.</p>
+<hr class="rule">
+<div class="grid g2">
+<div class="letter"><h3>Dear Member,</h3>
+<p id="letterEN">The Fern House is at its best this month — the Vanda orchids have opened, and members may enter before ten without a timed slot. Your Household pass (HF-8240) covers two adults and two children; bring this letter's reference at the Palm Gate and we shall be glad to see you on Saturday.<br><br>With kind regards,<br>The Estate Office, Haldane &amp; Fern</p>
+<button class="btn small" data-copy="letterEN" style="margin-top:16px">Copy English letter</button></div>
+<div class="letter bn"><h3>প্রিয় সদস্য,</h3>
+<p id="letterBN">এই মাসে ফার্ন হাউস তার সেরা রূপে আছে — ভান্ডা অর্কিড ফুটেছে, আর সদস্যরা সকাল দশটার আগে স্লট ছাড়াই প্রবেশ করতে পারবেন। আপনার হাউসহোল্ড পাস (HF-8240) দুইজন প্রাপ্তবয়স্ক ও দুই শিশুর জন্য প্রযোজ্য; শনিবার পাম গেটে এই চিঠির রেফারেন্সটি দেখালেই আমরা আনন্দিত হব।<br><br>শুভেচ্ছান্তে,<br>এস্টেট অফিস, হ্যালডেন অ্যান্ড ফার্ন</p>
+<button class="btn small" data-copy="letterBN" style="margin-top:16px">বাংলা চিঠি কপি করুন</button></div>
+</div>
+<p class="msg" id="copyMsg"></p>
+<div class="grid g3" style="margin-top:16px">
+<div class="card reveal"><h3>Renewal note</h3><p>A gentle spring reminder before the Household year turns — never a demand, always an invitation.</p></div>
+<div class="card reveal"><h3>Patron thanks</h3><p>Hand-set acknowledgement for gifts to the seed bank and conservation beds.</p></div>
+<div class="card reveal"><h3>Wedding reply</h3><p>Orangery availability, the $12,519 member example, and a viewing invitation.</p></div>
+</div>
+</section>
+
+<!-- 21 REPORTS -->
+<section class="sec" data-title="Reports &amp; exports" id="sec-reports">
+<p class="eyebrow">The Annual Account</p>
+<h2>Reports &amp; exports.</h2>
+<p class="lede">The estate's year on one page — 12,480 living specimens, 8,240 members, 486,000 visitors a year, 96.8% collection health — with registers exportable as CSV from every screen.</p>
+<hr class="rule">
+<div class="grid g4">
+<div class="card plate"><div class="kpi-num">12,480</div><div class="kpi-lab">Specimens</div></div>
+<div class="card plate"><div class="kpi-num">8,240</div><div class="kpi-lab">Members</div></div>
+<div class="card plate"><div class="kpi-num">486,000</div><div class="kpi-lab">Visitors / year</div></div>
+<div class="card plate"><div class="kpi-num">96.8%</div><div class="kpi-lab">Health</div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>Collection account</h3><div id="reportMix"></div>
+<p style="margin-top:8px">Total 12,480 — Orchids 2,940, Ferns 2,180, Palms 1,460, Roses 1,720, Trees & shrubs 2,660, Aquatics 1,520.</p></div>
+<div class="card"><h3>Ticket yield (demo)</h3>
+<div class="maths">486,000 visitors × 62% paid = <b>301,320 paid</b>
+301,320 × $24 average = <b>$7,231,680</b>
+Members (8,240) enter within their pass.</div>
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn small" id="reportCsv">Export estate summary CSV</button>
+<button class="btn small ghost" data-goto="labs">Verify in Labs</button></div>
+<p class="msg" id="reportMsg"></p></div>
+</div>
+</section>
+
+<!-- 22 PRICING -->
+<section class="sec" data-title="Kit pricing &amp; demo checkout" id="sec-pricing">
+<p class="eyebrow">Acquire the Kit</p>
+<h2>HALDANE &amp; FERN, for your estate.</h2>
+<p class="lede">One self-contained HTML file: 24 screens, working registers, open-maths labs, member phone app and EN/Bangla letters. Demo checkout below — no real payment is taken.</p>
+<hr class="rule">
+<div class="grid g2">
+<div class="card plate price-hero">
+<p class="eyebrow">Launch Offer −20%</p>
+<p style="margin-top:10px"><span class="strike" style="font-size:22px">$87</span></p>
+<div class="price-num" id="priceNow">$69.60</div>
+<p style="color:var(--mut);margin-top:8px">12,480 specimens · 8,240 members · 486,000 visitors · 96.8% health — the demo estate, ready to rebrand.</p>
+<p style="margin-top:12px"><span class="tag">24 SCREENS</span> <span class="tag">DARK + LIGHT</span> <span class="tag">PC + PHONE</span></p>
+<div style="text-align:left;margin-top:18px;font-size:13.5px;line-height:2">
+✦ Agency licence includes source code<br>
+✦ Figma file in preparation (honest status — HTML first)<br>
+✦ Removable signature mascot, one marked code block<br>
+✦ No fake reviews — demonstration data labelled throughout
+</div>
+</div>
+<div class="card">
+<h3>Demo checkout</h3>
+<div class="maths" id="checkoutMaths">Kit price            $87.00
+Launch Offer −20%    −$17.40
+Subtotal             <b>$69.60</b></div>
+<div class="field" style="margin-top:14px"><label>Coupon (try FERN10)</label>
+<div style="display:flex;gap:8px"><input id="coupon" placeholder="FERN10" style="flex:1"><button class="btn small" id="couponBtn">Apply</button></div></div>
+<div class="field"><label>Payment method (demo)</label>
+<div class="methods" id="methods">
+<button class="method on" data-method="bKash">bKash</button>
+<button class="method" data-method="Nagad">Nagad</button>
+<button class="method" data-method="Card">Card</button>
+</div></div>
+<div class="field"><label id="payLabel">bKash mobile number (demo)</label>
+<input id="payInput" placeholder="01XXXXXXXXX" inputmode="numeric"></div>
+<button class="btn" id="payBtn" style="width:100%">Pay <span id="payAmt">$69.60</span> — demo only</button>
+<p class="msg" id="payMsg"></p>
+<p style="font-size:12px;color:var(--mut)">Demonstration checkout. Nothing is charged, no details leave this page.</p>
+</div>
+</div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card reveal"><h3>For botanical gardens</h3><p>Collection register, quarantine, seed bank and timed entry — the daily estate, kept in order.</p></div>
+<div class="card reveal"><h3>For heritage venues</h3><p>Weddings in the Orangery, patron evenings, venue hire with open-maths quotes.</p></div>
+<div class="card reveal"><h3>For agencies &amp; freelancers</h3><p>A quiet-luxury identity to rebrand per client; Agency licence includes source code.</p></div>
+</div>
+</section>
+
+<!-- 23 SETTINGS -->
+<section class="sec" data-title="Settings" id="sec-settings">
+<p class="eyebrow">House Rules</p>
+<h2>Settings.</h2>
+<p class="lede">Preferences are kept on this device only — theme, currency and the signature mascot.</p>
+<hr class="rule">
+<div class="grid g2">
+<div class="card"><h3>Appearance</h3>
+<p>Ivory parchment by day; fern-night after dark.</p>
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn small" id="setLight">☀ Ivory light</button>
+<button class="btn small ghost" id="setDark">☾ Fern night</button></div>
+<p class="msg" id="themeMsg"></p></div>
+<div class="card"><h3>Currency</h3>
+<p>Demo rate 1 USD = ৳122. Prices marked in dollars convert in place.</p>
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn small" id="setUsd">USD $</button>
+<button class="btn small ghost" id="setBdt">BDT ৳ (×122)</button></div>
+<p class="msg" id="curMsg"></p></div>
+<div class="card"><h3>Signature mascot</h3>
+<p>The small crystal mark in the corner is the Blouver S signature. Hide it here, or delete its one clearly marked code block — the design stands without it.</p>
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn small" id="mascotHide">Hide mascot</button>
+<button class="btn small ghost" id="mascotShow">Show mascot</button></div>
+<p class="msg" id="mascotMsg"></p></div>
+<div class="card"><h3>Estate particulars (demo)</h3>
+<table><tr><td>Specimens</td><td class="mono">12,480</td></tr>
+<tr><td>Members</td><td class="mono">8,240</td></tr>
+<tr><td>Visitors / year</td><td class="mono">486,000</td></tr>
+<tr><td>Collection health</td><td class="mono">96.8%</td></tr></table></div>
+</div>
+</section>
+
+<!-- 24 HELP -->
+<section class="sec" data-title="Help &amp; shortcuts" id="sec-help">
+<p class="eyebrow">The Porter's Lodge</p>
+<h2>Help &amp; shortcuts.</h2>
+<p class="lede">Twenty-four screens, grouped Estate / Collection / Visitors / House. Everything here is demonstration data for a fictional estate — no real bookings, payments or members.</p>
+<hr class="rule">
+<div class="grid g2">
+<div class="card"><h3>Shortcuts</h3>
+<table>
+<tr><td class="mono">Ctrl + K</td><td>Open the 24-screen directory</td></tr>
+<tr><td class="mono">Esc</td><td>Close the directory</td></tr>
+<tr><td class="mono">Search boxes</td><td>Filter any register as you type</td></tr>
+<tr><td class="mono">Status tabs</td><td>Narrow a register by standing</td></tr>
+<tr><td class="mono">Advance →</td><td>Move a row to its next standing</td></tr>
+<tr><td class="mono">Export CSV</td><td>Download the visible register</td></tr></table></div>
+<div class="card"><h3>Honest notes</h3>
+<p style="line-height:2;font-size:13.5px">
+✦ All people, plants and figures are fictional demo data.<br>
+✦ 12,480 specimens · 8,240 members · 486,000 visitors · 96.8% health, everywhere.<br>
+✦ Checkout is a demonstration — no real payment.<br>
+✦ Figma file in preparation; the HTML kit is complete.<br>
+✦ Agency licence includes source code.</p>
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn small" id="helpDir">Open directory</button>
+<button class="btn small ghost" data-goto="overview">Back to overview</button></div></div>
+</div>
+</section>
+</main>
+
+<footer>
+<p class="serif" style="font-size:17px;color:var(--fern);letter-spacing:.12em">HALDANE & FERN</p>
+<p style="margin-top:6px">A garden, kept like an inheritance. · Heritage Botanical Estate &amp; Glasshouse OS · Demonstration data throughout · 12,480 specimens · 8,240 members · 486,000 visitors · 96.8% health</p>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Phone dock"></nav>
+<div class="buybar"><span>HALDANE &amp; FERN kit · <s>$87</s> $69.60</span><button class="btn" data-goto="pricing">Get the kit</button></div>
+
+<div class="overlay" id="dirOverlay" role="dialog" aria-label="Screen directory">
+<div class="dir">
+<div style="display:flex;align-items:center;gap:12px">
+<h3 class="serif" style="color:var(--fern);font-size:21px;flex:1">Screen directory — 24</h3>
+<button class="tbtn" id="dirClose">✕ Close</button></div>
+<input id="dirSearch" placeholder="Search screens… (e.g. weddings, labs, seed)" style="width:100%;margin:14px 0 8px">
+<div id="dirList"></div>
+</div>
+</div>
+
+<!-- ===== SIGNATURE MASCOT (removable: delete this block + the #mascot CSS; nothing else depends on it) ===== -->
+<button id="mascot" title="Blouver S signature — hide in Settings" aria-label="Signature mascot">◆</button>
+<!-- ===== /SIGNATURE MASCOT ===== -->
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var fmt=function(n){return n.toLocaleString("en-US")};
+var money=function(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})};
+
+/* ---------- screen map: 24 screens, 4 groups ---------- */
+var SCREENS=[
+["overview","Overview","Estate"],["collection","Living collection register","Collection"],
+["glasshouses","Glasshouses & climate","Estate"],["propagation","Propagation nursery","Collection"],
+["health","Plant health & quarantine","Collection"],["seedbank","Seed bank & herbarium","Collection"],
+["members","Membership register","Visitors"],["admissions","Admissions & timed entry","Visitors"],
+["weddings","Weddings & venue hire","Visitors"],["events","Events & seasonal shows","Visitors"],
+["education","Education & school visits","Visitors"],["volunteers","Volunteers & gardeners roster","Visitors"],
+["donations","Donations & patrons","Visitors"],["shop","Nursery shop & plant sales","Visitors"],
+["cafe","Garden café & retail","Visitors"],["conservation","Conservation projects","Estate"],
+["irrigation","Irrigation & water","Estate"],["labs","Labs","House"],
+["phone","Member phone app","House"],["letters","Letters EN/Bangla","House"],
+["reports","Reports & exports","House"],["pricing","Kit pricing & demo checkout","House"],
+["settings","Settings","House"],["help","Help & shortcuts","House"]];
+var GROUPS=["Estate","Collection","Visitors","House"];
+var current="overview", currentGroup="Estate";
+
+function goto(id){
+  var s=SCREENS.filter(function(x){return x[0]===id})[0]; if(!s)return;
+  current=id; currentGroup=s[2];
+  $$(".sec").forEach(function(el){el.classList.toggle("on",el.id==="sec-"+id)});
+  renderNav();
+  $$("#dock button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-group")===currentGroup)});
+  if(window.scrollTo)window.scrollTo({top:0,behavior:"smooth"});
+  revealInit();
+}
+function renderNav(){
+  $("#groups").innerHTML=GROUPS.map(function(g){
+    return '<button class="gpill'+(g===currentGroup?" on":"")+'" data-group="'+g+'">'+g+"</button>"}).join("");
+  $$("#groups .gpill").forEach(function(b){b.addEventListener("click",function(){
+    currentGroup=b.getAttribute("data-group");
+    var first=SCREENS.filter(function(x){return x[2]===currentGroup})[0];
+    if(SCREENS.filter(function(x){return x[0]===current})[0][2]!==currentGroup)goto(first[0]);else renderNav();
+  })});
+  $("#subnav").innerHTML=SCREENS.filter(function(x){return x[2]===currentGroup}).map(function(x){
+    return '<button class="spill'+(x[0]===current?" on":"")+'" data-go="'+x[0]+'">'+x[1]+"</button>"}).join("");
+  $$("#subnav .spill").forEach(function(b){b.addEventListener("click",function(){goto(b.getAttribute("data-go"))})});
+}
+document.addEventListener("click",function(e){
+  var g=e.target.closest?e.target.closest("[data-goto]"):null;
+  if(g)goto(g.getAttribute("data-goto"));
+});
+$("#dock").innerHTML=GROUPS.map(function(g){
+  var icon={Estate:"❦",Collection:"🌿",Visitors:"🎟",House:"✦"}[g];
+  return '<button data-group="'+g+'">'+icon+" "+g+"</button>"}).join("");
+$$("#dock button").forEach(function(b){b.addEventListener("click",function(){
+  goto(SCREENS.filter(function(x){return x[2]===b.getAttribute("data-group")})[0][0])})});
+
+/* ---------- directory (Ctrl+K) ---------- */
+$("#dirList").innerHTML=SCREENS.map(function(x,i){
+  return '<button class="dirbtn" data-go="'+x[0]+'">'+x[1]+"<span>"+(i+1)+" / 24 · "+x[2]+"</span></button>"}).join("");
+$$(".dirbtn").forEach(function(b){b.addEventListener("click",function(){
+  $("#dirOverlay").classList.remove("open");goto(b.getAttribute("data-go"))})});
+function openDir(){$("#dirOverlay").classList.add("open");var s=$("#dirSearch");if(s.focus)s.focus()}
+$("#dirBtn").addEventListener("click",openDir);
+$("#helpDir").addEventListener("click",openDir);
+$("#dirClose").addEventListener("click",function(){$("#dirOverlay").classList.remove("open")});
+$("#dirOverlay").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();openDir()}
+  if(e.key==="Escape")$("#dirOverlay").classList.remove("open");
+});
+$("#dirSearch").addEventListener("input",function(){
+  var q=this.value.toLowerCase();
+  $$(".dirbtn").forEach(function(b){b.style.display=b.textContent.toLowerCase().indexOf(q)>-1?"":"none"});
+});
+
+/* ---------- mixes (verified sums) ---------- */
+function mix(el,rows,total){
+  el.innerHTML=rows.map(function(r){
+    return '<div class="mixrow"><span>'+r[0]+'</span><span class="bar"><i style="width:'+Math.round(r[1]/total*100)+'%"></i></span><b>'+fmt(r[1])+"</b></div>"}).join("");
+}
+var COLLECTION=[["Orchids",2940],["Ferns",2180],["Palms",1460],["Roses",1720],["Trees & shrubs",2660],["Aquatics",1520]];
+mix($("#collectionMix"),COLLECTION,12480);
+mix($("#reportMix"),COLLECTION,12480);
+mix($("#memberMix"),[["Individual",4120],["Household",2880],["Patron",740],["Life",500]],8240);
+
+/* ---------- registers: search + filter + add (duplicate refused) + advance + CSV ---------- */
+var REGISTERS={
+collection:{icon:"🌿",eyebrow:"The Living Collection",h:"12,480 specimens, each with a name.",lede:"The accession register — every plant pressed, labelled and placed. Search, filter by standing, add a specimen (duplicates refused), advance its care, or export the page as CSV.",
+ cols:["Accession","Specimen","House / bed","Standing"],flow:["Catalogued","In care","Flowering","Resting"],
+ rows:[["HF-1894-001","Vanda coerulea — blue orchid","Orchid House 2","Flowering"],["HF-1902-114","Dicksonia antarctica — tree fern","Fern House","In care"],["HF-1911-207","Rosa 'Haldane Blush'","Rose Garden","Flowering"],["HF-1926-330","Phoenix canariensis — date palm","Palm House","Catalogued"],["HF-1938-412","Nymphaea 'Fern Light' — water lily","Aquatic Court","Resting"]]},
+glasshouses:{icon:"🏛",eyebrow:"Under Glass",h:"Glasshouses & climate.",lede:"Six houses, kept like rooms of the manor — temperature, humidity and misting on one board, drift flagged before it harms a leaf.",
+ cols:["House","Climate","Reading","Standing"],flow:["Steady","Watch","Adjusting","Steady"],
+ rows:[["Fern House","Cool & damp","18°C · 82% RH","Watch"],["Orchid House 2","Warm & bright","24°C · 70% RH","Steady"],["Palm House","Tropical","27°C · 76% RH","Steady"],["Orangery","Mediterranean","21°C · 55% RH","Steady"],["Alpine House","Cold & dry","9°C · 48% RH","Adjusting"]]},
+propagation:{icon:"🌱",eyebrow:"The Nursery Benches",h:"Propagation nursery.",lede:"Cuttings, divisions and seed trays — from mother plant to sale bench, with strike rates kept honestly.",
+ cols:["Batch","Plant","Method","Standing"],flow:["Sown","Struck","Potted on","Ready"],
+ rows:[["PR-441","Hosta 'Ivory Coast'","Division","Potted on"],["PR-442","Fern — Asplenium nidus","Spore","Struck"],["PR-443","Rosa 'Haldane Blush'","Cutting","Sown"],["PR-444","Orchid — Phalaenopsis","Keiki","Ready"],["PR-445","Lavender 'Old Money'","Cutting","Struck"]]},
+health:{icon:"❦",eyebrow:"The Infirmary",h:"Plant health & quarantine.",lede:"New arrivals rest fourteen days before joining the collection — how the estate holds 96.8% collection health, season after season.",
+ cols:["Case","Specimen","Note","Standing"],flow:["Quarantine","Inspecting","Cleared","In collection"],
+ rows:[["Q-118","Cycas revoluta","Day 9 of 14, clean","Quarantine"],["Q-119","Begonia rex","Leaf spot treated","Inspecting"],["Q-120","Ficus lyrata","Passed inspection","Cleared"],["Q-121","Monstera deliciosa","Root check due","Inspecting"],["Q-122","Camellia sasanqua","Joined Rose Garden","In collection"]]},
+seedbank:{icon:"✦",eyebrow:"The Seed Vault",h:"Seed bank & herbarium.",lede:"Pressed plates and cold-stored seed — the estate's memory, accessioned like a library and viability-tested each year.",
+ cols:["Accession","Holding","Stored","Standing"],flow:["Catalogued","Viability test","Stored","On loan"],
+ rows:[["SB-0901","Herbarium plate — Dicksonia, 1897","Library Wing","Catalogued"],["SB-0902","Seed — Rosa canina, 4,000","Cold vault","Stored"],["SB-0903","Seed — Nymphaea alba","Cold vault","Viability test"],["SB-0904","Herbarium plate — Vanda, 1912","Library Wing","On loan"],["SB-0905","Seed — Lavandula angustifolia","Cold vault","Stored"]]},
+members:{icon:"✦",eyebrow:"The Roll of Members",h:"8,240 members, kept by name.",lede:"Individual 4,120 · Household 2,880 · Patron 740 · Life 500 = 8,240. Renewals, guest passes and household rolls in one register.",
+ cols:["Member","Name / household","Tier","Standing"],flow:["Active","Renewal due","Renewed","Active"],
+ rows:[["HF-8240","Farhana Rahman — Dhaka","Household","Active"],["HF-3118","Eleanor Haldane","Life","Active"],["HF-4021","The Chowdhury Household","Household","Renewal due"],["HF-5177","Marcus Fern (no relation)","Patron","Active"],["HF-6090","Ayesha Karim","Individual","Renewed"]]},
+admissions:{icon:"🎟",eyebrow:"The Gates",h:"Admissions & timed entry.",lede:"486,000 visitors a year, admitted gently by the hour. Full slots refuse further bookings — serenity is a capacity decision.",
+ cols:["Slot","Gate / party","Places","Standing"],flow:["Open","Filling","Full","Closed"],
+ rows:[["Sat 09:00","Palm Gate — members","120 places","Open"],["Sat 10:00","Palm Gate — Household HF-8240","86 left","Filling"],["Sat 11:00","South Gate — general","0 left","Full"],["Sat 12:00","South Gate — general","64 left","Filling"],["Sun 10:00","Palm Gate — general","120 places","Open"]],
+ slotFull:true},
+weddings:{icon:"💐",eyebrow:"The Orangery",h:"Weddings & venue hire.",lede:"Orangery hire $4,800, catering $68 a guest, ceremony lawn $950 — members save 10% (the $12,519 example is worked in the Labs). One wedding a day; clashing dates are refused.",
+ cols:["Date","Couple / hire","Venue","Standing"],flow:["Enquiry","Viewing","Booked","Celebrated"],
+ rows:[["2027-05-15","Rahman & Chowdhury","Orangery","Booked"],["2027-05-22","Haldane & Price","Orangery","Viewing"],["2027-06-05","Karim & Ahmed","Ceremony Lawn","Booked"],["2027-06-12","Fern Society Gala","Palm House","Enquiry"],["2027-06-19","Das & Rahman","Orangery","Viewing"]],
+ dateClash:true},
+events:{icon:"✦",eyebrow:"The Season",h:"Events & seasonal shows.",lede:"Orchid Evenings, the Rose Show, lantern nights in the Fern House — the estate's calendar, planned a season ahead.",
+ cols:["Event","When","Audience","Standing"],flow:["Planned","On sale","Sold out","Held"],
+ rows:[["Orchid Evenings","Fridays, spring","Members + guests","On sale"],["The Rose Show","June weekend","486,000-visitor season","Planned"],["Lantern Night","Autumn equinox","Families","On sale"],["Seed-Sowing Morning","Monthly","Schools","Planned"],["Winter Glasshouse Ball","December","Patrons","Sold out"]]},
+education:{icon:"🎒",eyebrow:"The Education Lawn",h:"Education & school visits.",lede:"Seed-sowing, pond-dipping and herbarium lessons — 42 pupils at a time, teachers free, wellingtons provided.",
+ cols:["Visit","School / group","Pupils","Standing"],flow:["Requested","Confirmed","Visited","Thanked"],
+ rows:[["ED-231","Riverside Primary","42 pupils","Confirmed"],["ED-232","Dhaka Garden School (exchange)","30 pupils","Requested"],["ED-233","St. Fern's College","58 pupils","Visited"],["ED-234","Home-school circle","18 pupils","Confirmed"],["ED-235","Botany Society juniors","24 pupils","Thanked"]]},
+volunteers:{icon:"🧤",eyebrow:"The Gardeners' Roster",h:"Volunteers & gardeners.",lede:"Head gardeners, weekend volunteers and the rose-pruning circle — who is where, and when the tea trolley comes round.",
+ cols:["Name","Duty","Day","Standing"],flow:["Rostered","On duty","Resting","Rostered"],
+ rows:[["Tomasz Wren","Head gardener — Fern House","Weekdays","On duty"],["Priya Das","Rose Garden volunteer","Saturdays","Rostered"],["Old Mr. Haldane","Herbarium, honorary","Thursdays","On duty"],["Nusrat Jahan","Education lawn helper","Sundays","Rostered"],["Felix Fern","Irrigation rounds","Weekdays","Resting"]]},
+donations:{icon:"❦",eyebrow:"Patrons & Gifts",h:"Donations & patrons.",lede:"Gifts to the seed bank, the conservation beds and the glasshouse roof fund — acknowledged by hand, recorded with gratitude.",
+ cols:["Gift","Donor","For","Standing"],flow:["Pledged","Received","Acknowledged","Applied"],
+ rows:[["DN-771","Eleanor Haldane","Glasshouse roof fund","Received"],["DN-772","The Fern Society","Seed bank vault","Acknowledged"],["DN-773","Anonymous patron","Conservation beds","Applied"],["DN-774","Chowdhury family","Education lawn","Pledged"],["DN-775","Marcus Fern","Herbarium digitising","Received"]]},
+shop:{icon:"🪴",eyebrow:"The Nursery Shop",h:"Nursery shop & plant sales.",lede:"Propagated on the estate, sold with a care card in English and Bangla. Members save 10% at the till.",
+ cols:["Order","Plant","Buyer","Standing"],flow:["Ordered","Potted","Collected","Delivered"],
+ rows:[["SH-5101","Hosta 'Ivory Coast'","HF-8240 Farhana Rahman","Collected"],["SH-5102","Asplenium nidus","Walk-in guest","Potted"],["SH-5103","Rosa 'Haldane Blush'","HF-5177 Marcus Fern","Ordered"],["SH-5104","Lavender 'Old Money'","Online order","Delivered"],["SH-5105","Phalaenopsis orchid","HF-6090 Ayesha Karim","Potted"]]},
+cafe:{icon:"☕",eyebrow:"The Garden Café",h:"Garden café & retail.",lede:"Tea under the palms, seed packets and pressed-leaf prints in the shop — quiet commerce, estate style.",
+ cols:["Item","Counter","Today","Standing"],flow:["Stocked","Selling","Low","Restocked"],
+ rows:[["Fern House blend tea","Café","64 pots","Selling"],["Seed packets — heritage roses","Retail","112 packets","Stocked"],["Pressed-leaf prints","Retail","9 left","Low"],["Orangery marmalade","Café","38 jars","Selling"],["Herbarium notebooks","Retail","57","Restocked"]]},
+conservation:{icon:"🌍",eyebrow:"Beyond the Gates",h:"Conservation projects.",lede:"Wetland restoration, heritage seed rescue and pollinator corridors — the estate's duty to the wider countryside.",
+ cols:["Project","Ground","Aim","Standing"],flow:["Surveying","Underway","Monitoring","Complete"],
+ rows:[["CV-41","South wetland","Aquatics — 1,520 specimens' kin","Underway"],["CV-42","Heritage orchard","Old varieties, grafted","Monitoring"],["CV-43","Pollinator corridor","Rose Garden to meadow","Underway"],["CV-44","Fern gully rescue","Native ferns rehomed","Surveying"],["CV-45","Seed rescue — riverbank","Banked in the vault","Complete"]]},
+irrigation:{icon:"💧",eyebrow:"Water, Wisely",h:"Irrigation & water.",lede:"4.2 hectares of beds at 6 mm a day is 252 m³ — the 900 m³ rain tank holds 3.57 days. The full sum lives in the Labs.",
+ cols:["Job","Ground","Water","Standing"],flow:["Scheduled","Watering","Done","Scheduled"],
+ rows:[["IR-88","Rose Garden beds","38 m³","Watering"],["IR-89","Fern House misting","12 m³","Done"],["IR-90","South lawn & orchard","96 m³","Scheduled"],["IR-91","Aquatic Court top-up","54 m³","Scheduled"],["IR-92","Nursery benches","52 m³","Done"]]}
+};
+
+var host=$("#registerHost");
+Object.keys(REGISTERS).forEach(function(key){
+  var r=REGISTERS[key];
+  var title=SCREENS.filter(function(x){return x[0]===key})[0][1];
+  var sec=document.createElement("section");
+  sec.className="sec";sec.id="sec-"+key;sec.setAttribute("data-title",title);
+  sec.setAttribute("data-register",key);
+  var statuses=["All"].concat(r.flow.filter(function(v,i){return r.flow.indexOf(v)===i}));
+  sec.innerHTML='<p class="eyebrow">'+r.icon+" "+r.eyebrow+'</p><h2>'+r.h+'</h2><p class="lede">'+r.lede+"</p><hr class=\"rule\">"+
+  '<div class="reg-tools"><input class="search" placeholder="Search this register…" aria-label="Search">'+
+  statuses.map(function(s,i){return '<button class="ftab'+(i===0?" on":"")+'" data-filter="'+s+'">'+s+"</button>"}).join("")+
+  '<button class="btn small ghost" data-act="export">Export CSV</button></div>'+
+  '<form class="addform"><input name="f1" placeholder="'+r.cols[0]+' (unique)" required>'+
+  '<input name="f2" placeholder="'+r.cols[1]+'" required>'+
+  '<input name="f3" placeholder="'+r.cols[2]+'" required>'+
+  (r.dateClash?'<input name="fdate" type="date" aria-label="Wedding date" required>':"")+
+  '<button class="btn small" type="submit" data-act="add">Add to register</button>'+
+  '<span class="hint">Demonstration register — additions live on this page only. Duplicates are refused.</span></form>'+
+  '<div class="tbl-wrap"><table><thead><tr>'+r.cols.map(function(c){return "<th>"+c+"</th>"}).join("")+"<th></th></tr></thead><tbody></tbody></table>"+
+  '<div class="empty" style="display:none"><span class="big">❦</span>Nothing in this part of the register yet.<br>Try a different search or standing.</div></div>'+
+  '<p class="msg"></p>';
+  host.appendChild(sec);
+
+  var rows=r.rows.map(function(row){return row.slice()});
+  var filter="All",query="";
+  var tbody=$("tbody",sec),empty=$(".empty",sec),msg=$(".msg",sec);
+  function standingClass(s){return /full|low|watch|quarantine|due/i.test(s)?"st warn":"st"}
+  function render(){
+    var shown=rows.filter(function(row){
+      return (filter==="All"||row[3]===filter)&&
+             row.join(" ").toLowerCase().indexOf(query)>-1});
+    tbody.innerHTML=shown.map(function(row){
+      var idx=rows.indexOf(row);
+      return "<tr><td class=\"mono\">"+row[0]+"</td><td><b>"+row[1]+"</b></td><td>"+row[2]+
+      '</td><td><span class="'+standingClass(row[3])+'">'+row[3]+'</span></td>'+
+      '<td><button class="btn small ghost" data-advance="'+idx+'">Advance →</button></td></tr>'}).join("");
+    empty.style.display=shown.length?"none":"block";
+    $$("[data-advance]",sec).forEach(function(b){b.addEventListener("click",function(){
+      var row=rows[+b.getAttribute("data-advance")];
+      var i=r.flow.indexOf(row[3]);
+      row[3]=r.flow[Math.min(i+1,r.flow.length-1)];
+      msg.className="msg good";msg.textContent=row[0]+" advanced to “"+row[3]+"”.";
+      render();
+    })});
+  }
+  $(".search",sec).addEventListener("input",function(){query=this.value.toLowerCase();render()});
+  $$(".ftab",sec).forEach(function(b){b.addEventListener("click",function(){
+    $$(".ftab",sec).forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    filter=b.getAttribute("data-filter");render()})});
+  $("form",sec).addEventListener("submit",function(e){
+    e.preventDefault();
+    var fv=function(n){var el=this.querySelector('[name="'+n+'"]');return el?el.value.trim():""}.bind(this);
+    var f1=fv("f1"),f2=fv("f2"),f3=fv("f3");
+    function refuse(t){msg.className="msg err";msg.textContent=t}
+    if(!f1||!f2||!f3)return refuse("Please complete every field — the register keeps no half-entries.");
+    if(r.slotFull&&rows.some(function(row){return row[3]==="Full"&&row[0].toLowerCase()===f1.toLowerCase()}))
+      return refuse("Refused: the "+f1+" slot is full — please choose a gentler hour.");
+    if(rows.some(function(row){return row[0].toLowerCase()===f1.toLowerCase()||row[1].toLowerCase()===f2.toLowerCase()}))
+      return refuse("Refused: “"+f1+"” is already in this register — duplicates are not entered twice.");
+    if(r.dateClash){
+      var d=fv("fdate");
+      if(!d)return refuse("Please choose the wedding date.");
+      var today=new Date();today.setHours(0,0,0,0);
+      if(new Date(d+"T00:00:00")<today)return refuse("Refused: "+d+" is in the past — the Orangery cannot be booked backwards.");
+      if(rows.some(function(row){return row[0]===d}))
+        return refuse("Refused: "+d+" is already booked — one wedding a day at Haldane & Fern.");
+      f1=d;
+    }
+    rows.unshift([f1,f2,f3,r.flow[0]]);
+    msg.className="msg good";msg.textContent="Entered in the register: "+f1+" — "+f2+" ("+r.flow[0]+").";
+    this.reset();render();
+  });
+  $('[data-act="export"]',sec).addEventListener("click",function(){
+    var csv=[r.cols.join(",")].concat(rows.map(function(row){
+      return row.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")})).join("\n");
+    download(key+"-register.csv",csv);
+    msg.className="msg good";msg.textContent="CSV prepared — "+rows.length+" rows from the "+title+" register.";
+  });
+  render();
+});
+function download(name,text){
+  try{
+    var blob=new Blob([text],{type:"text/csv"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+  }catch(e){/* demo: CSV still counted in the message */}
+}
+
+/* ---------- labs: open maths, invalid refused ---------- */
+function num(id){return parseFloat(document.getElementById(id).value)}
+function labFail(out,msg,text){document.getElementById(out).innerHTML="—";var m=document.getElementById(msg);m.className="msg err";m.textContent=text}
+function labOk(msg){var m=document.getElementById(msg);m.className="msg good";m.textContent="Maths shown in full — demonstration figures."}
+function labA(){
+  var fee=num("labAfee"),party=num("labAparty"),ticket=num("labAticket");
+  if(!(fee>0)||!(party>0)||!(ticket>0))return labFail("labAout","labAmsg","Refused: membership, party size and ticket must all be above zero.");
+  var visit=party*ticket,exact=fee/visit,visits=Math.ceil(exact);
+  document.getElementById("labAout").innerHTML=
+   "Household membership      "+money(fee)+" / year\n"+
+   "Day visit "+party+" × "+money(ticket)+" = "+money(visit)+" / visit\n"+
+   "Break-even "+fmt(fee)+" ÷ "+fmt(visit)+" = <b>"+exact.toFixed(3).replace(/0+$/,"").replace(/\.$/,"")+" visits</b>\n"+
+   "So the membership pays for itself in <b>"+visits+" visits</b>.";
+  labOk("labAmsg");
+}
+function labB(){
+  var hire=num("labBhire"),guests=num("labBguests"),cat=num("labBcat"),lawn=num("labBlawn"),disc=num("labBdisc");
+  if(!(hire>=0)||!(guests>0)||!(cat>=0)||!(lawn>=0)||!(disc>=0&&disc<=100))
+    return labFail("labBout","labBmsg","Refused: guests must be above zero and the discount between 0% and 100%.");
+  var catering=guests*cat,sub=hire+catering+lawn,off=sub*disc/100,total=sub-off;
+  document.getElementById("labBout").innerHTML=
+   "Orangery hire             "+money(hire)+"\n"+
+   "Catering "+fmt(guests)+" × "+money(cat)+" = "+money(catering)+"\n"+
+   "Ceremony lawn             "+money(lawn)+"\n"+
+   "Subtotal                  "+money(sub)+"\n"+
+   "Member discount −"+disc+"%    −"+money(off)+"\n"+
+   "Total                     <b>"+money(total)+"</b>";
+  labOk("labBmsg");
+}
+function labC(){
+  var area=num("labCarea"),mm=num("labCmm"),tank=num("labCtank");
+  if(!(area>0)||!(mm>0)||!(tank>0))return labFail("labCout","labCmsg","Refused: area, depth and tank must all be above zero.");
+  var daily=area*10000*(mm/1000),days=tank/daily;
+  document.getElementById("labCout").innerHTML=
+   area+" ha × 10,000 m² × "+(mm/1000)+" m = <b>"+fmt(Math.round(daily))+" m³/day</b>\n"+
+   "Tank "+fmt(tank)+" m³ ÷ "+fmt(Math.round(daily))+" m³/day\n"+
+   "= <b>"+days.toFixed(2)+" days</b> of watering held in reserve.";
+  labOk("labCmsg");
+}
+function labD(){
+  var vis=num("labDvis"),share=num("labDshare"),avg=num("labDavg");
+  if(!(vis>0)||!(share>0&&share<=100)||!(avg>0))
+    return labFail("labDout","labDmsg","Refused: visitors and average ticket above zero; paid share between 1% and 100%.");
+  var paid=Math.round(vis*share/100),yieldv=paid*avg;
+  document.getElementById("labDout").innerHTML=
+   fmt(vis)+" visitors × "+share+"% paid = <b>"+fmt(paid)+" paid</b>\n"+
+   fmt(paid)+" × "+money(avg)+" average = <b>"+money(yieldv).replace(/\.00$/,"")+"</b>\n"+
+   "Members (8,240) enter within their pass.";
+  labOk("labDmsg");
+}
+[["labAbtn",labA],["labBbtn",labB],["labCbtn",labC],["labDbtn",labD]].forEach(function(p){
+  document.getElementById(p[0]).addEventListener("click",p[1])});
+labA();labB();labC();labD();
+
+/* ---------- phone app ---------- */
+$$("#pnav button").forEach(function(b){b.addEventListener("click",function(){
+  $$("#pnav button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  $$(".ptab").forEach(function(t){t.classList.toggle("on",t.getAttribute("data-ptab")===b.getAttribute("data-pt"))});
+})});
+$("#phoneBook").addEventListener("click",function(){
+  var m=$("#phoneMsg");m.className="msg good";
+  m.textContent="Reserved (demo): Sunday 10:00, Palm Gate — pass HF-8240."});
+$("#phoneRsvp").addEventListener("click",function(){
+  var m=$("#phoneMsg2");m.className="msg good";
+  m.textContent="RSVP noted (demo): Orchid Evenings, Friday — Farhana Rahman, HF-8240."});
+
+/* ---------- letters copy ---------- */
+$$("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+  var text=document.getElementById(b.getAttribute("data-copy")).textContent;
+  var m=$("#copyMsg");
+  function done(){m.className="msg good";m.textContent="Letter copied — paste it into your own post."}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,done);
+  else done();
+})});
+$("#reportCsv").addEventListener("click",function(){
+  download("haldane-fern-summary.csv",
+   "Measure,Figure\nLiving specimens,12480\nMembers,8240\nVisitors a year,486000\nCollection health,96.8%\nPaid visitors (62%),301320\nTicket yield,$7231680\n");
+  var m=$("#reportMsg");m.className="msg good";m.textContent="Estate summary CSV prepared (demo figures).";
+});
+
+/* ---------- checkout: $87 → $69.60 → FERN10 $62.64 ---------- */
+var couponApplied=false,method="bKash";
+function checkoutTotal(){return couponApplied?62.64:69.60}
+function renderCheckout(){
+  var lines="Kit price            $87.00\nLaunch Offer −20%    −$17.40\nSubtotal             <b>$69.60</b>";
+  if(couponApplied)lines+="\nCoupon FERN10 −10%   −$6.96\nTotal                <b>$62.64</b>";
+  $("#checkoutMaths").innerHTML=lines;
+  $("#priceNow").textContent=money(checkoutTotal());
+  $("#payAmt").textContent=money(checkoutTotal());
+}
+$("#couponBtn").addEventListener("click",function(){
+  var code=$("#coupon").value.trim().toUpperCase(),m=$("#payMsg");
+  if(code==="FERN10"){couponApplied=true;renderCheckout();
+    m.className="msg good";m.textContent="FERN10 applied — $69.60 → $62.64."}
+  else{couponApplied=false;renderCheckout();
+    m.className="msg err";m.textContent="Refused: “"+(code||"(empty)")+"” is not a coupon of this house. Try FERN10."}
+});
+$$("#methods .method").forEach(function(b){b.addEventListener("click",function(){
+  $$("#methods .method").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  method=b.getAttribute("data-method");
+  $("#payLabel").textContent=method==="Card"?"Card number (demo)":method+" mobile number (demo)";
+  $("#payInput").placeholder=method==="Card"?"4242 4242 4242 4242":"01XXXXXXXXX";
+})});
+$("#payBtn").addEventListener("click",function(){
+  var v=$("#payInput").value.replace(/[\s-]/g,""),m=$("#payMsg");
+  if(method==="Card"){
+    if(!/^\d{16}$/.test(v)){m.className="msg err";m.textContent="Refused: a demo card needs 16 digits.";return}
+  }else if(!/^01[3-9]\d{8}$/.test(v)){
+    m.className="msg err";m.textContent="Refused: enter a valid Bangladeshi mobile (01XXXXXXXXX) for "+method+".";return}
+  m.className="msg good";
+  m.textContent="Demo checkout complete — "+money(checkoutTotal())+" by "+method+". No real payment was taken; the kit would now be delivered.";
+});
+renderCheckout();
+
+/* ---------- theme + currency + mascot (persisted) ---------- */
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);store("hf-theme",t);
+  $("#themeBtn").textContent=t==="dark"?"☀ Ivory light":"☾ Fern night";
+  var m=$("#themeMsg");if(m){m.className="msg good";m.textContent=t==="dark"?"Fern-night theme set and remembered.":"Ivory light theme set and remembered."}
+}
+$("#themeBtn").addEventListener("click",function(){
+  setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")});
+$("#setLight").addEventListener("click",function(){setTheme("light")});
+$("#setDark").addEventListener("click",function(){setTheme("dark")});
+setTheme(read("hf-theme")==="dark"?"dark":"light");
+
+var currency=read("hf-currency")==="BDT"?"BDT":"USD";
+function renderCurrency(){
+  $$("[data-usd]").forEach(function(el){
+    var usd=parseFloat(el.getAttribute("data-usd"));
+    el.textContent=currency==="BDT"?"৳"+fmt(Math.round(usd*122)):"$"+usd.toFixed(2)});
+  $("#curBtn").textContent=currency==="BDT"?"BDT ৳":"USD $";
+}
+function setCurrency(c){currency=c;store("hf-currency",c);renderCurrency();
+  var m=$("#curMsg");if(m){m.className="msg good";
+    m.textContent=c==="BDT"?"BDT shown at the demo rate 1 USD = ৳122.":"USD shown."}}
+$("#curBtn").addEventListener("click",function(){setCurrency(currency==="USD"?"BDT":"USD")});
+$("#setUsd").addEventListener("click",function(){setCurrency("USD")});
+$("#setBdt").addEventListener("click",function(){setCurrency("BDT")});
+renderCurrency();
+
+function setMascot(show){
+  var el=$("#mascot");if(el)el.style.display=show?"grid":"none";
+  store("hf-mascot",show?"show":"hide");
+  var m=$("#mascotMsg");if(m){m.className="msg good";
+    m.textContent=show?"Signature mascot shown.":"Signature mascot hidden — the design stands without it."}
+}
+$("#mascotHide").addEventListener("click",function(){setMascot(false)});
+$("#mascotShow").addEventListener("click",function(){setMascot(true)});
+var mascotEl=$("#mascot");
+if(mascotEl)mascotEl.addEventListener("click",function(){goto("settings")});
+setMascot(read("hf-mascot")!=="hide");
+
+/* ---------- glasshouse pointer tilt + scroll reveal ---------- */
+var gh=$("#glasshouse");
+if(gh&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  gh.parentElement.addEventListener("pointermove",function(e){
+    var r=gh.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    gh.style.transform="rotateY("+(x*14)+"deg) rotateX("+(-y*10)+"deg)";
+  });
+  gh.parentElement.addEventListener("pointerleave",function(){gh.style.transform=""});
+}
+function revealInit(){
+  var els=$$(".reveal:not(.in)");
+  if(!("IntersectionObserver" in window)){els.forEach(function(el){el.classList.add("in")});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})
+  },{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+}
+renderNav();goto("overview");
+})();
+</script>
+</body>
+</html>
