@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAONARA — Accounts Receivable, Collections &amp; Cash Application OS (demo)</title>
+<meta name="description" content="PAONARA demo UI kit: 24-screen accounts receivable, collections and cash application OS. Every invoice. Collected with proof. Demo data only.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: PAONARA (from Bangla paona, money owed / receivable)
+  Logo text: PAONARA (perforated receipt mark, .logo-mark)
+  Headline: Every invoice. Collected with proof.
+  Fonts: Fraunces (display) + Public Sans (UI) + Hind Siliguri (Bangla) + JetBrains Mono (numbers)
+  Demo prices: kit $87, Launch Offer -20% = $69.60, coupon PAO10 = $62.64, USD/BDT demo rate 122 ($87 = ৳10,614)
+  Colours: edit the :root (light) and [data-theme="dark"] variables in the CUSTOMIZE CSS block below.
+  Buyer customization guide included with delivery — rebrand in minutes from this block.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Public+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colours (light + dark), fonts, logo, demo prices — edit here =====
+   Brand: PAONARA · Logo text: PAONARA · Demo price: $87 (Launch -20% $69.60, PAO10 $62.64) */
+:root{
+  --bg:#eef6f1; --paper:#fbfefc; --card:#ffffff; --ink:#0b2e2a; --muted:#55706a;
+  --pine:#0b2e2a; --emerald:#047857; --aqua:#14b8a6; --gold:#d97706; --coral:#e05252;
+  --line:#cfe5da; --soft:#dff2e8; --soft2:#cdeedd; --good:#047857; --bad:#b91c1c; --warn:#b45309;
+  --shadow:0 20px 46px rgba(11,46,42,.16); --radius:18px;
+  --font-display:"Fraunces","Hind Siliguri",serif;
+  --font-ui:"Public Sans","Hind Siliguri",sans-serif;
+  --font-mono:"JetBrains Mono",monospace;
+}
+[data-theme="dark"]{
+  --bg:#06231f; --paper:#0a2f2a; --card:#0e3a34; --ink:#eef6f1; --muted:#a7c8bc;
+  --pine:#eef6f1; --emerald:#34d399; --aqua:#2dd4bf; --gold:#fbbf24; --coral:#fca5a5;
+  --line:#1d524a; --soft:#12453d; --soft2:#17544a; --good:#34d399; --bad:#fca5a5; --warn:#fbbf24;
+  --shadow:0 20px 46px rgba(0,0,0,.5);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);overflow-x:hidden;line-height:1.55}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+ background:radial-gradient(620px 340px at 92% -80px,rgba(20,184,166,.30),transparent 70%),radial-gradient(520px 300px at -90px 34%,rgba(217,119,6,.16),transparent 70%),radial-gradient(640px 360px at 55% 115%,rgba(4,120,87,.18),transparent 70%)}
+a{color:var(--emerald)}button,input,select,textarea{font:inherit;color:inherit}
+.bn{font-family:"Hind Siliguri",var(--font-ui)}.mono{font-family:var(--font-mono)}.small{font-size:13px;color:var(--muted)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.04;margin:.2em 0}
+.layout{position:relative;z-index:1;display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+/* left chapter rail — perforated ledger spine */
+aside.rail{position:sticky;top:0;height:100vh;overflow:auto;padding:20px 14px 90px;background:linear-gradient(180deg,var(--pine),#083b34);color:#eef6f1;border-right:3px dashed rgba(238,246,241,.35)}
+[data-theme="dark"] aside.rail{background:linear-gradient(180deg,#041a17,#072a25)}
+.logo{display:flex;gap:11px;align-items:center;background:none;border:0;color:#eef6f1;text-align:left;cursor:pointer;padding:2px}
+.logo-mark{width:44px;height:52px;flex:none;background:#fff;color:#0b2e2a;border-radius:6px 6px 0 0;position:relative;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:24px;
+ -webkit-mask:radial-gradient(circle at 6px 100%,transparent 5px,#000 6px) 0 0/12px 100%;mask:radial-gradient(circle at 6px 100%,transparent 5px,#000 6px) 0 0/12px 100%}
+.logo b{font-family:var(--font-display);font-size:24px;letter-spacing:.6px;display:block;line-height:1}
+.logo small{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.5px;opacity:.75}
+.rail .grp{font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin:18px 6px 6px}
+.rail nav button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#dcefe6;padding:7px 9px;border-radius:10px;cursor:pointer;font-weight:600;font-size:13.5px;transition:.18s}
+.rail nav button i{font-family:var(--font-mono);font-style:normal;font-size:10.5px;opacity:.6;width:20px;flex:none}
+.rail nav button:hover{background:rgba(255,255,255,.10);transform:translateX(3px)}
+.rail nav button.on{background:var(--aqua);color:#06231f}
+.rail nav button.on i{opacity:.8}
+main{padding:26px 30px 110px;max-width:1180px;width:100%;margin:0 auto;min-width:0}
+.topbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+.pill:hover{transform:translateY(-1px);border-color:var(--aqua)}
+.pill.hot{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.screen{display:none}.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--emerald);font-weight:700}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}
+.hero h1 em{color:var(--emerald)}
+.lede{font-size:17px;color:var(--muted);max-width:56ch}
+.btn{background:var(--emerald);color:#fff;border:2px solid var(--emerald);border-radius:12px;padding:10px 19px;font-weight:800;cursor:pointer;transition:.2s;box-shadow:0 10px 24px rgba(4,120,87,.28)}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.mini{background:var(--soft);border:1.5px solid var(--line);border-radius:9px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:12.5px}
+.mini:hover{border-color:var(--aqua)}
+/* 3D invoice stack */
+.stage{perspective:1100px;min-height:340px;display:grid;place-items:center;position:relative}
+.stack{position:relative;width:min(360px,86vw);height:300px;transform-style:preserve-3d;transition:transform .25s ease}
+.inv{position:absolute;inset:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.inv::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:radial-gradient(circle at 8px 0,transparent 7px,var(--card) 8px);background-size:16px 10px}
+.inv.b1{transform:rotate(-7deg) translate(-26px,16px);opacity:.75}
+.inv.b2{transform:rotate(5deg) translate(24px,8px);opacity:.9}
+.inv.front{transform:translateZ(46px)}
+.inv .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1.5px dotted var(--line);padding:6px 0;font-size:13.5px}
+.stamp{position:absolute;right:16px;bottom:34px;border:3px solid var(--emerald);color:var(--emerald);border-radius:10px;padding:3px 12px;font-family:var(--font-mono);font-weight:700;transform:rotate(-9deg);letter-spacing:.14em}
+.ring{position:absolute;width:120px;height:120px;border:3px dashed var(--gold);border-radius:50%;right:-8px;top:-26px;animation:spin 16s linear infinite;display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:var(--gold);text-align:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;box-shadow:var(--shadow);animation:float 5s ease-in-out infinite;z-index:3}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 8px 26px rgba(11,46,42,.07);transition:.22s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:var(--aqua)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--emerald) 0 16px,var(--aqua) 16px 32px,var(--gold) 32px 48px)}
+.kpi b{font-family:var(--font-display);font-size:31px;display:block;line-height:1.1}
+.kpi span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.bar{height:13px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--aqua));width:0;transition:width 1s ease}
+.bar.gold i{background:linear-gradient(90deg,var(--gold),#f59e0b)}.bar.red i{background:linear-gradient(90deg,var(--coral),#f97316)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1.5px dotted var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800;background:var(--soft);color:var(--emerald)}
+.tag.warn{background:#fef3c7;color:var(--warn)}.tag.bad{background:#fee2e2;color:var(--bad)}.tag.gold{background:#fef3c7;color:var(--warn)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0;align-items:center}
+input,select,textarea{background:var(--paper);border:2px solid var(--line);border-radius:11px;padding:9px 12px;min-width:0}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--aqua) 45%,transparent);border-color:var(--aqua)}
+label{font-weight:700;font-size:13px;display:grid;gap:5px}
+.form{display:grid;gap:12px}.form.g2{grid-template-columns:1fr 1fr}
+.msg{border-radius:12px;padding:11px 15px;font-weight:700;display:none;margin-top:12px}
+.msg.ok{display:block;background:var(--soft);color:var(--good);border:1.5px solid var(--aqua)}
+.msg.err{display:block;background:#fee2e2;color:var(--bad);border:1.5px solid var(--coral)}
+[data-theme="dark"] .msg.err{background:#3d1220}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s ease}.reveal.in{opacity:1;transform:none}
+.phone{width:min(330px,92vw);margin:auto;background:var(--pine);border-radius:38px;padding:13px;box-shadow:var(--shadow)}
+.phone .scr{background:var(--paper);border-radius:28px;padding:20px;min-height:520px;color:var(--ink)}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.ptabs button{border:0;background:var(--soft);border-radius:11px;padding:9px 2px;font-weight:800;font-size:12px;cursor:pointer}
+.ptabs button.on{background:var(--emerald);color:#fff}
+.dock{display:none}
+.palette{position:fixed;inset:0;background:rgba(6,35,31,.55);z-index:90;display:none;place-items:start center;padding:12vh 16px}
+.palette.open{display:grid}
+.palette .box{background:var(--card);border-radius:18px;max-width:560px;width:100%;padding:18px;box-shadow:var(--shadow);max-height:70vh;overflow:auto}
+.palette button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 11px;border-radius:10px;cursor:pointer;font-weight:700}
+.palette button:hover{background:var(--soft)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--pine);color:#eef6f1;padding:12px 20px;border-radius:999px;font-weight:800;z-index:95;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+[data-theme="dark"] .toast{background:#eef6f1;color:#06231f}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:80;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(.2);opacity:0}}
+.buybar{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+details{border:2px solid var(--line);border-radius:14px;padding:13px 16px;background:var(--card);margin:9px 0}
+summary{font-weight:800;cursor:pointer}
+.letter{background:var(--paper);border:2px dashed var(--line);border-radius:14px;padding:18px;white-space:pre-wrap;font-size:14px}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ aside.rail{position:static;height:auto;padding-bottom:16px}
+ .rail nav{display:flex;flex-wrap:wrap;gap:4px}.rail nav button{width:auto}.rail nav button i{display:none}
+ .hero{grid-template-columns:1fr}.g4,.g3{grid-template-columns:1fr 1fr}.g2,.form.g2{grid-template-columns:1fr}
+ main{padding:20px 16px 130px}
+ .dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:75;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:7px;box-shadow:var(--shadow)}
+ .dock button{border:0;background:none;font-weight:800;font-size:12px;padding:8px 2px;border-radius:11px;cursor:pointer}
+ .dock button.on{background:var(--emerald);color:#fff}
+ .buybar{bottom:84px;right:10px}
+}
+@media(max-width:540px){.g4,.g3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/paonara-accounts-receivable-collections-cash-application-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="PAONARA — Accounts Receivable, Collections &amp; Cash Application OS">
+<meta property="og:description" content="PAONARA demo UI kit: 24-screen accounts receivable, collections and cash application OS. Every invoice. Collected with proof. Demo data only.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/paonara-accounts-receivable-collections-cash-application-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PAONARA — Accounts Receivable, Collections &amp; Cash Application OS">
+<meta name="twitter:description" content="PAONARA demo UI kit: 24-screen accounts receivable, collections and cash application OS. Every invoice. Collected with proof. Demo data only.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p200.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "PAONARA — Accounts Receivable, Collections & Cash Application OS", "description": "PAONARA demo UI kit: 24-screen accounts receivable, collections and cash application OS. Every invoice. Collected with proof. Demo data only.", "category": "Banking & Finance", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p200.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/paonara-accounts-receivable-collections-cash-application-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/paonara-accounts-receivable-collections-cash-application-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<div class="layout">
+<aside class="rail">
+  <button class="logo" data-go="1" aria-label="PAONARA home"><span class="logo-mark">P</span><span><b>PAONARA</b><small>RECEIVABLES OS · DEMO</small></span></button>
+  <div id="railnav"></div>
+  <p class="small" style="color:#cfe5da;margin:20px 6px">Demo data only — fictional brand, customers and figures. Not financial advice.</p>
+</aside>
+<main>
+  <div class="topbar">
+    <button class="pill" id="themeBtn">🌙 Dark</button>
+    <button class="pill" id="curBtn">USD $</button>
+    <button class="pill" id="langBtn">বাংলা</button>
+    <button class="pill" id="paletteBtn">Ctrl+K · 24 screens</button>
+    <span style="flex:1"></span>
+    <button class="pill hot" data-go="24">Get this kit · $87</button>
+  </div>
+  <div id="screens"></div>
+</main>
+</div>
+<nav class="dock" id="dock"></nav>
+<div class="buybar"><span><b class="mono" id="buyPrice">$69.60</b> <span class="small">Launch −20%</span></span><button class="btn" data-go="24">Buy kit</button></div>
+<div class="palette" id="palette"><div class="box"><h3>Go to screen</h3><input id="palQ" placeholder="Search 24 screens…" style="width:100%"><div id="palList"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const dl=(name,content,type)=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}catch(e){}};
+const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)};
+const GROUPS=[["Collect",[1,2,3,4,5,6,7,8,9]],["Cash",[10,11,12,13,14,15]],["Plan",[16,17,18,19,20,21]],["More",[22,23,24]]];
+const NAMES=["Overview","Invoices","Invoice detail","Customers","Customer 360","Credit & limits","Collections queue","Dunning journeys","Payment promises","Cash application","Bank feed & matching","Disputes & deductions","Credit notes","Customer payment portal","Payment links & QR","Recurring billing","Contracts & schedules","Aging & risk","Cash forecast","Reports","Receivables labs","Customer phone app","Letters EN/Bangla","Kit pricing, settings & help"];
+
+/* ---------- registers: search / filter / sort / CSV / add ---------- */
+const REG={
+ invoices:{t:"Invoice register",cols:["Invoice","Customer","Issued","Due","Amount","Open","Status"],rows:[
+  ["INV-8841","Meghna Textiles Ltd","01 Dec","31 Dec",161000,128800,"Overdue"],
+  ["INV-8842","Meghna Textiles Ltd","08 Dec","07 Jan",128800,128800,"Open"],
+  ["INV-8843","Meghna Textiles Ltd","15 Dec","14 Jan",128800,128800,"Open"],
+  ["INV-8850","Padma Logistics","03 Dec","02 Jan",64200,64200,"Open"],
+  ["INV-8851","Jamuna Foods","05 Dec","04 Jan",48150,0,"Paid"],
+  ["INV-8852","Surma Retail Group","06 Dec","05 Jan",96300,48150,"Part-paid"],
+  ["INV-8853","Karnaphuli Steel","09 Dec","08 Jan",214000,214000,"Open"],
+  ["INV-8854","Barisal Agro Co","11 Dec","10 Jan",32100,32100,"Disputed"]]},
+ customers:{t:"Customer register",cols:["Customer","City","Terms","Credit limit","Open AR","DSO","Status"],rows:[
+  ["Meghna Textiles Ltd","Chattogram","Net 30",500000,386400,47,"Watch"],
+  ["Padma Logistics","Dhaka","Net 30",300000,64200,34,"Good"],
+  ["Jamuna Foods","Dhaka","Net 15",200000,0,21,"Good"],
+  ["Surma Retail Group","Sylhet","Net 30",250000,48150,41,"Watch"],
+  ["Karnaphuli Steel","Chattogram","Net 45",800000,214000,39,"Good"],
+  ["Barisal Agro Co","Barishal","Net 30",120000,32100,58,"Hold"]]},
+ credit:{t:"Credit decisions",cols:["Customer","Limit asked","Score","Utilisation","Decision","Status"],rows:[
+  ["Meghna Textiles Ltd",500000,72,"77.3%","Keep limit, weekly review","Watch"],
+  ["Barisal Agro Co",120000,54,"26.8%","Hold new orders","Hold"],
+  ["Padma Logistics",300000,88,"21.4%","Approve increase","Good"],
+  ["Surma Retail Group",250000,69,"19.3%","Keep limit","Watch"]]},
+ collections:{t:"Collections work queue",cols:["Customer","Invoice","Overdue","Days late","Next step","Owner","Status"],rows:[
+  ["Meghna Textiles Ltd","INV-8841",128800,16,"Call AP manager","Farhana","Due today"],
+  ["Barisal Agro Co","INV-8854",32100,9,"Resolve dispute first","Tanvir","Blocked"],
+  ["Surma Retail Group","INV-8852",48150,4,"Send statement","Farhana","Queued"],
+  ["Karnaphuli Steel","INV-8853",0,0,"Friendly reminder","Rasel","Queued"]]},
+ promises:{t:"Payment promises",cols:["Customer","Invoice","Promised","Amount","Channel","Status"],rows:[
+  ["Meghna Textiles Ltd","INV-8841","20 Dec",128800,"Phone","Open"],
+  ["Surma Retail Group","INV-8852","22 Dec",48150,"Email","Open"],
+  ["Jamuna Foods","INV-8851","18 Dec",48150,"Portal","Kept"]]},
+ cashapp:{t:"Unapplied cash",cols:["Receipt","Payer","Amount","Suggested invoice","Match","Status"],rows:[
+  ["RCPT-551","Meghna Textiles Ltd",32200,"INV-8841","96%","Ready"],
+  ["RCPT-552","Surma Retail Group",48150,"INV-8852","100%","Ready"],
+  ["RCPT-553","Unknown transfer",12000,"—","31%","Review"]]},
+ disputes:{t:"Disputes & deductions",cols:["Case","Customer","Invoice","Amount","Reason","Status"],rows:[
+  ["DSP-31","Barisal Agro Co","INV-8854",32100,"Short delivery claim","Open"],
+  ["DSP-32","Surma Retail Group","INV-8852",2400,"Price difference","Review"],
+  ["DSP-33","Jamuna Foods","INV-8851",0,"Duplicate query","Closed"]]},
+ creditnotes:{t:"Credit notes",cols:["Note","Customer","Against","Amount","Reason","Status"],rows:[
+  ["CN-118","Surma Retail Group","INV-8852",2400,"Agreed price correction","Issued"],
+  ["CN-119","Jamuna Foods","INV-8851",1200,"Damaged carton","Applied"]]},
+ links:{t:"Payment links",cols:["Link","Customer","Amount","Method","Status"],rows:[
+  ["pay.paonara.demo/inv-8841","Meghna Textiles Ltd",128800,"Bank / bKash / Nagad","Active"],
+  ["pay.paonara.demo/inv-8852","Surma Retail Group",48150,"Card / bank","Active"],
+  ["pay.paonara.demo/inv-8851","Jamuna Foods",48150,"bKash","Paid"]]},
+ recurring:{t:"Recurring schedules",cols:["Schedule","Customer","Cycle","Amount","Next run","Status"],rows:[
+  ["SUB-01","Padma Logistics","Monthly",21400,"01 Jan","Active"],
+  ["SUB-02","Jamuna Foods","Monthly",16050,"03 Jan","Active"],
+  ["SUB-03","Surma Retail Group","Quarterly",48150,"15 Jan","Paused"]]},
+ contracts:{t:"Contracts & billing schedules",cols:["Contract","Customer","Value","Billed","Remaining","Status"],rows:[
+  ["CT-220","Meghna Textiles Ltd",1159200,386400,772800,"Active"],
+  ["CT-221","Karnaphuli Steel",856000,214000,642000,"Active"],
+  ["CT-222","Padma Logistics",642000,64200,577800,"Active"]]},
+ aging:{t:"Aging buckets — open AR $4,860,000",cols:["Bucket","Amount","Share","Invoices","Status"],rows:[
+  ["Current (not due)",4248000,"87.4%",412,"Good"],
+  ["1–30 days overdue",324000,"6.7%",38,"Watch"],
+  ["31–60 days overdue",162000,"3.3%",17,"Watch"],
+  ["61–90 days overdue",81000,"1.7%",8,"Risk"],
+  ["90+ days overdue",45000,"0.9%",5,"Risk"]]}
+};
+function regHTML(key){
+ const r=REG[key];
+ return `<div class="card reveal"><h3>${r.t}</h3>
+ <div class="toolbar"><input data-q="${key}" placeholder="Search ${r.t.toLowerCase()}…" aria-label="Search">
+ <select data-f="${key}"><option value="">All statuses</option>${[...new Set(r.rows.map(x=>x[x.length-1]))].map(s=>`<option>${s}</option>`).join("")}</select>
+ <button class="mini" data-sort="${key}">Sort A–Z</button>
+ <button class="mini" data-csv="${key}">Export CSV</button>
+ <span class="small" data-count="${key}"></span></div>
+ <div style="overflow:auto"><table><thead><tr>${r.cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead>
+ <tbody data-body="${key}"></tbody></table></div>
+ <p class="small" data-empty="${key}" style="display:none">Honest empty state — nothing matches. Clear the search to see every row again.</p></div>`;
+}
+function drawReg(key){
+ const r=REG[key], q=($(`[data-q="${key}"]`)?.value||"").toLowerCase(), f=$(`[data-f="${key}"]`)?.value||"";
+ let rows=r.rows.filter(x=>(!q||x.join(" ").toLowerCase().includes(q))&&(!f||x[x.length-1]===f));
+ if(r.sorted) rows=[...rows].sort((a,b)=>String(a[0]).localeCompare(String(b[0])));
+ $(`[data-body="${key}"]`).innerHTML=rows.map(x=>`<tr>${x.map((c,i)=>`<td>${typeof c==="number"?money(c):(i===x.length-1?`<span class="tag ${/risk|hold|blocked/i.test(c)?"bad":/watch|review|due/i.test(c)?"warn":""}">${c}</span>`:c)}</td>`).join("")}</tr>`).join("");
+ $(`[data-count="${key}"]`).textContent=rows.length+" of "+r.rows.length+" rows";
+ $(`[data-empty="${key}"]`).style.display=rows.length?"none":"block";
+}
+function wireRegs(){
+ Object.keys(REG).forEach(k=>{
+  if(!$(`[data-body="${k}"]`))return; drawReg(k);
+  $(`[data-q="${k}"]`).addEventListener("input",()=>drawReg(k));
+  $(`[data-f="${k}"]`).addEventListener("change",()=>drawReg(k));
+  $(`[data-sort="${k}"]`).addEventListener("click",()=>{REG[k].sorted=!REG[k].sorted;drawReg(k);toast(REG[k].sorted?"Sorted A–Z":"Original order")});
+  $(`[data-csv="${k}"]`).addEventListener("click",()=>{
+   const csv=[REG[k].cols.join(","),...REG[k].rows.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(","))].join("\n");
+   dl("paonara-"+k+".csv",csv,"text/csv");toast("CSV exported — "+REG[k].rows.length+" rows")});
+ });
+}
+
+const head=(n,sub)=>`<p class="eyebrow">Screen ${n} / 24 · ${NAMES[n-1]}</p><h2 style="font-size:clamp(28px,4vw,42px)">${NAMES[n-1]}</h2><p class="lede">${sub}</p>`;
+const S={};
+S[1]=`<div class="hero"><div>
+ <p class="eyebrow">Accounts receivable · Collections · Cash application</p>
+ <h1>Every invoice. <em>Collected with proof.</em></h1>
+ <p class="lede">PAONARA is the invoice-to-cash desk for finance teams who sell on credit: send the invoice, watch the aging, chase politely in English and Bangla, apply cash in minutes — and prove every taka and dollar.</p>
+ <p class="bn" style="font-weight:700">আসসালামু আলাইকুম — বাকি টাকা আদায় এখন প্রমাণসহ, ভদ্রভাবে।</p>
+ <div class="toolbar"><button class="btn" data-go="7">Open collections queue</button><button class="btn ghost" data-go="21">Try the labs</button></div>
+ <p class="small">Demo data only. Fictional brand, customers and figures. Not financial advice.</p></div>
+ <div class="stage"><div class="ring">DSO 38 DAYS · CEI 92.4% ·</div>
+  <div class="chip" style="left:-6px;top:26px">Open AR $4.86M</div>
+  <div class="chip" style="right:-4px;bottom:44px;animation-delay:1.2s">Overdue $612,000</div>
+  <div class="stack" id="stack">
+   <div class="inv b1"></div><div class="inv b2"></div>
+   <div class="inv front"><div class="row"><b>INV-8841</b><span class="mono">Meghna Textiles Ltd</span></div>
+   <div class="row"><span>Invoice total</span><b class="mono">$161,000.00</b></div>
+   <div class="row"><span>Paid so far</span><b class="mono">$32,200.00</b></div>
+   <div class="row"><span>Open balance</span><b class="mono">$128,800.00</b></div>
+   <div class="row"><span>Promise to pay</span><b>20 Dec · phone</b></div>
+   <div class="stamp">PROMISED</div></div>
+  </div></div></div>
+ <div class="grid g4" style="margin-top:26px">
+  <div class="card kpi reveal"><span>Open AR</span><b>$4.86M</b><p class="small">$4,860,000 across 480 open invoices</p></div>
+  <div class="card kpi reveal"><span>Collected · 30 days</span><b>$3.24M</b><p class="small">Cash applied, not just received</p></div>
+  <div class="card kpi reveal"><span>DSO</span><b><span data-countup="38">0</span> days</b><p class="small">Down from 44 days last quarter</p></div>
+  <div class="card kpi reveal"><span>Overdue</span><b>$612,000</b><p class="small">12.6% of open AR · 68 invoices</p></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card reveal"><h3>Aging — where the money sits</h3>
+   <p class="small">Current $4,248,000 · 87.4%</p><div class="bar"><i data-w="87"></i></div>
+   <p class="small">1–30 days $324,000 · 6.7%</p><div class="bar gold"><i data-w="34"></i></div>
+   <p class="small">31–60 days $162,000 · 3.3%</p><div class="bar gold"><i data-w="20"></i></div>
+   <p class="small">61–90 days $81,000 · 1.7%</p><div class="bar red"><i data-w="12"></i></div>
+   <p class="small">90+ days $45,000 · 0.9%</p><div class="bar red"><i data-w="8"></i></div>
+   <p class="small">Buckets sum exactly: 4,248,000 + 324,000 + 162,000 + 81,000 + 45,000 = $4,860,000.</p></div>
+  <div class="card reveal"><h3>Needs attention today</h3>
+   <div class="row" style="display:flex;justify-content:space-between;border-bottom:1.5px dotted var(--line);padding:8px 0"><span><b>Meghna Textiles Ltd</b> — INV-8841 promise due 20 Dec</span><b class="mono">$128,800</b></div>
+   <div class="row" style="display:flex;justify-content:space-between;border-bottom:1.5px dotted var(--line);padding:8px 0"><span><b>Barisal Agro Co</b> — dispute DSP-31 blocks collection</span><b class="mono">$32,100</b></div>
+   <div class="row" style="display:flex;justify-content:space-between;border-bottom:1.5px dotted var(--line);padding:8px 0"><span><b>RCPT-553</b> — unknown transfer needs matching</span><b class="mono">$12,000</b></div>
+   <div class="row" style="display:flex;justify-content:space-between;padding:8px 0"><span><b>Surma Retail Group</b> — part-paid, statement due</span><b class="mono">$48,150</b></div>
+   <div class="toolbar"><button class="mini" data-go="7">Work the queue</button><button class="mini" data-go="10">Apply cash</button><button class="mini" data-go="18">Aging &amp; risk</button></div></div>
+ </div>`;
+S[2]=head(2,"Every invoice you issued, what is still open, and what is late — search, filter, sort and export. Duplicate invoice numbers are refused with the exact reason.")
+ +`<div data-reg="invoices"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Issue a new invoice</h3>
+ <form class="form g2" id="invForm">
+  <label>Invoice number<input id="invNo" value="INV-8860" required></label>
+  <label>Customer<input id="invCust" value="Padma Logistics" required></label>
+  <label>Amount (USD)<input id="invAmt" type="number" value="21400" min="1" required></label>
+  <label>Terms<select id="invTerms"><option>Net 15</option><option selected>Net 30</option><option>Net 45</option></select></label>
+  <button class="btn" type="submit">Issue invoice (demo)</button></form>
+ <div class="msg" id="invMsg"></div></div>`;
+S[3]=head(3,"One invoice, fully explained: lines, payments, promises and every letter sent. INV-8841 for Meghna Textiles Ltd.")
+ +`<div class="grid g2"><div class="card reveal"><h3>INV-8841 · Meghna Textiles Ltd · Chattogram</h3>
+  <table><tr><th>Line</th><th>Qty</th><th>Amount</th></tr>
+  <tr><td>Garment accessories — December lot</td><td>1,610</td><td class="mono">$96,600.00</td></tr>
+  <tr><td>Packaging &amp; labelling service</td><td>1</td><td class="mono">$48,300.00</td></tr>
+  <tr><td>Delivery to Chattogram depot</td><td>1</td><td class="mono">$16,100.00</td></tr>
+  <tr><td><b>Total</b></td><td></td><td class="mono"><b>$161,000.00</b></td></tr>
+  <tr><td>Paid 12 Dec (RCPT-540)</td><td></td><td class="mono">−$32,200.00</td></tr>
+  <tr><td><b>Open balance</b></td><td></td><td class="mono"><b>$128,800.00</b></td></tr></table>
+  <p class="small">Lines sum: 96,600 + 48,300 + 16,100 = $161,000. Open: 161,000 − 32,200 = $128,800.</p></div>
+ <div class="card reveal"><h3>Timeline</h3>
+  <p>📄 <b>01 Dec</b> — issued, Net 30, sent by email + portal</p>
+  <p>👀 <b>03 Dec</b> — opened by AP manager (portal view logged)</p>
+  <p>💸 <b>12 Dec</b> — part payment $32,200 applied to INV-8841</p>
+  <p>📞 <b>16 Dec</b> — promise to pay $128,800 on 20 Dec (phone, Farhana)</p>
+  <p>✉️ <b>18 Dec</b> — polite Bangla + English reminder scheduled</p>
+  <div class="toolbar"><button class="mini" data-go="15">Send payment link</button><button class="mini" data-go="23">Reminder letters</button><button class="mini" data-go="9">Promises</button></div></div></div>`;
+S[4]=head(4,"Who owes you money, where they are, and how fast they usually pay. Duplicate customer names are refused.")
+ +`<div data-reg="customers"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Add a customer</h3>
+ <form class="form g2" id="custForm"><label>Customer name<input id="custName" required placeholder="e.g. Haor Fisheries Ltd"></label>
+ <label>City<input id="custCity" value="Dhaka" required></label>
+ <label>Credit limit (USD)<input id="custLimit" type="number" value="100000" min="0" required></label>
+ <label>Terms<select id="custTerms"><option>Net 15</option><option selected>Net 30</option><option>Net 45</option></select></label>
+ <button class="btn" type="submit">Add customer (demo)</button></form><div class="msg" id="custMsg"></div></div>`;
+S[5]=head(5,"Meghna Textiles Ltd in one view — limit, open balance, payment behaviour and the next agreed step.")
+ +`<div class="grid g4">
+  <div class="card kpi reveal"><span>Credit limit</span><b>$500,000</b><p class="small">Net 30 · Chattogram</p></div>
+  <div class="card kpi reveal"><span>Open AR</span><b>$386,400</b><p class="small">3 invoices × $128,800 open</p></div>
+  <div class="card kpi reveal"><span>Utilisation</span><b>77.3%</b><p class="small">386,400 ÷ 500,000</p></div>
+  <div class="card kpi reveal"><span>Customer DSO</span><b>47 days</b><p class="small">Risk score 72 / 100 · Watch</p></div></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Behaviour, honestly</h3>
+ <p>Pays in full, but late: last 6 invoices averaged <b>17 days past terms</b>. No bounced payments. Two promises kept, one broken in October. Recommended: keep the $500,000 limit, weekly review, 2% early-pay discount offered on INV-8842 (see labs for the true annual cost).</p>
+ <div class="toolbar"><button class="mini" data-go="6">Credit desk</button><button class="mini" data-go="3">INV-8841 detail</button><button class="mini" data-go="22">Customer phone view</button></div></div>`;
+S[6]=head(6,"Decide who gets credit and how much — with a hard stop when an order would break the limit.")
+ +`<div data-reg="credit"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Check a new order against the limit</h3>
+ <form class="form g2" id="creditForm"><label>Customer<select id="crCust"><option>Meghna Textiles Ltd</option><option>Padma Logistics</option><option>Barisal Agro Co</option></select></label>
+ <label>New order amount (USD)<input id="crAmt" type="number" value="150000" min="1" required></label>
+ <button class="btn" type="submit">Check limit</button></form><div class="msg" id="crMsg"></div>
+ <p class="small">Meghna: open $386,400 of $500,000 — headroom $113,600. Barisal Agro Co is on hold: new orders are refused until dispute DSP-31 closes.</p></div>`;
+S[7]=head(7,"The daily call-and-message list, ranked by money at risk — not by who shouted last.")
+ +`<div data-reg="collections"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Log a collection action</h3>
+ <form class="form g2" id="colForm"><label>Customer<input id="colCust" value="Meghna Textiles Ltd" required></label>
+ <label>Action<select id="colAct"><option>Call AP manager</option><option>Send statement</option><option>WhatsApp reminder</option><option>Visit office</option></select></label>
+ <label>Outcome<select id="colOut"><option>Promise to pay</option><option>Asked for statement</option><option>Dispute raised</option><option>No answer</option></select></label>
+ <label>Next follow-up (days)<input id="colDays" type="number" value="3" min="1" max="30" required></label>
+ <button class="btn" type="submit">Log action (demo)</button></form><div class="msg" id="colMsg"></div></div>`;
+S[8]=head(8,"Polite, escalating reminders that run themselves — and stop the moment money or a promise arrives.")
+ +`<div class="grid g3">
+  ${[["Friendly","3 days before due","Email + portal","“Your invoice is coming due — here is the payment link.”"],
+     ["Firm","7 days overdue","Email + WhatsApp","“INV-8841 is now overdue. Please pay or tell us the date.”"],
+     ["Final","30 days overdue","Email + letter + call task","“We will pause new orders until this balance clears.”"]]
+     .map(x=>`<div class="card reveal"><span class="tag gold">${x[0]}</span><h3>${x[1]}</h3><p class="small">${x[2]}</p><p>${x[3]}</p></div>`).join("")}
+ </div>
+ <div class="card reveal" style="margin-top:16px"><h3>Journeys pause automatically</h3>
+ <p>A kept promise, a part payment or an open dispute pauses dunning for that invoice — chasing a customer who already paid is how you lose them. Meghna's journey is paused until the 20 Dec promise date.</p>
+ <div class="toolbar"><button class="mini" data-go="23">Read the letters</button><button class="mini" data-go="9">See promises</button></div></div>`;
+S[9]=head(9,"A promise is a date and an amount, recorded — kept promises build trust, broken ones trigger the next step.")
+ +`<div data-reg="promises"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Record a promise</h3>
+ <form class="form g2" id="promForm"><label>Customer<input id="promCust" value="Surma Retail Group" required></label>
+ <label>Amount (USD)<input id="promAmt" type="number" value="48150" min="1" required></label>
+ <label>Promise date<input id="promDate" type="date" required></label>
+ <label>Channel<select id="promCh"><option>Phone</option><option>Email</option><option>WhatsApp</option><option>Portal</option></select></label>
+ <button class="btn" type="submit">Record promise (demo)</button></form><div class="msg" id="promMsg"></div>
+ <p class="small">Past promise dates are refused — a promise must be in the future to mean anything.</p></div>`;
+S[10]=head(10,"Money in the bank is not money applied. Match each receipt to its invoice, with the match confidence shown.")
+ +`<div data-reg="cashapp"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Apply a receipt</h3>
+ <form class="form g2" id="cashForm"><label>Receipt<select id="cashRcpt"><option value="32200">RCPT-551 · $32,200</option><option value="48150">RCPT-552 · $48,150</option><option value="12000">RCPT-553 · $12,000</option></select></label>
+ <label>Apply to invoice<select id="cashInv"><option value="128800">INV-8841 · open $128,800</option><option value="48150">INV-8852 · open $48,150</option><option value="32100">INV-8854 · open $32,100</option></select></label>
+ <label>Amount to apply (USD)<input id="cashAmt" type="number" value="32200" min="1" required></label>
+ <button class="btn" type="submit">Apply cash (demo)</button></form><div class="msg" id="cashMsg"></div>
+ <p class="small">Applying more than the invoice's open balance is refused — overpayments become customer credit, never silent income.</p></div>`;
+S[11]=head(11,"Bank, bKash and Nagad feeds matched against open invoices every morning. Demo rails only — no real money moves here.")
+ +`<div class="grid g3">
+  <div class="card kpi reveal"><span>Auto-matched today</span><b>94.2%</b><p class="small">163 of 173 receipts</p></div>
+  <div class="card kpi reveal"><span>Needs a human</span><b>10</b><p class="small">Including RCPT-553 · $12,000</p></div>
+  <div class="card kpi reveal"><span>Unapplied cash</span><b>$92,350</b><p class="small">32,200 + 48,150 + 12,000</p></div></div>
+ <div class="card reveal" style="margin-top:16px"><h3>How matching decides</h3>
+ <p>Exact amount + invoice reference = auto-apply. Amount matches but reference missing = suggested match with confidence %. Unknown payer = held for review, never guessed. Every auto-match can be undone with the reason kept in the audit trail.</p></div>`;
+S[12]=head(12,"Short deliveries, price differences, damaged cartons — disputes get a case, an owner and a clock, not an argument.")
+ +`<div data-reg="disputes"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Raise a dispute</h3>
+ <form class="form g2" id="dspForm"><label>Customer<input id="dspCust" value="Barisal Agro Co" required></label>
+ <label>Invoice<input id="dspInv" value="INV-8854" required></label>
+ <label>Disputed amount (USD)<input id="dspAmt" type="number" value="32100" min="1" required></label>
+ <label>Reason<select id="dspReason"><option value="">— choose a reason —</option><option>Short delivery</option><option>Price difference</option><option>Damaged goods</option><option>Duplicate invoice</option></select></label>
+ <button class="btn" type="submit">Open case (demo)</button></form><div class="msg" id="dspMsg"></div>
+ <p class="small">A dispute without a reason is refused. While DSP-31 is open, collections on INV-8854 stay paused.</p></div>`;
+S[13]=head(13,"When you owe the customer a correction, issue it cleanly — never by quietly editing a paid invoice.")
+ +`<div data-reg="creditnotes"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Issue a credit note</h3>
+ <form class="form g2" id="cnForm"><label>Against invoice<select id="cnInv"><option value="48150">INV-8852 · open $48,150</option><option value="32100">INV-8854 · open $32,100</option></select></label>
+ <label>Amount (USD)<input id="cnAmt" type="number" value="2400" min="1" required></label>
+ <label>Reason<input id="cnReason" value="Agreed price correction" required></label>
+ <button class="btn" type="submit">Issue credit note (demo)</button></form><div class="msg" id="cnMsg"></div>
+ <p class="small">A credit note larger than the invoice's open balance is refused.</p></div>`;
+S[14]=head(14,"What your customer sees: their invoices, statements and a pay button — no login wall for a first payment.")
+ +`<div class="grid g2"><div class="card reveal"><h3>Meghna Textiles Ltd — customer portal</h3>
+  <table><tr><th>Invoice</th><th>Due</th><th>Open</th><th></th></tr>
+  <tr><td>INV-8841</td><td>31 Dec</td><td class="mono">$128,800</td><td><span class="tag warn">Overdue</span></td></tr>
+  <tr><td>INV-8842</td><td>07 Jan</td><td class="mono">$128,800</td><td><span class="tag">Open</span></td></tr>
+  <tr><td>INV-8843</td><td>14 Jan</td><td class="mono">$128,800</td><td><span class="tag">Open</span></td></tr>
+  <tr><td><b>Total open</b></td><td></td><td class="mono"><b>$386,400</b></td><td></td></tr></table>
+  <div class="toolbar"><button class="btn" id="portalPay">Pay INV-8841 (demo)</button><button class="mini" id="stmtBtn">Download statement</button></div>
+  <div class="msg" id="portalMsg"></div></div>
+ <div class="card reveal"><h3>Built for trust</h3><p>Customers see the same numbers you see, download statements, dispute a line with a reason, and pay by bank, card, bKash or Nagad (demo rails in this kit). Every view and payment is logged on the invoice timeline.</p></div></div>`;
+S[15]=head(15,"One link per invoice — send it by email, WhatsApp or printed QR on the delivery challan.")
+ +`<div data-reg="links"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Create a payment link</h3>
+ <form class="form g2" id="linkForm"><label>Customer<input id="linkCust" value="Padma Logistics" required></label>
+ <label>Amount (USD)<input id="linkAmt" type="number" value="64200" min="1" required></label>
+ <label>Customer mobile (BD)<input id="linkMobile" value="01712345678" required></label>
+ <button class="btn" type="submit">Create link (demo)</button></form><div class="msg" id="linkMsg"></div>
+ <p class="small">Invalid BD mobile numbers are refused — the link would never arrive.</p></div>`;
+S[16]=head(16,"Retainers and subscriptions that invoice themselves, with failed-payment retries that do not spam.")
+ +`<div data-reg="recurring"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Monthly recurring revenue in this demo</h3>
+ <p class="mono" style="font-size:20px">$21,400 + $16,050 = $37,450 / month</p>
+ <p>Surma's quarterly $48,150 schedule is paused while INV-8852 is part-paid — new invoices do not pile onto an overdue account without a human saying yes.</p></div>`;
+S[17]=head(17,"Long contracts billed in milestones — billed, remaining and recognised kept apart, honestly.")
+ +`<div data-reg="contracts"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>CT-220 · Meghna Textiles Ltd</h3>
+ <p>Contract value $1,159,200 = 9 × $128,800. Billed so far $386,400 (3 milestones). Remaining $772,800 (6 milestones). Revenue is recognised as milestones complete — billing early never inflates the forecast.</p>
+ <div class="bar"><i data-w="33"></i></div><p class="small">33.3% billed</p></div>`;
+S[18]=head(18,"Aging is a risk map: the older the bucket, the less of it you should expect to collect.")
+ +`<div data-reg="aging"></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Expected collection by bucket (demo policy)</h3>
+ <table><tr><th>Bucket</th><th>Open</th><th>Expect</th><th>Expected cash</th></tr>
+ <tr><td>Current</td><td class="mono">$4,248,000</td><td>99%</td><td class="mono">$4,205,520</td></tr>
+ <tr><td>1–30 days</td><td class="mono">$324,000</td><td>95%</td><td class="mono">$307,800</td></tr>
+ <tr><td>31–60 days</td><td class="mono">$162,000</td><td>88%</td><td class="mono">$142,560</td></tr>
+ <tr><td>61–90 days</td><td class="mono">$81,000</td><td>72%</td><td class="mono">$58,320</td></tr>
+ <tr><td>90+ days</td><td class="mono">$45,000</td><td>45%</td><td class="mono">$20,250</td></tr>
+ <tr><td><b>Total</b></td><td class="mono"><b>$4,860,000</b></td><td></td><td class="mono"><b>$4,734,450</b></td></tr></table>
+ <p class="small">Reserve for the gap: 4,860,000 − 4,734,450 = $125,550. Policy percentages are demo assumptions, labelled as such.</p></div>`;
+S[19]=head(19,"When will the money actually land? A forecast built from promises and behaviour, not hope.")
+ +`<div class="grid g3">
+  <div class="card kpi reveal"><span>Next 7 days</span><b>$612,000</b><p class="small">Promises + current due</p></div>
+  <div class="card kpi reveal"><span>Next 30 days</span><b>$3,240,000</b><p class="small">Matches trailing collections</p></div>
+  <div class="card kpi reveal"><span>At risk</span><b>$125,550</b><p class="small">Reserve from aging policy</p></div></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Forecast honesty rules</h3>
+ <p>Overdue invoices enter the forecast at their bucket expectation, disputed amounts are excluded until the case closes, and a broken promise moves the invoice one bucket older immediately. The forecast shows its workings — no black box.</p></div>`;
+S[20]=head(20,"Board-ready receivables reporting: DSO trend, collection effectiveness and collector performance.")
+ +`<div class="grid g3">
+  <div class="card kpi reveal"><span>DSO</span><b>38 days</b><p class="small">44 → 41 → 38 over 3 quarters</p></div>
+  <div class="card kpi reveal"><span>Collection effectiveness</span><b>92.4%</b><p class="small">CEI — see labs for the maths</p></div>
+  <div class="card kpi reveal"><span>Best possible DSO</span><b>31 days</b><p class="small">If everyone paid on terms</p></div></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Collector performance (demo)</h3>
+ <table><tr><th>Collector</th><th>Accounts</th><th>Promises kept</th><th>Collected</th></tr>
+ <tr><td>Farhana</td><td>42</td><td>86%</td><td class="mono">$1,620,000</td></tr>
+ <tr><td>Tanvir</td><td>38</td><td>79%</td><td class="mono">$972,000</td></tr>
+ <tr><td>Rasel</td><td>35</td><td>74%</td><td class="mono">$648,000</td></tr>
+ <tr><td><b>Total</b></td><td><b>115</b></td><td></td><td class="mono"><b>$3,240,000</b></td></tr></table>
+ <div class="toolbar"><button class="mini" id="repCsv">Export CSV</button></div></div>`;
+S[21]=head(21,"Four open-maths labs. Change the inputs — every formula is shown, invalid values are refused with the reason.")
+ +`<div class="grid g2">
+ <div class="card reveal" data-lab="dso"><h3>Lab 1 · Days sales outstanding</h3>
+  <form class="form" id="labDso"><label>Open AR (USD)<input id="dsoAr" type="number" value="4860000"></label>
+  <label>Credit sales, 90 days (USD)<input id="dsoSales" type="number" value="11502000"></label>
+  <button class="btn" type="submit">Calculate DSO</button></form><div class="msg" id="dsoMsg"></div>
+  <p class="small">DSO = AR ÷ credit sales × 90. Demo: 4,860,000 ÷ 11,502,000 × 90 = 38.0 days.</p></div>
+ <div class="card reveal" data-lab="discount"><h3>Lab 2 · Early-pay discount, true cost</h3>
+  <form class="form" id="labDisc"><label>Discount % for paying early<input id="discPct" type="number" value="2" step="0.1"></label>
+  <label>Days paid early<input id="discDays" type="number" value="20"></label>
+  <button class="btn" type="submit">Annualise it</button></form><div class="msg" id="discMsg"></div>
+  <p class="small">2% for 20 days = (2 ÷ 98) × (365 ÷ 20) = 37.2% a year. Cheap for the customer, dear for you — offer with eyes open.</p></div>
+ <div class="card reveal" data-lab="cei"><h3>Lab 3 · Collection effectiveness (CEI)</h3>
+  <form class="form" id="labCei"><label>Collected in period (USD)<input id="ceiGot" type="number" value="3240000"></label>
+  <label>Collectible in period (USD)<input id="ceiDue" type="number" value="3506494"></label>
+  <button class="btn" type="submit">Calculate CEI</button></form><div class="msg" id="ceiMsg"></div>
+  <p class="small">CEI = collected ÷ collectible. Demo: 3,240,000 ÷ 3,506,494 = 92.4%.</p></div>
+ <div class="card reveal" data-lab="reserve"><h3>Lab 4 · Bad-debt reserve</h3>
+  <form class="form" id="labRes"><label>Open AR (USD)<input id="resAr" type="number" value="4860000"></label>
+  <label>Expected cash collected (USD)<input id="resCash" type="number" value="4734450"></label>
+  <button class="btn" type="submit">Size the reserve</button></form><div class="msg" id="resMsg"></div>
+  <p class="small">Demo: expected cash $4,734,450 of $4,860,000 → reserve $125,550 (2.58%).</p></div>
+ </div>`;
+S[22]=head(22,"The customer's phone: balance, promise, pay button and statement — in Bangla and English.")
+ +`<div class="phone"><div class="scr">
+  <p class="eyebrow">PAONARA customer app</p><h3 style="font-size:24px">Meghna Textiles Ltd</h3>
+  <p class="small">Chattogram · Net 30 · <span class="bn">আসসালামু আলাইকুম</span></p>
+  <div class="card" style="margin:14px 0"><span class="small">TOTAL OPEN</span><b style="font-family:var(--font-display);font-size:30px;display:block">$386,400</b>
+  <p class="small">3 invoices · next promise 20 Dec · $128,800</p>
+  <div class="bar"><i data-w="77"></i></div><p class="small">Credit used 77.3% of $500,000</p></div>
+  <div id="phonePane"><p><b>INV-8841</b> · $128,800 · <span class="tag warn">Overdue</span></p>
+  <p><b>INV-8842</b> · $128,800 · Open</p><p><b>INV-8843</b> · $128,800 · Open</p>
+  <button class="btn" id="phonePay" style="width:100%">Pay $128,800 (demo)</button><div class="msg" id="phoneMsg"></div></div>
+  <div class="ptabs" id="ptabs"><button class="on" data-pt="Home">Home</button><button data-pt="Invoices">Invoices</button><button data-pt="Promise">Promise</button><button data-pt="More">More</button></div>
+ </div></div>
+ <p class="small" style="text-align:center;margin-top:12px">Phone tabs: Home / Invoices / Promise / More — same $386,400, $128,800 and 20 Dec promise as every other screen.</p>`;
+S[23]=head(23,"Reminder letters that keep the relationship — firm on the number, warm on the words. Copy and send.")
+ +`<div class="grid g2">
+ <div class="card reveal"><h3>English — firm reminder</h3><div class="letter" id="letterEn">Dear Meghna Textiles Ltd team,
+
+Invoice INV-8841 for $161,000.00 was issued on 01 Dec on Net 30 terms. We received $32,200.00 on 12 Dec — thank you. The open balance is $128,800.00, and your team promised payment on 20 Dec.
+
+Pay here: pay.paonara.demo/inv-8841 (bank, card, bKash or Nagad).
+
+If anything on this invoice looks wrong, reply to this letter and we will open a dispute case the same day.
+
+With thanks,
+Accounts Receivable, PAONARA (demo)</div>
+ <div class="toolbar"><button class="mini" data-copy="letterEn">Copy letter</button></div></div>
+ <div class="card reveal"><h3 class="bn">বাংলা — ভদ্র স্মরণ</h3><div class="letter bn" id="letterBn">আসসালামু আলাইকুম, মেঘনা টেক্সটাইলস লিমিটেড টিম,
+
+INV-8841 নম্বর চালানটি ০১ ডিসেম্বর ইস্যু করা হয়েছিল, মোট $161,000.00। ১২ ডিসেম্বর $32,200.00 পেয়েছি — ধন্যবাদ। বাকি আছে $128,800.00, এবং আপনাদের টিম ২০ ডিসেম্বর পরিশোধের প্রতিশ্রুতি দিয়েছে।
+
+পরিশোধ করুন: pay.paonara.demo/inv-8841 (ব্যাংক, কার্ড, বিকাশ বা নগদ)।
+
+চালানে কোনো ভুল থাকলে এই চিঠির উত্তর দিন — একই দিনে আমরা যাচাই শুরু করব।
+
+ধন্যবাদসহ,
+হিসাব বিভাগ, PAONARA (ডেমো)</div>
+ <div class="toolbar"><button class="mini" data-copy="letterBn">Copy letter</button></div></div></div>
+ <p class="small">Demo letters with fictional figures. No fake reviews anywhere in this kit — demo data is labelled demo.</p>`;
+S[24]=head(24,"This kit, honestly priced — plus settings, help and what you actually receive.")
+ +`<div class="grid g2">
+ <div class="card reveal"><h3>PAONARA kit — $87</h3>
+  <p><span class="tag gold">Launch Offer −20%</span> <b class="mono" style="font-size:22px">$69.60</b> <span class="small">list $87 · ৳10,614 at demo rate 122</span></p>
+  <ul>
+   <li>24 screens, dashboard-first, dark + light, PC + phone</li>
+   <li>HTML/source included; Agency/Business licence includes full source</li>
+   <li>Figma file in preparation for this kit — claimed only when complete</li>
+   <li>Buyer customization guide included with delivery — rebrand from the marked CUSTOMIZE block</li>
+   <li>Removable signature mascot (toggle below, or delete its marked code block)</li>
+  </ul>
+  <form class="form" id="cartForm">
+   <label>Quantity<input id="cartQty" type="number" value="1" min="0" max="9"></label>
+   <label>Coupon<input id="cartCoupon" placeholder="Try PAO10"></label>
+   <label>Pay with (demo)<select id="cartPay"><option>bKash</option><option>Nagad</option><option>Card</option><option>Bank transfer</option></select></label>
+   <label>Your email<input id="cartEmail" type="email" placeholder="you@company.com"></label>
+   <button class="btn gold" type="submit">Demo checkout — no real payment</button></form>
+  <div class="msg" id="cartMsg"></div>
+  <p class="small">PAO10 takes a further 10%: $69.60 → $62.64. Bad coupon and double coupon are refused. Empty cart is refused.</p></div>
+ <div>
+  <div class="card reveal"><h3>Settings</h3>
+   <div class="toolbar"><button class="pill" id="setTheme">Toggle dark / light</button>
+   <button class="pill" id="setMascot">Toggle mascot</button>
+   <button class="pill" id="setCur">Toggle USD / BDT</button>
+   <button class="pill" id="setLang">Toggle EN / বাংলা</button></div>
+   <p class="small">Theme, mascot, currency and language persist on this device (localStorage).</p></div>
+  <div class="card reveal" style="margin-top:16px"><h3>Help</h3>
+   <input id="helpQ" placeholder="Search help…" style="width:100%">
+   <div id="helpList">
+    <details data-help="customize rebrand colour logo price"><summary>How do I rebrand this kit?</summary><p>Open the file and edit the marked CUSTOMIZE block at the top — brand name, colours (light + dark), fonts, logo text and demo prices live there. The buyer customization guide included with delivery walks through it.</p></details>
+    <details data-help="figma source licence agency"><summary>Is Figma included?</summary><p>Figma file in preparation for this kit. HTML/source is included now; Agency/Business licence includes full source. We claim a format only when the complete file exists.</p></details>
+    <details data-help="mascot remove signature"><summary>Can I remove the mascot?</summary><p>Yes — toggle it in Settings, or delete the marked MASCOT code block. Nothing else breaks.</p></details>
+    <details data-help="payment bkash nagad checkout"><summary>How does checkout work?</summary><p>This preview is a demo checkout — no real payment. In the live shop you pay by the methods shown there and delivery follows payment verification.</p></details>
+   </div><p class="small" id="helpEmpty" style="display:none">Honest empty state — no help topic matches that search.</p></div>
+ </div></div>`;
+
+/* ---------- render shell ---------- */
+$("#railnav").innerHTML=GROUPS.map(([g,ns])=>`<div class="grp">${g}</div><nav>${ns.map(n=>`<button data-go="${n}"><i>${String(n).padStart(2,"0")}</i>${NAMES[n-1]}</button>`).join("")}</nav>`).join("");
+$("#screens").innerHTML=NAMES.map((_,i)=>{let h=S[i+1];Object.keys(REG).forEach(k=>{h=h.replace(`<div data-reg="${k}"></div>`,regHTML(k))});
+ return `<section class="screen" data-screen="${i+1}" aria-label="${NAMES[i]}">${h}</section>`}).join("");
+$("#dock").innerHTML=[[1,"Home"],[2,"Invoices"],[7,"Collect"],[24,"More"]].map(([n,t])=>`<button data-go="${n}">${t}</button>`).join("");
+let cur=1;
+function go(n){cur=n;$$(".screen").forEach(s=>s.classList.toggle("on",+s.dataset.screen===n));
+ $$("[data-go]").forEach(b=>b.classList.toggle("on",+b.dataset.go===n));
+ window.scrollTo({top:0,behavior:"smooth"});observeReveals();animateBars();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go)});
+function observeReveals(){if(!("IntersectionObserver" in window)){$$(".reveal").forEach(el=>el.classList.add("in"));return}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add("in")}),{threshold:.08});
+ $$(".screen.on .reveal").forEach(el=>io.observe(el));}
+function animateBars(){$$(".screen.on .bar i").forEach(i=>{i.style.width=(i.dataset.w||0)+"%"});
+ $$(".screen.on [data-countup]").forEach(el=>{const end=+el.dataset.countup;let v=0;const t=setInterval(()=>{v+=2;if(v>=end){v=end;clearInterval(t)}el.textContent=v},40)});}
+/* pointer 3D tilt + sparkle */
+const stack=document.getElementById("stack");
+if(stack){const stage=stack.parentElement;
+ stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  stack.style.transform=`rotateY(${x*22}deg) rotateX(${-y*16}deg)`});
+ stage.addEventListener("pointerleave",()=>stack.style.transform="");}
+document.addEventListener("pointermove",e=>{if(Math.random()>.86&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const s=document.createElement("span");s.className="spark";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";
+ document.body.appendChild(s);setTimeout(()=>s.remove(),720)}});
+/* palette */
+function palList(q=""){$("#palList").innerHTML=NAMES.map((n,i)=>[n,i+1]).filter(([n])=>n.toLowerCase().includes(q.toLowerCase()))
+ .map(([n,i])=>`<button data-go="${i}">${String(i).padStart(2,"0")} · ${n}</button>`).join("")||`<p class="small">Honest empty state — no screen matches.</p>`}
+$("#paletteBtn").addEventListener("click",()=>{$("#palette").classList.add("open");palList();$("#palQ").focus()});
+$("#palQ").addEventListener("input",e=>palList(e.target.value));
+$("#palette").addEventListener("click",e=>{if(e.target.id==="palette"||e.target.closest("[data-go]"))$("#palette").classList.remove("open")});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#palette").classList.add("open");palList();$("#palQ").focus()}
+ if(e.key==="Escape")$("#palette").classList.remove("open")});
+/* ---------- persisted settings ---------- */
+const KEYS={theme:"paonara-theme",currency:"paonara-currency",lang:"paonara-lang"};
+const store={get(k,d){try{return localStorage.getItem(KEYS[k])??d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(KEYS[k],v)}catch(e){}}};
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set("theme",t);
+ $("#themeBtn").textContent=t==="dark"?"☀️ Light":"🌙 Dark"}
+applyTheme(store.get("theme","light"));
+const toggleTheme=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+$("#themeBtn").addEventListener("click",toggleTheme);
+let currency=store.get("currency","USD");
+function applyCur(){$("#curBtn").textContent=currency==="USD"?"USD $":"BDT ৳";
+ $("#buyPrice").textContent=currency==="USD"?"$69.60":"৳8,491";store.set("currency",currency)}
+applyCur();
+const toggleCur=()=>{currency=currency==="USD"?"BDT":"USD";applyCur();toast(currency==="BDT"?"BDT at demo rate 122 — $69.60 = ৳8,491":"USD prices")};
+$("#curBtn").addEventListener("click",toggleCur);
+let lang=store.get("lang","EN");
+function applyLang(){$("#langBtn").textContent=lang==="EN"?"বাংলা":"English";store.set("lang",lang)}
+applyLang();
+const toggleLang=()=>{lang=lang==="EN"?"BN":"EN";applyLang();toast(lang==="BN"?"বাংলা চিঠি screen 23-এ আছে":"English letters on screen 23")};
+$("#langBtn").addEventListener("click",toggleLang);
+/* ---------- form helpers ---------- */
+function msg(id,text,ok){const m=$(id);m.textContent=text;m.className="msg "+(ok?"ok":"err");return ok}
+const on=(id,fn)=>{const el=$(id);if(el)el.addEventListener("submit",e=>{e.preventDefault();fn()})};
+on("#invForm",()=>{const no=$("#invNo").value.trim(),amt=+$("#invAmt").value;
+ if(REG.invoices.rows.some(r=>r[0].toLowerCase()===no.toLowerCase()))
+  return msg("#invMsg",`Refused: duplicate invoice number ${no} already exists — invoice numbers must be unique.`,false);
+ if(!(amt>0))return msg("#invMsg","Refused: invoice amount must be above $0.",false);
+ REG.invoices.rows.unshift([no,$("#invCust").value.trim(),"Today",$("#invTerms").value,amt,amt,"Open"]);drawReg("invoices");
+ msg("#invMsg",`Issued ${no} for ${money(amt)} (${$("#invTerms").value}) — added to the register above. Demo only.`,true);toast("Invoice issued (demo)")});
+on("#custForm",()=>{const name=$("#custName").value.trim();
+ if(REG.customers.rows.some(r=>r[0].toLowerCase()===name.toLowerCase()))
+  return msg("#custMsg",`Refused: duplicate customer name “${name}” already exists.`,false);
+ REG.customers.rows.push([name,$("#custCity").value.trim(),$("#custTerms").value,+$("#custLimit").value,0,0,"Good"]);drawReg("customers");
+ msg("#custMsg",`Added ${name} with a ${money(+$("#custLimit").value)} limit. Demo only.`,true)});
+on("#creditForm",()=>{const c=$("#crCust").value,amt=+$("#crAmt").value;
+ const data={"Meghna Textiles Ltd":[386400,500000],"Padma Logistics":[64200,300000],"Barisal Agro Co":[32100,120000]}[c];
+ if(c==="Barisal Agro Co")return msg("#crMsg","Refused: Barisal Agro Co is on credit hold until dispute DSP-31 closes — no new orders.",false);
+ if(data[0]+amt>data[1])return msg("#crMsg",`Refused: order ${money(amt)} would take ${c} to ${money(data[0]+amt)}, above the ${money(data[1])} credit limit. Headroom is ${money(data[1]-data[0])}.`,false);
+ msg("#crMsg",`Approved (demo): ${c} would use ${money(data[0]+amt)} of ${money(data[1])} — inside the limit.`,true)});
+on("#colForm",()=>msg("#colMsg",`Logged: ${$("#colAct").value} with ${$("#colCust").value} — outcome “${$("#colOut").value}”, follow up in ${$("#colDays").value} days. Demo only.`,true));
+on("#promForm",()=>{const d=new Date($("#promDate").value),today=new Date();today.setHours(0,0,0,0);
+ if(!$("#promDate").value||d<=today)return msg("#promMsg","Refused: promise date must be in the future — a past promise date means nothing.",false);
+ REG.promises.rows.unshift([$("#promCust").value.trim(),"—",$("#promDate").value,+$("#promAmt").value,$("#promCh").value,"Open"]);drawReg("promises");
+ msg("#promMsg",`Promise recorded: ${money(+$("#promAmt").value)} by ${$("#promDate").value}. Dunning pauses until then. Demo only.`,true)});
+on("#cashForm",()=>{const amt=+$("#cashAmt").value,open=+$("#cashInv").value,rcpt=+$("#cashRcpt").value;
+ if(amt>open)return msg("#cashMsg",`Refused: applying ${money(amt)} is more than the invoice open balance ${money(open)} — overpayments become customer credit, not income.`,false);
+ if(amt>rcpt)return msg("#cashMsg",`Refused: you cannot apply ${money(amt)} from a receipt of ${money(rcpt)}.`,false);
+ msg("#cashMsg",`Applied ${money(amt)} — invoice open balance is now ${money(open-amt)}. Demo only.`,true);toast("Cash applied (demo)")});
+on("#dspForm",()=>{if(!$("#dspReason").value)return msg("#dspMsg","Refused: a dispute without a reason cannot be opened — choose short delivery, price difference, damaged goods or duplicate invoice.",false);
+ REG.disputes.rows.unshift(["DSP-"+(34+REG.disputes.rows.length),$("#dspCust").value.trim(),$("#dspInv").value.trim(),+$("#dspAmt").value,$("#dspReason").value,"Open"]);drawReg("disputes");
+ msg("#dspMsg","Dispute case opened — collections on this invoice pause while it is investigated. Demo only.",true)});
+on("#cnForm",()=>{const amt=+$("#cnAmt").value,open=+$("#cnInv").value;
+ if(amt>open)return msg("#cnMsg",`Refused: credit note ${money(amt)} is larger than the invoice open balance ${money(open)}.`,false);
+ REG.creditnotes.rows.unshift(["CN-"+(120+REG.creditnotes.rows.length),"Customer","INV",amt,$("#cnReason").value.trim(),"Issued"]);drawReg("creditnotes");
+ msg("#cnMsg",`Credit note issued for ${money(amt)} — ${$("#cnReason").value.trim()}. Demo only.`,true)});
+on("#linkForm",()=>{const m=$("#linkMobile").value.trim();
+ if(!/^01[3-9]\d{8}$/.test(m))return msg("#linkMsg","Refused: invalid BD mobile number — use 11 digits starting 01, e.g. 01712345678. The link would never arrive.",false);
+ REG.links.rows.unshift(["pay.paonara.demo/new",$("#linkCust").value.trim(),+$("#linkAmt").value,"Bank / bKash / Nagad","Active"]);drawReg("links");
+ msg("#linkMsg",`Payment link created for ${money(+$("#linkAmt").value)} and sent to ${m} (demo — nothing was really sent).`,true)});
+$("#portalPay")?.addEventListener("click",()=>msg("#portalMsg","Demo payment started for INV-8841 · $128,800 — no real payment is taken in this preview.",true));
+$("#stmtBtn")?.addEventListener("click",()=>{dl("paonara-statement-demo.txt","PAONARA demo statement — Meghna Textiles Ltd\nINV-8841 open $128,800\nINV-8842 open $128,800\nINV-8843 open $128,800\nTotal open $386,400","text/plain");toast("Statement downloaded (demo)")});
+$("#repCsv")?.addEventListener("click",()=>{dl("paonara-collectors.csv","Collector,Accounts,Promises kept,Collected\nFarhana,42,86%,1620000\nTanvir,38,79%,972000\nRasel,35,74%,648000","text/csv");toast("CSV exported")});
+/* labs */
+on("#labDso",()=>{const ar=+$("#dsoAr").value,s=+$("#dsoSales").value;
+ if(!(ar>0)||!(s>0))return msg("#dsoMsg","Refused: open AR and credit sales must both be above $0.",false);
+ msg("#dsoMsg",`DSO = ${money(ar)} ÷ ${money(s)} × 90 = ${(ar/s*90).toFixed(1)} days.`,true)});
+on("#labDisc",()=>{const p=+$("#discPct").value,d=+$("#discDays").value;
+ if(!(p>0&&p<50)||!(d>0&&d<365))return msg("#discMsg","Refused: discount must be 0–50% and days early 1–364.",false);
+ msg("#discMsg",`${p}% for ${d} days early costs (${p} ÷ ${100-p}) × (365 ÷ ${d}) = ${((p/(100-p))*(365/d)*100).toFixed(1)}% a year.`,true)});
+on("#labCei",()=>{const g=+$("#ceiGot").value,d=+$("#ceiDue").value;
+ if(!(g>=0)||!(d>0)||g>d)return msg("#ceiMsg","Refused: collected cannot exceed collectible, and collectible must be above $0.",false);
+ msg("#ceiMsg",`CEI = ${money(g)} ÷ ${money(d)} = ${(g/d*100).toFixed(1)}%.`,true)});
+on("#labRes",()=>{const ar=+$("#resAr").value,cash=+$("#resCash").value;
+ if(!(ar>0)||!(cash>=0)||cash>ar)return msg("#resMsg","Refused: expected cash cannot exceed open AR, and open AR must be above $0.",false);
+ msg("#resMsg",`Expected cash ${money(cash)} of ${money(ar)} → reserve ${money(ar-cash)} (${((ar-cash)/ar*100).toFixed(2)}%).`,true)});
+/* phone tabs */
+const PANES={Home:`<p><b>INV-8841</b> · $128,800 · <span class="tag warn">Overdue</span></p><p><b>INV-8842</b> · $128,800 · Open</p><p><b>INV-8843</b> · $128,800 · Open</p><button class="btn" id="phonePay" style="width:100%">Pay $128,800 (demo)</button><div class="msg" id="phoneMsg"></div>`,
+ Invoices:`<p>3 open invoices, $386,400 total. INV-8841 due 31 Dec, INV-8842 due 07 Jan, INV-8843 due 14 Jan — each $128,800 open.</p>`,
+ Promise:`<p>Promise to pay <b>$128,800 on 20 Dec</b> for INV-8841, recorded by phone. Reminders pause until then. <span class="bn">ধন্যবাদ!</span></p>`,
+ More:`<p>Statement, dispute a line, payment methods (bank, card, bKash, Nagad — demo), and help in English ও বাংলায়.</p>`};
+$("#ptabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-pt]");if(!b)return;
+ $$("#ptabs button").forEach(x=>x.classList.toggle("on",x===b));$("#phonePane").innerHTML=PANES[b.dataset.pt];wirePhonePay()});
+function wirePhonePay(){$("#phonePay")?.addEventListener("click",()=>msg("#phoneMsg","Demo payment — no real payment is taken in this preview.",true))}
+wirePhonePay();
+/* letters copy */
+$$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const t=document.getElementById(b.dataset.copy).innerText;
+ try{await navigator.clipboard.writeText(t);toast("Letter copied")}catch(e){toast("Copy blocked by browser — select the text manually")}}));
+/* cart / checkout */
+let couponUsed=false;
+on("#cartForm",()=>{const qty=+$("#cartQty").value,coupon=$("#cartCoupon").value.trim().toUpperCase(),email=$("#cartEmail").value.trim();
+ if(!(qty>0))return msg("#cartMsg","Refused: empty cart — quantity is 0. Add the kit first.",false);
+ if(coupon&&coupon!=="PAO10")return msg("#cartMsg",`Refused: bad coupon “${coupon}” — it does not exist. Try PAO10.`,false);
+ if(coupon==="PAO10"&&couponUsed)return msg("#cartMsg","Refused: double coupon — PAO10 was already applied to this cart.",false);
+ if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg("#cartMsg","Refused: that email address does not look valid.",false);
+ let total=69.60*qty; if(coupon==="PAO10"){total*=0.9;couponUsed=true}
+ msg("#cartMsg",`Demo order confirmed: ${qty} × PAONARA kit = ${money(total)} via ${$("#cartPay").value} (demo — no real payment). Launch Offer −20% applied${coupon?" plus PAO10 −10%":""}. Buyer customization guide included with delivery.`,true);
+ toast("Demo order confirmed")});
+/* settings + help */
+$("#setTheme")?.addEventListener("click",toggleTheme);
+$("#setCur")?.addEventListener("click",toggleCur);
+$("#setLang")?.addEventListener("click",toggleLang);
+$("#helpQ")?.addEventListener("input",e=>{const q=e.target.value.toLowerCase();let shown=0;
+ $$("#helpList details").forEach(d=>{const hit=!q||(d.dataset.help+" "+d.textContent).toLowerCase().includes(q);
+  d.style.display=hit?"":"none";if(hit)shown++});
+ $("#helpEmpty").style.display=shown?"none":"block"});
+wireRegs();go(1);
+</script>
+<!-- ===== MASCOT START: removable Blouver S signature — delete this whole block to remove ===== -->
+<div id="forge-signature-mascot" style="position:fixed;left:16px;bottom:16px;z-index:65;text-align:center;cursor:pointer" title="Blouver S signature — removable in Settings">
+ <div style="width:46px;height:46px;margin:auto;border-radius:14px;background:linear-gradient(135deg,#a5f3fc,#14b8a6 55%,#047857);transform:rotate(45deg);box-shadow:0 12px 28px rgba(4,120,87,.4);display:grid;place-items:center">
+  <span style="transform:rotate(-45deg);font-size:20px">◆</span></div>
+ <small style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;color:var(--muted)">BLOUVER S</small>
+</div>
+<script>
+(function(){const m=document.getElementById("forge-signature-mascot");
+ function apply(v){m.style.display=v==="off"?"none":"block";try{localStorage.setItem("paonara-mascot",v)}catch(e){}}
+ let v="on";try{v=localStorage.getItem("paonara-mascot")||"on"}catch(e){} apply(v);
+ const t=()=>apply(m.style.display==="none"?"on":"off");
+ m.addEventListener("click",t);
+ document.getElementById("setMascot")?.addEventListener("click",t);
+ let last=window.scrollY;
+ addEventListener("scroll",()=>{const y=window.scrollY;m.style.transform=`translateY(${y>last?-4:4}px)`;last=y},{passive:true});
+})();
+</script>
+<!-- ===== MASCOT END ===== -->
+</body>
+</html>

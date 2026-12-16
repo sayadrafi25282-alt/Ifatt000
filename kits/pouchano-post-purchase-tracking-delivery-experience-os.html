@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POUCHANO — Post-Purchase Tracking &amp; Delivery Experience OS UI Kit</title>
+<meta name="description" content="POUCHANO post-purchase tracking and delivery experience dashboard UI kit (demo). Every parcel, accounted for.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: POUCHANO   Logo text: POUCHANO◎   Tagline: Every parcel, accounted for.
+  Fonts: Fraunces (display) + Public Sans (UI) + Hind Siliguri (Bangla) + JetBrains Mono (numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code POUCH10 −10% = $62.64
+  Demo figures: 48,000 shipments/mo · delivery fee $3.20 flat · notification $0.01/message
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Public+Sans:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#faf5ec; --panel:#fffdf7; --panel2:#f3ead9; --ink:#21302b; --mut:#6d7a6e;
+  --teal:#0b5d4e; --teal2:#083f35; --mari:#e9a13b; --brick:#c2502e; --line:#e3d5ba;
+  --glass:rgba(255,253,247,.86); --shadow:0 16px 40px rgba(11,93,78,.14);
+  --font:'Public Sans','Hind Siliguri',system-ui,sans-serif;
+  --disp:'Fraunces','Hind Siliguri',serif; --mono:'JetBrains Mono',monospace;
+  /* demo prices: kit $87 → $69.60 Launch −20% → $62.64 with POUCH10; delivery fee $3.20 */
+}
+[data-theme="dark"]{
+  --bg:#0a1f1a; --panel:#102b24; --panel2:#16382e; --ink:#f2ead8; --mut:#a7b8a4;
+  --teal:#2ea88c; --teal2:#7fd6bd; --mari:#f0b45c; --brick:#e07a56; --line:#24503f;
+  --glass:rgba(16,43,36,.88); --shadow:0 16px 40px rgba(0,0,0,.5);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .3s,color .3s;font-size:15px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;font-size:14px;width:100%}
+input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.mono{font-family:var(--mono)} .mut{color:var(--mut)} .teal{color:var(--teal)} .mari{color:var(--mari)} .brick{color:var(--brick)}
+h1,h2{font-family:var(--disp);letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px 90px}
+/* top horizontal tab nav — dashboard shell */
+.topbar{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(14px);border-bottom:2px dashed var(--mari)}
+.toprow{display:flex;align-items:center;gap:10px;max-width:1240px;margin:0 auto;padding:10px 18px 4px}
+.logo{font-family:var(--disp);font-weight:900;font-size:24px;color:var(--teal);white-space:nowrap}
+.logo i{color:var(--brick);font-style:normal}
+.tagline{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.topacts{margin-left:auto;display:flex;gap:6px;align-items:center}
+.iconbtn{min-width:38px;height:38px;padding:0 9px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);font-size:14px;font-weight:700;display:grid;place-items:center}
+.tabnav{display:flex;gap:2px;max-width:1240px;margin:0 auto;padding:4px 14px 10px;overflow-x:auto;scrollbar-width:thin}
+.tabnav button{padding:8px 13px;border-radius:8px 8px 0 0;font-size:13.5px;font-weight:700;color:var(--mut);white-space:nowrap;border-bottom:3px solid transparent}
+.tabnav button:hover{color:var(--ink);background:var(--panel2)}
+.tabnav button.on{color:var(--teal);border-bottom-color:var(--mari);background:var(--panel)}
+.screen{display:none;padding-top:26px}
+.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shead{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:16px}
+.shead h2{font-size:clamp(28px,4vw,42px);font-weight:900}
+.shead p{color:var(--mut);max-width:640px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brick);font-weight:700}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 4px 18px rgba(11,93,78,.06);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card h3{font-size:16.5px;margin-bottom:6px}
+.route-div{border:0;border-top:2px dashed var(--mari);margin:12px 0;position:relative}
+.kpi .lab{font-size:12.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-family:var(--disp);font-size:34px;font-weight:900;color:var(--teal);line-height:1.1}
+.kpi .sub{font-size:13px;color:var(--mut)}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line)}
+.chip.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip.mari{background:var(--mari);color:#3a2703;border-color:var(--mari)}
+.chip.brick{background:var(--brick);color:#fff;border-color:var(--brick)}
+.btn{background:var(--teal);color:#fff;font-weight:800;border-radius:8px;padding:11px 18px;font-size:14.5px;transition:transform .15s,background .2s}
+.btn:hover{background:var(--teal2);transform:translateY(-1px)}
+.btn.mari{background:var(--mari);color:#3a2703}
+.btn.brick{background:var(--brick)}
+.btn.ghost{background:var(--panel);color:var(--teal);border:1.5px solid var(--teal)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.bar{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--mari));width:0;transition:width 1s ease}
+.bar.brick i{background:linear-gradient(90deg,var(--brick),var(--mari))}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:8px 8px;border-bottom:2px dashed var(--mari)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:var(--panel2)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tools input,.tools select{width:auto;flex:1;min-width:150px}
+.msg{font-size:13.5px;font-weight:700;margin-top:10px;min-height:18px}
+.msg.ok{color:var(--teal)} .msg.err{color:var(--brick)}
+.form{display:grid;gap:10px}
+.form label{font-size:12.5px;font-weight:700;color:var(--mut);display:grid;gap:5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1} .row>.btn{flex:0 0 auto}
+.big{font-family:var(--disp);font-size:clamp(34px,5.4vw,58px);font-weight:900;line-height:1.04}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.tagline{display:none}}
+/* 3D parcel / route centrepiece */
+.stage{perspective:1100px;position:relative;min-height:340px}
+.parcel{position:relative;margin:26px auto;width:min(430px,92%);background:linear-gradient(150deg,var(--teal),var(--teal2));color:#fdf6e3;border-radius:14px;padding:26px;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .18s ease-out}
+.parcel:before{content:"";position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(233,161,59,.16) 46px 48px);pointer-events:none}
+.parcel .pin{position:absolute;right:20px;top:18px;font-size:30px;transform:translateZ(46px)}
+.parcel .trk{font-family:var(--mono);font-size:15px;letter-spacing:.08em;transform:translateZ(34px)}
+.parcel h3{font-family:var(--disp);font-size:30px;transform:translateZ(40px)}
+.routesvg{width:100%;height:auto;margin-top:14px;transform:translateZ(28px)}
+.float-chip{position:absolute;background:var(--glass);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;box-shadow:var(--shadow);font-weight:800;font-size:13.5px;animation:floaty 4.5s ease-in-out infinite;z-index:3}
+.float-chip small{display:block;color:var(--mut);font-weight:600}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.timeline{list-style:none;position:relative;margin-left:10px;padding-left:26px}
+.timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;border-left:3px dashed var(--mari)}
+.timeline li{position:relative;padding:9px 0}
+.timeline li:before{content:"◎";position:absolute;left:-27px;top:7px;color:var(--teal);font-weight:900;background:var(--panel)}
+.timeline li.done:before{content:"●";color:var(--teal)}
+.timeline li.now:before{content:"◉";color:var(--brick)}
+.phone{width:min(330px,94%);margin:0 auto;background:var(--ink);border-radius:40px;padding:12px;box-shadow:var(--shadow)}
+.phone .scr{background:var(--bg);border-radius:30px;padding:20px 16px 14px;min-height:520px;display:flex;flex-direction:column}
+.phone .tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.phone .tabs button{padding:10px 2px;border-radius:9px;font-size:12.5px;font-weight:800;background:var(--panel2);color:var(--mut)}
+.phone .tabs button.on{background:var(--teal);color:#fff}
+.dock{display:none}
+@media(max-width:760px){
+ .dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:70;background:var(--glass);backdrop-filter:blur(14px);border:1.5px solid var(--line);border-radius:14px;padding:7px;box-shadow:var(--shadow)}
+ .dock button{padding:9px 2px;border-radius:9px;font-size:12px;font-weight:800;color:var(--mut)}
+ .dock button.on{background:var(--teal);color:#fff}
+ .wrap{padding-bottom:110px}
+}
+.dir{position:fixed;inset:0;z-index:90;background:rgba(10,31,26,.55);display:none;place-items:start center;padding:70px 16px}
+.dir.on{display:grid}
+.dirbox{background:var(--panel);border-radius:14px;border:1.5px solid var(--line);max-width:760px;width:100%;padding:22px;box-shadow:var(--shadow);max-height:78vh;overflow:auto}
+#dirGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:14px}
+#dirGrid button{text-align:left;padding:11px 13px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:13.5px}
+#dirGrid button:hover{border-color:var(--teal);color:var(--teal)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--mari);pointer-events:none;z-index:80;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(.2);opacity:0}}
+.letter{white-space:pre-line;line-height:1.65;font-size:14.5px}
+.price{font-family:var(--disp);font-size:44px;font-weight:900;color:var(--teal)}
+.strike{text-decoration:line-through;color:var(--mut)}
+footer{border-top:2px dashed var(--mari);margin-top:44px;padding:22px 0;color:var(--mut);font-size:13px}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/pouchano-post-purchase-tracking-delivery-experience-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product">
+<meta property="og:title" content="POUCHANO — Post-Purchase Tracking &amp; Delivery Experience OS UI Kit">
+<meta property="og:description" content="POUCHANO post-purchase tracking and delivery experience dashboard UI kit (demo). Every parcel, accounted for.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/pouchano-post-purchase-tracking-delivery-experience-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p220.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "POUCHANO \u2014 Post-Purchase Tracking & Delivery Experience OS", "description": "POUCHANO post-purchase tracking and delivery experience dashboard UI kit (demo). Every parcel, accounted for.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p220.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/pouchano-post-purchase-tracking-delivery-experience-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+<header class="topbar">
+ <div class="toprow">
+  <div class="logo">POUCHANO<i>◎</i></div>
+  <div class="tagline">Post-purchase tracking &amp; delivery experience OS · demo data</div>
+  <div class="topacts">
+   <button class="iconbtn" id="dirBtn" title="All 24 screens (Ctrl+K)">Ctrl+K</button>
+   <button class="iconbtn" id="curBtn" title="USD / BDT">$</button>
+   <button class="iconbtn" id="langBtn" title="EN / Bangla">EN</button>
+   <button class="iconbtn" id="themeBtn" title="Dark / light">◐</button>
+  </div>
+ </div>
+ <nav class="tabnav" id="tabnav" aria-label="Screens"></nav>
+</header>
+<main class="wrap" id="app">
+<section class="screen" id="scr-overview"><div class="shead"><div><div class="eyebrow">Demo store · 48,000 shipments/mo</div><h2>Every parcel, accounted for.</h2></div><p>POUCHANO is the post-purchase layer for DTC brands and online shops: branded tracking, proactive notifications, exception handling and delivery analytics — demo data throughout.</p></div>
+<div class="hero"><div>
+<div class="grid g2">
+<div class="card kpi reveal"><div class="lab">Shipments / mo</div><div class="val ">48,000</div><div class="sub">demo volume, all carriers</div></div>
+<div class="card kpi reveal"><div class="lab">Delivered</div><div class="val ">45,600</div><div class="sub">95.0% of 48,000</div></div>
+<div class="card kpi reveal"><div class="lab">On-time</div><div class="val ">94.7%</div><div class="sub">43,200 of 45,600 delivered</div></div>
+<div class="card kpi reveal"><div class="lab">WISMO tickets</div><div class="val mari">1,800/mo</div><div class="sub">down from 6,000/mo · 70% fewer</div></div>
+</div>
+<div class="card reveal" style="margin-top:14px"><h3>Where 48,000 parcels are</h3>
+<div class="row" style="justify-content:space-between"><span><b>Delivered</b></span><span class="mono">45,600 · 95.0%</span></div><div class="bar "><i data-w="95"></i></div>
+<div class="row" style="justify-content:space-between"><span><b>In transit</b></span><span class="mono">1,440 · 3.0%</span></div><div class="bar "><i data-w="18"></i></div>
+<div class="row" style="justify-content:space-between"><span><b>Exception</b></span><span class="mono">720 · 1.5%</span></div><div class="bar brick"><i data-w="10"></i></div>
+<div class="row" style="justify-content:space-between"><span><b>Failed / RTO</b></span><span class="mono">240 · 0.5%</span></div><div class="bar brick"><i data-w="6"></i></div>
+<p class="mut" style="margin-top:8px">45,600 + 1,440 + 720 + 240 = 48,000 — every parcel accounted for.</p></div>
+</div>
+<div class="stage" id="stage">
+<div class="float-chip" style="left:0;top:6px">96,000<small>tracking views/mo · 2.0 per shipment</small></div>
+<div class="float-chip" style="right:0;bottom:26px;animation-delay:1.2s">$28,800/mo<small>revenue from tracking page</small></div>
+<div class="parcel" id="parcelCard">
+<div class="pin">◎</div><div class="trk">TRK-884120 · OUT FOR DELIVERY</div>
+<h3>Nusrat Jahan · Dhaka</h3>
+<p>Order $64.00 · COD due $64.00 · delivery fee $3.20 flat · ETA 2 days</p>
+<svg class="routesvg" viewBox="0 0 380 92" aria-hidden="true">
+<path d="M18 72 C 110 10, 190 86, 262 34 S 340 22, 362 30" fill="none" stroke="#e9a13b" stroke-width="3.5" stroke-dasharray="8 7" stroke-linecap="round"/>
+<circle cx="18" cy="72" r="8" fill="#faf5ec"/><circle cx="150" cy="52" r="7" fill="#e9a13b"/>
+<circle cx="262" cy="34" r="7" fill="#e9a13b"/><circle cx="362" cy="30" r="10" fill="#c2502e"/>
+<text x="8" y="92" fill="#fdf6e3" font-size="11">Hub</text><text x="128" y="34" fill="#fdf6e3" font-size="11">Sorted</text>
+<text x="238" y="16" fill="#fdf6e3" font-size="11">Out for delivery</text><text x="330" y="58" fill="#fdf6e3" font-size="11">Door</text></svg>
+</div></div></div>
+<div class="grid g4" style="margin-top:16px">
+<div class="card kpi reveal"><div class="lab">Tracking views</div><div class="val ">96,000/mo</div><div class="sub">2.0 per shipment</div></div>
+<div class="card kpi reveal"><div class="lab">Offer clicks</div><div class="val ">2,880</div><div class="sub">3.0% CTR on tracking page</div></div>
+<div class="card kpi reveal"><div class="lab">Orders from tracking</div><div class="val ">720</div><div class="sub">25% of clicks · avg order $40</div></div>
+<div class="card kpi reveal"><div class="lab">Notification cost</div><div class="val ">$1,920/mo</div><div class="sub">192,000 msgs × $0.01</div></div>
+</div>
+<div class="grid g3" style="margin-top:14px">
+<div class="card reveal"><span class="chip teal">Step 1</span><h3>Order confirmed</h3><p class="mut">Bangla + English confirmation with the branded tracking link. 48,000 shipments/mo start here.</p></div>
+<div class="card reveal"><span class="chip mari">Step 2</span><h3>Proactive updates</h3><p class="mut">4 messages per shipment — 192,000/mo × $0.01 = $1,920/mo — so customers never need to ask.</p></div>
+<div class="card reveal"><span class="chip brick">Step 3</span><h3>Exceptions owned</h3><p class="mut">720 exceptions (1.5%) get an owner and a customer message before the customer notices.</p></div>
+<div class="card reveal"><span class="chip teal">Step 4</span><h3>Delivered + COD</h3><p class="mut">45,600 delivered (95.0%); COD 28,800 orders × $40 = $1,152,000 reconciled.</p></div>
+<div class="card reveal"><span class="chip mari">Step 5</span><h3>Tracking revenue</h3><p class="mut">96,000 views → 2,880 clicks → 720 orders → $28,800/mo from the tracking page itself.</p></div>
+<div class="card reveal"><span class="chip brick">Step 6</span><h3>Honest handoff</h3><p class="mut">Returns are handoff only in this kit — said plainly, never dressed up as a full returns portal.</p></div>
+</div></section>
+<section class="screen" id="scr-shipments"><div class="shead"><div><div class="eyebrow">Register</div><h2>Shipments register</h2></div><p>Every order that left the shelf: search, filter by status, sort by value, add with duplicate-ID refusal, advance status, export CSV. Demo rows.</p></div><div class="card reveal"><h3>All shipments (demo)</h3>
+<div class="tools"><input id="shipments-q" placeholder="Search…" aria-label="Search All shipments (demo)">
+<select id="shipments-f" aria-label="Status filter"><option>All statuses</option><option>Out for delivery</option><option>In transit</option><option>Delivered</option><option>Exception</option><option>Failed / RTO</option></select>
+<button class="btn ghost sm" data-sort="shipments">Sort by value</button>
+<button class="btn ghost sm" data-csv="shipments">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="shipments-table"><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<hr class="route-div"><div class="form">
+<div class="row"><input id="shipments-newid" placeholder="New ID" aria-label="New ID"><input id="shipments-newname" placeholder="Name" aria-label="Name"><input id="shipments-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="shipments">Add shipment</button></div></div>
+<div class="msg" id="shipments-msg" role="status"></div></div><p class="mut" style="margin-top:10px">Monthly truth: 48,000 shipments — delivered 45,600 (95.0%), in transit 1,440 (3.0%), exception 720 (1.5%), failed/RTO 240 (0.5%).</p></section>
+<section class="screen" id="scr-detail"><div class="shead"><div><div class="eyebrow">Hero parcel</div><h2>TRK-884120 — Nusrat Jahan, Dhaka</h2></div><p>One parcel, full story: order $64.00, COD due $64.00, delivery fee $3.20 flat, ETA 2 days, status out for delivery (demo).</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Route so far</h3><hr class="route-div">
+<ul class="timeline">
+<li class="done"><b>Order confirmed</b> — $64.00, COD due $64.00<br><span class="mut">Confirmation SMS + WhatsApp sent (demo)</span></li>
+<li class="done"><b>Packed &amp; labelled</b> — delivery fee $3.20 flat<br><span class="mut">Address quality: complete, phone verified</span></li>
+<li class="done"><b>Hub scan</b> — Dhaka sort hub<br><span class="mut">On the promised route, no exception</span></li>
+<li class="now"><b>Out for delivery</b> — ETA 2 days from dispatch<br><span class="mut">Rider assigned · customer notified</span></li>
+<li><b>Delivered + COD collected</b><br><span class="mut">POD photo + $64.00 COD reconciliation</span></li></ul></div>
+<div><div class="grid g2"><div class="card kpi reveal"><div class="lab">Order value</div><div class="val ">$64.00</div><div class="sub">COD due $64.00</div></div><div class="card kpi reveal"><div class="lab">Delivery fee</div><div class="val ">$3.20</div><div class="sub">flat fee, shown honestly</div></div><div class="card kpi reveal"><div class="lab">ETA</div><div class="val mari">2 days</div><div class="sub">promise kept so far</div></div><div class="card kpi reveal"><div class="lab">Notifications</div><div class="val ">4</div><div class="sub">SMS · WhatsApp · email · push</div></div></div><div class="card reveal" style="margin-top:14px"><h3>What the customer sees</h3>
+<p class="mut">A branded tracking page in Bangla or English — no "where is my order?" call needed. That is how WISMO fell from 6,000/mo to 1,800/mo.</p>
+<hr class="route-div"><div class="row"><button class="btn sm" data-go="tracking">Open tracking preview</button>
+<button class="btn ghost sm" data-go="wismo">WISMO deflector</button></div></div></div></div></section>
+<section class="screen" id="scr-tracking"><div class="shead"><div><div class="eyebrow">Branded page</div><h2>The tracking page customers actually open</h2></div><p>96,000 views/mo — 2.0 per shipment. Your brand, your offers, no carrier clutter. Demo preview.</p></div>
+<div class="grid g2"><div class="card reveal" style="background:linear-gradient(160deg,var(--panel),var(--panel2))">
+<div class="eyebrow">Your shop · demo brand</div><h3 style="font-family:var(--disp);font-size:26px">Assalamu alaikum, Nusrat — your parcel is close ◎</h3>
+<p class="mut">TRK-884120 · out for delivery · ETA 2 days · COD due $64.00</p><hr class="route-div">
+<div class="row" style="justify-content:space-between"><span><b>Journey progress</b></span><span class="mono">4 of 5 stops</span></div><div class="bar "><i data-w="80"></i></div>
+<div class="row" style="margin-top:10px"><span class="chip teal">Hub ✓</span><span class="chip teal">Sorted ✓</span>
+<span class="chip mari">Out for delivery</span><span class="chip">Door</span></div></div>
+<div class="card reveal"><h3>Offers on the tracking page</h3>
+<p class="mut">3.0% of 96,000 views click an offer = 2,880 clicks; 25% order = 720 orders × $40 avg = <b>$28,800/mo</b>.</p>
+<hr class="route-div"><div class="grid g2">
+<div class="card"><span class="chip mari">Demo offer</span><h3>Complete the set</h3><p class="mut">Pairs with what is in the parcel.</p>
+<button class="btn sm" data-offer="Complete the set">View offer</button></div>
+<div class="card"><span class="chip mari">Demo offer</span><h3>Next order −10%</h3><p class="mut">Honest code, shown after delivery too.</p>
+<button class="btn sm" data-offer="Next order -10%">View offer</button></div></div>
+<div class="msg" id="offerMsg" role="status"></div></div></div></section>
+<section class="screen" id="scr-promise"><div class="shead"><div><div class="eyebrow">Delivery promise</div><h2>Promise a date you can keep</h2></div><p>Zone-based ETA promises: Dhaka metro 2 days, Chattogram 3 days, other zones 4 days (demo). A promise in the past is refused, always.</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Check a promise</h3><div class="form">
+<label>Zone<select id="etaZone"><option value="2">Dhaka metro — 2 days</option><option value="3">Chattogram — 3 days</option><option value="4">Other zones — 4 days</option></select></label>
+<label>Promised delivery date<input type="date" id="etaDate"></label>
+<div><button class="btn" id="etaBtn">Check promise</button></div></div>
+<div class="msg" id="etaMsg" role="status"></div><p class="mut" id="etaOut"></p></div>
+<div class="card reveal"><h3>Promise accuracy (demo)</h3><div class="row" style="justify-content:space-between"><span><b>On-time</b></span><span class="mono">43,200 / 45,600 · 94.7%</span></div><div class="bar "><i data-w="94.7"></i></div><div class="row" style="justify-content:space-between"><span><b>Late but delivered</b></span><span class="mono">2,400 · 5.3% of delivered</span></div><div class="bar brick"><i data-w="22"></i></div><p class="mut" style="margin-top:8px">43,200 + 2,400 = 45,600 delivered. Hero parcel TRK-884120: ETA 2 days, on promise.</p></div></div></section>
+<section class="screen" id="scr-exceptions"><div class="shead"><div><div class="eyebrow">Exceptions desk</div><h2>720 exceptions, none ignored</h2></div><p>1.5% of 48,000 shipments hit an exception. Each one gets an owner, a customer message and a next step — demo register.</p></div><div class="card reveal"><h3>Exception queue (demo)</h3>
+<div class="tools"><input id="exceptions-q" placeholder="Search…" aria-label="Search Exception queue (demo)">
+<select id="exceptions-f" aria-label="Status filter"><option>All statuses</option><option>Address issue</option><option>Weather / route</option><option>Hub delay</option><option>Customer unavailable</option></select>
+<button class="btn ghost sm" data-sort="exceptions">Sort by value</button>
+<button class="btn ghost sm" data-csv="exceptions">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="exceptions-table"><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<hr class="route-div"><div class="form">
+<div class="row"><input id="exceptions-newid" placeholder="New ID" aria-label="New ID"><input id="exceptions-newname" placeholder="Name" aria-label="Name"><input id="exceptions-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="exceptions">Add exception</button></div></div>
+<div class="msg" id="exceptions-msg" role="status"></div></div><div class="card reveal" style="margin-top:14px"><h3>Exception mix = 720</h3><div class="row" style="justify-content:space-between"><span><b>Address issue</b></span><span class="mono">240</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Weather / route</b></span><span class="mono">180</span></div><div class="bar "><i data-w="75"></i></div><div class="row" style="justify-content:space-between"><span><b>Hub delay</b></span><span class="mono">180</span></div><div class="bar "><i data-w="75"></i></div><div class="row" style="justify-content:space-between"><span><b>Customer unavailable</b></span><span class="mono">120</span></div><div class="bar brick"><i data-w="50"></i></div><p class="mut">240 + 180 + 180 + 120 = 720 (1.5% of 48,000).</p></div></section>
+<section class="screen" id="scr-wismo"><div class="shead"><div><div class="eyebrow">Support deflection</div><h2>“Where is my order?” — answered before it is asked</h2></div><p>WISMO tickets fell from 6,000/mo to 1,800/mo: 4,200 deflected, 70% fewer. Try the lookup customers use (demo).</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Customer lookup</h3><div class="form">
+<label>Tracking ID<input id="wismoId" value="TRK-884120"></label>
+<label>BD mobile<input id="wismoMobile" value="01712345678"></label>
+<div><button class="btn" id="wismoBtn">Find my parcel</button></div></div>
+<div class="msg" id="wismoMsg" role="status"></div><p class="mut" id="wismoOut"></p></div>
+<div><div class="grid g2"><div class="card kpi reveal"><div class="lab">WISMO before</div><div class="val ">6,000/mo</div><div class="sub">12.5% of shipments</div></div><div class="card kpi reveal"><div class="lab">WISMO after</div><div class="val mari">1,800/mo</div><div class="sub">3.75% of shipments</div></div><div class="card kpi reveal"><div class="lab">Deflected</div><div class="val ">4,200/mo</div><div class="sub">70% fewer tickets</div></div><div class="card kpi reveal"><div class="lab">Self-serve views</div><div class="val ">96,000/mo</div><div class="sub">2.0 per shipment</div></div></div></div></div></section>
+<section class="screen" id="scr-notify"><div class="shead"><div><div class="eyebrow">Notifications</div><h2>SMS · WhatsApp · email, in Bangla and English</h2></div><p>48,000 shipments × 4 messages = 192,000 messages/mo × $0.01 = $1,920/mo. Templates are a register — duplicate names refused.</p></div><div class="card reveal"><h3>Message templates (demo)</h3>
+<div class="tools"><input id="templates-q" placeholder="Search…" aria-label="Search Message templates (demo)">
+<select id="templates-f" aria-label="Status filter"><option>All statuses</option><option>SMS</option><option>WhatsApp</option><option>Email</option><option>Push</option></select>
+<button class="btn ghost sm" data-sort="templates">Sort by value</button>
+<button class="btn ghost sm" data-csv="templates">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="templates-table"><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<hr class="route-div"><div class="form">
+<div class="row"><input id="templates-newid" placeholder="New ID" aria-label="New ID"><input id="templates-newname" placeholder="Name" aria-label="Name"><input id="templates-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="templates">Add template</button></div></div>
+<div class="msg" id="templates-msg" role="status"></div></div>
+<div class="card reveal" style="margin-top:14px"><h3>Send a test (demo)</h3><div class="form">
+<div class="row"><input id="ntMobile" value="01712345678" aria-label="BD mobile">
+<select id="ntTpl"><option>Out for delivery — Bangla</option><option>Delivered — English</option><option>Exception — Bangla</option></select></div>
+<div><button class="btn sm" id="ntBtn">Send test message</button></div></div>
+<div class="msg" id="ntMsg" role="status"></div>
+<p class="mut">আপনার পার্সেলটি ডেলিভারির জন্য বের হয়েছে — TRK-884120, COD বাকি $64.00 (demo text).</p></div></section>
+<section class="screen" id="scr-carriers"><div class="shead"><div><div class="eyebrow">Carriers</div><h2>Scorecards without naming names</h2></div><p>Generic carrier labels only — your real partners plug in here. Volumes sum to the same 48,000 (demo).</p></div><div class="card reveal"><h3>Carrier scorecards (demo)</h3>
+<div class="tools"><input id="carriers-q" placeholder="Search…" aria-label="Search Carrier scorecards (demo)">
+<select id="carriers-f" aria-label="Status filter"><option>All statuses</option><option>On-time leader</option><option>Steady</option><option>Watch</option><option>At risk</option></select>
+<button class="btn ghost sm" data-sort="carriers">Sort by value</button>
+<button class="btn ghost sm" data-csv="carriers">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="carriers-table"><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<hr class="route-div"><div class="form">
+<div class="row"><input id="carriers-newid" placeholder="New ID" aria-label="New ID"><input id="carriers-newname" placeholder="Name" aria-label="Name"><input id="carriers-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="carriers">Add carrier</button></div></div>
+<div class="msg" id="carriers-msg" role="status"></div></div><div class="card reveal" style="margin-top:14px"><h3>Volume split = 48,000</h3><div class="row" style="justify-content:space-between"><span><b>Carrier A</b></span><span class="mono">19,200 · 40%</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Carrier B</b></span><span class="mono">14,400 · 30%</span></div><div class="bar "><i data-w="75"></i></div><div class="row" style="justify-content:space-between"><span><b>Carrier C</b></span><span class="mono">9,600 · 20%</span></div><div class="bar "><i data-w="50"></i></div><div class="row" style="justify-content:space-between"><span><b>Carrier D</b></span><span class="mono">4,800 · 10%</span></div><div class="bar brick"><i data-w="25"></i></div><p class="mut">19,200 + 14,400 + 9,600 + 4,800 = 48,000 shipments/mo.</p></div></section>
+<section class="screen" id="scr-zones"><div class="shead"><div><div class="eyebrow">Zones</div><h2>Zones &amp; service levels</h2></div><p>Where the 48,000 go, and what each zone is promised (demo service levels).</p></div>
+<div class="grid g3"><div class="card kpi reveal"><div class="lab">Dhaka metro</div><div class="val ">19,200</div><div class="sub">40% · promise 2 days</div></div><div class="card kpi reveal"><div class="lab">Chattogram</div><div class="val ">9,600</div><div class="sub">20% · promise 3 days</div></div><div class="card kpi reveal"><div class="lab">Khulna</div><div class="val ">4,800</div><div class="sub">10% · promise 4 days</div></div><div class="card kpi reveal"><div class="lab">Rajshahi</div><div class="val ">4,800</div><div class="sub">10% · promise 4 days</div></div><div class="card kpi reveal"><div class="lab">Sylhet</div><div class="val mari">4,800</div><div class="sub">10% · promise 4 days</div></div><div class="card kpi reveal"><div class="lab">Barishal + Rangpur</div><div class="val mari">4,800</div><div class="sub">10% · promise 4 days</div></div></div><div class="card reveal" style="margin-top:14px"><h3>Zone split = 48,000</h3><div class="row" style="justify-content:space-between"><span><b>Dhaka metro</b></span><span class="mono">19,200 · 40%</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Chattogram</b></span><span class="mono">9,600 · 20%</span></div><div class="bar "><i data-w="50"></i></div><div class="row" style="justify-content:space-between"><span><b>Four zones × 4,800</b></span><span class="mono">19,200 · 40%</span></div><div class="bar "><i data-w="100"></i></div><p class="mut">19,200 + 9,600 + 4,800 + 4,800 + 4,800 + 4,800 = 48,000. On-time overall 43,200/45,600 = 94.7%.</p></div>
+<div class="card reveal" style="margin-top:14px"><h3>Service-level table (demo)</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Zone</th><th>Shipments/mo</th><th>Promise</th><th>On-time</th><th>Delivery fee</th></tr></thead>
+<tbody><tr><td>Dhaka metro</td><td class="mono">19,200</td><td>2 days</td><td>96.0%</td><td>$3.20</td></tr><tr><td>Chattogram</td><td class="mono">9,600</td><td>3 days</td><td>94.5%</td><td>$3.20</td></tr><tr><td>Khulna</td><td class="mono">4,800</td><td>4 days</td><td>93.9%</td><td>$3.20</td></tr><tr><td>Rajshahi</td><td class="mono">4,800</td><td>4 days</td><td>93.6%</td><td>$3.20</td></tr><tr><td>Sylhet</td><td class="mono">4,800</td><td>4 days</td><td>93.4%</td><td>$3.20</td></tr><tr><td>Barishal + Rangpur</td><td class="mono">4,800</td><td>4 days</td><td>92.8%</td><td>$3.20</td></tr></tbody></table></div>
+<p class="mut" style="margin-top:8px">Flat $3.20 delivery fee in every zone — 48,000 × $3.20 = $153,600/mo. Weighted on-time across zones matches the headline 43,200/45,600 = 94.7%.</p></div></section>
+<section class="screen" id="scr-cod"><div class="shead"><div><div class="eyebrow">Money</div><h2>COD &amp; delivery-fee reconciliation</h2></div><p>COD orders 28,800 (60% of 48,000) × $40 avg = $1,152,000 collected/mo; delivery fees 48,000 × $3.20 = $153,600/mo (demo).</p></div>
+<div class="grid g2"><div><div class="grid g2"><div class="card kpi reveal"><div class="lab">COD collected</div><div class="val ">$1,152,000</div><div class="sub">28,800 × $40 avg</div></div><div class="card kpi reveal"><div class="lab">Delivery fees</div><div class="val ">$153,600</div><div class="sub">48,000 × $3.20 flat</div></div><div class="card kpi reveal"><div class="lab">Hero parcel COD</div><div class="val mari">$64.00</div><div class="sub">TRK-884120 · Nusrat Jahan</div></div><div class="card kpi reveal"><div class="lab">Unreconciled</div><div class="val ">$0</div><div class="sub">every taka matched (demo)</div></div></div></div>
+<div class="card reveal"><h3>Adjust a COD amount</h3><p class="mut">Negative amounts and amounts over the $500 cap are refused.</p>
+<div class="form"><label>Tracking ID<input id="codId" value="TRK-884120"></label>
+<label>New COD amount ($)<input id="codAmt" value="64.00" inputmode="decimal"></label>
+<div><button class="btn" id="codBtn">Save adjustment</button></div></div>
+<div class="msg" id="codMsg" role="status"></div></div></div></section>
+<section class="screen" id="scr-failed"><div class="shead"><div><div class="eyebrow">Recovery</div><h2>Failed delivery &amp; reattempts</h2></div><p>240 failed/RTO (0.5% of 48,000): 150 reattempts scheduled, 90 returned to origin. A reattempt in the past is refused.</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Schedule a reattempt</h3><div class="form">
+<label>Tracking ID<input id="reId" value="TRK-884120"></label>
+<label>Reattempt date<input type="date" id="reDate"></label>
+<label>Customer mobile<input id="reMobile" value="01712345678"></label>
+<div><button class="btn" id="reBtn">Schedule reattempt</button></div></div>
+<div class="msg" id="reMsg" role="status"></div></div>
+<div class="card reveal"><h3>The 240, accounted for</h3><div class="row" style="justify-content:space-between"><span><b>Reattempt scheduled</b></span><span class="mono">150</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Returned to origin (RTO)</b></span><span class="mono">90</span></div><div class="bar brick"><i data-w="60"></i></div><p class="mut">150 + 90 = 240 failed/RTO (0.5% of 48,000). Customers get a Bangla/English message before every reattempt.</p></div></div></section>
+<section class="screen" id="scr-address"><div class="shead"><div><div class="eyebrow">Prevention</div><h2>Address quality checker</h2></div><p>Complete addresses 43,200 (90% of 48,000); incomplete 4,800 flagged before dispatch. Invalid BD mobiles are refused.</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Check an address</h3><div class="form">
+<label>Customer mobile<input id="adMobile" value="01712345678"></label>
+<label>Address<textarea id="adText" rows="3">House 12, Road 5, Dhanmondi, Dhaka 1205</textarea></label>
+<div><button class="btn" id="adBtn">Check quality</button></div></div>
+<div class="msg" id="adMsg" role="status"></div><p class="mut" id="adOut"></p></div>
+<div class="card reveal"><h3>Quality mix = 48,000</h3><div class="row" style="justify-content:space-between"><span><b>Complete & phone-verified</b></span><span class="mono">43,200 · 90%</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Incomplete — fix before dispatch</b></span><span class="mono">4,800 · 10%</span></div><div class="bar brick"><i data-w="22"></i></div><p class="mut">43,200 + 4,800 = 48,000. Address issues are still 240 of the 720 exceptions — prevention first.</p></div></div></section>
+<section class="screen" id="scr-phone"><div class="shead"><div><div class="eyebrow">Phone</div><h2>Customer tracking app</h2></div><p>Track, offers, help — the phone view of the same 48,000-parcel truth (demo).</p></div>
+<div class="phone reveal"><div class="scr">
+<div class="eyebrow">POUCHANO◎ customer app · demo</div>
+<h3 id="phoneTitle" style="font-family:var(--disp);font-size:28px;margin:6px 0">Track</h3>
+<div id="phoneBody"></div>
+<div class="tabs">
+<button data-phone="Track" class="on">Track</button><button data-phone="Offers">Offers</button>
+<button data-phone="Help">Help</button><button data-phone="More">More</button></div>
+</div></div>
+<p class="mut" style="text-align:center;margin-top:12px">TRK-884120 · out for delivery · ETA 2 days · COD due $64.00</p></section>
+<section class="screen" id="scr-analytics"><div class="shead"><div><div class="eyebrow">Analytics</div><h2>On-time, WISMO rate, exceptions</h2></div><p>The three numbers that decide whether customers come back (demo month).</p></div>
+<div class="grid g3"><div class="card kpi reveal"><div class="lab">On-time rate</div><div class="val ">94.7%</div><div class="sub">43,200 / 45,600 delivered</div></div><div class="card kpi reveal"><div class="lab">WISMO rate</div><div class="val ">3.75%</div><div class="sub">1,800 / 48,000 · was 12.5%</div></div><div class="card kpi reveal"><div class="lab">Exception rate</div><div class="val brick">1.5%</div><div class="sub">720 / 48,000</div></div><div class="card kpi reveal"><div class="lab">Failed / RTO</div><div class="val brick">0.5%</div><div class="sub">240 / 48,000</div></div><div class="card kpi reveal"><div class="lab">Delivered</div><div class="val ">95.0%</div><div class="sub">45,600 / 48,000</div></div><div class="card kpi reveal"><div class="lab">Views per shipment</div><div class="val mari">2.0</div><div class="sub">96,000 / 48,000</div></div></div><div class="card reveal" style="margin-top:14px"><h3>WISMO before → after</h3><div class="row" style="justify-content:space-between"><span><b>Before POUCHANO</b></span><span class="mono">6,000/mo</span></div><div class="bar brick"><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>After</b></span><span class="mono">1,800/mo</span></div><div class="bar "><i data-w="30"></i></div><p class="mut">4,200 tickets deflected = 70% fewer. Open maths in Labs.</p></div>
+<div class="card reveal" style="margin-top:14px"><h3>On-time by weekday (demo)</h3>barrow("Saturday","96.1%",96) + barrow("Sunday","95.4%",95) + barrow("Monday","94.9%",95) + barrow("Tuesday","94.7%",95) + barrow("Wednesday","94.2%",94) + barrow("Thursday","93.8%",94) + barrow("Friday","92.6%",93)
+<p class="mut">Weekly average lands on the same 94.7% (43,200/45,600). Friday dips are staffed with an extra exception shift — 720 exceptions/mo is 24/day.</p></div>
+<div class="card reveal" style="margin-top:14px"><h3>Daily rhythm (demo)</h3>
+<p class="mut">48,000/mo ÷ 30 = 1,600 shipments/day · delivered 1,520/day · in transit 48/day · exceptions 24/day · failed/RTO 8/day. Tracking views 3,200/day; WISMO now 60/day, down from 200/day.</p></div></section>
+<section class="screen" id="scr-revenue"><div class="shead"><div><div class="eyebrow">Revenue</div><h2>The tracking page pays for itself</h2></div><p>96,000 views × 3.0% CTR = 2,880 clicks; × 25% conversion = 720 orders; × $40 = $28,800/mo (demo).</p></div>
+<div class="grid g4"><div class="card kpi reveal"><div class="lab">Views</div><div class="val ">96,000/mo</div><div class="sub">2.0 per shipment</div></div><div class="card kpi reveal"><div class="lab">Clicks</div><div class="val ">2,880</div><div class="sub">3.0% CTR</div></div><div class="card kpi reveal"><div class="lab">Orders</div><div class="val ">720</div><div class="sub">25% of clicks</div></div><div class="card kpi reveal"><div class="lab">Revenue</div><div class="val mari">$28,800/mo</div><div class="sub">720 × $40 avg</div></div></div><div class="card reveal" style="margin-top:14px"><h3>Funnel, honestly</h3><div class="row" style="justify-content:space-between"><span><b>Tracking views</b></span><span class="mono">96,000</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Offer clicks (3.0%)</b></span><span class="mono">2,880</span></div><div class="bar "><i data-w="30"></i></div><div class="row" style="justify-content:space-between"><span><b>Orders (25% of clicks)</b></span><span class="mono">720</span></div><div class="bar "><i data-w="14"></i></div><p class="mut">Notification cost is $1,920/mo — tracking revenue covers it 15 times over ($28,800 ÷ $1,920 = 15).</p></div></section>
+<section class="screen" id="scr-returns"><div class="shead"><div><div class="eyebrow">Honest scope</div><h2>Returns handoff — and its limit</h2></div><p>Honest: this kit hands returns off cleanly; it is not a full returns portal. The returns module is handoff only.</p></div>
+<div class="grid g2"><div class="card reveal"><h3>What the handoff does</h3><hr class="route-div">
+<ul class="timeline"><li class="done"><b>Delivered parcel</b> — TRK-884120 timeline stays visible</li>
+<li class="done"><b>Customer taps “Return”</b> on the tracking page</li>
+<li class="now"><b>Handoff packet sent</b> — order, COD $64.00, address, photos to your returns process</li>
+<li><b>Your returns tool</b> takes it from there</li></ul></div>
+<div class="card reveal"><h3>What it does not do</h3><p class="mut">No return labels, no refund automation, no exchange logic in this kit — claiming otherwise would be dishonest. Pair it with a returns kit (for example a returns-portal design) for the full flow.</p>
+<hr class="route-div"><button class="btn ghost sm" id="retBtn">Send demo handoff packet</button>
+<div class="msg" id="retMsg" role="status"></div></div></div></section>
+<section class="screen" id="scr-integrations"><div class="shead"><div><div class="eyebrow">Developers</div><h2>Integrations, API &amp; webhooks</h2></div><p>Generic integration terms only. The demo API key reveals once — a second reveal is refused.</p></div>
+<div class="grid g2"><div class="card reveal"><h3>API key (demo)</h3>
+<p class="mono" id="apiKey">pk_demo_••••••••••••</p>
+<p class="mut">Reveal once, copy it, store it safely. Second reveal refused by design.</p>
+<div class="row" style="margin-top:10px"><button class="btn sm" id="apiReveal">Reveal key once</button>
+<button class="btn ghost sm" id="apiRotate">Rotate key</button></div>
+<div class="msg" id="apiMsg" role="status"></div></div>
+<div class="card reveal"><h3>Webhook endpoint</h3><div class="form">
+<label>Endpoint URL<input id="whUrl" value="https://shop.example/hooks/pouchano"></label>
+<label>Events<select id="whEv"><option>shipment.delivered</option><option>shipment.exception</option><option>cod.collected</option></select></label>
+<div><button class="btn sm" id="whBtn">Validate &amp; save</button></div></div>
+<div class="msg" id="whMsg" role="status"></div>
+<p class="mut">Events: created · out for delivery · delivered · exception · COD collected.</p></div></div></section>
+<section class="screen" id="scr-labs"><div class="shead"><div><div class="eyebrow">Open maths</div><h2>Labs — every formula shown</h2></div><p>Four calculators with the arithmetic in the open. Invalid inputs are refused, never silently fixed.</p></div><div class="grid g2"><div class="card reveal"><h3>WISMO deflection maths</h3><div class="form"><label>Tickets before /mo<input id="labWismo-before" value="6000" inputmode="decimal"></label><label>Tickets after /mo<input id="labWismo-after" value="1800" inputmode="decimal"></label><div><button class="btn sm" id="labWismoBtn">Compute deflection</button></div></div><div class="msg" id="labWismoMsg" role="status"></div><p class="mut" id="labWismoOut"></p></div><div class="card reveal"><h3>Notification cost maths</h3><div class="form"><label>Shipments /mo<input id="labNotif-ship" value="48000" inputmode="decimal"></label><label>Messages per shipment<input id="labNotif-per" value="4" inputmode="decimal"></label><label>Cost per message ($)<input id="labNotif-cost" value="0.01" inputmode="decimal"></label><div><button class="btn sm" id="labNotifBtn">Compute cost</button></div></div><div class="msg" id="labNotifMsg" role="status"></div><p class="mut" id="labNotifOut"></p></div><div class="card reveal"><h3>Tracking-page revenue maths</h3><div class="form"><label>Views /mo<input id="labRev-views" value="96000" inputmode="decimal"></label><label>Offer CTR %<input id="labRev-ctr" value="3.0" inputmode="decimal"></label><label>Click→order %<input id="labRev-conv" value="25" inputmode="decimal"></label><label>Avg order ($)<input id="labRev-aov" value="40" inputmode="decimal"></label><div><button class="btn sm" id="labRevBtn">Compute revenue</button></div></div><div class="msg" id="labRevMsg" role="status"></div><p class="mut" id="labRevOut"></p></div><div class="card reveal"><h3>On-time sensitivity</h3><div class="form"><label>Delivered<input id="labOntime-delivered" value="45600" inputmode="decimal"></label><label>On-time<input id="labOntime-ontime" value="43200" inputmode="decimal"></label><label>Gain (percentage points)<input id="labOntime-gain" value="1" inputmode="decimal"></label><div><button class="btn sm" id="labOntimeBtn">Compute sensitivity</button></div></div><div class="msg" id="labOntimeMsg" role="status"></div><p class="mut" id="labOntimeOut"></p></div></div></section>
+<section class="screen" id="scr-letters"><div class="shead"><div><div class="eyebrow">Letters</div><h2>EN / Bangla customer letters</h2></div><p>Ready-to-send letters quoting the demo figures. Switch language with the EN/BN toggle — both versions live here.</p></div>
+<div class="grid g2">
+<div class="card reveal"><span class="chip teal">English</span><hr class="route-div">
+<p class="letter">Dear Nusrat Jahan,
+
+Your parcel TRK-884120 is out for delivery and should reach you within 2 days. Cash on delivery due: $64.00 (delivery fee $3.20 included in your order summary).
+
+Track it any time on our branded tracking page — no need to call. If anything looks wrong, reply to this message and we will fix it.
+
+Thank you for shopping with us (demo letter).</p></div>
+<div class="card reveal"><span class="chip mari">বাংলা</span><hr class="route-div">
+<p class="letter">প্রিয় নুসরাত জাহান,
+
+আসসালামু আলাইকুম। আপনার পার্সেল TRK-884120 ডেলিভারির জন্য বের হয়েছে, ২ দিনের মধ্যে পৌঁছাবে। ক্যাশ অন ডেলিভারি বাকি: $64.00 (ডেলিভারি ফি $3.20)।
+
+যেকোনো সময় আমাদের ট্র্যাকিং পেজে পার্সেলটি দেখতে পারবেন — ফোন করার দরকার নেই। কোনো সমস্যা হলে এই মেসেজের উত্তর দিন।
+
+ধন্যবাদ (ডেমো চিঠি)।</p></div></div></section>
+<section class="screen" id="scr-team"><div class="shead"><div><div class="eyebrow">Team</div><h2>Team &amp; roles</h2></div><p>Who owns exceptions, COD and templates (demo people, fictional).</p></div><div class="card reveal"><h3>Team members (demo)</h3>
+<div class="tools"><input id="team-q" placeholder="Search…" aria-label="Search Team members (demo)">
+<select id="team-f" aria-label="Status filter"><option>All statuses</option><option>Ops lead</option><option>Support</option><option>Finance</option><option>Viewer</option></select>
+<button class="btn ghost sm" data-sort="team">Sort by value</button>
+<button class="btn ghost sm" data-csv="team">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="team-table"><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<hr class="route-div"><div class="form">
+<div class="row"><input id="team-newid" placeholder="New ID" aria-label="New ID"><input id="team-newname" placeholder="Name" aria-label="Name"><input id="team-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="team">Add member</button></div></div>
+<div class="msg" id="team-msg" role="status"></div></div></section>
+<section class="screen" id="scr-pricing"><div class="shead"><div><div class="eyebrow">This kit</div><h2>POUCHANO kit pricing &amp; demo checkout</h2></div><p>Kit $87 · Launch Offer −20% = $69.60 · demo code POUCH10 −10% = $62.64. bKash/Nagad/card demo rails — no real payment. Figma file in preparation for this kit; Agency/Business licence includes full source code; buyer customization guide included with delivery.</p></div>
+<div class="grid g2"><div class="card reveal"><span class="chip mari">Launch Offer −20%</span>
+<div class="row" style="align-items:end;margin-top:8px"><span class="price" data-price="69.60">$69.60</span>
+<span class="strike" data-price="87">$87</span></div>
+<p class="mut">24 screens · HTML kit · dark + light · PC + phone · CUSTOMIZE block for fast rebrand.<br>
+USD/BDT demo rate 124: $87 = ৳10,788 · $69.60 = ৳8,630 · $62.64 = ৳7,767.</p>
+<hr class="route-div"><h3>Add-ons (demo cart)</h3>
+<div class="row"><button class="btn ghost sm" data-add-cart="domain">Branded domain pack — $19</button>
+<button class="btn ghost sm" data-add-cart="sms">SMS template pack — $29</button></div>
+<p style="margin-top:10px">Cart total: <b class="mono" id="cartTotal">$0.00</b> <span class="mut" id="cartItems">(empty)</span></p>
+<div class="row"><button class="btn sm" id="cartCheckout">Checkout cart (demo)</button></div>
+<div class="msg" id="cartMsg" role="status"></div></div>
+<div class="card reveal"><h3>Demo checkout</h3><div class="form">
+<label>Name<input id="coName" value="Demo Buyer"></label>
+<label>Email<input id="coEmail" value="buyer@example.com"></label>
+<label>BD mobile<input id="coMobile" value="01712345678"></label>
+<label>Payment (demo)<select id="coRail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></label>
+<div class="row"><input id="coCoupon" placeholder="Demo code — try POUCH10" aria-label="Coupon">
+<button class="btn ghost sm" id="coCouponBtn">Apply code</button></div>
+<p>Total: <b class="mono" id="coTotal">$69.60</b> <span class="mut">(Launch −20% applied)</span></p>
+<div><button class="btn mari" id="coPay">Pay (demo — no real payment)</button></div></div>
+<div class="msg" id="coMsg" role="status"></div>
+<p class="mut">No fake reviews. Figma file in preparation — HTML + source today, honestly labelled.</p></div></div></section>
+<section class="screen" id="scr-settings"><div class="shead"><div><div class="eyebrow">Settings</div><h2>Settings &amp; demo sign-in</h2></div><p>Theme, currency, language and the removable mascot persist on this device. Wrong demo one-time code is refused (demo code 246810).</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Preferences</h3>
+<div class="form">
+<div class="row"><button class="btn ghost sm" id="setLight">Light</button><button class="btn ghost sm" id="setDark">Dark</button></div>
+<div class="row"><button class="btn ghost sm" id="setUSD">USD $</button><button class="btn ghost sm" id="setBDT">BDT ৳ (rate 124)</button></div>
+<div class="row"><button class="btn ghost sm" id="setEN">English</button><button class="btn ghost sm" id="setBN">বাংলা</button></div>
+<div class="row"><button class="btn ghost sm" id="setMascotOn">Mascot on</button><button class="btn ghost sm" id="setMascotOff">Mascot off</button></div>
+</div><div class="msg" id="setMsg" role="status"></div>
+<p class="mut">The crystal mascot is a removable signature: hide it here, or delete its marked MASCOT code block — nothing breaks.</p></div>
+<div class="card reveal"><h3>Demo sign-in</h3><div class="form">
+<label>Email<input id="siEmail" value="demo@example.com"></label>
+<label>One-time code<input id="siCode" placeholder="Demo code 246810"></label>
+<div><button class="btn" id="siBtn">Sign in (demo)</button></div></div>
+<div class="msg" id="siMsg" role="status"></div></div></div></section>
+<section class="screen" id="scr-help"><div class="shead"><div><div class="eyebrow">Help</div><h2>Help &amp; honest answers</h2></div><p>Search the FAQ — an honest empty state beats a fake answer.</p></div>
+<div class="card reveal"><div class="tools"><input id="faqQ" placeholder="Search help… e.g. COD, Figma, mascot" aria-label="Search help"></div>
+<div id="faqList"></div><div class="msg" id="faqMsg" role="status"></div></div>
+<div class="card reveal" style="margin-top:14px"><h3>Delivery, honestly</h3>
+<p class="mut">You receive the HTML kit + full source on Agency/Business licence, with the buyer customization guide included with delivery. Figma file in preparation for this kit — it is not included yet, and the listing says so. Demo figures are labelled demo; no fake reviews anywhere.</p></div></section>
+</main>
+<footer><div class="wrap" style="padding-bottom:0">
+<b>POUCHANO◎</b> — Every parcel, accounted for. 24-screen post-purchase tracking &amp; delivery experience OS kit (demo data, fictional brand/people/figures, generic carrier terms only, no fake reviews).
+Kit $87 · Launch Offer −20% = $69.60 · POUCH10 demo = $62.64 · Figma file in preparation · Agency/Business licence includes full source code · buyer customization guide included with delivery.
+</div></footer>
+<nav class="dock" aria-label="Phone dock">
+<button data-go="overview" class="on">Overview</button><button data-go="shipments">Shipments</button>
+<button data-go="exceptions">Exceptions</button><button data-go="phone">App</button><button data-go="pricing">Kit $87</button>
+</nav>
+<div class="dir" id="dir" role="dialog" aria-label="All 24 screens"><div class="dirbox">
+<div class="row"><h3 style="font-family:var(--disp);font-size:24px">All 24 screens</h3>
+<button class="btn ghost sm" id="dirClose">Close</button></div>
+<div id="dirGrid"></div></div></div>
+<!-- ===== MASCOT START: removable Blouver S signature crystal — delete this whole block to remove ===== -->
+<div id="mascot" title="Blouver S signature mascot (removable in Settings)"
+ style="position:fixed;right:16px;bottom:86px;z-index:65;width:44px;height:44px;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(11,93,78,.35))">
+<svg viewBox="0 0 48 48"><defs><linearGradient id="cry" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#bfe9dc"/><stop offset=".55" stop-color="#2ea88c"/><stop offset="1" stop-color="#e9a13b"/></linearGradient></defs>
+<path d="M24 3 L40 18 L24 45 L8 18 Z" fill="url(#cry)" opacity=".92"/>
+<path d="M8 18 H40 M24 3 L17 18 L24 45 M24 3 L31 18 L24 45" stroke="#faf5ec" stroke-width="1.6" fill="none" opacity=".8"/>
+<circle cx="19" cy="24" r="2.2" fill="#0a1f1a"/><circle cx="29" cy="24" r="2.2" fill="#0a1f1a"/>
+<path d="M19 31 Q24 35 29 31" stroke="#0a1f1a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+<!-- ===== MASCOT END ===== -->
+
+<script>
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+/* persisted keys: pouchano-theme, pouchano-currency, pouchano-lang, pouchano-mascot */
+const store={get(k,d){try{const v=localStorage.getItem('pouchano-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('pouchano-'+k,JSON.stringify(v))}catch(e){}}};
+let theme=store.get('theme','light'),cur=store.get('currency','USD'),lang=store.get('lang','EN'),
+    mascotOn=store.get('mascot',true);
+const RATE=124;
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const money=usd=>cur==='USD'?'$'+fmt(usd):'৳'+fmt(Math.round(usd*RATE));
+const bdMobile=v=>/^01[3-9]\d{8}$/.test(String(v).trim());
+const emailOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v).trim());
+function say(id,ok,text){const m=$(id);m.className='msg '+(ok?'ok':'err');m.textContent=text;}
+
+/* navigation: top tabs + Ctrl+K directory + phone dock */
+const SCREENS=[["overview", "Overview"], ["shipments", "Shipments"], ["detail", "Parcel detail"], ["tracking", "Tracking page"], ["promise", "Promise & ETA"], ["exceptions", "Exceptions"], ["wismo", "WISMO deflector"], ["notify", "Notifications"], ["carriers", "Carrier scorecards"], ["zones", "Zones & SLA"], ["cod", "COD reconciliation"], ["failed", "Failed & reattempts"], ["address", "Address quality"], ["phone", "Customer app"], ["analytics", "Analytics"], ["revenue", "Tracking revenue"], ["returns", "Returns handoff"], ["integrations", "Integrations & API"], ["labs", "Labs"], ["letters", "Customer letters"], ["team", "Team & roles"], ["pricing", "Kit pricing"], ["settings", "Settings"], ["help", "Help"]];
+let current='overview';
+function go(id){current=id;
+ $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('#tabnav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ $$('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ $('dir').classList.remove('on');
+ requestAnimationFrame(()=>{$$('#scr-'+id+' .bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+  $$('#scr-'+id+' .reveal').forEach(el=>el.classList.add('in'));});
+ try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}
+}
+$('tabnav').innerHTML=SCREENS.map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('');
+$('dirGrid').innerHTML=SCREENS.map((s,i)=>`<button data-go="${s[0]}">${i+1}. ${s[1]}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+$('dirBtn').onclick=()=>$('dir').classList.toggle('on');
+$('dirClose').onclick=()=>$('dir').classList.remove('on');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dir').classList.toggle('on');}
+ if(e.key==='Escape')$('dir').classList.remove('on');});
+
+/* theme / currency / language / mascot */
+function applyTheme(){document.documentElement.dataset.theme=theme;store.set('theme',theme);}
+function applyLang(){$('langBtn').textContent=lang;store.set('lang',lang);}
+function applyMascot(){const m=$('mascot');if(m)m.style.display=mascotOn?'block':'none';store.set('mascot',mascotOn);}
+function syncSettings(){}
+$('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();};
+$('curBtn').onclick=()=>{cur=cur==='USD'?'BDT':'USD';store.set('currency',cur);$('curBtn').textContent=cur==='USD'?'$':'৳';renderPrices();};
+$('langBtn').onclick=()=>{lang=lang==='EN'?'BN':'EN';applyLang();if(lang==='BN')go('letters');};
+
+/* registers: search/filter/sort/add-duplicate-refusal/advance/CSV/honest-empty */
+const REG={"shipments": {"cycle": ["Out for delivery", "Delivered", "In transit", "Exception", "Failed / RTO"], "rows": [["TRK-884120", "Nusrat Jahan \u00b7 Dhaka", "Out for delivery", 64], ["TRK-884121", "Arif Chowdhury \u00b7 Chattogram", "In transit", 42], ["TRK-884122", "Mitu Akter \u00b7 Khulna", "Delivered", 38], ["TRK-884123", "Tanvir Hasan \u00b7 Sylhet", "Exception", 55], ["TRK-884124", "Ruma Begum \u00b7 Rajshahi", "Delivered", 29], ["TRK-884125", "Shakil Ahmed \u00b7 Dhaka", "Failed / RTO", 47]]}, "exceptions": {"cycle": ["Address issue", "Weather / route", "Hub delay", "Customer unavailable"], "rows": [["EXC-101", "Address issue \u00b7 TRK-884123", "Address issue", 240], ["EXC-102", "Weather / route \u00b7 Chattogram", "Weather / route", 180], ["EXC-103", "Hub delay \u00b7 Dhaka sort", "Hub delay", 180], ["EXC-104", "Customer unavailable \u00b7 Sylhet", "Customer unavailable", 120]]}, "templates": {"cycle": ["SMS", "WhatsApp", "Email", "Push"], "rows": [["TPL-01", "Out for delivery \u2014 Bangla", "WhatsApp", 192000], ["TPL-02", "Delivered \u2014 English", "SMS", 45600], ["TPL-03", "Exception \u2014 Bangla", "SMS", 720], ["TPL-04", "COD reminder \u2014 Bangla", "WhatsApp", 28800]]}, "carriers": {"cycle": ["On-time leader", "Steady", "Watch", "At risk"], "rows": [["CAR-A", "Carrier A \u00b7 19,200/mo", "On-time leader", 19200], ["CAR-B", "Carrier B \u00b7 14,400/mo", "Steady", 14400], ["CAR-C", "Carrier C \u00b7 9,600/mo", "Watch", 9600], ["CAR-D", "Carrier D \u00b7 4,800/mo", "At risk", 4800]]}, "team": {"cycle": ["Ops lead", "Support", "Finance", "Viewer"], "rows": [["TM-01", "Farhana Islam \u2014 exceptions", "Ops lead", 720], ["TM-02", "Rahim Uddin \u2014 WISMO desk", "Support", 1800], ["TM-03", "Priya Das \u2014 COD finance", "Finance", 28800], ["TM-04", "Kamal Hossain \u2014 viewer", "Viewer", 48000]]}};
+Object.keys(REG).forEach(k=>{REG[k].rows=REG[k].rows.map(r=>({id:r[0],name:r[1],status:r[2],amt:r[3]}));});
+function renderReg(k){const q=($(k+'-q').value||'').toLowerCase(),f=$(k+'-f').value;
+ const rows=REG[k].rows.filter(r=>(f==='All statuses'||r.status===f)&&
+   (r.id+' '+r.name+' '+r.status).toLowerCase().includes(q));
+ const tb=$(k+'-table').querySelector('tbody');
+ tb.innerHTML=rows.length?rows.map(r=>`<tr><td class="mono">${r.id}</td><td>${r.name}</td>
+  <td><span class="chip">${r.status}</span></td><td class="mono">${fmt(r.amt)}</td>
+  <td><button class="btn ghost sm" data-advance="${k}:${r.id}">Advance</button></td></tr>`).join('')
+  :'<tr data-empty="1"><td colspan="5">Honest empty state — nothing matches. Clear the search or filter.</td></tr>';
+}
+Object.keys(REG).forEach(k=>{renderReg(k);
+ $(k+'-q').addEventListener('input',()=>renderReg(k));
+ $(k+'-f').addEventListener('change',()=>renderReg(k));});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-sort]'),c=e.target.closest('[data-csv]'),
+       a=e.target.closest('[data-add]'),v=e.target.closest('[data-advance]');
+ if(s){const k=s.dataset.sort;REG[k].rows.sort((x,y)=>y.amt-x.amt);renderReg(k);
+   say(k+'-msg',true,'Sorted by value, largest first.');}
+ if(c){const k=c.dataset.csv;
+   const csv='id,name,status,value\n'+REG[k].rows.map(r=>[r.id,'"'+r.name.replace(/"/g,'""')+'"',r.status,r.amt].join(',')).join('\n');
+   try{const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+     const a2=document.createElement('a');a2.href=u;a2.download='pouchano-'+k+'.csv';a2.click();
+     setTimeout(()=>URL.revokeObjectURL(u),400);}catch(err){}
+   say(k+'-msg',true,'CSV exported ('+REG[k].rows.length+' rows, demo).');}
+ if(a){const k=a.dataset.add,id=$(k+'-newid').value.trim(),name=$(k+'-newname').value.trim(),
+       amt=parseFloat($(k+'-newamt').value);
+   if(!id||!name||!(amt>=0)){say(k+'-msg',false,'Refused: give an ID, a name and a value of 0 or more.');return;}
+   if(REG[k].rows.some(r=>r.id.toLowerCase()===id.toLowerCase())){
+     say(k+'-msg',false,'Refused: duplicate ID '+id+' already exists.');return;}
+   if(k==='templates'&&REG[k].rows.some(r=>r.name.toLowerCase()===name.toLowerCase())){
+     say(k+'-msg',false,'Refused: duplicate template name "'+name+'".');return;}
+   REG[k].rows.unshift({id,name,status:REG[k].cycle[0],amt});renderReg(k);
+   say(k+'-msg',true,'Added '+id+' (demo).');}
+ if(v){const [k,id]=v.dataset.advance.split(':');const r=REG[k].rows.find(x=>x.id===id);
+   if(r){const i=REG[k].cycle.indexOf(r.status);r.status=REG[k].cycle[(i+1)%REG[k].cycle.length];
+     renderReg(k);say(k+'-msg',true,id+' advanced to '+r.status+'.');}}
+});
+
+/* parcel tilt + sparkle */
+const stage=$('stage'),card=$('parcelCard');
+if(stage&&card){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ card.style.transform=`rotateY(${x*16}deg) rotateX(${-y*13}deg)`;});
+ stage.addEventListener('pointerleave',()=>card.style.transform='');}
+document.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const s=document.createElement('div');s.className='spark';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+ setTimeout(()=>s.remove(),720);});
+
+/* tracking offers */
+$$('[data-offer]').forEach(b=>b.onclick=()=>say('offerMsg',true,
+ 'Demo offer opened: '+b.dataset.offer+'. 2,880 clicks/mo at 3.0% CTR (demo).'));
+
+/* promise / ETA */
+$('etaBtn').onclick=()=>{const d=$('etaDate').value;
+ if(!d){say('etaMsg',false,'Refused: pick a promised date first.');return;}
+ const today=new Date();today.setHours(0,0,0,0);
+ if(new Date(d+'T00:00:00')<today){say('etaMsg',false,'Refused: ETA in the past — a promise cannot be yesterday.');$('etaOut').textContent='';return;}
+ say('etaMsg',true,'Promise accepted (demo).');
+ $('etaOut').textContent='Zone promise: '+$('etaZone').value+' days · on-time baseline 43,200/45,600 = 94.7%.';};
+
+/* WISMO lookup */
+$('wismoBtn').onclick=()=>{const id=$('wismoId').value.trim().toUpperCase();
+ if(!bdMobile($('wismoMobile').value)){say('wismoMsg',false,'Refused: invalid BD mobile number.');return;}
+ if(id!=='TRK-884120'){say('wismoMsg',false,'Honest empty state — no parcel '+id+' in this demo. Try TRK-884120.');
+   $('wismoOut').textContent='';return;}
+ say('wismoMsg',true,'Found it — no ticket needed.');
+ $('wismoOut').textContent='TRK-884120 · Nusrat Jahan, Dhaka · out for delivery · ETA 2 days · COD due $64.00.';};
+
+/* notification test */
+$('ntBtn').onclick=()=>{if(!bdMobile($('ntMobile').value)){
+   say('ntMsg',false,'Refused: invalid BD mobile number.');return;}
+ say('ntMsg',true,'Test sent (demo): '+$('ntTpl').value+' → '+$('ntMobile').value.trim()+'. 192,000 msgs/mo × $0.01 = $1,920/mo.');};
+
+/* COD adjustment */
+$('codBtn').onclick=()=>{const amt=parseFloat($('codAmt').value);
+ if(isNaN(amt)||amt<0){say('codMsg',false,'Refused: COD amount cannot be negative.');return;}
+ if(amt>500){say('codMsg',false,'Refused: COD amount over the $500 cap.');return;}
+ say('codMsg',true,'Saved (demo): '+$('codId').value.trim()+' COD = $'+amt.toFixed(2)+'. Monthly COD $1,152,000 stays reconciled.');};
+
+/* reattempt */
+$('reBtn').onclick=()=>{const d=$('reDate').value;
+ if(!bdMobile($('reMobile').value)){say('reMsg',false,'Refused: invalid BD mobile number.');return;}
+ if(!d){say('reMsg',false,'Refused: pick a reattempt date.');return;}
+ const today=new Date();today.setHours(0,0,0,0);
+ if(new Date(d+'T00:00:00')<today){say('reMsg',false,'Refused: reattempt date in the past.');return;}
+ say('reMsg',true,'Reattempt scheduled (demo) for '+$('reId').value.trim()+' on '+d+'. Customer notified in Bangla + English.');};
+
+/* address checker */
+$('adBtn').onclick=()=>{if(!bdMobile($('adMobile').value)){
+   say('adMsg',false,'Refused: invalid BD mobile number.');$('adOut').textContent='';return;}
+ const t=$('adText').value.trim();
+ if(t.length<18){say('adMsg',false,'Flagged: address too short — likely incomplete (4,800 of 48,000 are).');
+   $('adOut').textContent='Add house, road, area and postcode before dispatch.';return;}
+ say('adMsg',true,'Address complete (demo) — in the 43,200 (90%) ready to dispatch.');
+ $('adOut').textContent='Phone verified · zone Dhaka metro · promise 2 days.';};
+
+/* phone app */
+const PHONE={Track:'<div class="card"><b>TRK-884120</b><p class="mut">Out for delivery · ETA 2 days<br>COD due $64.00 · fee $3.20</p></div><div class="card" style="margin-top:10px"><b>4 of 5 stops</b><p class="mut">Hub ✓ Sorted ✓ Out for delivery ◎ Door</p></div>',
+ Offers:'<div class="card"><span class="chip mari">Demo offer</span><h3>Complete the set</h3><p class="mut">720 orders/mo come from here.</p></div><div class="card" style="margin-top:10px"><h3>Next order −10%</h3><p class="mut">Honest code, no countdown tricks.</p></div>',
+ Help:'<div class="card"><h3>Need help?</h3><p class="mut">WISMO is down 70% — 1,800/mo. Message us in Bangla or English.</p></div>',
+ More:'<div class="card"><h3>More</h3><p class="mut">Language EN/বাংলা · notifications · returns handoff (handoff only).</p></div>'};
+function phone(t){$('phoneTitle').textContent=t;$('phoneBody').innerHTML=PHONE[t];
+ $$('[data-phone]').forEach(b=>b.classList.toggle('on',b.dataset.phone===t));}
+$$('[data-phone]').forEach(b=>b.onclick=()=>phone(b.dataset.phone));
+phone('Track');
+
+/* returns handoff */
+$('retBtn').onclick=()=>say('retMsg',true,'Demo handoff packet sent: TRK-884120, COD $64.00, address + timeline. Returns processing itself is handoff only.');
+
+/* API key: reveal once */
+let revealed=false;
+$('apiReveal').onclick=()=>{if(revealed){say('apiMsg',false,'Refused: second API-key reveal — rotate the key instead.');return;}
+ revealed=true;$('apiKey').textContent='pk_demo_pouchano_884120_live';
+ say('apiMsg',true,'Key revealed once (demo). Copy it now — it will not show again.');};
+$('apiRotate').onclick=()=>{revealed=false;$('apiKey').textContent='pk_demo_••••••••••••';
+ say('apiMsg',true,'Key rotated (demo). Reveal the new key once when ready.');};
+$('whBtn').onclick=()=>{const u=$('whUrl').value.trim();
+ if(!/^https:\/\/[^\s]+\.[^\s]+/.test(u)){say('whMsg',false,'Refused: webhook URL must be a valid https:// address.');return;}
+ say('whMsg',true,'Webhook saved (demo): '+$('whEv').value+' → '+u);};
+
+/* labs — open maths, invalid refused */
+const num=(id)=>parseFloat($(id).value);
+$('labWismoBtn').onclick=()=>{const b=num('labWismo-before'),a=num('labWismo-after');
+ if(!(b>0)||!(a>=0)||a>b){say('labWismoMsg',false,'Refused: before must be > 0 and after between 0 and before.');return;}
+ const d=b-a,pct=(d/b*100).toFixed(1);
+ say('labWismoMsg',true,'Deflection computed.');
+ $('labWismoOut').textContent=`${fmt(b)} → ${fmt(a)}: ${fmt(d)} deflected = ${pct}% fewer WISMO tickets.`;};
+$('labNotifBtn').onclick=()=>{const s=num('labNotif-ship'),p=num('labNotif-per'),c=num('labNotif-cost');
+ if(!(s>0)||!(p>0)||p>20||!(c>=0)){say('labNotifMsg',false,'Refused: shipments > 0, messages 1–20, cost ≥ 0.');return;}
+ say('labNotifMsg',true,'Cost computed.');
+ $('labNotifOut').textContent=`${fmt(s)} × ${p} = ${fmt(s*p)} messages × $${c} = $${fmt(s*p*c)}/mo.`;};
+$('labRevBtn').onclick=()=>{const v=num('labRev-views'),ctr=num('labRev-ctr'),cv=num('labRev-conv'),aov=num('labRev-aov');
+ if(!(v>0)||!(ctr>=0&&ctr<=100)||!(cv>=0&&cv<=100)||!(aov>0)){
+   say('labRevMsg',false,'Refused: views > 0, percents 0–100, avg order > 0.');return;}
+ const clicks=v*ctr/100,orders=clicks*cv/100;
+ say('labRevMsg',true,'Revenue computed.');
+ $('labRevOut').textContent=`${fmt(v)} views × ${ctr}% = ${fmt(clicks)} clicks × ${cv}% = ${fmt(orders)} orders × $${aov} = $${fmt(orders*aov)}/mo.`;};
+$('labOntimeBtn').onclick=()=>{const d=num('labOntime-delivered'),o=num('labOntime-ontime'),g=num('labOntime-gain');
+ if(!(d>0)||!(o>=0&&o<=d)||!(g>=0&&g<=20)){say('labOntimeMsg',false,'Refused: on-time cannot exceed delivered; gain 0–20 points.');return;}
+ const rate=(o/d*100).toFixed(1),extra=Math.round(d*g/100);
+ say('labOntimeMsg',true,'Sensitivity computed.');
+ $('labOntimeOut').textContent=`${fmt(o)}/${fmt(d)} = ${rate}% on-time. +${g} point = ${fmt(extra)} more on-time parcels → ${fmt(Math.min(d,o+extra))}.`;};
+
+/* cart + kit checkout */
+const ADDONS={domain:['Branded domain pack',19],sms:['SMS template pack',29]};
+let cart=[],couponUsed=false,paid=false;
+function renderCart(){const total=cart.reduce((s,k)=>s+ADDONS[k][1],0);
+ $('cartTotal').textContent=money(total);
+ $('cartItems').textContent=cart.length?'('+cart.map(k=>ADDONS[k][0]).join(', ')+')':'(empty)';}
+$$('[data-add-cart]').forEach(b=>b.onclick=()=>{const k=b.dataset.addCart;
+ if(cart.includes(k)){say('cartMsg',false,'Refused: duplicate cart item — '+ADDONS[k][0]+' is already in the cart.');return;}
+ cart.push(k);renderCart();say('cartMsg',true,'Added '+ADDONS[k][0]+' (demo).');});
+$('cartCheckout').onclick=()=>{if(!cart.length){say('cartMsg',false,'Refused: empty cart — add an add-on first.');return;}
+ say('cartMsg',true,'Demo cart checkout complete — no real payment taken.');cart=[];renderCart();};
+function kitTotal(){return couponUsed?62.64:69.60;}
+function renderKit(){$('coTotal').textContent=money(kitTotal());}
+$('coCouponBtn').onclick=()=>{const code=$('coCoupon').value.trim().toUpperCase();
+ if(couponUsed){say('coMsg',false,'Refused: double coupon — POUCH10 is already applied.');return;}
+ if(code!=='POUCH10'){say('coMsg',false,'Refused: bad coupon code.');return;}
+ couponUsed=true;renderKit();
+ say('coMsg',true,'POUCH10 applied: $69.60 → $62.64 (demo).');};
+$('coPay').onclick=()=>{if(paid){say('coMsg',false,'Refused: double-pay — this demo order is already complete.');return;}
+ if(!$('coName').value.trim()){say('coMsg',false,'Refused: name is required.');return;}
+ if(!emailOk($('coEmail').value)){say('coMsg',false,'Refused: invalid email address.');return;}
+ if(!bdMobile($('coMobile').value)){say('coMsg',false,'Refused: invalid BD mobile number.');return;}
+ paid=true;say('coMsg',true,'Demo order complete via '+$('coRail').value+' — '+money(kitTotal())+'. No real payment. Buyer customization guide included with delivery.');};
+
+/* FAQ */
+const FAQ=[['What does POUCHANO do?','Branded tracking pages, SMS/WhatsApp/email notifications, exception desk, COD reconciliation and delivery analytics for 48,000 shipments/mo (demo).'],
+ ['Is Figma included?','Figma file in preparation for this kit — HTML + source today, honestly labelled.'],
+ ['Does it process returns?','No — returns module is handoff only. It sends a clean packet to your returns process.'],
+ ['How does COD work?','COD due per parcel (hero TRK-884120: $64.00), monthly 28,800 COD orders × $40 = $1,152,000 reconciled (demo).'],
+ ['Can I remove the mascot?','Yes — Settings toggle, or delete the marked MASCOT code block. Nothing breaks.'],
+ ['What licence includes source?','Agency/Business licence includes full source code. Buyer customization guide included with delivery.']];
+function renderFaq(){const q=($('faqQ').value||'').toLowerCase();
+ const hits=FAQ.filter(f=>(f[0]+' '+f[1]).toLowerCase().includes(q));
+ $('faqList').innerHTML=hits.length?hits.map(f=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${f[0]}</b><p class="mut">${f[1]}</p></div>`).join('')
+  :'<p class="mut" style="padding:12px 0">Honest empty state — no help article matches. Try “COD” or “Figma”.</p>';
+ say('faqMsg',true,hits.length+' of '+FAQ.length+' answers shown.');}
+$('faqQ').addEventListener('input',renderFaq);renderFaq();
+
+/* settings */
+$('setDark').onclick=()=>{theme='dark';applyTheme();say('setMsg',true,'Dark theme saved.');};
+$('setLight').onclick=()=>{theme='light';applyTheme();say('setMsg',true,'Light theme saved.');};
+$('setUSD').onclick=()=>{cur='USD';store.set('currency',cur);$('curBtn').textContent='$';renderPrices();say('setMsg',true,'USD saved.');};
+$('setBDT').onclick=()=>{cur='BDT';store.set('currency',cur);$('curBtn').textContent='৳';renderPrices();say('setMsg',true,'BDT saved at demo rate 124 ($87 = ৳10,788).');};
+$('setEN').onclick=()=>{lang='EN';applyLang();say('setMsg',true,'English saved.');};
+$('setBN').onclick=()=>{lang='BN';applyLang();say('setMsg',true,'বাংলা সেভ হয়েছে।');};
+$('setMascotOn').onclick=()=>{mascotOn=true;applyMascot();say('setMsg',true,'Mascot shown.');};
+$('setMascotOff').onclick=()=>{mascotOn=false;applyMascot();say('setMsg',true,'Mascot hidden — preference saved.');};
+$('siBtn').onclick=()=>{if(!emailOk($('siEmail').value)){say('siMsg',false,'Refused: invalid email address.');return;}
+ if($('siCode').value.trim()!=='246810'){say('siMsg',false,'Refused: wrong demo one-time code.');return;}
+ say('siMsg',true,'Signed in (demo). Welcome back.');};
+
+function renderPrices(){$$('[data-price]').forEach(el=>el.textContent=money(+el.dataset.price));
+ renderCart();renderKit();}
+/* scroll reveal */
+try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+ $$('.reveal').forEach(el=>io.observe(el));}catch(e){$$('.reveal').forEach(el=>el.classList.add('in'));}
+/* init */
+applyTheme();applyLang();applyMascot();$('curBtn').textContent=cur==='USD'?'$':'৳';
+renderPrices();go('overview');
+</script>
+
+</body>
+</html>

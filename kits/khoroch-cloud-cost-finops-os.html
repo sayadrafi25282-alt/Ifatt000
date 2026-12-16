@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!-- Brand: KHOROCH · Logo text: KHOROCH · Tagline: Find the 29% your cloud bill hides.
+     Fonts: Space Grotesk (display) + IBM Plex Sans (UI) + Hind Siliguri (Bangla) + IBM Plex Mono (figures) — change the Google Fonts link below.
+     Demo prices: kit $87 · Launch Offer -20% $69.60 · coupon KHOROCH10 $62.64 · USD/BDT demo 124 · monthly spend $48,000 · hero invoice CB-2081 $16,800
+     Colours: edit the :root (light) and [data-theme="dark"] variables in the CUSTOMIZE block inside <style>. -->
+<!-- ===== CUSTOMIZE END ===== -->
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KHOROCH — Cloud Cost FinOps OS UI Kit</title>
+<meta name="description" content="KHOROCH cloud cost FinOps OS: spend explorer, allocation, chargeback, budgets, anomaly detection, rightsizing, commitments, Kubernetes and AI/GPU cost, unit economics. 24 screens, dark + light, demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colours (light + dark), fonts, logo, demo prices — edit here =====
+   Brand: KHOROCH · Logo text: KHOROCH · Tagline: Find the 29% your cloud bill hides.
+   Demo kit price: $87 (Launch Offer -20% $69.60, demo coupon KHOROCH10 $62.64, USD/BDT demo 124)
+   Demo FinOps figures: monthly spend $48,000 · waste 29% $13,920 · savings realized $9,000/mo · hero invoice CB-2081 $16,800 */
+:root{--bg:#eceaff;--paper:#f7f6ff;--card:#ffffff;--ink:#191b36;--muted:#5d6080;--violet:#5b4bdb;--violet2:#7c6cff;--cyan:#0097a7;--coral:#e5484d;--amber:#d97706;--mint:#0f9d6e;--line:#d9d6f5;--soft:#e3e0ff;--soft2:#d9f4f6;--soft3:#ffe3e3;--good:#0f7a54;--bad:#c0272d;--warn:#9a5b00;--shadow:0 22px 48px rgba(91,75,219,.20);--font-display:"Space Grotesk","Hind Siliguri",sans-serif;--font-ui:"IBM Plex Sans","Hind Siliguri",sans-serif;--font-mono:"IBM Plex Mono",monospace}
+[data-theme="dark"]{--bg:#101126;--paper:#171838;--card:#1d1e42;--ink:#f2f1ff;--muted:#b9bce0;--violet:#9d8fff;--violet2:#b7aaff;--cyan:#3fd4e0;--coral:#ff8a8e;--amber:#ffb020;--mint:#3ddc97;--line:#34366b;--soft:#26275c;--soft2:#173d47;--soft3:#4d2430;--good:#3ddc97;--bad:#ffb4a6;--warn:#ffb020;--shadow:0 22px 48px rgba(0,0,0,.55)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);overflow-x:hidden;line-height:1.55}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.85;background:radial-gradient(680px 360px at 0% -80px,rgba(124,108,255,.35),transparent 70%),radial-gradient(560px 380px at 100% 110%,rgba(0,151,167,.28),transparent 70%),repeating-linear-gradient(0deg,transparent 0 31px,rgba(91,75,219,.07) 31px 32px)}
+button,input,select,textarea{font:inherit;color:inherit}.bn{font-family:"Hind Siliguri",var(--font-ui)}.mono{font-family:var(--font-mono)}.small{font-size:13px;color:var(--muted)}
+/* RIGHT vertical rail nav (signature: no top bar, no left rail) */
+aside.rail{position:fixed;top:0;right:0;bottom:0;width:104px;z-index:60;background:linear-gradient(180deg,#241f5e,#171838);color:#f2f1ff;display:flex;flex-direction:column;align-items:stretch;box-shadow:-14px 0 34px rgba(23,24,56,.35)}
+.rail .logo{display:grid;place-items:center;gap:6px;background:none;border:0;cursor:pointer;color:inherit;padding:16px 6px 10px;text-align:center}
+.logo-cube{width:50px;height:50px;border-radius:6px 18px 6px 18px;background:linear-gradient(145deg,var(--cyan),var(--violet2));display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:24px;color:#fff;transform:rotate(6deg);box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.logo b{font-family:var(--font-display);font-size:15px;letter-spacing:.16em;display:block;line-height:1.1}
+.logo small{font-family:var(--font-mono);font-size:8px;letter-spacing:.06em;opacity:.85}
+nav.railnav{flex:1;overflow-y:auto;padding:8px 8px;scrollbar-width:thin;display:flex;flex-direction:column;gap:4px}
+nav.railnav button{border:1px solid transparent;background:rgba(242,241,255,.07);color:#f2f1ff;border-radius:6px 14px 6px 14px;padding:7px 8px;cursor:pointer;font-weight:600;font-size:11.5px;text-align:left;line-height:1.25}
+nav.railnav button i{font-family:var(--font-mono);font-style:normal;font-size:10px;color:#3fd4e0;display:block}
+nav.railnav button:hover{background:rgba(242,241,255,.16)}
+nav.railnav button.on{background:var(--cyan);color:#10222b;border-color:var(--cyan)}
+nav.railnav button.on i{color:#241f5e}
+.rail-tools{display:grid;gap:6px;padding:10px 8px 14px}
+.pill{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer;font-weight:700;font-size:13px}
+.rail-tools .pill{background:transparent;color:#f2f1ff;border-color:rgba(242,241,255,.5);font-size:11.5px;padding:6px 4px}
+.pill.hot{background:var(--coral);color:#fff;border-color:var(--coral)}
+.pill:hover{transform:translateY(-1px)}
+main{position:relative;z-index:1;padding:30px 38px 96px;max-width:1240px;margin:0 104px 0 auto}
+section.screen{display:none}section.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.eyebrow{font-family:var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700;font-size:12px;margin:0}
+h1,h2{font-family:var(--font-display);line-height:1.06;margin:8px 0 10px}
+h1{font-size:clamp(36px,5.2vw,62px)}h2{font-size:clamp(27px,3.6vw,40px)}h3{font-family:var(--font-display);margin:4px 0 8px}
+.lede{font-size:17px;color:var(--muted);max-width:840px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+.grid{display:grid;gap:16px;margin:18px 0}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:6px 24px 6px 24px;padding:18px 18px 18px 24px;box-shadow:0 10px 26px rgba(91,75,219,.10);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,var(--violet),var(--cyan))}
+.kpi span{display:block;color:var(--muted);font-size:13px}.kpi b{font-family:var(--font-mono);font-size:26px;display:block;margin:4px 0}
+.btn{background:var(--violet);color:#fff;border:2px solid var(--violet);border-radius:6px 18px 6px 18px;padding:10px 18px;cursor:pointer;font-weight:800}
+[data-theme="dark"] .btn{color:#171838}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--cyan)}
+.small-btn{padding:7px 14px}.mini{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700;font-size:13px}
+.chiprow{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.chip{border:2px solid var(--violet);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:800;box-shadow:3px 3px 0 var(--cyan)}
+.chip.hot{background:var(--violet);color:#fff}.chip.coral{border-color:var(--coral);color:var(--coral);transform:rotate(-1.5deg)}
+/* CSS-3D stacked cost layers */
+.stackstage{perspective:1200px;min-height:430px;display:grid;place-items:center}
+.stackwrap{position:relative;width:min(460px,94%);height:360px;transform-style:preserve-3d;transition:transform .25s ease}
+.slab{position:absolute;left:8%;right:8%;height:56px;border-radius:6px 20px 6px 20px;border:2px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:8px 18px;font-weight:800;box-shadow:0 16px 30px rgba(23,24,56,.22)}
+.slab .mono{font-size:15px}
+.slab.s1{top:0;background:var(--soft3);transform:translateZ(-90px) rotate(-2deg)}
+.slab.s2{top:66px;background:var(--soft);transform:translateZ(-50px) rotate(1.4deg)}
+.slab.s3{top:132px;background:var(--soft2);transform:translateZ(-10px) rotate(-1deg)}
+.slab.s4{top:198px;background:linear-gradient(120deg,var(--violet),var(--cyan));color:#fff;transform:translateZ(40px);height:76px}
+.slab.s4 b{font-family:var(--font-display);font-size:21px;letter-spacing:.1em}
+.float-chip{position:absolute;z-index:3;background:var(--card);border:2px solid var(--violet);border-radius:999px;padding:7px 13px;font-weight:800;box-shadow:3px 3px 0 var(--cyan);animation:floaty 3.6s ease-in-out infinite}
+.fc1{top:96px;left:-6px}.fc2{top:150px;right:-4px;animation-delay:.7s}.fc3{bottom:8px;right:14px;animation-delay:1.3s}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select,.addform input,.formgrid input,.formgrid select{border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;background:var(--paper)}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px dashed var(--line);white-space:nowrap}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.addform{display:flex;flex-wrap:wrap;gap:9px;align-items:end;margin-top:14px}
+.addform label,.formgrid label{display:grid;gap:5px;font-weight:700;font-size:13px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;align-items:end}
+.msg{font-weight:700;min-height:22px}.empty{padding:16px;border:2px dashed var(--line);border-radius:14px;color:var(--muted);font-weight:700}
+.bar{height:12px;border-radius:999px;background:var(--soft);overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--coral));transition:width .8s ease}
+.phone{width:min(330px,92vw);margin:0 auto;background:#241f5e;border-radius:40px;padding:14px;box-shadow:var(--shadow)}
+.phone-in{background:var(--paper);border-radius:30px;padding:20px;min-height:520px;display:flex;flex-direction:column}
+.phone-tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.phone-tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 2px;cursor:pointer;font-weight:700;font-size:13px}
+.phone-tabs button.on{background:var(--violet);color:#fff}
+.letter{white-space:pre-wrap;background:var(--paper);border:1.5px dashed var(--line);border-radius:6px 20px 6px 20px;padding:16px}
+#palette{display:none;position:fixed;inset:0;background:rgba(16,17,38,.62);z-index:90;place-items:start center;padding:8vh 16px}
+#palette.open{display:grid}
+.palette-box{background:var(--paper);border-radius:8px 26px 8px 26px;padding:22px;max-width:640px;width:100%;max-height:76vh;overflow:auto;box-shadow:var(--shadow)}
+.palette-box button{display:flex;gap:12px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer;font-weight:700}
+.palette-box button:hover{background:var(--soft)}
+.palette-box i{font-family:var(--font-mono);font-style:normal;color:var(--cyan)}
+.buybar{display:none}
+.dock{display:none}
+.mascot{position:fixed;left:18px;bottom:18px;z-index:70;width:52px;height:52px;border-radius:8px 22px 8px 22px;background:linear-gradient(145deg,rgba(63,212,224,.85),rgba(124,108,255,.85));display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:22px;color:#fff;box-shadow:var(--shadow);animation:floaty 4s ease-in-out infinite}
+.spark{position:fixed;z-index:95;width:8px;height:8px;border-radius:2px;background:var(--cyan);pointer-events:none;transform:rotate(45deg)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.tilt{transition:transform .25s ease,box-shadow .25s ease}
+@media (max-width:900px){
+ aside.rail{display:none}
+ main{margin:0;padding:22px 18px 150px}
+ .hero,.g2,.g3,.g4{grid-template-columns:1fr}
+ .dock{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:fixed;left:10px;right:10px;bottom:64px;z-index:65;background:#241f5e;border-radius:20px;padding:8px;box-shadow:var(--shadow)}
+ .dock button{border:0;background:rgba(242,241,255,.10);color:#f2f1ff;border-radius:14px;padding:9px 2px;cursor:pointer;font-weight:700;font-size:12px}
+ .dock button.on{background:var(--cyan);color:#10222b}
+ .buybar{display:flex;gap:10px;align-items:center;justify-content:space-between;position:fixed;left:10px;right:10px;bottom:10px;z-index:66;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:9px 12px;box-shadow:var(--shadow);font-weight:800}
+ .mascot{bottom:150px}
+}
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .reveal{opacity:1;transform:none}
+}
+</style><!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/khoroch-cloud-cost-finops-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="KHOROCH — Cloud Cost FinOps OS">
+<meta property="og:description" content="KHOROCH cloud cost FinOps OS: spend explorer, allocation, chargeback, budgets, anomaly detection, rightsizing, commitments, Kubernetes and AI/GPU cost, unit economics. 24 screens, dark + light, demo data.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/khoroch-cloud-cost-finops-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p208.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KHOROCH — Cloud Cost FinOps OS">
+<meta name="twitter:description" content="KHOROCH cloud cost FinOps OS: spend explorer, allocation, chargeback, budgets, anomaly detection, rightsizing, commitments, Kubernetes and AI/GPU cost, unit economics. 24 screens, dark + light, demo data.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p208.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "KHOROCH — Cloud Cost FinOps OS", "description": "KHOROCH cloud cost FinOps OS: spend explorer, allocation, chargeback, budgets, anomaly detection, rightsizing, commitments, Kubernetes and AI/GPU cost, unit economics. 24 screens, dark + light, demo data.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p208.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/khoroch-cloud-cost-finops-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/khoroch-cloud-cost-finops-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head><body>
+<aside class="rail">
+<button class="logo" data-go="1" type="button"><span class="logo-cube">K</span><span><b>KHOROCH</b><small>CLOUD COST · FINOPS OS</small></span></button>
+<nav class="railnav"><button data-go="1" type="button"><i>01</i>Overview</button><button data-go="2" type="button"><i>02</i>Spend explorer</button><button data-go="3" type="button"><i>03</i>Accounts & projects</button><button data-go="4" type="button"><i>04</i>Allocation & showback</button><button data-go="5" type="button"><i>05</i>Chargeback invoices</button><button data-go="6" type="button"><i>06</i>Budgets & alerts</button><button data-go="7" type="button"><i>07</i>Anomaly detection</button><button data-go="8" type="button"><i>08</i>Rightsizing</button><button data-go="9" type="button"><i>09</i>Idle & zombie resources</button><button data-go="10" type="button"><i>10</i>Commitments & savings plans</button><button data-go="11" type="button"><i>11</i>Spot & interruptible</button><button data-go="12" type="button"><i>12</i>Kubernetes cost</button><button data-go="13" type="button"><i>13</i>AI & GPU cost</button><button data-go="14" type="button"><i>14</i>Unit economics</button><button data-go="15" type="button"><i>15</i>Tagging governance</button><button data-go="16" type="button"><i>16</i>Forecast & scenarios</button><button data-go="17" type="button"><i>17</i>Recommendations backlog</button><button data-go="18" type="button"><i>18</i>Savings realized ledger</button><button data-go="19" type="button"><i>19</i>Teams & owners</button><button data-go="20" type="button"><i>20</i>Integrations & billing exports</button><button data-go="21" type="button"><i>21</i>Khoroch labs</button><button data-go="22" type="button"><i>22</i>EN/Bangla letters</button><button data-go="23" type="button"><i>23</i>Phone app</button><button data-go="24" type="button"><i>24</i>Kit pricing, settings & help</button></nav>
+<div class="rail-tools">
+<button class="pill hot" data-go="24" type="button">Buy $87 −20%</button>
+<button class="pill" id="themeBtn" type="button">Dark / Light</button>
+<button class="pill" id="currencyBtn" type="button">USD / ৳</button>
+<button class="pill" id="langBtn" type="button">বাংলা</button>
+<button class="pill" type="button" onclick="document.getElementById('palette').classList.toggle('open')">Ctrl+K</button>
+</div></aside>
+<main><section class="screen" data-screen="1">
+<div class="hero"><div>
+<p class="eyebrow">01 · Overview · FinOps command deck (demo)</p>
+<h1>Find the 29% your cloud bill hides.</h1>
+<p class="lede">KHOROCH is a cloud cost FinOps OS for SaaS startups, platform and DevOps teams, FinOps consultants, MSPs and agencies. One deck for spend, waste, commitments, chargeback and unit economics — demo data, original fictional brand, generic Cloud A / B / C providers.</p>
+<div class="chiprow"><span class="chip hot">$48,000/mo spend</span><span class="chip coral">29% waste · $13,920</span><span class="chip">$9,000/mo saved</span><span class="chip">12 accounts</span></div>
+<div class="chiprow"><button class="btn" data-go="2" type="button">Explore spend</button><button class="btn alt" data-go="21" type="button">Open Khoroch labs</button><button class="btn alt" data-go="24" type="button">Kit pricing $87 −20%</button></div>
+<p class="small">Hero invoice CB-2081 · PadmaSoft Ltd (demo), Dhaka · Product team chargeback $16,800 · budget $50,000, actual $48,000 = 96%, headroom $2,000.</p>
+</div>
+<div class="stackstage"><div class="stackwrap" id="stack3d">
+<div class="slab s1"><span>Waste layer</span><span class="mono">$13,920 · 29%</span></div>
+<div class="slab s2"><span>Compute layer</span><span class="mono">$19,200 · 40%</span></div>
+<div class="slab s3"><span>Savings realized</span><span class="mono">$9,000/mo</span></div>
+<div class="slab s4"><span><b>KHOROCH</b><br><span class="small" style="color:#e6e4ff">CB-2081 · PadmaSoft Ltd (demo)</span></span><span class="mono">$16,800</span></div>
+<span class="float-chip fc1">Idle $4,800</span><span class="float-chip fc2">Commit 75%</span><span class="float-chip fc3">96% of budget</span>
+</div></div></div>
+<div class="grid g4"><div class="card kpi tilt"><span>Monthly spend</span><b>$48,000</b><span>$1,600/day × 30 days</span></div><div class="card kpi tilt"><span>Waste found</span><b>$13,920</b><span>29% of $48,000</span></div><div class="card kpi tilt"><span>Savings realized</span><b>$9,000/mo</b><span>$108,000/year run-rate</span></div><div class="card kpi tilt"><span>Cost per customer</span><b>$4.00</b><span>$48,000 ÷ 12,000 customers</span></div></div>
+<div class="grid g2 reveal"><div class="card tilt"><p><b>Cloud A</b> <span class="mono">$28,800 · 60%</span></p><div class="bar"><i style="width:60%"></i></div><p><b>Cloud B</b> <span class="mono">$14,400 · 30%</span></p><div class="bar"><i style="width:30%"></i></div><p><b>Cloud C</b> <span class="mono">$4,800 · 10%</span></p><div class="bar"><i style="width:10%"></i></div></div>
+<div class="card tilt"><p><b>Compute</b> <span class="mono">$19,200 · 40%</span></p><div class="bar"><i style="width:40%"></i></div><p><b>Storage</b> <span class="mono">$9,600 · 20%</span></p><div class="bar"><i style="width:20%"></i></div><p><b>Database</b> <span class="mono">$7,200 · 15%</span></p><div class="bar"><i style="width:15%"></i></div><p><b>Network + AI/GPU</b> <span class="mono">$4,800 + $4,800 · 10% + 10%</span></p><div class="bar"><i style="width:20%"></i></div><p><b>Other</b> <span class="mono">$2,400 · 5%</span></p><div class="bar"><i style="width:5%"></i></div></div></div>
+<div class="card tilt reveal"><h3>Where the $13,920 waste sits</h3><p>Idle resources $4,800 (10%) + rightsizing $3,840 (8%) + zombie resources $1,920 (4%) + unattached storage $1,440 (3%) + over-provisioned database $960 (2%) + idle network $960 (2%) = $13,920 = 29% of $48,000. Recoverable at 75% = $10,440/mo.</p>
+<p>Teams: Product $16,800 (35%) + Platform $12,000 (25%) + Data $9,600 (20%) + Growth $4,800 (10%) + Shared $4,800 (10%) = $48,000. Allocated $43,200 (90%), unallocated $4,800 (10%).</p></div>
+</section><section class="screen" data-screen="2"><p class="eyebrow">02 · Spend explorer</p><h2>Every dollar, sliced four ways.</h2><p class="lede">Provider, service, team and environment views all reconcile to the same $48,000 — no view invents its own total (demo).</p><div class="grid g4"><div class="card kpi tilt"><span>Cloud A</span><b>$28,800</b><span>60% of spend</span></div><div class="card kpi tilt"><span>Cloud B</span><b>$14,400</b><span>30% of spend</span></div><div class="card kpi tilt"><span>Cloud C</span><b>$4,800</b><span>10% of spend</span></div><div class="card kpi tilt"><span>Daily burn</span><b>$1,600</b><span>$48,000 ÷ 30 days</span></div></div><div class="grid g2"><div class="card tilt"><p><b>Compute</b> <span class="mono">$19,200 · 40%</span></p><div class="bar"><i style="width:40%"></i></div><p><b>Storage</b> <span class="mono">$9,600 · 20%</span></p><div class="bar"><i style="width:20%"></i></div><p><b>Database</b> <span class="mono">$7,200 · 15%</span></p><div class="bar"><i style="width:15%"></i></div><p><b>Network</b> <span class="mono">$4,800 · 10%</span></p><div class="bar"><i style="width:10%"></i></div><p><b>AI/GPU</b> <span class="mono">$4,800 · 10%</span></p><div class="bar"><i style="width:10%"></i></div><p><b>Other</b> <span class="mono">$2,400 · 5%</span></p><div class="bar"><i style="width:5%"></i></div></div>
+<div class="card tilt"><p><b>Production</b> <span class="mono">$24,000 · 50%</span></p><div class="bar"><i style="width:50%"></i></div><p><b>Staging</b> <span class="mono">$9,600 · 20%</span></p><div class="bar"><i style="width:20%"></i></div><p><b>Dev</b> <span class="mono">$7,200 · 15%</span></p><div class="bar"><i style="width:15%"></i></div><p><b>Data</b> <span class="mono">$4,800 · 10%</span></p><div class="bar"><i style="width:10%"></i></div><p><b>Sandbox</b> <span class="mono">$2,400 · 5%</span></p><div class="bar"><i style="width:5%"></i></div></div></div>
+<div class="card tilt"><h3>Reconciliation check</h3><p class="mono">Providers 28,800 + 14,400 + 4,800 = 48,000 · Services 19,200 + 9,600 + 7,200 + 4,800 + 4,800 + 2,400 = 48,000 · Teams 16,800 + 12,000 + 9,600 + 4,800 + 4,800 = 48,000 · Environments 24,000 + 9,600 + 7,200 + 4,800 + 2,400 = 48,000.</p></div></section><section class="screen" data-screen="3"><p class="eyebrow">03 · Accounts & projects</p><h2>12 accounts, five environments, one owner each.</h2><p class="lede">Account register with search, status filter, sort, CSV export and duplicate-refusal add (demo). Production carries $24,000 of the $48,000.</p><div class="grid g4"><div class="card kpi tilt"><span>Accounts</span><b>12</b><span>across Cloud A/B/C</span></div><div class="card kpi tilt"><span>Production</span><b>$24,000</b><span>50% of spend</span></div><div class="card kpi tilt"><span>Sandbox</span><b>$2,400</b><span>5% — auto-stop on</span></div><div class="card kpi tilt"><span>Untagged resources</span><b>720</b><span>of 4,800 = 15%</span></div></div><div class="card tilt"><div class="toolbar"><input data-q="accounts" placeholder="Search accounts…" aria-label="Search Accounts">
+<select data-f="accounts" aria-label="Filter Accounts"><option value="">All statuses</option></select>
+<button class="mini" data-sort="accounts" type="button">Sort A–Z</button>
+<button class="mini" data-csv="accounts" type="button">Export CSV</button><span class="small" data-count="accounts"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Account</th><th>Provider</th><th>Environment</th><th>Monthly</th><th>Status</th></tr></thead><tbody data-body="accounts"></tbody></table></div>
+<div class="empty" data-empty="accounts" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="accounts" class="addform"><label>Add account reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="accounts"></span></form></div></section><section class="screen" data-screen="4"><p class="eyebrow">04 · Allocation & showback</p><h2>Showback first, chargeback when teams trust it.</h2><p class="lede">Allocation rules must total 100% — anything else is refused with the exact reason. Allocated $43,200 (90%), unallocated $4,800 (10%) sits in Shared.</p><div class="grid g4"><div class="card kpi tilt"><span>Allocated</span><b>$43,200</b><span>90% of $48,000</span></div><div class="card kpi tilt"><span>Unallocated</span><b>$4,800</b><span>10% → Shared team</span></div><div class="card kpi tilt"><span>Product showback</span><b>$16,800</b><span>35% of spend</span></div><div class="card kpi tilt"><span>Rules active</span><b>9</b><span>demo</span></div></div><div class="card tilt"><h3>New allocation rule (demo)</h3>
+<form id="allocForm" class="formgrid">
+<label>Product %<input id="allocProduct" type="number" step="any" value="35"></label>
+<label>Platform %<input id="allocPlatform" type="number" step="any" value="25"></label>
+<label>Data %<input id="allocData" type="number" step="any" value="20"></label>
+<label>Growth %<input id="allocGrowth" type="number" step="any" value="10"></label>
+<label>Shared %<input id="allocShared" type="number" step="any" value="10"></label>
+<button class="btn small-btn" type="submit">Save rule</button></form><p class="msg" id="allocMsg"></p></div><div class="card tilt"><div class="toolbar"><input data-q="allocation" placeholder="Search allocation rules…" aria-label="Search Allocation rules">
+<select data-f="allocation" aria-label="Filter Allocation rules"><option value="">All statuses</option></select>
+<button class="mini" data-sort="allocation" type="button">Sort A–Z</button>
+<button class="mini" data-csv="allocation" type="button">Export CSV</button><span class="small" data-count="allocation"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Rule</th><th>Scope</th><th>Split</th><th>Monthly</th><th>Status</th></tr></thead><tbody data-body="allocation"></tbody></table></div>
+<div class="empty" data-empty="allocation" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="allocation" class="addform"><label>Add rule reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="allocation"></span></form></div></section><section class="screen" data-screen="5"><p class="eyebrow">05 · Chargeback invoices</p><h2>CB-2081: the hero invoice, line by line.</h2><p class="lede">PadmaSoft Ltd (demo), Dhaka — Product team. Compute $7,200 + storage $3,600 + database $2,400 + network $1,200 + AI/GPU $1,800 + shared $600 = $16,800.</p><div class="grid g4"><div class="card kpi tilt"><span>Invoice CB-2081</span><b>$16,800</b><span>Product team · demo</span></div><div class="card kpi tilt"><span>Compute line</span><b>$7,200</b><span>largest line</span></div><div class="card kpi tilt"><span>AI/GPU line</span><b>$1,800</b><span>training + inference</span></div><div class="card kpi tilt"><span>Dispute window</span><b>14 days</b><span>demo policy</span></div></div><div class="grid g2"><div class="card tilt"><p><b>Compute</b> <span class="mono">$7,200</span></p><div class="bar"><i style="width:43%"></i></div><p><b>Storage</b> <span class="mono">$3,600</span></p><div class="bar"><i style="width:21%"></i></div><p><b>Database</b> <span class="mono">$2,400</span></p><div class="bar"><i style="width:14%"></i></div><p><b>AI/GPU</b> <span class="mono">$1,800</span></p><div class="bar"><i style="width:11%"></i></div><p><b>Network</b> <span class="mono">$1,200</span></p><div class="bar"><i style="width:7%"></i></div><p><b>Shared</b> <span class="mono">$600</span></p><div class="bar"><i style="width:4%"></i></div></div>
+<div class="card tilt"><h3>Dispute a line (demo)</h3>
+<form id="disputeForm" class="formgrid">
+<label>Invoice total $<input id="disputeTotal" type="number" step="any" value="16800"></label>
+<label>Disputed amount $<input id="disputeAmt" type="number" step="any" value="600"></label>
+<button class="btn small-btn" type="submit">Open dispute</button></form><p class="msg" id="disputeMsg"></p>
+<p class="small">A dispute over invoice total is refused — you cannot dispute more than CB-2081 charges.</p></div></div><div class="card tilt"><div class="toolbar"><input data-q="invoices" placeholder="Search invoices…" aria-label="Search Invoices">
+<select data-f="invoices" aria-label="Filter Invoices"><option value="">All statuses</option></select>
+<button class="mini" data-sort="invoices" type="button">Sort A–Z</button>
+<button class="mini" data-csv="invoices" type="button">Export CSV</button><span class="small" data-count="invoices"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Team</th><th>Amount</th><th>Due</th><th>Status</th></tr></thead><tbody data-body="invoices"></tbody></table></div>
+<div class="empty" data-empty="invoices" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="invoices" class="addform"><label>Add invoice reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="invoices"></span></form></div></section><section class="screen" data-screen="6"><p class="eyebrow">06 · Budgets & alerts</p><h2>96% of budget, $2,000 of headroom.</h2><p class="lede">Team budgets sum to the $50,000 company budget; every team sits at 96% in the demo month, so alerts fire before the wall, not after.</p><div class="grid g4"><div class="card kpi tilt"><span>Company budget</span><b>$50,000</b><span>demo month</span></div><div class="card kpi tilt"><span>Actual</span><b>$48,000</b><span>96% of budget</span></div><div class="card kpi tilt"><span>Headroom</span><b>$2,000</b><span>$50,000 − $48,000</span></div><div class="card kpi tilt"><span>Alert thresholds</span><b>80 / 96 / 100%</b><span>demo</span></div></div><div class="card tilt"><h3>Set alert threshold (demo)</h3>
+<form id="budgetForm" class="formgrid">
+<label>Team budget $<input id="budgetAmt" type="number" step="any" value="17500"></label>
+<label>Alert at %<input id="budgetPct" type="number" step="any" value="96"></label>
+<button class="btn small-btn" type="submit">Save alert</button></form><p class="msg" id="budgetMsg"></p>
+<p class="small">Product budget $17,500, actual $16,800 = 96%. A threshold over 100% cap is refused.</p></div><div class="card tilt"><div class="toolbar"><input data-q="budgets" placeholder="Search budgets…" aria-label="Search Budgets">
+<select data-f="budgets" aria-label="Filter Budgets"><option value="">All statuses</option></select>
+<button class="mini" data-sort="budgets" type="button">Sort A–Z</button>
+<button class="mini" data-csv="budgets" type="button">Export CSV</button><span class="small" data-count="budgets"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Team</th><th>Budget</th><th>Actual</th><th>Used</th><th>Status</th></tr></thead><tbody data-body="budgets"></tbody></table></div>
+<div class="empty" data-empty="budgets" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="budgets" class="addform"><label>Add budget reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="budgets"></span></form></div></section><section class="screen" data-screen="7"><p class="eyebrow">07 · Anomaly detection</p><h2>The $640-a-day GPU spike, caught in one morning.</h2><p class="lede">Daily burn jumped from $1,600 to $2,240 (+40%, +$640) when a training job looped. Root cause is required before an anomaly can be closed.</p><div class="grid g4"><div class="card kpi tilt"><span>Normal burn</span><b>$1,600/day</b><span>$48,000 ÷ 30</span></div><div class="card kpi tilt"><span>Spike burn</span><b>$2,240/day</b><span>+$640 · +40%</span></div><div class="card kpi tilt"><span>Anomalies open</span><b>3</b><span>demo</span></div><div class="card kpi tilt"><span>Mean time to ack</span><b>42 min</b><span>demo</span></div></div><div class="card tilt"><h3>Acknowledge anomaly AN-77 (demo)</h3>
+<form id="anomalyForm" class="formgrid">
+<label>Root cause<input id="anomalyCause" type="text" value="" placeholder="e.g. training job loop"></label>
+<button class="btn small-btn" type="submit">Acknowledge</button></form><p class="msg" id="anomalyMsg"></p>
+<p class="small">Empty root cause is refused — no silent closes.</p></div><div class="card tilt"><div class="toolbar"><input data-q="anomalies" placeholder="Search anomalies…" aria-label="Search Anomalies">
+<select data-f="anomalies" aria-label="Filter Anomalies"><option value="">All statuses</option></select>
+<button class="mini" data-sort="anomalies" type="button">Sort A–Z</button>
+<button class="mini" data-csv="anomalies" type="button">Export CSV</button><span class="small" data-count="anomalies"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Anomaly</th><th>Service</th><th>Impact</th><th>Detected</th><th>Status</th></tr></thead><tbody data-body="anomalies"></tbody></table></div>
+<div class="empty" data-empty="anomalies" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="anomalies" class="addform"><label>Add anomaly reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="anomalies"></span></form></div></section><section class="screen" data-screen="8"><p class="eyebrow">08 · Rightsizing</p><h2>Six oversized instances, $2,880 a month back.</h2><p class="lede">Each demo instance costs $960/mo at 25% utilisation; halving the size saves $480, and 6 × $480 = $2,880 — the rightsizing slice of the $13,920 waste.</p><div class="grid g4"><div class="card kpi tilt"><span>Rightsizing waste</span><b>$3,840</b><span>8% of spend</span></div><div class="card kpi tilt"><span>Fleet saving</span><b>$2,880/mo</b><span>6 × $480</span></div><div class="card kpi tilt"><span>Avg utilisation</span><b>25%</b><span>demo fleet</span></div><div class="card kpi tilt"><span>Guardrail</span><b>70%</b><span>above = already right-sized</span></div></div><div class="card tilt"><h3>Rightsize check (demo)</h3>
+<form id="rightsizeForm" class="formgrid">
+<label>Instance $/mo<input id="rsCost" type="number" step="any" value="960"></label>
+<label>Utilisation %<input id="rsUtil" type="number" step="any" value="25"></label>
+<button class="btn small-btn" type="submit">Recommend size</button></form><p class="msg" id="rightsizeMsg"></p>
+<p class="small">Utilisation at or above 70% is refused as already right-sized.</p></div><div class="card tilt"><div class="toolbar"><input data-q="rightsizing" placeholder="Search rightsizing queue…" aria-label="Search Rightsizing queue">
+<select data-f="rightsizing" aria-label="Filter Rightsizing queue"><option value="">All statuses</option></select>
+<button class="mini" data-sort="rightsizing" type="button">Sort A–Z</button>
+<button class="mini" data-csv="rightsizing" type="button">Export CSV</button><span class="small" data-count="rightsizing"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Resource</th><th>Team</th><th>Now $/mo</th><th>Utilisation</th><th>Status</th></tr></thead><tbody data-body="rightsizing"></tbody></table></div>
+<div class="empty" data-empty="rightsizing" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="rightsizing" class="addform"><label>Add resource reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="rightsizing"></span></form></div></section><section class="screen" data-screen="9"><p class="eyebrow">09 · Idle & zombie resources</p><h2>$6,720 of nothing, still billing.</h2><p class="lede">Idle $4,800 + zombie $1,920 = $6,720/mo. Deletion needs the confirm code — one wrong code and nothing is touched.</p><div class="grid g4"><div class="card kpi tilt"><span>Idle</span><b>$4,800</b><span>10% of spend</span></div><div class="card kpi tilt"><span>Zombie</span><b>$1,920</b><span>4% of spend</span></div><div class="card kpi tilt"><span>Unattached storage</span><b>$1,440</b><span>3% of spend</span></div><div class="card kpi tilt"><span>Idle network</span><b>$960</b><span>2% of spend</span></div></div><div class="card tilt"><h3>Queue idle cleanup (demo)</h3>
+<form id="idleForm" class="formgrid">
+<label>Monthly saving $<input id="idleSaving" type="number" step="any" value="4800"></label>
+<label>Confirm code<input id="idleCode" type="text" value="" placeholder="type DELETE"></label>
+<button class="btn small-btn" type="submit">Queue deletion</button></form><p class="msg" id="idleMsg"></p>
+<p class="small">Wrong confirm code is refused. Demo only — nothing real is deleted.</p></div><div class="card tilt"><div class="toolbar"><input data-q="idle" placeholder="Search idle resources…" aria-label="Search Idle resources">
+<select data-f="idle" aria-label="Filter Idle resources"><option value="">All statuses</option></select>
+<button class="mini" data-sort="idle" type="button">Sort A–Z</button>
+<button class="mini" data-csv="idle" type="button">Export CSV</button><span class="small" data-count="idle"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Resource</th><th>Type</th><th>Idle days</th><th>$/mo</th><th>Status</th></tr></thead><tbody data-body="idle"></tbody></table></div>
+<div class="empty" data-empty="idle" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="idle" class="addform"><label>Add resource reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="idle"></span></form></div></section><section class="screen" data-screen="10"><p class="eyebrow">10 · Commitments & savings plans</p><h2>75% coverage, 30% discount, $4,320 saved.</h2><p class="lede">Eligible compute $19,200; committed baseline $14,400 = 75% coverage; 30% discount saves $4,320, pays $10,080. Buying past eligible compute is refused.</p><div class="grid g4"><div class="card kpi tilt"><span>Eligible compute</span><b>$19,200</b><span>40% of spend</span></div><div class="card kpi tilt"><span>Committed baseline</span><b>$14,400</b><span>75% coverage</span></div><div class="card kpi tilt"><span>Discount</span><b>30%</b><span>saves $4,320/mo</span></div><div class="card kpi tilt"><span>Pays</span><b>$10,080</b><span>$14,400 − $4,320</span></div></div><div class="card tilt"><h3>Buy commitment (demo)</h3>
+<form id="commitForm" class="formgrid">
+<label>Eligible compute $<input id="commitEligible" type="number" step="any" value="19200"></label>
+<label>Baseline to commit $<input id="commitBase" type="number" step="any" value="14400"></label>
+<label>Discount %<input id="commitPct" type="number" step="any" value="30"></label>
+<button class="btn small-btn" type="submit">Price commitment</button></form><p class="msg" id="commitMsg"></p>
+<p class="small">Commitment over eligible compute is refused — over-commitment is how savings plans become waste.</p></div><div class="card tilt"><div class="toolbar"><input data-q="commitments" placeholder="Search commitments…" aria-label="Search Commitments">
+<select data-f="commitments" aria-label="Filter Commitments"><option value="">All statuses</option></select>
+<button class="mini" data-sort="commitments" type="button">Sort A–Z</button>
+<button class="mini" data-csv="commitments" type="button">Export CSV</button><span class="small" data-count="commitments"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Plan</th><th>Provider</th><th>Baseline</th><th>Discount</th><th>Status</th></tr></thead><tbody data-body="commitments"></tbody></table></div>
+<div class="empty" data-empty="commitments" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="commitments" class="addform"><label>Add plan reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="commitments"></span></form></div></section><section class="screen" data-screen="11"><p class="eyebrow">11 · Spot & interruptible</p><h2>Interruptible work, uninterrupted maths.</h2><p class="lede">Spot list value $7,200, pays $5,760, saves $1,440 = 20% — the spot slice of the $9,000/mo savings ledger. Only fault-tolerant jobs qualify.</p><div class="grid g4"><div class="card kpi tilt"><span>Spot list value</span><b>$7,200</b><span>demo month</span></div><div class="card kpi tilt"><span>Spot pays</span><b>$5,760</b><span>80% of list</span></div><div class="card kpi tilt"><span>Spot saving</span><b>$1,440</b><span>20% of list</span></div><div class="card kpi tilt"><span>Interruptions</span><b>6</b><span>all auto-retried, demo</span></div></div><div class="grid g2"><div class="card tilt"><p><b>Batch jobs on spot</b> <span class="mono">$3,600 list</span></p><div class="bar"><i style="width:50%"></i></div><p><b>CI runners on spot</b> <span class="mono">$2,160 list</span></p><div class="bar"><i style="width:30%"></i></div><p><b>Training on spot</b> <span class="mono">$1,440 list</span></p><div class="bar"><i style="width:20%"></i></div></div>
+<div class="card tilt"><h3>Spot eligibility rule</h3><p>Checkpointed, retry-safe, no state: eligible. Databases and single-instance services: refused by policy in this demo — spot savings never trade away uptime.</p></div></div></section><section class="screen" data-screen="12"><p class="eyebrow">12 · Kubernetes cost</p><h2>$9,600 of cluster, $960 of idle nodes.</h2><p class="lede">Cluster cost is 20% of the $48,000. Namespaces: product $4,800 + data $2,880 + platform $1,920 = $9,600; idle node capacity $960 = 10%.</p><div class="grid g4"><div class="card kpi tilt"><span>Cluster cost</span><b>$9,600</b><span>20% of spend</span></div><div class="card kpi tilt"><span>Product namespace</span><b>$4,800</b><span>50% of cluster</span></div><div class="card kpi tilt"><span>Data namespace</span><b>$2,880</b><span>30% of cluster</span></div><div class="card kpi tilt"><span>Idle nodes</span><b>$960</b><span>10% of cluster</span></div></div><div class="grid g2"><div class="card tilt"><p><b>product namespace</b> <span class="mono">$4,800 · 50%</span></p><div class="bar"><i style="width:50%"></i></div><p><b>data namespace</b> <span class="mono">$2,880 · 30%</span></p><div class="bar"><i style="width:30%"></i></div><p><b>platform namespace</b> <span class="mono">$1,920 · 20%</span></p><div class="bar"><i style="width:20%"></i></div></div>
+<div class="card tilt"><h3>Bin-packing note (demo)</h3><p>Requests vs usage gap is the $960 idle slice. Right-size requests first, then let the autoscaler shrink the node pool — in that order.</p></div></div></section><section class="screen" data-screen="13"><p class="eyebrow">13 · AI & GPU cost</p><h2>$2.00 per 1,000 inference requests.</h2><p class="lede">AI/GPU is $4,800 (10% of spend): training $2,880 (60%) + inference $1,440 (30%) + embeddings $480 (10%). Inference $1,440 ÷ 720,000 requests = $2.00 per 1,000.</p><div class="grid g4"><div class="card kpi tilt"><span>AI/GPU spend</span><b>$4,800</b><span>10% of $48,000</span></div><div class="card kpi tilt"><span>Training</span><b>$2,880</b><span>60% of AI/GPU</span></div><div class="card kpi tilt"><span>Inference</span><b>$1,440</b><span>720,000 requests</span></div><div class="card kpi tilt"><span>Per 1,000 requests</span><b>$2.00</b><span>$1,440 ÷ 720</span></div></div><div class="grid g2"><div class="card tilt"><p><b>Training</b> <span class="mono">$2,880 · 60%</span></p><div class="bar"><i style="width:60%"></i></div><p><b>Inference</b> <span class="mono">$1,440 · 30%</span></p><div class="bar"><i style="width:30%"></i></div><p><b>Embeddings</b> <span class="mono">$480 · 10%</span></p><div class="bar"><i style="width:10%"></i></div></div>
+<div class="card tilt"><h3>GPU guardrail (demo)</h3><p>The AN-77 spike (+$640/day) came from this screen's training slice. Per-job budgets and auto-stop at 120% of estimate keep experiments honest.</p></div></div></section><section class="screen" data-screen="14"><p class="eyebrow">14 · Unit economics</p><h2>$4.00 of cloud behind every customer.</h2><p class="lede">$48,000 ÷ 12,000 customers = $4.00; $48,000 ÷ 24,000 orders = $2.00 per order. Cloud is 20% of $240,000 demo revenue.</p><div class="grid g4"><div class="card kpi tilt"><span>Cost / customer</span><b>$4.00</b><span>12,000 customers</span></div><div class="card kpi tilt"><span>Cost / order</span><b>$2.00</b><span>24,000 orders</span></div><div class="card kpi tilt"><span>Cloud % of revenue</span><b>20%</b><span>$48,000 ÷ $240,000</span></div><div class="card kpi tilt"><span>Revenue (demo)</span><b>$240,000</b><span>$20.00 per customer</span></div></div><div class="card tilt"><h3>Margin bridge (demo)</h3><p class="mono">Revenue $240,000 − cloud $48,000 = $192,000 after cloud (80%). Cutting waste by the recoverable $10,440 lifts that to $202,440 without selling one more seat.</p></div></section><section class="screen" data-screen="15"><p class="eyebrow">15 · Tagging governance</p><h2>85% tagged, and the other 15% has names.</h2><p class="lede">4,800 resources: 4,080 tagged (85%), 720 untagged (15%). Untagged spend is why $4,800 (10%) lands in Shared instead of a team.</p><div class="grid g4"><div class="card kpi tilt"><span>Resources</span><b>4,800</b><span>demo estate</span></div><div class="card kpi tilt"><span>Tagged</span><b>4,080</b><span>85%</span></div><div class="card kpi tilt"><span>Untagged</span><b>720</b><span>15%</span></div><div class="card kpi tilt"><span>Unallocated spend</span><b>$4,800</b><span>10% → Shared</span></div></div><div class="card tilt"><h3>Add tag key (demo)</h3>
+<form id="tagForm" class="formgrid">
+<label>Tag key<input id="tagKey" type="text" value="" placeholder="e.g. cost-center"></label>
+<button class="btn small-btn" type="submit">Add tag key</button></form><p class="msg" id="tagMsg"></p>
+<p class="small">Existing keys (team, env, owner, project) are refused as duplicate tag key; keys must be lowercase letters, numbers and hyphens.</p></div></section><section class="screen" data-screen="16"><p class="eyebrow">16 · Forecast & scenarios</p><h2>Next month: $50,400 at 5% growth.</h2><p class="lede">Run-rate $1,600/day × 30 = $48,000. At 5% growth the forecast is $50,400 — $400 over the $50,000 budget, flagged a month early.</p><div class="grid g4"><div class="card kpi tilt"><span>Run-rate</span><b>$48,000</b><span>$1,600 × 30 days</span></div><div class="card kpi tilt"><span>Forecast +5%</span><b>$50,400</b><span>next month</span></div><div class="card kpi tilt"><span>Budget</span><b>$50,000</b><span>forecast is $400 over</span></div><div class="card kpi tilt"><span>Waste-cut scenario</span><b>$39,960</b><span>$50,400 − $10,440</span></div></div><div class="grid g2"><div class="card tilt"><p><b>Flat scenario</b> <span class="mono">$48,000</span></p><div class="bar"><i style="width:95%"></i></div><p><b>Growth +5%</b> <span class="mono">$50,400</span></p><div class="bar"><i style="width:100%"></i></div><p><b>Waste-cut scenario</b> <span class="mono">$39,960</span></p><div class="bar"><i style="width:79%"></i></div></div>
+<div class="card tilt"><h3>Scenario note (demo)</h3><p>Recovering 75% of the $13,920 waste ($10,440) turns a budget breach into $10,040 of headroom against the $50,000 budget.</p></div></div></section><section class="screen" data-screen="17"><p class="eyebrow">17 · Recommendations backlog</p><h2>$10,440 recoverable, ranked by effort.</h2><p class="lede">The backlog is the recoverable 75% of $13,920 waste, sequenced idle-first because deletion beats negotiation.</p><div class="grid g4"><div class="card kpi tilt"><span>Recoverable</span><b>$10,440/mo</b><span>75% of $13,920</span></div><div class="card kpi tilt"><span>Open recommendations</span><b>18</b><span>demo</span></div><div class="card kpi tilt"><span>Quick wins</span><b>7</b><span>idle + zombie</span></div><div class="card kpi tilt"><span>Owner coverage</span><b>100%</b><span>every item owned</span></div></div><div class="card tilt"><div class="toolbar"><input data-q="recommendations" placeholder="Search recommendations…" aria-label="Search Recommendations">
+<select data-f="recommendations" aria-label="Filter Recommendations"><option value="">All statuses</option></select>
+<button class="mini" data-sort="recommendations" type="button">Sort A–Z</button>
+<button class="mini" data-csv="recommendations" type="button">Export CSV</button><span class="small" data-count="recommendations"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Recommendation</th><th>Team</th><th>Saving $/mo</th><th>Effort</th><th>Status</th></tr></thead><tbody data-body="recommendations"></tbody></table></div>
+<div class="empty" data-empty="recommendations" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="recommendations" class="addform"><label>Add recommendation reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="recommendations"></span></form></div></section><section class="screen" data-screen="18"><p class="eyebrow">18 · Savings realized ledger</p><h2>$9,000 a month, already banked.</h2><p class="lede">Commitments $4,320 + rightsizing done $2,160 + spot $1,440 + idle cleanup $1,080 = $9,000/mo = $108,000/year run-rate.</p><div class="grid g4"><div class="card kpi tilt"><span>Commitments</span><b>$4,320/mo</b><span>30% of $14,400</span></div><div class="card kpi tilt"><span>Rightsizing done</span><b>$2,160/mo</b><span>demo</span></div><div class="card kpi tilt"><span>Spot</span><b>$1,440/mo</b><span>20% of $7,200</span></div><div class="card kpi tilt"><span>Idle cleanup</span><b>$1,080/mo</b><span>demo</span></div></div><div class="grid g2"><div class="card tilt"><p><b>Commitments</b> <span class="mono">$4,320</span></p><div class="bar"><i style="width:48%"></i></div><p><b>Rightsizing done</b> <span class="mono">$2,160</span></p><div class="bar"><i style="width:24%"></i></div><p><b>Spot</b> <span class="mono">$1,440</span></p><div class="bar"><i style="width:16%"></i></div><p><b>Idle cleanup</b> <span class="mono">$1,080</span></p><div class="bar"><i style="width:12%"></i></div></div>
+<div class="card tilt"><h3>Ledger rule</h3><p class="mono">4,320 + 2,160 + 1,440 + 1,080 = 9,000/mo · 9,000 × 12 = 108,000/year. Savings count only when the bill drops — recommendations are not savings.</p></div></div></section><section class="screen" data-screen="19"><p class="eyebrow">19 · Teams & owners</p><h2>Five teams, five budgets, zero orphans.</h2><p class="lede">Product $16,800 / Platform $12,000 / Data $9,600 / Growth $4,800 / Shared $4,800 = $48,000. Budgets $17,500 + $12,500 + $10,000 + $5,000 + $5,000 = $50,000.</p><div class="grid g4"><div class="card kpi tilt"><span>Teams</span><b>5</b><span>demo org</span></div><div class="card kpi tilt"><span>Largest team</span><b>Product $16,800</b><span>35% of spend</span></div><div class="card kpi tilt"><span>Budget total</span><b>$50,000</b><span>sum of team budgets</span></div><div class="card kpi tilt"><span>Every team at</span><b>96%</b><span>of budget, demo</span></div></div><div class="card tilt"><div class="toolbar"><input data-q="teams" placeholder="Search teams…" aria-label="Search Teams">
+<select data-f="teams" aria-label="Filter Teams"><option value="">All statuses</option></select>
+<button class="mini" data-sort="teams" type="button">Sort A–Z</button>
+<button class="mini" data-csv="teams" type="button">Export CSV</button><span class="small" data-count="teams"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Team</th><th>Owner</th><th>Spend</th><th>Budget</th><th>Status</th></tr></thead><tbody data-body="teams"></tbody></table></div>
+<div class="empty" data-empty="teams" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="teams" class="addform"><label>Add team reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="teams"></span></form></div></section><section class="screen" data-screen="20"><p class="eyebrow">20 · Integrations & billing exports</p><h2>Billing exports in, chargeback out.</h2><p class="lede">Generic demo connectors for Cloud A / B / C billing exports and APIs — no real provider logos or trademark claims. Exports reconcile to $48,000 before anyone sees a chart.</p><div class="grid g4"><div class="card kpi tilt"><span>Connectors</span><b>6</b><span>demo</span></div><div class="card kpi tilt"><span>Exports reconciled</span><b>$48,000</b><span>to the cent, demo</span></div><div class="card kpi tilt"><span>Sync cadence</span><b>Hourly</b><span>demo</span></div><div class="card kpi tilt"><span>Failed syncs</span><b>0</b><span>demo</span></div></div><div class="card tilt"><div class="toolbar"><input data-q="integrations" placeholder="Search integrations…" aria-label="Search Integrations">
+<select data-f="integrations" aria-label="Filter Integrations"><option value="">All statuses</option></select>
+<button class="mini" data-sort="integrations" type="button">Sort A–Z</button>
+<button class="mini" data-csv="integrations" type="button">Export CSV</button><span class="small" data-count="integrations"></span></div>
+<div class="tablewrap"><table><thead><tr><th>Connector</th><th>Scope</th><th>Last sync</th><th>Rows</th><th>Status</th></tr></thead><tbody data-body="integrations"></tbody></table></div>
+<div class="empty" data-empty="integrations" style="display:none">Honest empty state — no rows match. Clear the search or filter to see demo rows again.</div>
+<form data-add="integrations" class="addform"><label>Add connector reference<input name="name" placeholder="New unique reference (demo)"></label>
+<button class="btn small-btn" type="submit">Add row</button><span class="msg" data-addmsg="integrations"></span></form></div></section><section class="screen" data-screen="21"><p class="eyebrow">21 · Khoroch labs</p><h2>Seven calculators, open maths, invalid refused.</h2><p class="lede">Defaults are the demo month itself, so every lab answer ties back to the overview. Zero, negative or over-100% inputs are refused.</p><div class="grid g2"><div class="card tilt" data-lab="1"><h3>1. Waste finder</h3><form id="lab1Form" class="formgrid"><label>Monthly spend $<input id="lab1Spend" type="number" step="any" value="48000"></label><label>Waste %<input id="lab1Pct" type="number" step="any" value="29"></label><label>Recoverable %<input id="lab1Rec" type="number" step="any" value="75"></label>
+<button class="btn small-btn" type="submit">Find waste</button></form><p class="msg" id="lab1Msg"></p></div><div class="card tilt" data-lab="2"><h3>2. Commitment pricing</h3><form id="lab2Form" class="formgrid"><label>Baseline $/mo<input id="lab2Base" type="number" step="any" value="14400"></label><label>Discount %<input id="lab2Pct" type="number" step="any" value="30"></label>
+<button class="btn small-btn" type="submit">Price it</button></form><p class="msg" id="lab2Msg"></p></div><div class="card tilt" data-lab="3"><h3>3. Spot saving</h3><form id="lab3Form" class="formgrid"><label>List value $/mo<input id="lab3List" type="number" step="any" value="7200"></label><label>Spot discount %<input id="lab3Pct" type="number" step="any" value="20"></label>
+<button class="btn small-btn" type="submit">Price spot</button></form><p class="msg" id="lab3Msg"></p></div><div class="card tilt" data-lab="4"><h3>4. Unit economics</h3><form id="lab4Form" class="formgrid"><label>Monthly spend $<input id="lab4Spend" type="number" step="any" value="48000"></label><label>Customers<input id="lab4Cust" type="number" step="any" value="12000"></label><label>Orders<input id="lab4Orders" type="number" step="any" value="24000"></label>
+<button class="btn small-btn" type="submit">Divide it</button></form><p class="msg" id="lab4Msg"></p></div><div class="card tilt" data-lab="5"><h3>5. Forecast</h3><form id="lab5Form" class="formgrid"><label>Daily burn $<input id="lab5Daily" type="number" step="any" value="1600"></label><label>Days<input id="lab5Days" type="number" step="any" value="30"></label><label>Growth %<input id="lab5Growth" type="number" step="any" value="5"></label>
+<button class="btn small-btn" type="submit">Forecast</button></form><p class="msg" id="lab5Msg"></p></div><div class="card tilt" data-lab="6"><h3>6. Rightsizing fleet</h3><form id="lab6Form" class="formgrid"><label>Instance $/mo<input id="lab6Cost" type="number" step="any" value="960"></label><label>Saving per instance %<input id="lab6Pct" type="number" step="any" value="50"></label><label>Instances<input id="lab6Count" type="number" step="any" value="6"></label>
+<button class="btn small-btn" type="submit">Size fleet</button></form><p class="msg" id="lab6Msg"></p></div><div class="card tilt" data-lab="7"><h3>7. Budget burn projection</h3><form id="lab7Form" class="formgrid"><label>Spent so far $<input id="lab7Spent" type="number" step="any" value="38400"></label><label>Days elapsed<input id="lab7Days" type="number" step="any" value="24"></label><label>Days in month<input id="lab7Month" type="number" step="any" value="30"></label><label>Budget $<input id="lab7Budget" type="number" step="any" value="50000"></label>
+<button class="btn small-btn" type="submit">Project burn</button></form><p class="msg" id="lab7Msg"></p></div></div></section><section class="screen" data-screen="22"><p class="eyebrow">22 · EN/Bangla letters</p><h2>Chargeback letters teams actually read.</h2><p class="lede">English and Bangla versions quoting CB-2081 $16,800, with copy buttons (demo).</p><div class="grid g2">
+<div class="card tilt"><h3>English — chargeback notice</h3><div class="letter" id="letterEn">Dear Product team,
+
+Your cloud chargeback for the demo month is invoice CB-2081: $16,800 (compute $7,200, storage $3,600, database $2,400, network $1,200, AI/GPU $1,800, shared $600). Company spend was $48,000 against a $50,000 budget (96%). Waste found across the estate: $13,920 (29%).
+
+— FinOps desk, KHOROCH (demo)</div>
+<p><button class="btn small-btn" data-copy="letterEn" type="button">Copy English letter</button></p><p class="msg" data-copymsg="letterEn"></p></div>
+<div class="card tilt"><h3 class="bn">বাংলা — চার্জব্যাক নোটিশ</h3><div class="letter bn" id="letterBn">প্রিয় Product টিম,
+
+ডেমো মাসের ক্লাউড চার্জব্যাক ইনভয়েস CB-2081: $16,800 (কম্পিউট $7,200, স্টোরেজ $3,600, ডেটাবেস $2,400, নেটওয়ার্ক $1,200, AI/GPU $1,800, শেয়ার্ড $600)। কোম্পানির মোট খরচ $48,000, বাজেট $50,000 (96%)। মোট অপচয় পাওয়া গেছে $13,920 (29%)।
+
+— FinOps ডেস্ক, KHOROCH (ডেমো)</div>
+<p><button class="btn small-btn" data-copy="letterBn" type="button">Copy Bangla letter</button></p><p class="msg" data-copymsg="letterBn"></p></div>
+</div></section><section class="screen" data-screen="23"><p class="eyebrow">23 · Phone app</p><h2>The bill, in the on-call pocket.</h2><p class="lede">Spend, alerts and savings on the phone — same $48,000, same CB-2081, no second set of numbers.</p><div class="grid g2"><div class="card tilt"><h3>What the phone shows</h3>
+<p>Assalamu alaikum, FinOps lead — demo month spend $48,000 (96% of $50,000 budget), waste $13,920 (29%), savings realized $9,000/mo, anomaly AN-77 +$640/day acknowledged.</p>
+<div class="chiprow"><span class="chip hot">CB-2081 · $16,800</span><span class="chip">96% of budget</span><span class="chip coral">Waste 29%</span></div>
+<p class="small">Tabs: Spend / Alerts / Save / More. bKash / Nagad / card demo rails live on the pricing screen.</p></div>
+<div class="phone"><div class="phone-in">
+<p class="mono small">KHOROCH · DEMO MONTH · 96% BUDGET</p>
+<h3 class="bn">আসসালামু আলাইকুম,<br>FinOps lead</h3>
+<div class="card"><span class="small">Monthly spend</span><b class="mono" style="display:block;font-size:26px">$48,000</b><span class="small">Budget $50,000 · headroom $2,000</span></div>
+<div class="card" style="margin-top:12px"><b>CB-2081 · Product team</b><b class="mono" style="display:block;font-size:22px">$16,800</b><span class="small">Waste $13,920 (29%) · saved $9,000/mo</span></div>
+<div class="card" style="margin-top:12px"><b>AN-77 anomaly</b><p class="small" style="margin:4px 0">GPU spike +$640/day (+40%) — acknowledged, root cause logged.</p></div>
+<div class="phone-tabs"><button class="on" type="button">Spend</button><button type="button">Alerts</button><button type="button">Save</button><button type="button">More</button></div>
+</div></div></div></section><section class="screen" data-screen="24"><p class="eyebrow">24 · Kit pricing, settings & help</p><h2>Buy the kit, rebrand it in minutes.</h2><p class="lede">Demo checkout only — no real payment. Agency/Business licence includes full source code. Figma file in preparation for this kit. Buyer customization guide included with delivery.</p><div class="grid g3">
+<div class="card kpi tilt"><span>KHOROCH kit</span><b>$87</b><span>Launch Offer −20% → $69.60</span></div>
+<div class="card kpi tilt"><span>Demo coupon KHOROCH10</span><b>$62.64</b><span>$69.60 − 10%</span></div>
+<div class="card kpi tilt"><span>USD/BDT demo rate 124</span><b>৳10,788</b><span>$87 × 124 (demo rate)</span></div>
+</div>
+<div class="grid g2">
+<div class="card tilt"><h3>Demo checkout</h3>
+<p><button class="btn small-btn" id="addCart" type="button">Add kit to cart</button> <span class="msg" id="cartMsg"></span></p>
+<form id="couponForm" class="formgrid"><label>Coupon code<input id="coupon" type="text" value="" placeholder="KHOROCH10"></label>
+<button class="btn small-btn" type="submit">Apply coupon</button></form><p class="msg" id="couponMsg"></p>
+<p class="mono" id="totalLine">Total: $69.60 (Launch Offer −20% on $87)</p>
+<label>Payment rail (demo)<select id="rail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></label>
+<form id="payForm" class="formgrid" style="margin-top:10px"><label>Demo one-time code<input id="otp" type="text" value="" placeholder="123456"></label>
+<button class="btn small-btn" id="payBtn" type="submit">Pay (demo)</button></form><p class="msg" id="payMsg"></p>
+<p class="small">bKash / Nagad / card are demo rails — no real payment is taken. Bad coupon, double coupon, empty cart and wrong demo one-time code are refused.</p></div>
+<div class="card tilt"><h3>Settings & help</h3>
+<p><label><input type="checkbox" id="mascotToggle" checked> Show signature mascot (removable — or delete its marked code block)</label></p>
+<p>Rebrand via the CUSTOMIZE block at the top of the file: brand name, logo text, fonts, demo prices and dark/light colours in one place. The buyer customization guide included with delivery walks through it step by step.</p>
+<p>Licence: Agency/Business licence includes full source code. Figma file in preparation for this kit — HTML source ships now, Figma follows honestly labelled. No fake reviews; every figure on this page is demo data.</p>
+<p class="small">Help: Ctrl+K opens the 24-screen directory. Dark/light, USD/৳ and EN/বাংলা toggles persist on this device.</p></div>
+</div></section>
+<footer class="small" style="margin-top:34px">KHOROCH — original fictional brand. Demo data only, no fake reviews, generic Cloud A / B / C providers, no real provider logos. Figma file in preparation for this kit; Agency/Business licence includes full source code; buyer customization guide included with delivery.</footer>
+</main>
+<div id="palette"><div class="palette-box"><h3>24-screen directory</h3><button data-go="1" type="button"><i>01</i>Overview</button><button data-go="2" type="button"><i>02</i>Spend explorer</button><button data-go="3" type="button"><i>03</i>Accounts & projects</button><button data-go="4" type="button"><i>04</i>Allocation & showback</button><button data-go="5" type="button"><i>05</i>Chargeback invoices</button><button data-go="6" type="button"><i>06</i>Budgets & alerts</button><button data-go="7" type="button"><i>07</i>Anomaly detection</button><button data-go="8" type="button"><i>08</i>Rightsizing</button><button data-go="9" type="button"><i>09</i>Idle & zombie resources</button><button data-go="10" type="button"><i>10</i>Commitments & savings plans</button><button data-go="11" type="button"><i>11</i>Spot & interruptible</button><button data-go="12" type="button"><i>12</i>Kubernetes cost</button><button data-go="13" type="button"><i>13</i>AI & GPU cost</button><button data-go="14" type="button"><i>14</i>Unit economics</button><button data-go="15" type="button"><i>15</i>Tagging governance</button><button data-go="16" type="button"><i>16</i>Forecast & scenarios</button><button data-go="17" type="button"><i>17</i>Recommendations backlog</button><button data-go="18" type="button"><i>18</i>Savings realized ledger</button><button data-go="19" type="button"><i>19</i>Teams & owners</button><button data-go="20" type="button"><i>20</i>Integrations & billing exports</button><button data-go="21" type="button"><i>21</i>Khoroch labs</button><button data-go="22" type="button"><i>22</i>EN/Bangla letters</button><button data-go="23" type="button"><i>23</i>Phone app</button><button data-go="24" type="button"><i>24</i>Kit pricing, settings & help</button></div></div>
+<div class="dock"><button data-go="1" type="button">Home</button><button data-go="2" type="button">Spend</button><button data-go="6" type="button">Budgets</button><button data-go="21" type="button">Labs</button><button data-go="24" type="button">Buy</button></div>
+<div class="buybar"><span>KHOROCH kit · <span data-price>$87</span> · Launch Offer −20%</span><button class="btn small-btn" data-go="24" type="button">Get the kit</button></div>
+<!-- ===== MASCOT START: removable signature mascot — delete this whole block to remove ===== -->
+<div class="mascot" id="mascot" data-mascot="forge-signature-mascot" title="Khoroch signature mascot (removable in Settings)">K</div>
+<!-- ===== MASCOT END ===== -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function go(n){$$('[data-screen]').forEach(el=>el.classList.toggle('on',+el.dataset.screen===n));
+ $$('nav.railnav button,.dock button').forEach(b=>b.classList.toggle('on',+b.dataset.go===n));
+ $('#palette').classList.remove('open');try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go);});
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt0=n=>'$'+Math.round(n).toLocaleString('en-US');
+/* registers */
+const REG={
+accounts:[["ACC-101 prod-main","Cloud A","Production","$14,400","Active"],["ACC-102 prod-data","Cloud A","Production","$9,600","Active"],["ACC-201 stage-web","Cloud B","Staging","$9,600","Active"],["ACC-301 dev-team","Cloud B","Dev","$7,200","Watch"],["ACC-401 sandbox-lab","Cloud C","Sandbox","$2,400","Auto-stop"],["ACC-501 data-lake","Cloud C","Data","$4,800","Active"]],
+allocation:[["RULE-01 tag:team","All accounts","Direct tag","$38,400","Active"],["RULE-02 shared-split","Shared pool","35/25/20/10/10","$4,800","Active"],["RULE-03 k8s-namespace","Cluster","Namespace","$9,600","Active"],["RULE-04 untagged","Untagged","To Shared","$4,800","Watch"]],
+invoices:[["CB-2081","Product","$16,800","14 days","Issued"],["CB-2082","Platform","$12,000","14 days","Issued"],["CB-2083","Data","$9,600","14 days","Paid"],["CB-2084","Growth","$4,800","14 days","Paid"],["CB-2085","Shared","$4,800","14 days","Issued"]],
+budgets:[["BUD-PRODUCT","$17,500","$16,800","96%","Watch"],["BUD-PLATFORM","$12,500","$12,000","96%","Watch"],["BUD-DATA","$10,000","$9,600","96%","Watch"],["BUD-GROWTH","$5,000","$4,800","96%","Watch"],["BUD-SHARED","$5,000","$4,800","96%","Watch"]],
+anomalies:[["AN-77","AI/GPU training","+$640/day","Today 06:10","Acknowledged"],["AN-76","Network egress","+$96/day","Yesterday","Resolved"],["AN-75","Storage snapshots","+$48/day","2 days ago","Resolved"],["AN-78","Compute autoscale","+$160/day","Today 08:40","Open"]],
+rightsizing:[["RS-01 api-node-1","Product","$960","25%","Recommended"],["RS-02 api-node-2","Product","$960","24%","Recommended"],["RS-03 worker-1","Data","$960","26%","Recommended"],["RS-04 worker-2","Data","$960","25%","Approved"],["RS-05 batch-1","Platform","$960","23%","Recommended"],["RS-06 batch-2","Platform","$960","25%","Approved"]],
+idle:[["IDLE-01 old-vm-7","Virtual machine","46 days","$1,920","Queued"],["IDLE-02 test-db-3","Database","38 days","$1,440","Queued"],["ZOMB-01 orphan-disk","Storage","61 days","$960","Queued"],["ZOMB-02 dead-lb","Load balancer","52 days","$960","Watch"],["IDLE-03 gpu-dev-2","GPU instance","21 days","$1,440","Watch"]],
+commitments:[["PLAN-01 compute-1y","Cloud A","$9,600","30%","Active"],["PLAN-02 compute-1y","Cloud B","$4,800","30%","Active"],["PLAN-03 database-1y","Cloud A","$2,400","25%","Renewing"],["PLAN-04 storage-tier","Cloud C","$1,200","20%","Active"]],
+recommendations:[["REC-01 delete idle VMs","Platform","$4,800","Low","Open"],["REC-02 rightsize 6 nodes","Product","$2,880","Low","Open"],["REC-03 kill zombie disks","Data","$1,920","Low","Approved"],["REC-04 storage tiering","Data","$1,440","Medium","Open"],["REC-05 network cleanup","Platform","$960","Medium","Open"]],
+teams:[["TEAM-PRODUCT","A. Rahman (demo)","$16,800","$17,500","Watch"],["TEAM-PLATFORM","S. Chowdhury (demo)","$12,000","$12,500","Watch"],["TEAM-DATA","N. Islam (demo)","$9,600","$10,000","Watch"],["TEAM-GROWTH","F. Ahmed (demo)","$4,800","$5,000","Watch"],["TEAM-SHARED","FinOps desk (demo)","$4,800","$5,000","Watch"]],
+integrations:[["INT-01 Cloud A billing export","Billing","Hourly","1,248,000","Connected"],["INT-02 Cloud B billing export","Billing","Hourly","864,000","Connected"],["INT-03 Cloud C billing export","Billing","Daily","288,000","Connected"],["INT-04 Chargeback export","Finance","Monthly","5 invoices","Connected"],["INT-05 Alert webhook","Alerts","Real-time","—","Connected"]]
+};
+function renderReg(k){
+ const q=($(`[data-q="${k}"]`).value||'').toLowerCase(),f=$(`[data-f="${k}"]`).value;
+ const rows=REG[k].filter(r=>(!q||r.join(' ').toLowerCase().includes(q))&&(!f||r[r.length-1]===f));
+ $(`[data-body="${k}"]`).innerHTML=rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+ $(`[data-empty="${k}"]`).style.display=rows.length?'none':'block';
+ $(`[data-count="${k}"]`).textContent=rows.length+' of '+REG[k].length+' rows (demo)';
+}
+Object.keys(REG).forEach(k=>{
+ const sel=$(`[data-f="${k}"]`);
+ [...new Set(REG[k].map(r=>r[r.length-1]))].forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o);});
+ renderReg(k);
+ $(`[data-q="${k}"]`).addEventListener('input',()=>renderReg(k));
+ sel.addEventListener('change',()=>renderReg(k));
+ $(`[data-sort="${k}"]`).addEventListener('click',()=>{REG[k].sort((a,b)=>a[0].localeCompare(b[0]));renderReg(k);});
+ $(`[data-csv="${k}"]`).addEventListener('click',()=>{
+   const csv=REG[k].map(r=>r.join(',')).join('\n');
+   try{const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=k+'-demo.csv';a.click();}catch(e){}
+   $(`[data-count="${k}"]`).textContent='CSV exported ('+REG[k].length+' rows, demo)';});
+ $(`[data-add="${k}"]`).addEventListener('submit',e=>{e.preventDefault();
+   const v=e.target.querySelector('input').value.trim(),m=$(`[data-addmsg="${k}"]`);
+   if(!v){m.textContent='Refused: empty reference.';return;}
+   if(REG[k].some(r=>r[0].toLowerCase()===v.toLowerCase())){m.textContent='Refused: duplicate row — '+v+' already exists.';return;}
+   REG[k].push([v,'—','—','—','New']);renderReg(k);m.textContent='Added (demo): '+v;});
+});
+/* workflow refusals */
+const on=(id,fn)=>{const el=$(id);if(el)el.addEventListener('submit',e=>{e.preventDefault();fn();});};
+const num=id=>parseFloat($(id).value);
+on('#allocForm',()=>{const m=$('#allocMsg'),vals=['#allocProduct','#allocPlatform','#allocData','#allocGrowth','#allocShared'].map(num);
+ if(vals.some(v=>isNaN(v)||v<0||v>100)){m.textContent='Refused: invalid allocation percentage.';return;}
+ const t=vals.reduce((a,b)=>a+b,0);
+ if(Math.abs(t-100)>0.001){m.textContent='Refused: allocation must total 100% — yours totals '+t+'%.';return;}
+ m.textContent='Rule saved (demo): 35/25/20/10/10 of $48,000 = $16,800 / $12,000 / $9,600 / $4,800 / $4,800.';});
+on('#disputeForm',()=>{const m=$('#disputeMsg'),total=num('#disputeTotal'),amt=num('#disputeAmt');
+ if(isNaN(amt)||amt<=0){m.textContent='Refused: invalid dispute amount.';return;}
+ if(amt>total){m.textContent='Refused: dispute over invoice total — CB-2081 is '+fmt0(total)+'.';return;}
+ m.textContent='Dispute opened (demo): '+fmt0(amt)+' of CB-2081 under review.';});
+on('#budgetForm',()=>{const m=$('#budgetMsg'),amt=num('#budgetAmt'),pct=num('#budgetPct');
+ if(isNaN(amt)||amt<=0||isNaN(pct)||pct<=0){m.textContent='Refused: invalid budget or threshold.';return;}
+ if(pct>100){m.textContent='Refused: threshold over 100% cap — alerts must fire before the budget ends.';return;}
+ m.textContent='Alert saved (demo): fires at '+pct+'% of '+fmt0(amt)+' = '+fmt0(amt*pct/100)+'.';});
+on('#anomalyForm',()=>{const m=$('#anomalyMsg'),cause=$('#anomalyCause').value.trim();
+ if(!cause){m.textContent='Refused: empty root cause — AN-77 stays open until the cause is logged.';return;}
+ m.textContent='AN-77 acknowledged (demo): +$640/day, root cause “'+cause+'”.';});
+on('#rightsizeForm',()=>{const m=$('#rightsizeMsg'),cost=num('#rsCost'),util=num('#rsUtil');
+ if(isNaN(cost)||cost<=0||isNaN(util)||util<0||util>100){m.textContent='Refused: invalid cost or utilisation.';return;}
+ if(util>=70){m.textContent='Refused: already right-sized at '+util+'% utilisation (guardrail 70%).';return;}
+ m.textContent='Recommend half size (demo): '+fmt0(cost)+' → '+fmt0(cost/2)+', saves '+fmt0(cost/2)+'/mo per instance.';});
+on('#idleForm',()=>{const m=$('#idleMsg'),saving=num('#idleSaving');
+ if($('#idleCode').value.trim()!=='DELETE'){m.textContent='Refused: wrong confirm code — type DELETE to queue cleanup.';return;}
+ if(isNaN(saving)||saving<=0){m.textContent='Refused: invalid saving amount.';return;}
+ m.textContent='Queued (demo): idle cleanup saving '+fmt0(saving)+'/mo. Nothing real is deleted.';});
+on('#commitForm',()=>{const m=$('#commitMsg'),elig=num('#commitEligible'),base=num('#commitBase'),pct=num('#commitPct');
+ if([elig,base,pct].some(v=>isNaN(v)||v<=0)||pct>100){m.textContent='Refused: invalid commitment inputs.';return;}
+ if(base>elig){m.textContent='Refused: commitment over eligible compute — baseline '+fmt0(base)+' exceeds eligible '+fmt0(elig)+'.';return;}
+ m.textContent='Priced (demo): baseline '+fmt0(base)+' at '+pct+'% saves '+fmt0(base*pct/100)+'/mo, pays '+fmt0(base*(1-pct/100))+' ('+Math.round(base/elig*100)+'% coverage).';});
+on('#tagForm',()=>{const m=$('#tagMsg'),key=$('#tagKey').value.trim();
+ if(['team','env','owner','project'].includes(key.toLowerCase())){m.textContent='Refused: duplicate tag key — “'+key+'” already exists.';return;}
+ if(!/^[a-z0-9][a-z0-9-]*$/.test(key)){m.textContent='Refused: invalid tag key — lowercase letters, numbers and hyphens only.';return;}
+ m.textContent='Tag key added (demo): '+key+'.';});
+/* labs */
+function labCheck(ids,pcts){for(const id of ids){const v=num(id);if(isNaN(v)||v<=0)return false;}
+ for(const id of (pcts||[])){if(num(id)>100)return false;}return true;}
+const labMsg=(n,t)=>{$('#lab'+n+'Msg').textContent=t;};
+on('#lab1Form',()=>{if(!labCheck(['#lab1Spend','#lab1Pct','#lab1Rec'],['#lab1Pct','#lab1Rec'])){labMsg(1,'Refused: invalid input — positive numbers, percentages up to 100.');return;}
+ const waste=num('#lab1Spend')*num('#lab1Pct')/100,rec=waste*num('#lab1Rec')/100;
+ labMsg(1,'Waste = '+fmt0(num('#lab1Spend'))+' × '+num('#lab1Pct')+'% = '+fmt0(waste)+'/mo; recoverable '+num('#lab1Rec')+'% = '+fmt0(rec)+'/mo (demo model).');});
+on('#lab2Form',()=>{if(!labCheck(['#lab2Base','#lab2Pct'],['#lab2Pct'])){labMsg(2,'Refused: invalid input — positive baseline, discount up to 100%.');return;}
+ const save=num('#lab2Base')*num('#lab2Pct')/100;
+ labMsg(2,'Saving = '+fmt0(num('#lab2Base'))+' × '+num('#lab2Pct')+'% = '+fmt0(save)+'/mo; pays '+fmt0(num('#lab2Base')-save)+'/mo (demo model).');});
+on('#lab3Form',()=>{if(!labCheck(['#lab3List','#lab3Pct'],['#lab3Pct'])){labMsg(3,'Refused: invalid input — positive list value, discount up to 100%.');return;}
+ const save=num('#lab3List')*num('#lab3Pct')/100;
+ labMsg(3,'Spot pays '+fmt0(num('#lab3List')-save)+' of '+fmt0(num('#lab3List'))+' list; saving '+fmt0(save)+'/mo (demo model).');});
+on('#lab4Form',()=>{if(!labCheck(['#lab4Spend','#lab4Cust','#lab4Orders'])){labMsg(4,'Refused: invalid input — spend, customers and orders must be positive.');return;}
+ labMsg(4,'Cost per customer = '+fmt0(num('#lab4Spend'))+' ÷ '+num('#lab4Cust').toLocaleString('en-US')+' = '+fmt(num('#lab4Spend')/num('#lab4Cust'))+'; per order = '+fmt(num('#lab4Spend')/num('#lab4Orders'))+' (demo model).');});
+on('#lab5Form',()=>{if(!labCheck(['#lab5Daily','#lab5Days'])||isNaN(num('#lab5Growth'))||num('#lab5Growth')<-100){labMsg(5,'Refused: invalid input — positive burn and days, growth above −100%.');return;}
+ const run=num('#lab5Daily')*num('#lab5Days'),fc=run*(1+num('#lab5Growth')/100);
+ labMsg(5,'Run-rate = '+fmt0(num('#lab5Daily'))+'/day × '+num('#lab5Days')+' = '+fmt0(run)+'; forecast at '+num('#lab5Growth')+'% growth = '+fmt0(fc)+' (demo model).');});
+on('#lab6Form',()=>{if(!labCheck(['#lab6Cost','#lab6Pct','#lab6Count'],['#lab6Pct'])){labMsg(6,'Refused: invalid input — positive cost/count, saving up to 100%.');return;}
+ const per=num('#lab6Cost')*num('#lab6Pct')/100;
+ labMsg(6,'Per instance saves '+fmt0(per)+'/mo; fleet of '+num('#lab6Count')+' saves '+fmt0(per*num('#lab6Count'))+'/mo (demo model).');});
+on('#lab7Form',()=>{if(!labCheck(['#lab7Spent','#lab7Days','#lab7Month','#lab7Budget'])||num('#lab7Days')>num('#lab7Month')){labMsg(7,'Refused: invalid input — positive figures, elapsed days within the month.');return;}
+ const daily=num('#lab7Spent')/num('#lab7Days'),proj=daily*num('#lab7Month');
+ labMsg(7,'Burn = '+fmt0(num('#lab7Spent'))+' ÷ '+num('#lab7Days')+' days = '+fmt0(daily)+'/day; projected '+fmt0(proj)+' vs budget '+fmt0(num('#lab7Budget'))+', headroom '+fmt0(num('#lab7Budget')-proj)+' (demo model).');});
+/* letters copy */
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+ const t=document.getElementById(b.dataset.copy).textContent;
+ try{navigator.clipboard.writeText(t);}catch(e){}
+ document.querySelector('[data-copymsg="'+b.dataset.copy+'"]').textContent='Copied (demo) — '+t.length+' characters.';}));
+/* checkout */
+let cart=false,coupon=false;
+function totalLine(){$('#totalLine').textContent=coupon?'Total: $62.64 (KHOROCH10 on $69.60 Launch Offer)':'Total: $69.60 (Launch Offer −20% on $87)';}
+$('#addCart').addEventListener('click',()=>{cart=true;$('#cartMsg').textContent='KHOROCH kit in cart (demo).';totalLine();});
+on('#couponForm',()=>{const m=$('#couponMsg'),code=$('#coupon').value.trim().toUpperCase();
+ if(code!=='KHOROCH10'){m.textContent='Refused: bad coupon.';return;}
+ if(coupon){m.textContent='Refused: double coupon — KHOROCH10 already applied.';return;}
+ coupon=true;totalLine();m.textContent='KHOROCH10 applied: $69.60 → $62.64 (demo).';});
+on('#payForm',()=>{const m=$('#payMsg');
+ if(!cart){m.textContent='Refused: empty cart — add the kit first.';return;}
+ if($('#otp').value.trim()!=='123456'){m.textContent='Refused: wrong demo one-time code.';return;}
+ m.textContent='Demo order confirmed: KHOROCH kit '+(coupon?'$62.64':'$69.60')+' via '+$('#rail').value+' — no real payment taken. Customization guide included with delivery.';});
+/* theme / currency / lang / mascot persistence */
+function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('khoroch-theme',t);}catch(e){}}
+$('#themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+try{const t=localStorage.getItem('khoroch-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+$('#currencyBtn').addEventListener('click',()=>{const cur=$('[data-price]');
+ const bdt=cur.textContent.includes('$');cur.textContent=bdt?'৳10,788':'$87';
+ try{localStorage.setItem('khoroch-currency',bdt?'BDT':'USD');}catch(e){}});
+$('#langBtn').addEventListener('click',()=>{let l='BN';try{l=localStorage.getItem('khoroch-lang')==='BN'?'EN':'BN';localStorage.setItem('khoroch-lang',l);}catch(e){}
+ $('#langBtn').textContent=l==='BN'?'EN':'বাংলা';});
+const mt=$('#mascotToggle');
+function applyMascot(on){$('#mascot').style.display=on?'grid':'none';mt.checked=on;
+ try{localStorage.setItem('khoroch-mascot',on?'on':'off');}catch(e){}}
+mt.addEventListener('change',()=>applyMascot(mt.checked));
+try{if(localStorage.getItem('khoroch-mascot')==='off')applyMascot(false);}catch(e){}
+/* palette + shortcuts */
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#palette').classList.toggle('open');}
+ if(e.key==='Escape')$('#palette').classList.remove('open');});
+$('#palette').addEventListener('click',e=>{if(e.target.id==='palette')e.target.classList.remove('open');});
+/* 3D tilt + card tilt/light + sparkle + reveal */
+const stack=$('#stack3d');
+if(stack&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+ document.addEventListener('pointermove',e=>{
+  const x=(e.clientX/innerWidth-.5)*16,y=(e.clientY/innerHeight-.5)*-12;
+  stack.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;});
+ $$('.tilt').forEach(c=>c.addEventListener('pointermove',e=>{
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${y*-5}deg)`;}));
+ $$('.tilt').forEach(c=>c.addEventListener('pointerleave',()=>{c.style.transform='';}));
+ document.addEventListener('click',e=>{for(let i=0;i<5;i++){const s=document.createElement('span');
+  s.className='spark';s.style.left=(e.clientX+Math.random()*36-18)+'px';s.style.top=(e.clientY+Math.random()*36-18)+'px';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),650);}});}
+try{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');}));
+ $$('.reveal').forEach(el=>io.observe(el));}catch(e){$$('.reveal').forEach(el=>el.classList.add('in'));}
+go(1);
+</script></body></html>

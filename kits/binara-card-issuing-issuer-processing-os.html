@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand: BINARA · Logo text: BINARA ▭ · Tagline: Issue the card. Own the program.
+  Fonts: Sora (display) + Inter (body) + Hind Siliguri (Bangla) + IBM Plex Mono (tokens/figures)
+  Demo prices: kit list $87 · Launch Offer −20% = $69.60 · demo coupon BINARA10 = $62.64 · BDT demo rate 124 ($87 = ৳10,788)
+  Demo program rates: $0.35 per card/month + $499 platform · quote coupon ISSUE10 · hero card limit $5,000
+  Demo figures: 1,200,000 cards issued · 960,000 active (80%) · $48,000,000 monthly spend · 96.0% approval
+  Colors live in the CSS CUSTOMIZE block below (:root light + [data-theme="dark"] lines).
+===== CUSTOMIZE END ===== -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BINARA — Card Issuing &amp; Issuer Processing OS</title>
+<meta name="description" content="24-screen card issuing and issuer processing dashboard: programs, card register, issue card, card controls, authorizations, declines, spend controls, tokenization, 3-D Secure, fraud, disputes, interchange, settlement, sponsor bank and BIN ranges, production, cardholders, API and webhooks, analytics, labs and cardholder phone app. Demo data labelled, generic terms only.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors — edit here ===== */
+:root{--bg:#f2f7f4;--panel:#ffffff;--panel2:#e3f2ea;--ink:#0b2e2a;--mut:#52706a;--line:#cfe3d9;--mint:#2ee6a8;--spruce:#0b2e2a;--violet:#6c4cf1;--amber:#ffb020;--bad:#c2273f;--good:#067a5b;--shadow:0 18px 42px rgba(11,46,42,.14)}
+[data-theme="dark"]{--bg:#071d1a;--panel:#0e2f2a;--panel2:#143d36;--ink:#eafff5;--mut:#a7c9bd;--line:#1f5147;--mint:#2ee6a8;--spruce:#eafff5;--violet:#9d86ff;--amber:#ffb020;--bad:#fb7185;--good:#2ee6a8;--shadow:0 18px 42px rgba(0,0,0,.5)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Hind Siliguri",sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 94% -6%,rgba(46,230,168,.28),transparent 42%),radial-gradient(circle at -6% 96%,rgba(108,76,241,.20),transparent 44%)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0}button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace}.bn{font-family:"Hind Siliguri",sans-serif}.mut{color:var(--mut)}.small{font-size:.86rem}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 22px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);border-bottom:3px solid var(--mint);position:sticky;top:0;z-index:60}
+.logo{font-family:Sora,sans-serif;font-weight:800;letter-spacing:.18em;font-size:1.5rem}.logo b{color:var(--violet)}.logo i{color:var(--good);font-style:normal}
+.sp{flex:1}.pillbtn{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}
+.pillbtn:hover{border-color:var(--violet);color:var(--violet)}
+.btn{background:var(--spruce);color:var(--mint);border:0;border-radius:14px;padding:11px 18px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px rgba(11,46,42,.28)}
+[data-theme="dark"] .btn{background:var(--mint);color:#06231e}
+.btn:hover{background:var(--violet);color:#fff}.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.amber{background:var(--amber);color:#2a1a00}.btn.sm{padding:8px 13px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.mini{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 11px;cursor:pointer;font-weight:700;font-size:.85rem}.mini:hover{border-color:var(--violet);color:var(--violet)}
+/* horizontal program/nav strip — BINARA identity, no side rail */
+.strip{position:sticky;top:63px;z-index:55;background:var(--spruce);overflow-x:auto;scrollbar-width:thin;white-space:nowrap;padding:8px 14px}
+[data-theme="dark"] .strip{background:#0a2723}
+.strip button{display:inline-flex;gap:7px;align-items:baseline;border:1.5px solid rgba(46,230,168,.4);background:transparent;color:#eafff5;border-radius:999px;padding:7px 13px;margin-right:7px;cursor:pointer;font-weight:700;font-size:.84rem}
+.strip button .code{font-family:"IBM Plex Mono",monospace;font-size:.64rem;color:var(--amber)}
+.strip button:hover{border-color:var(--mint)}.strip button.on{background:var(--mint);color:#06231e}.strip button.on .code{color:#6c4cf1}
+main{max-width:1120px;margin:0 auto;padding:28px 22px 80px;position:relative}
+.screen{display:none;animation:rise .45s ease both}.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--violet);margin:0 0 6px}
+.stitle{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.08}.lede{color:var(--mut);max-width:760px;line-height:1.6}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:14px 0 8px}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.02}.hero h1 em{font-style:normal;color:var(--violet)}
+.hero h1 .hl{background:linear-gradient(transparent 62%,rgba(46,230,168,.55) 62%)}
+.stack3d{position:relative;perspective:1100px;min-height:340px}
+.plate{position:absolute;inset:26px 8px auto;height:238px;border-radius:22px;padding:22px;color:#eafff5;transform-style:preserve-3d;transition:transform .25s ease;box-shadow:0 30px 60px rgba(11,46,42,.35);overflow:hidden}
+.plate::after{content:"";position:absolute;left:0;right:0;bottom:34px;height:26px;background:linear-gradient(90deg,#2ee6a8,#6c4cf1,#ffb020,#2ee6a8);opacity:.75;filter:saturate(1.4)}
+.plate.p1{background:linear-gradient(135deg,#0b2e2a,#12594c 60%,#0b2e2a);transform:rotate(-4deg) translateY(38px);z-index:1}
+.plate.p2{background:linear-gradient(135deg,#6c4cf1,#3d2796);transform:rotate(3deg) translate(18px,-6px);z-index:2}
+.plate.p3{background:linear-gradient(135deg,#0e3d36,#0b2e2a 55%,#14532d);transform:rotate(-1deg);z-index:3}
+.chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#ffe08a,#ffb020);position:relative;margin:14px 0}
+.chip::before,.chip::after{content:"";position:absolute;background:rgba(11,46,42,.45)}
+.chip::before{left:0;right:0;top:15px;height:2px}.chip::after{top:0;bottom:0;left:21px;width:2px}
+.plate .num{font-family:"IBM Plex Mono",monospace;font-size:1.25rem;letter-spacing:.14em}
+.plate .brand{font-family:Sora,sans-serif;font-weight:800;letter-spacing:.2em}
+.float-chip{position:absolute;z-index:5;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
+.float-chip span{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.float-chip strong{font-family:Sora,sans-serif;font-size:1.15rem}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.kpi{background:var(--panel);border:1.5px solid var(--line);border-top:5px solid var(--mint);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.kpi:nth-child(2){border-top-color:var(--violet)}.kpi:nth-child(3){border-top-color:var(--amber)}.kpi:nth-child(4){border-top-color:var(--good)}
+.kpi span{display:block;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.kpi strong{font-family:Sora,sans-serif;font-size:1.55rem;display:block;margin:5px 0}.kpi small{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
+.card h3{margin-bottom:8px}.card p{line-height:1.6}
+.tilt{transition:transform .2s ease;transform-style:preserve-3d;will-change:transform}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
+.bar{height:12px;background:var(--panel2);border-radius:99px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--violet));border-radius:99px;transition:width 1s ease}
+.barrow{display:flex;align-items:center;gap:12px;margin:10px 0}.barrow span{width:210px;font-weight:700}.barrow strong{width:150px;text-align:right}
+.tag{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select,.field input,.field select,.field textarea{border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px}
+.tools input{flex:1;min-width:150px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.reghead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.msg{min-height:1.4em;font-weight:700}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:800;font-size:.88rem}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.big{font-family:Sora,sans-serif;font-size:2rem;font-weight:800}
+.phone{max-width:340px;margin:0 auto;background:var(--spruce);border-radius:40px;padding:14px;box-shadow:var(--shadow)}
+[data-theme="dark"] .phone{background:#0a2723;border:1.5px solid var(--line)}
+.phone .scr{background:var(--panel);border-radius:30px;padding:20px;min-height:500px;display:flex;flex-direction:column}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:auto;padding-top:16px}
+.ptabs button{border:1.5px solid var(--line);background:var(--panel2);border-radius:13px;padding:10px 2px;font-weight:800;cursor:pointer;font-size:.82rem}
+.ptabs button.on{background:var(--mint);color:#06231e;border-color:var(--mint)}
+.dock{display:none}.buybar{display:none}
+.modal{position:fixed;inset:0;background:rgba(7,29,26,.62);z-index:90;display:none;place-items:start center;padding:70px 16px}
+.modal.on{display:grid}.modal .box{background:var(--panel);border-radius:22px;padding:22px;max-width:760px;width:100%;max-height:76vh;overflow:auto}
+#dirGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#dirGrid button{text-align:left;border:1.5px solid var(--line);background:var(--panel);border-radius:13px;padding:11px 13px;font-weight:700;cursor:pointer}
+#dirGrid button:hover{border-color:var(--mint)}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--mint);pointer-events:none;z-index:99;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-26px) scale(.2);opacity:0}}
+.letter{background:var(--panel2);border-left:6px solid var(--amber);border-radius:14px;padding:18px;line-height:1.75}
+.price-card{border:2.5px solid var(--violet)}
+ul.tight{line-height:1.85;padding-left:20px}
+@media(max-width:860px){.hero,.grid2,.grid3,.formgrid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.strip{top:104px}
+main{padding:20px 14px 150px}.barrow span{width:130px}.barrow strong{width:105px}
+.dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:64px;z-index:70;background:var(--spruce);border-radius:20px;padding:8px;box-shadow:var(--shadow)}
+[data-theme="dark"] .dock{background:#0a2723;border:1.5px solid var(--line)}
+.dock button{background:transparent;border:0;color:#eafff5;font-weight:800;padding:9px 2px;border-radius:13px;cursor:pointer;font-size:.8rem}
+.dock button.on{background:var(--mint);color:#06231e}
+.buybar{display:flex;gap:10px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:71;background:var(--panel);border-top:2px solid var(--mint);padding:10px 14px}
+.buybar strong{font-family:Sora,sans-serif}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style><!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/binara-card-issuing-issuer-processing-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="BINARA — Card Issuing &amp; Issuer Processing OS">
+<meta property="og:description" content="24-screen card issuing and issuer processing dashboard: programs, card register, issue card, card controls, authorizations, declines, spend controls, tokenization, 3-D Secure, fraud, disputes, interchange, settlement, sponsor bank and BIN ranges, production, cardholders, API and webhooks, analytics, labs and cardholder phone app. Demo data labelled, generic terms only.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/binara-card-issuing-issuer-processing-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p217.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BINARA — Card Issuing &amp; Issuer Processing OS">
+<meta name="twitter:description" content="24-screen card issuing and issuer processing dashboard: programs, card register, issue card, card controls, authorizations, declines, spend controls, tokenization, 3-D Secure, fraud, disputes, interchange, settlement, sponsor bank and BIN ranges, production, cardholders, API and webhooks, analytics, labs and cardholder phone app. Demo data labelled, generic terms only.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p217.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "BINARA — Card Issuing & Issuer Processing OS", "description": "24-screen card issuing and issuer processing dashboard: programs, card register, issue card, card controls, authorizations, declines, spend controls, tokenization, 3-D Secure, fraud, disputes, interchange, settlement, sponsor bank and BIN ranges, production, cardholders, API and webhooks, analytics, labs and cardholder phone app. Demo data labelled, generic terms only.", "category": "Banking & Finance", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p217.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/binara-card-issuing-issuer-processing-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/binara-card-issuing-issuer-processing-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head><body>
+<header class="topbar">
+<div class="logo">BIN<b>A</b>RA <i>▭</i></div><span class="tag">Card Issuing &amp; Issuer Processing OS · demo</span>
+<div class="sp"></div>
+<button class="pillbtn" id="dirBtn">Ctrl+K · 24 screens</button>
+<button class="pillbtn" id="langBtn">EN / বাংলা</button>
+<button class="pillbtn" id="curBtn">USD / BDT ৳</button>
+<button class="pillbtn" id="themeBtn">Dark / Light</button>
+<button class="btn sm" data-go="pricing">Get the kit · $69.60</button>
+</header>
+<nav class="strip" aria-label="Binara screens"><button data-go="overview"><span class="code">01</span>Overview</button><button data-go="programs"><span class="code">02</span>Programs</button><button data-go="cards"><span class="code">03</span>Card register</button><button data-go="issue"><span class="code">04</span>Issue card</button><button data-go="detail"><span class="code">05</span>Card detail & controls</button><button data-go="auth"><span class="code">06</span>Authorizations</button><button data-go="declines"><span class="code">07</span>Declines & reason codes</button><button data-go="controls"><span class="code">08</span>Spend controls & velocity</button><button data-go="tokens"><span class="code">09</span>Tokenization & wallets</button><button data-go="secure"><span class="code">10</span>3-D Secure & fraud</button><button data-go="disputes"><span class="code">11</span>Disputes & chargebacks</button><button data-go="interchange"><span class="code">12</span>Interchange & fees</button><button data-go="settlement"><span class="code">13</span>Settlement & reconciliation</button><button data-go="sponsor"><span class="code">14</span>Sponsor bank & BIN ranges</button><button data-go="production"><span class="code">15</span>Card production & fulfilment</button><button data-go="holders"><span class="code">16</span>Cardholders & KYC</button><button data-go="api"><span class="code">17</span>API keys & webhooks</button><button data-go="analytics"><span class="code">18</span>Analytics</button><button data-go="labs"><span class="code">19</span>Binara labs</button><button data-go="phone"><span class="code">20</span>Cardholder phone app</button><button data-go="letters"><span class="code">21</span>EN / Bangla letters</button><button data-go="quote"><span class="code">22</span>Program quote builder</button><button data-go="pricing"><span class="code">23</span>Kit pricing</button><button data-go="settings"><span class="code">24</span>Settings & help</button></nav>
+<main>
+<section class="screen" id="scr-overview" data-label="Overview">
+<div class="hero"><div>
+<p class="kicker">Card issuing · issuer processing · demo data</p>
+<h1 data-en="Issue the card. Own the program." data-bn="কার্ড ইস্যু করুন। প্রোগ্রামের মালিক হোন।">Issue the <em>card.</em><br>Own the <span class="hl">program.</span></h1>
+<p class="lede">BINARA is a 24-screen card issuing and issuer processing OS for fintechs, neobanks, marketplaces, gig and expense platforms, agencies and freelancers — including Bangladesh. Programs, virtual / physical / single-use cards, authorizations, spend controls, tokenization, 3-D Secure, fraud, disputes, interchange, settlement, sponsor bank and BIN ranges, production, KYC, API and webhooks. Original fictional brand and figures, demo data labelled demo, generic terms only — card network, sponsor bank, issuer processor. Not financial advice.</p>
+<div class="tools"><button class="btn" data-go="issue">Issue a card (demo)</button><button class="btn ghost" data-go="labs">Open Binara labs</button><button class="btn amber" data-go="quote">Program quote</button></div>
+<p class="mut small">1,200,000 cards issued · 960,000 active (80%) · $48,000,000 monthly spend · 96.0% approval rate — all demo figures, exact maths shown in labs.</p>
+</div>
+<div class="stack3d" id="stack3d" aria-label="Stacked demo payment cards">
+<div class="plate p1"><div class="brand">BINARA · SINGLE-USE</div><div class="chip"></div><div class="num">•••• 4823</div><p>Supplier card · demo</p></div>
+<div class="plate p2"><div class="brand">BINARA · PHYSICAL</div><div class="chip"></div><div class="num">•••• 4822</div><p>Debit program · demo</p></div>
+<div class="plate p3"><div class="brand">BINARA · VIRTUAL</div><div class="chip"></div><div class="num">•••• 4821</div><p>TOK-4821 · spent $3,250 of $5,000 limit (65%) · remaining $1,750</p></div>
+<div class="float-chip" style="left:-6px;bottom:6px"><span>Active cards</span><strong>960,000</strong></div>
+<div class="float-chip" style="right:-4px;top:-8px;animation-delay:1.2s"><span>Monthly spend</span><strong>$48,000,000</strong></div>
+<div class="float-chip" style="right:16px;bottom:-14px;animation-delay:2s"><span>Approval rate</span><strong>96.0%</strong></div>
+</div></div>
+<div class="kpis"><div class="kpi tilt reveal"><span>Cards issued</span><strong data-count="1200000">1,200,000</strong><small>960,000 active (80%) · 120,000 frozen (10%) · 120,000 closed (10%)</small></div><div class="kpi tilt reveal"><span>Monthly spend</span><strong data-count="48000000">$48,000,000</strong><small>2,400,000 transactions · avg ticket $20.00</small></div><div class="kpi tilt reveal"><span>Approval rate</span><strong data-count="96">96.0%</strong><small>2,400,000 approved of 2,500,000 attempts</small></div><div class="kpi tilt reveal"><span>Spend / active card</span><strong data-count="50">$50.00</strong><small>$48,000,000 ÷ 960,000 active cards</small></div></div>
+<div class="grid2"><div class="card reveal"><h3>Card mix (demo)</h3><div class="barrow"><span>Virtual</span><div class="bar"><i style="width:60%"></i></div><strong class="mono">720,000 · 60%</strong></div><div class="barrow"><span>Physical</span><div class="bar"><i style="width:30%"></i></div><strong class="mono">360,000 · 30%</strong></div><div class="barrow"><span>Single-use</span><div class="bar"><i style="width:10%"></i></div><strong class="mono">120,000 · 10%</strong></div><p class="mut">720,000 + 360,000 + 120,000 = 1,200,000 cards issued.</p></div>
+<div class="card reveal"><h3>Card status (demo)</h3><div class="barrow"><span>Active</span><div class="bar"><i style="width:80%"></i></div><strong class="mono">960,000 · 80%</strong></div><div class="barrow"><span>Frozen</span><div class="bar"><i style="width:10%"></i></div><strong class="mono">120,000 · 10%</strong></div><div class="barrow"><span>Closed</span><div class="bar"><i style="width:10%"></i></div><strong class="mono">120,000 · 10%</strong></div><p class="mut">960,000 + 120,000 + 120,000 = 1,200,000.</p></div></div>
+<div class="card reveal"><h3>Hero program — neobank debit (demo)</h3><p>480,000 cards in the hero program, part of 1,200,000 issued across 5 demo programs (480,000 + 240,000 + 240,000 + 144,000 + 96,000 = 1,200,000). Hero card <span class="mono">TOK-4821</span> (masked •••• 4821, never a real card number): limit $5,000, spent $3,250 (65%), remaining $1,750.</p><div class="bar"><i style="width:65%"></i></div><p class="mut small">65% of limit used · $3,250 ÷ $5,000</p><div class="tools"><button class="btn sm" data-go="programs">View programs</button><button class="btn sm ghost" data-go="detail">Hero card controls</button></div></div>
+</section><section class="screen" id="scr-programs" data-label="Programs"><p class="kicker">Programs</p><h2 class="stitle">Card programs</h2><p class="lede">Five demo programs for different customers — neobank, marketplace, gig platform, corporate expense and agency payouts. 480,000 + 240,000 + 240,000 + 144,000 + 96,000 = 1,200,000 cards issued.</p><div class="kpis"><div class="kpi tilt reveal"><span>Programs</span><strong data-count="5">5</strong><small>demo programs</small></div><div class="kpi tilt reveal"><span>Cards issued</span><strong data-count="1200000">1,200,000</strong><small>across all programs</small></div><div class="kpi tilt reveal"><span>Active</span><strong data-count="960000">960,000</strong><small>80% of issued</small></div><div class="kpi tilt reveal"><span>Hero program</span><strong data-count="480000">480,000</strong><small>neobank debit (demo)</small></div></div><div class="card reg" data-reg="programs"><div class="reghead"><h3>Program register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="programs-q" placeholder="Search program…" aria-label="Search programs"><select id="programs-f" aria-label="Filter programs"><option value="">All statuses</option></select><button class="mini" data-sort="programs">Sort by value</button><button class="mini" data-csv="programs">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Token / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="programs-table"><tr><td class="mono">PRG-101</td><td>Neobank debit program (demo) · 480,000 cards</td><td><span class="tag">Live</span></td><td class="mono">480,000</td><td><button class="mini" data-advance="programs:PRG-101">Advance</button></td></tr><tr><td class="mono">PRG-102</td><td>Marketplace seller payouts (demo) · 240,000 cards</td><td><span class="tag">Live</span></td><td class="mono">240,000</td><td><button class="mini" data-advance="programs:PRG-102">Advance</button></td></tr><tr><td class="mono">PRG-103</td><td>Gig worker earnings (demo) · 240,000 cards</td><td><span class="tag">Live</span></td><td class="mono">240,000</td><td><button class="mini" data-advance="programs:PRG-103">Advance</button></td></tr><tr><td class="mono">PRG-104</td><td>Corporate expense program (demo) · 144,000 cards</td><td><span class="tag">Live</span></td><td class="mono">144,000</td><td><button class="mini" data-advance="programs:PRG-104">Advance</button></td></tr><tr><td class="mono">PRG-105</td><td>Agency freelancer payouts (demo) · 96,000 cards</td><td><span class="tag">Pilot</span></td><td class="mono">96,000</td><td><button class="mini" data-advance="programs:PRG-105">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="programs-newid" placeholder="New ID e.g. TOK-9999"><input id="programs-newname" placeholder="New program name"><input id="programs-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="programs">Add program</button></div>
+<p class="msg" id="programs-msg" role="status"></p></div>
+<div class="card reveal"><h3>Hero program detail (demo)</h3><p>Neobank debit program PRG-101: virtual + physical cards, wallet provisioning, spend controls and 3-D Secure enabled in this demo configuration. Program card cap and KYC gates are enforced in the Issue card flow — unverified cardholders and over-cap issuance are refused.</p><div class="tools"><button class="btn sm" data-go="issue">Issue into a program</button><button class="btn sm ghost" data-go="sponsor">Sponsor bank &amp; BIN ranges</button></div></div></section><section class="screen" id="scr-cards" data-label="Card register"><p class="kicker">Card register</p><h2 class="stitle">Every card, one register</h2><p class="lede">Virtual 720,000 (60%) · physical 360,000 (30%) · single-use 120,000 (10%). Active 960,000 (80%) · frozen 120,000 (10%) · closed 120,000 (10%). Tokens only — masked •••• last-4, never real card numbers.</p><div class="kpis"><div class="kpi tilt reveal"><span>Virtual</span><strong data-count="720000">720,000</strong><small>60% of issued</small></div><div class="kpi tilt reveal"><span>Physical</span><strong data-count="360000">360,000</strong><small>30% of issued</small></div><div class="kpi tilt reveal"><span>Single-use</span><strong data-count="120000">120,000</strong><small>10% of issued</small></div><div class="kpi tilt reveal"><span>Frozen</span><strong data-count="120000">120,000</strong><small>10% — reversible</small></div></div><div class="card reg" data-reg="cards"><div class="reghead"><h3>Card register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="cards-q" placeholder="Search card…" aria-label="Search cards"><select id="cards-f" aria-label="Filter cards"><option value="">All statuses</option></select><button class="mini" data-sort="cards">Sort by value</button><button class="mini" data-csv="cards">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Token / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="cards-table"><tr><td class="mono">TOK-4821</td><td>Hero virtual card · •••• 4821 · limit $5,000</td><td><span class="tag">Active</span></td><td class="mono">5,000</td><td><button class="mini" data-advance="cards:TOK-4821">Advance</button></td></tr><tr><td class="mono">TOK-4822</td><td>Physical debit card · •••• 4822 (demo)</td><td><span class="tag">Active</span></td><td class="mono">3,000</td><td><button class="mini" data-advance="cards:TOK-4822">Advance</button></td></tr><tr><td class="mono">TOK-4823</td><td>Single-use supplier card · •••• 4823 (demo)</td><td><span class="tag">Active</span></td><td class="mono">800</td><td><button class="mini" data-advance="cards:TOK-4823">Advance</button></td></tr><tr><td class="mono">TOK-4824</td><td>Expense card · •••• 4824 (demo)</td><td><span class="tag">Frozen</span></td><td class="mono">2,500</td><td><button class="mini" data-advance="cards:TOK-4824">Advance</button></td></tr><tr><td class="mono">TOK-4825</td><td>Gig payout card · •••• 4825 (demo)</td><td><span class="tag">Closed</span></td><td class="mono">1,000</td><td><button class="mini" data-advance="cards:TOK-4825">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="cards-newid" placeholder="New ID e.g. TOK-9999"><input id="cards-newname" placeholder="New card name"><input id="cards-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="cards">Add card</button></div>
+<p class="msg" id="cards-msg" role="status"></p></div></section><section class="screen" id="scr-issue" data-label="Issue card"><p class="kicker">Issue card</p><h2 class="stitle">Issue virtual, physical or single-use</h2><p class="lede">Demo issuance flow with honest refusals: unverified cardholder, program card cap reached, and duplicate token are all refused.</p>
+<div class="card"><h3>Issue a card (demo)</h3><div class="formgrid">
+<div class="field"><label for="issType">Card type</label><select id="issType"><option>Virtual</option><option>Physical</option><option>Single-use</option></select></div>
+<div class="field"><label for="issVerified">Cardholder KYC status</label><select id="issVerified"><option value="verified">Verified</option><option value="unverified">Unverified / pending</option></select></div>
+<div class="field"><label for="issToken">Card token (demo)</label><input id="issToken" value="TOK-9001"></div>
+<div class="field"><label for="issLimit">Card limit (USD)</label><input id="issLimit" type="number" value="1000"></div>
+<div class="field"><label for="issCurrent">Program cards issued so far (demo pilot)</label><input id="issCurrent" type="number" value="9999"></div>
+<div class="field"><label for="issCap">Program card cap (demo pilot)</label><input id="issCap" type="number" value="10000"></div>
+</div><div class="tools"><button class="btn" id="issGo">Issue card (demo)</button></div>
+<p class="msg" id="issMsg" role="status"></p><p id="issOut"></p>
+<p class="mut small">Try: set KYC to unverified, set issued so far to 10,000 (cap reached), or reuse token TOK-4821 — each is refused with a reason. No real card is created.</p></div>
+<div class="grid3"><div class="card tilt reveal"><h3>Virtual</h3><p>Instant demo token for online spend, wallet provisioning ready. 720,000 issued (60%).</p></div>
+<div class="card tilt reveal"><h3>Physical</h3><p>Chip card plate with hologram stripe, production and fulfilment tracked. 360,000 issued (30%).</p></div>
+<div class="card tilt reveal"><h3>Single-use</h3><p>One-transaction supplier and payout cards that close after use. 120,000 issued (10%).</p></div></div></section><section class="screen" id="scr-detail" data-label="Card detail & controls"><p class="kicker">Card detail</p><h2 class="stitle">TOK-4821 · •••• 4821 controls</h2><p class="lede">Hero virtual card (demo): limit $5,000, spent $3,250 (65%), remaining $1,750. Freeze, limit and MCC controls below are working demo controls with refusals.</p>
+<div class="grid2"><div class="stack3d" style="min-height:300px"><div class="plate p3" style="inset:10px 4px auto"><div class="brand">BINARA · VIRTUAL</div><div class="chip"></div><div class="num">•••• 4821</div><p>TOK-4821 · status <strong id="cardStatus">Active</strong></p></div>
+<div class="float-chip" style="left:0;bottom:0"><span>Remaining</span><strong>$1,750</strong></div></div>
+<div class="card"><h3>Limit &amp; freeze (demo)</h3>
+<p>Spent <strong>$3,250</strong> of <strong id="limNow">$5,000</strong> limit (65%) · remaining $1,750.</p><div class="bar"><i style="width:65%"></i></div>
+<div class="field"><label for="limInput">New limit (USD)</label><input id="limInput" type="number" value="6000"></div>
+<div class="tools"><button class="btn sm" id="limGo">Update limit</button><button class="btn sm amber" id="freezeBtn">Freeze card</button></div>
+<p class="msg" id="limMsg" role="status"></p>
+<p class="mut small">A limit below the $3,250 already spent is refused. Freeze is reversible — frozen cards decline until unfrozen.</p></div></div>
+<div class="card"><h3>MCC spend control test (demo)</h3><div class="formgrid">
+<div class="field"><label for="mccCat">Merchant category (demo MCC group)</label><select id="mccCat"><option value="groceries">Groceries — allowed</option><option value="fuel">Fuel — allowed</option><option value="gambling">Gambling — blocked by control</option><option value="crypto">Crypto purchase — blocked by control</option></select></div>
+<div class="field"><label for="mccAmt">Authorization amount (USD)</label><input id="mccAmt" type="number" value="42"></div></div>
+<div class="tools"><button class="btn sm" id="mccGo">Test authorization (demo)</button></div>
+<p class="msg" id="mccMsg" role="status"></p><p id="mccOut"></p></div></section><section class="screen" id="scr-auth" data-label="Authorizations"><p class="kicker">Authorizations</p><h2 class="stitle">2,400,000 approved this month</h2><p class="lede">Auth attempts 2,500,000 · approved 2,400,000 (96.0%) · declined 100,000. Monthly spend $48,000,000 over 2,400,000 transactions = $20.00 average ticket, $50.00 per active card.</p><div class="kpis"><div class="kpi tilt reveal"><span>Attempts</span><strong data-count="2500000">2,500,000</strong><small>demo month</small></div><div class="kpi tilt reveal"><span>Approved</span><strong data-count="2400000">2,400,000</strong><small>96.0% approval</small></div><div class="kpi tilt reveal"><span>Declined</span><strong data-count="100000">100,000</strong><small>4.0% of attempts</small></div><div class="kpi tilt reveal"><span>Avg ticket</span><strong data-count="20">$20.00</strong><small>$48,000,000 ÷ 2,400,000</small></div></div><div class="card reg" data-reg="authorizations"><div class="reghead"><h3>Authorization register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="authorizations-q" placeholder="Search authorization…" aria-label="Search authorizations"><select id="authorizations-f" aria-label="Filter authorizations"><option value="">All statuses</option></select><button class="mini" data-sort="authorizations">Sort by value</button><button class="mini" data-csv="authorizations">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Token / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="authorizations-table"><tr><td class="mono">AUTH-9001</td><td>Grocery purchase approved (demo) · •••• 4821</td><td><span class="tag">Approved</span></td><td class="mono">42</td><td><button class="mini" data-advance="authorizations:AUTH-9001">Advance</button></td></tr><tr><td class="mono">AUTH-9002</td><td>Online subscription approved (demo)</td><td><span class="tag">Approved</span></td><td class="mono">15</td><td><button class="mini" data-advance="authorizations:AUTH-9002">Advance</button></td></tr><tr><td class="mono">AUTH-9003</td><td>Fuel purchase approved (demo)</td><td><span class="tag">Approved</span></td><td class="mono">60</td><td><button class="mini" data-advance="authorizations:AUTH-9003">Advance</button></td></tr><tr><td class="mono">AUTH-9004</td><td>Pharmacy purchase approved (demo)</td><td><span class="tag">Approved</span></td><td class="mono">28</td><td><button class="mini" data-advance="authorizations:AUTH-9004">Advance</button></td></tr><tr><td class="mono">AUTH-9005</td><td>Travel booking approved (demo)</td><td><span class="tag">Approved</span></td><td class="mono">320</td><td><button class="mini" data-advance="authorizations:AUTH-9005">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="authorizations-newid" placeholder="New ID e.g. TOK-9999"><input id="authorizations-newname" placeholder="New authorization name"><input id="authorizations-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="authorizations">Add authorization</button></div>
+<p class="msg" id="authorizations-msg" role="status"></p></div></section><section class="screen" id="scr-declines" data-label="Declines & reason codes"><p class="kicker">Declines</p><h2 class="stitle">100,000 declines, reason-coded</h2><p class="lede">Insufficient funds 40,000 + limit exceeded 30,000 + fraud block 20,000 + expired/blocked 10,000 = 100,000 declined of 2,500,000 attempts (96.0% approved).</p><div class="card reveal"><h3>Decline reasons (demo)</h3><div class="barrow"><span>Insufficient funds</span><div class="bar"><i style="width:40%"></i></div><strong class="mono">40,000 · 40%</strong></div><div class="barrow"><span>Limit exceeded</span><div class="bar"><i style="width:30%"></i></div><strong class="mono">30,000 · 30%</strong></div><div class="barrow"><span>Fraud block</span><div class="bar"><i style="width:20%"></i></div><strong class="mono">20,000 · 20%</strong></div><div class="barrow"><span>Expired / blocked</span><div class="bar"><i style="width:10%"></i></div><strong class="mono">10,000 · 10%</strong></div><p class="mut">Clear reason codes help cardholders fix the real problem — top up, raise a limit, or unfreeze — instead of guessing.</p></div><div class="card reg" data-reg="declines"><div class="reghead"><h3>Decline register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="declines-q" placeholder="Search decline…" aria-label="Search declines"><select id="declines-f" aria-label="Filter declines"><option value="">All statuses</option></select><button class="mini" data-sort="declines">Sort by value</button><button class="mini" data-csv="declines">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Token / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="declines-table"><tr><td class="mono">DEC-7001</td><td>Insufficient funds (demo) · 40,000 this month</td><td><span class="tag">Insufficient funds</span></td><td class="mono">40,000</td><td><button class="mini" data-advance="declines:DEC-7001">Advance</button></td></tr><tr><td class="mono">DEC-7002</td><td>Limit exceeded (demo) · 30,000 this month</td><td><span class="tag">Limit exceeded</span></td><td class="mono">30,000</td><td><button class="mini" data-advance="declines:DEC-7002">Advance</button></td></tr><tr><td class="mono">DEC-7003</td><td>Fraud block (demo) · 20,000 this month</td><td><span class="tag">Fraud block</span></td><td class="mono">20,000</td><td><button class="mini" data-advance="declines:DEC-7003">Advance</button></td></tr><tr><td class="mono">DEC-7004</td><td>Expired or blocked card (demo) · 10,000 this month</td><td><span class="tag">Expired/blocked</span></td><td class="mono">10,000</td><td><button class="mini" data-advance="declines:DEC-7004">Advance</button></td></tr><tr><td class="mono">DEC-7005</td><td>MCC blocked by spend control (demo)</td><td><span class="tag">MCC blocked</span></td><td class="mono">1</td><td><button class="mini" data-advance="declines:DEC-7005">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="declines-newid" placeholder="New ID e.g. TOK-9999"><input id="declines-newname" placeholder="New decline name"><input id="declines-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="declines">Add decline</button></div>
+<p class="msg" id="declines-msg" role="status"></p></div></section><section class="screen" id="scr-controls" data-label="Spend controls & velocity"><p class="kicker">Spend controls</p><h2 class="stitle">Velocity, MCC and limit rules</h2><p class="lede">Demo spend-control rules: per-transaction caps, daily velocity, MCC allow/block lists and single-use burn-after-use. Blocked categories decline with a clear reason.</p>
+<div class="grid3"><div class="card tilt reveal"><h3>Velocity rule (demo)</h3><p>Max 20 transactions / day and $2,000 / day per card in this demo rule set. Breaches decline as limit exceeded.</p></div>
+<div class="card tilt reveal"><h3>MCC controls (demo)</h3><p>Groceries and fuel allowed; gambling and crypto purchase blocked on TOK-4821. Test it on Card detail — blocked MCC declines with reason.</p><button class="mini" data-go="detail">Test MCC control</button></div>
+<div class="card tilt reveal"><h3>Single-use burn (demo)</h3><p>Single-use cards (120,000 issued, 10%) close automatically after one approved authorization.</p></div></div>
+<div class="card"><h3>Velocity check (demo)</h3><div class="formgrid">
+<div class="field"><label for="velCount">Transactions today</label><input id="velCount" type="number" value="7"></div>
+<div class="field"><label for="velAmt">Next amount (USD)</label><input id="velAmt" type="number" value="42"></div></div>
+<div class="tools"><button class="btn sm" id="velGo">Check velocity (demo)</button></div>
+<p class="msg" id="velMsg" role="status"></p><p id="velOut"></p>
+<p class="mut small">Demo rule: more than 20 transactions today, or a single amount over $2,000, is refused by the velocity rule.</p></div></section><section class="screen" id="scr-tokens" data-label="Tokenization & wallets"><p class="kicker">Tokenization</p><h2 class="stitle">Wallet provisioning, generically</h2><p class="lede">Device tokens for mobile wallets (generic — no wallet brand names), token lifecycle, and detokenization only inside the issuer processor boundary in this demo model.</p>
+<div class="grid2"><div class="card reveal"><h3>Token lifecycle (demo)</h3><ul class="tight"><li>Provision: card token TOK-4821 → device token (demo)</li><li>Suspend / resume with card freeze state</li><li>Delete token on card closure — 120,000 closed cards (10%)</li><li>Masked display only: •••• 4821, never a real card number</li></ul>
+<div class="tools"><button class="btn sm" id="tokGo">Provision wallet token (demo)</button></div><p class="msg" id="tokMsg" role="status"></p></div>
+<div class="card reveal"><h3>Why tokenize?</h3><p>Merchants and wallets hold a device token, not the card credential — a leaked token is useless elsewhere, and freezing the card suspends its tokens. Demo explanation, not advice.</p></div></div></section><section class="screen" id="scr-secure" data-label="3-D Secure & fraud"><p class="kicker">3-D Secure & fraud</p><h2 class="stitle">Authentication + fraud monitoring</h2><p class="lede">3-D Secure challenge flow (generic) and fraud monitoring. Demo fraud losses $24,000 = 0.05% of $48,000,000 spend = 5 bps. Fraud-block declines: 20,000 of 100,000 declines.</p><div class="kpis"><div class="kpi tilt reveal"><span>Fraud losses (demo)</span><strong data-count="24000">$24,000</strong><small>0.05% of spend</small></div><div class="kpi tilt reveal"><span>Fraud rate</span><strong data-count="5">5 bps</strong><small>$24,000 ÷ $48,000,000</small></div><div class="kpi tilt reveal"><span>Fraud-block declines</span><strong data-count="20000">20,000</strong><small>of 100,000 declines</small></div><div class="kpi tilt reveal"><span>Approval rate</span><strong data-count="96">96.0%</strong><small>with controls on</small></div></div>
+<div class="grid2"><div class="card"><h3>3-D Secure challenge (demo)</h3>
+<div class="field"><label for="otpInput">Demo one-time code (hint: 0217)</label><input id="otpInput" value="" placeholder="Enter demo code"></div>
+<div class="tools"><button class="btn sm" id="otpGo">Verify challenge (demo)</button></div>
+<p class="msg" id="otpMsg" role="status"></p><p class="mut small">Wrong demo code is refused; the right demo code approves the challenge. No real authentication happens.</p></div>
+<div class="card"><h3>Fraud rule (demo)</h3><p>Rule: block card-not-present attempts after 3 declines in 10 minutes (demo). 20,000 fraud-block declines this demo month keep losses at $24,000 (5 bps).</p>
+<div class="tools"><button class="btn sm ghost" id="fraudBtn">Toggle fraud rule (demo)</button></div><p class="msg" id="fraudMsg" role="status">Fraud rule: ON (demo)</p></div></div></section><section class="screen" id="scr-disputes" data-label="Disputes & chargebacks"><p class="kicker">Disputes</p><h2 class="stitle">Chargebacks with evidence</h2><p class="lede">Demo dispute desk: evidence is mandatory — an empty evidence submission is refused, so chargebacks never go out unsupported.</p><div class="card reg" data-reg="disputes"><div class="reghead"><h3>Dispute register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="disputes-q" placeholder="Search dispute…" aria-label="Search disputes"><select id="disputes-f" aria-label="Filter disputes"><option value="">All statuses</option></select><button class="mini" data-sort="disputes">Sort by value</button><button class="mini" data-csv="disputes">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Token / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="disputes-table"><tr><td class="mono">DSP-501</td><td>Goods not received (demo) · evidence attached</td><td><span class="tag">In review</span></td><td class="mono">120</td><td><button class="mini" data-advance="disputes:DSP-501">Advance</button></td></tr><tr><td class="mono">DSP-502</td><td>Duplicate charge (demo)</td><td><span class="tag">Evidence needed</span></td><td class="mono">45</td><td><button class="mini" data-advance="disputes:DSP-502">Advance</button></td></tr><tr><td class="mono">DSP-503</td><td>Subscription cancelled (demo)</td><td><span class="tag">Won</span></td><td class="mono">15</td><td><button class="mini" data-advance="disputes:DSP-503">Advance</button></td></tr><tr><td class="mono">DSP-504</td><td>Fraudulent transaction claim (demo)</td><td><span class="tag">In review</span></td><td class="mono">210</td><td><button class="mini" data-advance="disputes:DSP-504">Advance</button></td></tr><tr><td class="mono">DSP-505</td><td>Partial refund agreed (demo)</td><td><span class="tag">Closed</span></td><td class="mono">30</td><td><button class="mini" data-advance="disputes:DSP-505">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="disputes-newid" placeholder="New ID e.g. TOK-9999"><input id="disputes-newname" placeholder="New dispute name"><input id="disputes-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="disputes">Add dispute</button></div>
+<p class="msg" id="disputes-msg" role="status"></p></div>
+<div class="card"><h3>Submit dispute evidence (demo)</h3>
+<div class="field"><label for="dspId">Dispute ID</label><input id="dspId" value="DSP-502"></div>
+<div class="field"><label for="dspEvidence">Evidence summary</label><textarea id="dspEvidence" rows="3" placeholder="e.g. Delivery receipt + customer chat log (demo)"></textarea></div>
+<div class="tools"><button class="btn sm" id="dspGo">Submit evidence (demo)</button></div>
+<p class="msg" id="dspMsg" role="status"></p><p class="mut small">Empty evidence is refused. Demo only — no real dispute is filed.</p></div></section><section class="screen" id="scr-interchange" data-label="Interchange & fees"><p class="kicker">Interchange & fees</p><h2 class="stitle">Where the $720,000 goes</h2><p class="lede">Demo interchange model: 1.50% of $48,000,000 monthly spend = $720,000. Network/processor demo costs $180,000 (25%), sponsor bank share $72,000 (10%), platform net $468,000 (65%). Demo model, not a rate quote.</p><div class="kpis"><div class="kpi tilt reveal"><span>Interchange (demo)</span><strong data-count="720000">$720,000</strong><small>1.50% × $48,000,000</small></div><div class="kpi tilt reveal"><span>Network/processor</span><strong data-count="180000">$180,000</strong><small>25% of interchange</small></div><div class="kpi tilt reveal"><span>Sponsor bank share</span><strong data-count="72000">$72,000</strong><small>10% of interchange</small></div><div class="kpi tilt reveal"><span>Platform net</span><strong data-count="468000">$468,000</strong><small>65% of interchange</small></div></div><div class="card reveal"><h3>Interchange split (demo)</h3><div class="barrow"><span>Platform net</span><div class="bar"><i style="width:65%"></i></div><strong class="mono">$468,000 · 65%</strong></div><div class="barrow"><span>Network / processor costs</span><div class="bar"><i style="width:25%"></i></div><strong class="mono">$180,000 · 25%</strong></div><div class="barrow"><span>Sponsor bank share</span><div class="bar"><i style="width:10%"></i></div><strong class="mono">$72,000 · 10%</strong></div><p class="mut">$468,000 + $180,000 + $72,000 = $720,000. Generic roles only — card network, sponsor bank, issuer processor.</p></div></section><section class="screen" id="scr-settlement" data-label="Settlement & reconciliation"><p class="kicker">Settlement</p><h2 class="stitle">Reconciliation that flags mismatch</h2><p class="lede">Daily settlement matched against authorization totals; any mismatch is flagged, never silently absorbed. Demo figures only.</p><div class="card reg" data-reg="settlements"><div class="reghead"><h3>Settlement register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="settlements-q" placeholder="Search settlement…" aria-label="Search settlements"><select id="settlements-f" aria-label="Filter settlements"><option value="">All statuses</option></select><button class="mini" data-sort="settlements">Sort by value</button><button class="mini" data-csv="settlements">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Token / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="settlements-table"><tr><td class="mono">SET-301</td><td>Daily settlement matched (demo)</td><td><span class="tag">Matched</span></td><td class="mono">1,600,000</td><td><button class="mini" data-advance="settlements:SET-301">Advance</button></td></tr><tr><td class="mono">SET-302</td><td>Daily settlement matched (demo)</td><td><span class="tag">Matched</span></td><td class="mono">1,580,000</td><td><button class="mini" data-advance="settlements:SET-302">Advance</button></td></tr><tr><td class="mono">SET-303</td><td>Weekend settlement matched (demo)</td><td><span class="tag">Matched</span></td><td class="mono">1,420,000</td><td><button class="mini" data-advance="settlements:SET-303">Advance</button></td></tr><tr><td class="mono">SET-304</td><td>Settlement under review (demo)</td><td><span class="tag">Mismatch flagged</span></td><td class="mono">1,595,000</td><td><button class="mini" data-advance="settlements:SET-304">Advance</button></td></tr><tr><td class="mono">SET-305</td><td>Interchange settlement (demo)</td><td><span class="tag">Matched</span></td><td class="mono">720,000</td><td><button class="mini" data-advance="settlements:SET-305">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="settlements-newid" placeholder="New ID e.g. TOK-9999"><input id="settlements-newname" placeholder="New settlement name"><input id="settlements-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="settlements">Add settlement</button></div>
+<p class="msg" id="settlements-msg" role="status"></p></div>
+<div class="card"><h3>Reconciliation check (demo)</h3><div class="formgrid">
+<div class="field"><label for="setExpected">Expected settlement (USD)</label><input id="setExpected" type="number" value="1600000"></div>
+<div class="field"><label for="setReceived">Received settlement (USD)</label><input id="setReceived" type="number" value="1600000"></div></div>
+<div class="tools"><button class="btn sm" id="setGo">Reconcile (demo)</button></div>
+<p class="msg" id="setMsg" role="status"></p><p id="setOut"></p>
+<p class="mut small">Try received $1,595,000 — the $5,000 mismatch is flagged for review.</p></div></section><section class="screen" id="scr-sponsor" data-label="Sponsor bank & BIN ranges"><p class="kicker">Sponsor bank & BIN</p><h2 class="stitle">Generic sponsor + demo BIN ranges</h2><p class="lede">Cards are issued through a sponsor bank (generic) under BIN ranges assigned to programs. Demo BIN range below is labelled demo and is not a real BIN.</p>
+<div class="grid2"><div class="card reveal"><h3>Sponsor bank (generic, demo)</h3><p>The sponsor bank holds the card network membership and regulatory responsibility in this demo model; BINARA provides the issuer processing layer — authorizations, controls, disputes and settlement. Sponsor share in the demo interchange model: $72,000 (10% of $720,000).</p></div>
+<div class="card reveal"><h3>Demo BIN ranges</h3><ul class="tight"><li><span class="mono">BIN-DEMO-01</span> · neobank debit program PRG-101 (demo range)</li><li><span class="mono">BIN-DEMO-02</span> · marketplace payouts PRG-102 (demo range)</li><li><span class="mono">BIN-DEMO-03</span> · gig earnings PRG-103 (demo range)</li></ul><p class="mut small">Demo BIN range labels only — no real BIN, bank or card network names anywhere in this kit.</p></div></div></section><section class="screen" id="scr-production" data-label="Card production & fulfilment"><p class="kicker">Production</p><h2 class="stitle">Physical card production & fulfilment</h2><p class="lede">360,000 physical cards (30% of 1,200,000) with chip + hologram stripe plate design, personalization, mailing and activation tracking — demo workflow.</p>
+<div class="grid3"><div class="card tilt reveal"><h3>Personalize (demo)</h3><p>Chip, hologram stripe, masked •••• last-4 and cardholder name printed on the plate. Tokens only in systems.</p></div>
+<div class="card tilt reveal"><h3>Fulfil (demo)</h3><p>Mailing with tracking, delivery confirmation, and reissue on loss — old token closed, new token issued.</p></div>
+<div class="card tilt reveal"><h3>Activate (demo)</h3><p>Cardholder activates in the phone app; until then the physical card stays frozen by default.</p></div></div>
+<div class="card"><h3>Production batch (demo)</h3>
+<div class="field"><label for="prodQty">Cards in batch</label><input id="prodQty" type="number" value="5000"></div>
+<div class="tools"><button class="btn sm" id="prodGo">Queue production batch (demo)</button></div>
+<p class="msg" id="prodMsg" role="status"></p><p class="mut small">Batch must be 1–50,000 cards in this demo rule; outside that range is refused.</p></div></section><section class="screen" id="scr-holders" data-label="Cardholders & KYC"><p class="kicker">Cardholders</p><h2 class="stitle">KYC status gates issuance</h2><p class="lede">Verified cardholders can be issued cards; pending or review cardholders are refused at issuance until KYC clears. Demo people only.</p><div class="card reg" data-reg="cardholders"><div class="reghead"><h3>Cardholder register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="cardholders-q" placeholder="Search cardholder…" aria-label="Search cardholders"><select id="cardholders-f" aria-label="Filter cardholders"><option value="">All statuses</option></select><button class="mini" data-sort="cardholders">Sort by value</button><button class="mini" data-csv="cardholders">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Token / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="cardholders-table"><tr><td class="mono">CH-1001</td><td>Demo cardholder A · KYC verified</td><td><span class="tag">Verified</span></td><td class="mono">1</td><td><button class="mini" data-advance="cardholders:CH-1001">Advance</button></td></tr><tr><td class="mono">CH-1002</td><td>Demo cardholder B · KYC verified</td><td><span class="tag">Verified</span></td><td class="mono">1</td><td><button class="mini" data-advance="cardholders:CH-1002">Advance</button></td></tr><tr><td class="mono">CH-1003</td><td>Demo cardholder C · documents pending</td><td><span class="tag">Pending</span></td><td class="mono">0</td><td><button class="mini" data-advance="cardholders:CH-1003">Advance</button></td></tr><tr><td class="mono">CH-1004</td><td>Demo cardholder D · KYC verified</td><td><span class="tag">Verified</span></td><td class="mono">1</td><td><button class="mini" data-advance="cardholders:CH-1004">Advance</button></td></tr><tr><td class="mono">CH-1005</td><td>Demo cardholder E · review required</td><td><span class="tag">Review</span></td><td class="mono">0</td><td><button class="mini" data-advance="cardholders:CH-1005">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="cardholders-newid" placeholder="New ID e.g. TOK-9999"><input id="cardholders-newname" placeholder="New cardholder name"><input id="cardholders-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="cardholders">Add cardholder</button></div>
+<p class="msg" id="cardholders-msg" role="status"></p></div>
+<div class="card reveal"><h3>KYC gate (demo)</h3><p>960,000 active cards belong to verified cardholders in this demo model. The Issue card flow refuses unverified cardholders — try it there.</p><button class="mini" data-go="issue">Try the KYC gate</button></div></section><section class="screen" id="scr-api" data-label="API keys & webhooks"><p class="kicker">API & webhooks</p><h2 class="stitle">Keys, events, retries</h2><p class="lede">Demo API keys (never real secrets) and webhook events for card, authorization, dispute and settlement lifecycle.</p><div class="card reg" data-reg="webhooks"><div class="reghead"><h3>Webhook register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="webhooks-q" placeholder="Search webhook…" aria-label="Search webhooks"><select id="webhooks-f" aria-label="Filter webhooks"><option value="">All statuses</option></select><button class="mini" data-sort="webhooks">Sort by value</button><button class="mini" data-csv="webhooks">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>Token / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="webhooks-table"><tr><td class="mono">WH-01</td><td>card.created event (demo)</td><td><span class="tag">Delivered</span></td><td class="mono">200</td><td><button class="mini" data-advance="webhooks:WH-01">Advance</button></td></tr><tr><td class="mono">WH-02</td><td>authorization.approved event (demo)</td><td><span class="tag">Delivered</span></td><td class="mono">200</td><td><button class="mini" data-advance="webhooks:WH-02">Advance</button></td></tr><tr><td class="mono">WH-03</td><td>authorization.declined event (demo)</td><td><span class="tag">Delivered</span></td><td class="mono">200</td><td><button class="mini" data-advance="webhooks:WH-03">Advance</button></td></tr><tr><td class="mono">WH-04</td><td>dispute.opened event (demo)</td><td><span class="tag">Retrying</span></td><td class="mono">500</td><td><button class="mini" data-advance="webhooks:WH-04">Advance</button></td></tr><tr><td class="mono">WH-05</td><td>settlement.completed event (demo)</td><td><span class="tag">Delivered</span></td><td class="mono">200</td><td><button class="mini" data-advance="webhooks:WH-05">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="webhooks-newid" placeholder="New ID e.g. TOK-9999"><input id="webhooks-newname" placeholder="New webhook name"><input id="webhooks-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="webhooks">Add webhook</button></div>
+<p class="msg" id="webhooks-msg" role="status"></p></div>
+<div class="card"><h3>API key (demo)</h3><p class="mono" id="apiKey">binara_demo_key_••••4821</p>
+<div class="tools"><button class="btn sm" id="apiRotate">Rotate demo key</button><button class="btn sm ghost" id="whTest">Send test webhook (demo)</button></div>
+<p class="msg" id="apiMsg" role="status"></p><p class="mut small">Demo key only — a real key would live in a secrets manager, never in a UI kit.</p></div></section><section class="screen" id="scr-analytics" data-label="Analytics"><p class="kicker">Analytics</p><h2 class="stitle">Program health at a glance</h2><p class="lede">Demo analytics across 1,200,000 issued cards: activation, spend, approval and fraud — every figure ties to the exact maths in labs.</p><div class="kpis"><div class="kpi tilt reveal"><span>Activation</span><strong data-count="80">80%</strong><small>960,000 of 1,200,000</small></div><div class="kpi tilt reveal"><span>Spend / active</span><strong data-count="50">$50.00</strong><small>per month (demo)</small></div><div class="kpi tilt reveal"><span>Approval</span><strong data-count="96">96.0%</strong><small>2,400,000 of 2,500,000</small></div><div class="kpi tilt reveal"><span>Fraud</span><strong data-count="5">5 bps</strong><small>$24,000 losses (demo)</small></div></div><div class="card reveal"><h3>Spend by card type (demo model)</h3><div class="barrow"><span>Virtual</span><div class="bar"><i style="width:60%"></i></div><strong class="mono">$28,800,000 · 60%</strong></div><div class="barrow"><span>Physical</span><div class="bar"><i style="width:30%"></i></div><strong class="mono">$14,400,000 · 30%</strong></div><div class="barrow"><span>Single-use</span><div class="bar"><i style="width:10%"></i></div><strong class="mono">$4,800,000 · 10%</strong></div><p class="mut">$28,800,000 + $14,400,000 + $4,800,000 = $48,000,000 monthly spend, split in the same 60/30/10 ratio as cards issued (demo model).</p></div></section><section class="screen" id="scr-labs" data-label="Binara labs"><p class="kicker">Binara labs</p><h2 class="stitle">Open maths, invalid refused</h2><p class="lede">Every number shown step by step. Invalid inputs are refused with a reason — no silent wrong answers.</p>
+<div class="grid2">
+<div class="card"><h3>Lab 1 · Approval rate</h3><div class="formgrid">
+<div class="field"><label for="lab1Approved">Approved</label><input id="lab1Approved" type="number" value="2400000"></div>
+<div class="field"><label for="lab1Attempts">Attempts</label><input id="lab1Attempts" type="number" value="2500000"></div></div>
+<button class="btn sm" id="lab1Go">Calculate</button><p class="msg" id="lab1Msg"></p><p id="lab1Out"></p></div>
+<div class="card"><h3>Lab 2 · Interchange</h3><div class="formgrid">
+<div class="field"><label for="lab2Spend">Monthly spend (USD)</label><input id="lab2Spend" type="number" value="48000000"></div>
+<div class="field"><label for="lab2Rate">Interchange rate (%)</label><input id="lab2Rate" type="number" value="1.5" step="0.01"></div></div>
+<button class="btn sm" id="lab2Go">Calculate</button><p class="msg" id="lab2Msg"></p><p id="lab2Out"></p></div>
+<div class="card"><h3>Lab 3 · Platform cost per active card</h3><div class="formgrid">
+<div class="field"><label for="lab3Cost">Monthly platform cost (USD)</label><input id="lab3Cost" type="number" value="96000"></div>
+<div class="field"><label for="lab3Active">Active cards</label><input id="lab3Active" type="number" value="960000"></div></div>
+<button class="btn sm" id="lab3Go">Calculate</button><p class="msg" id="lab3Msg"></p><p id="lab3Out"></p></div>
+<div class="card"><h3>Lab 4 · Fraud basis points</h3><div class="formgrid">
+<div class="field"><label for="lab4Loss">Fraud losses (USD)</label><input id="lab4Loss" type="number" value="24000"></div>
+<div class="field"><label for="lab4Spend">Monthly spend (USD)</label><input id="lab4Spend" type="number" value="48000000"></div></div>
+<button class="btn sm" id="lab4Go">Calculate</button><p class="msg" id="lab4Msg"></p><p id="lab4Out"></p></div>
+</div>
+<div class="card"><h3>Lab 5 · Program quote maths</h3><p>10,000 cards × $0.35 + $499 platform = $3,999/month. Coupon ISSUE10 (−10%) → $3,599.10/month. Try it live in the quote builder — bad and double coupons are refused.</p><button class="mini" data-go="quote">Open quote builder</button></div></section><section class="screen" id="scr-phone" data-label="Cardholder phone app"><p class="kicker">Phone app</p><h2 class="stitle">Cardholder app — Cards / Spend / Controls / More</h2><p class="lede">The cardholder side of BINARA (demo): hero card TOK-4821, freeze control, spend and limits on the phone.</p>
+<div class="phone"><div class="scr">
+<p class="mut small" style="margin:0">BINARA cardholder · demo</p>
+<h3 style="margin:6px 0">TOK-4821 · •••• 4821</h3>
+<div class="plate p3" style="position:relative;inset:auto;height:190px;margin:10px 0"><div class="brand">BINARA · VIRTUAL</div><div class="chip"></div><div class="num">•••• 4821</div><p>Spent $3,250 of $5,000 (65%)</p></div>
+<div id="phoneBody"><p><strong>Cards:</strong> TOK-4821 active · remaining $1,750 · 960,000 active cards program-wide (demo).</p></div>
+<div class="ptabs"><button data-ptab="Cards" class="on">Cards</button><button data-ptab="Spend">Spend</button><button data-ptab="Controls">Controls</button><button data-ptab="More">More</button></div>
+</div></div></section><section class="screen" id="scr-letters" data-label="EN / Bangla letters"><p class="kicker">Letters</p><h2 class="stitle">EN / Bangla program letters</h2><p class="lede">Ready-to-adapt demo letters quoting the demo program — replace the fictional figures with your own before sending.</p>
+<div class="grid2"><div class="letter"><h3>English (demo)</h3><p>Dear Partner,</p><p>Your card program is live in demo: 1,200,000 cards issued, 960,000 active (80%), $48,000,000 monthly spend at a 96.0% approval rate. Hero card TOK-4821 (•••• 4821) shows $3,250 spent of a $5,000 limit. Interchange in the demo model is $720,000 (1.50%), with $468,000 platform net (65%).</p><p>— BINARA program team (fictional demo)</p></div>
+<div class="letter bn"><h3>বাংলা (ডেমো)</h3><p>আসসালামু আলাইকুম,</p><p>আপনার কার্ড প্রোগ্রাম ডেমোতে চালু আছে: মোট 1,200,000 কার্ড ইস্যু, 960,000 সক্রিয় (80%), মাসিক খরচ $48,000,000 এবং অনুমোদনের হার 96.0%। হিরো কার্ড TOK-4821 (•••• 4821) — $5,000 সীমার মধ্যে $3,250 খরচ হয়েছে।</p><p>— BINARA প্রোগ্রাম টিম (কাল্পনিক ডেমো)</p></div></div></section><section class="screen" id="scr-quote" data-label="Program quote builder"><p class="kicker">Quote builder</p><h2 class="stitle">Program quote — open maths</h2><p class="lede">Demo program pricing: $0.35 per card/month + $499 platform. 10,000 cards = $3,999/month; coupon ISSUE10 → $3,599.10/month. Bad and double coupons refused.</p>
+<div class="card"><h3>Build your program quote (demo)</h3><div class="formgrid">
+<div class="field"><label for="qCards">Cards</label><input id="qCards" type="number" value="10000"></div>
+<div class="field"><label for="qCoupon">Coupon (try ISSUE10)</label><input id="qCoupon" placeholder="Coupon code"></div></div>
+<div class="tools"><button class="btn sm" id="qGo">Calculate quote</button><button class="btn sm ghost" id="qApply">Apply coupon</button></div>
+<p class="msg" id="qMsg" role="status"></p><p class="big" id="qOut">$3,999.00/month</p>
+<p class="mut" id="qMath">10,000 × $0.35 = $3,500 + $499 platform = $3,999.00/month (demo rates).</p></div></section><section class="screen" id="scr-pricing" data-label="Kit pricing"><p class="kicker">Kit pricing</p><h2 class="stitle">BINARA kit — $87 list, Launch Offer −20%</h2><p class="lede">24-screen card issuing OS kit. Figma file in preparation for this kit. Agency/Business licence includes full source code. Buyer customization guide included with delivery. No fake reviews — demo reviews below are labelled demo.</p>
+<div class="grid2"><div class="card price-card"><h3>BINARA kit (demo checkout)</h3>
+<p><s>$87</s> <strong class="big" data-usd="69.60">$69.60</strong> Launch Offer −20%</p>
+<p class="mut">Demo coupon BINARA10 → $62.64. BDT demo rate 124 ($87 = ৳10,788). bKash / Nagad / card demo rails only — no real payment.</p>
+<ul class="tight"><li>24 screens, 8 working registers, refusals built in</li><li>CUSTOMIZE block at the top — rebrand in minutes</li><li>Buyer customization guide included with delivery</li><li>Agency/Business licence includes full source code</li><li>Figma file in preparation for this kit</li><li>Dark + light, EN/Bangla, USD/BDT, phone dock</li></ul></div>
+<div class="card"><h3>Demo checkout</h3><div class="formgrid">
+<div class="field"><label for="coName">Full name</label><input id="coName" placeholder="Your name"></div>
+<div class="field"><label for="coEmail">Email</label><input id="coEmail" placeholder="you@company.com"></div>
+<div class="field"><label for="coMobile">BD mobile</label><input id="coMobile" placeholder="01XXXXXXXXX"></div>
+<div class="field"><label for="coRail">Demo rail</label><select id="coRail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+<div class="field"><label for="coCoupon">Coupon (try BINARA10)</label><input id="coCoupon" placeholder="Coupon code"></div></div>
+<div class="tools"><button class="btn sm ghost" id="coApply">Apply coupon</button><button class="btn sm" id="coPay">Pay $69.60 (demo)</button></div>
+<p class="msg" id="coMsg" role="status"></p><p id="coOut"></p>
+<p class="mut small">Name, email and BD mobile validated; bad and double coupons refused; double-pay refused. No real payment is taken.</p></div></div>
+<div class="card"><h3>Demo reviews (labelled demo)</h3><p>“The decline reason codes alone saved our support team hours.” — demo review, fictional fintech ops lead. No fake reviews are presented as real anywhere in this kit.</p></div></section><section class="screen" id="scr-settings" data-label="Settings & help"><p class="kicker">Settings & help</p><h2 class="stitle">Settings, mascot, demo sign-in</h2><p class="lede">Theme, currency and language toggles in the top bar persist. The signature crystal mascot can be hidden here or removed by deleting its marked code block.</p>
+<div class="grid2"><div class="card"><h3>Signature mascot</h3><p>The small crystal mascot is the Blouver S signature mark. Hide it here (persisted), or delete the marked MASCOT code block — the design works without it.</p>
+<div class="tools"><button class="btn sm" id="mascotToggle">Hide mascot</button></div><p class="msg" id="mascotMsg" role="status"></p></div>
+<div class="card"><h3>Demo sign-in</h3>
+<div class="field"><label for="siEmail">Email</label><input id="siEmail" placeholder="you@company.com"></div>
+<div class="field"><label for="siCode">Demo one-time code (hint: 0217)</label><input id="siCode" placeholder="Demo code"></div>
+<div class="tools"><button class="btn sm" id="siGo">Sign in (demo)</button></div><p class="msg" id="siMsg" role="status"></p>
+<p class="mut small">Wrong demo one-time code is refused. Help: Ctrl+K lists all 24 screens; every register supports search, filter, sort, add, advance and CSV export with honest empty states.</p></div></div></section>
+</main>
+<nav class="dock" aria-label="Phone dock">
+<button data-go="overview" class="on">Home</button><button data-go="cards">Cards</button><button data-go="issue">Issue</button><button data-go="labs">Labs</button><button data-go="pricing">Buy</button>
+</nav>
+<div class="buybar"><div><strong>$69.60</strong> <span class="mut small"><s>$87</s> Launch −20%</span></div><div class="sp"></div><button class="btn sm" data-go="pricing">Get BINARA kit</button></div>
+<div class="modal" id="dirModal" role="dialog" aria-label="Screen directory"><div class="box">
+<h3>BINARA · 24-screen directory</h3><p class="mut small">Ctrl+K opens this directory. Every screen below is a working demo screen.</p>
+<div id="dirGrid"><button data-go="overview">01 · Overview</button><button data-go="programs">02 · Programs</button><button data-go="cards">03 · Card register</button><button data-go="issue">04 · Issue card</button><button data-go="detail">05 · Card detail & controls</button><button data-go="auth">06 · Authorizations</button><button data-go="declines">07 · Declines & reason codes</button><button data-go="controls">08 · Spend controls & velocity</button><button data-go="tokens">09 · Tokenization & wallets</button><button data-go="secure">10 · 3-D Secure & fraud</button><button data-go="disputes">11 · Disputes & chargebacks</button><button data-go="interchange">12 · Interchange & fees</button><button data-go="settlement">13 · Settlement & reconciliation</button><button data-go="sponsor">14 · Sponsor bank & BIN ranges</button><button data-go="production">15 · Card production & fulfilment</button><button data-go="holders">16 · Cardholders & KYC</button><button data-go="api">17 · API keys & webhooks</button><button data-go="analytics">18 · Analytics</button><button data-go="labs">19 · Binara labs</button><button data-go="phone">20 · Cardholder phone app</button><button data-go="letters">21 · EN / Bangla letters</button><button data-go="quote">22 · Program quote builder</button><button data-go="pricing">23 · Kit pricing</button><button data-go="settings">24 · Settings & help</button></div>
+<div class="tools"><button class="btn sm ghost" id="dirClose">Close</button></div>
+</div></div>
+<!-- ===== MASCOT START: signature crystal mascot — delete this block to remove ===== -->
+<div id="forge-signature-mascot" title="Blouver S signature crystal" style="position:fixed;right:16px;bottom:76px;z-index:65;width:44px;height:44px;pointer-events:none">
+<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,2 40,18 24,46 8,18" fill="rgba(46,230,168,.35)" stroke="#2ee6a8" stroke-width="2"/><polygon points="24,2 32,18 24,46 16,18" fill="rgba(108,76,241,.35)"/><circle cx="19" cy="20" r="2.4" fill="#0b2e2a"/><circle cx="29" cy="20" r="2.4" fill="#0b2e2a"/></svg>
+</div>
+<!-- ===== MASCOT END ===== -->
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function fmt(n){return n.toLocaleString("en-US")}
+function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function msg(id,text,ok){var el=$(id);if(!el)return;el.textContent=text;el.className="msg "+(ok?"ok":"err")}
+/* navigation */
+function go(id){
+  $$(".screen").forEach(function(s){s.classList.toggle("on",s.id==="scr-"+id)});
+  $$(".strip button[data-go]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===id)});
+  $$(".dock button[data-go]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===id)});
+  $("dirModal").classList.remove("on");
+  try{window.scrollTo({top:0,behavior:reduced?"auto":"smooth"})}catch(e){}
+  reveal();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-go]"):null;
+  if(b)go(b.getAttribute("data-go"));
+});
+go("overview");
+/* directory */
+$("dirBtn").addEventListener("click",function(){$("dirModal").classList.add("on")});
+$("dirClose").addEventListener("click",function(){$("dirModal").classList.remove("on")});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();$("dirModal").classList.toggle("on")}
+  if(e.key==="Escape")$("dirModal").classList.remove("on");
+});
+/* theme / currency / language / mascot persistence */
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);store("binara-theme",t)}
+applyTheme(read("binara-theme")||"light");
+$("themeBtn").addEventListener("click",function(){applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")});
+var cur=read("binara-currency")||"USD";
+function applyCur(){
+  $$("[data-usd]").forEach(function(el){var v=parseFloat(el.getAttribute("data-usd"));
+    el.textContent=cur==="BDT"?("৳"+fmt(Math.round(v*124))):money(v)});
+  store("binara-currency",cur);
+}
+applyCur();
+$("curBtn").addEventListener("click",function(){cur=cur==="USD"?"BDT":"USD";applyCur()});
+var lang=read("binara-lang")||"en";
+function applyLang(){
+  $$("[data-en]").forEach(function(el){el.textContent=lang==="bn"?el.getAttribute("data-bn"):el.getAttribute("data-en")});
+  store("binara-lang",lang);
+}
+applyLang();
+$("langBtn").addEventListener("click",function(){lang=lang==="en"?"bn":"en";applyLang()});
+function applyMascot(){var m=$("forge-signature-mascot");var hide=read("binara-mascot")==="hidden";
+  if(m)m.style.display=hide?"none":"block";
+  var b=$("mascotToggle");if(b)b.textContent=hide?"Show mascot":"Hide mascot";}
+applyMascot();
+$("mascotToggle").addEventListener("click",function(){
+  var hide=read("binara-mascot")==="hidden";store("binara-mascot",hide?"shown":"hidden");applyMascot();
+  msg("mascotMsg",hide?"Mascot shown (persisted).":"Mascot hidden (persisted) — or delete its marked code block.",true);
+});
+/* counters + reveal + tilt + sparkle */
+function reveal(){$$(".reveal").forEach(function(el){el.classList.add("in")});
+  $$("[data-count]").forEach(function(el){if(el.dataset.done)return;el.dataset.done="1";
+    var target=parseFloat(el.getAttribute("data-count"));if(reduced||!target)return;
+    var start=null;function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/900);
+      var v=target*p;el.textContent=target%1?(Math.round(v*10)/10):fmt(Math.round(v));
+      if(p<1)requestAnimationFrame(step);else el.textContent=target%1?String(target):fmt(target)}
+    requestAnimationFrame(step);});}
+reveal();
+if(!reduced){
+  $$(".tilt,.plate").forEach(function(el){
+    el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform="perspective(800px) rotateY("+(x*10)+"deg) rotateX("+(-y*10)+"deg) translateY(-2px)"});
+    el.addEventListener("pointerleave",function(){el.style.transform=""});
+  });
+  var lastSpark=0;
+  document.addEventListener("pointermove",function(e){var now=Date.now();if(now-lastSpark<140)return;lastSpark=now;
+    var s=document.createElement("span");s.className="spark";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";
+    document.body.appendChild(s);setTimeout(function(){s.remove()},750);});
+}
+/* registers */
+var REGS=["programs","cards","authorizations","declines","disputes","settlements","cardholders","webhooks"];
+var NEXT={"Live":"Paused","Pilot":"Live","Active":"Frozen","Frozen":"Active","Closed":"Closed","Approved":"Settled","Insufficient funds":"Reviewed","Limit exceeded":"Reviewed","Fraud block":"Reviewed","Expired/blocked":"Reviewed","MCC blocked":"Reviewed","In review":"Won","Evidence needed":"In review","Won":"Closed","Matched":"Archived","Mismatch flagged":"Matched","Verified":"Verified","Pending":"Verified","Review":"Verified","Delivered":"Archived","Retrying":"Delivered","Paused":"Live","Settled":"Settled","Reviewed":"Reviewed","Archived":"Archived"};
+REGS.forEach(function(k){
+  var table=$(k+"-table"),q=$(k+"-q"),f=$(k+"-f");
+  var rows=$$("tr",table).map(function(tr){var td=$$("td",tr);
+    return{id:td[0].textContent,name:td[1].textContent,status:td[2].textContent.trim(),value:parseFloat(td[3].textContent.replace(/[^0-9.]/g,""))||0}});
+  var statuses=[];rows.forEach(function(r){if(statuses.indexOf(r.status)<0)statuses.push(r.status)});
+  statuses.forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;f.appendChild(o)});
+  function render(){
+    var needle=(q.value||"").toLowerCase(),st=f.value;
+    var vis=rows.filter(function(r){return(!st||r.status===st)&&(!needle||(r.id+" "+r.name+" "+r.status).toLowerCase().indexOf(needle)>=0)});
+    if(!vis.length){table.innerHTML='<tr><td colspan="5">Honest empty state — no matching demo rows. Clear search or filter to see rows again.</td></tr>';return}
+    table.innerHTML=vis.map(function(r){return "<tr><td class='mono'>"+r.id+"</td><td>"+r.name+"</td><td><span class='tag'>"+r.status+"</span></td><td class='mono'>"+fmt(r.value)+"</td><td><button class='mini' data-advance='"+k+":"+r.id+"'>Advance</button></td></tr>"}).join("");
+  }
+  q.addEventListener("input",render);f.addEventListener("change",render);
+  document.addEventListener("click",function(e){
+    var t=e.target;if(!t.getAttribute)return;
+    if(t.getAttribute("data-sort")===k){rows.sort(function(a,b){return b.value-a.value});render();msg(k+"-msg","Sorted by value (highest first).",true)}
+    if(t.getAttribute("data-csv")===k){
+      var csv="id,name,status,value\n"+rows.map(function(r){return[r.id,'"'+r.name.replace(/"/g,'""')+'"',r.status,r.value].join(",")}).join("\n");
+      try{var a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);a.download=k+"-demo.csv";document.body.appendChild(a);a.click();a.remove()}catch(err){}
+      msg(k+"-msg","CSV export ready — "+rows.length+" demo rows exported.",true);
+    }
+    if(t.getAttribute("data-add")===k){
+      var id=($(k+"-newid").value||"").trim(),name=($(k+"-newname").value||"").trim()||"New demo row";
+      var amt=parseFloat($(k+"-newamt").value)||0;
+      if(!id){msg(k+"-msg","Refused: an ID is required.",false);return}
+      if(rows.some(function(r){return r.id===id})){msg(k+"-msg","Refused: duplicate ID "+id+" already exists in this register.",false);return}
+      rows.push({id:id,name:name+" (demo)",status:statuses[0]||"Active",value:amt});render();
+      msg(k+"-msg","Added "+id+" (demo).",true);
+    }
+    var adv=t.getAttribute("data-advance");
+    if(adv&&adv.indexOf(k+":")===0){var rid=adv.slice(k.length+1);
+      var row=rows.filter(function(r){return r.id===rid})[0];
+      if(row){var nx=NEXT[row.status]||"Reviewed";row.status=nx;
+        if(statuses.indexOf(nx)<0){statuses.push(nx);var o=document.createElement("option");o.value=nx;o.textContent=nx;f.appendChild(o)}
+        render();msg(k+"-msg",rid+" advanced to "+nx+" (demo).",true)}}
+  });
+});
+/* issue card */
+var issuedTokens={"TOK-4821":1,"TOK-4822":1,"TOK-4823":1,"TOK-4824":1,"TOK-4825":1};
+$("issGo").addEventListener("click",function(){
+  var token=($("issToken").value||"").trim(),curN=parseFloat($("issCurrent").value),cap=parseFloat($("issCap").value);
+  if($("issVerified").value!=="verified"){msg("issMsg","Refused: cardholder is unverified — KYC must clear before issuance.",false);$("issOut").textContent="";return}
+  if(!token){msg("issMsg","Refused: a card token is required.",false);return}
+  if(issuedTokens[token]){msg("issMsg","Refused: duplicate token "+token+" already issued.",false);$("issOut").textContent="";return}
+  if(isNaN(curN)||isNaN(cap)||cap<=0){msg("issMsg","Refused: program cap figures must be positive numbers.",false);return}
+  if(curN>=cap){msg("issMsg","Refused: program card cap reached ("+fmt(curN)+" of "+fmt(cap)+") — raise the cap or close cards first.",false);$("issOut").textContent="";return}
+  issuedTokens[token]=1;
+  msg("issMsg","Card issued (demo) — no real card created.",true);
+  $("issOut").innerHTML="<strong>"+$("issType").value+" card "+token+"</strong> · limit "+money(parseFloat($("issLimit").value)||0)+" · program now "+fmt(curN+1)+" of "+fmt(cap)+" cards (demo pilot). Masked display only.";
+});
+/* card detail: freeze + limit + MCC */
+var frozen=false;
+$("freezeBtn").addEventListener("click",function(){
+  frozen=!frozen;$("cardStatus").textContent=frozen?"Frozen":"Active";
+  $("freezeBtn").textContent=frozen?"Unfreeze card":"Freeze card";
+  msg("limMsg",frozen?"Card TOK-4821 frozen (demo) — authorizations will decline until unfrozen.":"Card TOK-4821 unfrozen (demo) — authorizations allowed again.",true);
+});
+$("limGo").addEventListener("click",function(){
+  var v=parseFloat($("limInput").value);
+  if(isNaN(v)||v<=0){msg("limMsg","Refused: limit must be a positive amount.",false);return}
+  if(v<3250){msg("limMsg","Refused: limit "+money(v)+" is below the $3,250 already spent on TOK-4821.",false);return}
+  $("limNow").textContent=money(v).replace(".00","");
+  msg("limMsg","Limit updated to "+money(v)+" (demo) · spent $3,250 · remaining "+money(v-3250)+".",true);
+});
+$("mccGo").addEventListener("click",function(){
+  var cat=$("mccCat").value,amt=parseFloat($("mccAmt").value);
+  if(frozen){msg("mccMsg","Declined (demo): card TOK-4821 is frozen.",false);$("mccOut").textContent="Reason code: card frozen.";return}
+  if(cat==="gambling"||cat==="crypto"){msg("mccMsg","Declined (demo): MCC blocked by spend control for this category.",false);
+    $("mccOut").textContent="Reason code: MCC blocked — category not allowed on TOK-4821.";return}
+  if(isNaN(amt)||amt<=0){msg("mccMsg","Refused: amount must be positive.",false);return}
+  if(amt>1750){msg("mccMsg","Declined (demo): limit exceeded — remaining is $1,750.",false);$("mccOut").textContent="Reason code: limit exceeded.";return}
+  msg("mccMsg","Approved (demo): "+money(amt)+" authorization on TOK-4821.",true);
+  $("mccOut").textContent="Remaining after approval would be "+money(1750-amt)+" (demo).";
+});
+/* velocity */
+$("velGo").addEventListener("click",function(){
+  var c=parseFloat($("velCount").value),a=parseFloat($("velAmt").value);
+  if(isNaN(c)||isNaN(a)||c<0||a<=0){msg("velMsg","Refused: enter valid transaction count and amount.",false);return}
+  if(c>=20){msg("velMsg","Refused by velocity rule (demo): 20 transactions/day cap reached.",false);$("velOut").textContent="";return}
+  if(a>2000){msg("velMsg","Refused by velocity rule (demo): single amount over $2,000/day cap.",false);$("velOut").textContent="";return}
+  msg("velMsg","Within velocity limits (demo).",true);
+  $("velOut").textContent="Transaction "+(c+1)+" of 20 today · "+money(a)+" within the $2,000/day demo cap.";
+});
+/* tokens / 3ds / fraud */
+$("tokGo").addEventListener("click",function(){msg("tokMsg","Wallet token provisioned for TOK-4821 (demo, generic wallet) — masked •••• 4821.",true)});
+$("otpGo").addEventListener("click",function(){
+  if(($("otpInput").value||"").trim()==="0217")msg("otpMsg","3-D Secure challenge passed (demo) — authorization can proceed.",true);
+  else msg("otpMsg","Refused: wrong demo one-time code — challenge failed.",false);
+});
+var fraudOn=true;
+$("fraudBtn").addEventListener("click",function(){fraudOn=!fraudOn;
+  msg("fraudMsg","Fraud rule: "+(fraudOn?"ON":"OFF")+" (demo) — demo fraud losses $24,000 = 5 bps with rules on.",true)});
+/* disputes */
+$("dspGo").addEventListener("click",function(){
+  if(!($("dspEvidence").value||"").trim()){msg("dspMsg","Refused: dispute evidence is empty — attach evidence before submitting.",false);return}
+  msg("dspMsg","Evidence submitted for "+(($("dspId").value||"DSP-502").trim())+" (demo) — dispute moves to review.",true);
+});
+/* settlement */
+$("setGo").addEventListener("click",function(){
+  var ex=parseFloat($("setExpected").value),re=parseFloat($("setReceived").value);
+  if(isNaN(ex)||isNaN(re)){msg("setMsg","Refused: enter both settlement figures.",false);return}
+  if(ex!==re){msg("setMsg","Settlement mismatch flagged (demo): expected "+money(ex)+", received "+money(re)+", difference "+money(Math.abs(ex-re))+" — held for review, not absorbed.",false);
+    $("setOut").textContent="Status: mismatch flagged.";return}
+  msg("setMsg","Settlement matched (demo): "+money(ex)+" reconciled exactly.",true);
+  $("setOut").textContent="Status: matched.";
+});
+/* production / api */
+$("prodGo").addEventListener("click",function(){
+  var q=parseFloat($("prodQty").value);
+  if(isNaN(q)||q<1||q>50000){msg("prodMsg","Refused: production batch must be 1–50,000 cards (demo rule).",false);return}
+  msg("prodMsg","Production batch of "+fmt(q)+" physical cards queued (demo) — chip + hologram stripe plate.",true);
+});
+var keyN=4821;
+$("apiRotate").addEventListener("click",function(){keyN++;$("apiKey").textContent="binara_demo_key_••••"+keyN;
+  msg("apiMsg","Demo API key rotated — old demo key revoked.",true)});
+$("whTest").addEventListener("click",function(){msg("apiMsg","Test webhook authorization.approved delivered (demo) · 200.",true)});
+/* labs */
+function lab(id,fn){$(id+"Go").addEventListener("click",function(){fn()})}
+lab("lab1",function(){var a=parseFloat($("lab1Approved").value),t=parseFloat($("lab1Attempts").value);
+  if(isNaN(a)||isNaN(t)||t<=0||a<0||a>t){msg("lab1Msg","Refused: approved must be between 0 and attempts, attempts above 0.",false);$("lab1Out").textContent="";return}
+  msg("lab1Msg","Calculated (demo).",true);
+  $("lab1Out").innerHTML=fmt(a)+" ÷ "+fmt(t)+" = <strong>"+(a/t*100).toFixed(1)+"%</strong> approval rate.";});
+lab("lab2",function(){var s=parseFloat($("lab2Spend").value),r=parseFloat($("lab2Rate").value);
+  if(isNaN(s)||isNaN(r)||s<=0||r<=0||r>100){msg("lab2Msg","Refused: spend and rate must be positive, rate at most 100%.",false);$("lab2Out").textContent="";return}
+  msg("lab2Msg","Calculated (demo).",true);
+  $("lab2Out").innerHTML=money(s)+" × "+r+"% = <strong>"+money(s*r/100)+"</strong> interchange (demo model).";});
+lab("lab3",function(){var c=parseFloat($("lab3Cost").value),a=parseFloat($("lab3Active").value);
+  if(isNaN(c)||isNaN(a)||a<=0||c<0){msg("lab3Msg","Refused: active cards must be above 0 and cost not negative.",false);$("lab3Out").textContent="";return}
+  msg("lab3Msg","Calculated (demo).",true);
+  $("lab3Out").innerHTML=money(c)+" ÷ "+fmt(a)+" = <strong>"+money(c/a)+"</strong> platform cost per active card.";});
+lab("lab4",function(){var l=parseFloat($("lab4Loss").value),s=parseFloat($("lab4Spend").value);
+  if(isNaN(l)||isNaN(s)||s<=0||l<0){msg("lab4Msg","Refused: spend must be above 0 and losses not negative.",false);$("lab4Out").textContent="";return}
+  msg("lab4Msg","Calculated (demo).",true);
+  $("lab4Out").innerHTML=money(l)+" ÷ "+money(s)+" = <strong>"+(l/s*10000).toFixed(1).replace(".0","")+" bps</strong> ("+(l/s*100).toFixed(2)+"% of spend).";});
+/* phone tabs */
+var PHONE={Cards:"<p><strong>Cards:</strong> TOK-4821 active · remaining $1,750 · 960,000 active cards program-wide (demo).</p>",
+Spend:"<p><strong>Spend:</strong> $3,250 of $5,000 limit (65%) · program spend $48,000,000/month · avg ticket $20.00 (demo).</p>",
+Controls:"<p><strong>Controls:</strong> freeze, limit and MCC blocks — gambling and crypto categories blocked on TOK-4821 (demo).</p>",
+More:"<p><strong>More:</strong> 96.0% approval rate · disputes, statements and Bangla support (demo).</p>"};
+$$("[data-ptab]").forEach(function(b){b.addEventListener("click",function(){
+  $$("[data-ptab]").forEach(function(x){x.classList.toggle("on",x===b)});
+  $("phoneBody").innerHTML=PHONE[b.getAttribute("data-ptab")];});});
+/* quote */
+var qCouponUsed=false;
+function quoteBase(){var c=parseFloat($("qCards").value);if(isNaN(c)||c<=0)return null;return c*0.35+499}
+$("qGo").addEventListener("click",function(){
+  var base=quoteBase(),c=parseFloat($("qCards").value);
+  if(base===null){msg("qMsg","Refused: card count must be above 0.",false);return}
+  qCouponUsed=false;
+  $("qOut").textContent=money(base)+"/month";
+  $("qMath").textContent=fmt(c)+" × $0.35 = "+money(c*0.35)+" + $499 platform = "+money(base)+"/month (demo rates).";
+  msg("qMsg","Quote calculated (demo).",true);
+});
+$("qApply").addEventListener("click",function(){
+  var base=quoteBase();if(base===null){msg("qMsg","Refused: calculate a valid quote first.",false);return}
+  var code=($("qCoupon").value||"").trim().toUpperCase();
+  if(qCouponUsed){msg("qMsg","Refused: double coupon — ISSUE10 is already applied to this quote.",false);return}
+  if(code!=="ISSUE10"){msg("qMsg","Refused: bad coupon code.",false);return}
+  qCouponUsed=true;
+  $("qOut").textContent=money(base*0.9)+"/month";
+  $("qMath").textContent=money(base)+" − 10% (ISSUE10) = "+money(base*0.9)+"/month (demo).";
+  msg("qMsg","Coupon ISSUE10 applied (demo): −10%.",true);
+});
+/* checkout */
+var coCouponUsed=false,coPaid=false,coTotal=69.60;
+$("coApply").addEventListener("click",function(){
+  var code=($("coCoupon").value||"").trim().toUpperCase();
+  if(coCouponUsed){msg("coMsg","Refused: double coupon — BINARA10 is already applied.",false);return}
+  if(code!=="BINARA10"){msg("coMsg","Refused: bad coupon code.",false);return}
+  coCouponUsed=true;coTotal=62.64;$("coPay").textContent="Pay $62.64 (demo)";
+  msg("coMsg","Coupon BINARA10 applied (demo): $69.60 → $62.64.",true);
+});
+$("coPay").addEventListener("click",function(){
+  if(coPaid){msg("coMsg","Refused: double-pay — this demo order is already paid.",false);return}
+  var name=($("coName").value||"").trim(),email=($("coEmail").value||"").trim(),mob=($("coMobile").value||"").trim();
+  if(name.length<2){msg("coMsg","Refused: please enter your full name.",false);return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg("coMsg","Refused: invalid email address.",false);return}
+  if(!/^01[3-9]\d{8}$/.test(mob)){msg("coMsg","Refused: invalid BD mobile — use 01XXXXXXXXX format.",false);return}
+  coPaid=true;$("coPay").disabled=true;
+  msg("coMsg","Demo order complete — no real payment taken.",true);
+  $("coOut").innerHTML="<strong>BINARA kit · "+money(coTotal)+"</strong> via "+$("coRail").value+" · $87 list, Launch Offer −20% = $69.60"+(coCouponUsed?", BINARA10 → $62.64":"")+". Buyer customization guide included with delivery; Agency/Business licence includes full source code; Figma file in preparation for this kit.";
+});
+/* demo sign-in */
+$("siGo").addEventListener("click",function(){
+  var email=($("siEmail").value||"").trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg("siMsg","Refused: invalid email address.",false);return}
+  if(($("siCode").value||"").trim()!=="0217"){msg("siMsg","Refused: wrong demo one-time code.",false);return}
+  msg("siMsg","Signed in (demo) as "+email+" — welcome to BINARA.",true);
+});
+})();
+</script></body></html>

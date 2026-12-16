@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand: SLOTARA · Logo text: SLOTARA▦ · Tagline: Every bin. Every order. On time.
+  Fonts: Archivo (display) + Inter (body) + Hind Siliguri (Bangla) + IBM Plex Mono (SKUs/bins)
+  Demo prices: kit list $87 · Launch Offer −20% = $69.60 · demo coupon SLOTARA10 = $62.64 · BDT demo rate 124 ($87 = ৳10,788)
+  Demo fulfilment rates: $3.20/order + $1.10/unit pick & pack + $2.00/SKU/month storage · quote coupon PICK10
+  Colors live in the CSS CUSTOMIZE block below (:root light + [data-theme="dark"] lines).
+===== CUSTOMIZE END ===== -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLOTARA — Warehouse Fulfilment &amp; Inventory OS</title>
+<meta name="description" content="24-screen warehouse fulfilment dashboard: orders, waves, picking, packing, inventory, bin map, receiving, putaway, replenishment, cycle counts, carriers, 3PL billing, labour, labs and picker phone app. Demo data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors — edit here ===== */
+:root{--bg:#eef0f2;--panel:#ffffff;--panel2:#e3e7ec;--ink:#14181d;--mut:#5b6572;--line:#c9d1da;--steel:#2456a6;--steel2:#173a73;--yellow:#ffc400;--orange:#ff6b1a;--bad:#c92a1d;--good:#0b7a4b;--shadow:0 18px 42px rgba(20,24,29,.16)}
+[data-theme="dark"]{--bg:#0d1117;--panel:#161c24;--panel2:#1f2833;--ink:#f2f5f8;--mut:#9fb0c0;--line:#2c3947;--steel:#5b9bff;--steel2:#9cc2ff;--yellow:#ffd23f;--orange:#ff8a4d;--bad:#ff8a7a;--good:#4ade80;--shadow:0 18px 42px rgba(0,0,0,.55)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Hind Siliguri",sans-serif;padding-left:88px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(36,86,166,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(36,86,166,.055) 1px,transparent 1px);background-size:34px 34px}
+h1,h2,h3{font-family:Archivo,sans-serif;margin:0}button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace}.bn{font-family:"Hind Siliguri",sans-serif}.mut{color:var(--mut)}.small{font-size:.86rem}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--yellow) 0 18px,#14181d 18px 36px)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 22px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(14px);border-bottom:2px solid var(--ink)}
+.logo{font-family:Archivo;font-weight:900;letter-spacing:.14em;font-size:1.35rem}.logo b{color:var(--steel)}.logo i{color:var(--orange);font-style:normal}
+.sp{flex:1}.pillbtn{border:1.5px solid var(--line);background:var(--panel);border-radius:6px;padding:8px 13px;cursor:pointer;font-weight:700}
+.pillbtn:hover{border-color:var(--steel);color:var(--steel)}
+.btn{background:var(--steel);color:#fff;border:0;border-radius:6px;padding:11px 18px;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+[data-theme="dark"] .btn{box-shadow:4px 4px 0 #000}.btn:hover{background:var(--steel2)}.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.yellow{background:var(--yellow);color:#14181d}.btn.sm{padding:8px 13px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.mini{border:1.5px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 11px;cursor:pointer;font-weight:700;font-size:.85rem}.mini:hover{border-color:var(--orange);color:var(--orange)}
+/* left aisle rail — SLOTARA identity */
+.aislerail{position:fixed;left:0;top:0;bottom:0;width:88px;z-index:50;background:#14181d;color:#dbe4ee;display:flex;flex-direction:column;align-items:stretch;padding:10px 8px;gap:3px;overflow-y:auto}
+.aislerail .rlogo{font-family:Archivo;font-weight:900;text-align:center;color:var(--yellow);font-size:1.5rem;padding:4px 0 10px}
+.aislerail button{border:0;background:transparent;color:#aebccb;border-radius:6px;padding:7px 4px;cursor:pointer;font-weight:700;font-size:.68rem;line-height:1.25;text-align:center}
+.aislerail button .code{display:block;font-family:"IBM Plex Mono";color:var(--yellow);font-size:.66rem;letter-spacing:.08em}
+.aislerail button.on{background:var(--yellow);color:#14181d}.aislerail button.on .code{color:#14181d}
+.aislerail button:hover{color:#fff}.aislerail button.on:hover{color:#14181d}.aislerail .buy{background:var(--orange);color:#fff;margin-top:8px}
+main{max-width:1240px;margin:0 auto;padding:26px 22px 70px;position:relative}
+.screen{display:none;animation:rise .45s ease both}.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:30px;align-items:center}
+.kicker{letter-spacing:.22em;font-weight:800;color:var(--orange);font-size:.78rem;text-transform:uppercase}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4.2rem);line-height:.98;margin:10px 0;font-weight:900;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--steel)}.hero h1 u{text-decoration:none;box-shadow:inset 0 -.32em 0 var(--yellow)}
+.lede{color:var(--mut);font-size:1.05rem;line-height:1.6;max-width:58ch}
+.stitle{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:900;text-transform:uppercase;margin:8px 0}
+.stage{perspective:1100px;min-height:370px;position:relative}
+.rack{position:absolute;left:4%;top:8%;width:86%;transform-style:preserve-3d;transition:transform .18s ease;filter:drop-shadow(0 34px 44px rgba(20,24,29,.35))}
+.rack .beam{height:16px;background:var(--orange);border:2px solid #14181d;border-radius:3px;margin:0 -6px}
+.rack .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 4px;background:linear-gradient(180deg,rgba(36,86,166,.16),transparent)}
+.binbox{height:64px;border:2px solid #14181d;border-radius:4px;padding:7px;font-family:"IBM Plex Mono";font-size:.72rem;font-weight:700;color:#14181d;animation:floaty 5s ease-in-out infinite}
+.binbox small{display:block;font-weight:600;opacity:.75}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.chip{position:absolute;background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:10px 14px;box-shadow:5px 5px 0 var(--ink);font-weight:800;animation:floaty 6s ease-in-out infinite;z-index:2}
+.chip span{display:block;font-size:.72rem;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+.barcode{height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 7px,var(--ink) 7px 8px,transparent 8px 14px,var(--ink) 14px 19px,transparent 19px 23px);border-radius:3px}
+.conveyor{height:26px;border:2px solid var(--ink);border-radius:20px;background:repeating-linear-gradient(90deg,var(--panel2) 0 26px,var(--line) 26px 30px);background-size:60px 100%;animation:belt 1.6s linear infinite;margin:18px 0}
+@keyframes belt{to{background-position:60px 0}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.kpi,.card{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow)}
+.kpi{border-top:6px solid var(--yellow)}.kpi:nth-child(2){border-top-color:var(--steel)}.kpi:nth-child(3){border-top-color:var(--orange)}.kpi:nth-child(4){border-top-color:var(--good)}
+.kpi span{display:block;color:var(--mut);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.kpi strong{display:block;font-family:Archivo;font-size:1.9rem;margin:6px 0 2px}.kpi small{color:var(--mut)}
+.tilt{transition:transform .18s ease;transform-style:preserve-3d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.card h3{font-size:1.12rem;margin-bottom:8px}.card p{line-height:1.55}
+.tag{display:inline-block;background:color-mix(in srgb,var(--yellow) 34%,var(--panel));border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.bar{height:14px;background:var(--panel2);border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--steel),var(--orange));border-radius:8px;transition:width .8s ease}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select,.field input,.field select,.field textarea{border:1.5px solid var(--line);background:var(--panel);border-radius:6px;padding:10px 12px}
+.tools input{flex:1;min-width:160px}.addrow input{flex:1}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.msg{min-height:1.4em;font-weight:700}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-weight:700;font-size:.9rem}
+.out{background:var(--panel2);border:1.5px dashed var(--line);border-radius:8px;padding:14px;line-height:1.6}
+.phone{width:min(330px,100%);margin:0 auto;background:var(--panel);border:3px solid var(--ink);border-radius:34px;padding:18px;box-shadow:var(--shadow)}
+.phone .notch{width:90px;height:20px;background:var(--panel2);border-radius:12px;margin:0 auto 14px}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.ptabs button{border:1.5px solid var(--line);background:var(--panel2);border-radius:8px;padding:9px 2px;font-weight:800;font-size:.8rem;cursor:pointer}
+.ptabs button.on{background:var(--yellow);color:#14181d;border-color:var(--ink)}
+.letter{background:var(--panel);border:1.5px solid var(--line);border-left:8px solid var(--steel);border-radius:8px;padding:18px;line-height:1.65;white-space:pre-line}
+#dirOverlay{position:fixed;inset:0;background:rgba(10,14,20,.62);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:8vh 16px}
+#dirOverlay.on{display:flex}.dirbox{background:var(--panel);border-radius:14px;max-width:760px;width:100%;padding:22px;box-shadow:var(--shadow);max-height:82vh;overflow:auto}
+#dirGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+#dirGrid button{border:1.5px solid var(--line);background:var(--panel2);border-radius:8px;padding:12px;cursor:pointer;font-weight:700;text-align:left}
+#dirGrid button:hover{border-color:var(--orange)}
+.spark{position:fixed;width:7px;height:7px;border-radius:2px;background:var(--yellow);pointer-events:none;z-index:95;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) rotate(160deg);opacity:0}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
+footer{border-top:2px solid var(--ink);padding:22px;color:var(--mut);max-width:1240px;margin:0 auto}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}#dirGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){body{padding-left:0;padding-bottom:74px}.aislerail{top:auto;left:0;right:0;bottom:0;width:auto;height:66px;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:6px}.aislerail .rlogo{display:none}.aislerail button{min-width:64px}.kpis{grid-template-columns:1fr 1fr}main{padding:18px 14px 50px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/slotara-warehouse-fulfilment-inventory-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="SLOTARA — Warehouse Fulfilment &amp; Inventory OS">
+<meta property="og:description" content="24-screen warehouse fulfilment dashboard: orders, waves, picking, packing, inventory, bin map, receiving, putaway, replenishment, cycle counts, carriers, 3PL billing, labour, labs and picker phone app. Demo data labelled.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/slotara-warehouse-fulfilment-inventory-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p213.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SLOTARA — Warehouse Fulfilment &amp; Inventory OS">
+<meta name="twitter:description" content="24-screen warehouse fulfilment dashboard: orders, waves, picking, packing, inventory, bin map, receiving, putaway, replenishment, cycle counts, carriers, 3PL billing, labour, labs and picker phone app. Demo data labelled.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p213.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "SLOTARA — Warehouse Fulfilment & Inventory OS", "description": "24-screen warehouse fulfilment dashboard: orders, waves, picking, packing, inventory, bin map, receiving, putaway, replenishment, cycle counts, carriers, 3PL billing, labour, labs and picker phone app. Demo data labelled.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p213.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/slotara-warehouse-fulfilment-inventory-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/slotara-warehouse-fulfilment-inventory-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+<header class="topbar"><div class="logo">SLOT<b>ARA</b><i>▦</i></div><span class="mut small">Warehouse Fulfilment &amp; Inventory OS · demo data labelled</span><div class="sp"></div>
+<button class="pillbtn" id="dirBtn">Ctrl+K · 24 screens</button><button class="pillbtn" id="langBtn">EN / বাংলা</button><button class="pillbtn" id="curBtn">USD / ৳</button><button class="pillbtn" id="themeBtn">Dark / Light</button>
+<button class="btn yellow sm" data-go="pricing">Get this kit · <span class="price87">$87</span></button></header>
+<nav class="aislerail" aria-label="Aisle navigation"><div class="rlogo">▦</div><button data-go="overview" class="on"><span class="code">A-01</span>Overview</button><button data-go="orders" class=""><span class="code">A-02</span>Orders</button><button data-go="wave" class=""><span class="code">A-03</span>Wave builder</button><button data-go="picking" class=""><span class="code">A-04</span>Picking</button><button data-go="packing" class=""><span class="code">A-05</span>Packing</button><button data-go="inventory" class=""><span class="code">A-06</span>Inventory SKUs</button><button data-go="bins" class=""><span class="code">B-01</span>Bin map</button><button data-go="receiving" class=""><span class="code">B-02</span>Receiving ASN</button><button data-go="putaway" class=""><span class="code">B-03</span>Putaway</button><button data-go="replenish" class=""><span class="code">B-04</span>Replenishment</button><button data-go="counts" class=""><span class="code">B-05</span>Cycle counts</button><button data-go="returns" class=""><span class="code">B-06</span>Returns intake</button><button data-go="carriers" class=""><span class="code">C-01</span>Carriers</button><button data-go="clients" class=""><span class="code">C-02</span>3PL clients</button><button data-go="labour" class=""><span class="code">C-03</span>Labour</button><button data-go="exceptions" class=""><span class="code">C-04</span>Exceptions</button><button data-go="integrations" class=""><span class="code">C-05</span>Integrations</button><button data-go="analytics" class=""><span class="code">C-06</span>Analytics</button><button data-go="labs" class=""><span class="code">D-01</span>Slotara labs</button><button data-go="phone" class=""><span class="code">D-02</span>Picker phone app</button><button data-go="letters" class=""><span class="code">D-03</span>EN / Bangla letters</button><button data-go="quote" class=""><span class="code">D-04</span>Fulfilment quote</button><button data-go="pricing" class=""><span class="code">D-05</span>Kit pricing</button><button data-go="settings" class=""><span class="code">D-06</span>Settings</button></nav><main><section class="screen" id="scr-overview" data-label="Overview">
+<div class="hero"><div><p class="kicker">Warehouse fulfilment · demo month</p>
+<h1>Every <em>bin.</em><br>Every order.<br><u>On time.</u></h1>
+<p class="lede">SLOTARA runs the floor for e-commerce brands, 3PLs and wholesale distributors: orders become waves, waves become picks, picks become labelled parcels — with inventory truth in every bin. Demo figures, labelled demo.</p>
+<p><button class="btn" data-go="wave">Build a wave</button> <button class="btn ghost" data-go="bins">Open bin map</button></p>
+<p class="small mut">10,000 orders · 25,000 units (2.5 per order) · 9,850 shipped on time (98.5%) · 150 late · returns 400 (4.0%)</p></div>
+<div class="stage" id="stage"><div class="rack" id="rack"><div class="beam"></div><div class="shelf"><div class="binbox" style="background:#ffc400;animation-delay:0.0s">A-03-12<small>MUG-AUR-04 · 930 avail</small></div><div class="binbox" style="background:#7fb2ff;animation-delay:0.35s">B-07-02<small>TEE-ORG-M · 2,860</small></div><div class="binbox" style="background:#ff9d6b;animation-delay:0.7s">C-02-09<small>LAMP-NOVA-1 · low</small></div><div class="binbox" style="background:#9be3b8;animation-delay:1.0499999999999998s">D-01-03<small>SER-VIT-30 · FEFO</small></div></div><div class="beam"></div><div class="shelf"><div class="binbox" style="background:#ffe27a;animation-delay:1.4s">A-05-08<small>Ceramics · 78% full</small></div><div class="binbox" style="background:#a8c8ff;animation-delay:1.75s">B-11-05<small>BAG-CAN-22 · 1,735</small></div><div class="binbox" style="background:#ffb38a;animation-delay:2.0999999999999996s">E-BULK-4<small>Wholesale pallets</small></div><div class="binbox" style="background:#f3b8b8;animation-delay:2.4499999999999997s">Q-HOLD-1<small>Quarantine · 6 units</small></div></div><div class="beam"></div>
+<div class="barcode" style="margin:14px 4px 4px"></div><p class="mono small" style="text-align:center">WAVE-4821 · 240 orders · 600 units</p></div>
+<div class="chip" style="right:0;top:2%"><span>Pick accuracy</span>99.6%</div>
+<div class="chip" style="left:0;bottom:4%;animation-delay:1.2s"><span>Bin occupancy</span>4,992 / 6,400 · 78%</div></div></div>
+<div class="conveyor" aria-hidden="true"></div>
+<div class="kpis"><div class="kpi tilt"><span>Orders shipped</span><strong data-count="9850">9,850</strong><small>of 10,000 demo orders · 98.5% on time</small></div><div class="kpi tilt"><span>Units picked</span><strong data-count="25000">25,000</strong><small>2.5 units per order · 100 errors = 99.6% accuracy</small></div><div class="kpi tilt"><span>SKUs on hand</span><strong data-count="4800">4,800</strong><small>96,000 units · average 20 per SKU</small></div><div class="kpi tilt"><span>Fulfilment revenue</span><strong data-count="69100">$69,100</strong><small>$32,000 orders + $27,500 pick/pack + $9,600 storage</small></div></div>
+<div class="grid3 reveal">
+<div class="card tilt"><h3>Needs attention</h3><p><span class="tag">Low stock</span> LAMP-NOVA-1 down to 214 units in bin C-02-09.</p><p><span class="tag">FEFO</span> 120 SER-VIT-30 units move first — expiry watch.</p><p><span class="tag">Quarantine</span> 6 crushed MUG-AUR-04 units in Q-HOLD-1.</p></div>
+<div class="card tilt"><h3>Channel mix (demo)</h3><p>Own store 4,000 orders (40%)</p><div class="bar"><i style="width:40%"></i></div><p>Marketplace 3,500 (35%) · Wholesale 1,500 (15%) · Social 1,000 (10%)</p><div class="bar"><i style="width:35%"></i></div></div>
+<div class="card tilt"><h3>Hero SKU</h3><p><strong>Aurora Ceramic Mug Set</strong> <span class="mono">MUG-AUR-04</span></p><p>On hand 1,240 · reserved 310 · <strong>available 930</strong> · bin A-03-12 · velocity 62/day = <strong>15.0 days cover</strong> · reorder point 400.</p></div>
+</div></section><section class="screen" id="scr-orders" data-label="Orders"><p class="kicker">Aisle A · demand</p><h2 class="stitle">Orders</h2><p class="lede">Every channel lands in one queue. Search, filter, add, advance and Export CSV — duplicate IDs are refused with the exact reason.</p><div class="kpis"><div class="kpi tilt"><span>Orders</span><strong data-count="10000">10,000</strong><small>demo month, all channels</small></div><div class="kpi tilt"><span>On time</span><strong data-count="98.5">98.5%</strong><small>9,850 of 10,000</small></div><div class="kpi tilt"><span>Late</span><strong data-count="150">150</strong><small>1.5% — chased daily</small></div><div class="kpi tilt"><span>Returns</span><strong data-count="400">400</strong><small>4.0% of orders</small></div></div><div class="card reg" data-reg="orders"><div class="reghead"><h3>Orders register</h3><span class="mut small">Search, filter, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="orders-q" placeholder="Search order…" aria-label="Search orders"><select id="orders-f" aria-label="Filter orders"><option value="">All statuses</option></select><button class="mini" data-csv="orders">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Qty / value</th><th>Action</th></tr></thead><tbody id="orders-table"><tr><td class="mono">ORD-98412</td><td>Northwind Traders</td><td><span class="tag">Picking</span></td><td class="mono">184</td><td><button class="mini" data-advance="orders:ORD-98412">Advance</button></td></tr><tr><td class="mono">ORD-98413</td><td>Mira Rahman · Dhaka</td><td><span class="tag">Packed</span></td><td class="mono">96</td><td><button class="mini" data-advance="orders:ORD-98413">Advance</button></td></tr><tr><td class="mono">ORD-98414</td><td>Atlas Retail</td><td><span class="tag">Wave queued</span></td><td class="mono">240</td><td><button class="mini" data-advance="orders:ORD-98414">Advance</button></td></tr><tr><td class="mono">ORD-98415</td><td>Sora Living</td><td><span class="tag">Dispatched</span></td><td class="mono">132</td><td><button class="mini" data-advance="orders:ORD-98415">Advance</button></td></tr><tr><td class="mono">ORD-98416</td><td>Bengal Home</td><td><span class="tag">On hold</span></td><td class="mono">58</td><td><button class="mini" data-advance="orders:ORD-98416">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="orders-newid" placeholder="New ID e.g. NEW-9999"><input id="orders-newname" placeholder="New order name"><input id="orders-newamt" type="number" placeholder="Qty"><button class="btn sm" data-add="orders">Add order</button></div>
+<p class="msg" id="orders-msg" role="status"></p></div></section><section class="screen" id="scr-wave" data-label="Wave builder"><p class="kicker">Aisle A · planning</p><h2 class="stitle">Wave builder</h2><p class="lede">Group orders into a pick wave sized to the team on the floor. Capacity maths is shown open — an oversized wave is refused, never silently split.</p>
+<div class="grid2"><div class="card"><h3>Release WAVE-4821 (demo)</h3>
+<div class="field"><label for="waveOrders">Orders in wave</label><input id="waveOrders" type="number" value="240"></div>
+<div class="field"><label for="waveUnits">Units per order</label><input id="waveUnits" type="number" step="0.1" value="2.5"></div>
+<div class="field"><label for="wavePickers">Pickers assigned</label><input id="wavePickers" type="number" value="4"></div>
+<div class="field"><label for="waveRate">Picks per picker per hour</label><input id="waveRate" type="number" step="0.5" value="62.5"></div>
+<p><button class="btn" id="waveCalc">Check capacity</button> <button class="btn yellow" id="waveRelease">Release wave</button></p>
+<p class="msg" id="waveMsg" role="status"></p></div>
+<div class="card"><h3>Capacity maths</h3><div class="out" id="waveOut">240 orders × 2.5 units = 600 units · 4 pickers × 62.5 picks/hour = 250 picks/hour · estimated 2.4 hours · 150 units per picker.</div>
+<p class="mut small">Shift limit in this demo: 4.0 hours per wave. A wave needing longer, zero pickers, or non-positive orders is refused with the exact shortfall.</p>
+<div class="barcode"></div><p class="mono small">WAVE-4821 · cut-off 16:00 · carrier City Courier</p></div></div></section><section class="screen" id="scr-picking" data-label="Picking"><p class="kicker">Aisle B · execution</p><h2 class="stitle">Picking</h2><p class="lede">Scan-to-confirm picking: the bin and SKU must match the task, and you cannot pick more than the wave holds. Wrong scans are refused on the spot.</p>
+<div class="grid2"><div class="card"><h3>Pick task PK-4821-07 (demo)</h3>
+<p>Go to bin <strong class="mono">A-03-12</strong> · pick <strong>12 × MUG-AUR-04</strong> Aurora Ceramic Mug Set for order ORD-98412.</p>
+<div class="field"><label for="pickBin">Scanned bin</label><input id="pickBin" value="A-03-12"></div>
+<div class="field"><label for="pickSku">Scanned SKU</label><input id="pickSku" value="MUG-AUR-04"></div>
+<div class="field"><label for="pickQty">Quantity picked</label><input id="pickQty" type="number" value="12"></div>
+<p><button class="btn" id="pickConfirm">Confirm pick</button></p><p class="msg" id="pickMsg" role="status"></p></div>
+<div class="card"><h3>Wave progress</h3><p><strong id="pickDone">0</strong> of 600 units picked in WAVE-4821 · accuracy target 99.6% (100 errors per 25,000 units in the demo month).</p>
+<div class="bar"><i id="pickBar" style="width:0%"></i></div>
+<p class="mut">Short pick? Log it as an exception — EXC-902 shows the recount flow for TEE-ORG-M (14 units).</p>
+<p><button class="btn ghost" data-go="exceptions">Open exceptions</button></p></div></div></section><section class="screen" id="scr-packing" data-label="Packing & labels"><p class="kicker">Aisle B · execution</p><h2 class="stitle">Packing & labels</h2><p class="lede">Cartonisation, weight check and carrier label in one station. A parcel more than 10% over expected weight stops for a recount.</p>
+<div class="grid2"><div class="card"><h3>Pack station 3 · ORD-98413 (demo)</h3>
+<p>Mira Rahman · Dhaka · 2 units · expected weight <strong>1.80 kg</strong> · carton C2 · COD ৳2,450 demo.</p>
+<div class="field"><label for="packWeight">Scale weight (kg)</label><input id="packWeight" type="number" step="0.01" value="1.84"></div>
+<div class="field"><label for="packCarrier">Carrier</label><select id="packCarrier"><option>City Courier · same-day Dhaka</option><option>Nationwide Express</option><option>COD Partners BD</option></select></div>
+<p><button class="btn" id="packLabel">Print label</button></p><p class="msg" id="packMsg" role="status"></p></div>
+<div class="card"><h3>Label preview</h3><div class="out"><strong>SLOTARA FULFILMENT · DEMO</strong><br>ORD-98413 · Mira Rahman · Dhaka<br><span class="mono">DSP-5521 · City Courier</span><div class="barcode" style="margin:10px 0"></div><span class="mono small">1.80 kg expected · tolerance ±10% (1.62–1.98 kg)</span></div>
+<p class="mut small">bKash / Nagad / COD demo rails on the customer side; no real payment is taken in this kit.</p></div></div></section><section class="screen" id="scr-inventory" data-label="Inventory SKUs"><p class="kicker">Aisle C · stock truth</p><h2 class="stitle">Inventory SKUs</h2><p class="lede">On hand, reserved and available — never one blurry number. Hero SKU MUG-AUR-04: 1,240 on hand − 310 reserved = 930 available, 15.0 days cover at 62/day.</p><div class="kpis"><div class="kpi tilt"><span>SKUs</span><strong data-count="4800">4,800</strong><small>96,000 units on hand</small></div><div class="kpi tilt"><span>Avg per SKU</span><strong data-count="20">20</strong><small>96,000 / 4,800</small></div><div class="kpi tilt"><span>Hero available</span><strong data-count="930">930</strong><small>MUG-AUR-04 · bin A-03-12</small></div><div class="kpi tilt"><span>Days cover</span><strong data-count="15">15.0</strong><small>930 / 62 per day</small></div></div><div class="card reg" data-reg="inventory"><div class="reghead"><h3>Inventory SKU register</h3><span class="mut small">Search, filter, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="inventory-q" placeholder="Search SKU…" aria-label="Search inventory"><select id="inventory-f" aria-label="Filter inventory"><option value="">All statuses</option></select><button class="mini" data-csv="inventory">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Qty / value</th><th>Action</th></tr></thead><tbody id="inventory-table"><tr><td class="mono">MUG-AUR-04</td><td>Aurora Ceramic Mug Set · bin A-03-12</td><td><span class="tag">Healthy</span></td><td class="mono">1,240</td><td><button class="mini" data-advance="inventory:MUG-AUR-04">Advance</button></td></tr><tr><td class="mono">TEE-ORG-M</td><td>Organic Cotton Tee M · bin B-07-02</td><td><span class="tag">Healthy</span></td><td class="mono">2,860</td><td><button class="mini" data-advance="inventory:TEE-ORG-M">Advance</button></td></tr><tr><td class="mono">LAMP-NOVA-1</td><td>Nova Desk Lamp · bin C-02-09</td><td><span class="tag">Low stock</span></td><td class="mono">214</td><td><button class="mini" data-advance="inventory:LAMP-NOVA-1">Advance</button></td></tr><tr><td class="mono">BAG-CAN-22</td><td>Canvas Tote · bin B-11-05</td><td><span class="tag">Healthy</span></td><td class="mono">1,735</td><td><button class="mini" data-advance="inventory:BAG-CAN-22">Advance</button></td></tr><tr><td class="mono">SER-VIT-30</td><td>Vitamin C Serum 30ml · bin D-01-03</td><td><span class="tag">Expiry watch</span></td><td class="mono">640</td><td><button class="mini" data-advance="inventory:SER-VIT-30">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="inventory-newid" placeholder="New ID e.g. NEW-9999"><input id="inventory-newname" placeholder="New SKU name"><input id="inventory-newamt" type="number" placeholder="Qty"><button class="btn sm" data-add="inventory">Add SKU</button></div>
+<p class="msg" id="inventory-msg" role="status"></p></div></section><section class="screen" id="scr-bins" data-label="Bin map"><p class="kicker">Aisle C · locations</p><h2 class="stitle">Bin map</h2><p class="lede">6,400 bin locations, 4,992 occupied = 78% occupancy. Hot bins near packing, bulk at the back, quarantine locked away from sellable stock.</p><div class="grid3 reveal"><div class="card tilt"><h3 class="mono">A-03-12</h3><p>Ceramics · MUG-AUR-04 · 930 available</p><div class="bar"><i style="width:78%"></i></div><p class="small mut">78% full</p></div><div class="card tilt"><h3 class="mono">B-07-02</h3><p>Apparel · TEE-ORG-M · 2,860 units</p><div class="bar"><i style="width:92%"></i></div><p class="small mut">92% full</p></div><div class="card tilt"><h3 class="mono">C-02-09</h3><p>Lighting · LAMP-NOVA-1 · low stock 214</p><div class="bar"><i style="width:34%"></i></div><p class="small mut">34% full</p></div><div class="card tilt"><h3 class="mono">D-01-03</h3><p>Beauty · SER-VIT-30 · FEFO first</p><div class="bar"><i style="width:61%"></i></div><p class="small mut">61% full</p></div><div class="card tilt"><h3 class="mono">E-BULK-4</h3><p>Wholesale pallets · 12 pallets</p><div class="bar"><i style="width:85%"></i></div><p class="small mut">85% full</p></div><div class="card tilt"><h3 class="mono">Q-HOLD-1</h3><p>Quarantine · 6 damaged units</p><div class="bar"><i style="width:12%"></i></div><p class="small mut">12% full</p></div></div><div class="card"><h3>Slotting rule (demo)</h3><p>Velocity A SKUs (top 20% by picks) live in aisles A–B within 30 metres of packing; C SKUs go to bulk zone E. Re-slot monthly from pick data — the labs screen shows the maths.</p></div></section><section class="screen" id="scr-receiving" data-label="Receiving ASN"><p class="kicker">Dock · inbound</p><h2 class="stitle">Receiving ASN</h2><p class="lede">Book the dock before the truck arrives. Advance notices, carton counts and damage quarantine at the door — 6 crushed units never reach a sellable bin.</p><div class="card reg" data-reg="receiving"><div class="reghead"><h3>Receiving ASN register</h3><span class="mut small">Search, filter, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="receiving-q" placeholder="Search ASN…" aria-label="Search receiving"><select id="receiving-f" aria-label="Filter receiving"><option value="">All statuses</option></select><button class="mini" data-csv="receiving">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Qty / value</th><th>Action</th></tr></thead><tbody id="receiving-table"><tr><td class="mono">ASN-7712</td><td>Ceramic Works Ltd · 40 cartons</td><td><span class="tag">Dock booked</span></td><td class="mono">40</td><td><button class="mini" data-advance="receiving:ASN-7712">Advance</button></td></tr><tr><td class="mono">ASN-7713</td><td>Textile House · 120 cartons</td><td><span class="tag">In transit</span></td><td class="mono">120</td><td><button class="mini" data-advance="receiving:ASN-7713">Advance</button></td></tr><tr><td class="mono">ASN-7714</td><td>Nova Lighting · 18 pallets</td><td><span class="tag">Checking</span></td><td class="mono">18</td><td><button class="mini" data-advance="receiving:ASN-7714">Advance</button></td></tr><tr><td class="mono">ASN-7715</td><td>Bengal Home · 64 cartons</td><td><span class="tag">Putaway</span></td><td class="mono">64</td><td><button class="mini" data-advance="receiving:ASN-7715">Advance</button></td></tr><tr><td class="mono">ASN-7716</td><td>Sora Living · 22 cartons</td><td><span class="tag">Booked</span></td><td class="mono">22</td><td><button class="mini" data-advance="receiving:ASN-7716">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="receiving-newid" placeholder="New ID e.g. NEW-9999"><input id="receiving-newname" placeholder="New ASN name"><input id="receiving-newamt" type="number" placeholder="Qty"><button class="btn sm" data-add="receiving">Add ASN</button></div>
+<p class="msg" id="receiving-msg" role="status"></p></div></section><section class="screen" id="scr-putaway" data-label="Putaway"><p class="kicker">Dock · inbound</p><h2 class="stitle">Putaway</h2><p class="lede">Directed putaway sends each carton to the right bin — and refuses a bin that would overflow. Bin B-07-02 is 92% full, so apparel overflow routes to B-11-05.</p>
+<div class="grid2"><div class="card"><h3>Put away ASN-7715 (demo)</h3>
+<div class="field"><label for="putBin">Target bin</label><select id="putBin"><option value="92">B-07-02 · 92% full</option><option value="61">D-01-03 · 61% full</option><option value="34">C-02-09 · 34% full</option></select></div>
+<div class="field"><label for="putQty">Cartons to put away</label><input id="putQty" type="number" value="64"></div>
+<div class="field"><label for="putCap">Cartons the bin can still hold at 100%</label><input id="putCap" type="number" value="80"></div>
+<p><button class="btn" id="putGo">Confirm putaway</button></p><p class="msg" id="putMsg" role="status"></p></div>
+<div class="card"><h3>How the guard works</h3><div class="out" id="putOut">64 cartons into a bin with room for 80 at 100%: projected fill is checked before anything moves. Over 100% is refused with the exact overflow.</div>
+<p class="mut small">Damaged cartons go to Q-HOLD-1 quarantine with an exception record, never into sellable bins.</p></div></div></section><section class="screen" id="scr-replenish" data-label="Replenishment"><p class="kicker">Aisle C · stock truth</p><h2 class="stitle">Replenishment</h2><p class="lede">Pick faces refill from reserve before they empty. MUG-AUR-04 reorder point is 400 available; at 930 available and 62/day, the next purchase order is due in about 8.5 days.</p>
+<div class="grid2"><div class="card"><h3>Refill pick face A-03-12 (demo)</h3>
+<p>Available <strong>930</strong> · reserve holds <strong>310</strong> · pick face capacity 1,200.</p>
+<div class="field"><label for="repQty">Units to move from reserve</label><input id="repQty" type="number" value="200"></div>
+<p><button class="btn" id="repGo">Move to pick face</button></p><p class="msg" id="repMsg" role="status"></p></div>
+<div class="card"><h3>Reorder maths</h3><div class="out">Days to reorder point: (930 − 400) / 62 = 8.5 days.<br>Safety stock: 62/day × 6 lead days × 0.5 = 186 units.<br>EOQ: √(2 × 18,000 × $45 / $2.50) = 805 units per order.</div>
+<p class="mut small">Moving more than the 310 reserve units, or past the 1,200 pick-face capacity, is refused with the exact limit.</p></div></div></section><section class="screen" id="scr-counts" data-label="Cycle counts"><p class="kicker">Aisle D · accuracy</p><h2 class="stitle">Cycle counts</h2><p class="lede">Count a little every day instead of closing for stocktake. Variance over 1% opens a recount — aisle B is in variance review now.</p><div class="card reg" data-reg="counts"><div class="reghead"><h3>Cycle count register</h3><span class="mut small">Search, filter, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="counts-q" placeholder="Search count…" aria-label="Search counts"><select id="counts-f" aria-label="Filter counts"><option value="">All statuses</option></select><button class="mini" data-csv="counts">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Qty / value</th><th>Action</th></tr></thead><tbody id="counts-table"><tr><td class="mono">CNT-3301</td><td>Aisle A · ceramics</td><td><span class="tag">Counting</span></td><td class="mono">312</td><td><button class="mini" data-advance="counts:CNT-3301">Advance</button></td></tr><tr><td class="mono">CNT-3302</td><td>Aisle B · apparel</td><td><span class="tag">Variance review</span></td><td class="mono">486</td><td><button class="mini" data-advance="counts:CNT-3302">Advance</button></td></tr><tr><td class="mono">CNT-3303</td><td>Aisle C · lighting</td><td><span class="tag">Scheduled</span></td><td class="mono">204</td><td><button class="mini" data-advance="counts:CNT-3303">Advance</button></td></tr><tr><td class="mono">CNT-3304</td><td>Aisle D · beauty</td><td><span class="tag">Counted</span></td><td class="mono">158</td><td><button class="mini" data-advance="counts:CNT-3304">Advance</button></td></tr><tr><td class="mono">CNT-3305</td><td>Bulk zone E</td><td><span class="tag">Scheduled</span></td><td class="mono">96</td><td><button class="mini" data-advance="counts:CNT-3305">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="counts-newid" placeholder="New ID e.g. NEW-9999"><input id="counts-newname" placeholder="New count name"><input id="counts-newamt" type="number" placeholder="Qty"><button class="btn sm" data-add="counts">Add count</button></div>
+<p class="msg" id="counts-msg" role="status"></p></div></section><section class="screen" id="scr-returns" data-label="Returns intake"><p class="kicker">Dock · reverse</p><h2 class="stitle">Returns intake</h2><p class="lede">400 returns in the demo month (4.0% of orders) graded at the door: resell, refurbish, quarantine. Grade decides the bin — damaged stock never mixes with sellable.</p>
+<div class="grid3 reveal">
+<div class="card tilt"><h3>Grade A · resell</h3><p><strong>288 units (72%)</strong> back to sellable bins same day after inspection.</p><div class="bar"><i style="width:72%"></i></div></div>
+<div class="card tilt"><h3>Grade B · refurbish</h3><p><strong>72 units (18%)</strong> repack, steam, retest — then resell or outlet.</p><div class="bar"><i style="width:18%"></i></div></div>
+<div class="card tilt"><h3>Grade C · quarantine</h3><p><strong>40 units (10%)</strong> to Q-HOLD-1 with photos and a supplier claim.</p><div class="bar"><i style="width:10%"></i></div></div></div>
+<div class="card"><h3>Grade a return (demo)</h3>
+<div class="field"><label for="retOrder">Order ID</label><input id="retOrder" value="ORD-98390"></div>
+<div class="field"><label for="retGrade">Grade</label><select id="retGrade"><option value="A">A · resell</option><option value="B">B · refurbish</option><option value="C">C · quarantine</option></select></div>
+<p><button class="btn" id="retGo">Book return in</button></p><p class="msg" id="retMsg" role="status"></p></div></section><section class="screen" id="scr-carriers" data-label="Carriers & dispatch"><p class="kicker">Dock · outbound</p><h2 class="stitle">Carriers & dispatch</h2><p class="lede">Manifests close by cut-off, not by hope. 1,020 parcels on today’s demo manifests across five carriers.</p><div class="card reg" data-reg="carriers"><div class="reghead"><h3>Carrier & dispatch register</h3><span class="mut small">Search, filter, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="carriers-q" placeholder="Search dispatch…" aria-label="Search carriers"><select id="carriers-f" aria-label="Filter carriers"><option value="">All statuses</option></select><button class="mini" data-csv="carriers">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Qty / value</th><th>Action</th></tr></thead><tbody id="carriers-table"><tr><td class="mono">DSP-5521</td><td>City Courier · same-day Dhaka</td><td><span class="tag">Loading</span></td><td class="mono">184</td><td><button class="mini" data-advance="carriers:DSP-5521">Advance</button></td></tr><tr><td class="mono">DSP-5522</td><td>Nationwide Express</td><td><span class="tag">Dispatched</span></td><td class="mono">420</td><td><button class="mini" data-advance="carriers:DSP-5522">Advance</button></td></tr><tr><td class="mono">DSP-5523</td><td>COD Partners BD</td><td><span class="tag">Manifest open</span></td><td class="mono">356</td><td><button class="mini" data-advance="carriers:DSP-5523">Advance</button></td></tr><tr><td class="mono">DSP-5524</td><td>Wholesale Freight</td><td><span class="tag">Booked</span></td><td class="mono">12</td><td><button class="mini" data-advance="carriers:DSP-5524">Advance</button></td></tr><tr><td class="mono">DSP-5525</td><td>Returns Pickup</td><td><span class="tag">En route</span></td><td class="mono">48</td><td><button class="mini" data-advance="carriers:DSP-5525">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="carriers-newid" placeholder="New ID e.g. NEW-9999"><input id="carriers-newname" placeholder="New dispatch name"><input id="carriers-newamt" type="number" placeholder="Qty"><button class="btn sm" data-add="carriers">Add dispatch</button></div>
+<p class="msg" id="carriers-msg" role="status"></p></div></section><section class="screen" id="scr-clients" data-label="3PL clients & billing"><p class="kicker">Office · 3PL</p><h2 class="stitle">3PL clients & billing</h2><p class="lede">Transparent per-order, per-unit and per-SKU billing. The demo month: $32,000 + $27,500 + $9,600 = $69,100, every line traceable to a count.</p>
+<div class="grid3 reveal">
+<div class="card tilt"><h3>Order fee</h3><p><strong>$3.20 × 10,000 orders = $32,000</strong></p><p class="mut">Pick wave, pack station, label and manifest included.</p></div>
+<div class="card tilt"><h3>Pick &amp; pack</h3><p><strong>$1.10 × 25,000 units = $27,500</strong></p><p class="mut">2.5 units per order average in the demo month.</p></div>
+<div class="card tilt"><h3>Storage</h3><p><strong>$2.00 × 4,800 SKUs = $9,600</strong></p><p class="mut">Per SKU per month, bin occupancy 78%.</p></div></div>
+<div class="card"><h3>Client statement (demo)</h3><div class="out">Northwind Traders · 1,840 orders · 4,600 units · 612 SKUs<br>Order fees $5,888.00 + pick &amp; pack $5,060.00 + storage $1,224.00 = <strong>$12,172.00</strong> for the demo month.</div>
+<p class="mut small">No hidden lines: every fee multiplies a count the client can audit in this dashboard.</p></div></section><section class="screen" id="scr-labour" data-label="Labour & shifts"><p class="kicker">Office · people</p><h2 class="stitle">Labour & shifts</h2><p class="lede">24 pickers across two shifts at 62.5 picks per hour. Labour cost per pick: $18.00 / 62.5 = $0.29; per order at 2.5 units = $0.72.</p><div class="card reg" data-reg="labour"><div class="reghead"><h3>Labour & shift register</h3><span class="mut small">Search, filter, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="labour-q" placeholder="Search shift…" aria-label="Search labour"><select id="labour-f" aria-label="Filter labour"><option value="">All statuses</option></select><button class="mini" data-csv="labour">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Qty / value</th><th>Action</th></tr></thead><tbody id="labour-table"><tr><td class="mono">SHF-101</td><td>Morning pick team · 12 pickers</td><td><span class="tag">On floor</span></td><td class="mono">12</td><td><button class="mini" data-advance="labour:SHF-101">Advance</button></td></tr><tr><td class="mono">SHF-102</td><td>Packing team · 6 packers</td><td><span class="tag">On floor</span></td><td class="mono">6</td><td><button class="mini" data-advance="labour:SHF-102">Advance</button></td></tr><tr><td class="mono">SHF-103</td><td>Receiving crew · 4</td><td><span class="tag">Dock 2</span></td><td class="mono">4</td><td><button class="mini" data-advance="labour:SHF-103">Advance</button></td></tr><tr><td class="mono">SHF-104</td><td>Evening pick team · 12 pickers</td><td><span class="tag">Scheduled</span></td><td class="mono">12</td><td><button class="mini" data-advance="labour:SHF-104">Advance</button></td></tr><tr><td class="mono">SHF-105</td><td>Cycle count pair</td><td><span class="tag">Aisle B</span></td><td class="mono">2</td><td><button class="mini" data-advance="labour:SHF-105">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="labour-newid" placeholder="New ID e.g. NEW-9999"><input id="labour-newname" placeholder="New shift name"><input id="labour-newamt" type="number" placeholder="Qty"><button class="btn sm" data-add="labour">Add shift</button></div>
+<p class="msg" id="labour-msg" role="status"></p></div></section><section class="screen" id="scr-exceptions" data-label="Exceptions"><p class="kicker">Floor · control</p><h2 class="stitle">Exceptions</h2><p class="lede">Damage, short picks, unreadable labels, expiry risk and bin overflow — each with an owner and a next step, none buried in chat.</p><div class="card reg" data-reg="exceptions"><div class="reghead"><h3>Exception & damage register</h3><span class="mut small">Search, filter, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="exceptions-q" placeholder="Search exception…" aria-label="Search exceptions"><select id="exceptions-f" aria-label="Filter exceptions"><option value="">All statuses</option></select><button class="mini" data-csv="exceptions">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Qty / value</th><th>Action</th></tr></thead><tbody id="exceptions-table"><tr><td class="mono">EXC-901</td><td>Crushed carton · MUG-AUR-04</td><td><span class="tag">Quarantined</span></td><td class="mono">6</td><td><button class="mini" data-advance="exceptions:EXC-901">Advance</button></td></tr><tr><td class="mono">EXC-902</td><td>Short pick · TEE-ORG-M</td><td><span class="tag">Recount</span></td><td class="mono">14</td><td><button class="mini" data-advance="exceptions:EXC-902">Advance</button></td></tr><tr><td class="mono">EXC-903</td><td>Label unreadable · ORD-98415</td><td><span class="tag">Reprinted</span></td><td class="mono">1</td><td><button class="mini" data-advance="exceptions:EXC-903">Advance</button></td></tr><tr><td class="mono">EXC-904</td><td>Expiry risk · SER-VIT-30</td><td><span class="tag">FEFO move</span></td><td class="mono">120</td><td><button class="mini" data-advance="exceptions:EXC-904">Advance</button></td></tr><tr><td class="mono">EXC-905</td><td>Bin overflow · B-07-02</td><td><span class="tag">Relocating</span></td><td class="mono">48</td><td><button class="mini" data-advance="exceptions:EXC-905">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="exceptions-newid" placeholder="New ID e.g. NEW-9999"><input id="exceptions-newname" placeholder="New exception name"><input id="exceptions-newamt" type="number" placeholder="Qty"><button class="btn sm" data-add="exceptions">Add exception</button></div>
+<p class="msg" id="exceptions-msg" role="status"></p></div></section><section class="screen" id="scr-integrations" data-label="Integrations & API"><p class="kicker">Office · systems</p><h2 class="stitle">Integrations & API</h2><p class="lede">Channel connectors feed the order queue: own store 4,000 · marketplace 3,500 · wholesale 1,500 · social 1,000 = 10,000 demo orders.</p><div class="card reg" data-reg="integrations"><div class="reghead"><h3>Integration & API register</h3><span class="mut small">Search, filter, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="integrations-q" placeholder="Search integration…" aria-label="Search integrations"><select id="integrations-f" aria-label="Filter integrations"><option value="">All statuses</option></select><button class="mini" data-csv="integrations">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Qty / value</th><th>Action</th></tr></thead><tbody id="integrations-table"><tr><td class="mono">INT-201</td><td>Own store connector</td><td><span class="tag">Connected</span></td><td class="mono">4,000</td><td><button class="mini" data-advance="integrations:INT-201">Advance</button></td></tr><tr><td class="mono">INT-202</td><td>Marketplace connector</td><td><span class="tag">Connected</span></td><td class="mono">3,500</td><td><button class="mini" data-advance="integrations:INT-202">Advance</button></td></tr><tr><td class="mono">INT-203</td><td>Wholesale portal</td><td><span class="tag">Connected</span></td><td class="mono">1,500</td><td><button class="mini" data-advance="integrations:INT-203">Advance</button></td></tr><tr><td class="mono">INT-204</td><td>Social commerce inbox</td><td><span class="tag">Connected</span></td><td class="mono">1,000</td><td><button class="mini" data-advance="integrations:INT-204">Advance</button></td></tr><tr><td class="mono">INT-205</td><td>Carrier label API</td><td><span class="tag">Connected</span></td><td class="mono">1,020</td><td><button class="mini" data-advance="integrations:INT-205">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="integrations-newid" placeholder="New ID e.g. NEW-9999"><input id="integrations-newname" placeholder="New integration name"><input id="integrations-newamt" type="number" placeholder="Qty"><button class="btn sm" data-add="integrations">Add integration</button></div>
+<p class="msg" id="integrations-msg" role="status"></p></div>
+<div class="card"><h3>Stock sync check (demo)</h3>
+<div class="field"><label for="apiSku">SKU to check</label><input id="apiSku" value="MUG-AUR-04"></div>
+<p><button class="btn" id="apiGo">Check available stock</button></p><p class="msg" id="apiMsg" role="status"></p>
+<p class="mut small">Unknown SKUs are refused honestly — the API never invents stock.</p></div></section><section class="screen" id="scr-analytics" data-label="Analytics"><p class="kicker">Office · insight</p><h2 class="stitle">Analytics</h2><p class="lede">The demo month in one view: 10,000 orders, 25,000 units, 98.5% on time, 99.6% pick accuracy, 78% bin occupancy, $69,100 fulfilment revenue.</p>
+<div class="grid2"><div class="card"><h3>Orders by channel</h3>
+<p>Own store 4,000 (40%)</p><div class="bar"><i style="width:40%"></i></div>
+<p>Marketplace 3,500 (35%)</p><div class="bar"><i style="width:35%"></i></div>
+<p>Wholesale 1,500 (15%)</p><div class="bar"><i style="width:15%"></i></div>
+<p>Social commerce 1,000 (10%)</p><div class="bar"><i style="width:10%"></i></div></div>
+<div class="card"><h3>Revenue by line</h3>
+<p>Order fees $32,000 (46.3%)</p><div class="bar"><i style="width:46%"></i></div>
+<p>Pick &amp; pack $27,500 (39.8%)</p><div class="bar"><i style="width:40%"></i></div>
+<p>Storage $9,600 (13.9%)</p><div class="bar"><i style="width:14%"></i></div>
+<p class="mut small">Total $69,100 · average $6.91 fulfilment revenue per order.</p></div></div>
+<div class="card"><h3>Period switch (demo)</h3><p><button class="mini" data-period="week">Week</button> <button class="mini" data-period="month">Month</button> <button class="mini" data-period="quarter">Quarter</button></p>
+<div class="out" id="periodOut">Month: 10,000 orders · 25,000 units · $69,100 revenue · 98.5% on time.</div></div></section><section class="screen" id="scr-labs" data-label="Slotara labs"><p class="kicker">Office · maths</p><h2 class="stitle">Slotara labs</h2><p class="lede">Open maths with invalid inputs refused — demo estimates, not financial advice.</p>
+<div class="grid2">
+<div class="card"><h3>EOQ · economic order quantity</h3>
+<div class="field"><label>Annual demand (units)</label><input id="labD" type="number" value="18000"></div>
+<div class="field"><label>Order cost ($)</label><input id="labS" type="number" value="45"></div>
+<div class="field"><label>Holding cost per unit/year ($)</label><input id="labH" type="number" step="0.1" value="2.5"></div>
+<p><button class="btn sm" id="labEoq">Calculate EOQ</button></p><div class="out" id="labEoqOut">√(2 × 18,000 × $45 / $2.50) = 805 units per order.</div></div>
+<div class="card"><h3>Days cover &amp; safety stock</h3>
+<div class="field"><label>Available units</label><input id="labAvail" type="number" value="930"></div>
+<div class="field"><label>Daily velocity</label><input id="labVel" type="number" value="62"></div>
+<div class="field"><label>Lead time (days)</label><input id="labLead" type="number" value="6"></div>
+<p><button class="btn sm" id="labCover">Calculate cover</button></p><div class="out" id="labCoverOut">930 / 62 = 15.0 days cover · safety stock 62 × 6 × 0.5 = 186 units.</div></div>
+<div class="card"><h3>Labour cost per pick</h3>
+<div class="field"><label>Hourly labour cost ($)</label><input id="labWage" type="number" step="0.5" value="18"></div>
+<div class="field"><label>Picks per hour</label><input id="labRate" type="number" step="0.5" value="62.5"></div>
+<p><button class="btn sm" id="labPick">Calculate pick cost</button></p><div class="out" id="labPickOut">$18.00 / 62.5 = $0.29 per pick · $0.72 per order at 2.5 units.</div></div>
+<div class="card"><h3>Bin occupancy</h3>
+<div class="field"><label>Occupied bins</label><input id="labOcc" type="number" value="4992"></div>
+<div class="field"><label>Total bins</label><input id="labTot" type="number" value="6400"></div>
+<p><button class="btn sm" id="labBin">Calculate occupancy</button></p><div class="out" id="labBinOut">4,992 / 6,400 = 78.0% occupied · 1,408 bins free.</div></div>
+</div><p class="msg" id="labMsg" role="status"></p></section><section class="screen" id="scr-phone" data-label="Picker phone app"><p class="kicker">Floor · handheld</p><h2 class="stitle">Picker phone app</h2><p class="lede">The same truth in the picker’s pocket: tasks, bins, scan and more — working tabs, demo data.</p>
+<div class="phone"><div class="notch"></div><p class="small mut">SLOTARA picker · Arif (demo) · Morning shift</p>
+<div id="phoneBody"><h3>Next pick</h3><p class="mono" style="font-size:1.6rem;font-weight:700">A-03-12</p>
+<p>12 × MUG-AUR-04<br>Aurora Ceramic Mug Set<br>Order ORD-98412 · WAVE-4821</p>
+<div class="bar"><i style="width:38%"></i></div><p class="small mut">228 of 600 wave units picked (38%)</p></div>
+<div class="ptabs"><button data-ptab="Tasks" class="on">Tasks</button><button data-ptab="Bins">Bins</button><button data-ptab="Scan">Scan</button><button data-ptab="More">More</button></div></div>
+<p class="mut small" style="text-align:center">Tabs: Tasks / Bins / Scan / More · bin A-03-12 · 930 available · 15.0 days cover</p></section><section class="screen" id="scr-letters" data-label="EN / Bangla letters"><p class="kicker">Office · comms</p><h2 class="stitle">EN / Bangla letters</h2><p class="lede">Customer and client templates quoting the demo numbers — copy, edit, send from your own tools.</p>
+<div class="grid2"><div class="letter">Hello Mira Rahman,
+
+আসসালামু আলাইকুম — your order ORD-98413 is packed and labelled for City Courier (same-day Dhaka). Parcel DSP-5521, COD ৳2,450 (demo).
+
+Thank you for ordering with us.
+— SLOTARA fulfilment team (demo)</div>
+<div class="letter">Dear Northwind Traders,
+
+Your demo-month fulfilment statement is ready: 1,840 orders, 4,600 units, 612 SKUs.
+Order fees $5,888.00 + pick &amp; pack $5,060.00 + storage $1,224.00 = $12,172.00.
+
+Every line multiplies a count you can audit in the dashboard.
+— SLOTARA 3PL billing (demo)</div></div>
+<p><button class="btn ghost" id="letterCopy">Copy EN/Bangla dispatch letter</button></p><p class="msg" id="letterMsg" role="status"></p></section><section class="screen" id="scr-quote" data-label="Fulfilment quote"><p class="kicker">Sales · fulfilment</p><h2 class="stitle">Fulfilment quote</h2><p class="lede">Price a 3PL client in the open: $3.20 per order + $1.10 per unit + $2.00 per SKU per month. PICK10 takes 10% off the first demo month.</p>
+<div class="grid2"><div class="card"><h3>Build a quote (demo)</h3>
+<div class="field"><label for="qOrders">Orders per month</label><input id="qOrders" type="number" value="10000"></div>
+<div class="field"><label for="qUnits">Units per order</label><input id="qUnits" type="number" step="0.1" value="2.5"></div>
+<div class="field"><label for="qSkus">SKUs stored</label><input id="qSkus" type="number" value="4800"></div>
+<div class="field"><label for="qCoupon">Coupon</label><input id="qCoupon" placeholder="PICK10"></div>
+<p><button class="btn" id="qCalc">Calculate quote</button> <button class="btn yellow" id="qApply">Apply coupon</button></p>
+<p class="msg" id="qMsg" role="status"></p></div>
+<div class="card"><h3>Quote breakdown</h3><div class="out" id="qOut">10,000 orders × $3.20 = $32,000 · 25,000 units × $1.10 = $27,500 · 4,800 SKUs × $2.00 = $9,600 · total $69,100/month · $6.91 per order.</div>
+<p class="mut small">Invalid or non-positive inputs and bad or double coupons are refused with the exact reason. Demo estimate only.</p></div></div></section><section class="screen" id="scr-pricing" data-label="Kit pricing"><p class="kicker">UI/UX FORGE kit</p><h2 class="stitle">Kit pricing</h2><p class="lede">One kit, honest scope: 24 screens of warehouse fulfilment UI with working demo flows. Figma file in preparation for this kit.</p>
+<div class="grid2"><div class="card"><h3>SLOTARA kit</h3>
+<p style="font-size:2rem;font-family:Archivo;font-weight:900"><span class="price87">$87</span> <span class="tag">Launch Offer −20%</span></p>
+<p>Launch price <strong>$69.60</strong> · demo coupon SLOTARA10 → <strong>$62.64</strong> · <span class="priceBdt">৳10,788</span> at demo rate 124.</p>
+<ul><li>24 screens · dark + light · EN/Bangla · USD/BDT toggle</li>
+<li>CUSTOMIZE block at the top of the file — brand, logo, fonts, prices and dark/light colours in one place; buyer customization guide included with delivery</li>
+<li>Agency/Business licence includes full source code</li>
+<li>Figma file in preparation for this kit — HTML/source ships now, honestly labelled</li>
+<li>No fake reviews — this kit is new; judge the live preview</li></ul></div>
+<div class="card"><h3>Demo checkout</h3>
+<div class="field"><label for="coName">Buyer name</label><input id="coName" placeholder="Your name"></div>
+<div class="field"><label for="coEmail">Buyer email</label><input id="coEmail" placeholder="you@example.com"></div>
+<div class="field"><label for="coMobile">BD mobile</label><input id="coMobile" placeholder="01712345678"></div>
+<div class="field"><label for="coCoupon">Coupon</label><input id="coCoupon" placeholder="SLOTARA10"></div>
+<div class="field"><label for="coMethod">Payment (demo)</label><select id="coMethod"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+<p><button class="btn ghost sm" id="coApply">Apply coupon</button> <button class="btn" id="coBuy">Pay demo · $69.60</button></p>
+<div class="out" id="coOut">List $87 → Launch Offer −20% = $69.60. No real payment is taken in this demo checkout.</div>
+<p class="msg" id="coMsg" role="status"></p></div></div></section><section class="screen" id="scr-settings" data-label="Settings & help"><p class="kicker">System</p><h2 class="stitle">Settings & help</h2><p class="lede">Theme, language, currency and the signature mascot persist on this device. Demo sign-in included; no real account is created.</p>
+<div class="grid2"><div class="card"><h3>Preferences</h3>
+<p><button class="pillbtn" id="setTheme">Toggle dark / light</button> <button class="pillbtn" id="setLang">Toggle EN / বাংলা</button> <button class="pillbtn" id="setCur">Toggle USD / ৳</button></p>
+<p><label><input type="checkbox" id="mascotToggle" checked> Show signature crystal mascot</label></p>
+<p class="mut small">The mascot is removable: hide it here, or delete the one marked forge-signature-mascot code block — the design works without it.</p>
+<p class="msg" id="setMsg" role="status"></p></div>
+<div class="card"><h3>Demo sign-in</h3>
+<div class="field"><label for="authEmail">Email</label><input id="authEmail" placeholder="you@example.com"></div>
+<div class="field"><label for="authOtp">One-time code (demo: 4821)</label><input id="authOtp" placeholder="4821"></div>
+<p><button class="btn sm" id="authGo">Sign in (demo)</button></p><p class="msg" id="authMsg" role="status"></p>
+<h3 style="margin-top:18px">Help search</h3>
+<div class="field"><input id="helpQ" placeholder="Search help: wave, bin, coupon…"></div>
+<div class="out" id="helpOut">Try: wave capacity · bin occupancy · PICK10 quote · SLOTARA10 checkout · mascot removal · CUSTOMIZE block.</div></div></div></section></main>
+<footer>SLOTARA — Warehouse Fulfilment &amp; Inventory OS · UI/UX FORGE kit · demo data labelled demo · Figma file in preparation for this kit · Agency/Business licence includes full source code · buyer customization guide included with delivery · No fake reviews.</footer>
+<div id="dirOverlay" role="dialog" aria-label="Screen directory"><div class="dirbox"><h3>24-screen directory</h3><p class="mut small">Ctrl+K anywhere · Esc closes</p><div id="dirGrid"></div></div></div>
+<!-- ===== MASCOT START · forge-signature-mascot · delete this block to remove ===== -->
+<div id="forgeMascot" title="Blouver S signature crystal" style="position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(36,86,166,.45))">
+<svg viewBox="0 0 100 100" width="54" height="54" aria-hidden="true"><defs><linearGradient id="crys" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset=".55" stop-color="#5b9bff"/><stop offset="1" stop-color="#ffc400"/></linearGradient></defs>
+<polygon points="50,4 82,34 68,92 32,92 18,34" fill="url(#crys)" opacity=".92"/><polygon points="50,4 82,34 50,44 18,34" fill="#ffffff" opacity=".55"/><circle cx="42" cy="52" r="4" fill="#14181d"/><circle cx="58" cy="52" r="4" fill="#14181d"/><path d="M42 66 Q50 72 58 66" stroke="#14181d" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<!-- ===== MASCOT END ===== -->
+<script>
+const $=id=>document.getElementById(id), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* navigation */
+function go(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.aislerail button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ $('dirOverlay').classList.remove('on');try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}observeReveals();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+const dirGrid=$('dirGrid');
+$$('.screen').forEach(s=>{const b=document.createElement('button');b.textContent=s.dataset.label;b.onclick=()=>go(s.id.slice(4));dirGrid.appendChild(b);});
+$('dirBtn').onclick=()=>$('dirOverlay').classList.add('on');
+$('dirOverlay').addEventListener('click',e=>{if(e.target.id==='dirOverlay')e.target.classList.remove('on');});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dirOverlay').classList.toggle('on');}
+ if(e.key==='Escape')$('dirOverlay').classList.remove('on');});
+/* prefs */
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set('slotara-theme',t);}
+applyTheme(store.get('slotara-theme','light'));
+const toggleTheme=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('themeBtn').onclick=toggleTheme;$('setTheme').onclick=()=>{toggleTheme();$('setMsg').textContent='Theme saved: '+document.documentElement.dataset.theme;$('setMsg').className='msg ok';};
+let lang=store.get('slotara-lang','en');
+const toggleLang=()=>{lang=lang==='en'?'bn':'en';store.set('slotara-lang',lang);$('langBtn').textContent=lang==='bn'?'বাংলা / EN':'EN / বাংলা';};
+$('langBtn').textContent=lang==='bn'?'বাংলা / EN':'EN / বাংলা';$('langBtn').onclick=toggleLang;
+$('setLang').onclick=()=>{toggleLang();$('setMsg').textContent='Language saved: '+(lang==='bn'?'বাংলা':'English');$('setMsg').className='msg ok';};
+let cur=store.get('slotara-currency','usd');
+function applyCur(){$$('.price87').forEach(el=>el.textContent=cur==='bdt'?'৳10,788':'$87');
+ $$('.priceBdt').forEach(el=>el.textContent=cur==='bdt'?'$87':'৳10,788');store.set('slotara-currency',cur);}
+applyCur();const toggleCur=()=>{cur=cur==='usd'?'bdt':'usd';applyCur();};
+$('curBtn').onclick=toggleCur;$('setCur').onclick=()=>{toggleCur();$('setMsg').textContent='Currency saved: '+(cur==='bdt'?'BDT ৳ (demo rate 124)':'USD');$('setMsg').className='msg ok';};
+const mascot=$('forgeMascot'),mt=$('mascotToggle');
+function applyMascot(show){mascot.style.display=show?'block':'none';mt.checked=show;store.set('slotara-mascot',show?'on':'off');}
+applyMascot(store.get('slotara-mascot','on')!=='off');
+mt.onchange=()=>{applyMascot(mt.checked);$('setMsg').textContent=mt.checked?'Mascot shown.':'Mascot hidden — or delete the marked forge-signature-mascot block.';$('setMsg').className='msg ok';};
+/* counters, tilt, reveal, sparkle */
+$$('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count),txt=el.textContent;let n=0;const step=()=>{n+=end/36;if(n>=end){el.textContent=txt;return;}el.textContent=txt.startsWith('$')?'$'+Math.round(n).toLocaleString():Math.round(n).toLocaleString();requestAnimationFrame(step);};step();});
+const stage=$('stage'),rack=$('rack');
+if(stage){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;rack.style.transform=`rotateY(${x*16}deg) rotateX(${-y*12}deg)`;});
+ stage.addEventListener('pointerleave',()=>rack.style.transform='');}
+$$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-2px)`;});
+ el.addEventListener('pointerleave',()=>el.style.transform='');});
+let io;function observeReveals(){if(!('IntersectionObserver' in window)){$$('.reveal').forEach(el=>el.classList.add('in'));return;}if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));}
+observeReveals();
+let lastSpark=0;document.addEventListener('pointermove',e=>{const now=Date.now();if(now-lastSpark<140)return;lastSpark=now;
+ const s=document.createElement('div');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),720);});
+/* registers */
+const REGSTATE={};
+$$('[data-reg]').forEach(card=>{const k=card.dataset.reg;const rows=$$('#'+k+'-table tr').map(tr=>[...tr.children].slice(0,4).map(td=>td.textContent.trim()));
+ REGSTATE[k]={rows};
+ const sel=$(k+'-f');[...new Set(rows.map(r=>r[2]))].forEach(st=>{const o=document.createElement('option');o.value=st;o.textContent=st;sel.appendChild(o);});
+ const render=()=>{const q=$(k+'-q').value.toLowerCase(),f=sel.value;
+  const vis=REGSTATE[k].rows.filter(r=>(!f||r[2]===f)&&r.join(' ').toLowerCase().includes(q));
+  $(k+'-table').innerHTML=vis.length?vis.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="tag">${r[2]}</span></td><td class="mono">${r[3]}</td><td><button class="mini" data-advance="${k}:${r[0]}">Advance</button></td></tr>`).join('')
+   :'<tr><td colspan="5">Honest empty state — nothing matches. Clear the search to see all rows.</td></tr>';};
+ REGSTATE[k].render=render;
+ $(k+'-q').addEventListener('input',render);sel.addEventListener('change',render);
+});
+document.addEventListener('click',e=>{
+ const adv=e.target.closest('[data-advance]');
+ if(adv){const [k,id]=adv.dataset.advance.split(':');const row=REGSTATE[k].rows.find(r=>r[0]===id);
+  if(row){const flow=['Queued','In progress','Checked','Done'];const i=flow.indexOf(row[2]);row[2]=flow[Math.min(i+1,flow.length-1)]||'In progress';
+   if(i<0)row[2]='In progress';REGSTATE[k].render();const m=$(k+'-msg');m.textContent=id+' advanced to '+row[2]+' (demo).';m.className='msg ok';}return;}
+ const add=e.target.closest('[data-add]');
+ if(add){const k=add.dataset.add,m=$(k+'-msg');const id=$(k+'-newid').value.trim(),name=$(k+'-newname').value.trim()||'New entry',amt=$(k+'-newamt').value.trim()||'0';
+  if(!id){m.textContent='Refused: an ID is required.';m.className='msg err';return;}
+  if(REGSTATE[k].rows.some(r=>r[0].toLowerCase()===id.toLowerCase())){m.textContent='Refused: duplicate ID '+id+' already exists.';m.className='msg err';return;}
+  REGSTATE[k].rows.unshift([id,name,'Queued',amt]);REGSTATE[k].render();m.textContent='Added '+id+' (demo).';m.className='msg ok';return;}
+ const csv=e.target.closest('[data-csv]');
+ if(csv){const k=csv.dataset.csv;const text='id,name,status,qty\n'+REGSTATE[k].rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='slotara-'+k+'.csv';a.click();}catch(err){}
+  const m=$(k+'-msg');m.textContent='CSV exported: '+REGSTATE[k].rows.length+' rows (demo).';m.className='msg ok';return;}
+});
+/* wave */
+function waveMaths(){const o=+$('waveOrders').value,u=+$('waveUnits').value,p=+$('wavePickers').value,r=+$('waveRate').value;
+ if(!(o>0)||!(u>0)||!(r>0))return{err:'Refused: orders, units per order and pick rate must all be positive.'};
+ if(!(p>0))return{err:'Refused: zero pickers assigned — assign at least 1 picker before releasing.'};
+ const units=o*u,hours=units/(p*r);
+ if(hours>4)return{err:`Refused: wave needs ${hours.toFixed(1)} hours but the shift limit is 4.0 hours — add pickers or split the wave.`,units,hours};
+ return{units,hours,o,u,p,r};}
+$('waveCalc').onclick=()=>{const w=waveMaths(),m=$('waveMsg');
+ if(w.err){m.textContent=w.err;m.className='msg err';return;}
+ $('waveOut').textContent=`${w.o} orders × ${w.u} units = ${w.units.toLocaleString()} units · ${w.p} pickers × ${w.r} picks/hour = ${w.p*w.r} picks/hour · estimated ${w.hours.toFixed(1)} hours · ${Math.round(w.units/w.p)} units per picker.`;
+ m.textContent='Capacity OK — wave fits the 4.0-hour shift limit.';m.className='msg ok';};
+let waveReleased=false;
+$('waveRelease').onclick=()=>{const w=waveMaths(),m=$('waveMsg');
+ if(w.err){m.textContent=w.err;m.className='msg err';return;}
+ if(waveReleased){m.textContent='Refused: WAVE-4821 already released — build a new wave instead of double-releasing.';m.className='msg err';return;}
+ waveReleased=true;m.textContent=`WAVE-4821 released (demo): ${w.o} orders, ${w.units.toLocaleString()} units, ${w.p} pickers, est. ${w.hours.toFixed(1)} hours.`;m.className='msg ok';};
+/* picking */
+let picked=0;
+$('pickConfirm').onclick=()=>{const m=$('pickMsg');const bin=$('pickBin').value.trim().toUpperCase(),sku=$('pickSku').value.trim().toUpperCase(),qty=+$('pickQty').value;
+ if(bin!=='A-03-12'){m.textContent='Refused: wrong bin scanned ('+(bin||'empty')+') — task bin is A-03-12.';m.className='msg err';return;}
+ if(sku!=='MUG-AUR-04'){m.textContent='Refused: wrong SKU scanned ('+(sku||'empty')+') — task SKU is MUG-AUR-04.';m.className='msg err';return;}
+ if(!(qty>0)){m.textContent='Refused: quantity must be positive.';m.className='msg err';return;}
+ if(picked+qty>600){m.textContent='Refused: over-pick — wave holds 600 units, '+(600-picked)+' remaining.';m.className='msg err';return;}
+ picked+=qty;$('pickDone').textContent=picked;$('pickBar').style.width=(picked/600*100)+'%';
+ m.textContent='Pick confirmed (demo): '+qty+' × MUG-AUR-04 from A-03-12 · '+picked+' of 600 wave units picked.';m.className='msg ok';};
+/* packing */
+$('packLabel').onclick=()=>{const m=$('packMsg'),w=+$('packWeight').value;
+ if(!(w>0)){m.textContent='Refused: scale weight must be positive.';m.className='msg err';return;}
+ if(w<1.62||w>1.98){m.textContent='Refused: weight '+w.toFixed(2)+' kg is outside ±10% of expected 1.80 kg (1.62–1.98 kg) — recount the parcel.';m.className='msg err';return;}
+ m.textContent='Label printed (demo): ORD-98413 via '+$('packCarrier').value+' · '+w.toFixed(2)+' kg within tolerance.';m.className='msg ok';};
+/* putaway */
+$('putGo').onclick=()=>{const m=$('putMsg');const fill=+$('putBin').value,qty=+$('putQty').value,cap=+$('putCap').value;
+ if(!(qty>0)||!(cap>0)){m.textContent='Refused: cartons and bin room must be positive.';m.className='msg err';return;}
+ const room=Math.floor(cap*(100-fill)/100);
+ if(qty>room){m.textContent='Refused: bin overflow — bin is '+fill+'% full with room for '+room+' cartons, you tried '+qty+' (overflow '+(qty-room)+'). Route the rest to B-11-05.';m.className='msg err';return;}
+ const projected=Math.round(fill+qty/cap*100);
+ $('putOut').textContent=qty+' cartons into a '+fill+'%-full bin (room '+room+'): projected fill '+projected+'%.';
+ m.textContent='Putaway confirmed (demo): '+qty+' cartons stored, bin now about '+projected+'% full.';m.className='msg ok';};
+/* replenish */
+let reserve=310,face=930;
+$('repGo').onclick=()=>{const m=$('repMsg'),qty=+$('repQty').value;
+ if(!(qty>0)){m.textContent='Refused: move quantity must be positive.';m.className='msg err';return;}
+ if(qty>reserve){m.textContent='Refused: reserve holds only '+reserve+' units — cannot move '+qty+'.';m.className='msg err';return;}
+ if(face+qty>1200){m.textContent='Refused: pick face capacity 1,200 — moving '+qty+' would reach '+(face+qty)+'.';m.className='msg err';return;}
+ reserve-=qty;face+=qty;m.textContent='Moved (demo): '+qty+' units to pick face A-03-12 · face now '+face+' · reserve now '+reserve+'.';m.className='msg ok';};
+/* returns */
+$('retGo').onclick=()=>{const m=$('retMsg'),id=$('retOrder').value.trim(),g=$('retGrade').value;
+ if(!/^ORD-\d+$/i.test(id)){m.textContent='Refused: enter a valid order ID like ORD-98390.';m.className='msg err';return;}
+ const dest=g==='A'?'sellable bin (Grade A resell)':g==='B'?'refurbish bench (Grade B)':'Q-HOLD-1 quarantine (Grade C)';
+ m.textContent='Return booked in (demo): '+id+' → '+dest+'.';m.className='msg ok';};
+/* api check */
+$('apiGo').onclick=()=>{const m=$('apiMsg'),sku=$('apiSku').value.trim().toUpperCase();
+ const known={'MUG-AUR-04':'930 available · bin A-03-12 · 15.0 days cover','TEE-ORG-M':'2,860 available · bin B-07-02','LAMP-NOVA-1':'214 available · bin C-02-09 · low stock','BAG-CAN-22':'1,735 available · bin B-11-05','SER-VIT-30':'640 available · bin D-01-03 · FEFO'};
+ if(!known[sku]){m.textContent='Refused: unknown SKU '+(sku||'(empty)')+' — the API never invents stock.';m.className='msg err';return;}
+ m.textContent=sku+': '+known[sku]+' (demo).';m.className='msg ok';};
+/* analytics period */
+const PERIODS={week:'Week: 2,500 orders · 6,250 units · $17,275 revenue · 98.5% on time.',month:'Month: 10,000 orders · 25,000 units · $69,100 revenue · 98.5% on time.',quarter:'Quarter: 30,000 orders · 75,000 units · $207,300 revenue · 98.5% on time.'};
+$$('[data-period]').forEach(b=>b.onclick=()=>$('periodOut').textContent=PERIODS[b.dataset.period]);
+/* labs */
+function labErr(t){const m=$('labMsg');m.textContent=t;m.className='msg err';}
+$('labEoq').onclick=()=>{const D=+$('labD').value,S=+$('labS').value,H=+$('labH').value;
+ if(!(D>0)||!(S>0)||!(H>0))return labErr('Refused: demand, order cost and holding cost must all be positive.');
+ const eoq=Math.round(Math.sqrt(2*D*S/H));
+ $('labEoqOut').textContent=`√(2 × ${D.toLocaleString()} × $${S} / $${H.toFixed(2)}) = ${eoq.toLocaleString()} units per order.`;$('labMsg').textContent='';};
+$('labCover').onclick=()=>{const a=+$('labAvail').value,v=+$('labVel').value,l=+$('labLead').value;
+ if(!(a>=0)||!(v>0)||!(l>=0))return labErr('Refused: velocity must be positive; available and lead time cannot be negative.');
+ $('labCoverOut').textContent=`${a.toLocaleString()} / ${v} = ${(a/v).toFixed(1)} days cover · safety stock ${v} × ${l} × 0.5 = ${Math.round(v*l*0.5)} units.`;$('labMsg').textContent='';};
+$('labPick').onclick=()=>{const w=+$('labWage').value,r=+$('labRate').value;
+ if(!(w>0)||!(r>0))return labErr('Refused: wage and picks per hour must be positive.');
+ $('labPickOut').textContent=`$${w.toFixed(2)} / ${r} = $${(w/r).toFixed(2)} per pick · $${(w/r*2.5).toFixed(2)} per order at 2.5 units.`;$('labMsg').textContent='';};
+$('labBin').onclick=()=>{const o=+$('labOcc').value,t=+$('labTot').value;
+ if(!(t>0)||o<0||o>t)return labErr('Refused: occupied bins must be between 0 and total bins, and total must be positive.');
+ $('labBinOut').textContent=`${o.toLocaleString()} / ${t.toLocaleString()} = ${(o/t*100).toFixed(1)}% occupied · ${(t-o).toLocaleString()} bins free.`;$('labMsg').textContent='';};
+/* phone tabs */
+const PHONE={Tasks:'<h3>Next pick</h3><p class="mono" style="font-size:1.6rem;font-weight:700">A-03-12</p><p>12 × MUG-AUR-04<br>Aurora Ceramic Mug Set<br>Order ORD-98412 · WAVE-4821</p><div class="bar"><i style="width:38%"></i></div><p class="small mut">228 of 600 wave units picked (38%)</p>',
+Bins:'<h3>Bin lookup</h3><p class="mono" style="font-size:1.3rem;font-weight:700">A-03-12 · 930 avail</p><p>MUG-AUR-04 · 15.0 days cover<br>B-07-02 · TEE-ORG-M · 92% full<br>C-02-09 · LAMP-NOVA-1 · low 214</p><p class="small mut">6,400 bins · 78% occupied</p>',
+Scan:'<h3>Scan to confirm</h3><div class="barcode" style="margin:14px 0"></div><p class="mono">MUG-AUR-04 · A-03-12</p><p class="small mut">Wrong bin or SKU scans are refused on the spot — try it on the Picking screen.</p>',
+More:'<h3>More</h3><p>Arif (demo) · Morning shift<br>62.5 picks/hour · accuracy 99.6%<br>Exceptions: EXC-902 recount open</p><p class="small mut">EN / বাংলা · dark + light in Settings</p>'};
+$$('[data-ptab]').forEach(b=>b.onclick=()=>{$$('[data-ptab]').forEach(x=>x.classList.toggle('on',x===b));$('phoneBody').innerHTML=PHONE[b.dataset.ptab];});
+/* letters */
+$('letterCopy').onclick=async()=>{const m=$('letterMsg');
+ try{await navigator.clipboard.writeText('আসসালামু আলাইকুম — order ORD-98413 packed, parcel DSP-5521, COD ৳2,450 (demo).');m.textContent='Dispatch letter copied (demo).';}
+ catch(e){m.textContent='Copy blocked by the browser — select the letter text manually.';}
+ m.className='msg ok';};
+/* quote */
+let quoteTotal=69100,quoteCouponUsed=false;
+function quoteMaths(){const o=+$('qOrders').value,u=+$('qUnits').value,s=+$('qSkus').value;
+ if(!(o>0)||!(u>0)||!(s>=0))return{err:'Refused: orders and units per order must be positive; SKUs cannot be negative.'};
+ const units=o*u,total=o*3.2+units*1.1+s*2;return{o,u,s,units,total};}
+$('qCalc').onclick=()=>{const q=quoteMaths(),m=$('qMsg');
+ if(q.err){m.textContent=q.err;m.className='msg err';return;}
+ quoteTotal=q.total;quoteCouponUsed=false;
+ $('qOut').textContent=`${q.o.toLocaleString()} orders × $3.20 = ${money(q.o*3.2)} · ${q.units.toLocaleString()} units × $1.10 = ${money(q.units*1.1)} · ${q.s.toLocaleString()} SKUs × $2.00 = ${money(q.s*2)} · total ${money(q.total)}/month · ${money(q.total/q.o)} per order.`;
+ m.textContent='Quote calculated (demo estimate).';m.className='msg ok';};
+$('qApply').onclick=()=>{const m=$('qMsg'),code=$('qCoupon').value.trim().toUpperCase();
+ if(code!=='PICK10'){m.textContent='Refused: bad coupon — try PICK10 for the demo.';m.className='msg err';return;}
+ if(quoteCouponUsed){m.textContent='Refused: double coupon — PICK10 already applied to this quote.';m.className='msg err';return;}
+ quoteCouponUsed=true;quoteTotal=Math.round(quoteTotal*0.9*100)/100;
+ $('qOut').textContent+=' PICK10 applied: first demo month '+money(quoteTotal)+'.';
+ m.textContent='PICK10 applied (demo): '+money(quoteTotal)+' for the first month.';m.className='msg ok';};
+/* checkout */
+let coCouponUsed=false,coPaid=false,coTotal=69.60;
+$('coApply').onclick=()=>{const m=$('coMsg'),code=$('coCoupon').value.trim().toUpperCase();
+ if(code!=='SLOTARA10'){m.textContent='Refused: bad coupon — the demo coupon is SLOTARA10.';m.className='msg err';return;}
+ if(coCouponUsed){m.textContent='Refused: double coupon — SLOTARA10 already applied.';m.className='msg err';return;}
+ coCouponUsed=true;coTotal=62.64;$('coBuy').textContent='Pay demo · $62.64';
+ $('coOut').textContent='List $87 → Launch Offer −20% = $69.60 → SLOTARA10 = $62.64. No real payment is taken.';
+ m.textContent='SLOTARA10 applied: $62.64 (demo).';m.className='msg ok';};
+$('coBuy').onclick=()=>{const m=$('coMsg');
+ if(coPaid){m.textContent='Refused: already paid — this demo order is complete, no double charge.';m.className='msg err';return;}
+ if(!$('coName').value.trim()){m.textContent='Refused: buyer name is required.';m.className='msg err';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('coEmail').value.trim())){m.textContent='Refused: enter a valid buyer email.';m.className='msg err';return;}
+ if(!/^01[3-9]\d{8}$/.test($('coMobile').value.trim())){m.textContent='Refused: invalid BD mobile — use 11 digits starting 01.';m.className='msg err';return;}
+ coPaid=true;m.textContent='Demo order SLOT-213 confirmed: '+money(coTotal)+' via '+$('coMethod').value+' · no real payment taken · buyer customization guide included with delivery.';
+ m.className='msg ok';};
+/* auth + help */
+$('authGo').onclick=()=>{const m=$('authMsg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('authEmail').value.trim())){m.textContent='Refused: enter a valid email for demo sign-in.';m.className='msg err';return;}
+ if($('authOtp').value.trim()!=='4821'){m.textContent='Refused: wrong demo one-time code — the demo code is 4821.';m.className='msg err';return;}
+ m.textContent='Signed in (demo) — no real account was created.';m.className='msg ok';};
+const HELP=[['wave','Wave capacity: orders × units/order ÷ (pickers × picks/hour) must fit the 4.0-hour shift limit.'],
+['bin','Bin occupancy: 4,992 of 6,400 bins = 78%. Putaway refuses overflow with the exact room left.'],
+['pick10','PICK10 takes 10% off the first demo fulfilment quote month.'],
+['slotara10','SLOTARA10: $87 → $69.60 Launch Offer −20% → $62.64 demo checkout.'],
+['mascot','Mascot removal: hide it in Settings or delete the marked forge-signature-mascot block.'],
+['customize','CUSTOMIZE block at the top of the file gathers brand, logo, fonts, prices and colours.']];
+$('helpQ').addEventListener('input',()=>{const q=$('helpQ').value.toLowerCase().trim();
+ if(!q){$('helpOut').textContent='Try: wave capacity · bin occupancy · PICK10 quote · SLOTARA10 checkout · mascot removal · CUSTOMIZE block.';return;}
+ const hits=HELP.filter(h=>h[0].includes(q)||h[1].toLowerCase().includes(q));
+ $('helpOut').textContent=hits.length?hits.map(h=>h[1]).join(' '):'Honest empty state — no help topic matches "'+q+'".';});
+go('overview');
+</script>
+</body>
+</html>

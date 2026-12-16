@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEXILLA — Feature Flags, Experimentation &amp; Guarded Release OS</title>
+<meta name="description" content="VEXILLA feature flags, experimentation and guarded release OS kit: 1,284 flags, 842 active in production, 486M evaluations/mo, guarded rollbacks, kill switches. Demo dashboard.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  BRAND NAME : VEXILLA              (search-replace VEXILLA to rebrand)
+  LOGO TEXT  : ⚑ VEXILLA            (masthead .logo, footer .logo, phone app)
+  TAGLINE    : Ship it dark. Light it when ready.
+  DEMO PRICES: kit licence $87 · Launch Offer -20% = $69.60 · coupon VEX10 -10% = $62.64
+               modules: Guarded Release Pack $29 · Experiment Stats Pack $24 · Audit &amp; SSO Pack $34
+               usage demo: 42 service connections (first 5 free, then $10 each = $370)
+                           client MAU 240,000, first 1,000 free, $8.33 per 1k = $1,990.87
+                           total $2,360.87/mo · BDT demo rate 122 ($87 = ৳10,614)
+  FONTS      : Sora (display) + IBM Plex Sans (body) + Hind Siliguri (Bangla) + IBM Plex Mono (numbers)
+               change the Google Fonts <link> below and --font-display/--font-body in CSS CUSTOMIZE block
+  COLORS     : lavender paper #f7f5ff · ink plum #17122b · violet #6d28d9 · lime #a3e635 · coral #ff6b5e
+               edit :root (light) and [data-theme="dark"] (deep plum night #120e24) variables
+               in the CSS CUSTOMIZE block at the top of <style> — one place, whole kit rebrands.
+  Buyer customization guide included with delivery — rebrand in minutes, no hunting through code.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors + fonts (light + dark) — edit here ===== */
+:root{
+  --paper:#f7f5ff; --card:#ffffff; --ink:#17122b; --plum:#17122b;
+  --violet:#6d28d9; --violet-soft:#ede9fe; --lime:#a3e635; --lime-soft:#f0fbd8;
+  --coral:#ff6b5e; --coral-soft:#ffe7e4; --muted:#6b6486; --line:#ddd6f5;
+  --track:#e4def7; --shadow:0 22px 44px -20px rgba(64,32,140,.35);
+  --font-display:'Sora','Hind Siliguri',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans','Hind Siliguri',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+[data-theme="dark"]{
+  --paper:#120e24; --card:#1d1738; --ink:#f1edff; --plum:#f1edff;
+  --violet:#a78bfa; --violet-soft:#2a2054; --lime:#a3e635; --lime-soft:#27351a;
+  --coral:#ff8a7d; --coral-soft:#40202a; --muted:#a79fd0; --line:#372c63;
+  --track:#2c2352; --shadow:0 22px 44px -18px rgba(0,0,0,.7);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+::selection{background:var(--lime);color:#17122b}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:8px}
+.mono{font-family:var(--font-mono)}
+.bn{font-family:'Hind Siliguri',var(--font-body)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
+/* pennant bunting strip */
+.bunting{height:14px;background:
+  conic-gradient(from 135deg at 50% 0,var(--violet) 90deg,transparent 0) 0 0/56px 14px repeat-x,
+  conic-gradient(from 135deg at 50% 0,var(--lime) 90deg,transparent 0) 28px 0/56px 14px repeat-x,
+  var(--paper)}
+/* masthead */
+header.mast{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(12px);border-bottom:2.5px solid var(--plum)}
+.mast-in{display:flex;align-items:center;gap:14px;max-width:1220px;margin:0 auto;padding:12px 20px;flex-wrap:wrap}
+.logo{font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:.1em;color:var(--plum);text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo .pennant{width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:20px solid var(--violet);filter:drop-shadow(2px 2px 0 var(--lime))}
+.logo small{font-size:11px;letter-spacing:.18em;color:var(--muted);font-family:var(--font-mono);font-weight:700}
+.mast-tools{margin-left:auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.pill-btn{border:2.5px solid var(--plum);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--plum);transition:transform .15s,box-shadow .15s}
+.pill-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--plum)}
+.pill-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--plum)}
+.pill-btn.solid{background:var(--violet);color:#fff}
+.pill-btn.lime{background:var(--lime);color:#17122b}
+.pill-btn.coral{background:var(--coral);color:#fff}
+.pill-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+/* grouped tab bar */
+.tabbar{border-bottom:2.5px solid var(--plum);background:var(--card);position:sticky;top:64px;z-index:55}
+.tabbar-in{max-width:1220px;margin:0 auto;padding:10px 20px;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabbar-in::-webkit-scrollbar{display:none}
+.tab-group{display:flex;align-items:center;gap:7px;flex:none}
+.tab-group .glabel{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--plum);border-radius:999px;padding:4px 11px}
+[data-theme="dark"] .tab-group .glabel{background:var(--violet);color:#fff}
+.tab{border:2px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap;transition:all .15s}
+.tab:hover{border-color:var(--violet);color:var(--violet)}
+.tab.on{background:var(--violet);border-color:var(--plum);color:#fff;box-shadow:3px 3px 0 var(--plum)}
+/* screens */
+.screen{display:none;padding:34px 0 90px;animation:rise .35s ease}
+.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--violet);font-weight:700}
+h1,h2,h3{font-family:var(--font-display);color:var(--plum);line-height:1.08}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:800;letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(transparent 58%,var(--lime) 58%);padding:0 4px}
+h2{font-size:clamp(28px,3.8vw,42px);font-weight:800;margin:8px 0 10px}
+h3{font-size:19px;font-weight:700}
+.lede{color:var(--muted);max-width:680px;font-size:16.5px}
+.demo-tag{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.12em;background:var(--lime-soft);border:1.5px dashed var(--violet);color:var(--violet);border-radius:999px;padding:3px 11px;text-transform:uppercase}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:2.5px solid var(--plum);border-radius:26px;padding:22px;box-shadow:5px 5px 0 var(--plum)}
+.card.soft{border-color:var(--line);box-shadow:none}
+.kpi-num{font-family:var(--font-display);font-size:38px;font-weight:800;color:var(--plum);line-height:1}
+.kpi-lab{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:6px}
+.kpi-sub{font-size:13.5px;color:var(--muted);margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:2px solid var(--plum);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px;box-shadow:3px 3px 0 var(--plum)}
+.chip b{font-family:var(--font-mono);color:var(--violet)}
+.badge{display:inline-block;border-radius:999px;padding:2px 11px;font-size:12px;font-weight:700;border:1.5px solid var(--plum)}
+.badge.on{background:var(--lime);color:#17122b}.badge.off{background:var(--track);color:var(--muted)}
+.badge.violet{background:var(--violet);color:#fff}.badge.coral{background:var(--coral);color:#fff}
+.badge.soft{background:var(--violet-soft);color:var(--violet)}
+/* toggle switch motif */
+.switch{position:relative;width:64px;height:34px;flex:none;border:2.5px solid var(--plum);border-radius:999px;background:var(--track);transition:background .2s;vertical-align:middle}
+.switch::after{content:"";position:absolute;top:2px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card);border:2.5px solid var(--plum);transition:left .2s}
+.switch[aria-checked="true"]{background:var(--lime)}
+.switch[aria-checked="true"]::after{left:31px}
+.switch.big{width:150px;height:78px;border-width:4px}
+.switch.big::after{width:58px;height:58px;top:5px;left:6px;border-width:4px}
+.switch.big[aria-checked="true"]::after{left:78px}
+.switch.coral[aria-checked="true"]{background:var(--coral)}
+/* hero stage */
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;margin-top:8px}
+.stage{position:relative;perspective:1100px;background:radial-gradient(520px 340px at 70% 8%,var(--violet-soft),transparent 65%),radial-gradient(420px 300px at 8% 92%,var(--lime-soft),transparent 65%),var(--card);border:2.5px solid var(--plum);border-radius:32px;box-shadow:7px 7px 0 var(--plum);min-height:470px;overflow:hidden}
+.pole3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease}
+.pole{position:absolute;left:50%;top:52px;width:10px;height:330px;margin-left:-5px;background:linear-gradient(90deg,var(--muted),var(--plum),var(--muted));border-radius:6px}
+.pole::before{content:"";position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--lime);border:3.5px solid var(--plum)}
+.pennant-flag{position:absolute;left:calc(50% + 5px);width:190px;height:56px;clip-path:polygon(0 0,100% 50%,0 100%);display:flex;align-items:center;padding-left:16px;font-family:var(--font-mono);font-weight:700;font-size:14px;transform-origin:left center;animation:wave 3.4s ease-in-out infinite}
+.pf1{top:64px;background:var(--violet);color:#fff}
+.pf2{top:136px;background:var(--lime);color:#17122b;animation-delay:.5s;width:158px}
+.pf3{top:208px;background:var(--coral);color:#fff;animation-delay:1s;width:126px}
+@keyframes wave{0%,100%{transform:rotateY(0deg) rotateZ(0deg)}50%{transform:rotateY(-16deg) rotateZ(-2.5deg)}}
+.float-chip{position:absolute;background:var(--card);border:2.5px solid var(--plum);border-radius:18px;padding:10px 15px;box-shadow:4px 4px 0 var(--plum);font-size:13px;font-weight:700;animation:floaty 4.5s ease-in-out infinite;z-index:3}
+.float-chip b{display:block;font-family:var(--font-display);font-size:21px;color:var(--violet)}
+.fc1{left:22px;top:34px}.fc2{right:20px;top:120px;animation-delay:.8s}.fc3{left:26px;bottom:96px;animation-delay:1.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.dial-wrap{position:absolute;right:22px;bottom:20px;text-align:center;z-index:3}
+.dial{width:118px;height:118px;border-radius:50%;border:4px solid var(--plum);background:conic-gradient(var(--lime) 0 25%,var(--track) 25% 100%);display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 var(--plum)}
+.dial i{width:82px;height:82px;border-radius:50%;background:var(--card);border:2.5px solid var(--plum);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--font-display);font-weight:800;font-size:24px;color:var(--plum)}
+.dial-lab{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+/* bars + charts */
+.bar-row{display:grid;grid-template-columns:130px 1fr 92px;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.bar{height:20px;border:2px solid var(--plum);border-radius:999px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;width:0;transition:width 1s ease}
+.meter{height:26px;border:2.5px solid var(--plum);border-radius:999px;background:var(--track);position:relative;overflow:hidden}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--lime) 0 14px,#8fce2c 14px 28px);transition:width .8s ease}
+.meter .thresh{position:absolute;top:0;bottom:0;width:3.5px;background:var(--coral)}
+.spark{display:flex;align-items:flex-end;gap:5px;height:110px;padding-top:8px}
+.spark i{flex:1;background:var(--violet);border:2px solid var(--plum);border-radius:7px 7px 3px 3px;min-height:8px;transition:height 1s ease}
+.spark i.hot{background:var(--lime)}
+/* registers */
+.reg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.reg-tools input,.reg-tools select,.field input,.field select,.field textarea{font-family:inherit;font-size:14.5px;padding:9px 14px;border:2px solid var(--plum);border-radius:999px;background:var(--card);color:var(--ink)}
+.field textarea{border-radius:18px;width:100%}
+.reg-tools input[type="search"]{min-width:210px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:2.5px solid var(--plum)}
+td{padding:11px 12px;border-bottom:1.5px solid var(--line);vertical-align:middle}
+tr:hover td{background:var(--violet-soft)}
+.tbl-wrap{overflow-x:auto;border:2.5px solid var(--plum);border-radius:24px;background:var(--card);box-shadow:5px 5px 0 var(--plum)}
+.tbl-wrap table{min-width:720px}
+.row-btn{border:2px solid var(--plum);background:var(--lime);color:#17122b;border-radius:999px;padding:4px 13px;font-weight:700;font-size:13px}
+.row-btn.ghost{background:var(--card);color:var(--ink)}
+.row-btn.coral{background:var(--coral);color:#fff}
+.empty{display:none;text-align:center;padding:34px 18px;color:var(--muted);font-weight:600}
+.empty.show{display:block}
+.add-form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.msg{margin-top:12px;font-weight:700;font-size:14.5px;min-height:22px}
+.msg.err{color:var(--coral)} .msg.ok{color:var(--violet)}
+/* labs */
+.lab-out{font-family:var(--font-mono);font-size:15px;background:var(--violet-soft);border:2px dashed var(--violet);border-radius:18px;padding:14px 16px;margin-top:14px;white-space:pre-line}
+.lab-out b{color:var(--violet);font-size:19px}
+input[type="range"]{accent-color:var(--violet);width:100%}
+/* phone */
+.phone{width:300px;max-width:88vw;margin:0 auto;border:4px solid var(--plum);border-radius:44px;background:var(--card);box-shadow:8px 8px 0 var(--plum);overflow:hidden}
+.phone-in{padding:22px 18px 14px;min-height:520px;display:flex;flex-direction:column}
+.phone-tabs{display:flex;justify-content:space-around;border-top:2px solid var(--line);padding:11px 4px 4px;margin-top:auto;font-size:12.5px;font-weight:700;color:var(--muted)}
+.phone-tabs button{border:none;background:none;color:inherit;font-weight:700;font-size:12.5px;padding:4px 8px;border-radius:999px}
+.phone-tabs button.on{color:var(--violet);background:var(--violet-soft)}
+/* modal / directory / toast */
+.modal{display:none;position:fixed;inset:0;z-index:90;align-items:flex-start;justify-content:center;padding:7vh 16px 16px}
+.modal.show{display:flex}
+.modal .overlay{position:absolute;inset:0;background:rgba(18,14,36,.55);backdrop-filter:blur(3px)}
+.modal .box{position:relative;background:var(--card);border:3px solid var(--plum);border-radius:28px;box-shadow:8px 8px 0 var(--plum);width:min(640px,100%);max-height:82vh;overflow:auto;padding:24px}
+.dir-item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:11px 15px;margin-top:9px;font-weight:600;color:var(--ink)}
+.dir-item:hover{border-color:var(--violet)}
+.dir-item .n{font-family:var(--font-mono);font-weight:700;color:var(--violet);min-width:30px}
+.dir-item .g{margin-left:auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--plum);color:#fff;border:2.5px solid var(--plum);border-radius:999px;padding:11px 22px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:all .25s;box-shadow:4px 4px 0 rgba(0,0,0,.35);max-width:92vw;text-align:center}
+[data-theme="dark"] #toast{background:var(--violet)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* dock + sticky buy */
+.dock{display:none}
+.sticky-buy{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:70;display:flex;gap:14px;align-items:center;background:var(--card);border:2.5px solid var(--plum);border-radius:999px;padding:9px 10px 9px 22px;box-shadow:5px 5px 0 var(--plum);font-weight:700}
+.sticky-buy .p{font-family:var(--font-display);font-size:20px;color:var(--plum)}
+.sticky-buy s{color:var(--muted);font-size:14px}
+/* reveal + tilt */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+.tilt{transition:transform .2s ease;will-change:transform}
+footer{border-top:2.5px solid var(--plum);padding:36px 0 120px;background:var(--card)}
+.foot-grid{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:14px}
+.letter{background:var(--card);border:2.5px solid var(--plum);border-radius:24px;padding:24px;box-shadow:5px 5px 0 var(--plum);white-space:pre-line;font-size:15px}
+.faq-item{border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:12px;background:var(--card)}
+.faq-item button{border:none;background:none;font-weight:700;font-size:16px;color:var(--plum);text-align:left;width:100%;display:flex;justify-content:space-between;gap:12px}
+.faq-item .a{display:none;color:var(--muted);margin-top:9px}
+.faq-item.open .a{display:block}
+.price-big{font-family:var(--font-display);font-size:52px;font-weight:800;color:var(--plum)}
+.line-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1.5px dashed var(--line);font-size:15px}
+.env-card{position:relative;overflow:hidden}
+.env-card::before{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:var(--violet)}
+.env-card.staging::before{background:var(--lime)} .env-card.dev::before{background:var(--coral)}
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:1fr} .g2{grid-template-columns:1fr}
+  .tabbar{top:58px}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:76px;z-index:69;background:var(--card);border:2.5px solid var(--plum);border-radius:999px;box-shadow:4px 4px 0 var(--plum);justify-content:space-around;padding:8px 4px}
+  .dock button{border:none;background:none;font-weight:700;font-size:12.5px;color:var(--muted);padding:5px 9px;border-radius:999px}
+  .dock button.on{color:#fff;background:var(--violet)}
+  .sticky-buy{bottom:12px}
+  .screen{padding-bottom:170px}
+  .fc2{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/vexilla-feature-flags-experimentation-release-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="VEXILLA — Feature Flags, Experimentation &amp; Guarded Release OS">
+<meta property="og:description" content="VEXILLA feature flags, experimentation and guarded release OS kit: 1,284 flags, 842 active in production, 486M evaluations/mo, guarded rollbacks, kill switches. Demo dashboard.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/vexilla-feature-flags-experimentation-release-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p197.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VEXILLA — Feature Flags, Experimentation &amp; Guarded Release OS">
+<meta name="twitter:description" content="VEXILLA feature flags, experimentation and guarded release OS kit: 1,284 flags, 842 active in production, 486M evaluations/mo, guarded rollbacks, kill switches. Demo dashboard.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p197.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "VEXILLA — Feature Flags, Experimentation & Guarded Release OS", "description": "VEXILLA feature flags, experimentation and guarded release OS kit: 1,284 flags, 842 active in production, 486M evaluations/mo, guarded rollbacks, kill switches. Demo dashboard.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p197.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/vexilla-feature-flags-experimentation-release-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/vexilla-feature-flags-experimentation-release-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<div class="bunting" aria-hidden="true"></div>
+<header class="mast">
+  <div class="mast-in">
+    <a class="logo" href="#" data-go="1"><span class="pennant" aria-hidden="true"></span>VEXILLA <small>RELEASE&nbsp;OS</small></a>
+    <div class="mast-tools">
+      <button class="pill-btn" id="dir-btn" type="button">⌘ Directory <span class="mono">Ctrl+K</span></button>
+      <button class="pill-btn" id="currency-btn" type="button">USD $</button>
+      <button class="pill-btn" id="lang-btn" type="button">EN / বাংলা</button>
+      <button class="pill-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+      <button class="pill-btn solid" type="button" data-go="22">Get the kit · $69.60</button>
+    </div>
+  </div>
+</header>
+<nav class="tabbar" aria-label="VEXILLA screens">
+  <div class="tabbar-in" id="tabbar"></div>
+</nav>
+<main class="wrap" id="screens">
+<!-- 1 OVERVIEW -->
+<section class="screen on" data-screen="1" data-title="Overview" data-group="Release">
+  <span class="demo-tag">Demo workspace · fictional data</span>
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">VEXILLA · Feature Flags &amp; Guarded Release OS</p>
+      <h1>Ship it dark.<br><span class="hl">Light it when ready.</span></h1>
+      <p class="lede" style="margin-top:16px">Every release behind a flag, every flag behind a guardrail. Roll out to 25% in Dhaka and Delhi first, watch the error rate, and let the guardrail pull the plug before your users ever notice.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+        <span class="chip"><b>1,284</b> flags total</span>
+        <span class="chip"><b>842</b> active in production</span>
+        <span class="chip"><b>486M</b> evaluations/mo</span>
+        <span class="chip"><b>7</b> guarded rollbacks</span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center">
+        <button class="pill-btn solid" type="button" data-go="3">Open checkout-v3-redesign →</button>
+        <button class="pill-btn lime" type="button" data-go="18">Try the release labs</button>
+        <span class="mono" style="font-size:13px;color:var(--muted)">owner Farhana Rahman · Dhaka</span>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-label="3D flagpole with pennant flags">
+      <div class="pole3d" id="pole3d">
+        <div class="pole"></div>
+        <div class="pennant-flag pf1">checkout-v3 · 25%</div>
+        <div class="pennant-flag pf2">exp-241 · B +12.9%</div>
+        <div class="pennant-flag pf3">kill-switch armed</div>
+      </div>
+      <div class="float-chip fc1">Active in production<b>842 flags</b></div>
+      <div class="float-chip fc2">Guardrail error rate<b>0.31% / 0.50%</b></div>
+      <div class="float-chip fc3">Rollouts this month<b>312</b></div>
+      <div class="dial-wrap"><div class="dial"><i>25%</i></div><div class="dial-lab">checkout-v3 rollout</div></div>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-top:26px">
+    <div class="card tilt"><div class="kpi-num"><span data-count="1284">0</span></div><div class="kpi-lab">Flags total</div><div class="kpi-sub">across 42 service connections</div></div>
+    <div class="card tilt"><div class="kpi-num"><span data-count="842">0</span></div><div class="kpi-lab">Active in production</div><div class="kpi-sub">65.6% of the register is live</div></div>
+    <div class="card tilt"><div class="kpi-num"><span data-count="118">0</span></div><div class="kpi-lab">Stale flags</div><div class="kpi-sub">9.2% — cleanup queue ready</div></div>
+    <div class="card tilt"><div class="kpi-num">486M</div><div class="kpi-lab">Evaluations / mo</div><div class="kpi-sub">240,000 client MAU</div></div>
+    <div class="card tilt"><div class="kpi-num"><span data-count="312">0</span></div><div class="kpi-lab">Rollouts this month</div><div class="kpi-sub">scheduled + guarded + manual</div></div>
+    <div class="card tilt"><div class="kpi-num"><span data-count="7">0</span></div><div class="kpi-lab">Guarded rollbacks</div><div class="kpi-sub">auto-reverted before paging</div></div>
+    <div class="card tilt"><div class="kpi-num">+6.4%</div><div class="kpi-lab">checkout-v3 conversion</div><div class="kpi-sub">BD+IN mobile segment, 25% rollout</div></div>
+    <div class="card tilt"><div class="kpi-num">38%</div><div class="kpi-lab">Guardrail headroom</div><div class="kpi-sub">0.31% errors vs 0.50% threshold</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Flag-type mix — 1,284 flags</h3>
+      <p class="kpi-sub" style="margin-bottom:10px">Every type counted once. Shares sum to 100%.</p>
+      <div id="mix-bars"></div>
+    </div>
+    <div class="card">
+      <h3>Hero flag · <span class="mono">checkout-v3-redesign</span></h3>
+      <div class="line-row"><span>Rollout</span><b class="mono">25% · segment BD+IN mobile</b></div>
+      <div class="line-row"><span>Guardrail error rate</span><b class="mono">0.31% vs 0.50% threshold</b></div>
+      <div class="line-row"><span>Headroom</span><b class="mono">38%</b></div>
+      <div class="line-row"><span>Conversion</span><b class="mono">+6.4%</b></div>
+      <div class="line-row"><span>Owner</span><b>Farhana Rahman, Dhaka</b></div>
+      <div class="meter" style="margin-top:16px" aria-label="Guardrail meter"><i id="hero-meter" style="width:0%"></i><span class="thresh" style="left:100%"></span></div>
+      <p class="kpi-sub">Bar fills to 0.31 of the 0.50% threshold — 62% of budget used, 38% headroom left.</p>
+      <button class="pill-btn" type="button" data-go="3" style="margin-top:14px">Flag detail →</button>
+    </div>
+  </div>
+</section>
+
+<!-- 2 FLAGS REGISTER -->
+<section class="screen" data-screen="2" data-title="Flags register" data-group="Release">
+  <p class="eyebrow">Release · Register</p><h2>Flags register</h2>
+  <p class="lede">1,284 flags total, 842 active in production, 118 stale (9.2%). Search, filter, sort, add with validation, advance the lifecycle, export CSV. Demo rows below.</p>
+  <div data-register="flags"></div>
+</section>
+
+<!-- 3 FLAG DETAIL -->
+<section class="screen" data-screen="3" data-title="Flag detail" data-group="Release">
+  <p class="eyebrow">Release · Flag detail</p><h2 class="mono" style="font-size:clamp(24px,3.4vw,38px)">checkout-v3-redesign</h2>
+  <p class="lede">Release flag · owner <b>Farhana Rahman, Dhaka</b> · segment <b>BD+IN mobile</b> · conversion <b>+6.4%</b> at 25% rollout.</p>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card">
+      <h3>Rollout control</h3>
+      <div style="display:flex;align-items:center;gap:18px;margin:16px 0">
+        <button class="switch big" id="hero-switch" role="switch" aria-checked="true" aria-label="checkout-v3-redesign on or off"></button>
+        <div><div class="kpi-num" id="hero-pct">25%</div><div class="kpi-lab">of 240,000 client MAU</div></div>
+      </div>
+      <label class="field"><span>Rollout % (0–100)</span>
+        <input type="range" id="rollout-range" min="0" max="100" value="25">
+      </label>
+      <div class="add-form">
+        <div class="field"><label for="rollout-input">Set exact %</label><input id="rollout-input" type="number" value="25" style="width:130px"></div>
+        <button class="pill-btn solid" id="rollout-apply" type="button">Apply rollout</button>
+      </div>
+      <p class="msg" id="rollout-msg" role="status"></p>
+      <p class="kpi-sub">Audience now: <b class="mono" id="rollout-audience">60,000 users</b> (240,000 × 25%). Mobile segment 68% = <b class="mono">40,800</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Guardrail</h3>
+      <div class="line-row"><span>Error rate now</span><b class="mono">0.31%</b></div>
+      <div class="line-row"><span>Auto-rollback threshold</span><b class="mono">0.50%</b></div>
+      <div class="line-row"><span>Headroom</span><b class="mono">(0.50 − 0.31) / 0.50 = 38%</b></div>
+      <div class="line-row"><span>Conversion lift</span><b class="mono">+6.4%</b></div>
+      <div class="meter" style="margin-top:16px"><i id="detail-meter" style="width:62%"></i></div>
+      <p class="kpi-sub" style="margin-top:8px">If errors cross 0.50% for 5 minutes, VEXILLA reverts to 0% and pages the owner. 7 guarded rollbacks this month, zero pages.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="pill-btn" type="button" data-go="5">Guarded releases →</button>
+        <button class="pill-btn coral" type="button" data-go="6">Kill switches</button>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Targeting summary</h3>
+    <div class="line-row"><span>Segment</span><b>BD+IN mobile</b></div>
+    <div class="line-row"><span>Environments</span><b class="mono">production 25% · staging 100% · dev 100%</b></div>
+    <div class="line-row"><span>Variations</span><b class="mono">on = new checkout · off = legacy checkout</b></div>
+    <div class="line-row"><span>Prerequisite</span><b class="mono">payments-v2-core = on</b></div>
+  </div>
+</section>
+
+<!-- 4 ROLLOUTS -->
+<section class="screen" data-screen="4" data-title="Rollouts & schedules" data-group="Release">
+  <p class="eyebrow">Release · Schedules</p><h2>Rollouts &amp; schedules</h2>
+  <p class="lede">312 rollouts this month. Ramp in steps, pause on guardrail, never on a Friday night in Dhaka time unless the owner approves.</p>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card tilt"><span class="badge on">Ramping</span><h3 class="mono" style="margin-top:10px">checkout-v3-redesign</h3><p class="kpi-sub">25% → 50% scheduled tomorrow 10:00 Asia/Dhaka, BD+IN mobile first.</p><div class="bar" style="margin-top:14px"><i data-w="25" style="background:var(--lime)"></i></div><p class="kpi-sub mono">25% now</p></div>
+    <div class="card tilt"><span class="badge violet">Scheduled</span><h3 class="mono" style="margin-top:10px">search-ranking-v4</h3><p class="kpi-sub">0% → 10% → 50% → 100% over 4 days, weekday mornings only.</p><div class="bar" style="margin-top:14px"><i data-w="10" style="background:var(--violet)"></i></div><p class="kpi-sub mono">10% first step</p></div>
+    <div class="card tilt"><span class="badge coral">Paused by guardrail</span><h3 class="mono" style="margin-top:10px">wallet-topup-flow</h3><p class="kpi-sub">Held at 40% — error rate 0.47% is inside 0.50% but trending up.</p><div class="bar" style="margin-top:14px"><i data-w="40" style="background:var(--coral)"></i></div><p class="kpi-sub mono">40% held</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Schedule a ramp step</h3>
+    <div class="add-form">
+      <div class="field"><label for="sched-flag">Flag key</label><input id="sched-flag" value="checkout-v3-redesign"></div>
+      <div class="field"><label for="sched-pct">Target % (0–100)</label><input id="sched-pct" type="number" value="50" style="width:130px"></div>
+      <div class="field"><label for="sched-when">When</label><input id="sched-when" type="datetime-local"></div>
+      <button class="pill-btn solid" id="sched-btn" type="button">Schedule step</button>
+    </div>
+    <p class="msg" id="sched-msg" role="status"></p>
+    <div id="sched-list"></div>
+  </div>
+</section>
+
+<!-- 5 GUARDED RELEASES -->
+<section class="screen" data-screen="5" data-title="Guarded releases" data-group="Release">
+  <p class="eyebrow">Release · Safety</p><h2>Guarded releases &amp; auto-rollback</h2>
+  <p class="lede">7 guarded rollbacks this month. A guardrail watches error rate, latency and conversion; crossing the threshold reverts the flag automatically — once. A second rollback of the same release is refused, because there is nothing left to revert.</p>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card">
+      <h3>Live guardrail · checkout-v3-redesign</h3>
+      <div class="line-row"><span>Error rate</span><b class="mono">0.31% (threshold 0.50%)</b></div>
+      <div class="line-row"><span>Headroom</span><b class="mono">38%</b></div>
+      <div class="line-row"><span>p95 latency</span><b class="mono">412 ms (threshold 600 ms)</b></div>
+      <div class="line-row"><span>Conversion</span><b class="mono">+6.4% (floor −2.0%)</b></div>
+      <div class="meter" style="margin-top:14px"><i style="width:62%"></i></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="pill-btn coral" id="rollback-btn" type="button">Roll back now (demo)</button>
+        <button class="pill-btn" id="rollback-reset" type="button">Reset demo</button>
+      </div>
+      <p class="msg" id="rollback-msg" role="status"></p>
+    </div>
+    <div class="card">
+      <h3>Recent auto-rollbacks (demo)</h3>
+      <div class="line-row"><span class="mono">wallet-topup-flow</span><b>0.58% errors → reverted to 0%</b></div>
+      <div class="line-row"><span class="mono">push-digest-v2</span><b>p95 940 ms → reverted to 10%</b></div>
+      <div class="line-row"><span class="mono">otp-autofill</span><b>conversion −3.1% → reverted to 0%</b></div>
+      <div class="line-row"><span>Month total</span><b class="mono">7 guarded rollbacks · 0 pages</b></div>
+      <p class="kpi-sub" style="margin-top:10px">Every rollback writes to the audit log with the metric snapshot that triggered it.</p>
+      <button class="pill-btn" type="button" data-go="16" style="margin-top:12px">Audit log →</button>
+    </div>
+  </div>
+</section>
+
+<!-- 6 KILL SWITCHES -->
+<section class="screen" data-screen="6" data-title="Kill switches" data-group="Release">
+  <p class="eyebrow">Release · Emergency</p><h2>Kill switches</h2>
+  <p class="lede">103 kill-switch flags (8% of 1,284). One flip, whole feature dark, no deploy. A reason is mandatory — an unexplained kill switch is refused.</p>
+  <div data-register="killswitches"></div>
+</section>
+
+<!-- 7 EXPERIMENTS REGISTER -->
+<section class="screen" data-screen="7" data-title="Experiments register" data-group="Experiment">
+  <p class="eyebrow">Experiment · Register</p><h2>Experiments register</h2>
+  <p class="lede">308 experiment flags (24% of 1,284). Allocation must sum to exactly 100% or the experiment cannot start.</p>
+  <div data-register="experiments"></div>
+</section>
+
+<!-- 8 EXPERIMENT DETAIL -->
+<section class="screen" data-screen="8" data-title="Experiment detail" data-group="Experiment">
+  <p class="eyebrow">Experiment · Detail</p><h2>EXP-241 · <span class="mono">pricing-page-hero</span></h2>
+  <p class="lede">Two variants, honest counts. Conversions are users × rate, rounded to whole people.</p>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card tilt">
+      <span class="badge soft">Variant A · control</span>
+      <div class="kpi-num" style="margin-top:12px">48,200</div><div class="kpi-lab">Users</div>
+      <div class="line-row"><span>Conversion rate</span><b class="mono">4.20%</b></div>
+      <div class="line-row"><span>Conversions</span><b class="mono">48,200 × 4.20% = 2,024</b></div>
+      <div class="bar" style="margin-top:12px"><i data-w="42" style="background:var(--violet)"></i></div>
+    </div>
+    <div class="card tilt">
+      <span class="badge on">Variant B · challenger</span>
+      <div class="kpi-num" style="margin-top:12px">48,150</div><div class="kpi-lab">Users</div>
+      <div class="line-row"><span>Conversion rate</span><b class="mono">4.74%</b></div>
+      <div class="line-row"><span>Conversions</span><b class="mono">48,150 × 4.74% = 2,282</b></div>
+      <div class="bar" style="margin-top:12px"><i data-w="47" style="background:var(--lime)"></i></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><div class="kpi-num">+12.9%</div><div class="kpi-lab">Relative lift</div><div class="kpi-sub mono">(4.74 − 4.20) / 4.20 = +12.9%</div></div>
+    <div class="card"><div class="kpi-num">96.8%</div><div class="kpi-lab">Significance</div><div class="kpi-sub">above the 95% ship bar</div></div>
+    <div class="card"><div class="kpi-num">96,350</div><div class="kpi-lab">Total users</div><div class="kpi-sub mono">48,200 + 48,150</div></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Allocation editor</h3>
+    <p class="kpi-sub">Variant shares must sum to exactly 100%. Anything else is refused with the sum shown.</p>
+    <div class="add-form">
+      <div class="field"><label for="alloc-a">Variant A %</label><input id="alloc-a" type="number" value="50" style="width:120px"></div>
+      <div class="field"><label for="alloc-b">Variant B %</label><input id="alloc-b" type="number" value="50" style="width:120px"></div>
+      <button class="pill-btn solid" id="alloc-btn" type="button">Save allocation</button>
+    </div>
+    <p class="msg" id="alloc-msg" role="status"></p>
+  </div>
+</section>
+<!-- 9 AUDIENCES -->
+<section class="screen" data-screen="9" data-title="Audiences & segments" data-group="Experiment">
+  <p class="eyebrow">Experiment · Audiences</p><h2>Audiences &amp; segments</h2>
+  <p class="lede">240,000 client MAU, sliced honestly. The BD+IN mobile segment carries the checkout-v3-redesign rollout at 25%.</p>
+  <div data-register="audiences"></div>
+</section>
+
+<!-- 10 TARGETING RULES -->
+<section class="screen" data-screen="10" data-title="Targeting rules" data-group="Experiment">
+  <p class="eyebrow">Experiment · Targeting</p><h2>Targeting rules</h2>
+  <p class="lede">Rules evaluate top-down; first match wins. Try the evaluator — it runs the same order the SDK would.</p>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card">
+      <h3>checkout-v3-redesign rules</h3>
+      <div class="line-row"><span><b>1.</b> Internal testers (Dhaka office)</span><b class="badge on">on · 100%</b></div>
+      <div class="line-row"><span><b>2.</b> Segment BD+IN mobile</span><b class="badge violet">on · 25%</b></div>
+      <div class="line-row"><span><b>3.</b> App version &lt; 4.2</span><b class="badge off">off · legacy</b></div>
+      <div class="line-row"><span><b>4.</b> Everyone else</span><b class="badge off">off · default</b></div>
+      <p class="kpi-sub" style="margin-top:10px">Consistent hashing on user ID keeps a user in the same bucket across sessions.</p>
+    </div>
+    <div class="card">
+      <h3>Rule evaluator (demo)</h3>
+      <div class="add-form">
+        <div class="field"><label for="eval-country">Country</label>
+          <select id="eval-country"><option>BD</option><option>IN</option><option>US</option><option>GB</option></select></div>
+        <div class="field"><label for="eval-device">Device</label>
+          <select id="eval-device"><option>mobile</option><option>desktop</option></select></div>
+        <div class="field"><label for="eval-version">App version</label><input id="eval-version" value="5.1" style="width:110px"></div>
+        <button class="pill-btn solid" id="eval-btn" type="button">Evaluate</button>
+      </div>
+      <p class="msg" id="eval-msg" role="status"></p>
+      <div class="lab-out" id="eval-out">Pick a context and evaluate — the matching rule and reason appear here.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ENVIRONMENTS -->
+<section class="screen" data-screen="11" data-title="Environments" data-group="Govern">
+  <p class="eyebrow">Govern · Environments</p><h2>Environments</h2>
+  <p class="lede">Same flag, three truths. Production is guarded; staging and dev are where flags go to be brave.</p>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card env-card tilt"><span class="badge violet">production</span>
+      <div class="kpi-num" style="margin-top:14px">842</div><div class="kpi-lab">Flags active</div>
+      <div class="line-row"><span>checkout-v3-redesign</span><b class="mono">25%</b></div>
+      <div class="line-row"><span>Guardrails</span><b>armed · 0.50% threshold</b></div>
+      <div class="line-row"><span>Approvals</span><b>required</b></div></div>
+    <div class="card env-card staging tilt"><span class="badge on">staging</span>
+      <div class="kpi-num" style="margin-top:14px">1,102</div><div class="kpi-lab">Flags active</div>
+      <div class="line-row"><span>checkout-v3-redesign</span><b class="mono">100%</b></div>
+      <div class="line-row"><span>Guardrails</span><b>observe only</b></div>
+      <div class="line-row"><span>Approvals</span><b>not required</b></div></div>
+    <div class="card env-card dev tilt"><span class="badge coral">dev</span>
+      <div class="kpi-num" style="margin-top:14px">1,284</div><div class="kpi-lab">Flags active</div>
+      <div class="line-row"><span>checkout-v3-redesign</span><b class="mono">100%</b></div>
+      <div class="line-row"><span>Guardrails</span><b>off</b></div>
+      <div class="line-row"><span>Approvals</span><b>not required</b></div></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Promote a flag</h3>
+    <p class="kpi-sub">Promotion copies staging targeting into production and opens an approval request — it never skips the approver.</p>
+    <div class="add-form">
+      <div class="field"><label for="promote-flag">Flag key</label><input id="promote-flag" value="search-ranking-v4"></div>
+      <button class="pill-btn solid" id="promote-btn" type="button">Request promotion</button>
+    </div>
+    <p class="msg" id="promote-msg" role="status"></p>
+  </div>
+</section>
+
+<!-- 12 SDKS -->
+<section class="screen" data-screen="12" data-title="SDKs & connections" data-group="Govern">
+  <p class="eyebrow">Govern · Connections</p><h2>SDKs &amp; service connections</h2>
+  <p class="lede">42 service connections stream flag updates. First 5 are free in the usage demo; the rest are $10 each — see the labs for the open maths.</p>
+  <div data-register="sdks"></div>
+</section>
+
+<!-- 13 EVALUATIONS -->
+<section class="screen" data-screen="13" data-title="Evaluations analytics" data-group="Govern">
+  <p class="eyebrow">Govern · Analytics</p><h2>Evaluations analytics</h2>
+  <p class="lede">486M evaluations a month across 240,000 client MAU. Stale flags still burn 3.2% of that — 15.552M evaluations nobody needs.</p>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><div class="kpi-num">486M</div><div class="kpi-lab">Evaluations / mo</div><div class="kpi-sub">all environments, demo</div></div>
+    <div class="card"><div class="kpi-num">15.552M</div><div class="kpi-lab">Stale evaluations</div><div class="kpi-sub mono">486M × 3.2% stale share</div></div>
+    <div class="card"><div class="kpi-num">$6.22</div><div class="kpi-lab">Saved / mo by cleanup</div><div class="kpi-sub mono">15.552M × $0.40 per million</div></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Evaluations by week (demo, millions)</h3>
+    <div class="spark" id="eval-spark" aria-label="Weekly evaluations chart"></div>
+    <div style="display:flex;justify-content:space-between" class="kpi-sub mono"><span>W1 · 98M</span><span>W2 · 112M</span><span>W3 · 121M</span><span>W4 · 155M</span></div>
+    <p class="kpi-sub" style="margin-top:8px">98 + 112 + 121 + 155 = 486M — the weeks sum to the month, exactly.</p>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Top evaluated flags (demo)</h3>
+    <div class="line-row"><span class="mono">checkout-v3-redesign</span><b class="mono">61.4M / mo</b></div>
+    <div class="line-row"><span class="mono">payments-v2-core</span><b class="mono">58.9M / mo</b></div>
+    <div class="line-row"><span class="mono">search-ranking-v4</span><b class="mono">44.2M / mo</b></div>
+    <div class="line-row"><span class="mono">pricing-page-hero (EXP-241)</span><b class="mono">9.6M / mo</b></div>
+  </div>
+</section>
+
+<!-- 14 STALE CLEANUP -->
+<section class="screen" data-screen="14" data-title="Stale-flag cleanup" data-group="Govern">
+  <p class="eyebrow">Govern · Hygiene</p><h2>Stale-flag cleanup</h2>
+  <p class="lede">118 stale flags — 9.2% of 1,284. Archiving is refused while a flag is still evaluating in production; silence first, archive second.</p>
+  <div data-register="stale"></div>
+</section>
+
+<!-- 15 APPROVALS -->
+<section class="screen" data-screen="15" data-title="Approvals" data-group="Govern">
+  <p class="eyebrow">Govern · Change control</p><h2>Approvals &amp; change requests</h2>
+  <p class="lede">Production changes need a second pair of eyes. The approver can never be the requester — self-approval is refused.</p>
+  <div data-register="approvals"></div>
+</section>
+
+<!-- 16 AUDIT LOG -->
+<section class="screen" data-screen="16" data-title="Audit log" data-group="Govern">
+  <p class="eyebrow">Govern · History</p><h2>Audit log</h2>
+  <p class="lede">Who flipped what, when, and why. Immutable in a real deployment; demo rows here, exportable as CSV.</p>
+  <div data-register="audit"></div>
+</section>
+
+<!-- 17 TEAMS -->
+<section class="screen" data-screen="17" data-title="Teams & permissions" data-group="Govern">
+  <p class="eyebrow">Govern · People</p><h2>Teams &amp; permissions</h2>
+  <p class="lede">Fictional demo team. Kill switches need the Release Manager role; everyone else can look, propose, and learn.</p>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card tilt"><span class="badge violet">Release Manager</span><h3 style="margin-top:10px">Farhana Rahman</h3><p class="kpi-sub">Dhaka · owns checkout-v3-redesign · can flip kill switches, approve rollouts.</p></div>
+    <div class="card tilt"><span class="badge soft">Experimenter</span><h3 style="margin-top:10px">Tanvir Hasan</h3><p class="kpi-sub">Chattogram · owns EXP-241 pricing-page-hero · can start/stop experiments.</p></div>
+    <div class="card tilt"><span class="badge soft">Engineer</span><h3 style="margin-top:10px">Priya Nair</h3><p class="kpi-sub">Bengaluru · SDK connections · can propose flag changes for approval.</p></div>
+    <div class="card tilt"><span class="badge on">Viewer</span><h3 style="margin-top:10px">Arif Chowdhury</h3><p class="kpi-sub">Dhaka · read-only dashboards and audit log.</p></div>
+    <div class="card tilt"><span class="badge coral">On-call</span><h3 style="margin-top:10px">Maya Islam</h3><p class="kpi-sub">Sylhet · paged only if a guardrail cannot revert on its own.</p></div>
+    <div class="card tilt"><span class="badge soft">Admin</span><h3 style="margin-top:10px">Dev Patel</h3><p class="kpi-sub">Pune · environments, billing demo, team invites.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Invite a teammate (demo)</h3>
+    <div class="add-form">
+      <div class="field"><label for="invite-name">Name</label><input id="invite-name" placeholder="Full name"></div>
+      <div class="field"><label for="invite-mobile">BD mobile</label><input id="invite-mobile" placeholder="01XXXXXXXXX"></div>
+      <div class="field"><label for="invite-role">Role</label><select id="invite-role"><option>Viewer</option><option>Engineer</option><option>Experimenter</option><option>Release Manager</option></select></div>
+      <button class="pill-btn solid" id="invite-btn" type="button">Send invite</button>
+    </div>
+    <p class="msg" id="invite-msg" role="status"></p>
+  </div>
+</section>
+<!-- 18 LABS -->
+<section class="screen" data-screen="18" data-title="Release labs" data-group="Grow">
+  <p class="eyebrow">Grow · Calculators</p><h2>Release labs</h2>
+  <p class="lede">Open maths, no black boxes. Invalid inputs are refused with the reason, never silently fixed.</p>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card">
+      <h3>1 · Rollout audience</h3>
+      <div class="add-form">
+        <div class="field"><label for="lab1-mau">Client MAU</label><input id="lab1-mau" type="number" value="240000"></div>
+        <div class="field"><label for="lab1-pct">Rollout %</label><input id="lab1-pct" type="number" value="25" style="width:110px"></div>
+        <div class="field"><label for="lab1-seg">Segment share %</label><input id="lab1-seg" type="number" value="68" style="width:130px"></div>
+        <button class="pill-btn solid" id="lab1-btn" type="button">Calculate</button>
+      </div>
+      <div class="lab-out" id="lab1-out"></div>
+    </div>
+    <div class="card">
+      <h3>2 · Experiment sample size</h3>
+      <p class="kpi-sub mono">n = 16 · p(1−p) / δ² per variant</p>
+      <div class="add-form">
+        <div class="field"><label for="lab2-p">Baseline p %</label><input id="lab2-p" type="number" step="0.01" value="4.20" style="width:120px"></div>
+        <div class="field"><label for="lab2-d">Effect δ (pp)</label><input id="lab2-d" type="number" step="0.01" value="0.42" style="width:120px"></div>
+        <button class="pill-btn solid" id="lab2-btn" type="button">Calculate</button>
+      </div>
+      <div class="lab-out" id="lab2-out"></div>
+    </div>
+    <div class="card">
+      <h3>3 · Stale-flag cost</h3>
+      <div class="add-form">
+        <div class="field"><label for="lab3-evals">Evaluations / mo (M)</label><input id="lab3-evals" type="number" value="486" style="width:150px"></div>
+        <div class="field"><label for="lab3-share">Stale share %</label><input id="lab3-share" type="number" step="0.1" value="3.2" style="width:120px"></div>
+        <div class="field"><label for="lab3-rate">$ per million</label><input id="lab3-rate" type="number" step="0.01" value="0.40" style="width:120px"></div>
+        <button class="pill-btn solid" id="lab3-btn" type="button">Calculate</button>
+      </div>
+      <div class="lab-out" id="lab3-out"></div>
+    </div>
+    <div class="card">
+      <h3>4 · Usage cost (demo pricing)</h3>
+      <div class="add-form">
+        <div class="field"><label for="lab4-conn">Service connections</label><input id="lab4-conn" type="number" value="42" style="width:150px"></div>
+        <div class="field"><label for="lab4-mau">Client MAU</label><input id="lab4-mau" type="number" value="240000"></div>
+        <button class="pill-btn solid" id="lab4-btn" type="button">Calculate</button>
+      </div>
+      <div class="lab-out" id="lab4-out"></div>
+    </div>
+    <div class="card">
+      <h3>5 · Guardrail headroom</h3>
+      <div class="add-form">
+        <div class="field"><label for="lab5-now">Error rate now %</label><input id="lab5-now" type="number" step="0.01" value="0.31" style="width:140px"></div>
+        <div class="field"><label for="lab5-thresh">Threshold %</label><input id="lab5-thresh" type="number" step="0.01" value="0.50" style="width:130px"></div>
+        <button class="pill-btn solid" id="lab5-btn" type="button">Calculate</button>
+      </div>
+      <div class="lab-out" id="lab5-out"></div>
+    </div>
+    <div class="card">
+      <h3>Why open maths?</h3>
+      <p class="kpi-sub">A rollout audience, a sample size and a guardrail margin decide real launches. VEXILLA shows every step so a release manager in Dhaka and a founder in Delhi read the same numbers and reach the same decision.</p>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
+        <span class="chip"><b>60,000</b> at 25%</span><span class="chip"><b>36,496</b> per variant</span><span class="chip"><b>38%</b> headroom</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 PHONE APP -->
+<section class="screen" data-screen="19" data-title="On-call phone app" data-group="Grow">
+  <p class="eyebrow">Grow · Mobile</p><h2>On-call phone app</h2>
+  <p class="lede">The 2 a.m. view: hero flag, guardrail, one big honest switch. Demo mock, same numbers as the dashboard.</p>
+  <div class="grid g2" style="margin-top:22px;align-items:start">
+    <div class="phone" aria-label="VEXILLA phone app mock">
+      <div class="phone-in">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b style="font-family:var(--font-display);letter-spacing:.08em">⚑ VEXILLA</b>
+          <span class="badge on">production</span>
+        </div>
+        <p class="bn" style="margin-top:16px;font-size:19px;font-weight:700">আসসালামু আলাইকুম, Farhana 👋</p>
+        <p class="kpi-sub">Farhana Rahman · Dhaka · on-call this week</p>
+        <div class="card soft" style="margin-top:16px;padding:16px">
+          <div class="mono" style="font-weight:700;font-size:14px">checkout-v3-redesign</div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:10px">
+            <button class="switch" id="phone-switch" role="switch" aria-checked="true" aria-label="checkout-v3-redesign phone switch"></button>
+            <div><b class="mono" id="phone-pct" style="font-size:22px">25%</b><div class="kpi-sub">BD+IN mobile · +6.4% conversion</div></div>
+          </div>
+          <div class="meter" style="margin-top:14px;height:18px"><i style="width:62%"></i></div>
+          <p class="kpi-sub" style="margin-top:7px">Guardrail error rate <b class="mono">0.31%</b> of 0.50% threshold · 38% headroom</p>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+          <div class="card soft" style="padding:14px"><b class="mono" style="font-size:20px">842</b><div class="kpi-sub">flags active in prod</div></div>
+          <div class="card soft" style="padding:14px"><b class="mono" style="font-size:20px">7</b><div class="kpi-sub">guarded rollbacks</div></div>
+        </div>
+        <div id="phone-panel" class="kpi-sub" style="margin-top:14px;min-height:44px">Flags tab: checkout-v3-redesign 25%, search-ranking-v4 10%, wallet-topup-flow held at 40%.</div>
+        <nav class="phone-tabs" id="phone-tabs" aria-label="Phone app tabs">
+          <button type="button" class="on" data-phone="Flags">Flags</button>
+          <button type="button" data-phone="Rollouts">Rollouts</button>
+          <button type="button" data-phone="Alerts">Alerts</button>
+          <button type="button" data-phone="More">More</button>
+        </nav>
+      </div>
+    </div>
+    <div>
+      <div class="card tilt"><h3>Same truth, smaller screen</h3>
+        <div class="line-row"><span>checkout-v3-redesign</span><b class="mono">25%</b></div>
+        <div class="line-row"><span>Guardrail</span><b class="mono">0.31% / 0.50%</b></div>
+        <div class="line-row"><span>Active in production</span><b class="mono">842 of 1,284</b></div>
+        <div class="line-row"><span>Evaluations</span><b class="mono">486M / mo</b></div>
+        <p class="kpi-sub" style="margin-top:10px">Flipping the phone switch updates the flag detail screen too — one state, every surface.</p>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>Alerts that respect sleep</h3>
+        <p class="kpi-sub">Guardrails revert first and explain after. Maya Islam is paged only when a rollback itself fails — 7 rollbacks this month, 0 pages.</p>
+        <button class="pill-btn" type="button" data-go="5" style="margin-top:12px">Guarded releases →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 LETTERS -->
+<section class="screen" data-screen="20" data-title="EN/Bangla letters" data-group="Grow">
+  <p class="eyebrow">Grow · Communication</p><h2>Release letters · EN / বাংলা</h2>
+  <p class="lede">Copy-ready notes for stakeholders when a flag ships, pauses, or rolls back. Demo text with the real demo numbers.</p>
+  <div class="grid g2" style="margin-top:20px">
+    <div>
+      <div class="letter" id="letter-en">Subject: checkout-v3-redesign at 25% — guardrail healthy
+
+Hello team,
+
+checkout-v3-redesign is now live for 25% of the BD+IN mobile segment (60,000 of 240,000 client MAU). Conversion is +6.4% and the guardrail error rate is 0.31% against a 0.50% auto-rollback threshold — 38% headroom.
+
+Next step: 50% tomorrow 10:00 Asia/Dhaka if the guardrail stays green.
+
+— Farhana Rahman, Dhaka (demo letter)</div>
+      <button class="pill-btn solid copy-btn" type="button" data-copy="letter-en" style="margin-top:14px">Copy English letter</button>
+    </div>
+    <div>
+      <div class="letter bn" id="letter-bn">বিষয়: checkout-v3-redesign এখন ২৫%-এ — গার্ডরেইল সুস্থ
+
+আসসালামু আলাইকুম টিম,
+
+checkout-v3-redesign এখন BD+IN মোবাইল সেগমেন্টের ২৫% ব্যবহারকারীর জন্য লাইভ (240,000 client MAU-এর মধ্যে 60,000)। কনভার্সন +6.4% এবং গার্ডরেইল এরর রেট 0.31%, অটো-রোলব্যাক সীমা 0.50% — অর্থাৎ 38% হেডরুম আছে।
+
+পরের ধাপ: গার্ডরেইল সবুজ থাকলে আগামীকাল সকাল ১০টায় (Asia/Dhaka) 50%।
+
+— Farhana Rahman, Dhaka (ডেমো চিঠি)</div>
+      <button class="pill-btn lime copy-btn" type="button" data-copy="letter-bn" style="margin-top:14px">বাংলা চিঠি কপি করুন</button>
+    </div>
+  </div>
+  <p class="msg" id="copy-msg" role="status"></p>
+</section>
+
+<!-- 21 MODULES SHOP -->
+<section class="screen" data-screen="21" data-title="Modules shop" data-group="Grow">
+  <p class="eyebrow">Grow · Add-ons</p><h2>Modules shop</h2>
+  <p class="lede">Demo add-on packs for the kit. Prices are demo; the maths is real and itemised.</p>
+  <div class="grid g3" style="margin-top:20px" id="module-cards"></div>
+  <div class="card" style="margin-top:18px">
+    <h3>Demo cart</h3>
+    <div id="cart-lines"><p class="kpi-sub">Cart is empty — add a module above. Honest empty state, no phantom items.</p></div>
+    <div class="line-row"><span>Subtotal</span><b class="mono" id="cart-subtotal">$0.00</b></div>
+    <div class="add-form">
+      <div class="field"><label for="coupon">Coupon (try VEX10)</label><input id="coupon" placeholder="VEX10" style="width:160px"></div>
+      <button class="pill-btn" id="coupon-btn" type="button">Apply coupon</button>
+    </div>
+    <p class="msg" id="coupon-msg" role="status"></p>
+    <div class="line-row"><span>Total after coupon</span><b class="mono" id="cart-total">$0.00</b></div>
+  </div>
+</section>
+
+<!-- 22 PRICING -->
+<section class="screen" data-screen="22" data-title="Kit pricing" data-group="Grow">
+  <p class="eyebrow">Grow · Licence</p><h2>Kit pricing &amp; demo checkout</h2>
+  <p class="lede">This VEXILLA UI kit: 24 screens, dashboard + phone app + labs. Demo checkout only — no real payment is taken here.</p>
+  <div class="grid g2" style="margin-top:20px;align-items:start">
+    <div class="card">
+      <span class="badge on">Launch Offer −20%</span>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px">
+        <span class="price-big" id="kit-price">$69.60</span><s class="mono" style="color:var(--muted);font-size:20px">$87</s>
+      </div>
+      <p class="kpi-sub" id="kit-bdt">৳10,614 at demo rate 122 (list $87) · Launch price ৳8,491</p>
+      <div class="line-row"><span>List price</span><b class="mono">$87.00</b></div>
+      <div class="line-row"><span>Launch Offer −20%</span><b class="mono">$69.60</b></div>
+      <div class="line-row"><span>Coupon VEX10 −10%</span><b class="mono" id="kit-coupon-line">not applied</b></div>
+      <div class="line-row"><span>Total</span><b class="mono" id="kit-total">$69.60</b></div>
+      <div class="add-form">
+        <div class="field"><label for="kit-coupon">Coupon</label><input id="kit-coupon" placeholder="VEX10" style="width:150px"></div>
+        <button class="pill-btn" id="kit-coupon-btn" type="button">Apply</button>
+      </div>
+      <p class="msg" id="kit-coupon-msg" role="status"></p>
+      <p class="kpi-sub">Agency/Business licence includes full source code. Buyer customization guide included with delivery — brand, colors, fonts, logo and prices live in one CUSTOMIZE block at the top of the file. Figma file in preparation for this kit.</p>
+    </div>
+    <div class="card">
+      <h3>Demo checkout</h3>
+      <div class="add-form" style="flex-direction:column;align-items:stretch">
+        <div class="field"><label for="co-name">Full name</label><input id="co-name" placeholder="Your name"></div>
+        <div class="field"><label for="co-email">Email</label><input id="co-email" type="email" placeholder="you@company.com"></div>
+        <div class="field"><label for="co-mobile">BD mobile</label><input id="co-mobile" placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label for="co-pay">Payment (demo only)</label>
+          <select id="co-pay"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+        <button class="pill-btn solid" id="checkout-btn" type="button">Pay <span id="checkout-amount">$69.60</span> (demo)</button>
+      </div>
+      <p class="msg" id="checkout-msg" role="status"></p>
+      <p class="kpi-sub">bKash / Nagad / card are demo options in this kit — no real payment, no real order. Delivery copy honestly states: Figma file in preparation for this kit; Agency/Business licence includes full source code; buyer customization guide included with delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 23 SETTINGS -->
+<section class="screen" data-screen="23" data-title="Settings" data-group="Grow">
+  <p class="eyebrow">Grow · Preferences</p><h2>Settings</h2>
+  <p class="lede">Preferences persist on this device. The signature mascot can be hidden here, or removed by deleting its one marked code block.</p>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card">
+      <h3>Appearance</h3>
+      <div class="line-row"><span>Dark mode (deep plum night #120e24)</span><button class="switch" id="set-theme" role="switch" aria-checked="false" aria-label="Dark mode"></button></div>
+      <div class="line-row"><span>Currency: <b id="set-currency-lab">USD $</b> (BDT demo rate 122)</span><button class="pill-btn" id="set-currency" type="button">Toggle USD/BDT</button></div>
+      <div class="line-row"><span>Key labels: <b id="set-lang-lab">English</b></span><button class="pill-btn" id="set-lang" type="button">EN / বাংলা</button></div>
+      <div class="line-row"><span>Signature mascot</span><button class="switch" id="set-mascot" role="switch" aria-checked="true" aria-label="Signature mascot"></button></div>
+      <p class="kpi-sub" style="margin-top:10px">Reduced-motion is respected automatically from your system setting.</p>
+    </div>
+    <div class="card">
+      <h3>Workspace (demo)</h3>
+      <div class="line-row"><span>Flags total</span><b class="mono">1,284</b></div>
+      <div class="line-row"><span>Active in production</span><b class="mono">842</b></div>
+      <div class="line-row"><span>Service connections</span><b class="mono">42</b></div>
+      <div class="line-row"><span>Client MAU</span><b class="mono">240,000</b></div>
+      <div class="line-row"><span>Usage demo total</span><b class="mono">$2,360.87/mo</b></div>
+      <button class="pill-btn coral" id="reset-demo" type="button" style="margin-top:14px">Reset demo data</button>
+      <p class="msg" id="reset-msg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 24 HELP -->
+<section class="screen" data-screen="24" data-title="Help" data-group="Grow">
+  <p class="eyebrow">Grow · Support</p><h2>Help</h2>
+  <p class="lede">Search the answers. If nothing matches, you get an honest empty state — not a fake result.</p>
+  <div class="reg-tools">
+    <input type="search" id="help-search" placeholder="Search help… e.g. rollback" aria-label="Search help">
+  </div>
+  <div id="faq-list"></div>
+  <div class="empty" id="help-empty">No help article matches that search yet. Try “rollback”, “coupon” or “customize”.</div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="#" data-go="1" style="font-size:22px"><span class="pennant" aria-hidden="true"></span>VEXILLA</a>
+      <p style="margin-top:10px;max-width:380px">Ship it dark. Light it when ready. Feature flags, experimentation and guarded releases — 24-screen UI kit, demo data labelled, original fictional brand and people.</p>
+    </div>
+    <div>
+      <p><b>Kit</b></p>
+      <p>24 screens · $87 list · Launch Offer −20% = $69.60</p>
+      <p>Agency/Business licence includes full source code</p>
+      <p>Figma file in preparation for this kit</p>
+      <p>Buyer customization guide included with delivery</p>
+    </div>
+    <div>
+      <p><b>Numbers</b></p>
+      <p class="mono">1,284 flags · 842 active · 118 stale (9.2%)</p>
+      <p class="mono">486M evaluations/mo · 240,000 client MAU</p>
+      <p class="mono">312 rollouts · 7 guarded rollbacks</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-buy" aria-label="Sticky buy bar">
+  <span><s>$87</s> <span class="p" id="sticky-price">$69.60</span></span>
+  <button class="pill-btn lime" type="button" data-go="22">Get VEXILLA</button>
+</div>
+<nav class="dock" id="dock" aria-label="Phone dock">
+  <button type="button" data-go="1" class="on">Overview</button>
+  <button type="button" data-go="2">Flags</button>
+  <button type="button" data-go="7">Experiments</button>
+  <button type="button" data-go="19">Phone</button>
+  <button type="button" data-go="22">Pricing</button>
+</nav>
+
+<div class="modal" id="dir-modal" role="dialog" aria-modal="true" aria-label="Screen directory">
+  <div class="overlay" id="dir-overlay"></div>
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <h3>24-screen directory</h3>
+      <button class="pill-btn" id="dir-close" type="button">Close ✕</button>
+    </div>
+    <div class="reg-tools"><input type="search" id="dir-search" placeholder="Filter screens…" aria-label="Filter screens" style="flex:1"></div>
+    <div id="dir-list"></div>
+    <div class="empty" id="dir-empty">No screen matches that filter.</div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<!-- ===== MASCOT START: forge-signature-mascot — delete this whole block to remove the signature mascot ===== -->
+<div id="forge-signature-mascot" aria-hidden="true" style="position:fixed;left:16px;bottom:16px;z-index:65;width:52px;height:52px;border-radius:18px;border:2.5px solid var(--plum);background:var(--card);box-shadow:4px 4px 0 var(--plum);display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .3s">⚑</div>
+<script>
+(function(){var m=document.getElementById('forge-signature-mascot');if(!m)return;
+var lastY=window.scrollY||0;
+window.addEventListener('scroll',function(){var y=window.scrollY||0;m.style.transform='rotate('+(y>lastY?10:-10)+'deg) translateY('+(y>lastY?2:-2)+'px)';lastY=y;},{passive:true});
+document.addEventListener('pointermove',function(e){var r=m.getBoundingClientRect();var dx=e.clientX-(r.left+r.width/2);m.style.transform='rotate('+(dx>0?8:-8)+'deg)';});
+})();
+</script>
+<!-- ===== MASCOT END: forge-signature-mascot ===== -->
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function fmt(n){return n.toLocaleString("en-US")}
+function money(n){return "$"+n.toFixed(2)}
+var toastTimer=null;
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},2600)}
+
+/* ---------- theme / currency / lang / mascot ---------- */
+var BDT_RATE=122;
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);store("vexilla-theme",t);
+  $("#theme-btn").textContent=t==="dark"?"☀️ Light":"🌙 Dark";
+  $("#set-theme").setAttribute("aria-checked",t==="dark"?"true":"false");}
+applyTheme(store("vexilla-theme")==="dark"?"dark":"light");
+function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");toast("Theme: "+document.documentElement.getAttribute("data-theme"))}
+$("#theme-btn").addEventListener("click",toggleTheme);
+$("#set-theme").addEventListener("click",toggleTheme);
+
+var currency=store("vexilla-currency")==="BDT"?"BDT":"USD";
+function applyCurrency(){store("vexilla-currency",currency);
+  $("#currency-btn").textContent=currency==="BDT"?"BDT ৳":"USD $";
+  $("#set-currency-lab").textContent=currency==="BDT"?"BDT ৳":"USD $";
+  $("#sticky-price").textContent=currency==="BDT"?"৳8,491":"$69.60";
+  $("#kit-price").textContent=currency==="BDT"?"৳8,491":"$69.60";}
+function toggleCurrency(){currency=currency==="USD"?"BDT":"USD";applyCurrency();toast("Currency: "+currency+" (demo rate 122)")}
+$("#currency-btn").addEventListener("click",toggleCurrency);
+$("#set-currency").addEventListener("click",toggleCurrency);
+applyCurrency();
+
+var lang=store("vexilla-lang")==="bn"?"bn":"en";
+function applyLang(){store("vexilla-lang",lang);$("#set-lang-lab").textContent=lang==="bn"?"বাংলা":"English";
+  $("#lang-btn").textContent=lang==="bn"?"বাংলা / EN":"EN / বাংলা";}
+function toggleLang(){lang=lang==="en"?"bn":"en";applyLang();toast(lang==="bn"?"কী লেবেল: বাংলা":"Key labels: English")}
+$("#lang-btn").addEventListener("click",toggleLang);
+$("#set-lang").addEventListener("click",toggleLang);
+applyLang();
+
+function applyMascot(show){var m=$("#forge-signature-mascot");if(m)m.style.display=show?"flex":"none";
+  $("#set-mascot").setAttribute("aria-checked",show?"true":"false");store("vexilla-mascot",show?"on":"off");}
+applyMascot(store("vexilla-mascot")!=="off");
+$("#set-mascot").addEventListener("click",function(){applyMascot(store("vexilla-mascot")==="off");toast("Signature mascot "+(store("vexilla-mascot")==="on"?"shown":"hidden"))});
+
+/* ---------- navigation: tabs, dock, directory ---------- */
+var screens=$$(".screen");
+var groups=["Release","Experiment","Govern","Grow"];
+var tabbar=$("#tabbar");
+groups.forEach(function(g){
+  var wrap=document.createElement("div");wrap.className="tab-group";
+  var lab=document.createElement("span");lab.className="glabel";lab.textContent=g;wrap.appendChild(lab);
+  screens.filter(function(s){return s.getAttribute("data-group")===g}).forEach(function(s){
+    var b=document.createElement("button");b.type="button";b.className="tab";
+    b.textContent=s.getAttribute("data-title");b.setAttribute("data-go",s.getAttribute("data-screen"));
+    wrap.appendChild(b);});
+  tabbar.appendChild(wrap);});
+var current=1;
+function go(n){n=+n;current=n;
+  screens.forEach(function(s){s.classList.toggle("on",+s.getAttribute("data-screen")===n)});
+  $$(".tab").forEach(function(t){t.classList.toggle("on",+t.getAttribute("data-go")===n)});
+  $$("#dock button").forEach(function(t){t.classList.toggle("on",+t.getAttribute("data-go")===n)});
+  if(window.scrollTo)window.scrollTo(0,0);
+  animateBars();}
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("[data-go]"):null;
+  if(t){e.preventDefault();go(t.getAttribute("data-go"));$("#dir-modal").classList.remove("show");}});
+var dirList=$("#dir-list");
+screens.forEach(function(s){
+  var b=document.createElement("button");b.type="button";b.className="dir-item";
+  b.setAttribute("data-go",s.getAttribute("data-screen"));
+  b.innerHTML='<span class="n">'+s.getAttribute("data-screen")+'</span><span>'+s.getAttribute("data-title")+'</span><span class="g">'+s.getAttribute("data-group")+'</span>';
+  dirList.appendChild(b);});
+function openDir(){$("#dir-modal").classList.add("show");var i=$("#dir-search");if(i&&i.focus)i.focus()}
+$("#dir-btn").addEventListener("click",openDir);
+$("#dir-close").addEventListener("click",function(){$("#dir-modal").classList.remove("show")});
+$("#dir-overlay").addEventListener("click",function(){$("#dir-modal").classList.remove("show")});
+$("#dir-search").addEventListener("input",function(){
+  var q=this.value.toLowerCase(),shown=0;
+  $$("#dir-list .dir-item").forEach(function(it){var hit=it.textContent.toLowerCase().indexOf(q)>-1;it.style.display=hit?"flex":"none";if(hit)shown++});
+  $("#dir-empty").classList.toggle("show",shown===0);});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();openDir()}
+  if(e.key==="Escape")$("#dir-modal").classList.remove("show");});
+
+/* ---------- counters, bars, mix, spark ---------- */
+function runCounters(){$$("[data-count]").forEach(function(el){
+  var target=+el.getAttribute("data-count");
+  if(reduced||!window.requestAnimationFrame){el.textContent=fmt(target);return}
+  var start=null;function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/1100);
+    el.textContent=fmt(Math.round(target*p));if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);});}
+function animateBars(){$$(".bar i[data-w]").forEach(function(b){b.style.width=b.getAttribute("data-w")+"%"});
+  var hm=$("#hero-meter");if(hm)hm.style.width="62%";}
+var mix=[["Release",488,38,"var(--violet)"],["Experiment",308,24,"var(--lime)"],
+  ["Operational",231,18,"#38bdf8"],["Permission",154,12,"#f59e0b"],["Kill-switch",103,8,"var(--coral)"]];
+$("#mix-bars").innerHTML=mix.map(function(m){
+  return '<div class="bar-row"><span><b>'+m[0]+'</b></span><div class="bar"><i data-w="'+m[2]+'" style="background:'+m[3]+'"></i></div><span class="mono">'+fmt(m[1])+' · '+m[2]+'%</span></div>'}).join("")+
+  '<p class="kpi-sub mono" style="margin-top:8px">488 + 308 + 231 + 154 + 103 = 1,284</p>';
+var weeks=[98,112,121,155];
+$("#eval-spark").innerHTML=weeks.map(function(w,i){
+  return '<i class="'+(i===3?"hot":"")+'" style="height:'+Math.round(w/155*100)+'%" title="'+w+'M"></i>'}).join("");
+
+/* ---------- register engine ---------- */
+function csvDownload(name,rows){
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+  try{var blob=new Blob([csv],{type:"text/csv"});var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=name;a.click();}catch(e){}
+  return csv;}
+var REGISTERS={
+flags:{title:"Flags",cols:["Flag key","Type","Status","Rollout","Owner"],statuses:["Draft","In review","Active","Archived"],
+  addFields:[["key","Flag key (kebab-case)"],["type","Type"],["owner","Owner"]],
+  rows:[
+    ["checkout-v3-redesign","Release","Active","25%","Farhana Rahman"],
+    ["payments-v2-core","Operational","Active","100%","Priya Nair"],
+    ["search-ranking-v4","Release","Active","10%","Tanvir Hasan"],
+    ["wallet-topup-flow","Release","Active","40% held","Maya Islam"],
+    ["pricing-page-hero","Experiment","Active","50/50","Tanvir Hasan"],
+    ["otp-autofill","Release","Archived","0%","Farhana Rahman"],
+    ["admin-impersonation","Permission","In review","0%","Dev Patel"],
+    ["kill-payments-gateway","Kill-switch","Active","armed","Farhana Rahman"],
+    ["push-digest-v2","Experiment","Draft","0%","Arif Chowdhury"]]},
+experiments:{title:"Experiments",cols:["Experiment","Flag","Status","Allocation","Owner"],statuses:["Draft","Running","Analysing","Shipped"],
+  addFields:[["key","Experiment ID"],["type","Flag key"],["owner","Owner"]],
+  rows:[
+    ["EXP-241","pricing-page-hero","Running","50/50","Tanvir Hasan"],
+    ["EXP-238","search-ranking-v4","Analysing","50/50","Tanvir Hasan"],
+    ["EXP-235","push-digest-v2","Draft","50/50","Arif Chowdhury"],
+    ["EXP-229","checkout-v3-redesign","Shipped","25% ramp","Farhana Rahman"],
+    ["EXP-224","wallet-topup-flow","Running","60/40","Maya Islam"],
+    ["EXP-219","otp-autofill","Shipped","100%","Farhana Rahman"],
+    ["EXP-214","home-banner-rotator","Analysing","33/33/34","Priya Nair"],
+    ["EXP-207","referral-nudge","Draft","50/50","Dev Patel"]]},
+audiences:{title:"Audiences",cols:["Segment","Rule","Status","Size","Owner"],statuses:["Draft","Active","Paused","Archived"],
+  addFields:[["key","Segment name"],["type","Rule"],["owner","Owner"]],
+  rows:[
+    ["BD+IN mobile","country in BD,IN · device mobile","Active","163,200 (68%)","Farhana Rahman"],
+    ["BD desktop","country BD · device desktop","Active","31,400","Farhana Rahman"],
+    ["IN mobile","country IN · device mobile","Active","58,900","Priya Nair"],
+    ["Internal testers","email domain = company","Active","214","Dev Patel"],
+    ["New users 7d","account age < 7 days","Active","18,650","Tanvir Hasan"],
+    ["Power sellers","orders > 50 / mo","Paused","4,120","Maya Islam"],
+    ["Legacy app < 4.2","app version < 4.2","Active","22,300","Arif Chowdhury"],
+    ["Beta opt-in","beta = true","Draft","0","Tanvir Hasan"]]},
+approvals:{title:"Approvals",cols:["Request","Change","Status","Requester","Approver"],statuses:["Pending","Approved","Applied","Rejected"],
+  addFields:[["key","Request ID"],["type","Change"],["owner","Requester"],["extra","Approver"]],
+  rows:[
+    ["APR-118","checkout-v3-redesign 25% → 50%","Pending","Farhana Rahman","Dev Patel"],
+    ["APR-117","search-ranking-v4 promote to prod","Approved","Tanvir Hasan","Farhana Rahman"],
+    ["APR-116","kill-payments-gateway arm","Applied","Maya Islam","Farhana Rahman"],
+    ["APR-115","admin-impersonation enable","Pending","Dev Patel","Farhana Rahman"],
+    ["APR-114","wallet-topup-flow hold at 40%","Applied","Maya Islam","Dev Patel"],
+    ["APR-113","pricing-page-hero ship variant B","Pending","Tanvir Hasan","Farhana Rahman"],
+    ["APR-112","otp-autofill archive","Applied","Farhana Rahman","Dev Patel"],
+    ["APR-111","push-digest-v2 start EXP-235","Rejected","Arif Chowdhury","Tanvir Hasan"]]},
+audit:{title:"Audit events",cols:["Time (Asia/Dhaka)","Actor","Status","Event","Detail"],statuses:["Recorded","Reviewed","Exported","Sealed"],
+  addFields:[["key","Time"],["type","Actor"],["owner","Event"]],
+  rows:[
+    ["2026-12-15 21:04","Farhana Rahman","Recorded","rollout.changed","checkout-v3-redesign 10% → 25%"],
+    ["2026-12-15 20:41","system guardrail","Recorded","rollback.auto","wallet-topup-flow held at 40%"],
+    ["2026-12-15 19:12","Tanvir Hasan","Reviewed","experiment.started","EXP-241 pricing-page-hero 50/50"],
+    ["2026-12-15 17:58","Dev Patel","Recorded","approval.granted","APR-117 search-ranking-v4"],
+    ["2026-12-15 16:20","Maya Islam","Recorded","killswitch.armed","kill-payments-gateway"],
+    ["2026-12-15 14:03","Priya Nair","Exported","sdk.connected","android-sdk 42nd connection"],
+    ["2026-12-15 11:47","Farhana Rahman","Sealed","flag.archived","otp-autofill after 30d silent"],
+    ["2026-12-15 09:15","system","Recorded","stale.detected","118 stale flags (9.2%)"]]},
+stale:{title:"Stale flags",cols:["Flag key","Last evaluated","Status","Prod evaluations","Owner"],statuses:["Stale","Silent 7d","Ready to archive","Archived"],
+  addFields:[["key","Flag key"],["type","Last evaluated"],["owner","Owner"]],
+  rows:[
+    ["eid-banner-2025","96 days ago","Ready to archive","0 / mo","Arif Chowdhury"],
+    ["old-home-hero","88 days ago","Ready to archive","0 / mo","Tanvir Hasan"],
+    ["legacy-coupon-box","74 days ago","Silent 7d","0 / mo","Priya Nair"],
+    ["flash-sale-timer-v1","61 days ago","Stale","12,400 / mo","Maya Islam"],
+    ["beta-map-widget","57 days ago","Stale","3,100 / mo","Dev Patel"],
+    ["winter-theme-2024","210 days ago","Archived","0 / mo","Farhana Rahman"],
+    ["survey-popup-v2","49 days ago","Silent 7d","0 / mo","Tanvir Hasan"],
+    ["referral-old-flow","83 days ago","Ready to archive","0 / mo","Priya Nair"]]},
+killswitches:{title:"Kill switches",cols:["Switch key","Protects","Status","Reason required","Owner"],statuses:["Armed","Triggered","Reset","Retired"],
+  addFields:[["key","Switch key"],["type","Protects"],["owner","Owner"],["extra","Reason (required to trigger)"]],
+  rows:[
+    ["kill-payments-gateway","All payment capture","Armed","yes","Farhana Rahman"],
+    ["kill-checkout-v3","checkout-v3-redesign","Armed","yes","Farhana Rahman"],
+    ["kill-push-sender","Push notifications","Armed","yes","Maya Islam"],
+    ["kill-search-indexer","Search indexing","Reset","yes","Tanvir Hasan"],
+    ["kill-otp-provider","OTP sending","Armed","yes","Priya Nair"],
+    ["kill-wallet-topup","Wallet top-up","Triggered","yes","Maya Islam"],
+    ["kill-referral-payout","Referral payouts","Armed","yes","Dev Patel"],
+    ["kill-image-upload","Image uploads","Retired","yes","Arif Chowdhury"]]},
+sdks:{title:"SDK connections",cols:["Service","SDK","Status","Evaluations","Owner"],statuses:["Connected","Degraded","Paused","Disconnected"],
+  addFields:[["key","Service"],["type","SDK"],["owner","Owner"]],
+  rows:[
+    ["checkout-api","Node SDK","Connected","61.4M / mo","Farhana Rahman"],
+    ["payments-core","Go SDK","Connected","58.9M / mo","Priya Nair"],
+    ["android-app","Android SDK","Connected","44.2M / mo","Tanvir Hasan"],
+    ["ios-app","iOS SDK","Connected","31.7M / mo","Maya Islam"],
+    ["web-storefront","React SDK","Connected","52.3M / mo","Arif Chowdhury"],
+    ["search-service","Python SDK","Degraded","18.9M / mo","Tanvir Hasan"],
+    ["notification-worker","Node SDK","Connected","12.6M / mo","Maya Islam"],
+    ["legacy-monolith","PHP SDK","Paused","0 / mo","Dev Patel"]]}
+};
+function buildRegister(name,cfg,host){
+  var rows=cfg.rows.map(function(r){return r.slice()});
+  host.innerHTML=
+   '<div class="reg-tools">'+
+   '<input type="search" class="reg-search" placeholder="Search '+cfg.title.toLowerCase()+'…" aria-label="Search '+cfg.title+'">'+
+   '<select class="reg-filter" aria-label="Filter by status"><option value="">All statuses</option>'+
+     cfg.statuses.map(function(s){return '<option>'+s+'</option>'}).join("")+'</select>'+
+   '<select class="reg-sort" aria-label="Sort"><option value="0">Sort: first column A–Z</option><option value="0d">Sort: first column Z–A</option><option value="2">Sort: status</option></select>'+
+   '<button type="button" class="pill-btn reg-export">Export CSV</button>'+
+   '<span class="kpi-sub reg-count"></span></div>'+
+   '<div class="tbl-wrap"><table><thead><tr>'+cfg.cols.map(function(c){return '<th>'+c+'</th>'}).join("")+'<th>Action</th></tr></thead>'+
+   '<tbody class="reg-body"></tbody></table><div class="empty reg-empty">Nothing matches — honest empty state. Clear the search or add a row below.</div></div>'+
+   '<form class="add-form reg-add">'+cfg.addFields.map(function(f){
+     return '<div class="field"><label>'+f[1]+'</label><input name="'+f[0]+'" placeholder="'+f[1]+'"></div>'}).join("")+
+   '<button type="submit" class="pill-btn solid">Add</button></form>'+
+   '<p class="msg reg-msg" role="status"></p>';
+  var body=$(".reg-body",host),empty=$(".reg-empty",host),msg=$(".reg-msg",host),count=$(".reg-count",host);
+  function badgeClass(s){return /active|running|connected|armed|approved|applied|ready|shipped/i.test(s)?"on":
+    /pending|review|analysing|silent|degraded/i.test(s)?"violet":
+    /triggered|rejected|stale|paused/i.test(s)?"coral":"off"}
+  function render(){
+    var q=$(".reg-search",host).value.toLowerCase(),f=$(".reg-filter",host).value,sort=$(".reg-sort",host).value;
+    var view=rows.filter(function(r){return (!f||r[2]===f)&&r.join(" ").toLowerCase().indexOf(q)>-1});
+    view.sort(function(a,b){if(sort==="0d")return b[0].localeCompare(a[0]);
+      if(sort==="2")return a[2].localeCompare(b[2]);return a[0].localeCompare(b[0])});
+    body.innerHTML=view.map(function(r){
+      var idx=rows.indexOf(r);
+      var last=cfg.statuses.indexOf(r[2])>=cfg.statuses.length-1;
+      return '<tr>'+r.map(function(c,i){return i===2?'<td><span class="badge '+badgeClass(c)+'">'+c+'</span></td>':
+        '<td'+(i===0?' class="mono" style="font-weight:700"':'')+'>'+c+'</td>'}).join("")+
+        '<td><button type="button" class="row-btn reg-advance" data-idx="'+idx+'"'+(last?" disabled":"")+'>'+
+        (last?"Done":"Advance →")+'</button></td></tr>'}).join("");
+    empty.classList.toggle("show",view.length===0);
+    count.textContent=view.length+" of "+rows.length+" shown (demo rows)";
+    $$(".reg-advance",host).forEach(function(b){b.addEventListener("click",function(){advance(+b.getAttribute("data-idx"))})});
+  }
+  function advance(idx){
+    var r=rows[idx],pos=cfg.statuses.indexOf(r[2]);
+    if(name==="stale"&&cfg.statuses[pos+1]==="Archived"&&!/^0/.test(r[3])){
+      msg.className="msg reg-msg err";msg.textContent="Refused: "+r[0]+" is still evaluating in production ("+r[3]+"). Silence it first, then archive.";return}
+    if(pos<cfg.statuses.length-1){r[2]=cfg.statuses[pos+1];
+      msg.className="msg reg-msg ok";msg.textContent=r[0]+" advanced to "+r[2]+".";render();toast(r[0]+" → "+r[2])}
+  }
+  $(".reg-search",host).addEventListener("input",render);
+  $(".reg-filter",host).addEventListener("change",render);
+  $(".reg-sort",host).addEventListener("change",render);
+  $(".reg-export",host).addEventListener("click",function(){
+    csvDownload("vexilla-"+name+".csv",[cfg.cols].concat(rows));
+    msg.className="msg reg-msg ok";msg.textContent="CSV exported: "+rows.length+" rows ("+cfg.title+").";toast("CSV exported")});
+  $(".reg-add",host).addEventListener("submit",function(e){
+    e.preventDefault();
+    var vals={};cfg.addFields.forEach(function(f){vals[f[0]]=host.querySelector('[name="'+f[0]+'"]').value.trim()});
+    function refuse(t){msg.className="msg reg-msg err";msg.textContent="Refused: "+t}
+    if(!vals.key||!vals.type||!vals.owner)return refuse("every field is required — nothing was added.");
+    if(rows.some(function(r){return r[0].toLowerCase()===vals.key.toLowerCase()}))
+      return refuse("duplicate key “"+vals.key+"” already exists in "+cfg.title+". Keys must be unique.");
+    if(name==="flags"&&!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(vals.key))
+      return refuse("flag key must be kebab-case (lowercase letters, numbers, hyphens).");
+    if(name==="approvals"){
+      if(!vals.extra)return refuse("an approver is required.");
+      if(vals.extra.toLowerCase()===vals.owner.toLowerCase())
+        return refuse("approver cannot be the requester — self-approval is not allowed.");}
+    if(name==="killswitches"&&!vals.extra)
+      return refuse("a kill switch needs a reason before it can be armed.");
+    var row=[vals.key,vals.type,cfg.statuses[0],
+      name==="flags"?"0%":name==="approvals"?vals.owner:name==="killswitches"?"yes":"—",
+      name==="approvals"?vals.extra:vals.owner];
+    rows.unshift(row);render();
+    msg.className="msg reg-msg ok";msg.textContent="Added "+vals.key+" as "+cfg.statuses[0]+".";
+    cfg.addFields.forEach(function(f){host.querySelector('[name="'+f[0]+'"]').value=""});
+    toast("Added "+vals.key);});
+  render();
+  return {rows:rows,render:render};
+}
+var regState={};
+$$("[data-register]").forEach(function(host){
+  var name=host.getAttribute("data-register");
+  regState[name]=buildRegister(name,REGISTERS[name],host);});
+
+/* ---------- hero flag control ---------- */
+var heroOn=true,heroPct=25;
+function syncHero(){
+  $("#hero-pct").textContent=heroOn?heroPct+"%":"0% (off)";
+  $("#phone-pct").textContent=heroOn?heroPct+"%":"0%";
+  $("#hero-switch").setAttribute("aria-checked",heroOn?"true":"false");
+  $("#phone-switch").setAttribute("aria-checked",heroOn?"true":"false");
+  $("#rollout-range").value=heroPct;$("#rollout-input").value=heroPct;
+  $("#rollout-audience").textContent=fmt(Math.round(240000*(heroOn?heroPct:0)/100))+" users";}
+function setRollout(pct,msgEl){
+  if(isNaN(pct)||pct<0||pct>100){msgEl.className="msg err";
+    msgEl.textContent="Refused: rollout must be between 0% and 100% — you entered "+pct+"%.";return false}
+  heroPct=pct;heroOn=pct>0;syncHero();
+  msgEl.className="msg ok";
+  msgEl.textContent="checkout-v3-redesign now at "+pct+"% for BD+IN mobile — "+fmt(Math.round(240000*pct/100))+" of 240,000 client MAU.";
+  toast("Rollout "+pct+"%");return true}
+$("#rollout-apply").addEventListener("click",function(){setRollout(parseFloat($("#rollout-input").value),$("#rollout-msg"))});
+$("#rollout-range").addEventListener("input",function(){heroPct=+this.value;heroOn=heroPct>0;syncHero()});
+function flipHero(){heroOn=!heroOn;if(heroOn&&heroPct===0)heroPct=25;syncHero();
+  toast("checkout-v3-redesign "+(heroOn?"on at "+heroPct+"%":"off — legacy checkout for everyone"))}
+$("#hero-switch").addEventListener("click",flipHero);
+$("#phone-switch").addEventListener("click",flipHero);
+syncHero();
+
+/* ---------- schedule ---------- */
+$("#sched-btn").addEventListener("click",function(){
+  var flag=$("#sched-flag").value.trim(),pct=parseFloat($("#sched-pct").value),when=$("#sched-when").value;
+  var msg=$("#sched-msg");
+  if(!flag){msg.className="msg err";msg.textContent="Refused: a flag key is required.";return}
+  if(isNaN(pct)||pct<0||pct>100){msg.className="msg err";msg.textContent="Refused: target must be 0–100% — you entered "+pct+"%.";return}
+  if(!when){msg.className="msg err";msg.textContent="Refused: pick a date and time for the ramp step.";return}
+  var row=document.createElement("div");row.className="line-row";
+  row.innerHTML='<span class="mono">'+flag+' → '+pct+'%</span><b>'+when.replace("T"," ")+' (Asia/Dhaka)</b>';
+  $("#sched-list").appendChild(row);
+  msg.className="msg ok";msg.textContent="Scheduled: "+flag+" to "+pct+"% at "+when.replace("T"," ")+". Guardrail stays armed.";
+  toast("Ramp scheduled")});
+
+/* ---------- guarded rollback ---------- */
+var rolledBack=false;
+$("#rollback-btn").addEventListener("click",function(){
+  var msg=$("#rollback-msg");
+  if(rolledBack){msg.className="msg err";
+    msg.textContent="Refused: this release was already rolled back — a double rollback has nothing left to revert. Reset the demo to try again.";return}
+  rolledBack=true;heroOn=false;syncHero();
+  msg.className="msg ok";
+  msg.textContent="Rolled back: checkout-v3-redesign reverted to 0% (legacy checkout). Audit event written with the guardrail snapshot (0.31% vs 0.50%).";
+  toast("Rolled back to 0%")});
+$("#rollback-reset").addEventListener("click",function(){
+  rolledBack=false;heroOn=true;heroPct=25;syncHero();
+  var msg=$("#rollback-msg");msg.className="msg ok";msg.textContent="Demo reset: checkout-v3-redesign back at 25%, guardrail 0.31% vs 0.50%."});
+
+/* ---------- allocation ---------- */
+$("#alloc-btn").addEventListener("click",function(){
+  var a=parseFloat($("#alloc-a").value),b=parseFloat($("#alloc-b").value),msg=$("#alloc-msg");
+  if(isNaN(a)||isNaN(b)||a<0||b<0||a>100||b>100){msg.className="msg err";
+    msg.textContent="Refused: each variant share must be 0–100%.";return}
+  if(a+b!==100){msg.className="msg err";
+    msg.textContent="Refused: allocation sums to "+(a+b)+"% — experiment shares must sum to exactly 100%.";return}
+  msg.className="msg ok";msg.textContent="Saved: EXP-241 allocation A "+a+"% / B "+b+"% = 100%.";
+  toast("Allocation saved")});
+
+/* ---------- targeting evaluator ---------- */
+$("#eval-btn").addEventListener("click",function(){
+  var c=$("#eval-country").value,d=$("#eval-device").value,v=parseFloat($("#eval-version").value);
+  var out=$("#eval-out"),msg=$("#eval-msg");
+  if(isNaN(v)){msg.className="msg err";msg.textContent="Refused: app version must be a number like 5.1.";return}
+  msg.className="msg";msg.textContent="";
+  var rule,result;
+  if(v<4.2){rule="Rule 3 · app version < 4.2";result="OFF — legacy checkout (old app cannot render the new flow)"}
+  else if((c==="BD"||c==="IN")&&d==="mobile"){rule="Rule 2 · segment BD+IN mobile";result="ON for 25% bucket — consistent hash decides this user"}
+  else{rule="Rule 4 · everyone else";result="OFF — default variation"}
+  out.innerHTML="Context: country "+c+" · device "+d+" · app "+v+"\nMatched: <b>"+rule+"</b>\nResult: <b>"+result+"</b>";});
+
+/* ---------- promote + invite ---------- */
+$("#promote-btn").addEventListener("click",function(){
+  var flag=$("#promote-flag").value.trim(),msg=$("#promote-msg");
+  if(!flag){msg.className="msg err";msg.textContent="Refused: enter a flag key to promote.";return}
+  msg.className="msg ok";
+  msg.textContent="Approval request opened for "+flag+" (staging → production). An approver who is not the requester must approve it.";
+  toast("Promotion requested")});
+function validBdMobile(m){return /^01[3-9]\d{8}$/.test(m.replace(/[\s-]/g,""))}
+$("#invite-btn").addEventListener("click",function(){
+  var name=$("#invite-name").value.trim(),mob=$("#invite-mobile").value.trim(),role=$("#invite-role").value,msg=$("#invite-msg");
+  if(!name){msg.className="msg err";msg.textContent="Refused: a name is required.";return}
+  if(!validBdMobile(mob)){msg.className="msg err";
+    msg.textContent="Refused: “"+mob+"” is not a valid BD mobile (01 followed by 9 digits, e.g. 01712345678).";return}
+  msg.className="msg ok";msg.textContent="Invite sent (demo) to "+name+" as "+role+".";
+  toast("Invite sent (demo)")});
+
+/* ---------- labs ---------- */
+function labRefuse(el,t){el.innerHTML="Refused: "+t}
+function lab1(){var mau=+$("#lab1-mau").value,pct=+$("#lab1-pct").value,seg=+$("#lab1-seg").value,out=$("#lab1-out");
+  if(!(mau>0))return labRefuse(out,"client MAU must be above 0.");
+  if(isNaN(pct)||pct<0||pct>100)return labRefuse(out,"rollout % must be 0–100.");
+  if(isNaN(seg)||seg<0||seg>100)return labRefuse(out,"segment share % must be 0–100.");
+  var aud=mau*pct/100,segAud=aud*seg/100;
+  out.innerHTML=fmt(mau)+" MAU × "+pct+"% = <b>"+fmt(Math.round(aud))+" users</b>\n"+
+    "mobile segment "+seg+"% of that = <b>"+fmt(Math.round(segAud))+" users</b>"+
+    (mau===240000&&pct===25&&seg===68?"\n240,000 × 25% = 60,000 · 68% mobile = 40,800 ✓":"");}
+function lab2(){var p=+$("#lab2-p").value,d=+$("#lab2-d").value,out=$("#lab2-out");
+  if(!(p>0&&p<100))return labRefuse(out,"baseline p must be between 0% and 100%.");
+  if(!(d>0))return labRefuse(out,"effect δ must be above 0 percentage points.");
+  var pf=p/100,df=d/100,n=Math.ceil(16*pf*(1-pf)/(df*df));
+  out.innerHTML="n = 16 · p(1−p) / δ²\n= 16 × "+pf.toFixed(4)+" × "+(1-pf).toFixed(4)+" / "+df.toFixed(4)+"²\n= <b>"+fmt(n)+" users per variant</b>"+
+    (p===4.2&&d===0.42?"\nEXP-241 ran 48,200 / 48,150 — comfortably above 36,496 ✓":"");}
+function lab3(){var ev=+$("#lab3-evals").value,share=+$("#lab3-share").value,rate=+$("#lab3-rate").value,out=$("#lab3-out");
+  if(!(ev>0))return labRefuse(out,"evaluations must be above 0.");
+  if(isNaN(share)||share<0||share>100)return labRefuse(out,"stale share % must be 0–100.");
+  if(!(rate>=0))return labRefuse(out,"rate per million cannot be negative.");
+  var stale=ev*share/100,saved=stale*rate;
+  out.innerHTML=ev+"M evals × "+share+"% stale = <b>"+stale.toFixed(3)+"M stale evals</b>\n"+
+    stale.toFixed(3)+"M × $"+rate.toFixed(2)+" per million = <b>$"+saved.toFixed(2)+"/mo saved</b>"+
+    (ev===486&&share===3.2&&rate===0.4?"\n486M × 3.2% = 15.552M · × $0.40 = $6.22/mo ✓":"");}
+function lab4(){var conn=+$("#lab4-conn").value,mau=+$("#lab4-mau").value,out=$("#lab4-out");
+  if(!(conn>=0)||conn%1!==0)return labRefuse(out,"service connections must be a whole number, 0 or more.");
+  if(!(mau>=0))return labRefuse(out,"client MAU cannot be negative.");
+  var billable=Math.max(0,conn-5),connCost=billable*10;
+  var mauBillable=Math.max(0,mau-1000),mauCost=mauBillable/1000*8.33;
+  out.innerHTML="connections: "+conn+" − 5 free = "+billable+" × $10 = <b>$"+connCost.toFixed(2)+"</b>\n"+
+    "client MAU: ("+fmt(mau)+" − 1,000) × $8.33/1k = <b>$"+mauCost.toFixed(2)+"</b>\n"+
+    "total = <b>$"+(connCost+mauCost).toFixed(2)+"/mo</b>"+
+    (conn===42&&mau===240000?"\n37 × $10 = $370 · 239k × $8.33/1k = $1,990.87 · total $2,360.87/mo ✓":"");}
+function lab5(){var now=+$("#lab5-now").value,th=+$("#lab5-thresh").value,out=$("#lab5-out");
+  if(!(th>0))return labRefuse(out,"threshold must be above 0%.");
+  if(!(now>=0))return labRefuse(out,"error rate cannot be negative.");
+  var head=(th-now)/th*100;
+  out.innerHTML="headroom = ("+th.toFixed(2)+" − "+now.toFixed(2)+") / "+th.toFixed(2)+" = <b>"+head.toFixed(0)+"%</b>"+
+    (now===0.31&&th===0.5?"\n(0.50 − 0.31) / 0.50 = 38% ✓ guardrail healthy":"")+
+    (now>=th?"\n⚠ at or over threshold — auto-rollback would fire.":"");}
+[["lab1-btn",lab1],["lab2-btn",lab2],["lab3-btn",lab3],["lab4-btn",lab4],["lab5-btn",lab5]].forEach(function(p){
+  $("#"+p[0]).addEventListener("click",p[1]);p[1]();});
+
+/* ---------- phone tabs ---------- */
+var phonePanels={
+  Flags:"Flags tab: checkout-v3-redesign 25%, search-ranking-v4 10%, wallet-topup-flow held at 40%.",
+  Rollouts:"Rollouts tab: 312 rollouts this month. Next: checkout-v3-redesign 25% → 50% tomorrow 10:00 Asia/Dhaka.",
+  Alerts:"Alerts tab: guardrail 0.31% vs 0.50% threshold — 38% headroom. 7 guarded rollbacks, 0 pages.",
+  More:"More tab: 1,284 flags · 842 active in production · 486M evaluations/mo · settings and audit log."};
+$$("#phone-tabs button").forEach(function(b){b.addEventListener("click",function(){
+  $$("#phone-tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+  $("#phone-panel").textContent=phonePanels[b.getAttribute("data-phone")];});});
+
+/* ---------- copy letters ---------- */
+$$(".copy-btn").forEach(function(b){b.addEventListener("click",function(){
+  var text=document.getElementById(b.getAttribute("data-copy")).textContent;
+  function done(){$("#copy-msg").className="msg ok";$("#copy-msg").textContent="Copied — ready to paste into email or chat.";toast("Letter copied")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,done);
+  else done();});});
+
+/* ---------- modules shop + coupon ---------- */
+var MODULES=[["Guarded Release Pack",29,"Auto-rollback rules, guardrail templates, rollback audit pack."],
+  ["Experiment Stats Pack",24,"Sample-size, significance and allocation calculators, EXP-241 style."],
+  ["Audit & SSO Pack",34,"Immutable audit export, approvals, team roles and SSO screens."]];
+var cart={},couponApplied=false;
+$("#module-cards").innerHTML=MODULES.map(function(m,i){
+  return '<div class="card tilt"><span class="badge soft">Module</span><h3 style="margin-top:10px">'+m[0]+'</h3>'+
+  '<p class="kpi-sub">'+m[2]+'</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">'+
+  '<b class="mono" style="font-size:22px">$'+m[1]+'</b>'+
+  '<button type="button" class="pill-btn solid module-add" data-i="'+i+'">Add to cart</button></div></div>'}).join("");
+function cartSubtotal(){return Object.keys(cart).reduce(function(s,k){return s+MODULES[k][1]*cart[k]},0)}
+function renderCart(){
+  var keys=Object.keys(cart);
+  $("#cart-lines").innerHTML=keys.length?keys.map(function(k){
+    return '<div class="line-row"><span>'+MODULES[k][0]+' × '+cart[k]+'</span><b class="mono">'+money(MODULES[k][1]*cart[k])+'</b></div>'}).join("")
+    :'<p class="kpi-sub">Cart is empty — add a module above. Honest empty state, no phantom items.</p>';
+  var sub=cartSubtotal();
+  $("#cart-subtotal").textContent=money(sub);
+  $("#cart-total").textContent=money(couponApplied?sub*0.9:sub);}
+$$(".module-add").forEach(function(b){b.addEventListener("click",function(){
+  var i=b.getAttribute("data-i");cart[i]=(cart[i]||0)+1;renderCart();toast(MODULES[i][0]+" added")});});
+$("#coupon-btn").addEventListener("click",function(){
+  var code=$("#coupon").value.trim().toUpperCase(),msg=$("#coupon-msg");
+  if(cartSubtotal()===0){msg.className="msg err";msg.textContent="Refused: the cart is empty — add a module before applying a coupon.";return}
+  if(couponApplied){msg.className="msg err";msg.textContent="Refused: VEX10 is already applied — coupons do not stack.";return}
+  if(code!=="VEX10"){msg.className="msg err";msg.textContent="Refused: “"+code+"” is not a valid coupon. Try VEX10.";return}
+  couponApplied=true;renderCart();
+  msg.className="msg ok";msg.textContent="VEX10 applied: −10% on "+money(cartSubtotal())+" → "+money(cartSubtotal()*0.9)+".";});
+renderCart();
+
+/* ---------- kit pricing + checkout ---------- */
+var kitCoupon=false;
+function kitTotal(){return kitCoupon?62.64:69.60}
+function renderKit(){
+  $("#kit-total").textContent=money(kitTotal());
+  $("#checkout-amount").textContent=money(kitTotal());
+  $("#kit-coupon-line").textContent=kitCoupon?"$62.64 applied":"not applied";}
+$("#kit-coupon-btn").addEventListener("click",function(){
+  var code=$("#kit-coupon").value.trim().toUpperCase(),msg=$("#kit-coupon-msg");
+  if(kitCoupon){msg.className="msg err";msg.textContent="Refused: VEX10 already applied — $87 → Launch −20% $69.60 → $62.64. Coupons do not stack.";return}
+  if(code!=="VEX10"){msg.className="msg err";msg.textContent="Refused: “"+code+"” is not valid. Try VEX10 for −10%.";return}
+  kitCoupon=true;renderKit();
+  msg.className="msg ok";msg.textContent="VEX10 applied: $87 → Launch Offer −20% $69.60 → $62.64.";});
+renderKit();
+$("#checkout-btn").addEventListener("click",function(){
+  var name=$("#co-name").value.trim(),email=$("#co-email").value.trim(),mob=$("#co-mobile").value.trim(),
+      pay=$("#co-pay").value,msg=$("#checkout-msg");
+  if(!name){msg.className="msg err";msg.textContent="Refused: your name is required.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.className="msg err";msg.textContent="Refused: enter a valid email address.";return}
+  if(!validBdMobile(mob)){msg.className="msg err";
+    msg.textContent="Refused: “"+mob+"” is not a valid BD mobile (01 followed by 9 digits).";return}
+  msg.className="msg ok";
+  msg.textContent="Demo order confirmed for "+name+": "+money(kitTotal())+" via "+pay+". No real payment was taken. Delivery includes the buyer customization guide; Figma file in preparation for this kit.";
+  toast("Demo order confirmed")});
+
+/* ---------- settings reset ---------- */
+$("#reset-demo").addEventListener("click",function(){
+  cart={};couponApplied=false;kitCoupon=false;rolledBack=false;heroOn=true;heroPct=25;
+  renderCart();renderKit();syncHero();
+  $("#reset-msg").className="msg ok";
+  $("#reset-msg").textContent="Demo data reset: checkout-v3-redesign 25%, cart empty, coupons cleared.";
+  toast("Demo reset")});
+
+/* ---------- help FAQ ---------- */
+var FAQ=[
+ ["How does a guarded rollback work?","A guardrail watches error rate, latency and conversion. Crossing the threshold (e.g. 0.50% errors) reverts the flag automatically and writes an audit event. checkout-v3-redesign currently sits at 0.31% — 38% headroom."],
+ ["What is the difference between a flag and an experiment?","A release flag ramps a feature (checkout-v3-redesign at 25%). An experiment splits traffic to measure lift (EXP-241 pricing-page-hero: B +12.9% at 96.8% significance)."],
+ ["How do I rebrand this kit?","Open the CUSTOMIZE block at the top of the file: brand name, logo text, fonts, demo prices and light/dark color variables live in one place. The buyer customization guide included with delivery walks through it."],
+ ["Is there a Figma file?","Figma file in preparation for this kit — honestly stated until it is complete. The Agency/Business licence includes full source code today."],
+ ["Which coupon works in the demo?","VEX10 takes 10% off: kit $87 → Launch Offer −20% $69.60 → $62.64. Bad or double coupons are refused with a reason."],
+ ["Why was my stale flag archive refused?","A flag still evaluating in production cannot be archived. Silence it first (0 evaluations), wait for the silent window, then archive — 118 stale flags, 9.2% of 1,284."],
+ ["Can I approve my own production change?","No. The approver can never be the requester; self-approval is refused in the approvals register."]];
+$("#faq-list").innerHTML=FAQ.map(function(f,i){
+  return '<div class="faq-item" data-q="'+(f[0]+" "+f[1]).toLowerCase().replace(/"/g,"")+'">'+
+  '<button type="button" class="faq-q" data-i="'+i+'"><span>'+f[0]+'</span><span>+</span></button>'+
+  '<div class="a">'+f[1]+'</div></div>'}).join("");
+$$(".faq-q").forEach(function(b){b.addEventListener("click",function(){
+  b.parentNode.classList.toggle("open");});});
+$("#help-search").addEventListener("input",function(){
+  var q=this.value.toLowerCase(),shown=0;
+  $$("#faq-list .faq-item").forEach(function(it){
+    var hit=it.getAttribute("data-q").indexOf(q)>-1;it.style.display=hit?"block":"none";if(hit)shown++});
+  $("#help-empty").classList.toggle("show",shown===0);});
+
+/* ---------- motion: stage tilt, card tilt, reveal ---------- */
+var stage=$("#stage"),pole=$("#pole3d");
+if(stage&&pole&&!reduced){
+  stage.addEventListener("pointermove",function(e){
+    var r=stage.getBoundingClientRect();
+    var x=(e.clientX-r.left)/Math.max(1,r.width)-.5,y=(e.clientY-r.top)/Math.max(1,r.height)-.5;
+    pole.style.transform="rotateY("+(x*16)+"deg) rotateX("+(-y*9)+"deg)";});
+  stage.addEventListener("pointerleave",function(){pole.style.transform=""});}
+$$(".tilt").forEach(function(card){
+  if(reduced)return;
+  card.addEventListener("pointermove",function(e){
+    var r=card.getBoundingClientRect();
+    var x=(e.clientX-r.left)/Math.max(1,r.width)-.5,y=(e.clientY-r.top)/Math.max(1,r.height)-.5;
+    card.style.transform="perspective(850px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg) translateY(-3px)";});
+  card.addEventListener("pointerleave",function(){card.style.transform=""});});
+var revealEls=$$(".screen .card, .screen .letter");
+revealEls.forEach(function(el){el.classList.add("reveal")});
+if("IntersectionObserver" in window&&!reduced){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+  },{threshold:.1});
+  revealEls.forEach(function(el){io.observe(el)});
+}else{revealEls.forEach(function(el){el.classList.add("in")});}
+runCounters();animateBars();go(1);
+})();
+</script>
+</body>
+</html>

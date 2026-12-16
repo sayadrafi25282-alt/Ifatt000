@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAKKHI — Reviews, UGC &amp; Social Proof OS</title>
+<meta name="description" content="24-screen reviews, UGC and social proof OS for online shops: moderation, request campaigns, photo/video UGC with consent, widgets, Q&A, fraud shield and analytics. Demo data labelled demo.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: SAKKHI   Logo text: SAKKHI ★ (star medallion)
+  Headline: Proof your buyers can see.
+  Fonts: Fraunces (display) + Manrope (body) + Hind Siliguri (Bangla) + Space Mono (numbers)
+  Demo prices: kit $87 list, Launch Offer -20% = $69.60, coupon SAKKHI10 = $62.64
+  Colours: edit the CSS variables in the CUSTOMIZE block at the top of the <style> below.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&family=Manrope:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: colours — edit light + dark variables here ===== */
+:root{--paper:#faf3e7;--panel:#fffdf8;--panel2:#f6e8d8;--ink:#2b1830;--mut:#7a5c72;--plum:#4a1d52;--aubergine:#2a1230;--gold:#f5a623;--gold2:#ffb627;--coral:#ff6b57;--line:#ecd9c4;--good:#1e7d4f;--bad:#c0392b;--shadow:0 18px 40px rgba(74,29,82,.16)}
+[data-theme="dark"]{--paper:#1c0f22;--panel:#2a1733;--panel2:#371e42;--ink:#f7ead9;--mut:#c9a8c0;--plum:#e8b4f0;--aubergine:#12081a;--gold:#ffb627;--gold2:#ffcf5c;--coral:#ff8a75;--line:#4a2a55;--good:#4ade80;--bad:#ff8a75;--shadow:0 18px 40px rgba(0,0,0,.45)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,"Hind Siliguri",sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3,.display{font-family:Fraunces,serif}
+.mono{font-family:"Space Mono",monospace}.mut{color:var(--mut)}.small{font-size:.82rem}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;padding:.55rem .7rem;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside.rail{background:linear-gradient(180deg,var(--aubergine),#3d1745);color:#f7ead9;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.logo .bigmedal{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffdf8e,var(--gold));color:#4a1d52;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 18px rgba(245,166,35,.5)}
+.logo b{font-family:Fraunces,serif;font-size:1.5rem;letter-spacing:.06em}
+.rail .tagline{font-size:.78rem;color:#d9b8e0;margin:0 0 16px 4px}
+.rail nav{display:grid;gap:2px}
+.rail nav button{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;color:#f0ddf5;padding:.48rem .6rem;border-radius:12px;font-size:.86rem}
+.rail nav button:hover{background:rgba(255,255,255,.08)}
+.rail nav button.on{background:linear-gradient(90deg,rgba(245,166,35,.28),rgba(255,107,87,.18));color:#fff}
+.medal{font-style:normal;width:24px;height:24px;flex:0 0 24px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:12px}
+.rail nav button.on .medal{background:var(--gold);color:#4a1d52}
+main{padding:22px clamp(16px,3.5vw,44px) 110px;max-width:1240px;width:100%;margin:0 auto}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.topbar .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pillbtn{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.45rem .9rem;font-weight:700;font-size:.85rem}
+.pillbtn.on{background:var(--plum);color:var(--paper);border-color:var(--plum)}
+[data-theme="dark"] .pillbtn.on{color:#2a1230}
+.screen{display:none}.screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800;color:var(--coral);margin:0}
+.stitle{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:.25rem 0 .4rem;line-height:1.08}
+.lede{color:var(--mut);max-width:72ch;margin:0 0 18px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;margin-bottom:22px}
+.hero h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.02;margin:.3rem 0}
+.hero h1 em{color:var(--coral);font-style:italic}
+.stage{position:relative;min-height:340px;perspective:1100px}
+.bigstar{position:absolute;inset:0;display:grid;place-items:center;font-size:250px;color:var(--gold);text-shadow:0 24px 60px rgba(245,166,35,.45);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.stack{position:relative;z-index:2;display:grid;gap:12px;padding:26px 8px}
+.bubble{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.bubble::after{content:"";position:absolute;left:34px;bottom:-9px;width:16px;height:16px;background:inherit;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:rotate(45deg);border-bottom-right-radius:4px}
+.stack .bubble:nth-child(2){margin-left:44px}.stack .bubble:nth-child(3){margin-left:12px}
+.stars{color:var(--gold);letter-spacing:.14em;font-size:1.05rem}
+.chipfloat{position:absolute;z-index:3;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-weight:800;font-size:.85rem;box-shadow:var(--shadow);animation:floaty 6s ease-in-out infinite}
+.cf1{top:2px;right:6px}.cf2{bottom:16px;right:22px;animation-delay:1.2s}.cf3{bottom:-4px;left:0;animation-delay:.6s}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:18px 0}
+.kpi span{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);font-weight:800}
+.kpi strong{display:block;font-family:Fraunces,serif;font-size:1.9rem;margin:.2rem 0}
+.kpi small{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:18px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin:18px 0}
+.card h3{margin:.1rem 0 .6rem;font-size:1.25rem}
+.btn{background:linear-gradient(90deg,var(--gold),var(--coral));color:#2a1230;border:0;border-radius:999px;padding:.65rem 1.3rem;font-weight:800}
+.btn.ghost{background:none;border:1.5px solid var(--plum);color:var(--plum)}
+.btn.sm{padding:.45rem 1rem;font-size:.88rem}
+.mini{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:.35rem .8rem;font-size:.82rem;font-weight:700}
+.tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:.14rem .6rem;font-size:.76rem;font-weight:800}
+.tag.gold{background:var(--gold);color:#2a1230}.tag.coral{background:var(--coral);color:#fff}
+.barrow{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;margin:.55rem 0;font-size:.9rem}
+.bar{height:14px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--coral));border-radius:999px;transition:width 1s ease}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:.7rem 0}
+.reghead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.msg{min-height:1.3em;font-weight:700}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+.form{display:grid;gap:10px;max-width:560px}.form label{font-weight:700;font-size:.9rem;display:grid;gap:5px}
+.check{display:flex;gap:9px;align-items:flex-start;font-weight:600}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.phone{width:min(340px,92vw);margin:0 auto;border:10px solid var(--aubergine);border-radius:42px;background:var(--panel);padding:20px 18px 16px;box-shadow:var(--shadow)}
+.phone .ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.phone .ptabs button{border:0;background:var(--panel2);color:var(--ink);border-radius:12px;padding:.5rem 0;font-weight:800;font-size:.8rem}
+.phone .ptabs button.on{background:var(--gold);color:#2a1230}
+.pane{display:none}.pane.on{display:block}
+.dock{display:none}
+.buybar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;display:flex;gap:14px;align-items:center;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px);border:1.5px solid var(--line);border-radius:999px;padding:.55rem .6rem .55rem 1.2rem;box-shadow:var(--shadow)}
+dialog{border:1.5px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);padding:22px;width:min(680px,92vw)}
+dialog::backdrop{background:rgba(42,18,48,.55)}
+#dirGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
+#dirGrid button{text-align:left;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:.6rem .8rem;font-weight:700}
+.spark{position:fixed;pointer-events:none;z-index:60;color:var(--gold);font-size:14px;animation:sparkfly .8s ease-out forwards}
+@keyframes sparkfly{to{transform:translateY(-42px) scale(.4);opacity:0}}
+.letter{background:var(--panel);border:1.5px dashed var(--gold);border-radius:20px;padding:20px}
+.bn{font-family:"Hind Siliguri",sans-serif}
+.pricebig{font-family:Fraunces,serif;font-size:2.6rem}
+.strike{text-decoration:line-through;color:var(--mut)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside.rail{display:none}.hero{grid-template-columns:1fr}
+.dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:74px;z-index:41;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(12px);border:1.5px solid var(--line);border-radius:18px;padding:6px}
+.dock button{border:0;background:none;color:var(--ink);font-weight:800;font-size:.72rem;padding:.5rem 0}
+main{padding-bottom:190px}.barrow{grid-template-columns:104px 1fr 84px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/sakkhi-reviews-ugc-social-proof-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="SAKKHI — Reviews, UGC &amp; Social Proof OS">
+<meta property="og:description" content="24-screen reviews, UGC and social proof OS for online shops: moderation, request campaigns, photo/video UGC with consent, widgets, Q&amp;A, fraud shield and analytics. Demo data labelled demo.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/sakkhi-reviews-ugc-social-proof-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p218.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SAKKHI — Reviews, UGC &amp; Social Proof OS">
+<meta name="twitter:description" content="24-screen reviews, UGC and social proof OS for online shops: moderation, request campaigns, photo/video UGC with consent, widgets, Q&amp;A, fraud shield and analytics. Demo data labelled demo.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p218.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "SAKKHI — Reviews, UGC & Social Proof OS", "description": "24-screen reviews, UGC and social proof OS for online shops: moderation, request campaigns, photo/video UGC with consent, widgets, Q&A, fraud shield and analytics. Demo data labelled demo.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p218.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/sakkhi-reviews-ugc-social-proof-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/sakkhi-reviews-ugc-social-proof-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+<div class="logo"><span class="bigmedal">★</span><b>SAKKHI</b></div>
+<p class="tagline">Reviews, UGC &amp; Social Proof OS · 24 screens · demo data</p>
+<nav aria-label="Screens"><button data-go="overview" class="on"><i class="medal">★</i><span>Overview</span></button><button data-go="inbox" class=""><i class="medal">★</i><span>Review inbox & moderation</span></button><button data-go="detail" class=""><i class="medal">★</i><span>Review detail & reply</span></button><button data-go="campaigns" class=""><i class="medal">★</i><span>Collect / request campaigns</span></button><button data-go="timing" class=""><i class="medal">★</i><span>Request timing & channels</span></button><button data-go="gallery" class=""><i class="medal">★</i><span>Photo & video UGC gallery</span></button><button data-go="rights" class=""><i class="medal">★</i><span>UGC rights & consent</span></button><button data-go="widgets" class=""><i class="medal">★</i><span>Widgets & display builder</span></button><button data-go="ratings" class=""><i class="medal">★</i><span>Product ratings</span></button><button data-go="qna" class=""><i class="medal">★</i><span>Questions & answers</span></button><button data-go="syndication" class=""><i class="medal">★</i><span>Syndication</span></button><button data-go="shield" class=""><i class="medal">★</i><span>Fake-review & fraud shield</span></button><button data-go="sentiment" class=""><i class="medal">★</i><span>Sentiment & topics</span></button><button data-go="aisummary" class=""><i class="medal">★</i><span>AI summary (demo)</span></button><button data-go="incentives" class=""><i class="medal">★</i><span>Incentives & coupons</span></button><button data-go="store" class=""><i class="medal">★</i><span>Store reviews</span></button><button data-go="reviewers" class=""><i class="medal">★</i><span>Reviewer profiles</span></button><button data-go="analytics" class=""><i class="medal">★</i><span>Analytics</span></button><button data-go="labs" class=""><i class="medal">★</i><span>Sakkhi labs</span></button><button data-go="phone" class=""><i class="medal">★</i><span>Shopper phone app</span></button><button data-go="letters" class=""><i class="medal">★</i><span>EN / Bangla letters</span></button><button data-go="quote" class=""><i class="medal">★</i><span>Plan quote builder</span></button><button data-go="pricing" class=""><i class="medal">★</i><span>Kit pricing</span></button><button data-go="settings" class=""><i class="medal">★</i><span>Settings & help</span></button></nav>
+</aside>
+<main>
+<div class="topbar"><div class="grp"><b class="display" style="font-size:1.15rem">★ SAKKHI</b>
+<span class="tag gold">4.58 ★ · 48,000 reviews (demo)</span></div>
+<div class="grp">
+<button class="pillbtn" id="dirBtn" onclick="var dd=document.getElementById('dir');if(dd.showModal)dd.showModal()">Ctrl+K · All 24 screens</button>
+<button class="pillbtn" id="langBtn">EN / বাংলা</button>
+<button class="pillbtn" id="curBtn">$ USD</button>
+<button class="pillbtn" id="themeBtn">☾ Dark</button>
+</div></div>
+<section class="screen" id="scr-overview" data-label="Overview">
+<div class="hero"><div>
+<p class="kicker">Sakkhi · Reviews, UGC &amp; Social Proof OS</p>
+<h1>Proof your buyers <em>can see.</em></h1>
+<p class="lede">Collect, moderate and display verified reviews, photo &amp; video UGC, Q&amp;A and store ratings for online shops and Facebook-commerce sellers. All figures on this page are demo data, labelled demo.</p>
+<p><button class="btn" data-go="inbox">Open review inbox</button> <button class="btn ghost" data-go="pricing">Kit pricing</button></p>
+<p class="mut small">48,000 published reviews (demo) · 4.58 average rating · 14,400 with photo/video (30%) · 80% merchant response rate</p>
+</div>
+<div class="stage"><div class="bigstar" aria-hidden="true">★</div>
+<span class="chipfloat cf1">4.58 ★ average</span><span class="chipfloat cf2">48,000 reviews</span><span class="chipfloat cf3">30% photo/video</span>
+<div class="stack"><div class="bubble tilt"><div>★★★★★ <span class="tag gold">Verified buyer</span> <span class="tag">Photo review</span></div>
+<p style="margin:.45rem 0"><b>“Fit is exactly as shown, colour even richer in person.”</b></p>
+<p class="mut small" style="margin:0">Demo reviewer A · Nakshi Cotton Kurti (demo) · demo review, labelled demo</p></div>
+<div class="bubble tilt"><div>★★★★★ <span class="tag gold">Verified buyer</span> <span class="tag coral">Video UGC</span></div><p style="margin:.45rem 0"><b>“Unboxing video says it all — packaging felt premium.”</b></p><p class="mut small" style="margin:0">Demo reviewer E · Brass Table Lamp (demo)</p></div>
+<div class="bubble tilt"><div>★★★★☆ <span class="tag">Store review</span></div><p style="margin:.45rem 0"><b>“Delivery in two days, reply within the hour.”</b></p><p class="mut small" style="margin:0">Demo reviewer B · store rating 4.63 from 4,800 store reviews (demo)</p></div>
+</div></div></div>
+<div class="kpis"><div class="kpi bubble tilt reveal"><span>Published reviews</span><strong data-count="48000">48,000</strong><small>submitted 48,960 − 720 fake removed − 240 held</small></div><div class="kpi bubble tilt reveal"><span>Average rating</span><strong data-count="0">4.58 ★</strong><small>219,600 star-points ÷ 48,000 = 4.575</small></div><div class="kpi bubble tilt reveal"><span>Photo / video UGC</span><strong data-count="14400">14,400 · 30%</strong><small>photo 12,000 (25%) + video 2,400 (5%)</small></div><div class="kpi bubble tilt reveal"><span>Merchant replies</span><strong data-count="38400">38,400 · 80%</strong><small>negative reviews replied 2,160 of 2,400 (90%)</small></div></div>
+<div class="grid2"><div class="card reveal"><h3>Star distribution (demo)</h3>
+<div class="barrow"><span>5★</span><div class="bar"><i style="width:75%"></i></div><strong class="mono">36,000 · 75%</strong></div><div class="barrow"><span>4★</span><div class="bar"><i style="width:15%"></i></div><strong class="mono">7,200 · 15%</strong></div><div class="barrow"><span>3★</span><div class="bar"><i style="width:5%"></i></div><strong class="mono">2,400 · 5%</strong></div><div class="barrow"><span>2★</span><div class="bar"><i style="width:2.5%"></i></div><strong class="mono">1,200 · 2.5%</strong></div><div class="barrow"><span>1★</span><div class="bar"><i style="width:2.5%"></i></div><strong class="mono">1,200 · 2.5%</strong></div>
+<p class="mut small">36,000 + 7,200 + 2,400 + 1,200 + 1,200 = 48,000. Verified buyers 43,200 (90%).</p></div>
+<div class="card reveal"><h3>Where reviews come from (demo)</h3>
+<div class="barrow"><span>Request campaigns</span><div class="bar"><i style="width:60%"></i></div><strong class="mono">28,800 · 60%</strong></div><div class="barrow"><span>Organic / on-site</span><div class="bar"><i style="width:40%"></i></div><strong class="mono">19,200 · 40%</strong></div><div class="barrow"><span>Request conversion</span><div class="bar"><i style="width:12%"></i></div><strong class="mono">28,800 ÷ 240,000 = 12.0%</strong></div>
+<p class="mut small">240,000 requests sent: email 144,000 · SMS 48,000 · WhatsApp (opted-in) 48,000.</p>
+<button class="mini" data-go="labs">Check the maths in Sakkhi labs</button></div></div>
+<div class="card reveal"><h3>Hero product (demo)</h3><p><b>Nakshi Cotton Kurti (demo)</b> — 4.80 ★ from 2,400 reviews. Distribution 5★ 2,130 · 4★ 150 · 3★ 60 · 2★ 30 · 1★ 30 = 2,400; star-points 11,520 ÷ 2,400 = 4.80 exactly.</p>
+<button class="mini" data-go="ratings">See product ratings</button> <button class="mini" data-go="phone">Shopper phone app</button></div></section><section class="screen" id="scr-inbox" data-label="Review inbox & moderation"><p class="kicker">Moderate first</p><h2 class="stitle">Review inbox & moderation</h2><p class="lede">Nothing publishes unmoderated. Flagged reviews stay held until the fraud shield clears them — try publishing a flagged or unmoderated review below and Sakkhi refuses.</p>
+<div class="card"><h3>Publish gate (demo flow)</h3><div class="form">
+<label>Review <select id="mod-state"><option value="pending">RV-9003 · 3★ · pending moderation</option><option value="flagged">RV-9004 · 1★ · flagged by shield</option><option value="clean">RV-9001 · 5★ · clean, verified</option></select></label>
+<label class="check"><input type="checkbox" id="mod-checked"> I have moderated this review (read it, checked order, checked language)</label>
+<button class="btn sm" id="mod-publish">Publish review</button>
+<p class="msg" id="mod-msg" role="status"></p></div></div>
+<div class="card reg" data-reg="reviews"><div class="reghead"><h3>Review inbox register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="reviews-q" placeholder="Search review…" aria-label="Search reviews"><select id="reviews-f" aria-label="Filter reviews"><option value="">All statuses</option></select><button class="mini" data-sort="reviews">Sort by value</button><button class="mini" data-csv="reviews">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="reviews-table"><tr><td class="mono">RV-9001</td><td>Nakshi Cotton Kurti · 5★ verified photo review (demo)</td><td><span class="tag">Published</span></td><td class="mono">5</td><td><button class="mini" data-advance="reviews:RV-9001">Advance</button></td></tr><tr><td class="mono">RV-9002</td><td>Handloom Jamdani Scarf · 4★ verified (demo)</td><td><span class="tag">Published</span></td><td class="mono">4</td><td><button class="mini" data-advance="reviews:RV-9002">Advance</button></td></tr><tr><td class="mono">RV-9003</td><td>Clay Tea Set · 3★ awaiting moderation (demo)</td><td><span class="tag">Pending</span></td><td class="mono">3</td><td><button class="mini" data-advance="reviews:RV-9003">Advance</button></td></tr><tr><td class="mono">RV-9004</td><td>Suspicious burst review · held by shield (demo)</td><td><span class="tag">Flagged</span></td><td class="mono">1</td><td><button class="mini" data-advance="reviews:RV-9004">Advance</button></td></tr><tr><td class="mono">RV-9005</td><td>Brass Table Lamp · 5★ video review (demo)</td><td><span class="tag">Published</span></td><td class="mono">5</td><td><button class="mini" data-advance="reviews:RV-9005">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="reviews-newid" placeholder="New ID e.g. RV-9999"><input id="reviews-newname" placeholder="New review name"><input id="reviews-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="reviews">Add review</button></div>
+<p class="msg" id="reviews-msg" role="status"></p></div></section><section class="screen" id="scr-detail" data-label="Review detail & reply"><p class="kicker">One review, fully handled</p><h2 class="stitle">Review detail & reply</h2><p class="lede">Hero review RV-9001 (demo): 5★, verified buyer, photo attached, Nakshi Cotton Kurti (demo) — “Fit is exactly as shown, colour even richer in person.”</p>
+<div class="bubble tilt"><div>★★★★★ <span class="tag gold">Verified buyer</span> <span class="tag">Photo review</span></div>
+<p style="margin:.45rem 0"><b>“Fit is exactly as shown, colour even richer in person.”</b></p>
+<p class="mut small" style="margin:0">Demo reviewer A · Nakshi Cotton Kurti (demo) · demo review, labelled demo</p></div>
+<div class="card"><h3>Merchant reply (demo flow)</h3><div class="form">
+<label>Reply text <textarea id="reply-text" rows="3" placeholder="Thank the reviewer, answer the point, invite them back…"></textarea></label>
+<button class="btn sm" id="reply-send">Send reply</button>
+<p class="msg" id="reply-msg" role="status"></p>
+<p class="mut small">Merchant replies so far: 38,400 of 48,000 (80%). Negative-review replies: 2,160 of 2,400 (90%). Empty replies are refused.</p></div></div>
+<div class="grid3">
+<div class="bubble tilt"><h3>Order check</h3><p class="mut">Verified buyer badge only when the order matches. 43,200 of 48,000 reviews are verified (90%).</p></div>
+<div class="bubble tilt"><h3>Photo evidence</h3><p class="mut">12,000 photo reviews (25%) and 2,400 video reviews (5%) — 14,400 with media (30%).</p></div>
+<div class="bubble tilt"><h3>Escalate</h3><p class="mut">Suspect a fake? Send it to the shield — 960 flagged so far (2% of published volume).</p><button class="mini" data-go="shield">Fraud shield</button></div></div></section><section class="screen" id="scr-campaigns" data-label="Collect / request campaigns"><p class="kicker">Ask at the right moment</p><h2 class="stitle">Collect / request campaigns</h2><p class="lede">240,000 requests sent (demo) collected 28,800 reviews — 12.0% conversion. Opted-out customers are never contacted; launching to them is refused.</p>
+<div class="card"><h3>Launch campaign (demo flow)</h3><div class="form">
+<label>Campaign name <input id="camp-name" value="Post-delivery email request"></label>
+<label>Audience <select id="camp-aud"><option value="optin">Opted-in buyers only</option><option value="optout">Includes opted-out customers</option><option value="all">All past buyers</option></select></label>
+<button class="btn sm" id="camp-launch">Launch campaign</button>
+<p class="msg" id="camp-msg" role="status"></p>
+<p class="mut small">Duplicate campaign names are refused — “Post-delivery email request” already exists (CMP-101).</p></div></div>
+<div class="card reg" data-reg="campaigns"><div class="reghead"><h3>Request campaign register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="campaigns-q" placeholder="Search campaign…" aria-label="Search campaigns"><select id="campaigns-f" aria-label="Filter campaigns"><option value="">All statuses</option></select><button class="mini" data-sort="campaigns">Sort by value</button><button class="mini" data-csv="campaigns">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="campaigns-table"><tr><td class="mono">CMP-101</td><td>Post-delivery email request (demo) · 144,000 sent</td><td><span class="tag">Live</span></td><td class="mono">144,000</td><td><button class="mini" data-advance="campaigns:CMP-101">Advance</button></td></tr><tr><td class="mono">CMP-102</td><td>SMS request after delivery (demo) · 48,000 sent</td><td><span class="tag">Live</span></td><td class="mono">48,000</td><td><button class="mini" data-advance="campaigns:CMP-102">Advance</button></td></tr><tr><td class="mono">CMP-103</td><td>WhatsApp request, opted-in only (demo) · 48,000 sent</td><td><span class="tag">Live</span></td><td class="mono">48,000</td><td><button class="mini" data-advance="campaigns:CMP-103">Advance</button></td></tr><tr><td class="mono">CMP-104</td><td>Photo-review reminder (demo)</td><td><span class="tag">Draft</span></td><td class="mono">0</td><td><button class="mini" data-advance="campaigns:CMP-104">Advance</button></td></tr><tr><td class="mono">CMP-105</td><td>Store-review request (demo)</td><td><span class="tag">Paused</span></td><td class="mono">4,800</td><td><button class="mini" data-advance="campaigns:CMP-105">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="campaigns-newid" placeholder="New ID e.g. RV-9999"><input id="campaigns-newname" placeholder="New campaign name"><input id="campaigns-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="campaigns">Add campaign</button></div>
+<p class="msg" id="campaigns-msg" role="status"></p></div></section><section class="screen" id="scr-timing" data-label="Request timing & channels"><p class="kicker">Timing & channels</p><h2 class="stitle">Request timing & channels</h2><p class="lede">Email, SMS and WhatsApp requests, timed after delivery — generic channel names only. WhatsApp goes only to opted-in numbers.</p>
+<div class="grid2"><div class="card"><h3>Channel maths (demo)</h3>
+<div class="barrow"><span>Email</span><div class="bar"><i style="width:60%"></i></div><strong class="mono">144,000 sent → 14,400 reviews (10%)</strong></div><div class="barrow"><span>SMS</span><div class="bar"><i style="width:20%"></i></div><strong class="mono">48,000 sent → 7,200 reviews (15%)</strong></div><div class="barrow"><span>WhatsApp</span><div class="bar"><i style="width:20%"></i></div><strong class="mono">48,000 sent → 7,200 reviews (15%)</strong></div>
+<p class="mut small">144,000 + 48,000 + 48,000 = 240,000 sent. 14,400 + 7,200 + 7,200 = 28,800 collected (12.0%).</p></div>
+<div class="card"><h3>Send a test request (demo flow)</h3><div class="form">
+<label>BD mobile (01XXXXXXXXX) <input id="test-mobile" placeholder="01712345678"></label>
+<button class="btn sm" id="test-send">Send test request</button>
+<p class="msg" id="test-msg" role="status"></p>
+<p class="mut small">Invalid BD mobile numbers are refused. Demo only — nothing is really sent.</p></div></div></div>
+<div class="grid3">
+<div class="bubble tilt"><h3>Day 0 · delivered</h3><p class="mut">Thank-you message, no ask yet.</p></div>
+<div class="bubble tilt"><h3>Day 3 · first ask</h3><p class="mut">Star tap first, photo prompt second.</p></div>
+<div class="bubble tilt"><h3>Day 10 · gentle reminder</h3><p class="mut">One reminder maximum, then stop.</p></div></div></section><section class="screen" id="scr-gallery" data-label="Photo & video UGC gallery"><p class="kicker">Show, don’t tell</p><h2 class="stitle">Photo & video UGC gallery</h2><p class="lede">14,400 published UGC items (demo): 12,000 photos + 2,400 videos. Every item shown here exists in the design data — nothing is stock imagery.</p>
+<div class="grid3">
+<div class="bubble tilt"><div style="font-size:2rem">★</div><h3>Kurti fit photo</h3><p class="mut">UGC-501 · consent granted · 5★ review RV-9001</p><span class="tag gold">Photo</span></div>
+<div class="bubble tilt"><div style="font-size:2rem">▶</div><h3>Unboxing video</h3><p class="mut">UGC-502 · consent granted · Brass Table Lamp</p><span class="tag coral">Video</span></div>
+<div class="bubble tilt"><div style="font-size:2rem">★</div><h3>Tea set table photo</h3><p class="mut">UGC-504 · consent granted · Clay Tea Set</p><span class="tag gold">Photo</span></div>
+<div class="bubble tilt"><div style="font-size:2rem">★</div><h3>Scarf styling photo</h3><p class="mut">UGC-503 · consent pending — not displayed publicly</p><span class="tag">Held</span></div>
+<div class="bubble tilt"><div style="font-size:2rem">▶</div><h3>Lamp glow video</h3><p class="mut">UGC-505 · consent pending — not displayed publicly</p><span class="tag">Held</span></div>
+<div class="bubble tilt"><h3>Gallery wall widget</h3><p class="mut">WGT-03 photo wall shows consented UGC only.</p><button class="mini" data-go="widgets">Widgets</button></div></div>
+<div class="card reg" data-reg="ugc"><div class="reghead"><h3>UGC register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="ugc-q" placeholder="Search UGC item…" aria-label="Search ugc"><select id="ugc-f" aria-label="Filter ugc"><option value="">All statuses</option></select><button class="mini" data-sort="ugc">Sort by value</button><button class="mini" data-csv="ugc">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="ugc-table"><tr><td class="mono">UGC-501</td><td>Kurti fit photo · consent granted (demo)</td><td><span class="tag">Consented</span></td><td class="mono">1</td><td><button class="mini" data-advance="ugc:UGC-501">Advance</button></td></tr><tr><td class="mono">UGC-502</td><td>Unboxing video · consent granted (demo)</td><td><span class="tag">Consented</span></td><td class="mono">1</td><td><button class="mini" data-advance="ugc:UGC-502">Advance</button></td></tr><tr><td class="mono">UGC-503</td><td>Scarf styling photo · consent pending (demo)</td><td><span class="tag">Pending consent</span></td><td class="mono">0</td><td><button class="mini" data-advance="ugc:UGC-503">Advance</button></td></tr><tr><td class="mono">UGC-504</td><td>Tea set table photo · consent granted (demo)</td><td><span class="tag">Consented</span></td><td class="mono">1</td><td><button class="mini" data-advance="ugc:UGC-504">Advance</button></td></tr><tr><td class="mono">UGC-505</td><td>Lamp glow video · consent pending (demo)</td><td><span class="tag">Pending consent</span></td><td class="mono">0</td><td><button class="mini" data-advance="ugc:UGC-505">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="ugc-newid" placeholder="New ID e.g. RV-9999"><input id="ugc-newname" placeholder="New UGC item name"><input id="ugc-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="ugc">Add UGC item</button></div>
+<p class="msg" id="ugc-msg" role="status"></p></div></section><section class="screen" id="scr-rights" data-label="UGC rights & consent"><p class="kicker">Consent before display</p><h2 class="stitle">UGC rights & consent</h2><p class="lede">12,960 of 14,400 UGC items have recorded consent (90%); 1,440 are pending and stay hidden. Publishing without consent is refused.</p>
+<div class="card"><h3>Publish UGC (demo flow)</h3><div class="form">
+<label>UGC item <select id="ugc-item"><option value="UGC-503">UGC-503 · Scarf styling photo · consent pending</option><option value="UGC-501">UGC-501 · Kurti fit photo · consent granted</option></select></label>
+<label class="check"><input type="checkbox" id="ugc-consent"> Creator consent is recorded for this exact use (shop, social, ads)</label>
+<button class="btn sm" id="ugc-publish">Publish to gallery</button>
+<p class="msg" id="ugc-msg" role="status"></p></div></div>
+<div class="grid3">
+<div class="bubble tilt"><h3>Ask clearly</h3><p class="mut">One tap: “May we show your photo in our shop?” Yes is recorded with date.</p></div>
+<div class="bubble tilt"><h3>Credit always</h3><p class="mut">Creator name stays on the item wherever it travels.</p></div>
+<div class="bubble tilt"><h3>Withdraw anytime</h3><p class="mut">One tap removes the item from every widget.</p></div></div></section><section class="screen" id="scr-widgets" data-label="Widgets & display builder"><p class="kicker">Display builder</p><h2 class="stitle">Widgets & display builder</h2><p class="lede">Star badge, review carousel, photo wall, Q&amp;A block and store badge — all fed by the same 48,000 published reviews (demo).</p>
+<div class="card"><h3>Preview (demo)</h3>
+<p><span class="stars">★★★★★</span> <b>4.58</b> · 48,000 reviews <span class="tag gold">Star badge</span></p>
+<p><span class="stars">★★★★★</span> <b>4.80</b> · 2,400 reviews — Nakshi Cotton Kurti (demo) <span class="tag">Product badge</span></p>
+<p class="mut">Carousel and photo wall rotate consented UGC only (12,960 items).</p></div>
+<div class="card"><h3>Create widget (demo flow)</h3><div class="form">
+<label>Widget name <input id="wgt-name" value="Star badge — product page"></label>
+<button class="btn sm" id="wgt-create">Create widget</button>
+<p class="msg" id="wgt-msg" role="status"></p>
+<p class="mut small">Duplicate widget names are refused — try the pre-filled name, then change it.</p></div></div>
+<div class="card reg" data-reg="widgets"><div class="reghead"><h3>Widget register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="widgets-q" placeholder="Search widget…" aria-label="Search widgets"><select id="widgets-f" aria-label="Filter widgets"><option value="">All statuses</option></select><button class="mini" data-sort="widgets">Sort by value</button><button class="mini" data-csv="widgets">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="widgets-table"><tr><td class="mono">WGT-01</td><td>Star badge — product page (demo)</td><td><span class="tag">Live</span></td><td class="mono">48,000</td><td><button class="mini" data-advance="widgets:WGT-01">Advance</button></td></tr><tr><td class="mono">WGT-02</td><td>Review carousel — home page (demo)</td><td><span class="tag">Live</span></td><td class="mono">14,400</td><td><button class="mini" data-advance="widgets:WGT-02">Advance</button></td></tr><tr><td class="mono">WGT-03</td><td>Photo wall — gallery page (demo)</td><td><span class="tag">Live</span></td><td class="mono">14,400</td><td><button class="mini" data-advance="widgets:WGT-03">Advance</button></td></tr><tr><td class="mono">WGT-04</td><td>Q&A block — product page (demo)</td><td><span class="tag">Live</span></td><td class="mono">6,000</td><td><button class="mini" data-advance="widgets:WGT-04">Advance</button></td></tr><tr><td class="mono">WGT-05</td><td>Store rating badge — footer (demo)</td><td><span class="tag">Draft</span></td><td class="mono">4,800</td><td><button class="mini" data-advance="widgets:WGT-05">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="widgets-newid" placeholder="New ID e.g. RV-9999"><input id="widgets-newname" placeholder="New widget name"><input id="widgets-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="widgets">Add widget</button></div>
+<p class="msg" id="widgets-msg" role="status"></p></div></section><section class="screen" id="scr-ratings" data-label="Product ratings"><p class="kicker">Per-product truth</p><h2 class="stitle">Product ratings</h2><p class="lede">Hero product Nakshi Cotton Kurti (demo): 4.80 ★ from 2,400 reviews — 11,520 star-points ÷ 2,400.</p>
+<div class="grid2"><div class="card"><h3>Nakshi Cotton Kurti (demo) · 4.80 ★</h3>
+<div class="barrow"><span>5★</span><div class="bar"><i style="width:88.75%"></i></div><strong class="mono">2,130 · 88.75%</strong></div><div class="barrow"><span>4★</span><div class="bar"><i style="width:6.25%"></i></div><strong class="mono">150 · 6.25%</strong></div><div class="barrow"><span>3★</span><div class="bar"><i style="width:2.5%"></i></div><strong class="mono">60 · 2.5%</strong></div><div class="barrow"><span>2★</span><div class="bar"><i style="width:1.25%"></i></div><strong class="mono">30 · 1.25%</strong></div><div class="barrow"><span>1★</span><div class="bar"><i style="width:1.25%"></i></div><strong class="mono">30 · 1.25%</strong></div>
+<p class="mut small">2,130 + 150 + 60 + 30 + 30 = 2,400 reviews.</p></div>
+<div class="card"><h3>Catalogue snapshot (demo)</h3>
+<div class="barrow"><span>Kurti</span><div class="bar"><i style="width:96%"></i></div><strong class="mono">4.80 ★ · 2,400 reviews</strong></div><div class="barrow"><span>Jamdani Scarf</span><div class="bar"><i style="width:92%"></i></div><strong class="mono">4.60 ★ · 1,800 reviews</strong></div><div class="barrow"><span>Clay Tea Set</span><div class="bar"><i style="width:88%"></i></div><strong class="mono">4.40 ★ · 1,200 reviews</strong></div><div class="barrow"><span>Brass Lamp</span><div class="bar"><i style="width:94%"></i></div><strong class="mono">4.70 ★ · 960 reviews</strong></div>
+<p class="mut small">Shop-wide average stays 4.58 ★ across all 48,000 reviews.</p></div></div></section><section class="screen" id="scr-qna" data-label="Questions & answers"><p class="kicker">Answer before they ask</p><h2 class="stitle">Questions & answers</h2><p class="lede">6,000 questions (demo), 5,400 answered (90%). Unanswered questions older than a day are escalated, never hidden.</p>
+<div class="card"><h3>Ask a question (demo flow)</h3><div class="form">
+<label>Your question <input id="qa-text" placeholder="e.g. Does this run true to size?"></label>
+<button class="btn sm" id="qa-ask">Post question</button>
+<p class="msg" id="qa-msg" role="status"></p></div></div>
+<div class="card reg" data-reg="questions"><div class="reghead"><h3>Q&A register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="questions-q" placeholder="Search question…" aria-label="Search questions"><select id="questions-f" aria-label="Filter questions"><option value="">All statuses</option></select><button class="mini" data-sort="questions">Sort by value</button><button class="mini" data-csv="questions">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="questions-table"><tr><td class="mono">QA-301</td><td>Does the kurti run true to size? (demo)</td><td><span class="tag">Answered</span></td><td class="mono">1</td><td><button class="mini" data-advance="questions:QA-301">Advance</button></td></tr><tr><td class="mono">QA-302</td><td>Is cash on delivery available? (demo)</td><td><span class="tag">Answered</span></td><td class="mono">1</td><td><button class="mini" data-advance="questions:QA-302">Advance</button></td></tr><tr><td class="mono">QA-303</td><td>How long is delivery outside Dhaka? (demo)</td><td><span class="tag">Answered</span></td><td class="mono">1</td><td><button class="mini" data-advance="questions:QA-303">Advance</button></td></tr><tr><td class="mono">QA-304</td><td>Can I exchange the scarf colour? (demo)</td><td><span class="tag">Awaiting answer</span></td><td class="mono">0</td><td><button class="mini" data-advance="questions:QA-304">Advance</button></td></tr><tr><td class="mono">QA-305</td><td>Is the tea set dishwasher safe? (demo)</td><td><span class="tag">Answered</span></td><td class="mono">1</td><td><button class="mini" data-advance="questions:QA-305">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="questions-newid" placeholder="New ID e.g. RV-9999"><input id="questions-newname" placeholder="New question name"><input id="questions-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="questions">Add question</button></div>
+<p class="msg" id="questions-msg" role="status"></p></div></section><section class="screen" id="scr-syndication" data-label="Syndication"><p class="kicker">Proof everywhere</p><h2 class="stitle">Syndication</h2><p class="lede">Send star ratings to search results, shopping listings and social profiles — generic destinations only, always from the same moderated 48,000 reviews.</p>
+<div class="grid3">
+<div class="bubble tilt"><h3>Search results</h3><p class="mut">Star snippet data: 4.58 ★ · 48,000 reviews (demo).</p><span class="tag gold">Live</span></div>
+<div class="bubble tilt"><h3>Shopping listings</h3><p class="mut">Per-product ratings, e.g. Kurti 4.80 ★ · 2,400 reviews.</p><span class="tag gold">Live</span></div>
+<div class="bubble tilt"><h3>Social profiles</h3><p class="mut">Consented photo/video UGC only — 12,960 items cleared.</p><span class="tag">Opt-in</span></div>
+<div class="bubble tilt"><h3>Store badge</h3><p class="mut">4.63 ★ from 4,800 store reviews (demo).</p><span class="tag gold">Live</span></div>
+<div class="bubble tilt"><h3>Removed stays removed</h3><p class="mut">720 fake reviews removed by the shield are never syndicated.</p></div>
+<div class="bubble tilt"><h3>Honest counts</h3><p class="mut">Counts match the inbox exactly — no rounding up, ever.</p></div></div></section><section class="screen" id="scr-shield" data-label="Fake-review & fraud shield"><p class="kicker">No fake proof</p><h2 class="stitle">Fake-review & fraud shield</h2><p class="lede">Submitted 48,960 (demo): 720 fake removed + 240 held + 48,000 published. Sakkhi refuses fake reviews and unlabelled incentivised reviews — always.</p>
+<div class="kpis"><div class="kpi bubble tilt reveal"><span>Submitted</span><strong data-count="48960">48,960</strong><small>demo total</small></div><div class="kpi bubble tilt reveal"><span>Fake removed</span><strong data-count="720">720</strong><small>copied text 320 + unverified order 400</small></div><div class="kpi bubble tilt reveal"><span>Held for review</span><strong data-count="240">240</strong><small>burst pattern, under check</small></div><div class="kpi bubble tilt reveal"><span>Published</span><strong data-count="48000">48,000</strong><small>48,960 − 720 − 240</small></div></div>
+<div class="grid3">
+<div class="bubble tilt"><h3>Burst detection</h3><p class="mut">Many reviews from one device in minutes → held, not published.</p></div>
+<div class="bubble tilt"><h3>Order matching</h3><p class="mut">No matching order, no verified badge — 43,200 verified (90%).</p></div>
+<div class="bubble tilt"><h3>Incentive honesty</h3><p class="mut">Incentivised reviews must carry a visible label or they are blocked.</p><button class="mini" data-go="incentives">Incentives</button></div></div>
+<div class="card reg" data-reg="flags"><div class="reghead"><h3>Fraud flag register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="flags-q" placeholder="Search flag…" aria-label="Search flags"><select id="flags-f" aria-label="Filter flags"><option value="">All statuses</option></select><button class="mini" data-sort="flags">Sort by value</button><button class="mini" data-csv="flags">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="flags-table"><tr><td class="mono">FLG-701</td><td>Review burst from one device (demo) · 240 held</td><td><span class="tag">Held</span></td><td class="mono">240</td><td><button class="mini" data-advance="flags:FLG-701">Advance</button></td></tr><tr><td class="mono">FLG-702</td><td>Copied review text detected (demo)</td><td><span class="tag">Removed</span></td><td class="mono">320</td><td><button class="mini" data-advance="flags:FLG-702">Advance</button></td></tr><tr><td class="mono">FLG-703</td><td>Unverified order claim (demo)</td><td><span class="tag">Removed</span></td><td class="mono">400</td><td><button class="mini" data-advance="flags:FLG-703">Advance</button></td></tr><tr><td class="mono">FLG-704</td><td>Incentive without disclosure label (demo)</td><td><span class="tag">Held</span></td><td class="mono">0</td><td><button class="mini" data-advance="flags:FLG-704">Advance</button></td></tr><tr><td class="mono">FLG-705</td><td>Repeat low-effort reviews (demo)</td><td><span class="tag">Watch</span></td><td class="mono">12</td><td><button class="mini" data-advance="flags:FLG-705">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="flags-newid" placeholder="New ID e.g. RV-9999"><input id="flags-newname" placeholder="New flag name"><input id="flags-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="flags">Add flag</button></div>
+<p class="msg" id="flags-msg" role="status"></p></div></section><section class="screen" id="scr-sentiment" data-label="Sentiment & topics"><p class="kicker">What buyers feel</p><h2 class="stitle">Sentiment & topics</h2><p class="lede">Sentiment follows the stars exactly (demo): positive 43,200 (90% = 5★+4★), neutral 2,400 (5% = 3★), negative 2,400 (5% = 2★+1★).</p>
+<div class="grid2"><div class="card"><h3>Sentiment split (demo)</h3>
+<div class="barrow"><span>Positive</span><div class="bar"><i style="width:90%"></i></div><strong class="mono">43,200 · 90%</strong></div><div class="barrow"><span>Neutral</span><div class="bar"><i style="width:5%"></i></div><strong class="mono">2,400 · 5%</strong></div><div class="barrow"><span>Negative</span><div class="bar"><i style="width:5%"></i></div><strong class="mono">2,400 · 5%</strong></div></div>
+<div class="card"><h3>Top topics (demo mentions)</h3>
+<div class="barrow"><span>Fit & sizing</span><div class="bar"><i style="width:72%"></i></div><strong class="mono">17,280 mentions</strong></div><div class="barrow"><span>Delivery speed</span><div class="bar"><i style="width:58%"></i></div><strong class="mono">13,920 mentions</strong></div><div class="barrow"><span>Fabric quality</span><div class="bar"><i style="width:64%"></i></div><strong class="mono">15,360 mentions</strong></div><div class="barrow"><span>Packaging</span><div class="bar"><i style="width:41%"></i></div><strong class="mono">9,840 mentions</strong></div>
+<p class="mut small">Topic mentions can overlap — one review can mention fit and delivery.</p></div></div></section><section class="screen" id="scr-aisummary" data-label="AI summary (demo)"><p class="kicker">Demo-labelled AI</p><h2 class="stitle">AI summary (demo)</h2><p class="lede">This summary is a demo illustration generated from the demo figures — labelled demo, never presented as live AI output.</p>
+<div class="bubble tilt"><p class="kicker">Demo AI summary</p>
+<p><b>“Buyers rate this shop 4.58 ★ across 48,000 reviews. Fit and fabric quality earn the most praise; 30% of reviews include a photo or video. Delivery speed is the most mentioned improvement area, and the merchant replies to 80% of reviews — 90% of negative ones.”</b></p>
+<p class="mut small">Built only from the demo numbers on this page: 4.58 ★ · 48,000 · 30% media · 80% replies · 90% negative replies.</p></div>
+<div class="grid3">
+<div class="bubble tilt"><h3>Per product</h3><p class="mut">Kurti 4.80 ★ (2,400) — “true to size, colour richer in person.”</p></div>
+<div class="bubble tilt"><h3>Watch-outs</h3><p class="mut">Negative themes surface first, never buried.</p></div>
+<div class="bubble tilt"><h3>Human check</h3><p class="mut">Merchant approves every summary before shoppers see it.</p></div></div></section><section class="screen" id="scr-incentives" data-label="Incentives & coupons"><p class="kicker">Honest incentives</p><h2 class="stitle">Incentives & coupons for reviews</h2><p class="lede">Incentivised reviews are allowed only with a visible disclosure label. Creating an incentive without the label is refused — no exceptions.</p>
+<div class="card"><h3>Create incentive (demo flow)</h3><div class="form">
+<label>Incentive name <input id="inc-name" value="Photo-review thank-you coupon"></label>
+<label class="check"><input type="checkbox" id="inc-label"> Show “Incentivised review” disclosure label on every review earned this way</label>
+<button class="btn sm" id="inc-create">Create incentive</button>
+<p class="msg" id="inc-msg" role="status"></p>
+<p class="mut small">Demo figures: 9,600 coupons issued, 4,800 redeemed (50%). Incentivised reviews: 4,800 (10% of 48,000), all labelled.</p></div></div>
+<div class="card reg" data-reg="incentives"><div class="reghead"><h3>Incentive register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="incentives-q" placeholder="Search incentive…" aria-label="Search incentives"><select id="incentives-f" aria-label="Filter incentives"><option value="">All statuses</option></select><button class="mini" data-sort="incentives">Sort by value</button><button class="mini" data-csv="incentives">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="incentives-table"><tr><td class="mono">INC-201</td><td>Photo-review coupon, labelled incentivised (demo)</td><td><span class="tag">Live</span></td><td class="mono">9,600</td><td><button class="mini" data-advance="incentives:INC-201">Advance</button></td></tr><tr><td class="mono">INC-202</td><td>First-review thank-you coupon, labelled (demo)</td><td><span class="tag">Live</span></td><td class="mono">4,800</td><td><button class="mini" data-advance="incentives:INC-202">Advance</button></td></tr><tr><td class="mono">INC-203</td><td>Store-review coupon, labelled incentivised (demo)</td><td><span class="tag">Paused</span></td><td class="mono">1,200</td><td><button class="mini" data-advance="incentives:INC-203">Advance</button></td></tr><tr><td class="mono">INC-204</td><td>Video-review coupon, labelled incentivised (demo)</td><td><span class="tag">Draft</span></td><td class="mono">0</td><td><button class="mini" data-advance="incentives:INC-204">Advance</button></td></tr><tr><td class="mono">INC-205</td><td>Q&A helper coupon, labelled (demo)</td><td><span class="tag">Live</span></td><td class="mono">600</td><td><button class="mini" data-advance="incentives:INC-205">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="incentives-newid" placeholder="New ID e.g. RV-9999"><input id="incentives-newname" placeholder="New incentive name"><input id="incentives-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="incentives">Add incentive</button></div>
+<p class="msg" id="incentives-msg" role="status"></p></div></section><section class="screen" id="scr-store" data-label="Store reviews"><p class="kicker">Trust the shop itself</p><h2 class="stitle">Store reviews</h2><p class="lede">4,800 store reviews (demo), 4.63 ★ average — 22,200 star-points ÷ 4,800 = 4.625.</p>
+<div class="grid2"><div class="card"><h3>Store star distribution (demo)</h3>
+<div class="barrow"><span>5★</span><div class="bar"><i style="width:80%"></i></div><strong class="mono">3,840 · 80%</strong></div><div class="barrow"><span>4★</span><div class="bar"><i style="width:10%"></i></div><strong class="mono">480 · 10%</strong></div><div class="barrow"><span>3★</span><div class="bar"><i style="width:5%"></i></div><strong class="mono">240 · 5%</strong></div><div class="barrow"><span>2★</span><div class="bar"><i style="width:2.5%"></i></div><strong class="mono">120 · 2.5%</strong></div><div class="barrow"><span>1★</span><div class="bar"><i style="width:2.5%"></i></div><strong class="mono">120 · 2.5%</strong></div>
+<p class="mut small">3,840 + 480 + 240 + 120 + 120 = 4,800.</p></div>
+<div class="card"><h3>What store reviews cover</h3><p class="mut">Delivery, packaging, support replies and returns — the shop experience, separate from product ratings (48,000) and the Kurti hero rating (4.80 ★ · 2,400).</p>
+<button class="mini" data-go="widgets">Store badge widget</button></div></div></section><section class="screen" id="scr-reviewers" data-label="Reviewer profiles"><p class="kicker">People behind the stars</p><h2 class="stitle">Reviewer profiles</h2><p class="lede">Verified buyers, photo reviewers and top contributors — fictional demo people only, no real customer data.</p><div class="card reg" data-reg="reviewers"><div class="reghead"><h3>Reviewer register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="reviewers-q" placeholder="Search reviewer…" aria-label="Search reviewers"><select id="reviewers-f" aria-label="Filter reviewers"><option value="">All statuses</option></select><button class="mini" data-sort="reviewers">Sort by value</button><button class="mini" data-csv="reviewers">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="reviewers-table"><tr><td class="mono">RVR-401</td><td>Demo reviewer A · 12 reviews · verified buyer</td><td><span class="tag">Verified</span></td><td class="mono">12</td><td><button class="mini" data-advance="reviewers:RVR-401">Advance</button></td></tr><tr><td class="mono">RVR-402</td><td>Demo reviewer B · 8 reviews · verified buyer</td><td><span class="tag">Verified</span></td><td class="mono">8</td><td><button class="mini" data-advance="reviewers:RVR-402">Advance</button></td></tr><tr><td class="mono">RVR-403</td><td>Demo reviewer C · 5 reviews · photo reviewer</td><td><span class="tag">Verified</span></td><td class="mono">5</td><td><button class="mini" data-advance="reviewers:RVR-403">Advance</button></td></tr><tr><td class="mono">RVR-404</td><td>Demo reviewer D · 1 review · under shield watch</td><td><span class="tag">Watch</span></td><td class="mono">1</td><td><button class="mini" data-advance="reviewers:RVR-404">Advance</button></td></tr><tr><td class="mono">RVR-405</td><td>Demo reviewer E · 20 reviews · top contributor</td><td><span class="tag">Verified</span></td><td class="mono">20</td><td><button class="mini" data-advance="reviewers:RVR-405">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="reviewers-newid" placeholder="New ID e.g. RV-9999"><input id="reviewers-newname" placeholder="New reviewer name"><input id="reviewers-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="reviewers">Add reviewer</button></div>
+<p class="msg" id="reviewers-msg" role="status"></p></div>
+<div class="grid3">
+<div class="bubble tilt"><h3>Verified buyer</h3><p class="mut">43,200 of 48,000 reviews carry the verified badge (90%).</p></div>
+<div class="bubble tilt"><h3>Photo reviewer</h3><p class="mut">12,000 photo reviews and 2,400 video reviews (30% with media).</p></div>
+<div class="bubble tilt"><h3>Shield watch</h3><p class="mut">Suspicious patterns are held for moderation, never auto-published.</p></div></div></section><section class="screen" id="scr-analytics" data-label="Analytics"><p class="kicker">Proof that pays</p><h2 class="stitle">Analytics</h2><p class="lede">Every chart below reuses the same demo figures — overview, labs and phone app agree exactly.</p>
+<div class="kpis"><div class="kpi bubble tilt reveal"><span>Request conversion</span><strong data-count="0">12.0%</strong><small>28,800 ÷ 240,000 requests</small></div><div class="kpi bubble tilt reveal"><span>Media share</span><strong data-count="0">30%</strong><small>14,400 ÷ 48,000 reviews</small></div><div class="kpi bubble tilt reveal"><span>Response rate</span><strong data-count="0">80%</strong><small>38,400 ÷ 48,000 reviews</small></div><div class="kpi bubble tilt reveal"><span>Q&A answered</span><strong data-count="0">90%</strong><small>5,400 ÷ 6,000 questions</small></div></div>
+<div class="card"><h3>Channel conversion (demo)</h3>
+<div class="barrow"><span>Email</span><div class="bar"><i style="width:10%"></i></div><strong class="mono">14,400 ÷ 144,000 = 10%</strong></div><div class="barrow"><span>SMS</span><div class="bar"><i style="width:15%"></i></div><strong class="mono">7,200 ÷ 48,000 = 15%</strong></div><div class="barrow"><span>WhatsApp</span><div class="bar"><i style="width:15%"></i></div><strong class="mono">7,200 ÷ 48,000 = 15%</strong></div><div class="barrow"><span>Coupon redemption</span><div class="bar"><i style="width:50%"></i></div><strong class="mono">4,800 ÷ 9,600 = 50%</strong></div></div></section><section class="screen" id="scr-labs" data-label="Sakkhi labs"><p class="kicker">Open maths</p><h2 class="stitle">Sakkhi labs</h2><p class="lede">Five calculators with the working shown. Invalid inputs — zero, negative, or a part bigger than the whole — are refused.</p>
+<div class="grid2">
+<div class="card"><h3>1 · Average rating from distribution</h3><div class="form">
+<label>Star-points <input id="lab1-a" type="number" value="219600"></label>
+<label>Total reviews <input id="lab1-b" type="number" value="48000"></label>
+<button class="btn sm" data-lab="1">Calculate</button><p class="msg" id="lab1-msg"></p>
+<p class="mut small">219,600 ÷ 48,000 = 4.575 → shown as 4.58 ★.</p></div></div>
+<div class="card"><h3>2 · Review request conversion</h3><div class="form">
+<label>Reviews collected <input id="lab2-a" type="number" value="28800"></label>
+<label>Requests sent <input id="lab2-b" type="number" value="240000"></label>
+<button class="btn sm" data-lab="2">Calculate</button><p class="msg" id="lab2-msg"></p>
+<p class="mut small">28,800 ÷ 240,000 = 12.0%.</p></div></div>
+<div class="card"><h3>3 · Photo/video review share</h3><div class="form">
+<label>Reviews with media <input id="lab3-a" type="number" value="14400"></label>
+<label>Total reviews <input id="lab3-b" type="number" value="48000"></label>
+<button class="btn sm" data-lab="3">Calculate</button><p class="msg" id="lab3-msg"></p>
+<p class="mut small">14,400 ÷ 48,000 = 30%.</p></div></div>
+<div class="card"><h3>4 · Merchant response rate</h3><div class="form">
+<label>Replies sent <input id="lab4-a" type="number" value="38400"></label>
+<label>Total reviews <input id="lab4-b" type="number" value="48000"></label>
+<button class="btn sm" data-lab="4">Calculate</button><p class="msg" id="lab4-msg"></p>
+<p class="mut small">38,400 ÷ 48,000 = 80%.</p></div></div>
+<div class="card"><h3>5 · Plan quote</h3><div class="form">
+<label>Monthly orders <input id="lab5-a" type="number" value="2000"></label>
+<label>Per-order fee ($) <input id="lab5-b" type="number" step="0.01" value="0.02"></label>
+<button class="btn sm" data-lab="5">Calculate</button><p class="msg" id="lab5-msg"></p>
+<p class="mut small">2,000 × $0.02 + $10 widgets = $50/mo; PROOF10 → $45/mo (demo estimate).</p></div></div>
+<div class="card"><h3>Hero check</h3><p class="mut">Kurti: 11,520 ÷ 2,400 = 4.80 ★ exactly. Store: 22,200 ÷ 4,800 = 4.625 → 4.63 ★.</p></div>
+</div></section><section class="screen" id="scr-phone" data-label="Shopper phone app"><p class="kicker">Shopper view</p><h2 class="stitle">Shopper phone app</h2><p class="lede">What the buyer sees: stars, photos, Q&amp;A and the store badge — same demo figures as the dashboard.</p>
+<div class="phone"><p class="kicker">Sakkhi shopper app · demo</p>
+<h3 style="margin:.2rem 0">Nakshi Cotton Kurti (demo)</h3>
+<p><span class="stars">★★★★★</span> <b>4.80</b> · 2,400 reviews</p>
+<div class="pane on" id="pane-reviews"><div class="bubble tilt"><div>★★★★★ <span class="tag gold">Verified buyer</span> <span class="tag">Photo review</span></div>
+<p style="margin:.45rem 0"><b>“Fit is exactly as shown, colour even richer in person.”</b></p>
+<p class="mut small" style="margin:0">Demo reviewer A · Nakshi Cotton Kurti (demo) · demo review, labelled demo</p></div><p class="mut small">Shop average 4.58 ★ · 48,000 reviews · 30% with photo/video</p></div>
+<div class="pane" id="pane-photos"><p><b>14,400</b> photo/video reviews (30%)</p><p class="mut">12,000 photos · 2,400 videos · consented UGC only</p></div>
+<div class="pane" id="pane-qa"><p><b>6,000</b> questions · 5,400 answered (90%)</p><p class="mut">“Does the kurti run true to size?” — Yes, answered by the shop.</p></div>
+<div class="pane" id="pane-store"><p><span class="stars">★★★★★</span> <b>4.63</b> store rating</p><p class="mut">4,800 store reviews · merchant replies to 80% of reviews</p></div>
+<div class="ptabs"><button class="on" data-pane="reviews">Reviews</button><button data-pane="photos">Photos</button><button data-pane="qa">Q&amp;A</button><button data-pane="store">Store</button></div></div></section><section class="screen" id="scr-letters" data-label="EN / Bangla letters"><p class="kicker">Write to buyers</p><h2 class="stitle">EN / Bangla letters</h2><p class="lede">Request and thank-you letters quoting the demo figures. Toggle EN/Bangla in the top bar — the choice is remembered.</p>
+<div class="grid2">
+<div class="letter"><p class="kicker">English · demo letter</p>
+<p>Dear buyer, thank you for your order. Your honest review helps the next shopper decide — our buyers have shared 48,000 reviews averaging 4.58 ★, and 30% include a photo or video. If anything was wrong, reply to this letter first and we will fix it. Incentivised reviews are always labelled.</p>
+<p class="mut small">— Demo shop team (fictional)</p></div>
+<div class="letter bn"><p class="kicker">বাংলা · ডেমো চিঠি</p>
+<p>আসসালামু আলাইকুম, আপনার অর্ডারের জন্য ধন্যবাদ। আপনার সৎ রিভিউ পরের ক্রেতাকে সিদ্ধান্ত নিতে সাহায্য করে — আমাদের ক্রেতারা ৪৮,০০০ রিভিউ দিয়েছেন, গড় ৪.৫৮ ★, আর ৩০% রিভিউতে ছবি বা ভিডিও আছে। কোনো সমস্যা থাকলে আগে এই চিঠির উত্তর দিন, আমরা ঠিক করে দেব। ইনসেনটিভ পাওয়া রিভিউতে সবসময় লেবেল থাকে।</p>
+<p class="mut small">— ডেমো শপ টিম (কাল্পনিক)</p></div></div></section><section class="screen" id="scr-quote" data-label="Plan quote builder"><p class="kicker">Price the plan</p><h2 class="stitle">Plan quote builder</h2><p class="lede">Demo estimate: per-order fee plus widgets. Coupon PROOF10 takes 10% off — bad and double coupons are refused.</p>
+<div class="card"><div class="form">
+<label>Monthly orders <input id="q-orders" type="number" value="2000"></label>
+<label>Per-order fee ($) <input id="q-fee" type="number" step="0.01" value="0.02"></label>
+<label>Widgets add-on ($) <input id="q-widgets" type="number" value="10"></label>
+<label>Coupon <input id="q-coupon" placeholder="PROOF10"></label>
+<button class="btn sm" id="q-apply">Apply coupon</button>
+<button class="btn sm" id="q-calc">Calculate quote</button>
+<p class="msg" id="q-msg" role="status"></p>
+<p class="mut small">2,000 × $0.02 + $10 = $50/mo. PROOF10 → $45/mo. Demo estimate only.</p></div></div></section><section class="screen" id="scr-pricing" data-label="Kit pricing"><p class="kicker">Own the kit</p><h2 class="stitle">Kit pricing & demo checkout</h2><p class="lede">SAKKHI — Reviews, UGC &amp; Social Proof OS, 24 screens. Figma file in preparation for this kit. Buyer customization guide included with delivery.</p>
+<div class="grid2"><div class="card"><p class="kicker">Launch Offer −20%</p>
+<p><span class="strike money" data-v="87">$87</span> <span class="pricebig money" data-v="69.60">$69.60</span></p>
+<p class="mut">Demo coupon <b>SAKKHI10</b> → <span class="money" data-v="62.64">$62.64</span>. USD/BDT toggle in the top bar (demo rate 124; $87 = ৳10,788).</p>
+<ul>
+<li>24-screen dashboard-first HTML kit, dark + light</li>
+<li>Agency/Business licence includes full source code</li>
+<li>Figma file in preparation for this kit — HTML is ready now</li>
+<li>Buyer customization guide included with delivery</li>
+<li>CUSTOMIZE block at the top of the file for fast rebranding</li>
+<li>No fake reviews — demo data is labelled demo</li></ul></div>
+<div class="card"><h3>Demo checkout</h3><div class="form">
+<label>Name <input id="co-name" placeholder="Your name"></label>
+<label>Email <input id="co-email" placeholder="you@shop.example"></label>
+<label>BD mobile <input id="co-mobile" placeholder="01712345678"></label>
+<label>Payment rail <select id="co-rail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></label>
+<label>Coupon <input id="co-coupon" placeholder="SAKKHI10"></label>
+<button class="btn sm" id="co-apply">Apply coupon</button>
+<p class="msg" id="co-cmsg" role="status"></p>
+<p>Total: <b id="co-total" class="money" data-v="69.60">$69.60</b> <span class="mut small">(Launch Offer −20% applied)</span></p>
+<button class="btn" id="co-pay">Pay (demo)</button>
+<p class="msg" id="co-msg" role="status"></p>
+<p class="mut small">Demo checkout only — no real payment is taken. Double-pay is refused.</p></div></div></div></section><section class="screen" id="scr-settings" data-label="Settings & help"><p class="kicker">Make it yours</p><h2 class="stitle">Settings & help</h2><p class="lede">Theme, currency, language and the signature mascot — all remembered on this device.</p>
+<div class="card"><div class="form">
+<label class="check"><input type="checkbox" id="set-mascot" checked> Show signature crystal mascot (or delete its marked code block)</label>
+<label class="check"><input type="checkbox" id="set-motion"> Respect reduced motion (also follows your system setting)</label>
+<p class="mut small">Use the top bar for dark/light, USD/BDT and EN/Bangla toggles. Press Ctrl+K for the 24-screen directory.</p></div></div>
+<div class="card"><h3>Demo sign-in</h3><div class="form">
+<label>Demo one-time code (hint: 246810, demo only) <input id="si-code" placeholder="6-digit demo code"></label>
+<button class="btn sm" id="si-btn">Sign in (demo)</button>
+<p class="msg" id="si-msg" role="status"></p></div></div>
+<div class="card"><h3>Help</h3><p class="mut">Rebrand in minutes from the CUSTOMIZE block at the top of the file — brand, logo, fonts, prices and colours in one place. The buyer customization guide included with delivery walks through each step. Figma file in preparation for this kit.</p></div></section>
+<p class="mut small" style="margin-top:26px">SAKKHI is an original fictional product. All brands, people and figures are demo data, labelled demo. No fake reviews: moderation and the fraud shield refuse fake and unlabelled incentivised reviews. Generic channel terms only. Figma file in preparation for this kit.</p>
+</main>
+</div>
+<nav class="dock" aria-label="Quick screens">
+<button data-go="overview">★ Home</button><button data-go="inbox">Inbox</button><button data-go="gallery">UGC</button><button data-go="widgets">Widgets</button><button data-go="pricing">Pricing</button>
+</nav>
+<div class="buybar"><span><b class="money" data-v="69.60">$69.60</b> <span class="mut small">Launch −20%</span></span><button class="btn sm" data-go="pricing">Get SAKKHI</button></div>
+<dialog id="dir"><h3 style="margin:0">All 24 screens</h3><p class="mut small">Ctrl+K directory — pick a screen.</p>
+<div id="dirGrid"><button data-go="overview"><b>01</b> Overview</button><button data-go="inbox"><b>02</b> Review inbox & moderation</button><button data-go="detail"><b>03</b> Review detail & reply</button><button data-go="campaigns"><b>04</b> Collect / request campaigns</button><button data-go="timing"><b>05</b> Request timing & channels</button><button data-go="gallery"><b>06</b> Photo & video UGC gallery</button><button data-go="rights"><b>07</b> UGC rights & consent</button><button data-go="widgets"><b>08</b> Widgets & display builder</button><button data-go="ratings"><b>09</b> Product ratings</button><button data-go="qna"><b>10</b> Questions & answers</button><button data-go="syndication"><b>11</b> Syndication</button><button data-go="shield"><b>12</b> Fake-review & fraud shield</button><button data-go="sentiment"><b>13</b> Sentiment & topics</button><button data-go="aisummary"><b>14</b> AI summary (demo)</button><button data-go="incentives"><b>15</b> Incentives & coupons</button><button data-go="store"><b>16</b> Store reviews</button><button data-go="reviewers"><b>17</b> Reviewer profiles</button><button data-go="analytics"><b>18</b> Analytics</button><button data-go="labs"><b>19</b> Sakkhi labs</button><button data-go="phone"><b>20</b> Shopper phone app</button><button data-go="letters"><b>21</b> EN / Bangla letters</button><button data-go="quote"><b>22</b> Plan quote builder</button><button data-go="pricing"><b>23</b> Kit pricing</button><button data-go="settings"><b>24</b> Settings & help</button></div>
+<p><button class="mini" onclick="var dd=document.getElementById('dir');if(dd.close)dd.close()">Close</button></p></dialog>
+<!-- ===== MASCOT START: signature crystal mascot — delete this whole block to remove ===== -->
+<div id="mascot" title="Blouver S signature crystal" style="position:fixed;left:14px;bottom:14px;z-index:39;width:44px;height:44px;display:grid;place-items:center">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 34,16 20,38 6,16" fill="rgba(245,166,35,.35)" stroke="#f5a623" stroke-width="1.6"/><polygon points="20,2 26,16 20,38 14,16" fill="rgba(255,107,87,.35)"/><circle cx="16" cy="17" r="1.8" fill="#2b1830"/><circle cx="24" cy="17" r="1.8" fill="#2b1830"/></svg>
+</div>
+<!-- ===== MASCOT END ===== -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function go(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.rail nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ const dlg=$('#dir');if(dlg&&dlg.open&&dlg.close)dlg.close();
+ try{window.scrollTo({top:0})}catch(e){}
+ reveal();counters();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();const d=$('#dir');if(d&&d.showModal)d.showModal();}});
+/* theme / currency / language / mascot */
+function setTheme(t){document.documentElement.dataset.theme=t;store.set('sakkhi-theme',t);
+ $('#themeBtn').textContent=t==='dark'?'☀ Light':'☾ Dark';}
+$('#themeBtn').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+setTheme(store.get('sakkhi-theme','light'));
+let currency=store.get('sakkhi-currency','USD');
+function renderMoney(){$$('.money').forEach(el=>{const v=parseFloat(el.dataset.v);
+ el.textContent=currency==='BDT'?'৳'+Math.round(v*124).toLocaleString('en-US'):'$'+v.toFixed(2).replace(/\.00$/,'');});
+ $('#curBtn').textContent=currency==='BDT'?'৳ BDT':'$ USD';}
+$('#curBtn').addEventListener('click',()=>{currency=currency==='USD'?'BDT':'USD';store.set('sakkhi-currency',currency);renderMoney();});
+renderMoney();
+let lang=store.get('sakkhi-lang','EN');
+function renderLang(){$('#langBtn').textContent=lang==='EN'?'EN / বাংলা':'বাংলা / EN';}
+$('#langBtn').addEventListener('click',()=>{lang=lang==='EN'?'BN':'EN';store.set('sakkhi-lang',lang);renderLang();go('letters');});
+renderLang();
+function setMascot(show){const m=$('#mascot');if(m)m.style.display=show?'grid':'none';
+ const c=$('#set-mascot');if(c)c.checked=show;store.set('sakkhi-mascot',show?'1':'0');}
+setMascot(store.get('sakkhi-mascot','1')==='1');
+$('#set-mascot').addEventListener('change',e=>setMascot(e.target.checked));
+/* reveal + counters + tilt + sparkle */
+function reveal(){$$('.reveal').forEach(el=>{const r=el.getBoundingClientRect();
+ if(r.top<innerHeight+80)el.classList.add('in');});}
+addEventListener('scroll',reveal,{passive:true});
+function counters(){$$('[data-count]').forEach(el=>{const end=+el.dataset.count;if(!end||el.dataset.done)return;
+ el.dataset.done=1;const t0=performance.now();
+ const step=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(end*p).toLocaleString('en-US');
+  if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});}
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.tilt');if(!c)return;
+ const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ c.style.transform=`perspective(800px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;});
+document.addEventListener('pointerout',e=>{const c=e.target.closest('.tilt');if(c)c.style.transform='';});
+let lastSpark=0;
+document.addEventListener('pointermove',e=>{const now=Date.now();if(now-lastSpark<140)return;lastSpark=now;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const s=document.createElement('span');s.className='spark';s.textContent='★';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+ setTimeout(()=>s.remove(),820);});
+/* registers */
+const NEXT={'Pending':'Published','Flagged':'Held','Draft':'Live','Paused':'Live','Pending consent':'Consented','Awaiting answer':'Answered','Watch':'Verified','Held':'In review','Retrying':'Delivered'};
+$$('.reg').forEach(reg=>{const k=reg.dataset.reg,tbody=$('#'+k+'-table'),msg=$('#'+k+'-msg'),sel=$('#'+k+'-f');
+ const statuses=[...new Set([...tbody.rows].map(r=>r.cells[2].textContent.trim()))];
+ statuses.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o);});
+ function apply(){const q=$('#'+k+'-q').value.toLowerCase(),f=sel.value;let shown=0;
+  [...tbody.rows].forEach(r=>{if(r.dataset.empty)return;
+   const hit=(!q||r.textContent.toLowerCase().includes(q))&&(!f||r.cells[2].textContent.trim()===f);
+   r.style.display=hit?'':'none';if(hit)shown++;});
+  let empty=tbody.querySelector('[data-empty]');
+  if(!shown&&!empty){empty=document.createElement('tr');empty.dataset.empty=1;
+   empty.innerHTML='<td colspan="5" class="mut">Honest empty state — no matching demo rows. Clear the search or filter.</td>';tbody.appendChild(empty);}
+  if(empty)empty.style.display=shown?'none':'';}
+ $('#'+k+'-q').addEventListener('input',apply);sel.addEventListener('change',apply);
+ reg.addEventListener('click',e=>{
+  const sort=e.target.closest('[data-sort]'),csv=e.target.closest('[data-csv]'),
+        add=e.target.closest('[data-add]'),adv=e.target.closest('[data-advance]');
+  if(sort){const rows=[...tbody.rows].filter(r=>!r.dataset.empty);
+   rows.sort((a,b)=>parseFloat(b.cells[3].textContent.replace(/,/g,''))-parseFloat(a.cells[3].textContent.replace(/,/g,'')));
+   rows.forEach(r=>tbody.appendChild(r));msg.className='msg ok';msg.textContent='Sorted by value (demo).';}
+  if(csv){const lines=[[...reg.querySelectorAll('th')].map(t=>t.textContent).join(',')];
+   [...tbody.rows].filter(r=>!r.dataset.empty&&r.style.display!=='none')
+    .forEach(r=>lines.push([...r.cells].slice(0,4).map(c=>'"'+c.textContent.trim()+'"').join(',')));
+   try{const blob=new Blob([lines.join('\n')],{type:'text/csv'}),a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download=k+'-demo.csv';a.click();}catch(err){}
+   msg.className='msg ok';msg.textContent='CSV exported ('+(lines.length-1)+' demo rows).';}
+  if(add){const id=$('#'+k+'-newid').value.trim(),name=$('#'+k+'-newname').value.trim(),
+    amt=$('#'+k+'-newamt').value.trim();
+   if(!id||!name){msg.className='msg err';msg.textContent='Refused: new row needs an ID and a name.';return;}
+   if([...tbody.rows].some(r=>r.cells[0].textContent.trim()===id)){
+    msg.className='msg err';msg.textContent='Refused: duplicate ID '+id+' already exists.';return;}
+   const tr=document.createElement('tr');
+   tr.innerHTML='<td class="mono"></td><td></td><td><span class="tag">Draft</span></td><td class="mono"></td><td><button class="mini" data-advance="'+k+':'+id+'">Advance</button></td>';
+   tr.cells[0].textContent=id;tr.cells[1].textContent=name+' (demo)';
+   tr.cells[3].textContent=(parseFloat(amt)||0).toLocaleString('en-US');
+   tbody.appendChild(tr);apply();msg.className='msg ok';msg.textContent='Added '+id+' (demo).';}
+  if(adv){const id=adv.dataset.advance.split(':')[1];
+   const row=[...tbody.rows].find(r=>r.cells[0].textContent.trim()===id);
+   if(row){const cur=row.cells[2].textContent.trim(),nxt=NEXT[cur]||'Reviewed';
+    row.cells[2].innerHTML='<span class="tag">'+nxt+'</span>';
+    msg.className='msg ok';msg.textContent=id+' advanced: '+cur+' → '+nxt+' (demo).';apply();}}});
+ apply();});
+/* flows */
+const say=(id,ok,t)=>{const m=$(id);m.className='msg '+(ok?'ok':'err');m.textContent=t;};
+$('#mod-publish').addEventListener('click',()=>{const st=$('#mod-state').value,checked=$('#mod-checked').checked;
+ if(st==='flagged'){say('#mod-msg',0,'Refused: flagged review stays held until the fraud shield clears it.');return;}
+ if(!checked){say('#mod-msg',0,'Refused: unmoderated review cannot publish — moderate it first.');return;}
+ say('#mod-msg',1,'Published (demo). It now counts toward the 48,000 published reviews.');});
+$('#reply-send').addEventListener('click',()=>{const t=$('#reply-text').value.trim();
+ if(!t){say('#reply-msg',0,'Refused: reply is empty — write something helpful first.');return;}
+ say('#reply-msg',1,'Reply sent (demo). Response rate stays 80% (38,400 of 48,000).');});
+const campaigns=new Set(['post-delivery email request']);
+$('#camp-launch').addEventListener('click',()=>{const name=$('#camp-name').value.trim(),aud=$('#camp-aud').value;
+ if(aud==='optout'){say('#camp-msg',0,'Refused: opted-out customers are never contacted.');return;}
+ if(!name){say('#camp-msg',0,'Refused: campaign needs a name.');return;}
+ if(campaigns.has(name.toLowerCase())){say('#camp-msg',0,'Refused: duplicate campaign name already exists.');return;}
+ campaigns.add(name.toLowerCase());say('#camp-msg',1,'Campaign launched to opted-in buyers (demo).');});
+const bdMobile=v=>/^01[3-9]\d{8}$/.test(v.trim());
+$('#test-send').addEventListener('click',()=>{const v=$('#test-mobile').value;
+ if(!bdMobile(v)){say('#test-msg',0,'Refused: invalid BD mobile — use 01XXXXXXXXX.');return;}
+ say('#test-msg',1,'Test request queued (demo) — nothing really sent.');});
+$('#ugc-publish').addEventListener('click',()=>{const item=$('#ugc-item').value,consent=$('#ugc-consent').checked;
+ if(item==='UGC-503'&&!consent){say('#ugc-msg',0,'Refused: UGC cannot publish without recorded consent.');return;}
+ if(!consent){say('#ugc-msg',0,'Refused: tick the recorded-consent confirmation first.');return;}
+ say('#ugc-msg',1,item+' published to the gallery (demo).');});
+const widgets=new Set(['star badge — product page']);
+$('#wgt-create').addEventListener('click',()=>{const name=$('#wgt-name').value.trim();
+ if(!name){say('#wgt-msg',0,'Refused: widget needs a name.');return;}
+ if(widgets.has(name.toLowerCase())){say('#wgt-msg',0,'Refused: duplicate widget name already exists.');return;}
+ widgets.add(name.toLowerCase());say('#wgt-msg',1,'Widget created (demo): '+name);});
+$('#qa-ask').addEventListener('click',()=>{const t=$('#qa-text').value.trim();
+ if(!t){say('#qa-msg',0,'Refused: question is empty.');return;}
+ say('#qa-msg',1,'Question posted (demo) — shop answers 90% (5,400 of 6,000).');});
+$('#inc-create').addEventListener('click',()=>{const name=$('#inc-name').value.trim(),label=$('#inc-label').checked;
+ if(!label){say('#inc-msg',0,'Refused: incentive without disclosure label is blocked.');return;}
+ if(!name){say('#inc-msg',0,'Refused: incentive needs a name.');return;}
+ say('#inc-msg',1,'Incentive created with visible “Incentivised review” label (demo).');});
+/* labs */
+$$('[data-lab]').forEach(btn=>btn.addEventListener('click',()=>{const n=btn.dataset.lab,
+ a=parseFloat($('#lab'+n+'-a').value),b=parseFloat($('#lab'+n+'-b').value),id='#lab'+n+'-msg';
+ if(!(a>0)||!(b>0)){say(id,0,'Refused: invalid input — both numbers must be above zero.');return;}
+ if(n==='1'&&a/b>5){say(id,0,'Refused: invalid input — average cannot exceed 5 stars.');return;}
+ if(n!=='5'&&n!=='1'&&a>b){say(id,0,'Refused: invalid input — part cannot exceed the whole.');return;}
+ if(n==='1')say(id,1,a.toLocaleString()+' ÷ '+b.toLocaleString()+' = '+(a/b).toFixed(3)+' → '+(Math.round(a/b*100+1e-6)/100).toFixed(2)+' ★ (demo)');
+ else if(n==='5'){const total=a*b+10;say(id,1,a.toLocaleString()+' × $'+b.toFixed(2)+' + $10 widgets = $'+total.toFixed(2)+'/mo; PROOF10 → $'+(total*.9).toFixed(2)+'/mo (demo estimate)');}
+ else say(id,1,a.toLocaleString()+' ÷ '+b.toLocaleString()+' = '+(a/b*100).toFixed(1)+'% (demo)');}));
+/* phone tabs */
+$$('[data-pane]').forEach(b=>b.addEventListener('click',()=>{
+ $$('[data-pane]').forEach(x=>x.classList.toggle('on',x===b));
+ $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+b.dataset.pane));}));
+/* quote */
+let quoteCoupon=false;
+$('#q-apply').addEventListener('click',()=>{const c=$('#q-coupon').value.trim().toUpperCase();
+ if(quoteCoupon){say('#q-msg',0,'Refused: double coupon — PROOF10 is already applied.');return;}
+ if(c!=='PROOF10'){say('#q-msg',0,'Refused: bad coupon code.');return;}
+ quoteCoupon=true;say('#q-msg',1,'PROOF10 applied — 10% off (demo).');});
+$('#q-calc').addEventListener('click',()=>{const o=parseFloat($('#q-orders').value),
+ f=parseFloat($('#q-fee').value),w=parseFloat($('#q-widgets').value);
+ if(!(o>0)||!(f>=0)||!(w>=0)){say('#q-msg',0,'Refused: invalid quote inputs.');return;}
+ let total=o*f+w;const before=total;if(quoteCoupon)total*=.9;
+ say('#q-msg',1,'Quote: '+o.toLocaleString()+' × $'+f.toFixed(2)+' + $'+w.toFixed(2)+' = $'+before.toFixed(2)+'/mo'+(quoteCoupon?' → $'+total.toFixed(2)+'/mo with PROOF10':'')+' (demo estimate)');});
+/* checkout */
+let coCoupon=false,paid=false;
+$('#co-apply').addEventListener('click',()=>{const c=$('#co-coupon').value.trim().toUpperCase();
+ if(coCoupon){say('#co-cmsg',0,'Refused: double coupon — SAKKHI10 is already applied.');return;}
+ if(c!=='SAKKHI10'){say('#co-cmsg',0,'Refused: bad coupon code.');return;}
+ coCoupon=true;const t=$('#co-total');t.dataset.v='62.64';renderMoney();
+ say('#co-cmsg',1,'SAKKHI10 applied: $69.60 → $62.64 (demo).');});
+$('#co-pay').addEventListener('click',()=>{if(paid){say('#co-msg',0,'Refused: double-pay blocked — this demo order is already paid.');return;}
+ const name=$('#co-name').value.trim(),email=$('#co-email').value.trim(),mob=$('#co-mobile').value;
+ if(!name){say('#co-msg',0,'Refused: name is required.');return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('#co-msg',0,'Refused: invalid email address.');return;}
+ if(!bdMobile(mob)){say('#co-msg',0,'Refused: invalid BD mobile — use 01XXXXXXXXX.');return;}
+ paid=true;say('#co-msg',1,'Demo order complete via '+$('#co-rail').value+' — total '+(coCoupon?'$62.64':'$69.60')+'. No real payment taken. Buyer customization guide included with delivery.');});
+$('#si-btn').addEventListener('click',()=>{const c=$('#si-code').value.trim();
+ if(c!=='246810'){say('#si-msg',0,'Refused: wrong demo one-time code.');return;}
+ say('#si-msg',1,'Signed in (demo). Welcome to Sakkhi.');});
+reveal();counters();
+</script>
+</body>
+</html>

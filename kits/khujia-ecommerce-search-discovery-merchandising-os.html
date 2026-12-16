@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KHUJIA — E-commerce Search &amp; Discovery Merchandising OS UI Kit</title>
+<meta name="description" content="KHUJIA e-commerce search, discovery and merchandising dashboard UI kit (demo). Found fast. Bought sooner.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: KHUJIA   Logo text: KHUJIA ⌕   Tagline: Found fast. Bought sooner.
+  Fonts: Sora (display) + Inter (UI) + Hind Siliguri (Bangla) + IBM Plex Mono (numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code KHUJ10 −10% = $62.64
+  Demo figures: 960,000 searches/mo · 432,000 clicks · 43,200 orders · $2,160,000 search revenue
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#fff6e8; --panel:#fffdf8; --panel2:#ffeeda; --ink:#12312e; --mut:#5f726d;
+  --teal:#0f766e; --teal2:#115e59; --amber:#d97706; --amberbg:#fde68a; --coral:#e04e2f;
+  --line:#ecd9bd; --glass:rgba(255,253,248,.92); --shadow:0 20px 46px rgba(15,118,110,.20);
+  --font:'Inter','Hind Siliguri',system-ui,sans-serif;
+  --disp:'Sora','Hind Siliguri',sans-serif; --mono:'IBM Plex Mono',monospace;
+  /* demo prices: kit $87 → $69.60 Launch −20% → $62.64 with KHUJ10 */
+}
+[data-theme="dark"]{
+  --bg:#062a2a; --panel:#0b3a38; --panel2:#114845; --ink:#fff6e8; --mut:#a8c8c0;
+  --teal:#2dd4bf; --teal2:#5eead4; --amber:#fbbf24; --amberbg:#78350f; --coral:#fb8a6b;
+  --line:#1d5a55; --glass:rgba(6,42,42,.92); --shadow:0 20px 46px rgba(0,0,0,.5);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .3s,color .3s;font-size:15px;
+ background-image:radial-gradient(circle at 88% -8%,rgba(217,119,6,.22),transparent 42%),radial-gradient(circle at -8% 34%,rgba(15,118,110,.18),transparent 42%)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:10px 13px;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+.mono{font-family:var(--mono)} .mut{color:var(--mut)} .teal{color:var(--teal)} .amber{color:var(--amber)} .coral{color:var(--coral)}
+h1,h2,h3{font-family:var(--disp)}
+/* top search-bar shell — no side rail */
+.topbar{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(14px);border-bottom:1.5px solid var(--line)}
+.toprow{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto;padding:10px 18px}
+.logo{font-family:var(--disp);font-weight:800;font-size:21px;color:var(--teal);white-space:nowrap}
+.logo i{font-style:normal;color:var(--amber)}
+.tag{font-size:12.5px;color:var(--mut)}
+.topacts{margin-left:auto;display:flex;gap:6px}
+.iconbtn{min-width:38px;height:38px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-size:13px;font-weight:800;display:grid;place-items:center}
+.pillnav{max-width:1180px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.pillnav button{white-space:nowrap;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-size:12.5px;font-weight:700;color:var(--mut)}
+.pillnav button.on{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 96px}
+.screen{display:none;padding-top:26px}
+.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shead{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:16px}
+.shead h2{font-size:clamp(27px,4vw,40px);font-weight:800}
+.shead p{color:var(--mut);max-width:660px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:18px;position:relative;
+ box-shadow:0 4px 18px rgba(15,118,110,.08);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.card:before{content:"";position:absolute;left:18px;right:18px;top:0;height:4px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,var(--teal),var(--amber))}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card h3{font-size:16.5px;margin-bottom:6px}
+.kpi .lab{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-family:var(--disp);font-size:29px;font-weight:800;margin:4px 0}
+.kpi .sub{font-size:13px;color:var(--mut)}
+.bar{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .8s ease}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font-weight:800;font-size:14px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.amberb{background:linear-gradient(135deg,var(--amber),var(--coral))}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:12.5px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--panel2);font-size:12px;font-weight:700}
+.chip.ok{background:var(--amberbg)} .chip.bad{background:#fecaca;color:#7f1d1d}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.tools{display:grid;grid-template-columns:2fr 1fr auto auto;gap:8px;margin-bottom:12px}
+.addrow{display:grid;grid-template-columns:1fr 2fr 1fr auto;gap:8px;margin-top:12px}
+.msg{min-height:22px;font-size:13.5px;font-weight:700;margin-top:10px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.04;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.lensWrap{perspective:900px;display:grid;place-items:center;padding:10px}
+.lens{width:min(340px,80vw);aspect-ratio:1;border-radius:50%;position:relative;transform-style:preserve-3d;transition:transform .25s ease;
+ background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),transparent 42%),radial-gradient(circle at 50% 50%,var(--panel2),var(--panel));
+ border:14px solid var(--teal);box-shadow:var(--shadow),inset 0 0 0 6px var(--amberbg)}
+.lens:after{content:"";position:absolute;width:120px;height:26px;border-radius:99px;background:var(--teal);right:-92px;bottom:18px;transform:rotate(42deg);box-shadow:var(--shadow)}
+.lens .q{position:absolute;inset:18% 12%;text-align:center}
+.lens .q b{font-family:var(--disp);font-size:19px;display:block}
+.lens .q span{font-size:13px;color:var(--mut)}
+.floatChip{position:absolute;padding:7px 12px;border-radius:999px;background:var(--glass);border:1.5px solid var(--line);font-weight:800;font-size:12.5px;box-shadow:var(--shadow);animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.searchbar{display:flex;gap:8px;background:var(--panel);border:2px solid var(--teal);border-radius:999px;padding:6px;box-shadow:var(--shadow)}
+.searchbar input{border:0;background:transparent;font-size:16px}
+.searchbar input:focus{outline:none}
+.prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.prod .card{text-align:left}
+.price{font-family:var(--disp);font-weight:800;font-size:20px;color:var(--teal)}
+.phone{width:min(320px,88vw);margin:0 auto;border:10px solid #111;border-radius:42px;padding:18px 14px;background:var(--panel);box-shadow:var(--shadow)}
+.dock{display:none}
+.buybar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:70;background:var(--glass);backdrop-filter:blur(12px);
+ border:1.5px solid var(--line);border-radius:999px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);font-weight:800}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);display:none;place-items:center;padding:18px}
+.modal.on{display:grid}
+.modal .box{background:var(--panel);border-radius:24px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:22px}
+.dirGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.dirGrid button{text-align:left;padding:14px;border-radius:18px;border:1.5px solid var(--line);background:var(--panel);font-weight:700}
+.dirGrid button span{display:block;color:var(--mut);font-size:12.5px;font-weight:400;margin-top:3px}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--amber);pointer-events:none;z-index:80;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(0);opacity:0}}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.mascot{position:fixed;right:16px;bottom:78px;z-index:65;width:54px;height:54px;display:grid;place-items:center;font-size:30px;
+ background:var(--glass);border:1.5px solid var(--line);border-radius:50%;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}
+.field{margin-bottom:12px}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr}.tag{display:none}
+ .tools,.addrow{grid-template-columns:1fr 1fr}
+ .dock{display:flex;position:fixed;left:10px;right:10px;bottom:70px;z-index:66;background:var(--glass);backdrop-filter:blur(12px);
+  border:1.5px solid var(--line);border-radius:999px;padding:6px;justify-content:space-around;box-shadow:var(--shadow)}
+ .dock button{font-size:11.5px;font-weight:800;padding:7px 9px;border-radius:999px;color:var(--mut)}
+ .dock button.on{background:var(--teal);color:#fff}
+ .wrap{padding-bottom:170px}.lens:after{right:-40px;width:80px}
+}
+@media (prefers-reduced-motion: reduce){
+ *,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/khujia-ecommerce-search-discovery-merchandising-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product">
+<meta property="og:title" content="KHUJIA — E-commerce Search &amp; Discovery Merchandising OS UI Kit">
+<meta property="og:description" content="KHUJIA e-commerce search, discovery and merchandising dashboard UI kit (demo). Found fast. Bought sooner.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/khujia-ecommerce-search-discovery-merchandising-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p222.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "KHUJIA \u2014 E-commerce Search & Discovery Merchandising OS", "description": "KHUJIA e-commerce search, discovery and merchandising dashboard UI kit (demo). Found fast. Bought sooner.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p222.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/khujia-ecommerce-search-discovery-merchandising-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+<header class="topbar">
+ <div class="toprow">
+  <div class="logo">KHUJIA <i>⌕</i></div>
+  <div class="tag" id="tagline">Found fast. Bought sooner. · demo data</div>
+  <div class="topacts">
+   <button class="iconbtn" id="dirBtn" title="All 24 screens (Ctrl+K)">Ctrl+K</button>
+   <button class="iconbtn" id="langBtn">EN/বাং</button>
+   <button class="iconbtn" id="curBtn">USD</button>
+   <button class="iconbtn" id="themeBtn" aria-label="Toggle dark and light">◐</button>
+  </div>
+ </div>
+ <nav class="pillnav" id="pillnav" aria-label="Screens"></nav>
+</header>
+<main class="wrap" id="app"></main>
+
+<div class="modal" id="dirModal" role="dialog" aria-label="Screen directory">
+ <div class="box"><h3 style="margin-bottom:4px">All 24 screens</h3>
+ <p class="mut" style="margin-bottom:14px">Ctrl+K directory — every screen in this kit.</p>
+ <div class="dirGrid" id="dirGrid"></div>
+ <button class="btn ghost" id="dirClose" style="margin-top:16px">Close</button></div>
+</div>
+
+<nav class="dock" id="dock"></nav>
+<div class="buybar"><span>KHUJIA kit <span class="teal" id="buyPrice">$69.60</span> <s class="mut" id="buyWas">$87</s></span>
+<button class="btn amberb sm" data-go="pricing">Get the kit</button></div>
+
+<!-- ===== MASCOT START: removable signature crystal mascot — delete this block to remove ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature crystal">◆</div>
+<!-- ===== MASCOT END ===== -->
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let theme=store.get('khujia-theme','light'), lang=store.get('khujia-lang','en'),
+    cur=store.get('khujia-currency','USD'), mascotOn=store.get('khujia-mascot','on')!=='off';
+const RATE=124; // demo rate 124 BDT per USD
+function money(usd){return cur==='BDT'?'৳'+Math.round(usd*RATE).toLocaleString('en-US'):'$'+usd.toLocaleString('en-US',{minimumFractionDigits:usd%1?2:0,maximumFractionDigits:2})}
+function applyPrefs(){
+ document.documentElement.dataset.theme=theme;
+ $('#curBtn').textContent=cur;
+ $('#tagline').textContent=lang==='bn'?'দ্রুত খুঁজুন। আগেই কিনুন। · ডেমো ডেটা':'Found fast. Bought sooner. · demo data';
+ $('#buyPrice').textContent=money(69.60); $('#buyWas').textContent=money(87);
+ const m=$('#mascot'); if(m)m.style.display=mascotOn?'grid':'none';
+ const mt=$('#mascotToggle'); if(mt)mt.checked=mascotOn;
+}
+const SCREENS=[
+ ['overview','Overview','Search health at a glance'],
+ ['shopper','Shopper search','Live storefront search demo'],
+ ['queries','Queries','Top searches register'],
+ ['zero','Zero results','Fix searches that find nothing'],
+ ['synonyms','Synonyms & typo','Spelling and meaning rules'],
+ ['redirects','Redirects & banners','Send queries to campaigns'],
+ ['merch','Pin & boost','Merchandising rules'],
+ ['facets','Facets & filters','Brand, size, price filters'],
+ ['autocomplete','Autocomplete','Suggestions as they type'],
+ ['reco','Recommendations','Also-liked product rails'],
+ ['index','Catalog index','Indexed products and sync'],
+ ['ranking','Ranking rules','Relevance weights'],
+ ['segments','Segments','Personalization audiences'],
+ ['analytics','Analytics','Search funnel'],
+ ['revenue','Revenue','Search-attributed sales'],
+ ['visual','Voice & image','Speak or snap to search'],
+ ['multilingual','Multilingual','English and Bangla search'],
+ ['api','API & webhooks','Keys and integrations'],
+ ['team','Team & roles','Who can tune search'],
+ ['labs','Labs','Open maths calculators'],
+ ['phone','Phone app','Shopper mobile search'],
+ ['letters','Letters','EN/Bangla merchant letters'],
+ ['pricing','Kit pricing','Demo checkout'],
+ ['settings','Settings & help','Theme, mascot, sign-in, FAQ']];
+const KPI={
+ overview:[['Searches / month','960,000','864,000 with results · 90.0%'],['Clicks','432,000','45.0% of searches'],['Orders from search','43,200','10.0% of clicks · 4.5% of searches'],['Search revenue','$2,160,000','$50 average order · demo']],
+ shopper:[['Hero query','24,000','“waterproof running shoes” searches'],['Hero clicks','12,000','50.0% click rate'],['Hero orders','1,800','15.0% of clicks · 7.5% of searches'],['Hero revenue','$90,000','1,800 × $50 average order']],
+ queries:[['Distinct queries','96,000','per month · demo'],['Top query share','2.5%','24,000 of 960,000'],['With results','864,000','90.0%'],['Zero results','96,000','10.0% — fix these first']],
+ zero:[['Zero-result searches','96,000','10.0% of 960,000'],['Recoverable (25%)','24,000','if top gaps are fixed'],['Recovered clicks','10,800','45.0% click rate'],['Recovered revenue','$54,000','1,080 orders × $50']],
+ synonyms:[['Synonym rules','1,200','active · demo'],['Typo corrections','48,000','5.0% of searches'],['Bangla aliases','320','e.g. জুতা → shoes'],['Bad rules blocked','0','duplicate rules refused']],
+ redirects:[['Redirect rules','320','query → landing page'],['Banner rules','96','campaign banners in results'],['Redirect clicks','24,000','per month · demo'],['Expired rules','12','review before reuse']],
+ merch:[['Pin & boost rules','180','active · demo'],['Pinned products','240','across top queries'],['Boosted revenue','$216,000','10.0% of search revenue'],['Buried products','60','out-of-stock pushed down']],
+ facets:[['Facet groups','24','brand, size, price, colour…'],['Facet uses','384,000','40.0% of searches'],['Brand facet','192,000','50.0% of facet uses'],['Price facet','96,000','25.0% of facet uses']],
+ autocomplete:[['Suggestions shown','576,000','60.0% of searches'],['Suggestions accepted','288,000','50.0% of shown · 30.0% of searches'],['Keystrokes saved','1,440,000','5 per accepted suggestion'],['Median latency','42 ms','demo figure']],
+ reco:[['Recommendation views','240,000','per month · demo'],['Recommendation clicks','24,000','10.0% click rate'],['Recommendation orders','2,400','10.0% of clicks'],['Recommendation revenue','$120,000','2,400 × $50']],
+ index:[['Catalog products','48,000','SKUs in demo catalog'],['Indexed','45,600','95.0% of catalog'],['Pending sync','2,400','5.0% — sync now'],['Index freshness','5 min','demo sync interval']],
+ ranking:[['Relevance weight','40','of 100 total'],['Popularity weight','25','of 100 total'],['Margin + stock + fresh','35','15 + 10 + 10'],['Weights total','100','must sum to 100']],
+ segments:[['Segments','24','audiences · demo'],['Largest segment','240,000','25.0% of searches'],['Returning shoppers','384,000','40.0% of searches'],['New shoppers','576,000','60.0% of searches']],
+ analytics:[['Searches','960,000','top of funnel'],['Clicks','432,000','45.0% of searches'],['Orders','43,200','10.0% of clicks'],['Overall conversion','4.5%','43,200 of 960,000']],
+ revenue:[['Search revenue','$2,160,000','43,200 orders × $50'],['Share of store revenue','36.0%','of $6,000,000 demo store'],['Revenue per search','$2.25','$2,160,000 ÷ 960,000'],['Revenue per click','$5.00','$2,160,000 ÷ 432,000']],
+ visual:[['Image searches','48,000','5.0% of searches'],['Voice searches','24,000','2.5% of searches'],['Image match rate','90.0%','43,200 of 48,000'],['Voice order rate','7.5%','same as hero query']],
+ multilingual:[['English searches','672,000','70.0% of 960,000'],['Bangla searches','288,000','30.0% of 960,000'],['Bangla aliases','320','mapped to catalog terms'],['Transliteration','48,000','Banglish queries handled']],
+ api:[['API calls / month','9,600,000','10 per search · demo'],['Median latency','42 ms','demo figure'],['Uptime','99.95%','demo figure'],['Search cost','$480/mo','$0.50 per 1,000 searches']],
+ team:[['Team members','12','demo roster'],['Merchandisers','4','can pin and boost'],['Developers','3','API and index'],['Approvals pending','6','rule changes waiting']],
+ labs:[['Click rate','45.0%','432,000 ÷ 960,000'],['Order rate','4.5%','43,200 ÷ 960,000'],['Zero recovery','$54,000','25% of 96,000 fixed'],['Search cost','$480/mo','960 × $0.50']],
+ phone:[['Mobile searches','624,000','65.0% of 960,000'],['Mobile clicks','280,800','45.0% click rate'],['Mobile orders','28,080','65.0% of 43,200'],['Mobile revenue','$1,404,000','28,080 × $50']],
+ letters:[['Merchant letters','2','English + Bangla'],['Figures quoted','960,000','searches per month'],['Zero-result fix','96,000','10.0% to recover'],['Revenue quoted','$2,160,000','demo, labelled demo']],
+ pricing:[['Kit price','$87','list price'],['Launch Offer −20%','$69.60','automatic in shop'],['With KHUJ10','$62.64','demo code −10%'],['BDT demo','৳10,788','rate 124 · $87']],
+ settings:[['Screens','24','in this kit'],['Themes','2','dark + light, persisted'],['Languages','2','EN + Bangla, persisted'],['Currencies','2','USD + BDT, persisted']]};
+const REG={
+ queries:{title:'Top queries register',rows:[
+  ['Q-1001','waterproof running shoes','Active',24000],['Q-1002','wireless earbuds','Active',19200],
+  ['Q-1003','cotton panjabi','Active',14400],['Q-1004','baby stroller','Watch',9600],
+  ['Q-1005','rice cooker 5 litre','Active',7200],['Q-1006','gaming keyboard','Watch',4800]]},
+ zero:{title:'Zero-result queries',rows:[
+  ['Z-2001','solar table fan','Open',4800],['Z-2002','orthopedic sandals','Open',3600],
+  ['Z-2003','waterproof school bag','Fixing',2400],['Z-2004','electric lunch box','Open',1800],
+  ['Z-2005','mini washing machine','Fixed',1200]]},
+ synonyms:{title:'Synonym & typo rules',rows:[
+  ['SYN-301','sneekers → sneakers','Active',1200],['SYN-302','juta → shoes','Active',960],
+  ['SYN-303','mobile → smartphone','Active',840],['SYN-304','fridge → refrigerator','Paused',600],
+  ['SYN-305','panjabi → kurta','Active',480]]},
+ redirects:{title:'Redirect & banner rules',rows:[
+  ['RED-401','eid sale → /eid-collection','Active',2400],['RED-402','winter → /winter-edit','Active',1800],
+  ['RED-403','clearance → /clearance','Paused',1200],['RED-404','new arrival → /new','Active',960]]},
+ merch:{title:'Pin & boost rules',rows:[
+  ['MR-501','Pin TrailProof Runner on hero query','Active',1800],['MR-502','Boost in-stock earbuds','Active',1200],
+  ['MR-503','Bury out-of-stock strollers','Active',600],['MR-504','Pin Eid panjabi edit','Paused',480]]},
+ facets:{title:'Facet groups',rows:[
+  ['FAC-601','Brand','Active',192000],['FAC-602','Price range','Active',96000],
+  ['FAC-603','Size','Active',57600],['FAC-604','Colour','Watch',38400]]},
+ segments:{title:'Personalization segments',rows:[
+  ['SEG-701','Returning shoppers','Active',384000],['SEG-702','New shoppers','Active',576000],
+  ['SEG-703','Dhaka metro','Active',240000],['SEG-704','Bargain hunters','Paused',96000]]},
+ team:{title:'Team roster',rows:[
+  ['TM-801','Farhana Rahman — Merchandiser, Dhaka','Active',4],['TM-802','Arif Chowdhury — Developer','Active',3],
+  ['TM-803','Nusrat Jahan — Analyst','Invited',2],['TM-804','Tanvir Hasan — Support','Active',1]]}};
+const PRODUCTS=[
+ ['TrailProof Waterproof Runner','shoes running waterproof sneakers juta',50,'In stock'],
+ ['CourtFlex Sneakers','shoes sneakers juta running',45,'In stock'],
+ ['AquaDry Trail Shoes','shoes waterproof trail',55,'Low stock'],
+ ['Metro Wireless Earbuds','earbuds wireless audio',35,'In stock'],
+ ['Cotton Panjabi — Eid Edit','panjabi kurta cotton eid',28,'In stock'],
+ ['Solar Table Fan','fan solar table',32,'In stock'],
+ ['Rice Cooker 5 Litre','rice cooker kitchen',42,'In stock'],
+ ['Gaming Keyboard RGB','keyboard gaming rgb',60,'In stock']];
+const TYPO={'sneekers':'sneakers','juta':'shoes','fridge':'refrigerator','mobile':'smartphone'};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function kpiCards(id){return '<div class="grid g4">'+KPI[id].map(k=>
+ '<div class="card kpi reveal"><div class="lab">'+k[0]+'</div><div class="val">'+k[1]+'</div><div class="sub">'+k[2]+'</div></div>').join('')+'</div>'}
+function regHTML(key){
+ const r=REG[key], statuses=[...new Set(r.rows.map(x=>x[2]))];
+ return '<div class="card" style="margin-top:14px"><h3>'+r.title+'</h3>'+
+ '<div class="tools"><input id="'+key+'-q" placeholder="Search this register…" aria-label="Search register">'+
+ '<select id="'+key+'-f" aria-label="Filter by status"><option value="">All statuses</option>'+statuses.map(s=>'<option>'+s+'</option>').join('')+'</select>'+
+ '<button class="btn ghost sm" data-sort="'+key+'">Sort by value</button>'+
+ '<button class="btn ghost sm" data-csv="'+key+'">Export CSV</button></div>'+
+ '<div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead>'+
+ '<tbody id="'+key+'-table"></tbody></table></div>'+
+ '<div class="addrow"><input id="'+key+'-newid" placeholder="New ID"><input id="'+key+'-newname" placeholder="New name">'+
+ '<input id="'+key+'-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="'+key+'">Add</button></div>'+
+ '<div class="msg" id="'+key+'-msg" role="status"></div></div>';
+}
+function renderReg(key){
+ const q=($('#'+key+'-q').value||'').toLowerCase(), f=$('#'+key+'-f').value;
+ const rows=REG[key].rows.filter(r=>(!f||r[2]===f)&&(r[0]+' '+r[1]).toLowerCase().includes(q));
+ $('#'+key+'-table').innerHTML=rows.length?rows.map(r=>'<tr><td class="mono">'+esc(r[0])+'</td><td>'+esc(r[1])+
+  '</td><td><span class="chip '+(r[2]==='Active'||r[2]==='Fixed'?'ok':r[2]==='Open'?'bad':'')+'">'+esc(r[2])+'</span></td><td class="mono">'+
+  Number(r[3]).toLocaleString('en-US')+'</td><td><button class="btn ghost sm" data-advance="'+key+':'+esc(r[0])+'">Advance</button></td></tr>').join('')
+  :'<tr><td colspan="5" class="mut">Honest empty state — nothing matches. Clear the search to see all rows.</td></tr>';
+}
+const CUSTOM={
+overview:()=>'<section class="hero"><div><div class="eyebrow">E-commerce search &amp; discovery OS · demo</div>'+
+ '<h1>Found fast.<br><em>Bought sooner.</em></h1>'+
+ '<p class="mut" style="margin:14px 0 18px;max-width:520px">960,000 searches a month become 432,000 clicks and 43,200 orders — $2,160,000 of search revenue at a $50 average order. KHUJIA tunes the queries, synonyms, ranking and merchandising behind those numbers. Demo data, labelled demo. No fake reviews.</p>'+
+ '<button class="btn" data-go="shopper">Try shopper search</button> <button class="btn ghost" data-go="zero">Fix 96,000 zero results</button>'+
+ '<div class="card" style="margin-top:18px"><h3>Search funnel</h3>'+
+ [['Searches',100,'960,000'],['With results',90,'864,000 · 90.0%'],['Clicks',45,'432,000 · 45.0%'],['Orders',4.5,'43,200 · 4.5%']].map(x=>
+ '<div style="display:flex;justify-content:space-between"><span>'+x[0]+'</span><b class="mono">'+x[2]+'</b></div><div class="bar"><i style="width:'+Math.max(x[1],3)+'%"></i></div>').join('')+'</div></div>'+
+ '<div class="lensWrap"><div class="lens" id="lensCard"><div class="q"><span>Top query · demo</span><b>“waterproof running shoes”</b>'+
+ '<span>24,000 searches<br>12,000 clicks · 50.0%<br>1,800 orders · $90,000</span></div>'+
+ '<span class="floatChip" style="top:6%;left:-8%">960,000 searches</span>'+
+ '<span class="floatChip" style="bottom:10%;right:-6%;animation-delay:1.2s">42 ms median</span>'+
+ '<span class="floatChip" style="top:44%;right:-14%;animation-delay:.6s">90.0% find results</span></div></div></section>',
+shopper:()=>'<div class="card"><h3>Shopper search demo</h3><p class="mut">Try “waterproof shoes”, the typo “sneekers”, Bangla-alias “juta”, or “solar table fan” (a fixed zero-result query).</p>'+
+ '<div class="searchbar" style="margin:14px 0"><input id="shopQ" value="waterproof running shoes" aria-label="Shopper search query">'+
+ '<button class="btn amberb" id="shopBtn">Search</button></div><div class="msg" id="shopMsg" role="status"></div>'+
+ '<div class="prod" id="shopResults" style="margin-top:12px"></div></div>',
+ranking:()=>'<div class="card" style="margin-top:14px"><h3>Ranking weights — must sum to 100</h3>'+
+ [['Relevance',40],['Popularity',25],['Margin',15],['Stock',10],['Freshness',10]].map((x,i)=>
+ '<div class="field"><label>'+x[0]+' weight</label><input type="number" class="rankW" value="'+x[1]+'"></div>').join('')+
+ '<button class="btn" id="rankBtn">Save ranking</button><div class="msg" id="rankMsg" role="status"></div></div>',
+autocomplete:()=>'<div class="card" style="margin-top:14px"><h3>Suggestion tester</h3><p class="mut">Type at least 2 letters — 576,000 suggestions shown, 288,000 accepted (50.0%).</p>'+
+ '<input id="acQ" placeholder="Start typing… e.g. wat" style="margin-top:10px"><div id="acOut" style="margin-top:10px"></div></div>',
+index:()=>'<div class="card" style="margin-top:14px"><h3>Sync pending products</h3><p class="mut">2,400 of 48,000 products (5.0%) are pending. Syncing twice in a row is refused.</p>'+
+ '<button class="btn" id="syncBtn" style="margin-top:10px">Sync 2,400 products</button><div class="msg" id="syncMsg" role="status"></div></div>',
+api:()=>'<div class="card" style="margin-top:14px"><h3>API key &amp; webhook</h3><p class="mut">9,600,000 calls/mo · 42 ms median · $480/mo at $0.50 per 1,000 searches. A key is revealed once only; webhooks must be https.</p>'+
+ '<button class="btn" id="keyBtn" style="margin-top:10px">Reveal demo API key</button> <span class="mono" id="keyOut"></span>'+
+ '<div class="field" style="margin-top:14px"><label>Webhook URL</label><input id="hookUrl" placeholder="https://your-store.example/hooks"></div>'+
+ '<button class="btn ghost" id="hookBtn">Save webhook</button><div class="msg" id="apiMsg" role="status"></div></div>',
+reco:()=>'<div class="card" style="margin-top:14px"><h3>“Also liked” rail preview</h3><p class="mut">240,000 views → 24,000 clicks (10.0%) → 2,400 orders → $120,000.</p><div class="prod" style="margin-top:12px">'+
+ ['TrailProof Waterproof Runner|$50','CourtFlex Sneakers|$45','AquaDry Trail Shoes|$55','Metro Wireless Earbuds|$35'].map(x=>{const p=x.split('|');
+ return '<div class="card"><b>'+p[0]+'</b><div class="price">'+p[1]+'</div><span class="chip ok">Recommended</span></div>'}).join('')+'</div></div>',
+analytics:()=>'<div class="card" style="margin-top:14px"><h3>Funnel, step by step</h3>'+
+ [['Searches','960,000',100],['With results','864,000 · 90.0%',90],['Clicks','432,000 · 45.0%',45],['Orders','43,200 · 4.5%',4.5]].map(x=>
+ '<div style="display:flex;justify-content:space-between"><span>'+x[0]+'</span><b class="mono">'+x[1]+'</b></div><div class="bar"><i style="width:'+Math.max(x[2],3)+'%"></i></div>').join('')+
+ '<p class="mut">Biggest leak: 96,000 zero-result searches (10.0%). Fixing a quarter recovers $54,000.</p></div>',
+revenue:()=>'<div class="card" style="margin-top:14px"><h3>Where search revenue comes from</h3><div style="overflow-x:auto"><table><thead><tr><th>Channel</th><th>Orders</th><th>Revenue</th><th>Share</th></tr></thead><tbody>'+
+ [['Hero query “waterproof running shoes”','1,800','$90,000','4.2%'],['Recommendations','2,400','$120,000','5.6%'],['Boosted merchandising','4,320','$216,000','10.0%'],['All search','43,200','$2,160,000','36.0% of $6,000,000 store']].map(r=>
+ '<tr><td>'+r[0]+'</td><td class="mono">'+r[1]+'</td><td class="mono">'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</tbody></table></div></div>',
+visual:()=>'<div class="grid g2" style="margin-top:14px"><div class="card"><h3>Image search</h3><p class="mut">48,000 image searches (5.0%), 43,200 matched (90.0%). Snap a shoe, find the shoe.</p><button class="btn sm" data-go="shopper" style="margin-top:10px">Try text search instead</button></div>'+
+ '<div class="card"><h3>Voice search</h3><p class="mut">24,000 voice searches (2.5%) — “waterproof jutar dam koto” understood in Bangla and Banglish.</p><span class="chip ok">EN + বাংলা voice</span></div></div>',
+multilingual:()=>'<div class="card" style="margin-top:14px"><h3>Same shopper, three scripts</h3><div style="overflow-x:auto"><table><thead><tr><th>Query</th><th>Understood as</th><th>Searches</th></tr></thead><tbody>'+
+ [['waterproof running shoes','waterproof running shoes','24,000'],['ওয়াটারপ্রুফ জুতা','waterproof shoes','9,600'],['juta waterproof','waterproof shoes','7,200'],['sneekers','sneakers (typo fixed)','4,800']].map(r=>
+ '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="mono">'+r[2]+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<p class="mut" style="margin-top:8px">672,000 English (70.0%) + 288,000 Bangla (30.0%) = 960,000 searches.</p></div>',
+facets:()=>'<div class="card" style="margin-top:14px"><h3>Facet preview — hero query</h3><p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'+
+ ['Brand · 192,000 uses','Price · 96,000','Size · 57,600','Colour · 38,400','In stock only','Waterproof'].map(x=>'<span class="chip">'+x+'</span>').join('')+
+ '</p><p class="mut" style="margin-top:10px">384,000 facet uses = 40.0% of 960,000 searches.</p></div>',
+labs:()=>'<div class="grid g2" style="margin-top:14px">'+
+ [['Click rate','clicks ÷ searches','432,000 ÷ 960,000 = 45.0%','labClicks',432000,'labSearches',960000,'%'],
+  ['Order conversion','orders ÷ searches','43,200 ÷ 960,000 = 4.5%','labOrders',43200,'labSearches2',960000,'%'],
+  ['Zero-result recovery','zero × recover% × click% × order% × AOV','96,000 × 25% × 45% × 10% × $50 = $54,000',null],
+  ['Search cost','searches ÷ 1,000 × $0.50','960,000 ÷ 1,000 × $0.50 = $480/mo',null]
+ ].map((l,i)=>'<div class="card"><h3>'+l[0]+'</h3><p class="mut mono">'+l[1]+'</p><p style="margin:8px 0"><b>'+l[2]+'</b></p>'+
+  (l[3]?'<div class="grid g2"><input type="number" id="'+l[3]+'" value="'+l[4]+'"><input type="number" id="'+l[5]+'" value="'+l[6]+'"></div>'+
+  '<button class="btn sm" data-lab="'+i+'" style="margin-top:10px">Calculate</button><div class="msg" id="labMsg'+i+'"></div>'
+  :'<button class="btn sm" data-lab="'+i+'">Recalculate demo</button><div class="msg" id="labMsg'+i+'"></div>')+'</div>').join('')+'</div>',
+phone:()=>'<div class="grid g2"><div class="card"><h3>Mobile search wins</h3><p class="mut">624,000 of 960,000 searches (65.0%) are mobile — 28,080 orders and $1,404,000 revenue. Big tap targets, sticky search bar, thumb-friendly facets.</p>'+
+ '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm phoneTab on" data-pt="Search">Search</button><button class="btn ghost sm phoneTab" data-pt="Filters">Filters</button><button class="btn ghost sm phoneTab" data-pt="Saved">Saved</button><button class="btn ghost sm phoneTab" data-pt="More">More</button></div>'+
+ '<div class="msg" id="phoneMsg">Search tab — “waterproof running shoes”, 24,000 searches.</div></div>'+
+ '<div class="phone"><div class="mut" style="font-size:12px">KHUJIA shopper · demo</div><h3 id="phoneTitle" style="margin:6px 0">Search</h3>'+
+ '<div class="searchbar"><input value="waterproof shoes" aria-label="Phone search"><button class="btn amberb sm">⌕</button></div>'+
+ '<div class="card" style="margin-top:12px"><b>TrailProof Waterproof Runner</b><div class="price">$50</div><span class="chip ok">Pinned · in stock</span></div>'+
+ '<div class="card" style="margin-top:10px"><b>AquaDry Trail Shoes</b><div class="price">$55</div><span class="chip">Low stock</span></div></div></div>',
+letters:()=>'<div class="grid g2"><div class="card"><h3>Merchant letter — English</h3><p>Dear merchant,</p><p style="margin-top:8px">Your shoppers searched 960,000 times this month. 864,000 searches (90.0%) found results, 432,000 clicked, and 43,200 ordered — $2,160,000 at a $50 average order (demo figures). The fastest win: fix the 96,000 zero-result searches (10.0%). Recovering a quarter of them is worth about $54,000.</p><p style="margin-top:8px">— KHUJIA search team, Dhaka</p></div>'+
+ '<div class="card"><h3>ব্যবসায়ীর চিঠি — বাংলা</h3><p>আসসালামু আলাইকুম,</p><p style="margin-top:8px">এই মাসে আপনার ক্রেতারা 960,000 বার খুঁজেছেন। 864,000 বার (90.0%) ফলাফল পেয়েছেন, 432,000 বার ক্লিক করেছেন, 43,200টি অর্ডার হয়েছে — গড় $50 ধরে $2,160,000 (ডেমো সংখ্যা)। সবচেয়ে দ্রুত লাভ: 96,000টি শূন্য-ফলাফল খোঁজ (10.0%) ঠিক করা। চার ভাগের এক ভাগ ফিরলেই প্রায় $54,000।</p><p style="margin-top:8px">— KHUJIA সার্চ টিম, ঢাকা</p></div></div>',
+pricing:()=>'<div class="grid g2" style="margin-top:14px"><div class="card"><h3>KHUJIA kit — what you get</h3>'+
+ '<ul style="margin-left:18px;line-height:1.9"><li>24-screen search &amp; merchandising dashboard (this demo)</li>'+
+ '<li>Shopper search, zero-result desk, synonyms, ranking, facets</li><li>Dark + light, EN/Bangla, USD/BDT, phone dock</li>'+
+ '<li>Agency/Business licence includes full source code</li><li>Figma file in preparation for this kit</li>'+
+ '<li>CUSTOMIZE block at the top of the file; buyer customization guide included with delivery</li></ul>'+
+ '<p class="mut" style="margin-top:8px">Launch Offer −20% in shop. No fake reviews.</p></div>'+
+ '<div class="card"><h3>Demo checkout</h3><p class="mut">Demo only — no real payment. bKash / Nagad / card demo rails.</p>'+
+ '<div class="field" style="margin-top:12px"><label>Name</label><input id="coName" value="Farhana Rahman"></div>'+
+ '<div class="field"><label>Email</label><input id="coEmail" value="farhana@demo-shop.example"></div>'+
+ '<div class="field"><label>BD mobile</label><input id="coMobile" value="01712345678"></div>'+
+ '<div class="field"><label>Payment (demo)</label><select id="coPay"><option>bKash</option><option>Nagad</option><option>Card</option></select></div>'+
+ '<div class="field"><label>Demo code</label><input id="coCode" placeholder="KHUJ10"></div>'+
+ '<p>List <s id="coList">$87</s> · Launch Offer −20% <b id="coLaunch">$69.60</b> · Total <b class="teal" id="coTotal">$69.60</b></p>'+
+ '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn ghost" id="coApply">Apply code</button>'+
+ '<button class="btn amberb" id="coPayBtn">Pay demo</button><button class="btn ghost" id="coClear">Clear cart</button></div>'+
+ '<div class="msg" id="coMsg" role="status"></div></div></div>',
+settings:()=>'<div class="grid g2" style="margin-top:14px"><div class="card"><h3>Settings</h3>'+
+ '<div class="field"><label><input type="checkbox" id="mascotToggle" style="width:auto"> Show signature crystal mascot</label>'+
+ '<p class="mut">Or delete the marked MASCOT code block — the design works without it.</p></div>'+
+ '<button class="btn ghost" id="setTheme">Toggle dark / light</button> '+
+ '<button class="btn ghost" id="setLang">EN / বাংলা</button> '+
+ '<button class="btn ghost" id="setCur">USD / BDT</button>'+
+ '<div class="msg" id="setMsg"></div></div>'+
+ '<div class="card"><h3>Demo sign-in</h3><p class="mut">Demo one-time code is 246810. A wrong demo one-time code is refused.</p>'+
+ '<div class="field" style="margin-top:10px"><label>One-time code</label><input id="otp" placeholder="246810"></div>'+
+ '<button class="btn" id="otpBtn">Sign in (demo)</button><div class="msg" id="otpMsg"></div></div>'+
+ '<div class="card"><h3>Help / FAQ</h3><input id="faqQ" placeholder="Search help… e.g. zero">'+
+ '<div id="faqOut" style="margin-top:10px"></div></div>'+
+ '<div class="card"><h3>Honest notes</h3><p class="mut">Original fictional brand, people and figures. Demo data labelled demo. No real vendor names, no fake reviews, no real payment in checkout. Figma file in preparation for this kit. Agency/Business licence includes full source code. Buyer customization guide included with delivery.</p></div></div>'
+};
+function build(){
+ $('#pillnav').innerHTML=SCREENS.map(s=>'<button data-go="'+s[0]+'">'+s[1]+'</button>').join('');
+ $('#dirGrid').innerHTML=SCREENS.map(s=>'<button data-go="'+s[0]+'">'+s[1]+'<span>'+s[2]+'</span></button>').join('');
+ $('#dock').innerHTML=[['overview','Home'],['shopper','Search'],['zero','Zero'],['labs','Labs'],['pricing','Kit']]
+   .map(x=>'<button data-go="'+x[0]+'">'+x[1]+'</button>').join('');
+ $('#app').innerHTML=SCREENS.map(s=>'<section class="screen" id="scr-'+s[0]+'">'+
+  (s[0]==='overview'?CUSTOM.overview()+'<div style="height:14px"></div>'+kpiCards(s[0])
+   :'<div class="shead"><div><div class="eyebrow">KHUJIA · demo</div><h2>'+s[1]+'</h2><p>'+s[2]+'.</p></div></div>'+kpiCards(s[0])+
+    (REG[s[0]]?regHTML(s[0]):'')+(CUSTOM[s[0]]?CUSTOM[s[0]]():''))+
+  '</section>').join('');
+ Object.keys(REG).forEach(k=>{renderReg(k);
+  $('#'+k+'-q').addEventListener('input',()=>renderReg(k));
+  $('#'+k+'-f').addEventListener('change',()=>renderReg(k));});
+ bind(); show('overview'); applyPrefs(); shopSearch();
+}
+function show(id){
+ $$('.screen').forEach(x=>x.classList.toggle('on',x.id==='scr-'+id));
+ $$('#pillnav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ $$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ $('#dirModal').classList.remove('on');
+ $$('#scr-'+id+' .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),60*i));
+ try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}
+}
+function shopSearch(){
+ const raw=($('#shopQ').value||'').trim().toLowerCase(); if(!raw){$('#shopMsg').textContent='Type a query first — empty search refused.';return}
+ let q=raw, note='';
+ Object.keys(TYPO).forEach(t=>{if(q.includes(t)){note='Showing results for “'+TYPO[t]+'” — corrected from “'+t+'”. ';q=q.replace(t,TYPO[t])}});
+ const words=q.split(/\s+/).filter(w=>w.length>2);
+ const hits=PRODUCTS.filter(p=>words.some(w=>(p[0]+' '+p[1]).toLowerCase().includes(w)));
+ $('#shopMsg').textContent=note+(hits.length?hits.length+' result(s) for “'+raw+'” — hero query gets 24,000 searches, 12,000 clicks, 1,800 orders.'
+   :'Zero results for “'+raw+'” — logged to the zero-result desk (96,000 this month, 10.0%). Try “shoes” or “juta”.');
+ $('#shopResults').innerHTML=hits.length?hits.map(p=>'<div class="card"><h3>'+esc(p[0])+'</h3><div class="price">'+money(p[2])+
+  '</div><span class="chip '+(p[3]==='In stock'?'ok':'')+'">'+p[3]+'</span></div>').join('')
+  :'<div class="card"><h3>Honest empty state</h3><p class="mut">Nothing matched. A synonym or redirect rule would fix this query.</p></div>';
+}
+let synced=false,keyShown=false,cartFull=true,codeApplied=false,paid=false;
+const FAQ=[['zero results','Fix the 96,000 zero-result searches with synonyms and redirects — recovering 25% is worth $54,000.'],
+ ['ranking','Ranking weights (relevance 40, popularity 25, margin 15, stock 10, freshness 10) must sum to 100.'],
+ ['figma','Figma file in preparation for this kit; HTML kit is ready now.'],
+ ['source','Agency/Business licence includes full source code.'],
+ ['customize','Edit the CUSTOMIZE block at the top of the file; buyer customization guide included with delivery.']];
+function faqRender(){
+ const q=($('#faqQ').value||'').toLowerCase();
+ const hits=FAQ.filter(f=>(f[0]+' '+f[1]).toLowerCase().includes(q));
+ $('#faqOut').innerHTML=hits.length?hits.map(f=>'<p style="margin-bottom:8px"><b>'+esc(f[0])+'</b> — '+esc(f[1])+'</p>').join('')
+  :'<p class="mut">Honest empty state — no help article matches.</p>';
+}
+function bind(){
+ document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]'); if(go){show(go.dataset.go);return}
+  const adv=e.target.closest('[data-advance]');
+  if(adv){const [k,id]=adv.dataset.advance.split(':');const row=REG[k].rows.find(r=>r[0]===id);
+   const flow=['Open','Fixing','Fixed','Paused','Watch','Invited','Active'];
+   row[2]=row[2]==='Active'?'Paused':'Active'; renderReg(k);
+   $('#'+k+'-msg').textContent=id+' advanced to '+row[2]+'.'; return}
+  const sort=e.target.closest('[data-sort]');
+  if(sort){const k=sort.dataset.sort;REG[k].rows.sort((a,b)=>b[3]-a[3]);renderReg(k);
+   $('#'+k+'-msg').textContent='Sorted by value, highest first.';return}
+  const csv=e.target.closest('[data-csv]');
+  if(csv){const k=csv.dataset.csv;const text='id,name,status,value\n'+REG[k].rows.map(r=>r.join(',')).join('\n');
+   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));
+   a.download='khujia-'+k+'.csv';a.click()}catch(err){}
+   $('#'+k+'-msg').textContent='CSV exported ('+REG[k].rows.length+' rows).';return}
+  const add=e.target.closest('[data-add]');
+  if(add){const k=add.dataset.add,id=$('#'+k+'-newid').value.trim(),name=$('#'+k+'-newname').value.trim(),
+   amt=Number($('#'+k+'-newamt').value);
+   if(!id||!name||!(amt>0)){$('#'+k+'-msg').textContent='Refused — ID, name and a positive value are required.';return}
+   if(REG[k].rows.some(r=>r[0].toLowerCase()===id.toLowerCase())){
+    $('#'+k+'-msg').textContent='Refused — duplicate ID '+id+' already exists.';return}
+   REG[k].rows.unshift([id,name,'Active',amt]);renderReg(k);
+   $('#'+k+'-msg').textContent='Added '+id+' to the register.';return}
+  const lab=e.target.closest('[data-lab]');
+  if(lab){const i=lab.dataset.lab;
+   if(i==='0'||i==='1'){const a=Number($('#'+(i==='0'?'labClicks':'labOrders')).value),
+     b=Number($('#'+(i==='0'?'labSearches':'labSearches2')).value);
+    $('#labMsg'+i).textContent=(b>0&&a>=0&&a<=b)?('Result: '+(100*a/b).toFixed(1)+'% ('+a.toLocaleString()+' ÷ '+b.toLocaleString()+').')
+     :'Refused — numerator must be between 0 and the denominator, denominator above 0.';}
+   else if(i==='2')$('#labMsg2').textContent='Result: 96,000 × 25% × 45% × 10% × $50 = $54,000 recovered revenue.';
+   else $('#labMsg3').textContent='Result: 960,000 ÷ 1,000 × $0.50 = $480/mo search cost.';
+   return}
+  const pt=e.target.closest('.phoneTab');
+  if(pt){$$('.phoneTab').forEach(b=>{b.classList.remove('on');b.classList.add('ghost')});
+   pt.classList.add('on');pt.classList.remove('ghost');$('#phoneTitle').textContent=pt.dataset.pt;
+   $('#phoneMsg').textContent=pt.dataset.pt+' tab — mobile is 624,000 of 960,000 searches (65.0%).';return}
+ });
+ $('#dirBtn').onclick=()=>$('#dirModal').classList.add('on');
+ $('#dirClose').onclick=()=>$('#dirModal').classList.remove('on');
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+  e.preventDefault();$('#dirModal').classList.toggle('on')}});
+ $('#themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';store.set('khujia-theme',theme);applyPrefs()};
+ $('#langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';store.set('khujia-lang',lang);applyPrefs()};
+ $('#curBtn').onclick=()=>{cur=cur==='BDT'?'USD':'BDT';store.set('khujia-currency',cur);applyPrefs();coTotals();shopSearch()};
+ $('#shopBtn').onclick=shopSearch;
+ $('#shopQ').addEventListener('keydown',e=>{if(e.key==='Enter')shopSearch()});
+ const lens=$('#lensCard');
+ if(lens)lens.addEventListener('pointermove',e=>{const r=lens.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  lens.style.transform='rotateY('+(x*22)+'deg) rotateX('+(-y*22)+'deg)'});
+ if(lens)lens.addEventListener('pointerleave',()=>lens.style.transform='');
+ $('#rankBtn').onclick=()=>{const ws=$$('.rankW').map(i=>Number(i.value));
+  const sum=ws.reduce((a,b)=>a+b,0);
+  $('#rankMsg').textContent=sum===100?'Ranking saved — weights sum to 100 (40+25+15+10+10 demo default).'
+   :'Refused — weights must sum to 100; yours sum to '+sum+'.'};
+ $('#acQ').addEventListener('input',()=>{
+  const q=$('#acQ').value.trim().toLowerCase();
+  if(q.length<2){$('#acOut').innerHTML='<p class="mut">Type at least 2 letters.</p>';return}
+  const sug=['waterproof running shoes','wireless earbuds','cotton panjabi','rice cooker 5 litre','gaming keyboard']
+   .filter(s=>s.includes(q));
+  $('#acOut').innerHTML=sug.length?sug.map(s=>'<span class="chip" style="margin:2px">'+esc(s)+'</span>').join('')
+   :'<p class="mut">Honest empty state — no suggestion matches “'+esc(q)+'”.</p>';});
+ $('#syncBtn').onclick=()=>{if(synced){$('#syncMsg').textContent='Refused — already synced; 45,600 + 2,400 = 48,000 indexed (100%).';return}
+  synced=true;$('#syncMsg').textContent='Synced 2,400 products — now 48,000 of 48,000 indexed (100%).';};
+ $('#keyBtn').onclick=()=>{if(keyShown){$('#apiMsg').textContent='Refused — second API-key reveal is not allowed; rotate the key instead.';return}
+  keyShown=true;$('#keyOut').textContent='khujia_demo_••••••••2468';
+  $('#apiMsg').textContent='Demo key revealed once. Store it safely.';};
+ $('#hookBtn').onclick=()=>{const u=$('#hookUrl').value.trim();
+  $('#apiMsg').textContent=u.startsWith('https://')?'Webhook saved: '+u
+   :'Refused — webhook must start with https:// (non-https webhook refused).';};
+ // pricing / checkout
+ function coTotals(){
+  $('#coList').textContent=money(87);$('#coLaunch').textContent=money(69.60);
+  $('#coTotal').textContent=money(codeApplied?62.64:69.60);}
+ window.coTotals=coTotals; coTotals();
+ $('#coApply').onclick=()=>{
+  if(!cartFull){$('#coMsg').textContent='Refused — empty cart; add the kit first.';return}
+  const code=$('#coCode').value.trim().toUpperCase();
+  if(codeApplied){$('#coMsg').textContent='Refused — double coupon; KHUJ10 is already applied.';return}
+  if(code!=='KHUJ10'){$('#coMsg').textContent='Refused — bad coupon code.';return}
+  codeApplied=true;coTotals();
+  $('#coMsg').textContent='KHUJ10 applied — $87 → $69.60 Launch Offer −20% → $62.64.';};
+ $('#coClear').onclick=()=>{cartFull=false;codeApplied=false;paid=false;coTotals();
+  $('#coMsg').textContent='Cart cleared — empty cart.';};
+ $('#coPayBtn').onclick=()=>{
+  if(!cartFull){$('#coMsg').textContent='Refused — empty cart checkout.';return}
+  if(paid){$('#coMsg').textContent='Refused — double-pay; this demo order is already paid.';return}
+  const email=$('#coEmail').value.trim(),mob=$('#coMobile').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('#coMsg').textContent='Refused — invalid email address.';return}
+  if(!/^01[3-9]\d{8}$/.test(mob)){$('#coMsg').textContent='Refused — invalid BD mobile (11 digits, starts 01).';return}
+  paid=true;
+  $('#coMsg').textContent='Demo order KHUJ-DEMO-222 confirmed via '+$('#coPay').value+' — total '+
+   money(codeApplied?62.64:69.60)+'. No real payment was taken.';};
+ // settings
+ $('#mascotToggle').checked=mascotOn;
+ $('#mascotToggle').onchange=e=>{mascotOn=e.target.checked;store.set('khujia-mascot',mascotOn?'on':'off');applyPrefs();
+  $('#setMsg').textContent=mascotOn?'Mascot shown.':'Mascot hidden — preference persisted.';};
+ $('#setTheme').onclick=()=>$('#themeBtn').click();
+ $('#setLang').onclick=()=>$('#langBtn').click();
+ $('#setCur').onclick=()=>$('#curBtn').click();
+ $('#otpBtn').onclick=()=>{
+  $('#otpMsg').textContent=$('#otp').value.trim()==='246810'
+   ?'Signed in (demo) — welcome, Farhana Rahman, Dhaka.'
+   :'Refused — wrong demo one-time code.';};
+ $('#faqQ').addEventListener('input',faqRender); faqRender();
+ document.addEventListener('pointermove',e=>{
+  if(Math.random()>0.92&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const s=document.createElement('span');s.className='spark';
+   s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+   setTimeout(()=>s.remove(),750);}});
+}
+build();
+</script>
+</body>
+</html>

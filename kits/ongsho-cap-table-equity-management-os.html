@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand: ONGSHO (অংশ = share) · Logo text: ONGSHO ◔ · Tagline: Every share. Every owner. Clear.
+  Fonts: Sora (display) + Inter (body) + Hind Siliguri (Bangla) + JetBrains Mono (share counts)
+  Demo prices: kit list $87 · Launch Offer −20% = $69.60 · demo coupon ONGSHO10 = $62.64 · BDT demo rate 124 ($87 = ৳10,788)
+  Demo platform rates: $5 per stakeholder/month · quote coupon SHARE10
+  Demo equity figures: 12,000,000 fully diluted shares · Series A $2.50/share · 409A FMV demo $0.85/share
+  Colors live in the CSS CUSTOMIZE block below (:root light + [data-theme="dark"] lines).
+===== CUSTOMIZE END ===== -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONGSHO — Cap Table &amp; Equity Management OS</title>
+<meta name="description" content="24-screen cap table dashboard: shareholders, share classes, SAFEs, option pool, grants and vesting, exercises, transfers, board approvals, 409A demo, rounds, dilution modeller, exit waterfall, investor portal, data room, labs and founder phone app. Demo data labelled, not legal, valuation or tax advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors — edit here ===== */
+:root{--bg:#eef3ff;--panel:#ffffff;--panel2:#dbe7ff;--ink:#0d1f3c;--mut:#4c6185;--line:#b9cdf2;--blue:#123b7a;--blue2:#0b2a59;--saffron:#f59e0b;--teal:#0e9f8a;--bad:#c2273f;--good:#0e7a67;--shadow:0 18px 42px rgba(18,59,122,.16)}
+[data-theme="dark"]{--bg:#081426;--panel:#0e2142;--panel2:#16305c;--ink:#eaf1ff;--mut:#a9bde0;--line:#2a4a80;--blue:#7aa7e8;--blue2:#c9dbff;--saffron:#fbbf24;--teal:#2dd4bf;--bad:#fb7185;--good:#34d399;--shadow:0 18px 42px rgba(0,0,0,.5)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Hind Siliguri",sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 90% -10%,rgba(245,158,11,.20),transparent 40%),radial-gradient(circle at -10% 90%,rgba(14,159,138,.16),transparent 42%)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0}button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:"JetBrains Mono",monospace}.bn{font-family:"Hind Siliguri",sans-serif}.mut{color:var(--mut)}.small{font-size:.86rem}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 22px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;margin-left:236px}
+.logo{font-family:Sora,sans-serif;font-weight:800;letter-spacing:.14em;font-size:1.45rem}.logo b{color:var(--blue)}.logo i{color:var(--saffron);font-style:normal}
+.sp{flex:1}.pillbtn{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}
+.pillbtn:hover{border-color:var(--saffron);color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:18px;padding:11px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(18,59,122,.28)}
+[data-theme="dark"] .btn{color:#081426}.btn:hover{background:var(--blue2)}.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.saffron{background:var(--saffron);color:#231300}.btn.sm{padding:8px 13px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.mini{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 11px;cursor:pointer;font-weight:700;font-size:.85rem}.mini:hover{border-color:var(--teal);color:var(--teal)}
+/* LEFT vertical ownership-bar rail — ONGSHO identity */
+.rail{position:fixed;left:0;top:0;bottom:0;width:236px;z-index:55;background:linear-gradient(180deg,#0b2a59,#123b7a 55%,#0e5f54);color:#eaf1ff;padding:16px 12px;overflow-y:auto;scrollbar-width:thin}
+.rail .rlogo{font-family:Sora,sans-serif;font-weight:800;letter-spacing:.14em;font-size:1.3rem;padding:2px 8px}.rail .rlogo i{color:var(--saffron);font-style:normal}
+.rail .rsub{font-size:.72rem;color:#a9bde0;padding:2px 8px 12px;line-height:1.45}
+.vbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:0 8px 6px;border:1px solid rgba(255,255,255,.35)}
+.vbar i{display:block;height:100%}
+.rail .vlab{font-size:.66rem;color:#c9dbff;padding:0 8px 12px;line-height:1.5}
+.railnav{display:grid;gap:3px}
+.railnav button{display:flex;gap:9px;align-items:baseline;text-align:left;border:0;background:transparent;color:#dbe7ff;border-radius:12px;padding:7px 10px;cursor:pointer;font-weight:600;font-size:.84rem}
+.railnav button .code{font-family:"JetBrains Mono",monospace;font-size:.64rem;color:#fbbf24;letter-spacing:.06em}
+.railnav button:hover{background:rgba(255,255,255,.10)}
+.railnav button.on{background:#f59e0b;color:#231300}.railnav button.on .code{color:#7a4a00}
+main{max-width:1120px;margin:0 auto 0 236px;padding:26px 26px 70px;position:relative}
+.screen{display:none;animation:rise .45s ease both}.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.kicker{letter-spacing:.22em;font-weight:800;color:var(--teal);font-size:.78rem;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.04;margin:10px 0;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--blue)}.hero h1 u{text-decoration:none;box-shadow:inset 0 -.30em 0 color-mix(in srgb,var(--saffron) 60%,transparent)}
+.lede{color:var(--mut);font-size:1.05rem;line-height:1.6;max-width:58ch}
+.stitle{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800;margin:8px 0}
+.stage{perspective:1100px;min-height:400px;position:relative;display:grid;place-items:center}
+.donutwrap{transform-style:preserve-3d;transition:transform .18s ease;position:relative}
+.donut{width:320px;height:320px;border-radius:50%;background:conic-gradient(#123b7a 0 45%,#f59e0b 45% 65%,#0e9f8a 65% 80%,#7aa7e8 80% 95%,#33415c 95% 100%);box-shadow:0 34px 60px rgba(18,59,122,.35),inset 0 0 0 6px rgba(255,255,255,.35);position:relative;animation:spinSlow 46s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.donut::after{content:"";position:absolute;inset:23%;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line)}
+.donutcore{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:2}
+.donutcore strong{font-family:Sora,sans-serif;font-size:1.65rem;color:var(--blue)}.donutcore span{color:var(--mut);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.chip{position:absolute;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(8px);border:1.5px solid var(--saffron);border-radius:18px;padding:10px 14px;box-shadow:var(--shadow);font-weight:800;animation:floaty 6s ease-in-out infinite;z-index:4}
+.chip span{display:block;font-size:.68rem;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.ownbar{display:flex;height:30px;border-radius:15px;overflow:hidden;border:1.5px solid var(--line);margin:14px 0 8px}
+.ownbar i{display:block;height:100%}
+.ownlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--mut)}
+.ownlegend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px}
+.perf{height:22px;margin:18px 0;background-image:radial-gradient(circle,var(--mut) 2.2px,transparent 2.6px);background-size:22px 22px;background-repeat:repeat-x;background-position:center;opacity:.5}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.kpi,.card{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.kpi{border-top:6px solid var(--blue)}.kpi:nth-child(2){border-top-color:var(--saffron)}.kpi:nth-child(3){border-top-color:var(--teal)}.kpi:nth-child(4){border-top-color:#7aa7e8}
+.kpi span{display:block;color:var(--mut);font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.kpi strong{display:block;font-family:Sora,sans-serif;font-size:1.8rem;margin:6px 0 2px}.kpi small{color:var(--mut)}
+.tilt{transition:transform .18s ease;transform-style:preserve-3d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.card h3{font-size:1.12rem;margin-bottom:8px}.card p{line-height:1.55}
+.tag{display:inline-block;background:color-mix(in srgb,var(--saffron) 24%,var(--panel));border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.bar{height:14px;background:var(--panel2);border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:8px;transition:width .8s ease}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select,.field input,.field select,.field textarea{border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 12px}
+.tools input{flex:1;min-width:150px}.addrow input{flex:1}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.msg{min-height:1.4em;font-weight:700}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-weight:700;font-size:.9rem}
+.out{background:var(--panel2);border:1.5px dashed var(--saffron);border-radius:18px;padding:14px;line-height:1.65}
+.cert{background:linear-gradient(135deg,var(--panel),var(--panel2));border:2px solid var(--blue);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.cert::before{content:"";position:absolute;inset:8px;border:1.5px dashed var(--saffron);border-radius:14px;pointer-events:none}
+.phone{width:min(330px,100%);margin:0 auto;background:var(--panel);border:3px solid var(--blue);border-radius:36px;padding:18px;box-shadow:var(--shadow)}
+.phone .notch{width:90px;height:20px;background:var(--panel2);border-radius:12px;margin:0 auto 14px}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.ptabs button{border:1.5px solid var(--line);background:var(--panel2);border-radius:14px;padding:9px 2px;font-weight:800;font-size:.78rem;cursor:pointer}
+.ptabs button.on{background:var(--blue);color:#fff;border-color:var(--saffron)}
+.letter{background:var(--panel);border:1.5px solid var(--line);border-left:8px solid var(--saffron);border-radius:18px;padding:18px;line-height:1.65;white-space:pre-line}
+#dirOverlay{position:fixed;inset:0;background:rgba(8,20,38,.68);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:8vh 16px}
+#dirOverlay.on{display:flex}.dirbox{background:var(--panel);border-radius:20px;max-width:760px;width:100%;padding:22px;box-shadow:var(--shadow);max-height:82vh;overflow:auto}
+#dirGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+#dirGrid button{border:1.5px solid var(--line);background:var(--panel2);border-radius:14px;padding:12px;cursor:pointer;font-weight:700;text-align:left}
+#dirGrid button:hover{border-color:var(--saffron)}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--saffron);pointer-events:none;z-index:95;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(.3);opacity:0}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
+.buybar{display:none}
+footer{border-top:2px dashed var(--saffron);padding:22px;color:var(--mut);margin-left:236px}
+@media(max-width:980px){.hero,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}#dirGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){body{padding-bottom:132px}.rail{position:static;width:auto;background:none;padding:0;overflow:visible}.rail>*:not(.railnav){display:none}.topbar{margin-left:0;position:static}main{margin-left:0;padding:20px 14px 50px}footer{margin-left:0}
+.railnav{display:flex;position:fixed;left:0;right:0;bottom:52px;top:auto;z-index:60;height:66px;padding:6px 8px;background:var(--panel);border-top:2px solid var(--saffron);overflow-x:auto;align-items:stretch}
+.railnav button{flex:0 0 auto;border:1.5px solid var(--line);border-radius:14px;min-width:74px;flex-direction:column;gap:2px;color:var(--mut);background:var(--panel2)}
+.railnav button.on{background:var(--blue);color:#fff}
+.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--blue2);color:#fff;padding:8px 14px;align-items:center;gap:12px;font-weight:800}
+.kpis{grid-template-columns:1fr 1fr}.stage{min-height:360px}.donut{width:260px;height:260px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/ongsho-cap-table-equity-management-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="ONGSHO — Cap Table &amp; Equity Management OS">
+<meta property="og:description" content="24-screen cap table dashboard: shareholders, share classes, SAFEs, option pool, grants and vesting, exercises, transfers, board approvals, 409A demo, rounds, dilution modeller, exit waterfall, investor portal, data room, labs and founder phone app. Demo data labelled, not legal, valuation or tax advice.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/ongsho-cap-table-equity-management-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p215.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ONGSHO — Cap Table &amp; Equity Management OS">
+<meta name="twitter:description" content="24-screen cap table dashboard: shareholders, share classes, SAFEs, option pool, grants and vesting, exercises, transfers, board approvals, 409A demo, rounds, dilution modeller, exit waterfall, investor portal, data room, labs and founder phone app. Demo data labelled, not legal, valuation or tax advice.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p215.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "ONGSHO — Cap Table & Equity Management OS", "description": "24-screen cap table dashboard: shareholders, share classes, SAFEs, option pool, grants and vesting, exercises, transfers, board approvals, 409A demo, rounds, dilution modeller, exit waterfall, investor portal, data room, labs and founder phone app. Demo data labelled, not legal, valuation or tax advice.", "category": "Banking & Finance", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p215.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/ongsho-cap-table-equity-management-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/ongsho-cap-table-equity-management-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<aside class="rail" aria-label="Ownership rail navigation">
+<div class="rlogo">ONG<b>SHO</b><i> ◔</i></div>
+<div class="rsub">Cap Table &amp; Equity Management OS · অংশ = share · demo data labelled · not legal, valuation or tax advice</div>
+<div class="vbar" aria-hidden="true"><i style="width:45%;background:#7aa7e8"></i><i style="width:20%;background:#f59e0b"></i><i style="width:15%;background:#0e9f8a"></i><i style="width:15%;background:#c9dbff"></i><i style="width:5%;background:#33415c"></i></div>
+<div class="vlab">Ownership bar — Founders 45% · Series A 20% · Seed 15% · Option pool 15% · Advisors 5% · 12,000,000 fully diluted shares</div>
+<nav class="railnav" aria-label="Screen navigation"><button data-go="overview" class="on"><span class="code">%01</span>Overview</button><button data-go="captable" class=""><span class="code">%02</span>Cap table</button><button data-go="shareholder" class=""><span class="code">%03</span>Shareholder</button><button data-go="classes" class=""><span class="code">%04</span>Share classes</button><button data-go="safes" class=""><span class="code">%05</span>SAFE & convertibles</button><button data-go="pool" class=""><span class="code">%06</span>Option pool</button><button data-go="grants" class=""><span class="code">%07</span>Grants & vesting</button><button data-go="vesting" class=""><span class="code">%08</span>Vesting schedules</button><button data-go="exercises" class=""><span class="code">%09</span>Exercises</button><button data-go="transfers" class=""><span class="code">%10</span>Transfers</button><button data-go="approvals" class=""><span class="code">%11</span>Board approvals</button><button data-go="valuation" class=""><span class="code">%12</span>409A valuation</button><button data-go="rounds" class=""><span class="code">%13</span>Fundraising rounds</button><button data-go="dilution" class=""><span class="code">%14</span>Dilution modeller</button><button data-go="waterfall" class=""><span class="code">%15</span>Exit waterfall</button><button data-go="portal" class=""><span class="code">%16</span>Investor portal</button><button data-go="dataroom" class=""><span class="code">%17</span>Data room</button><button data-go="analytics" class=""><span class="code">%18</span>Analytics</button><button data-go="labs" class=""><span class="code">%19</span>Ongsho labs</button><button data-go="phone" class=""><span class="code">%20</span>Founder phone app</button><button data-go="letters" class=""><span class="code">%21</span>EN / Bangla letters</button><button data-go="quote" class=""><span class="code">%22</span>Equity quote builder</button><button data-go="pricing" class=""><span class="code">%23</span>Kit pricing</button><button data-go="settings" class=""><span class="code">%24</span>Settings & help</button></nav></aside><header class="topbar"><div class="logo">ONG<b>SHO</b><i> ◔</i></div><span class="mut small">Every share. Every owner. Clear.</span><div class="sp"></div>
+<button class="pillbtn" id="dirBtn">Ctrl+K · 24 screens</button><button class="pillbtn" id="langBtn">EN / বাংলা</button><button class="pillbtn" id="curBtn">USD / ৳</button><button class="pillbtn" id="themeBtn">Dark / Light</button>
+<button class="btn saffron sm" data-go="pricing">Get this kit · <span class="price87">$87</span></button></header>
+<main><section class="screen" id="scr-overview" data-label="Overview">
+<div class="hero"><div>
+<p class="kicker">Cap table &amp; equity OS · demo company</p>
+<h1>Every <em>share.</em> Every <em>owner.</em> <u>Clear.</u></h1>
+<p class="lede">One ledger for founders, investors, employees and advisors: 12,000,000 fully diluted shares, 11,400,000 issued outstanding (95% of fully diluted), 48 stakeholders, and a $30,000,000 post-money valuation at the $2.50 Series A price — all demo figures, labelled demo.</p>
+<p><button class="btn" data-go="captable">Open the cap table</button> <button class="btn ghost" data-go="labs">Run Ongsho labs</button></p>
+<p class="mut small">Founders 5,400,000 (45%) · Series A 2,400,000 (20%) · Seed 1,800,000 (15%) · Option pool 1,800,000 (15%) · Advisors 600,000 (5%).</p>
+</div>
+<div class="stage" id="stage"><div class="donutwrap" id="donutWrap">
+<div class="donut" role="img" aria-label="Ownership donut: founders 45 percent, Series A 20 percent, seed 15 percent, option pool 15 percent, advisors 5 percent"></div>
+<div class="donutcore"><span>Fully diluted</span><strong>12,000,000</strong><span>shares · $30.0M post-money</span></div>
+<div class="chip" style="left:-30px;top:16px"><span>Series A price</span>$2.50 / share</div>
+<div class="chip" style="right:-24px;top:52px;animation-delay:1.2s"><span>Stakeholders</span>48 owners</div>
+<div class="chip" style="left:-14px;bottom:26px;animation-delay:2s"><span>Option pool available</span>600,000 shares</div>
+<div class="chip" style="right:-18px;bottom:64px;animation-delay:.6s"><span>409A FMV (demo)</span>$0.85 / share</div>
+</div></div></div>
+<div class="ownbar" role="img" aria-label="Ownership: founders 45 percent, Series A 20 percent, seed 15 percent, option pool 15 percent, advisors 5 percent"><i style="width:45%;background:var(--blue)" title="Founders 45%"></i><i style="width:20%;background:var(--saffron)" title="Series A 20%"></i><i style="width:15%;background:var(--teal)" title="Seed 15%"></i><i style="width:15%;background:#7aa7e8" title="Option pool 15%"></i><i style="width:5%;background:#33415c" title="Advisors 5%"></i></div><div class="ownlegend"><span><i style="background:var(--blue)"></i>Founders 45%</span><span><i style="background:var(--saffron)"></i>Series A 20%</span><span><i style="background:var(--teal)"></i>Seed 15%</span><span><i style="background:#7aa7e8"></i>Option pool 15%</span><span><i style="background:#33415c"></i>Advisors 5%</span></div>
+<div class="kpis"><div class="kpi tilt"><span>Fully diluted shares</span><strong data-count="12000000">12,000,000</strong><small>Issued outstanding 11,400,000 (95%)</small></div><div class="kpi tilt"><span>Post-money valuation</span><strong data-count="30000000">$30,000,000</strong><small>12,000,000 × $2.50 Series A price</small></div><div class="kpi tilt"><span>Capital raised</span><strong data-count="7350000">$7,350,000</strong><small>Series A $6,000,000 + Seed $1,350,000</small></div><div class="kpi tilt"><span>Stakeholders</span><strong data-count="48">48</strong><small>2 founders + 14 investors + 26 employees + 6 advisors</small></div></div>
+<div class="grid3">
+<div class="card reveal"><h3>Ownership today</h3><p>Founders hold 5,400,000 shares (45%). Investors hold 4,200,000 (35% = Series A 20% + Seed 15%). The option pool reserves 1,800,000 (15%): 1,200,000 granted (10%) and 600,000 available (5%). Advisors hold 600,000 (5%).</p><div class="bar"><i style="width:45%"></i></div><p class="mut small">45% + 20% + 15% + 15% + 5% = 100% of 12,000,000.</p></div>
+<div class="card reveal"><h3>What changed at Series A</h3><p>Series A investors bought 2,400,000 new shares at $2.50 = $6,000,000 invested. Pre-money $24,000,000 + $6,000,000 = $30,000,000 post-money. Seed earlier invested $1,350,000 for 1,800,000 shares at $0.75.</p><button class="mini" data-go="rounds">See fundraising rounds</button></div>
+<div class="card reveal"><h3>Demo honesty</h3><p>Every company, person and figure in this kit is fictional demo data. Nothing here is legal, valuation or tax advice. The 409A figure ($0.85) is a demo input, not a valuation opinion.</p><button class="mini" data-go="valuation">409A demo screen</button></div>
+</div></section><section class="screen" id="scr-captable" data-label="Cap table"><p class="kicker">The ledger</p><h2 class="stitle">Cap table register</h2><p class="lede">Fully diluted 12,000,000 shares. Issued outstanding 11,400,000 (95%); the 600,000 available option pool shares (5%) are reserved, not yet issued. Demo data.</p><div class="ownbar" role="img" aria-label="Ownership: founders 45 percent, Series A 20 percent, seed 15 percent, option pool 15 percent, advisors 5 percent"><i style="width:45%;background:var(--blue)" title="Founders 45%"></i><i style="width:20%;background:var(--saffron)" title="Series A 20%"></i><i style="width:15%;background:var(--teal)" title="Seed 15%"></i><i style="width:15%;background:#7aa7e8" title="Option pool 15%"></i><i style="width:5%;background:#33415c" title="Advisors 5%"></i></div><div class="ownlegend"><span><i style="background:var(--blue)"></i>Founders 45%</span><span><i style="background:var(--saffron)"></i>Series A 20%</span><span><i style="background:var(--teal)"></i>Seed 15%</span><span><i style="background:#7aa7e8"></i>Option pool 15%</span><span><i style="background:#33415c"></i>Advisors 5%</span></div><div class="kpis"><div class="kpi tilt"><span>Founders</span><strong data-count="5400000">5,400,000</strong><small>45% · Mira 3,600,000 + Arif 1,800,000</small></div><div class="kpi tilt"><span>Series A investors</span><strong data-count="2400000">2,400,000</strong><small>20% · $6,000,000 at $2.50</small></div><div class="kpi tilt"><span>Seed investors</span><strong data-count="1800000">1,800,000</strong><small>15% · $1,350,000 at $0.75</small></div><div class="kpi tilt"><span>Pool + advisors</span><strong data-count="2400000">2,400,000</strong><small>Pool 1,800,000 (15%) + advisors 600,000 (5%)</small></div></div><div class="card reg" data-reg="shareholders"><div class="reghead"><h3>Shareholder register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="shareholders-q" placeholder="Search shareholder…" aria-label="Search shareholders"><select id="shareholders-f" aria-label="Filter shareholders"><option value="">All statuses</option></select><button class="mini" data-sort="shareholders">Sort by value</button><button class="mini" data-csv="shareholders">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Shares / value</th><th>Action</th></tr></thead><tbody id="shareholders-table"><tr><td class="mono">SH-001</td><td>Mira Rahman · Founder, CEO · common</td><td><span class="tag">Founder</span></td><td class="mono">3,600,000</td><td><button class="mini" data-advance="shareholders:SH-001">Advance</button></td></tr><tr><td class="mono">SH-002</td><td>Arif Chowdhury · Co-founder, CTO · common</td><td><span class="tag">Founder</span></td><td class="mono">1,800,000</td><td><button class="mini" data-advance="shareholders:SH-002">Advance</button></td></tr><tr><td class="mono">SH-003</td><td>Padma Ventures (demo) · Series A lead</td><td><span class="tag">Series A</span></td><td class="mono">1,440,000</td><td><button class="mini" data-advance="shareholders:SH-003">Advance</button></td></tr><tr><td class="mono">SH-004</td><td>Bengal Capital (demo) · Seed lead</td><td><span class="tag">Seed</span></td><td class="mono">900,000</td><td><button class="mini" data-advance="shareholders:SH-004">Advance</button></td></tr><tr><td class="mono">SH-005</td><td>Advisor group (demo) · 6 advisors</td><td><span class="tag">Advisors</span></td><td class="mono">600,000</td><td><button class="mini" data-advance="shareholders:SH-005">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="shareholders-newid" placeholder="New ID e.g. NEW-9999"><input id="shareholders-newname" placeholder="New shareholder name"><input id="shareholders-newamt" type="number" placeholder="Shares / value"><button class="btn sm" data-add="shareholders">Add shareholder</button></div>
+<p class="msg" id="shareholders-msg" role="status"></p></div>
+<div class="card"><h3>Reconciliation</h3><p class="mono">5,400,000 + 2,400,000 + 1,800,000 + 1,800,000 + 600,000 = 12,000,000 fully diluted.</p>
+<p>Issued outstanding = 12,000,000 − 600,000 available pool = 11,400,000 (95%). Stakeholders: 48 = 2 founders + 14 investors + 26 employees + 6 advisors. Register searches show an honest empty state when nothing matches.</p></div></section><section class="screen" id="scr-shareholder" data-label="Shareholder"><p class="kicker">Hero holder</p><h2 class="stitle">Shareholder detail — Mira Rahman</h2><p class="lede">Founder &amp; CEO (fictional demo person). Certificate-style holding summary with perforation motif.</p>
+<div class="cert reveal"><p class="kicker">Share certificate · demo</p><h3 style="font-size:1.6rem">Mira Rahman — SH-001</h3>
+<p class="mono" style="font-size:1.15rem">3,600,000 common shares · 30% of 12,000,000 fully diluted</p>
+<p>Paper value at the $2.50 Series A demo price: 3,600,000 × $2.50 = <strong>$9,000,000</strong> (demo maths, not a valuation or a promise of liquidity).</p>
+<p class="mut">Co-founder Arif Chowdhury holds 1,800,000 shares (15%, paper value $4,500,000). Together the founders hold 5,400,000 (45%).</p>
+<div class="bar"><i style="width:30%"></i></div><p class="mut small">30% founder stake · vesting: founder shares shown fully vested in this demo.</p></div>
+<div class="perf" aria-hidden="true"></div>
+<div class="grid2"><div class="card"><h3>Dilution preview</h3><p>If 1,000,000 new shares are issued at $3.00, fully diluted becomes 13,000,000 and Mira moves from 30% to 3,600,000 / 13,000,000 = <strong>27.69%</strong>.</p><button class="mini" data-go="dilution">Open dilution modeller</button></div>
+<div class="card"><h3>Transfer guard</h3><p>Transfers larger than a holder balance are refused. Mira's demo balance is 3,600,000 shares — try the transfer desk.</p><button class="mini" data-go="transfers">Open transfers</button></div></div></section><section class="screen" id="scr-classes" data-label="Share classes"><p class="kicker">Instruments</p><h2 class="stitle">Share classes</h2><p class="lede">Common, two preferred classes, the reserved option pool and outstanding SAFEs — demo terms.</p><div class="kpis"><div class="kpi tilt"><span>Common issued</span><strong data-count="6000000">6,000,000</strong><small>Founders 5,400,000 + advisors 600,000</small></div><div class="kpi tilt"><span>Series A Preferred</span><strong data-count="2400000">2,400,000</strong><small>20% · 1x non-participating preference (demo)</small></div><div class="kpi tilt"><span>Seed Preferred</span><strong data-count="1800000">1,800,000</strong><small>15% · 1x non-participating preference (demo)</small></div><div class="kpi tilt"><span>Pool reserved</span><strong data-count="1800000">1,800,000</strong><small>Granted 1,200,000 + available 600,000</small></div></div><div class="card reg" data-reg="classes"><div class="reghead"><h3>Share class register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="classes-q" placeholder="Search share class…" aria-label="Search classes"><select id="classes-f" aria-label="Filter classes"><option value="">All statuses</option></select><button class="mini" data-sort="classes">Sort by value</button><button class="mini" data-csv="classes">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Shares / value</th><th>Action</th></tr></thead><tbody id="classes-table"><tr><td class="mono">CLS-COM</td><td>Common · founders and advisors</td><td><span class="tag">Issued</span></td><td class="mono">6,000,000</td><td><button class="mini" data-advance="classes:CLS-COM">Advance</button></td></tr><tr><td class="mono">CLS-SA</td><td>Series A Preferred · $2.50/share</td><td><span class="tag">Issued</span></td><td class="mono">2,400,000</td><td><button class="mini" data-advance="classes:CLS-SA">Advance</button></td></tr><tr><td class="mono">CLS-SEED</td><td>Seed Preferred · $0.75/share</td><td><span class="tag">Issued</span></td><td class="mono">1,800,000</td><td><button class="mini" data-advance="classes:CLS-SEED">Advance</button></td></tr><tr><td class="mono">CLS-POOL</td><td>Option pool reserved · granted 1,200,000 + available 600,000</td><td><span class="tag">Reserved</span></td><td class="mono">1,800,000</td><td><button class="mini" data-advance="classes:CLS-POOL">Advance</button></td></tr><tr><td class="mono">CLS-SAFE</td><td>SAFE convertibles · $1,200,000 outstanding (demo)</td><td><span class="tag">Convertible</span></td><td class="mono">1,200,000</td><td><button class="mini" data-advance="classes:CLS-SAFE">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="classes-newid" placeholder="New ID e.g. NEW-9999"><input id="classes-newname" placeholder="New share class name"><input id="classes-newamt" type="number" placeholder="Shares / value"><button class="btn sm" data-add="classes">Add share class</button></div>
+<p class="msg" id="classes-msg" role="status"></p></div>
+<div class="card"><h3>Preference stack (demo)</h3><p>Series A 1x preference = $6,000,000 invested. Seed 1x preference = $1,350,000 invested. Total preference stack $7,350,000 — the exit waterfall compares preference vs converting, holder by holder.</p><button class="mini" data-go="waterfall">Open exit waterfall</button></div></section><section class="screen" id="scr-safes" data-label="SAFE & convertibles"><p class="kicker">Convertibles</p><h2 class="stitle">SAFE &amp; convertibles</h2><p class="lede">Outstanding SAFEs total $1,200,000 at a $12,000,000 cap (demo). Conversion maths is open; non-positive amounts or caps are refused.</p><div class="card reg" data-reg="safes"><div class="reghead"><h3>SAFE register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="safes-q" placeholder="Search SAFE…" aria-label="Search safes"><select id="safes-f" aria-label="Filter safes"><option value="">All statuses</option></select><button class="mini" data-sort="safes">Sort by value</button><button class="mini" data-csv="safes">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Shares / value</th><th>Action</th></tr></thead><tbody id="safes-table"><tr><td class="mono">SAFE-01</td><td>Padma Ventures (demo) · $12,000,000 cap</td><td><span class="tag">Outstanding</span></td><td class="mono">600,000</td><td><button class="mini" data-advance="safes:SAFE-01">Advance</button></td></tr><tr><td class="mono">SAFE-02</td><td>Bengal Capital (demo) · $12,000,000 cap</td><td><span class="tag">Outstanding</span></td><td class="mono">400,000</td><td><button class="mini" data-advance="safes:SAFE-02">Advance</button></td></tr><tr><td class="mono">SAFE-03</td><td>Angel syndicate (demo) · $12,000,000 cap</td><td><span class="tag">Outstanding</span></td><td class="mono">200,000</td><td><button class="mini" data-advance="safes:SAFE-03">Advance</button></td></tr><tr><td class="mono">SAFE-04</td><td>Converted at Seed (demo record)</td><td><span class="tag">Converted</span></td><td class="mono">0</td><td><button class="mini" data-advance="safes:SAFE-04">Advance</button></td></tr><tr><td class="mono">SAFE-05</td><td>Draft SAFE · unsigned</td><td><span class="tag">Draft</span></td><td class="mono">0</td><td><button class="mini" data-advance="safes:SAFE-05">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="safes-newid" placeholder="New ID e.g. NEW-9999"><input id="safes-newname" placeholder="New SAFE name"><input id="safes-newamt" type="number" placeholder="Shares / value"><button class="btn sm" data-add="safes">Add SAFE</button></div>
+<p class="msg" id="safes-msg" role="status"></p></div>
+<div class="grid2"><div class="card"><h3>Convert a SAFE (demo)</h3>
+<div class="field"><label for="sfAmt">SAFE amount ($)</label><input id="sfAmt" type="number" value="1200000"></div>
+<div class="field"><label for="sfCap">Valuation cap ($)</label><input id="sfCap" type="number" value="12000000"></div>
+<p><button class="btn sm" id="sfGo">Convert SAFE</button></p><p class="msg" id="sfMsg" role="status"></p>
+<div class="out" id="sfOut">Conversion price = $12,000,000 cap / 12,000,000 fully diluted shares = $1.00. Shares = $1,200,000 / $1.00 = 1,200,000 shares.</div></div>
+<div class="card"><h3>How to read this</h3><p>A post-money SAFE cap price uses fully diluted shares including the SAFE itself in real documents — this demo uses the simple cap / fully diluted formula above and labels it demo. It is not legal advice; real conversions follow the signed documents.</p></div></div></section><section class="screen" id="scr-pool" data-label="Option pool"><p class="kicker">Employee equity</p><h2 class="stitle">Option pool</h2><p class="lede">Pool 1,800,000 shares (15% of fully diluted): 1,200,000 granted (10%), 600,000 available (5%). Grants beyond the available pool are refused.</p><div class="kpis"><div class="kpi tilt"><span>Pool reserved</span><strong data-count="1800000">1,800,000</strong><small>15% of 12,000,000</small></div><div class="kpi tilt"><span>Granted</span><strong data-count="1200000">1,200,000</strong><small>10% · 26 employees + advisors (demo)</small></div><div class="kpi tilt"><span>Available</span><strong data-count="600000">600,000</strong><small>5% · ready for new grants</small></div><div class="kpi tilt"><span>Vested of granted</span><strong data-count="720000">720,000</strong><small>60% vested · 480,000 unvested (40%)</small></div></div>
+<div class="card"><h3>Pool usage</h3><div class="bar"><i style="width:66.7%"></i></div><p>1,200,000 / 1,800,000 = 66.7% of the pool granted; 600,000 / 1,800,000 = 33.3% still available.</p>
+<button class="mini" data-go="grants">Grant options</button> <button class="mini" data-go="approvals">Pool increase needs board</button></div></section><section class="screen" id="scr-grants" data-label="Grants & vesting"><p class="kicker">Grants</p><h2 class="stitle">Grants &amp; vesting</h2><p class="lede">New grants draw from the 600,000 available pool shares. A grant exceeding the available pool is refused — no silent over-issue.</p><div class="card reg" data-reg="grants"><div class="reghead"><h3>Option grant register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="grants-q" placeholder="Search grant…" aria-label="Search grants"><select id="grants-f" aria-label="Filter grants"><option value="">All statuses</option></select><button class="mini" data-sort="grants">Sort by value</button><button class="mini" data-csv="grants">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Shares / value</th><th>Action</th></tr></thead><tbody id="grants-table"><tr><td class="mono">GR-1001</td><td>Engineering lead (demo) · 4yr / 1yr cliff</td><td><span class="tag">Vesting</span></td><td class="mono">48,000</td><td><button class="mini" data-advance="grants:GR-1001">Advance</button></td></tr><tr><td class="mono">GR-1002</td><td>Product manager (demo) · 4yr / 1yr cliff</td><td><span class="tag">Vesting</span></td><td class="mono">36,000</td><td><button class="mini" data-advance="grants:GR-1002">Advance</button></td></tr><tr><td class="mono">GR-1003</td><td>Designer (demo) · 4yr / 1yr cliff</td><td><span class="tag">Vesting</span></td><td class="mono">24,000</td><td><button class="mini" data-advance="grants:GR-1003">Advance</button></td></tr><tr><td class="mono">GR-1004</td><td>Sales lead (demo) · 4yr / 1yr cliff</td><td><span class="tag">Before cliff</span></td><td class="mono">30,000</td><td><button class="mini" data-advance="grants:GR-1004">Advance</button></td></tr><tr><td class="mono">GR-1005</td><td>Advisor grant (demo) · 2yr monthly</td><td><span class="tag">Vesting</span></td><td class="mono">12,000</td><td><button class="mini" data-advance="grants:GR-1005">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="grants-newid" placeholder="New ID e.g. NEW-9999"><input id="grants-newname" placeholder="New grant name"><input id="grants-newamt" type="number" placeholder="Shares / value"><button class="btn sm" data-add="grants">Add grant</button></div>
+<p class="msg" id="grants-msg" role="status"></p></div>
+<div class="grid2"><div class="card"><h3>New grant (demo)</h3>
+<div class="field"><label for="grName">Grantee name</label><input id="grName" value="New hire (demo)"></div>
+<div class="field"><label for="grAmt">Options to grant</label><input id="grAmt" type="number" value="48000"></div>
+<p><button class="btn sm" id="grGo">Grant options</button></p><p class="msg" id="grMsg" role="status"></p>
+<div class="out" id="grOut">Available pool before grant: 600,000 shares. A 48,000 grant leaves 552,000 available.</div></div>
+<div class="card"><h3>Standard schedule (demo)</h3><p>4-year vesting, 1-year cliff, monthly thereafter: a 48,000 grant vests 1,000/month; 12,000 at the cliff (month 12), 18,000 at month 18 (37.5%), 48,000 at month 48.</p><button class="mini" data-go="vesting">Vesting schedules</button></div></div></section><section class="screen" id="scr-vesting" data-label="Vesting schedules"><p class="kicker">Schedules</p><h2 class="stitle">Vesting schedules</h2><p class="lede">Granted 1,200,000 options: 720,000 vested (60%), 480,000 unvested (40%). Before the cliff, vested is honestly 0.</p><div class="kpis"><div class="kpi tilt"><span>Granted</span><strong data-count="1200000">1,200,000</strong><small>10% of fully diluted</small></div><div class="kpi tilt"><span>Vested</span><strong data-count="720000">720,000</strong><small>60% of granted</small></div><div class="kpi tilt"><span>Unvested</span><strong data-count="480000">480,000</strong><small>40% of granted</small></div><div class="kpi tilt"><span>Cliff rule</span><strong data-count="12">12 months</strong><small>0 vested before month 12 (demo plan)</small></div></div>
+<div class="grid2"><div class="card"><h3>Vesting calculator (demo)</h3>
+<div class="field"><label for="vestGrant">Grant size (options)</label><input id="vestGrant" type="number" value="48000"></div>
+<div class="field"><label for="vestMonths">Months since grant start</label><input id="vestMonths" type="number" value="18"></div>
+<p><button class="btn sm" id="vestGo">Calculate vesting</button></p><p class="msg" id="vestMsg" role="status"></p>
+<div class="out" id="vestOut">48,000 grant over 48 months = 1,000/month. At 18 months: 18,000 vested (37.5%). At 11 months (before cliff): 0 vested.</div></div>
+<div class="card"><h3>Cliff, plainly</h3><p>Months 0–11: 0 vested. Month 12: 12,000 vests at once (25% of 48,000). Then 1,000 more each month to 48,000 at month 48. Demo plan terms — real plans follow signed grant documents.</p></div></div></section><section class="screen" id="scr-exercises" data-label="Exercises"><p class="kicker">Exercises</p><h2 class="stitle">Option exercises</h2><p class="lede">Strike $0.85 (demo 409A FMV). Exercising more than the vested balance is refused.</p><div class="card reg" data-reg="exercises"><div class="reghead"><h3>Exercise register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="exercises-q" placeholder="Search exercise…" aria-label="Search exercises"><select id="exercises-f" aria-label="Filter exercises"><option value="">All statuses</option></select><button class="mini" data-sort="exercises">Sort by value</button><button class="mini" data-csv="exercises">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Shares / value</th><th>Action</th></tr></thead><tbody id="exercises-table"><tr><td class="mono">EX-501</td><td>Engineering lead (demo) · strike $0.85</td><td><span class="tag">Completed</span></td><td class="mono">10,000</td><td><button class="mini" data-advance="exercises:EX-501">Advance</button></td></tr><tr><td class="mono">EX-502</td><td>Product manager (demo) · strike $0.85</td><td><span class="tag">Completed</span></td><td class="mono">5,000</td><td><button class="mini" data-advance="exercises:EX-502">Advance</button></td></tr><tr><td class="mono">EX-503</td><td>Designer (demo) · strike $0.85</td><td><span class="tag">Pending payment</span></td><td class="mono">4,000</td><td><button class="mini" data-advance="exercises:EX-503">Advance</button></td></tr><tr><td class="mono">EX-504</td><td>Sales lead (demo) · strike $0.85</td><td><span class="tag">Draft</span></td><td class="mono">2,000</td><td><button class="mini" data-advance="exercises:EX-504">Advance</button></td></tr><tr><td class="mono">EX-505</td><td>Advisor (demo) · strike $0.85</td><td><span class="tag">Completed</span></td><td class="mono">3,000</td><td><button class="mini" data-advance="exercises:EX-505">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="exercises-newid" placeholder="New ID e.g. NEW-9999"><input id="exercises-newname" placeholder="New exercise name"><input id="exercises-newamt" type="number" placeholder="Shares / value"><button class="btn sm" data-add="exercises">Add exercise</button></div>
+<p class="msg" id="exercises-msg" role="status"></p></div>
+<div class="grid2"><div class="card"><h3>Exercise options (demo)</h3>
+<div class="field"><label for="exVested">Your vested balance</label><input id="exVested" type="number" value="36000"></div>
+<div class="field"><label for="exAmt">Options to exercise</label><input id="exAmt" type="number" value="10000"></div>
+<p><button class="btn sm" id="exGo">Exercise</button></p><p class="msg" id="exMsg" role="status"></p>
+<div class="out" id="exOut">10,000 options × $0.85 strike = $8,500 cost. Value at $2.50 = $25,000. Spread = $16,500 (demo, before any tax — not tax advice).</div></div>
+<div class="card"><h3>Cash vs cashless (demo note)</h3><p>This demo shows a cash exercise: pay the strike, receive shares. Tax treatment depends on option type and country — the kit labels it demo and gives no tax advice.</p></div></div></section><section class="screen" id="scr-transfers" data-label="Transfers"><p class="kicker">Secondaries</p><h2 class="stitle">Transfers &amp; secondaries</h2><p class="lede">Transfers cannot exceed the holder balance, and larger transfers route to board review (demo rules).</p><div class="card reg" data-reg="transfers"><div class="reghead"><h3>Transfer & secondary register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="transfers-q" placeholder="Search transfer…" aria-label="Search transfers"><select id="transfers-f" aria-label="Filter transfers"><option value="">All statuses</option></select><button class="mini" data-sort="transfers">Sort by value</button><button class="mini" data-csv="transfers">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Shares / value</th><th>Action</th></tr></thead><tbody id="transfers-table"><tr><td class="mono">TR-201</td><td>Advisor to angel (demo) · board approved</td><td><span class="tag">Approved</span></td><td class="mono">50,000</td><td><button class="mini" data-advance="transfers:TR-201">Advance</button></td></tr><tr><td class="mono">TR-202</td><td>Early employee secondary (demo)</td><td><span class="tag">In review</span></td><td class="mono">25,000</td><td><button class="mini" data-advance="transfers:TR-202">Advance</button></td></tr><tr><td class="mono">TR-203</td><td>Seed holder to syndicate (demo)</td><td><span class="tag">Approved</span></td><td class="mono">100,000</td><td><button class="mini" data-advance="transfers:TR-203">Advance</button></td></tr><tr><td class="mono">TR-204</td><td>Founder transfer request (demo)</td><td><span class="tag">Board review</span></td><td class="mono">0</td><td><button class="mini" data-advance="transfers:TR-204">Advance</button></td></tr><tr><td class="mono">TR-205</td><td>Advisor to family trust (demo)</td><td><span class="tag">Draft</span></td><td class="mono">10,000</td><td><button class="mini" data-advance="transfers:TR-205">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="transfers-newid" placeholder="New ID e.g. NEW-9999"><input id="transfers-newname" placeholder="New transfer name"><input id="transfers-newamt" type="number" placeholder="Shares / value"><button class="btn sm" data-add="transfers">Add transfer</button></div>
+<p class="msg" id="transfers-msg" role="status"></p></div>
+<div class="grid2"><div class="card"><h3>New transfer (demo)</h3>
+<div class="field"><label for="trHolder">Holder</label><select id="trHolder"><option value="3600000">Mira Rahman · balance 3,600,000</option><option value="1800000">Arif Chowdhury · balance 1,800,000</option><option value="600000">Advisor group · balance 600,000</option></select></div>
+<div class="field"><label for="trAmt">Shares to transfer</label><input id="trAmt" type="number" value="50000"></div>
+<p><button class="btn sm" id="trGo">Request transfer</button></p><p class="msg" id="trMsg" role="status"></p>
+<div class="out" id="trOut">A 50,000-share transfer from Mira leaves 3,550,000 shares (29.58% of 12,000,000).</div></div>
+<div class="card"><h3>Guard rails (demo)</h3><p>Transfer exceeding holder balance: refused. Transfers over 100,000 shares: board review required. Duplicate transfer IDs in the register: refused.</p></div></div></section><section class="screen" id="scr-approvals" data-label="Board approvals"><p class="kicker">Governance</p><h2 class="stitle">Board approvals</h2><p class="lede">Board approval guard: an option pool increase over 300,000 shares needs board approval — a manager cannot approve it alone (demo rule).</p><div class="card reg" data-reg="approvals"><div class="reghead"><h3>Board approval register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="approvals-q" placeholder="Search approval…" aria-label="Search approvals"><select id="approvals-f" aria-label="Filter approvals"><option value="">All statuses</option></select><button class="mini" data-sort="approvals">Sort by value</button><button class="mini" data-csv="approvals">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Shares / value</th><th>Action</th></tr></thead><tbody id="approvals-table"><tr><td class="mono">BD-301</td><td>Option pool increase request</td><td><span class="tag">Pending board</span></td><td class="mono">300,000</td><td><button class="mini" data-advance="approvals:BD-301">Advance</button></td></tr><tr><td class="mono">BD-302</td><td>Series A closing resolutions</td><td><span class="tag">Approved</span></td><td class="mono">2,400,000</td><td><button class="mini" data-advance="approvals:BD-302">Advance</button></td></tr><tr><td class="mono">BD-303</td><td>409A valuation adoption (demo)</td><td><span class="tag">Approved</span></td><td class="mono">0</td><td><button class="mini" data-advance="approvals:BD-303">Advance</button></td></tr><tr><td class="mono">BD-304</td><td>Secondary transfer TR-202</td><td><span class="tag">In review</span></td><td class="mono">25,000</td><td><button class="mini" data-advance="approvals:BD-304">Advance</button></td></tr><tr><td class="mono">BD-305</td><td>SAFE conversion terms</td><td><span class="tag">Approved</span></td><td class="mono">1,200,000</td><td><button class="mini" data-advance="approvals:BD-305">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="approvals-newid" placeholder="New ID e.g. NEW-9999"><input id="approvals-newname" placeholder="New approval name"><input id="approvals-newamt" type="number" placeholder="Shares / value"><button class="btn sm" data-add="approvals">Add approval</button></div>
+<p class="msg" id="approvals-msg" role="status"></p></div>
+<div class="grid2"><div class="card"><h3>Pool increase request (demo)</h3>
+<div class="field"><label for="bdAmt">Pool increase (shares)</label><input id="bdAmt" type="number" value="400000"></div>
+<div class="field"><label for="bdRole">Approver role</label><select id="bdRole"><option>Manager</option><option>Board</option></select></div>
+<p><button class="btn sm" id="bdGo">Approve increase</button></p><p class="msg" id="bdMsg" role="status"></p>
+<div class="out" id="bdOut">Current pool 1,800,000 (15%). A 400,000 increase would make 2,200,000 reserved — over the 300,000 guard, so board approval is required.</div></div>
+<div class="card"><h3>Why the guard exists</h3><p>Pool increases dilute every existing holder. The guard forces a board decision before reserved shares grow beyond the agreed band — demo governance, not legal advice.</p></div></div></section><section class="screen" id="scr-valuation" data-label="409A valuation"><p class="kicker">Valuation demo</p><h2 class="stitle">409A valuation (demo)</h2><p class="lede">Demo FMV $0.85/share for option strikes. This is a labelled demo input — not a valuation opinion, not valuation advice.</p><div class="kpis"><div class="kpi tilt"><span>409A FMV (demo)</span><strong data-count="0.85">$0.85</strong><small>Per common share · strike price basis</small></div><div class="kpi tilt"><span>Series A price</span><strong data-count="2.5">$2.50</strong><small>Preferred price · different rights</small></div><div class="kpi tilt"><span>FMV / Series A</span><strong data-count="34">34%</strong><small>$0.85 / $2.50 = 34% (demo ratio)</small></div><div class="kpi tilt"><span>Common paper value</span><strong data-count="5100000">$5,100,000</strong><small>6,000,000 common × $0.85 (demo)</small></div></div>
+<div class="card"><h3>Reading the two prices</h3><p>Preferred shares ($2.50) carry liquidation preference and other rights; common shares are valued lower in this demo ($0.85). 6,000,000 common × $0.85 = $5,100,000 demo common value. A real 409A needs an independent valuation — this screen only demonstrates the maths.</p></div></section><section class="screen" id="scr-rounds" data-label="Fundraising rounds"><p class="kicker">Fundraising</p><h2 class="stitle">Fundraising rounds</h2><p class="lede">Seed $1,350,000 at $0.75, then Series A $6,000,000 at $2.50 — demo rounds that reconcile to 12,000,000 fully diluted.</p>
+<div class="grid3">
+<div class="card reveal"><h3>Founding</h3><p class="mono">5,400,000 founder shares</p><p>Mira 3,600,000 (30%) + Arif 1,800,000 (15%) = 45% today.</p></div>
+<div class="card reveal"><h3>Seed</h3><p class="mono">1,800,000 × $0.75 = $1,350,000</p><p>Seed investors hold 15% today. 1x preference $1,350,000.</p></div>
+<div class="card reveal"><h3>Series A</h3><p class="mono">2,400,000 × $2.50 = $6,000,000</p><p>Pre-money $24,000,000 + $6,000,000 = $30,000,000 post-money. Series A holds 20%.</p></div>
+</div>
+<div class="card"><h3>Total raised (demo)</h3><p class="mono">$1,350,000 + $6,000,000 = $7,350,000</p><p>Outstanding SAFEs of $1,200,000 at a $12,000,000 cap sit ahead of a future priced round in this demo.</p></div></section><section class="screen" id="scr-dilution" data-label="Dilution modeller"><p class="kicker">Modeller</p><h2 class="stitle">Dilution modeller</h2><p class="lede">Issue new shares and watch every percentage move. Invalid (non-positive) issues are refused.</p>
+<div class="grid2"><div class="card"><h3>Model a new issue (demo)</h3>
+<div class="field"><label for="dilNew">New shares to issue</label><input id="dilNew" type="number" value="1000000"></div>
+<div class="field"><label for="dilPrice">Price per share ($)</label><input id="dilPrice" type="number" step="0.01" value="3.00"></div>
+<p><button class="btn sm" id="dilGo">Model dilution</button></p><p class="msg" id="dilMsg" role="status"></p>
+<div class="out" id="dilOut">1,000,000 new shares at $3.00 = $3,000,000 raised. Fully diluted 12,000,000 → 13,000,000. Mira 3,600,000 / 13,000,000 = 27.69% (was 30%). New investors 1,000,000 / 13,000,000 = 7.69%.</div></div>
+<div class="card"><h3>Everyone dilutes together</h3><p>Founders 5,400,000 / 13,000,000 = 41.54% (was 45%). Series A 2,400,000 / 13,000,000 = 18.46% (was 20%). Seed and pool each 1,800,000 / 13,000,000 = 13.85% (was 15%). Advisors 600,000 / 13,000,000 = 4.62% (was 5%).</p></div></div></section><section class="screen" id="scr-waterfall" data-label="Exit waterfall"><p class="kicker">Exit maths</p><h2 class="stitle">Exit waterfall</h2><p class="lede">At a $60,000,000 exit, each preferred holder compares 1x preference vs converting — demo maths, not financial advice.</p>
+<div class="grid2"><div class="card"><h3>Model an exit (demo)</h3>
+<div class="field"><label for="wfExit">Exit value ($)</label><input id="wfExit" type="number" value="60000000"></div>
+<p><button class="btn sm" id="wfGo">Run waterfall</button></p><p class="msg" id="wfMsg" role="status"></p>
+<div class="out" id="wfOut">Series A: preference $6,000,000 vs convert 20% × $60,000,000 = $12,000,000 → convert. Seed: preference $1,350,000 vs convert 15% × $60,000,000 = $9,000,000 → convert. Founders 45% = $27,000,000; pool 15% = $9,000,000; advisors 5% = $3,000,000.</div></div>
+<div class="card"><h3>Check the total</h3><p class="mono">$27,000,000 + $12,000,000 + $9,000,000 + $9,000,000 + $3,000,000 = $60,000,000</p><p>When converting wins for both preferred classes, the waterfall is simply pro-rata. At small exits the preference protects investors first — try $10,000,000 in the modeller.</p></div></div></section><section class="screen" id="scr-portal" data-label="Investor portal"><p class="kicker">Investors</p><h2 class="stitle">Investor portal</h2><p class="lede">What a Series A holder sees: position, paper value and documents — demo portal, fictional holders.</p><div class="kpis"><div class="kpi tilt"><span>Your holding</span><strong data-count="1440000">1,440,000</strong><small>Padma Ventures (demo) · 12% of fully diluted</small></div><div class="kpi tilt"><span>Paper value</span><strong data-count="3600000">$3,600,000</strong><small>1,440,000 × $2.50 Series A price (demo)</small></div><div class="kpi tilt"><span>Invested</span><strong data-count="3600000">$3,600,000</strong><small>1,440,000 × $2.50 at Series A (demo)</small></div><div class="kpi tilt"><span>Preference</span><strong data-count="1">1x</strong><small>$3,600,000 1x non-participating (demo)</small></div></div>
+<div class="card"><h3>Portal notes</h3><p>Paper value is not cash and not a promise: it is shares × last round price, labelled demo. Documents, board updates and tax forms would live here in a real deployment; this kit demonstrates the screens and maths only.</p>
+<button class="mini" data-go="dataroom">Open data room</button> <button class="mini" data-go="waterfall">Exit waterfall</button></div></section><section class="screen" id="scr-dataroom" data-label="Data room"><p class="kicker">Documents</p><h2 class="stitle">Data room &amp; documents</h2><p class="lede">Incorporation, round documents, option plan and board minutes — demo document register.</p><div class="card reg" data-reg="documents"><div class="reghead"><h3>Data room document register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="documents-q" placeholder="Search document…" aria-label="Search documents"><select id="documents-f" aria-label="Filter documents"><option value="">All statuses</option></select><button class="mini" data-sort="documents">Sort by value</button><button class="mini" data-csv="documents">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Shares / value</th><th>Action</th></tr></thead><tbody id="documents-table"><tr><td class="mono">DOC-01</td><td>Certificate of incorporation (demo)</td><td><span class="tag">Signed</span></td><td class="mono">1</td><td><button class="mini" data-advance="documents:DOC-01">Advance</button></td></tr><tr><td class="mono">DOC-02</td><td>Series A stock purchase agreement (demo)</td><td><span class="tag">Signed</span></td><td class="mono">1</td><td><button class="mini" data-advance="documents:DOC-02">Advance</button></td></tr><tr><td class="mono">DOC-03</td><td>Seed SAFE agreements (demo)</td><td><span class="tag">Signed</span></td><td class="mono">3</td><td><button class="mini" data-advance="documents:DOC-03">Advance</button></td></tr><tr><td class="mono">DOC-04</td><td>Option plan and grant forms (demo)</td><td><span class="tag">Current</span></td><td class="mono">26</td><td><button class="mini" data-advance="documents:DOC-04">Advance</button></td></tr><tr><td class="mono">DOC-05</td><td>Board minutes pack (demo)</td><td><span class="tag">Current</span></td><td class="mono">12</td><td><button class="mini" data-advance="documents:DOC-05">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="documents-newid" placeholder="New ID e.g. NEW-9999"><input id="documents-newname" placeholder="New document name"><input id="documents-newamt" type="number" placeholder="Shares / value"><button class="btn sm" data-add="documents">Add document</button></div>
+<p class="msg" id="documents-msg" role="status"></p></div>
+<div class="card"><h3>Diligence readiness (demo)</h3><p>48 stakeholders, every grant and transfer in a register, preferences reconciled to $7,350,000 raised. A clean ledger is what diligence checks first — this kit shows the structure, with fictional documents.</p></div></section><section class="screen" id="scr-analytics" data-label="Analytics"><p class="kicker">Analytics</p><h2 class="stitle">Ownership analytics</h2><p class="lede">Concentration, pool health and stakeholder mix — all derived from the same 12,000,000-share ledger.</p><div class="kpis"><div class="kpi tilt"><span>Top holder</span><strong data-count="30">30%</strong><small>Mira Rahman 3,600,000 shares</small></div><div class="kpi tilt"><span>Top 2 holders</span><strong data-count="45">45%</strong><small>Founders 5,400,000 shares</small></div><div class="kpi tilt"><span>Investor share</span><strong data-count="35">35%</strong><small>Series A 20% + Seed 15%</small></div><div class="kpi tilt"><span>Pool health</span><strong data-count="33.3">33.3% free</strong><small>600,000 of 1,800,000 pool available</small></div></div><div class="ownbar" role="img" aria-label="Ownership: founders 45 percent, Series A 20 percent, seed 15 percent, option pool 15 percent, advisors 5 percent"><i style="width:45%;background:var(--blue)" title="Founders 45%"></i><i style="width:20%;background:var(--saffron)" title="Series A 20%"></i><i style="width:15%;background:var(--teal)" title="Seed 15%"></i><i style="width:15%;background:#7aa7e8" title="Option pool 15%"></i><i style="width:5%;background:#33415c" title="Advisors 5%"></i></div><div class="ownlegend"><span><i style="background:var(--blue)"></i>Founders 45%</span><span><i style="background:var(--saffron)"></i>Series A 20%</span><span><i style="background:var(--teal)"></i>Seed 15%</span><span><i style="background:#7aa7e8"></i>Option pool 15%</span><span><i style="background:#33415c"></i>Advisors 5%</span></div>
+<div class="grid3">
+<div class="card"><h3>Stakeholder mix</h3><p>48 = 2 founders + 14 investors + 26 employees + 6 advisors. Employees are the largest group by count, smallest by average holding.</p></div>
+<div class="card"><h3>Vesting progress</h3><div class="bar"><i style="width:60%"></i></div><p>720,000 of 1,200,000 granted options vested (60%); 480,000 unvested (40%) retain the team.</p></div>
+<div class="card"><h3>Price ladder (demo)</h3><p class="mono">Seed $0.75 → 409A $0.85 → Series A $2.50</p><p>Each price answers a different question; the kit never mixes them silently.</p></div>
+</div></section><section class="screen" id="scr-labs" data-label="Ongsho labs"><p class="kicker">Open maths</p><h2 class="stitle">Ongsho labs</h2><p class="lede">Five calculators with every step shown. Invalid inputs are refused, never silently fixed. Demo estimates — not legal, valuation or tax advice.</p>
+<div class="grid2">
+<div class="card"><h3>Lab 1 · Dilution</h3>
+<div class="field"><label for="lab1New">New shares</label><input id="lab1New" type="number" value="1000000"></div>
+<div class="field"><label for="lab1Price">Price ($)</label><input id="lab1Price" type="number" step="0.01" value="3.00"></div>
+<p><button class="btn sm" id="lab1Go">Calculate</button></p><p class="msg" id="lab1Msg" role="status"></p>
+<div class="out" id="lab1Out">1,000,000 × $3.00 = $3,000,000 raised; fully diluted 13,000,000; Mira 3,600,000 / 13,000,000 = 27.69%.</div></div>
+<div class="card"><h3>Lab 2 · SAFE conversion</h3>
+<div class="field"><label for="lab2Amt">SAFE amount ($)</label><input id="lab2Amt" type="number" value="1200000"></div>
+<div class="field"><label for="lab2Cap">Cap ($)</label><input id="lab2Cap" type="number" value="12000000"></div>
+<p><button class="btn sm" id="lab2Go">Calculate</button></p><p class="msg" id="lab2Msg" role="status"></p>
+<div class="out" id="lab2Out">Price = $12,000,000 / 12,000,000 = $1.00; shares = $1,200,000 / $1.00 = 1,200,000.</div></div>
+<div class="card"><h3>Lab 3 · Option exercise</h3>
+<div class="field"><label for="lab3Amt">Options</label><input id="lab3Amt" type="number" value="10000"></div>
+<div class="field"><label for="lab3Strike">Strike ($)</label><input id="lab3Strike" type="number" step="0.01" value="0.85"></div>
+<p><button class="btn sm" id="lab3Go">Calculate</button></p><p class="msg" id="lab3Msg" role="status"></p>
+<div class="out" id="lab3Out">Cost 10,000 × $0.85 = $8,500; value at $2.50 = $25,000; spread $16,500.</div></div>
+<div class="card"><h3>Lab 4 · Exit waterfall</h3>
+<div class="field"><label for="lab4Exit">Exit value ($)</label><input id="lab4Exit" type="number" value="60000000"></div>
+<p><button class="btn sm" id="lab4Go">Calculate</button></p><p class="msg" id="lab4Msg" role="status"></p>
+<div class="out" id="lab4Out">Series A convert $12,000,000 beats $6,000,000 preference; Seed convert $9,000,000 beats $1,350,000 preference.</div></div>
+<div class="card"><h3>Lab 5 · Vesting</h3>
+<div class="field"><label for="lab5Grant">Grant (options)</label><input id="lab5Grant" type="number" value="48000"></div>
+<div class="field"><label for="lab5Months">Months elapsed</label><input id="lab5Months" type="number" value="18"></div>
+<p><button class="btn sm" id="lab5Go">Calculate</button></p><p class="msg" id="lab5Msg" role="status"></p>
+<div class="out" id="lab5Out">48,000 over 48 months = 1,000/month; at 18 months 18,000 vested (37.5%); at 11 months 0 (before cliff).</div></div>
+<div class="card"><h3>Honest maths rule</h3><p>Every lab shows its formula, refuses non-positive inputs, and labels results demo. No hidden rounding: percentages show two decimals where they do not divide evenly (27.69%, 41.54%, 18.46%, 13.85%, 4.62%).</p></div>
+</div></section><section class="screen" id="scr-phone" data-label="Founder phone app"><p class="kicker">Mobile</p><h2 class="stitle">Founder phone app</h2><p class="lede">Shares, Vesting, Rounds and More — the founder view in a pocket. Demo data.</p>
+<div class="phone"><div class="notch"></div><p class="mut small">ONGSHO founder · demo</p>
+<div id="phoneBody"></div>
+<div class="ptabs"><button data-ptab="Shares" class="on">Shares</button><button data-ptab="Vesting">Vesting</button><button data-ptab="Rounds">Rounds</button><button data-ptab="More">More</button></div></div>
+<p class="mut" style="text-align:center">Mira Rahman · 3,600,000 shares · 30% · paper value $9,000,000 at $2.50 (demo)</p></section><section class="screen" id="scr-letters" data-label="EN / Bangla letters"><p class="kicker">Letters</p><h2 class="stitle">EN / Bangla letters</h2><p class="lede">Shareholder update and option grant letters quoting the demo ledger — templates, not legal documents.</p>
+<div class="grid2">
+<div class="letter">Dear shareholder,
+
+Our cap table today: 12,000,000 fully diluted shares. Founders hold 5,400,000 (45%), Series A investors 2,400,000 (20%), Seed investors 1,800,000 (15%), the option pool reserves 1,800,000 (15%) and advisors hold 600,000 (5%).
+
+Series A closed at $2.50 per share ($6,000,000 invested, $30,000,000 post-money). The option pool has 600,000 shares available for future hires.
+
+— Mira Rahman, Founder &amp; CEO (demo letter, fictional company)</div>
+<div class="letter bn">আসসালামু আলাইকুম,
+
+আমাদের ক্যাপ টেবিল আজ: মোট ১২,০০০,০০০ শেয়ার (fully diluted)। প্রতিষ্ঠাতাদের অংশ ৫,৪০০,০০০ (৪৫%), Series A বিনিয়োগকারীদের ২,৪০০,০০০ (২০%), Seed বিনিয়োগকারীদের ১,৮০০,০০০ (১৫%), অপশন পুলে সংরক্ষিত ১,৮০০,০০০ (১৫%) এবং উপদেষ্টাদের ৬০০,০০০ (৫%)।
+
+Series A সম্পন্ন হয়েছে শেয়ারপ্রতি $2.50 দরে ($6,000,000 বিনিয়োগ, post-money $30,000,000)। ভবিষ্যৎ নিয়োগের জন্য অপশন পুলে ৬০০,০০০ শেয়ার available আছে।
+
+— Mira Rahman, Founder &amp; CEO (ডেমো চিঠি, কাল্পনিক কোম্পানি)</div>
+</div>
+<div class="card"><h3>Option grant letter (demo excerpt)</h3><p>You are granted 48,000 options at a strike of $0.85 (demo 409A FMV), vesting over 4 years with a 1-year cliff: 0 vested before month 12, 12,000 at month 12, then 1,000 per month to 48,000 at month 48. This is a demo template, not a legal document or tax advice.</p></div></section><section class="screen" id="scr-quote" data-label="Equity quote builder"><p class="kicker">Quote builder</p><h2 class="stitle">Equity platform quote builder</h2><p class="lede">Demo platform pricing: $5 per stakeholder per month. Coupon SHARE10 takes 10% off; bad and double coupons are refused.</p>
+<div class="grid2"><div class="card"><h3>Build a quote (demo)</h3>
+<div class="field"><label for="qStake">Stakeholders</label><input id="qStake" type="number" value="48"></div>
+<div class="field"><label for="qCoupon">Coupon</label><input id="qCoupon" placeholder="SHARE10"></div>
+<p><button class="btn sm" id="qGo">Calculate quote</button> <button class="btn ghost sm" id="qApply">Apply coupon</button></p>
+<p class="msg" id="qMsg" role="status"></p>
+<div class="out" id="qOut">48 stakeholders × $5 = $240/month = $2,880/year. With SHARE10: $216/month = $2,592/year.</div></div>
+<div class="card"><h3>What the quote covers (demo)</h3><p>Cap table ledger, SAFE and option tracking, vesting schedules, investor portal and data room for every stakeholder on the plan. Demo pricing for the kit screens — not a real offer.</p></div></div></section><section class="screen" id="scr-pricing" data-label="Kit pricing"><p class="kicker">This kit</p><h2 class="stitle">Kit pricing &amp; demo checkout</h2><p class="lede">ONGSHO UI kit: list $87, Launch Offer −20% = $69.60, demo coupon ONGSHO10 = $62.64. No real payment is taken.</p>
+<div class="grid2"><div class="card"><h3>ONGSHO kit — <span class="price87">$87</span> <span class="mut small">(<span class="priceBdt">৳10,788</span> at demo rate 124)</span></h3>
+<p>24 screens, dark + light themes, USD/BDT toggle, EN/Bangla toggle, removable signature crystal mascot, CUSTOMIZE block at the top of the file, buyer customization guide included with delivery.</p>
+<p>Launch Offer −20%: $87 → $69.60. Demo coupon ONGSHO10: $69.60 → $62.64.</p>
+<p>Agency/Business licence includes full source code. Figma file in preparation for this kit. No fake reviews — demo reviews below are labelled demo.</p>
+<div class="out"><strong>Demo review (labelled demo):</strong> "The ownership bar rail made our board deck for us." — fictional reviewer, demo data.<br><strong>Demo review (labelled demo):</strong> "Labs refuse bad inputs instead of faking numbers." — fictional reviewer, demo data.</div></div>
+<div class="card"><h3>Demo checkout</h3>
+<div class="field"><label for="coName">Name</label><input id="coName" placeholder="Your name"></div>
+<div class="field"><label for="coEmail">Email</label><input id="coEmail" placeholder="you@example.com"></div>
+<div class="field"><label for="coMobile">BD mobile</label><input id="coMobile" placeholder="01712345678"></div>
+<div class="field"><label for="coRail">Payment rail (demo)</label><select id="coRail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+<div class="field"><label for="coCoupon">Coupon</label><input id="coCoupon" placeholder="ONGSHO10"></div>
+<p><button class="btn ghost sm" id="coApply">Apply coupon</button> <button class="btn sm" id="coBuy">Pay (demo)</button></p>
+<p class="msg" id="coMsg" role="status"></p>
+<div class="out" id="coOut">Total today (demo): $69.60 after Launch Offer −20% on $87. bKash/Nagad/card demo rails only — No real payment.</div></div></div></section><section class="screen" id="scr-settings" data-label="Settings & help"><p class="kicker">Settings</p><h2 class="stitle">Settings &amp; help</h2><p class="lede">Theme, language, currency and the removable signature mascot — all persisted on this device.</p>
+<div class="grid2"><div class="card"><h3>Preferences</h3>
+<p><button class="pillbtn" id="setTheme">Toggle dark / light</button> <button class="pillbtn" id="setLang">Toggle EN / বাংলা</button> <button class="pillbtn" id="setCur">Toggle USD / ৳</button></p>
+<div class="field"><label><input type="checkbox" id="mascotToggle" checked> Show signature crystal mascot</label></div>
+<p class="mut small">The mascot is removable: hide it here, or delete the one marked forge-signature-mascot code block — the design works without it.</p>
+<p class="msg" id="setMsg" role="status"></p></div>
+<div class="card"><h3>Demo sign-in</h3>
+<div class="field"><label for="authEmail">Email</label><input id="authEmail" placeholder="you@example.com"></div>
+<div class="field"><label for="authOtp">One-time code (demo: 0215)</label><input id="authOtp" placeholder="0215"></div>
+<p><button class="btn sm" id="authGo">Sign in (demo)</button></p><p class="msg" id="authMsg" role="status"></p>
+<h3 style="margin-top:18px">Help search</h3>
+<div class="field"><input id="helpQ" placeholder="Search help: vesting, SAFE, coupon…"></div>
+<div class="out" id="helpOut">Try: vesting cliff · SAFE conversion · board approval guard · SHARE10 quote · ONGSHO10 checkout · mascot removal · CUSTOMIZE block.</div></div></div></section></main>
+<footer>ONGSHO — Cap Table &amp; Equity Management OS · UI/UX FORGE kit · demo data labelled demo · not legal, valuation or tax advice · Figma file in preparation for this kit · Agency/Business licence includes full source code · buyer customization guide included with delivery · No fake reviews.</footer>
+<div class="buybar"><span>ONGSHO kit · <span class="price87">$87</span> · Launch Offer −20%</span><span class="sp"></span><button class="btn saffron sm" data-go="pricing">Get this kit</button></div>
+<div id="dirOverlay" role="dialog" aria-label="Screen directory"><div class="dirbox"><h3>24-screen directory</h3><p class="mut small">Ctrl+K anywhere · Esc closes</p><div id="dirGrid"></div></div></div>
+<!-- ===== MASCOT START · forge-signature-mascot · delete this block to remove ===== -->
+<div id="forgeMascot" title="Blouver S signature crystal" style="position:fixed;right:18px;bottom:88px;z-index:60;width:54px;height:54px;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(18,59,122,.45))">
+<svg viewBox="0 0 100 100" width="54" height="54" aria-hidden="true"><defs><linearGradient id="crys" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbe7ff"/><stop offset=".55" stop-color="#123b7a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+<polygon points="50,4 82,34 68,92 32,92 18,34" fill="url(#crys)" opacity=".92"/><polygon points="50,4 82,34 50,44 18,34" fill="#ffffff" opacity=".55"/><circle cx="42" cy="52" r="4" fill="#0d1f3c"/><circle cx="58" cy="52" r="4" fill="#0d1f3c"/><path d="M42 66 Q50 72 58 66" stroke="#0d1f3c" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<!-- ===== MASCOT END ===== -->
+<script>
+const $=id=>document.getElementById(id), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=n=>Math.round(n).toLocaleString('en-US');
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function go(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.railnav button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ $('dirOverlay').classList.remove('on');try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}observeReveals();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+const dirGrid=$('dirGrid');
+$$('.screen').forEach(s=>{const b=document.createElement('button');b.textContent=s.dataset.label;b.onclick=()=>go(s.id.slice(4));dirGrid.appendChild(b);});
+$('dirBtn').onclick=()=>$('dirOverlay').classList.add('on');
+$('dirOverlay').addEventListener('click',e=>{if(e.target.id==='dirOverlay')e.target.classList.remove('on');});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dirOverlay').classList.toggle('on');}
+ if(e.key==='Escape')$('dirOverlay').classList.remove('on');});
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set('ongsho-theme',t);}
+applyTheme(store.get('ongsho-theme','light'));
+const toggleTheme=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('themeBtn').onclick=toggleTheme;$('setTheme').onclick=()=>{toggleTheme();$('setMsg').textContent='Theme saved: '+document.documentElement.dataset.theme;$('setMsg').className='msg ok';};
+let lang=store.get('ongsho-lang','en');
+const toggleLang=()=>{lang=lang==='en'?'bn':'en';store.set('ongsho-lang',lang);$('langBtn').textContent=lang==='bn'?'বাংলা / EN':'EN / বাংলা';};
+$('langBtn').textContent=lang==='bn'?'বাংলা / EN':'EN / বাংলা';$('langBtn').onclick=toggleLang;
+$('setLang').onclick=()=>{toggleLang();$('setMsg').textContent='Language saved: '+(lang==='bn'?'বাংলা':'English');$('setMsg').className='msg ok';};
+let cur=store.get('ongsho-currency','usd');
+function applyCur(){$$('.price87').forEach(el=>el.textContent=cur==='bdt'?'৳10,788':'$87');
+ $$('.priceBdt').forEach(el=>el.textContent=cur==='bdt'?'$87':'৳10,788');store.set('ongsho-currency',cur);}
+applyCur();const toggleCur=()=>{cur=cur==='usd'?'bdt':'usd';applyCur();};
+$('curBtn').onclick=toggleCur;$('setCur').onclick=()=>{toggleCur();$('setMsg').textContent='Currency saved: '+(cur==='bdt'?'BDT ৳ (demo rate 124)':'USD');$('setMsg').className='msg ok';};
+const mascot=$('forgeMascot'),mt=$('mascotToggle');
+function applyMascot(show){mascot.style.display=show?'block':'none';mt.checked=show;store.set('ongsho-mascot',show?'on':'off');}
+applyMascot(store.get('ongsho-mascot','on')!=='off');
+mt.onchange=()=>{applyMascot(mt.checked);$('setMsg').textContent=mt.checked?'Mascot shown.':'Mascot hidden — or delete the marked forge-signature-mascot block.';$('setMsg').className='msg ok';};
+$$('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count),txt=el.textContent;
+ const pre=txt.startsWith('$')?'$':'',suf=txt.endsWith('%')?'%':(txt.endsWith('months')?' months':'');
+ const dec=txt.includes('.')?2:0;let n=0;
+ const fmt=v=>pre+(dec?v.toFixed(2):Math.round(v).toLocaleString('en-US'))+suf;
+ const step=()=>{n+=end/36;if(n>=end){el.textContent=txt;return;}el.textContent=fmt(n);requestAnimationFrame(step);};step();});
+const stage=$('stage'),donutWrap=$('donutWrap');
+if(stage){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;donutWrap.style.transform=`rotateY(${x*16}deg) rotateX(${-y*12}deg)`;});
+ stage.addEventListener('pointerleave',()=>donutWrap.style.transform='');}
+$$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-2px)`;});
+ el.addEventListener('pointerleave',()=>el.style.transform='');});
+let io;function observeReveals(){if(!('IntersectionObserver' in window)){$$('.reveal').forEach(el=>el.classList.add('in'));return;}if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));}
+observeReveals();
+let lastSpark=0;document.addEventListener('pointermove',e=>{const now=Date.now();if(now-lastSpark<140)return;lastSpark=now;
+ const s=document.createElement('div');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),720);});
+/* registers */
+const REGSTATE={};
+$$('[data-reg]').forEach(card=>{const k=card.dataset.reg;const rows=$$('#'+k+'-table tr').map(tr=>[...tr.children].slice(0,4).map(td=>td.textContent.trim()));
+ REGSTATE[k]={rows,sortDir:1};
+ const sel=$(k+'-f');[...new Set(rows.map(r=>r[2]))].forEach(st=>{const o=document.createElement('option');o.value=st;o.textContent=st;sel.appendChild(o);});
+ const render=()=>{const q=$(k+'-q').value.toLowerCase(),f=sel.value;
+  const vis=REGSTATE[k].rows.filter(r=>(!f||r[2]===f)&&r.join(' ').toLowerCase().includes(q));
+  $(k+'-table').innerHTML=vis.length?vis.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="tag">${r[2]}</span></td><td class="mono">${r[3]}</td><td><button class="mini" data-advance="${k}:${r[0]}">Advance</button></td></tr>`).join('')
+   :'<tr><td colspan="5">Honest empty state — nothing matches. Clear the search to see all rows.</td></tr>';};
+ REGSTATE[k].render=render;
+ $(k+'-q').addEventListener('input',render);sel.addEventListener('change',render);
+});
+document.addEventListener('click',e=>{
+ const adv=e.target.closest('[data-advance]');
+ if(adv){const [k,id]=adv.dataset.advance.split(':');const row=REGSTATE[k].rows.find(r=>r[0]===id);
+  if(row){const flow=['Queued','In progress','Checked','Done'];const i=flow.indexOf(row[2]);row[2]=i<0?'In progress':flow[Math.min(i+1,flow.length-1)];
+   REGSTATE[k].render();const m=$(k+'-msg');m.textContent=id+' advanced to '+row[2]+' (demo).';m.className='msg ok';}return;}
+ const srt=e.target.closest('[data-sort]');
+ if(srt){const k=srt.dataset.sort,st=REGSTATE[k];st.sortDir*=-1;
+  const numv=r=>parseFloat(String(r[3]).replace(/[^0-9.\-]/g,''))||0;
+  st.rows.sort((a,b)=>(numv(a)-numv(b))*st.sortDir);st.render();
+  const m=$(k+'-msg');m.textContent='Sorted by value '+(st.sortDir>0?'ascending':'descending')+' (demo).';m.className='msg ok';return;}
+ const add=e.target.closest('[data-add]');
+ if(add){const k=add.dataset.add,m=$(k+'-msg');const id=$(k+'-newid').value.trim(),name=$(k+'-newname').value.trim()||'New entry',amt=$(k+'-newamt').value.trim()||'0';
+  if(!id){m.textContent='Refused: an ID is required.';m.className='msg err';return;}
+  if(REGSTATE[k].rows.some(r=>r[0].toLowerCase()===id.toLowerCase())){m.textContent='Refused: duplicate ID '+id+' already exists.';m.className='msg err';return;}
+  REGSTATE[k].rows.unshift([id,name,'Queued',amt]);REGSTATE[k].render();m.textContent='Added '+id+' (demo).';m.className='msg ok';return;}
+ const csv=e.target.closest('[data-csv]');
+ if(csv){const k=csv.dataset.csv;const text='id,name,status,value\n'+REGSTATE[k].rows.map(r=>r.map(c=>'\"'+String(c).replace(/\"/g,'\"\"')+'\"').join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='ongsho-'+k+'.csv';a.click();}catch(err){}
+  const m=$(k+'-msg');m.textContent='CSV exported: '+REGSTATE[k].rows.length+' rows (demo).';m.className='msg ok';return;}
+});
+const FD=12000000,POOL_AVAILABLE=600000;
+function refuse(m,t){m.textContent='Refused: '+t;m.className='msg err';}
+function okmsg(m,t){m.textContent=t;m.className='msg ok';}
+/* SAFE conversion */
+function safeConvert(amt,cap){const price=cap/FD;return{price,shares:amt/price};}
+$('sfGo').onclick=()=>{const m=$('sfMsg'),amt=+$('sfAmt').value,cap=+$('sfCap').value;
+ if(!(amt>0)||!(cap>0)){refuse(m,'SAFE amount and cap must be positive — non-positive cap or amount refused.');return;}
+ const r=safeConvert(amt,cap);
+ $('sfOut').textContent='Conversion price = '+money(cap)+' cap / 12,000,000 fully diluted shares = '+money(r.price)+'. Shares = '+money(amt)+' / '+money(r.price)+' = '+num(r.shares)+' shares (demo).';
+ okmsg(m,'SAFE converted (demo): '+num(r.shares)+' shares.');};
+/* grant */
+$('grGo').onclick=()=>{const m=$('grMsg'),name=$('grName').value.trim(),amt=+$('grAmt').value;
+ if(!name){refuse(m,'grantee name is required.');return;}
+ if(!(amt>0)){refuse(m,'grant size must be positive.');return;}
+ if(amt>POOL_AVAILABLE){refuse(m,'grant of '+num(amt)+' exceeds available pool of 600,000 shares.');return;}
+ $('grOut').textContent='Granted '+num(amt)+' options to '+name+' (demo). Available pool: 600,000 − '+num(amt)+' = '+num(POOL_AVAILABLE-amt)+' shares left.';
+ okmsg(m,'Grant recorded (demo): '+num(amt)+' options.');};
+/* vesting */
+function vestedAt(grant,months){if(months<12)return 0;return Math.min(grant,grant/48*Math.min(months,48));}
+$('vestGo').onclick=()=>{const m=$('vestMsg'),g=+$('vestGrant').value,mo=+$('vestMonths').value;
+ if(!(g>0)||!(mo>=0)){refuse(m,'grant must be positive and months cannot be negative.');return;}
+ const v=vestedAt(g,mo);
+ $('vestOut').textContent=num(g)+' grant over 48 months = '+num(g/48)+'/month. At '+mo+' months: '+num(v)+' vested ('+(v/g*100).toFixed(1)+'%). '+(mo<12?'Before the 12-month cliff: 0 vested.':'Cliff passed.');
+ okmsg(m,'Vesting calculated (demo): '+num(v)+' vested.');};
+/* exercise */
+$('exGo').onclick=()=>{const m=$('exMsg'),vested=+$('exVested').value,amt=+$('exAmt').value;
+ if(!(amt>0)){refuse(m,'exercise amount must be positive.');return;}
+ if(amt>vested){refuse(m,'cannot exercise '+num(amt)+' — more than vested balance of '+num(vested)+'.');return;}
+ const cost=amt*0.85,val=amt*2.50;
+ $('exOut').textContent=num(amt)+' options × $0.85 strike = '+money(cost)+' cost. Value at $2.50 = '+money(val)+'. Spread = '+money(val-cost)+' (demo, before any tax — not tax advice).';
+ okmsg(m,'Exercise recorded (demo): '+num(amt)+' shares.');};
+/* transfer */
+$('trGo').onclick=()=>{const m=$('trMsg'),bal=+$('trHolder').value,amt=+$('trAmt').value;
+ if(!(amt>0)){refuse(m,'transfer amount must be positive.');return;}
+ if(amt>bal){refuse(m,'transfer of '+num(amt)+' exceeds holder balance of '+num(bal)+' shares.');return;}
+ const left=bal-amt;
+ $('trOut').textContent='Transfer of '+num(amt)+' shares requested (demo). Holder keeps '+num(left)+' shares ('+(left/FD*100).toFixed(2)+'% of 12,000,000).'+(amt>100000?' Over 100,000 shares: board review required.':'');
+ okmsg(m,amt>100000?'Transfer routed to board review (demo).':'Transfer requested (demo).');};
+/* board guard */
+$('bdGo').onclick=()=>{const m=$('bdMsg'),amt=+$('bdAmt').value,role=$('bdRole').value;
+ if(!(amt>0)){refuse(m,'pool increase must be positive.');return;}
+ if(amt>300000&&role!=='Board'){refuse(m,'board approval guard — a pool increase over 300,000 shares needs board approval; a Manager cannot approve '+num(amt)+'.');return;}
+ $('bdOut').textContent='Pool 1,800,000 + '+num(amt)+' = '+num(1800000+amt)+' reserved shares (demo), approved by '+role+'.';
+ okmsg(m,'Pool increase approved by '+role+' (demo).');};
+/* dilution */
+function dilution(newShares,price){const fd=FD+newShares;return{raised:newShares*price,fd,mira:3600000/fd*100,newPct:newShares/fd*100};}
+$('dilGo').onclick=()=>{const m=$('dilMsg'),n=+$('dilNew').value,p=+$('dilPrice').value;
+ if(!(n>0)||!(p>0)){refuse(m,'new shares and price must be positive.');return;}
+ const r=dilution(n,p);
+ $('dilOut').textContent=num(n)+' new shares at '+money(p)+' = '+money(r.raised)+' raised. Fully diluted 12,000,000 → '+num(r.fd)+'. Mira 3,600,000 / '+num(r.fd)+' = '+r.mira.toFixed(2)+'% (was 30%). New investors '+num(n)+' / '+num(r.fd)+' = '+r.newPct.toFixed(2)+'%.';
+ okmsg(m,'Dilution modelled (demo).');};
+/* waterfall */
+function waterfall(exit){const saPref=6000000,saConv=exit*0.20,seedPref=1350000,seedConv=exit*0.15;
+ return{sa:Math.max(saPref,saConv),saConv,seed:Math.max(seedPref,seedConv),seedConv};}
+$('wfGo').onclick=()=>{const m=$('wfMsg'),exit=+$('wfExit').value;
+ if(!(exit>0)){refuse(m,'exit value must be positive.');return;}
+ const r=waterfall(exit);
+ $('wfOut').textContent='Series A: preference $6,000,000 vs convert 20% × '+money(exit)+' = '+money(r.saConv)+' → '+(r.saConv>=6000000?'convert':'take preference')+' ('+money(r.sa)+'). Seed: preference $1,350,000 vs convert 15% × '+money(exit)+' = '+money(r.seedConv)+' → '+(r.seedConv>=1350000?'convert':'take preference')+' ('+money(r.seed)+'). Founders 45% = '+money(exit*0.45)+'; pool 15% = '+money(exit*0.15)+'; advisors 5% = '+money(exit*0.05)+' (demo, pro-rata view when converting wins).';
+ okmsg(m,'Waterfall run (demo).');};
+/* labs */
+$('lab1Go').onclick=()=>{const m=$('lab1Msg'),n=+$('lab1New').value,p=+$('lab1Price').value;
+ if(!(n>0)||!(p>0)){refuse(m,'new shares and price must be positive.');return;}
+ const r=dilution(n,p);
+ $('lab1Out').textContent=num(n)+' × '+money(p)+' = '+money(r.raised)+' raised; fully diluted '+num(r.fd)+'; Mira 3,600,000 / '+num(r.fd)+' = '+r.mira.toFixed(2)+'%.';
+ okmsg(m,'Lab 1 done (demo).');};
+$('lab2Go').onclick=()=>{const m=$('lab2Msg'),amt=+$('lab2Amt').value,cap=+$('lab2Cap').value;
+ if(!(amt>0)||!(cap>0)){refuse(m,'SAFE amount and cap must be positive — non-positive cap or amount refused.');return;}
+ const r=safeConvert(amt,cap);
+ $('lab2Out').textContent='Price = '+money(cap)+' / 12,000,000 = '+money(r.price)+'; shares = '+money(amt)+' / '+money(r.price)+' = '+num(r.shares)+'.';
+ okmsg(m,'Lab 2 done (demo).');};
+$('lab3Go').onclick=()=>{const m=$('lab3Msg'),amt=+$('lab3Amt').value,strike=+$('lab3Strike').value;
+ if(!(amt>0)||!(strike>0)){refuse(m,'options and strike must be positive.');return;}
+ $('lab3Out').textContent='Cost '+num(amt)+' × '+money(strike)+' = '+money(amt*strike)+'; value at $2.50 = '+money(amt*2.5)+'; spread '+money(amt*2.5-amt*strike)+'.';
+ okmsg(m,'Lab 3 done (demo).');};
+$('lab4Go').onclick=()=>{const m=$('lab4Msg'),exit=+$('lab4Exit').value;
+ if(!(exit>0)){refuse(m,'exit value must be positive.');return;}
+ const r=waterfall(exit);
+ $('lab4Out').textContent='Series A convert '+money(r.saConv)+' vs $6,000,000 preference → '+money(r.sa)+'; Seed convert '+money(r.seedConv)+' vs $1,350,000 preference → '+money(r.seed)+'.';
+ okmsg(m,'Lab 4 done (demo).');};
+$('lab5Go').onclick=()=>{const m=$('lab5Msg'),g=+$('lab5Grant').value,mo=+$('lab5Months').value;
+ if(!(g>0)||!(mo>=0)){refuse(m,'grant must be positive and months cannot be negative.');return;}
+ const v=vestedAt(g,mo);
+ $('lab5Out').textContent=num(g)+' over 48 months = '+num(g/48)+'/month; at '+mo+' months '+num(v)+' vested ('+(v/g*100).toFixed(1)+'%); at 11 months 0 (before cliff).';
+ okmsg(m,'Lab 5 done (demo).');};
+/* phone */
+const PHONE={Shares:'<h3>Mira Rahman</h3><p class="mono" style="font-size:1.3rem">3,600,000 shares · 30%</p><p>Paper value $9,000,000 at $2.50 (demo). Founders together 5,400,000 (45%).</p><div class="bar"><i style="width:30%"></i></div><p class="mut small">12,000,000 fully diluted · 48 stakeholders</p>',
+Vesting:'<h3>Team vesting</h3><p class="mono" style="font-size:1.3rem">720,000 / 1,200,000 vested</p><p>60% vested, 480,000 unvested (40%). Pool available 600,000.</p><div class="bar"><i style="width:60%"></i></div><p class="mut small">4yr / 1yr cliff demo plan</p>',
+Rounds:'<h3>Rounds</h3><p class="mono">Seed $1,350,000 at $0.75<br>Series A $6,000,000 at $2.50</p><p>Post-money $30,000,000. SAFEs outstanding $1,200,000 at $12,000,000 cap (demo).</p>',
+More:'<h3>More</h3><p>409A FMV demo $0.85 · Board guard: pool increase over 300,000 needs board · Data room: 5 document groups · Demo data, not advice.</p>'};
+function phoneTab(t){$('phoneBody').innerHTML=PHONE[t];$$('[data-ptab]').forEach(b=>b.classList.toggle('on',b.dataset.ptab===t));}
+$$('[data-ptab]').forEach(b=>b.onclick=()=>phoneTab(b.dataset.ptab));
+phoneTab('Shares');
+/* quote */
+let qCouponApplied=false;
+function quoteCalc(){const s=+$('qStake').value;const monthly=s*5;const disc=qCouponApplied?0.9:1;
+ return{s,monthly:monthly*disc,yearly:monthly*12*disc};}
+function quoteRender(){$('qOut').textContent=(()=>{const q=quoteCalc();return num(q.s)+' stakeholders × $5 = '+money(q.monthly)+'/month = '+money(q.yearly)+'/year'+(qCouponApplied?' with SHARE10 (10% off).':'. With SHARE10: '+money(q.monthly*0.9)+'/month = '+money(q.yearly*0.9)+'/year.');})();}
+$('qGo').onclick=()=>{const m=$('qMsg'),s=+$('qStake').value;
+ if(!(s>0)){refuse(m,'stakeholders must be positive.');return;}
+ quoteRender();okmsg(m,'Quote calculated (demo).');};
+$('qApply').onclick=()=>{const m=$('qMsg'),c=$('qCoupon').value.trim().toUpperCase();
+ if(qCouponApplied){refuse(m,'double coupon — SHARE10 is already applied.');return;}
+ if(c!=='SHARE10'){refuse(m,'bad coupon — try SHARE10.');return;}
+ qCouponApplied=true;quoteRender();okmsg(m,'SHARE10 applied: 10% off (demo).');};
+/* checkout */
+let coCouponApplied=false,coPaid=false;
+function coTotal(){return coCouponApplied?62.64:69.60;}
+$('coApply').onclick=()=>{const m=$('coMsg'),c=$('coCoupon').value.trim().toUpperCase();
+ if(coCouponApplied){refuse(m,'double coupon — ONGSHO10 is already applied.');return;}
+ if(c!=='ONGSHO10'){refuse(m,'bad coupon — try ONGSHO10.');return;}
+ coCouponApplied=true;
+ $('coOut').textContent='Total today (demo): $62.64 — $87 list, Launch Offer −20% to $69.60, ONGSHO10 to $62.64. bKash/Nagad/card demo rails only — No real payment.';
+ okmsg(m,'ONGSHO10 applied (demo).');};
+$('coBuy').onclick=()=>{const m=$('coMsg');
+ if(coPaid){refuse(m,'already paid — double-pay refused (demo order ONG-215).');return;}
+ const name=$('coName').value.trim(),email=$('coEmail').value.trim(),mobile=$('coMobile').value.trim();
+ if(!name){refuse(m,'name is required.');return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){refuse(m,'invalid email address.');return;}
+ if(!/^01[3-9]\d{8}$/.test(mobile)){refuse(m,'invalid BD mobile — use 11 digits starting 01.');return;}
+ coPaid=true;
+ $('coOut').textContent='Demo order ONG-215 confirmed: '+money(coTotal())+' via '+$('coRail').value+'. No real payment was taken. Buyer customization guide included with delivery (demo).';
+ okmsg(m,'Paid (demo) — order ONG-215.');};
+/* auth + help */
+$('authGo').onclick=()=>{const m=$('authMsg'),email=$('authEmail').value.trim(),otp=$('authOtp').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){refuse(m,'invalid email address.');return;}
+ if(otp!=='0215'){refuse(m,'wrong demo one-time code — hint: 0215.');return;}
+ okmsg(m,'Signed in (demo) as '+email+'.');};
+$('helpQ').addEventListener('input',()=>{const q=$('helpQ').value.toLowerCase();const out=$('helpOut');
+ if(q.includes('vest'))out.textContent='Vesting: 4yr / 1yr cliff demo plan — 0 before month 12, 12,000 at month 12 on a 48,000 grant, then 1,000/month.';
+ else if(q.includes('safe'))out.textContent='SAFE conversion: price = cap / 12,000,000 fully diluted; $12,000,000 cap → $1.00; $1,200,000 → 1,200,000 shares (demo).';
+ else if(q.includes('board')||q.includes('pool'))out.textContent='Board approval guard: pool increase over 300,000 shares needs board approval. Available pool today: 600,000.';
+ else if(q.includes('share10'))out.textContent='SHARE10: 10% off the equity platform quote — 48 stakeholders $240/month → $216/month (demo).';
+ else if(q.includes('ongsho10')||q.includes('coupon'))out.textContent='ONGSHO10: kit checkout $87 → $69.60 Launch Offer −20% → $62.64 (demo).';
+ else if(q.includes('mascot'))out.textContent='Mascot removal: hide it in Settings, or delete the marked forge-signature-mascot block.';
+ else if(q.includes('custom'))out.textContent='CUSTOMIZE block: brand, colors, fonts, logo and demo prices live at the top of the file.';
+ else out.textContent='Try: vesting cliff · SAFE conversion · board approval guard · SHARE10 quote · ONGSHO10 checkout · mascot removal · CUSTOMIZE block.';});
+</script>
+</body>
+</html>

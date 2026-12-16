@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand: CHUKTI (চুক্তি) · Logo text: CHUKTI § · Tagline: Every signature. Every deadline. Kept.
+  Fonts: Fraunces (serif display) + Inter (body) + Hind Siliguri (Bangla) + IBM Plex Mono (contract IDs)
+  Demo prices: kit list $87 · Launch Offer −20% = $69.60 · demo coupon CHUKTI10 = $62.64 · BDT demo rate 124 ($87 = ৳10,788)
+  Demo CLM rates: $18 per user/month + $2.50 per signature envelope · quote coupon SEAL10
+  Colors live in the CSS CUSTOMIZE block below (:root light + [data-theme="dark"] lines).
+===== CUSTOMIZE END ===== -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHUKTI — Contract Lifecycle &amp; E-Sign OS</title>
+<meta name="description" content="24-screen contract lifecycle dashboard: intake, templates, clause library, drafting, redlines, approvals, e-sign room, obligations, renewals, risk, AI review demo, repository, labs and signer phone app. Demo data labelled, not legal advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors — edit here ===== */
+:root{--bg:#f6efe3;--panel:#fffdf7;--panel2:#efe3cf;--ink:#2b1024;--mut:#71586a;--line:#dcc7ae;--plum:#571c46;--plum2:#3b1230;--gold:#c9a227;--seal:#a31621;--bad:#a31621;--good:#146c43;--shadow:0 18px 42px rgba(59,18,48,.18)}
+[data-theme="dark"]{--bg:#1d0f1e;--panel:#2b1830;--panel2:#3a2140;--ink:#f6ead9;--mut:#c4a8bd;--line:#553355;--plum:#d98ac2;--plum2:#f0c6e4;--gold:#e3bc4a;--seal:#ff7a85;--bad:#ff8a94;--good:#5fd598;--shadow:0 18px 42px rgba(0,0,0,.55)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Hind Siliguri",sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 85% -10%,rgba(201,162,39,.20),transparent 42%),repeating-linear-gradient(0deg,transparent 0 31px,rgba(87,28,70,.045) 31px 32px)}
+h1,h2,h3{font-family:Fraunces,serif;margin:0}button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace}.bn{font-family:"Hind Siliguri",sans-serif}.mut{color:var(--mut)}.small{font-size:.86rem}
+.ribbonbar{height:10px;background:linear-gradient(90deg,var(--plum2),var(--seal) 55%,var(--gold))}
+.topwrap{position:sticky;top:0;z-index:50}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 22px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:Fraunces,serif;font-weight:900;letter-spacing:.12em;font-size:1.45rem}.logo b{color:var(--plum)}.logo i{color:var(--gold);font-style:normal}
+.sp{flex:1}.pillbtn{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}
+.pillbtn:hover{border-color:var(--gold);color:var(--plum)}
+.btn{background:var(--plum);color:#fff7e8;border:0;border-radius:4px 14px 4px 14px;padding:11px 18px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--gold)}
+[data-theme="dark"] .btn{color:#2b1024}.btn:hover{background:var(--plum2)}.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.gold{background:var(--gold);color:#2b1024}.btn.sm{padding:8px 13px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.mini{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 11px;cursor:pointer;font-weight:700;font-size:.85rem}.mini:hover{border-color:var(--seal);color:var(--seal)}
+/* TOP ribbon / bookmark-tab nav — CHUKTI identity */
+.ribbonnav{display:flex;gap:4px;overflow-x:auto;padding:8px 14px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:3px double var(--gold);scrollbar-width:thin}
+.ribbonnav button{flex:0 0 auto;border:1.5px solid var(--line);border-bottom:0;background:var(--panel2);color:var(--mut);border-radius:10px 10px 0 0;padding:8px 11px 10px;cursor:pointer;font-weight:700;font-size:.76rem;line-height:1.25;text-align:center;position:relative}
+.ribbonnav button .code{display:block;font-family:"IBM Plex Mono";color:var(--seal);font-size:.64rem;letter-spacing:.1em}
+.ribbonnav button::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border:6px solid transparent;border-bottom-color:transparent}
+.ribbonnav button.on{background:var(--plum);color:#fff7e8;border-color:var(--plum);box-shadow:inset 0 3px 0 var(--gold)}
+.ribbonnav button.on .code{color:var(--gold)}
+.ribbonnav button:hover{color:var(--plum)}.ribbonnav button.on:hover{color:#fff7e8}
+main{max-width:1240px;margin:0 auto;padding:26px 22px 70px;position:relative}
+.screen{display:none;animation:rise .45s ease both}.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.kicker{letter-spacing:.22em;font-weight:800;color:var(--seal);font-size:.78rem;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.3rem);line-height:1.02;margin:10px 0;font-weight:900}
+.hero h1 em{font-style:italic;color:var(--plum)}.hero h1 u{text-decoration:none;box-shadow:inset 0 -.30em 0 color-mix(in srgb,var(--gold) 55%,transparent)}
+.lede{color:var(--mut);font-size:1.05rem;line-height:1.6;max-width:58ch}
+.stitle{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:900;margin:8px 0}
+.stage{perspective:1100px;min-height:390px;position:relative}
+.stack{position:absolute;left:6%;top:4%;width:82%;height:330px;transform-style:preserve-3d;transition:transform .18s ease}
+.page{position:absolute;inset:0;background:#fffdf7;color:#2b1024;border:1.5px solid #dcc7ae;border-radius:4px 18px 4px 4px;padding:22px;box-shadow:0 30px 50px rgba(59,18,48,.30)}
+.page.p2{transform:rotate(-4deg) translate(-16px,10px);background:#f3e7d3}
+.page.p3{transform:rotate(3.5deg) translate(18px,16px);background:#ead9ef}
+.page.p1{transform:rotate(-1deg)}
+.page h3{font-size:1.25rem}.sigline{border-bottom:2px solid #571c46;height:34px;margin:14px 0 4px;position:relative}
+.sigline span{position:absolute;bottom:2px;left:2px;font-family:Fraunces,serif;font-style:italic;color:#571c46;font-size:1.15rem}
+.clauselines i{display:block;height:9px;border-radius:5px;background:#e8dcc8;margin:9px 0}
+.waxseal{position:absolute;right:26px;bottom:30px;width:86px;height:86px;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;background:radial-gradient(circle at 35% 30%,#d43a47,#a31621 58%,#6e0d16);color:#ffe9c9;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:1.5rem;box-shadow:0 12px 24px rgba(163,22,33,.45),inset 0 0 0 4px rgba(255,233,201,.35);animation:floaty 5s ease-in-out infinite;z-index:3}
+.ribbonstrip{position:absolute;left:-8px;top:52px;background:var(--seal);color:#fff7e8;font-weight:800;font-size:.72rem;letter-spacing:.14em;padding:6px 14px;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.25);z-index:3}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.chip{position:absolute;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(8px);border:1.5px solid var(--gold);border-radius:4px 14px 4px 14px;padding:10px 14px;box-shadow:var(--shadow);font-weight:800;animation:floaty 6s ease-in-out infinite;z-index:4}
+.chip span{display:block;font-size:.7rem;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+.sigrule{height:22px;margin:18px 0;background:repeating-linear-gradient(90deg,var(--gold) 0 26px,transparent 26px 34px);opacity:.55;border-top:2px solid var(--plum);border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.kpi,.card{background:var(--panel);border:1.5px solid var(--line);border-radius:4px 18px 4px 18px;padding:18px;box-shadow:var(--shadow)}
+.kpi{border-top:6px solid var(--gold)}.kpi:nth-child(2){border-top-color:var(--plum)}.kpi:nth-child(3){border-top-color:var(--seal)}.kpi:nth-child(4){border-top-color:var(--good)}
+.kpi span{display:block;color:var(--mut);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.kpi strong{display:block;font-family:Fraunces,serif;font-size:1.9rem;margin:6px 0 2px}.kpi small{color:var(--mut)}
+.tilt{transition:transform .18s ease;transform-style:preserve-3d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.card h3{font-size:1.15rem;margin-bottom:8px}.card p{line-height:1.55}
+.tag{display:inline-block;background:color-mix(in srgb,var(--gold) 28%,var(--panel));border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.bar{height:14px;background:var(--panel2);border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--plum),var(--gold));border-radius:8px;transition:width .8s ease}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select,.field input,.field select,.field textarea{border:1.5px solid var(--line);background:var(--panel);border-radius:4px 12px 4px 12px;padding:10px 12px}
+.tools input{flex:1;min-width:160px}.addrow input{flex:1}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.msg{min-height:1.4em;font-weight:700}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-weight:700;font-size:.9rem}
+.out{background:var(--panel2);border:1.5px dashed var(--gold);border-radius:4px 14px 4px 14px;padding:14px;line-height:1.6}
+.phone{width:min(330px,100%);margin:0 auto;background:var(--panel);border:3px solid var(--plum2);border-radius:34px;padding:18px;box-shadow:var(--shadow)}
+.phone .notch{width:90px;height:20px;background:var(--panel2);border-radius:12px;margin:0 auto 14px}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.ptabs button{border:1.5px solid var(--line);background:var(--panel2);border-radius:4px 12px 4px 12px;padding:9px 2px;font-weight:800;font-size:.78rem;cursor:pointer}
+.ptabs button.on{background:var(--plum);color:#fff7e8;border-color:var(--gold)}
+.letter{background:var(--panel);border:1.5px solid var(--line);border-left:8px solid var(--gold);border-radius:4px 16px 4px 16px;padding:18px;line-height:1.65;white-space:pre-line}
+#dirOverlay{position:fixed;inset:0;background:rgba(43,16,36,.66);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:8vh 16px}
+#dirOverlay.on{display:flex}.dirbox{background:var(--panel);border-radius:4px 20px 4px 20px;max-width:760px;width:100%;padding:22px;box-shadow:var(--shadow);max-height:82vh;overflow:auto}
+#dirGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+#dirGrid button{border:1.5px solid var(--line);background:var(--panel2);border-radius:4px 14px 4px 14px;padding:12px;cursor:pointer;font-weight:700;text-align:left}
+#dirGrid button:hover{border-color:var(--gold)}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:95;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(.3);opacity:0}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
+footer{border-top:3px double var(--gold);padding:22px;color:var(--mut);max-width:1240px;margin:0 auto}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}#dirGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){body{padding-bottom:78px}.topwrap{position:static}.ribbonnav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;height:70px;padding:6px 8px;background:var(--panel);border-top:3px double var(--gold);border-bottom:0;align-items:stretch}.ribbonnav button{border-radius:4px 12px 4px 12px;border-bottom:1.5px solid var(--line);min-width:66px}.kpis{grid-template-columns:1fr 1fr}main{padding:18px 14px 50px}.stage{min-height:360px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/chukti-contract-lifecycle-esign-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="CHUKTI — Contract Lifecycle &amp; E-Sign OS">
+<meta property="og:description" content="24-screen contract lifecycle dashboard: intake, templates, clause library, drafting, redlines, approvals, e-sign room, obligations, renewals, risk, AI review demo, repository, labs and signer phone app. Demo data labelled, not legal advice.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/chukti-contract-lifecycle-esign-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p214.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CHUKTI — Contract Lifecycle &amp; E-Sign OS">
+<meta name="twitter:description" content="24-screen contract lifecycle dashboard: intake, templates, clause library, drafting, redlines, approvals, e-sign room, obligations, renewals, risk, AI review demo, repository, labs and signer phone app. Demo data labelled, not legal advice.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p214.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "CHUKTI — Contract Lifecycle & E-Sign OS", "description": "24-screen contract lifecycle dashboard: intake, templates, clause library, drafting, redlines, approvals, e-sign room, obligations, renewals, risk, AI review demo, repository, labs and signer phone app. Demo data labelled, not legal advice.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p214.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/chukti-contract-lifecycle-esign-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/chukti-contract-lifecycle-esign-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<div class="ribbonbar" aria-hidden="true"></div>
+<div class="topwrap"><header class="topbar"><div class="logo">CHUK<b>TI</b><i> §</i></div><span class="mut small">Contract Lifecycle &amp; E-Sign OS · চুক্তি · demo data labelled · not legal advice</span><div class="sp"></div>
+<button class="pillbtn" id="dirBtn">Ctrl+K · 24 screens</button><button class="pillbtn" id="langBtn">EN / বাংলা</button><button class="pillbtn" id="curBtn">USD / ৳</button><button class="pillbtn" id="themeBtn">Dark / Light</button>
+<button class="btn gold sm" data-go="pricing">Get this kit · <span class="price87">$87</span></button></header>
+<nav class="ribbonnav" aria-label="Bookmark tab navigation"><button data-go="overview" class="on"><span class="code">§01</span>Overview</button><button data-go="contracts" class=""><span class="code">§02</span>Contracts</button><button data-go="contract" class=""><span class="code">§03</span>Contract detail</button><button data-go="intake" class=""><span class="code">§04</span>Intake</button><button data-go="templates" class=""><span class="code">§05</span>Template library</button><button data-go="clauses" class=""><span class="code">§06</span>Clause library</button><button data-go="drafting" class=""><span class="code">§07</span>Drafting editor</button><button data-go="redlines" class=""><span class="code">§08</span>Redlines</button><button data-go="approvals" class=""><span class="code">§09</span>Approvals</button><button data-go="esign" class=""><span class="code">§10</span>E-sign room</button><button data-go="counterparty" class=""><span class="code">§11</span>Counterparty portal</button><button data-go="obligations" class=""><span class="code">§12</span>Obligations</button><button data-go="renewals" class=""><span class="code">§13</span>Renewals</button><button data-go="amendments" class=""><span class="code">§14</span>Amendments</button><button data-go="risk" class=""><span class="code">§15</span>Risk</button><button data-go="aireview" class=""><span class="code">§16</span>AI review</button><button data-go="repository" class=""><span class="code">§17</span>Repository search</button><button data-go="analytics" class=""><span class="code">§18</span>Analytics</button><button data-go="labs" class=""><span class="code">§19</span>Chukti labs</button><button data-go="phone" class=""><span class="code">§20</span>Signer phone app</button><button data-go="letters" class=""><span class="code">§21</span>EN / Bangla letters</button><button data-go="quote" class=""><span class="code">§22</span>CLM quote builder</button><button data-go="pricing" class=""><span class="code">§23</span>Kit pricing</button><button data-go="settings" class=""><span class="code">§24</span>Settings</button></nav></div><main><section class="screen" id="scr-overview" data-label="Overview">
+<div class="hero"><div><p class="kicker">Contract lifecycle · demo portfolio</p>
+<h1>Every <em>signature.</em><br>Every deadline.<br><u>Kept.</u></h1>
+<p class="lede">CHUKTI runs the full contract lifecycle for legal-ops, sales-ops, procurement teams, law firms, agencies and freelancers: intake becomes a draft, drafts survive redlines and approvals, signatures land in the e-sign room, and obligations and renewals never quietly expire. Demo figures, labelled demo — not legal advice.</p>
+<p><button class="btn" data-go="intake">New contract request</button> <button class="btn ghost" data-go="esign">Open e-sign room</button></p>
+<p class="small mut">2,400 contracts in repository · 1,800 active (75%) · 360 in flight (15%) · 240 archived (10%) · median cycle 6.5 days</p></div>
+<div class="stage" id="stage"><div class="stack" id="stack">
+<div class="page p3"></div><div class="page p2"></div>
+<div class="page p1"><div class="ribbonstrip">OUT FOR SIGNATURE · DEMO</div>
+<p class="mono small" style="color:#71586a">CTR-2026-0847</p>
+<h3>Master Services Agreement</h3>
+<p class="small" style="color:#71586a">Padma Textiles · $96,000 over 24 months · $4,000/month</p>
+<div class="clauselines"><i style="width:92%"></i><i style="width:78%"></i><i style="width:86%"></i><i style="width:64%"></i></div>
+<div class="sigline"><span>R. Chowdhury</span></div><p class="small" style="color:#71586a">Signed · 2 of 3 signers</p>
+<div class="sigline"><span></span></div><p class="small" style="color:#a31621">Awaiting counterparty signature</p>
+<div class="waxseal">§</div></div></div>
+<div class="chip" style="right:0;top:2%"><span>Signatures completed</span>92% · 1,150 of 1,250</div>
+<div class="chip" style="left:0;bottom:2%;animation-delay:1.2s"><span>Renewal value at risk</span>$288,000 · 36 contracts</div></div></div>
+<div class="sigrule" aria-hidden="true"></div>
+<div class="kpis"><div class="kpi tilt"><span>Contracts in repository</span><strong data-count="2400">2,400</strong><small>1,800 active · 360 in flight · 240 archived</small></div><div class="kpi tilt"><span>Value under management</span><strong data-count="14400000">$14,400,000</strong><small>1,800 active × $8,000 avg annual value ($14.4M)</small></div><div class="kpi tilt"><span>Median cycle time</span><strong data-count="6.5">6.5 days</strong><small>draft 1.5 + approval 2.0 + negotiation 2.0 + signing 1.0</small></div><div class="kpi tilt"><span>Signature completion</span><strong data-count="92">92%</strong><small>1,150 of 1,250 envelopes · 75 pending · 25 declined/expired</small></div></div>
+<div class="grid3 reveal">
+<div class="card tilt"><h3>Needs attention</h3><p><span class="tag">Renewal risk</span> 36 of 180 renewals in 90 days have no owner — $288,000 at risk.</p><p><span class="tag">Overdue</span> 180 of 3,600 obligations overdue (5%), 36 of them critical.</p><p><span class="tag">Deviation</span> 120 clause deviations still awaiting approval.</p></div>
+<div class="card tilt"><h3>Portfolio mix (demo)</h3><p>Sales / MSA 720 contracts (30%)</p><div class="bar"><i style="width:30%"></i></div><p>NDA 600 (25%) · Vendor 480 (20%) · Employment &amp; freelancer 360 (15%) · Lease &amp; other 240 (10%)</p><div class="bar"><i style="width:25%"></i></div></div>
+<div class="card tilt"><h3>Hero contract</h3><p><strong>Padma Textiles MSA</strong> <span class="mono">CTR-2026-0847</span></p><p>$96,000 over 24 months = <strong>$4,000/month</strong> · $48,000/year · liability cap $48,000 (12 months of fees) · renewal notice by <strong>2 Oct 2027</strong> (90 days before 31 Dec 2027).</p></div>
+</div></section><section class="screen" id="scr-contracts" data-label="Contracts"><p class="kicker">Register · portfolio</p><h2 class="stitle">Contracts</h2><p class="lede">Every contract in one register — 2,400 in the demo repository. Search, filter, sort, add, advance and Export CSV; duplicate IDs are refused with the exact reason.</p><div class="kpis"><div class="kpi tilt"><span>Active</span><strong data-count="1800">1,800</strong><small>75% of 2,400 contracts</small></div><div class="kpi tilt"><span>In flight</span><strong data-count="360">360</strong><small>15% drafting, negotiating, approving or signing</small></div><div class="kpi tilt"><span>Archived</span><strong data-count="240">240</strong><small>10% expired or terminated</small></div><div class="kpi tilt"><span>Avg annual value</span><strong data-count="8000">$8,000</strong><small>$14,400,000 / 1,800 active contracts</small></div></div><div class="card reg" data-reg="contracts"><div class="reghead"><h3>Contracts register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="contracts-q" placeholder="Search contract…" aria-label="Search contracts"><select id="contracts-f" aria-label="Filter contracts"><option value="">All statuses</option></select><button class="mini" data-sort="contracts">Sort by value</button><button class="mini" data-csv="contracts">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value / count</th><th>Action</th></tr></thead><tbody id="contracts-table"><tr><td class="mono">CTR-2026-0847</td><td>Padma Textiles · Master Services Agreement</td><td><span class="tag">Out for signature</span></td><td class="mono">96,000</td><td><button class="mini" data-advance="contracts:CTR-2026-0847">Advance</button></td></tr><tr><td class="mono">CTR-2026-0846</td><td>Bengal Retail · Mutual NDA</td><td><span class="tag">Signed</span></td><td class="mono">0</td><td><button class="mini" data-advance="contracts:CTR-2026-0846">Advance</button></td></tr><tr><td class="mono">CTR-2026-0845</td><td>Aranya Apparel · Vendor agreement</td><td><span class="tag">Active</span></td><td class="mono">48,000</td><td><button class="mini" data-advance="contracts:CTR-2026-0845">Advance</button></td></tr><tr><td class="mono">CTR-2026-0844</td><td>Delta Logistics · Service level agreement</td><td><span class="tag">Active</span></td><td class="mono">72,000</td><td><button class="mini" data-advance="contracts:CTR-2026-0844">Advance</button></td></tr><tr><td class="mono">CTR-2026-0843</td><td>Mira Rahman · Freelancer agreement</td><td><span class="tag">Signed</span></td><td class="mono">18,000</td><td><button class="mini" data-advance="contracts:CTR-2026-0843">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="contracts-newid" placeholder="New ID e.g. NEW-9999"><input id="contracts-newname" placeholder="New contract name"><input id="contracts-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="contracts">Add contract</button></div>
+<p class="msg" id="contracts-msg" role="status"></p></div></section><section class="screen" id="scr-contract" data-label="Contract detail"><p class="kicker">Hero contract · demo</p><h2 class="stitle">Contract detail</h2><p class="lede">CTR-2026-0847 — Padma Textiles Master Services Agreement. Every date, fee and cap below multiplies out exactly; this is demo data, not legal advice.</p>
+<div class="grid2"><div class="card"><h3>CTR-2026-0847 · Master Services Agreement</h3>
+<p><span class="tag">Out for signature</span> <span class="tag">2 of 3 signers signed</span></p>
+<p>Counterparty: <strong>Padma Textiles</strong> (fictional, demo) · Owner: Legal Ops · Template TPL-MSA-01 v4.2</p>
+<p>Term: <strong>1 Jan 2026 – 31 Dec 2027</strong> (24 months) · Total value <strong>$96,000</strong> = $4,000/month = $48,000/year</p>
+<p>Payment: Net 30 · late fee 1.5%/month on $4,000 = <strong>$60/month</strong></p>
+<p>Liability cap: 12 months of fees = <strong>$48,000</strong> · Confidentiality: 3 years</p>
+<p>Auto-renewal: 12-month terms · notice period 90 days · <strong>notice deadline 2 Oct 2027</strong> (90 days before 31 Dec 2027)</p>
+<div class="sigline"><span>R. Chowdhury</span></div><p class="small mut">Our signatory · signed (demo)</p>
+<div class="sigline"><span></span></div><p class="small" style="color:var(--seal)">Counterparty signatory · awaiting — finish in the e-sign room</p>
+<p><button class="btn" data-go="esign">Go to e-sign room</button> <button class="btn ghost" data-go="renewals">Renewal maths</button></p></div>
+<div class="card"><h3>Lifecycle timeline (demo)</h3>
+<p>Intake REQ-3101 → triaged → drafted from TPL-MSA-01 → 24 redlines (18 accepted, 6 open) → approvals → envelope ENV-7841 out for signature.</p>
+<div class="bar"><i style="width:75%"></i></div><p class="small mut">Redlines accepted 18 of 24 (75%) · 6 open (25%)</p>
+<div class="bar"><i style="width:92%"></i></div><p class="small mut">Portfolio signature completion 92% (1,150 of 1,250 envelopes)</p>
+<div class="out">Cycle maths: draft 1.5 days + approval 2.0 + negotiation 2.0 + signing 1.0 = <strong>6.5 days median</strong>, half the old 13.0-day email-and-spreadsheet cycle (50% faster).</div>
+<p class="mut small">Obligations on this contract: monthly invoice $4,000 (OBL-901, due in 6 days) · quarterly service review · insurance certificate on file.</p></div></div></section><section class="screen" id="scr-intake" data-label="Intake & requests"><p class="kicker">Lifecycle · step 1</p><h2 class="stitle">Intake & requests</h2><p class="lede">240 requests in the demo month: 216 triaged (90%), 24 waiting (10%). Value decides the route — over $50,000 goes to legal review, the rest fast-tracks.</p>
+<div class="grid2"><div class="card"><h3>New contract request (demo)</h3>
+<div class="field"><label for="inId">Request ID</label><input id="inId" value="REQ-3106"></div>
+<div class="field"><label for="inParty">Counterparty</label><input id="inParty" value="Karnaphuli Foods"></div>
+<div class="field"><label for="inValue">Contract value ($)</label><input id="inValue" type="number" value="64000"></div>
+<p><button class="btn" id="inGo">Submit request</button></p><p class="msg" id="inMsg" role="status"></p></div>
+<div class="card"><h3>Routing rule (demo)</h3><div class="out" id="inOut">Value over $50,000 → legal review queue. $50,000 or under → fast track with an approved template. Duplicate request IDs and missing counterparties are refused.</div>
+<p class="mut small">Intake this month: 240 requests · 216 triaged (90%) · 24 waiting (10%).</p></div></div><div class="card reg" data-reg="intake"><div class="reghead"><h3>Intake request register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="intake-q" placeholder="Search request…" aria-label="Search intake"><select id="intake-f" aria-label="Filter intake"><option value="">All statuses</option></select><button class="mini" data-sort="intake">Sort by value</button><button class="mini" data-csv="intake">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value / count</th><th>Action</th></tr></thead><tbody id="intake-table"><tr><td class="mono">REQ-3101</td><td>Padma Textiles · MSA renewal</td><td><span class="tag">Legal review</span></td><td class="mono">96,000</td><td><button class="mini" data-advance="intake:REQ-3101">Advance</button></td></tr><tr><td class="mono">REQ-3102</td><td>Bengal Retail · NDA</td><td><span class="tag">Fast track</span></td><td class="mono">0</td><td><button class="mini" data-advance="intake:REQ-3102">Advance</button></td></tr><tr><td class="mono">REQ-3103</td><td>Aranya Apparel · vendor onboarding</td><td><span class="tag">Triaged</span></td><td class="mono">48,000</td><td><button class="mini" data-advance="intake:REQ-3103">Advance</button></td></tr><tr><td class="mono">REQ-3104</td><td>Sora Living · office lease</td><td><span class="tag">Waiting on requester</span></td><td class="mono">36,000</td><td><button class="mini" data-advance="intake:REQ-3104">Advance</button></td></tr><tr><td class="mono">REQ-3105</td><td>Karnaphuli Foods · distribution</td><td><span class="tag">Legal review</span></td><td class="mono">64,000</td><td><button class="mini" data-advance="intake:REQ-3105">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="intake-newid" placeholder="New ID e.g. NEW-9999"><input id="intake-newname" placeholder="New request name"><input id="intake-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="intake">Add request</button></div>
+<p class="msg" id="intake-msg" role="status"></p></div></section><section class="screen" id="scr-templates" data-label="Template library"><p class="kicker">Library · approved paper</p><h2 class="stitle">Template library</h2><p class="lede">48 approved templates in the demo library; the five workhorses below cover the whole 2,400-contract portfolio mix: 720 + 600 + 480 + 360 + 240.</p><div class="kpis"><div class="kpi tilt"><span>Templates</span><strong data-count="48">48</strong><small>approved demo library</small></div><div class="kpi tilt"><span>MSA uses</span><strong data-count="720">720</strong><small>30% of portfolio</small></div><div class="kpi tilt"><span>NDA uses</span><strong data-count="600">600</strong><small>25% of portfolio</small></div><div class="kpi tilt"><span>Vendor uses</span><strong data-count="480">480</strong><small>20% of portfolio</small></div></div><div class="card reg" data-reg="templates"><div class="reghead"><h3>Template library register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="templates-q" placeholder="Search template…" aria-label="Search templates"><select id="templates-f" aria-label="Filter templates"><option value="">All statuses</option></select><button class="mini" data-sort="templates">Sort by value</button><button class="mini" data-csv="templates">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value / count</th><th>Action</th></tr></thead><tbody id="templates-table"><tr><td class="mono">TPL-MSA-01</td><td>Master Services Agreement · v4.2</td><td><span class="tag">Approved</span></td><td class="mono">720</td><td><button class="mini" data-advance="templates:TPL-MSA-01">Advance</button></td></tr><tr><td class="mono">TPL-NDA-01</td><td>Mutual NDA · v3.0</td><td><span class="tag">Approved</span></td><td class="mono">600</td><td><button class="mini" data-advance="templates:TPL-NDA-01">Advance</button></td></tr><tr><td class="mono">TPL-VEN-01</td><td>Vendor agreement · v2.6</td><td><span class="tag">Approved</span></td><td class="mono">480</td><td><button class="mini" data-advance="templates:TPL-VEN-01">Advance</button></td></tr><tr><td class="mono">TPL-FRE-01</td><td>Freelancer agreement · v2.1</td><td><span class="tag">Approved</span></td><td class="mono">360</td><td><button class="mini" data-advance="templates:TPL-FRE-01">Advance</button></td></tr><tr><td class="mono">TPL-LEA-01</td><td>Office lease · v1.8</td><td><span class="tag">In review</span></td><td class="mono">240</td><td><button class="mini" data-advance="templates:TPL-LEA-01">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="templates-newid" placeholder="New ID e.g. NEW-9999"><input id="templates-newname" placeholder="New template name"><input id="templates-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="templates">Add template</button></div>
+<p class="msg" id="templates-msg" role="status"></p></div>
+<div class="card"><h3>Start from a template</h3><p>Picking a template opens the drafting editor with its clauses and variables pre-loaded — no blank-page contracts, no last-year&rsquo;s file renamed.</p>
+<p><button class="btn" data-go="drafting">Open drafting editor</button></p></div></section><section class="screen" id="scr-clauses" data-label="Clause library"><p class="kicker">Library · approved language</p><h2 class="stitle">Clause library</h2><p class="lede">120 clauses in the demo library. 12,000 clause instances reviewed across the portfolio: 11,040 standard (92%), 960 deviations (8%) — 840 approved, 120 pending.</p><div class="kpis"><div class="kpi tilt"><span>Clauses</span><strong data-count="120">120</strong><small>approved demo library</small></div><div class="kpi tilt"><span>Instances reviewed</span><strong data-count="12000">12,000</strong><small>across 2,400 contracts</small></div><div class="kpi tilt"><span>Standard</span><strong data-count="92">92%</strong><small>11,040 of 12,000 instances</small></div><div class="kpi tilt"><span>Deviation rate</span><strong data-count="8">8.0%</strong><small>960 deviations · 840 approved · 120 pending</small></div></div><div class="card reg" data-reg="clauses"><div class="reghead"><h3>Clause library register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="clauses-q" placeholder="Search clause…" aria-label="Search clauses"><select id="clauses-f" aria-label="Filter clauses"><option value="">All statuses</option></select><button class="mini" data-sort="clauses">Sort by value</button><button class="mini" data-csv="clauses">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value / count</th><th>Action</th></tr></thead><tbody id="clauses-table"><tr><td class="mono">CLS-LIAB-01</td><td>Liability cap · 12 months of fees</td><td><span class="tag">Standard</span></td><td class="mono">1,840</td><td><button class="mini" data-advance="clauses:CLS-LIAB-01">Advance</button></td></tr><tr><td class="mono">CLS-PAY-01</td><td>Payment terms · Net 30</td><td><span class="tag">Standard</span></td><td class="mono">1,720</td><td><button class="mini" data-advance="clauses:CLS-PAY-01">Advance</button></td></tr><tr><td class="mono">CLS-TERM-01</td><td>Termination for convenience · 90 days</td><td><span class="tag">Standard</span></td><td class="mono">1,490</td><td><button class="mini" data-advance="clauses:CLS-TERM-01">Advance</button></td></tr><tr><td class="mono">CLS-CONF-01</td><td>Confidentiality · 3 years</td><td><span class="tag">Standard</span></td><td class="mono">2,010</td><td><button class="mini" data-advance="clauses:CLS-CONF-01">Advance</button></td></tr><tr><td class="mono">CLS-RENEW-01</td><td>Auto-renewal with 90-day notice</td><td><span class="tag">Fallback approved</span></td><td class="mono">960</td><td><button class="mini" data-advance="clauses:CLS-RENEW-01">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="clauses-newid" placeholder="New ID e.g. NEW-9999"><input id="clauses-newname" placeholder="New clause name"><input id="clauses-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="clauses">Add clause</button></div>
+<p class="msg" id="clauses-msg" role="status"></p></div></section><section class="screen" id="scr-drafting" data-label="Drafting editor"><p class="kicker">Lifecycle · step 2</p><h2 class="stitle">Drafting editor</h2><p class="lede">Generate a first draft from an approved template. Variables are checked before anything is produced — an empty counterparty or a non-positive value is refused.</p>
+<div class="grid2"><div class="card"><h3>Generate draft (demo)</h3>
+<div class="field"><label for="drTemplate">Template</label><select id="drTemplate"><option>TPL-MSA-01 · Master Services Agreement</option><option>TPL-NDA-01 · Mutual NDA</option><option>TPL-VEN-01 · Vendor agreement</option><option>TPL-FRE-01 · Freelancer agreement</option></select></div>
+<div class="field"><label for="drParty">Counterparty name</label><input id="drParty" value="Padma Textiles"></div>
+<div class="field"><label for="drValue">Total value ($)</label><input id="drValue" type="number" value="96000"></div>
+<div class="field"><label for="drTerm">Term (months)</label><input id="drTerm" type="number" value="24"></div>
+<p><button class="btn" id="drGo">Generate draft</button></p><p class="msg" id="drMsg" role="status"></p></div>
+<div class="card"><h3>Draft preview</h3><div class="out" id="drOut">Master Services Agreement between our company and Padma Textiles · $96,000 over 24 months = $4,000/month · liability cap $48,000 (12 months of fees) · Net 30 · 90-day renewal notice. Demo draft — a human reviews before it leaves the building.</div>
+<p class="mut small">Standard clauses inserted: CLS-LIAB-01, CLS-PAY-01, CLS-TERM-01, CLS-CONF-01, CLS-RENEW-01.</p></div></div></section><section class="screen" id="scr-redlines" data-label="Redlines"><p class="kicker">Lifecycle · step 3</p><h2 class="stitle">Redlines & negotiation</h2><p class="lede">CTR-2026-0847 negotiation: 24 redlines, 18 accepted (75%), 6 still open (25%). Accept an open redline by ID — unknown or already-accepted IDs are refused.</p>
+<div class="grid2"><div class="card"><h3>Resolve a redline (demo)</h3>
+<p>Open redlines: <span class="mono">R-19 · R-20 · R-21 · R-22 · R-23 · R-24</span></p>
+<div class="field"><label for="rlId">Redline ID</label><input id="rlId" value="R-19"></div>
+<p><button class="btn" id="rlGo">Accept redline</button></p><p class="msg" id="rlMsg" role="status"></p></div>
+<div class="card"><h3>Negotiation state</h3><div class="out" id="rlOut">18 of 24 redlines accepted (75%) · 6 open (25%). Biggest open item: liability cap — counterparty asks 24 months, our standard is 12 months ($48,000 on this contract).</div>
+<p class="mut small">Anything beyond the approved fallback needs a deviation approval — see Approvals.</p></div></div></section><section class="screen" id="scr-approvals" data-label="Approvals"><p class="kicker">Lifecycle · step 4</p><h2 class="stitle">Approvals</h2><p class="lede">900 approval requests in the demo period: 810 approved (90%), 72 pending (8%), 18 rejected (2%). Deviations beyond fallback need the right approver — the guard below refuses the wrong role.</p>
+<div class="grid2"><div class="card"><h3>Deviation approval guard (demo)</h3>
+<p>CTR-2026-0847 asks for a liability cap above the 12-month standard ($48,000). Anything over 12 months needs VP approval.</p>
+<div class="field"><label for="apCap">Requested liability cap (months of fees)</label><input id="apCap" type="number" value="24"></div>
+<div class="field"><label for="apRole">Approver role</label><select id="apRole"><option value="manager">Manager</option><option value="vp">VP Legal</option></select></div>
+<p><button class="btn" id="apGo">Approve deviation</button></p><p class="msg" id="apMsg" role="status"></p></div>
+<div class="card"><h3>Envelope approval (demo)</h3>
+<p>Envelope <span class="mono">ENV-7841</span> for CTR-2026-0847 cannot be signed until it is approved here. Signing before approval is refused in the e-sign room.</p>
+<p><button class="btn gold" id="apHero">Approve ENV-7841 for signature</button></p><p class="msg" id="apHeroMsg" role="status"></p>
+<p class="mut small">Approval SLA in this demo: 2.0 days of the 6.5-day median cycle.</p></div></div><div class="card reg" data-reg="approvals"><div class="reghead"><h3>Approval register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="approvals-q" placeholder="Search approval…" aria-label="Search approvals"><select id="approvals-f" aria-label="Filter approvals"><option value="">All statuses</option></select><button class="mini" data-sort="approvals">Sort by value</button><button class="mini" data-csv="approvals">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value / count</th><th>Action</th></tr></thead><tbody id="approvals-table"><tr><td class="mono">APR-501</td><td>CTR-2026-0847 · liability deviation</td><td><span class="tag">Pending VP</span></td><td class="mono">96,000</td><td><button class="mini" data-advance="approvals:APR-501">Advance</button></td></tr><tr><td class="mono">APR-502</td><td>CTR-2026-0845 · vendor terms</td><td><span class="tag">Approved</span></td><td class="mono">48,000</td><td><button class="mini" data-advance="approvals:APR-502">Advance</button></td></tr><tr><td class="mono">APR-503</td><td>CTR-2026-0844 · SLA credits</td><td><span class="tag">Approved</span></td><td class="mono">72,000</td><td><button class="mini" data-advance="approvals:APR-503">Advance</button></td></tr><tr><td class="mono">APR-504</td><td>REQ-3105 · distribution exclusivity</td><td><span class="tag">Pending legal</span></td><td class="mono">64,000</td><td><button class="mini" data-advance="approvals:APR-504">Advance</button></td></tr><tr><td class="mono">APR-505</td><td>TPL-LEA-01 · lease template v1.8</td><td><span class="tag">In review</span></td><td class="mono">36,000</td><td><button class="mini" data-advance="approvals:APR-505">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="approvals-newid" placeholder="New ID e.g. NEW-9999"><input id="approvals-newname" placeholder="New approval name"><input id="approvals-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="approvals">Add approval</button></div>
+<p class="msg" id="approvals-msg" role="status"></p></div></section><section class="screen" id="scr-esign" data-label="E-sign room"><p class="kicker">Lifecycle · step 5</p><h2 class="stitle">E-sign room</h2><p class="lede">1,250 envelopes sent in the demo period: 1,150 completed (92%), 75 pending (6%), 25 declined or expired (2%). Expired links and signing before approval are refused.</p>
+<div class="grid2"><div class="card"><h3>Sign envelope (demo)</h3>
+<div class="field"><label for="esEnv">Envelope</label><select id="esEnv"><option value="ENV-7841">ENV-7841 · CTR-2026-0847 · link valid</option><option value="ENV-7700">ENV-7700 · CTR-2026-0790 · link expired</option></select></div>
+<div class="field"><label for="esName">Signer name</label><input id="esName" value="Padma Textiles signatory"></div>
+<p><button class="btn" id="esGo">Sign now (demo)</button></p><p class="msg" id="esMsg" role="status"></p></div>
+<div class="card"><h3>Envelope state</h3><div class="out" id="esOut">ENV-7841 · CTR-2026-0847 · 2 of 3 signers signed · awaiting counterparty · audit trail on · demo signature, no real document is signed.</div>
+<div class="sigline"><span>R. Chowdhury</span></div><p class="small mut">Signed (demo)</p>
+<div class="sigline"><span></span></div><p class="small" style="color:var(--seal)">Awaiting counterparty signature</p>
+<p class="mut small">Reminders lift completion: portfolio completion is 92% (1,150 of 1,250).</p></div></div></section><section class="screen" id="scr-counterparty" data-label="Counterparty portal"><p class="kicker">Outside the walls</p><h2 class="stitle">Counterparty portal</h2><p class="lede">640 counterparties in the demo portal: 576 verified (90%), 64 pending verification (10%). A signer email must match the counterparty&rsquo;s verified domain.</p>
+<div class="grid2"><div class="card"><h3>Verify signer (demo)</h3>
+<p>Padma Textiles verified domain: <span class="mono">padmatextiles.example</span></p>
+<div class="field"><label for="cpEmail">Signer email</label><input id="cpEmail" value="signer@padmatextiles.example"></div>
+<p><button class="btn" id="cpGo">Verify signer</button></p><p class="msg" id="cpMsg" role="status"></p></div>
+<div class="card"><h3>What counterparties see</h3><p>Their contracts, pending signatures, renewal dates and obligation deadlines — nothing else. CTR-2026-0847 shows as: awaiting your signature, $96,000 over 24 months, notice deadline 2 Oct 2027.</p>
+<p class="mut small">Wrong-domain emails are refused so a look-alike address can never sign.</p></div></div><div class="card reg" data-reg="counterparties"><div class="reghead"><h3>Counterparty register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="counterparties-q" placeholder="Search counterparty…" aria-label="Search counterparties"><select id="counterparties-f" aria-label="Filter counterparties"><option value="">All statuses</option></select><button class="mini" data-sort="counterparties">Sort by value</button><button class="mini" data-csv="counterparties">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value / count</th><th>Action</th></tr></thead><tbody id="counterparties-table"><tr><td class="mono">CP-101</td><td>Padma Textiles · Dhaka</td><td><span class="tag">Verified</span></td><td class="mono">14</td><td><button class="mini" data-advance="counterparties:CP-101">Advance</button></td></tr><tr><td class="mono">CP-102</td><td>Bengal Retail · Chattogram</td><td><span class="tag">Verified</span></td><td class="mono">9</td><td><button class="mini" data-advance="counterparties:CP-102">Advance</button></td></tr><tr><td class="mono">CP-103</td><td>Aranya Apparel · Gazipur</td><td><span class="tag">Verified</span></td><td class="mono">11</td><td><button class="mini" data-advance="counterparties:CP-103">Advance</button></td></tr><tr><td class="mono">CP-104</td><td>Delta Logistics · Narayanganj</td><td><span class="tag">Pending verification</span></td><td class="mono">7</td><td><button class="mini" data-advance="counterparties:CP-104">Advance</button></td></tr><tr><td class="mono">CP-105</td><td>Sora Living · Dhaka</td><td><span class="tag">Verified</span></td><td class="mono">5</td><td><button class="mini" data-advance="counterparties:CP-105">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="counterparties-newid" placeholder="New ID e.g. NEW-9999"><input id="counterparties-newname" placeholder="New counterparty name"><input id="counterparties-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="counterparties">Add counterparty</button></div>
+<p class="msg" id="counterparties-msg" role="status"></p></div></section><section class="screen" id="scr-obligations" data-label="Obligations"><p class="kicker">After signature</p><h2 class="stitle">Obligations</h2><p class="lede">3,600 obligations tracked: 3,420 on time (95%), 180 overdue (5%), 36 of the overdue critical. Escalate an overdue obligation — one that is not overdue cannot be escalated.</p>
+<div class="grid2"><div class="card"><h3>Escalate obligation (demo)</h3>
+<p>OBL-902 · Delta Logistics uptime report · overdue 12 days.</p>
+<div class="field"><label for="obDays">Days overdue</label><input id="obDays" type="number" value="12"></div>
+<p><button class="btn" id="obGo">Escalate OBL-902</button></p><p class="msg" id="obMsg" role="status"></p></div>
+<div class="card"><h3>Escalation ladder (demo)</h3><div class="out">1–29 days overdue → escalate to obligation owner&rsquo;s manager. 30+ days → critical, escalate to VP. Double-escalating the same obligation is refused.</div>
+<p class="mut small">On-time rate 95% (3,420 of 3,600) · overdue 180 (5%) · critical 36.</p></div></div><div class="card reg" data-reg="obligations"><div class="reghead"><h3>Obligation register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="obligations-q" placeholder="Search obligation…" aria-label="Search obligations"><select id="obligations-f" aria-label="Filter obligations"><option value="">All statuses</option></select><button class="mini" data-sort="obligations">Sort by value</button><button class="mini" data-csv="obligations">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value / count</th><th>Action</th></tr></thead><tbody id="obligations-table"><tr><td class="mono">OBL-901</td><td>Padma Textiles · monthly invoice $4,000</td><td><span class="tag">Due in 6 days</span></td><td class="mono">4,000</td><td><button class="mini" data-advance="obligations:OBL-901">Advance</button></td></tr><tr><td class="mono">OBL-902</td><td>Delta Logistics · uptime report</td><td><span class="tag">Overdue 12 days</span></td><td class="mono">0</td><td><button class="mini" data-advance="obligations:OBL-902">Advance</button></td></tr><tr><td class="mono">OBL-903</td><td>Aranya Apparel · insurance certificate</td><td><span class="tag">Overdue 3 days</span></td><td class="mono">0</td><td><button class="mini" data-advance="obligations:OBL-903">Advance</button></td></tr><tr><td class="mono">OBL-904</td><td>Bengal Retail · confidentiality audit</td><td><span class="tag">On track</span></td><td class="mono">0</td><td><button class="mini" data-advance="obligations:OBL-904">Advance</button></td></tr><tr><td class="mono">OBL-905</td><td>Sora Living · rent escalation notice</td><td><span class="tag">Due in 30 days</span></td><td class="mono">3,000</td><td><button class="mini" data-advance="obligations:OBL-905">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="obligations-newid" placeholder="New ID e.g. NEW-9999"><input id="obligations-newname" placeholder="New obligation name"><input id="obligations-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="obligations">Add obligation</button></div>
+<p class="msg" id="obligations-msg" role="status"></p></div></section><section class="screen" id="scr-renewals" data-label="Renewals & expiry"><p class="kicker">After signature</p><h2 class="stitle">Renewals & expiry</h2><p class="lede">180 contracts renew in the next 90 days, worth $1,440,000 (180 × $8,000 average). 36 have no owner — $288,000 (20%) at risk of silent auto-renewal or silent lapse.</p>
+<div class="grid2"><div class="card"><h3>Notice-window maths (demo)</h3>
+<div class="field"><label for="rnDays">Days until expiry</label><input id="rnDays" type="number" value="120"></div>
+<div class="field"><label for="rnNotice">Notice period (days)</label><input id="rnNotice" type="number" value="90"></div>
+<p><button class="btn" id="rnGo">Check notice window</button></p><p class="msg" id="rnMsg" role="status"></p></div>
+<div class="card"><h3>Hero renewal</h3><div class="out" id="rnOut">CTR-2026-0847 expires 31 Dec 2027 · 90-day notice · deadline 2 Oct 2027. With 120 days to expiry and a 90-day notice period, you must act within 30 days.</div>
+<p class="mut small">If the deadline has already passed, the check refuses and says by how many days — no pretending the window is still open.</p></div></div><div class="card reg" data-reg="renewals"><div class="reghead"><h3>Renewal register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="renewals-q" placeholder="Search renewal…" aria-label="Search renewals"><select id="renewals-f" aria-label="Filter renewals"><option value="">All statuses</option></select><button class="mini" data-sort="renewals">Sort by value</button><button class="mini" data-csv="renewals">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value / count</th><th>Action</th></tr></thead><tbody id="renewals-table"><tr><td class="mono">REN-701</td><td>Padma Textiles MSA · notice by 2 Oct 2027</td><td><span class="tag">Notice window maths</span></td><td class="mono">48,000</td><td><button class="mini" data-advance="renewals:REN-701">Advance</button></td></tr><tr><td class="mono">REN-702</td><td>Delta Logistics SLA · 90-day notice</td><td><span class="tag">Owner assigned</span></td><td class="mono">72,000</td><td><button class="mini" data-advance="renewals:REN-702">Advance</button></td></tr><tr><td class="mono">REN-703</td><td>Sora Living lease · 60-day notice</td><td><span class="tag">At risk · no owner</span></td><td class="mono">36,000</td><td><button class="mini" data-advance="renewals:REN-703">Advance</button></td></tr><tr><td class="mono">REN-704</td><td>Aranya Apparel vendor · 30-day notice</td><td><span class="tag">Owner assigned</span></td><td class="mono">48,000</td><td><button class="mini" data-advance="renewals:REN-704">Advance</button></td></tr><tr><td class="mono">REN-705</td><td>Karnaphuli Foods distribution</td><td><span class="tag">At risk · no owner</span></td><td class="mono">64,000</td><td><button class="mini" data-advance="renewals:REN-705">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="renewals-newid" placeholder="New ID e.g. NEW-9999"><input id="renewals-newname" placeholder="New renewal name"><input id="renewals-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="renewals">Add renewal</button></div>
+<p class="msg" id="renewals-msg" role="status"></p></div></section><section class="screen" id="scr-amendments" data-label="Amendments"><p class="kicker">After signature</p><h2 class="stitle">Amendments</h2><p class="lede">120 amendments in the demo period, net value change +$180,000 (average +$1,500 each). A change over 10% of contract value needs approval first.</p>
+<div class="grid2"><div class="card"><h3>Amend CTR-2026-0847 (demo)</h3>
+<p>Current value $96,000 over 24 months ($4,000/month). 10% approval threshold: $9,600.</p>
+<div class="field"><label for="amChange">Value change ($, can be negative)</label><input id="amChange" type="number" value="12000"></div>
+<p><label><input type="checkbox" id="amApproved"> Amendment approved by VP Legal</label></p>
+<p><button class="btn" id="amGo">Apply amendment</button></p><p class="msg" id="amMsg" role="status"></p></div>
+<div class="card"><h3>Amendment maths</h3><div class="out" id="amOut">+$12,000 on $96,000 = $108,000 total · $108,000 / 24 months = $4,500/month. That is a 12.5% change, so it needs VP approval before it can be applied.</div>
+<p class="mut small">A change that would take the contract to $0 or below is refused outright.</p></div></div><div class="card reg" data-reg="amendments"><div class="reghead"><h3>Amendment register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="amendments-q" placeholder="Search amendment…" aria-label="Search amendments"><select id="amendments-f" aria-label="Filter amendments"><option value="">All statuses</option></select><button class="mini" data-sort="amendments">Sort by value</button><button class="mini" data-csv="amendments">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name / detail</th><th>Status</th><th>Value / count</th><th>Action</th></tr></thead><tbody id="amendments-table"><tr><td class="mono">AMD-301</td><td>CTR-2026-0847 · scope expansion</td><td><span class="tag">Needs approval</span></td><td class="mono">12,000</td><td><button class="mini" data-advance="amendments:AMD-301">Advance</button></td></tr><tr><td class="mono">AMD-302</td><td>CTR-2026-0844 · SLA credit update</td><td><span class="tag">Signed</span></td><td class="mono">-4,000</td><td><button class="mini" data-advance="amendments:AMD-302">Advance</button></td></tr><tr><td class="mono">AMD-303</td><td>CTR-2026-0845 · price indexation</td><td><span class="tag">Signed</span></td><td class="mono">2,400</td><td><button class="mini" data-advance="amendments:AMD-303">Advance</button></td></tr><tr><td class="mono">AMD-304</td><td>CTR-2026-0843 · term extension 6 months</td><td><span class="tag">Drafting</span></td><td class="mono">9,000</td><td><button class="mini" data-advance="amendments:AMD-304">Advance</button></td></tr><tr><td class="mono">AMD-305</td><td>CTR-2026-0846 · NDA party added</td><td><span class="tag">Signed</span></td><td class="mono">0</td><td><button class="mini" data-advance="amendments:AMD-305">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="amendments-newid" placeholder="New ID e.g. NEW-9999"><input id="amendments-newname" placeholder="New amendment name"><input id="amendments-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="amendments">Add amendment</button></div>
+<p class="msg" id="amendments-msg" role="status"></p></div></section><section class="screen" id="scr-risk" data-label="Risk & deviations"><p class="kicker">Control</p><h2 class="stitle">Risk & deviations</h2><p class="lede">Active-contract risk in the demo portfolio: low 1,260 (70%), medium 396 (22%), high 144 (8%) of 1,800. Clause deviation rate 8.0% (960 of 12,000 instances).</p>
+<div class="grid3 reveal">
+<div class="card tilt"><h3>Low risk · 1,260 (70%)</h3><p>Standard paper, standard clauses, owner assigned.</p><div class="bar"><i style="width:70%"></i></div></div>
+<div class="card tilt"><h3>Medium risk · 396 (22%)</h3><p>Approved fallbacks in use, renewal inside 180 days.</p><div class="bar"><i style="width:22%"></i></div></div>
+<div class="card tilt"><h3>High risk · 144 (8%)</h3><p>Unapproved deviation, no owner, or notice window closing.</p><div class="bar"><i style="width:8%"></i></div></div></div>
+<div class="card"><h3>Deviation queue (demo)</h3><p>960 deviations: 840 approved (87.5%), 120 pending (12.5%). Top deviation: liability cap above 12 months — exactly the CTR-2026-0847 request (24 months asked, $48,000 standard).</p>
+<p><button class="btn ghost" data-go="approvals">Open deviation approvals</button> <button class="btn ghost" data-go="aireview">AI review (demo)</button></p>
+<p class="mut small">Risk labels here are workflow triage in a demo UI — not legal advice.</p></div></section><section class="screen" id="scr-aireview" data-label="AI review"><p class="kicker">Control · demo-labelled</p><h2 class="stitle">AI review</h2><p class="lede">Demo keyword review, not legal advice: 500 contracts scanned, 6,000 clauses checked (12 per contract), 480 flags (8.0%) — high 48 (10%), medium 192 (40%), low 240 (50%).</p>
+<div class="grid2"><div class="card"><h3>Scan clause text (demo)</h3>
+<div class="field"><label for="aiText">Clause text to scan</label><textarea id="aiText" rows="4">The supplier accepts unlimited liability and this agreement will auto-renew for successive terms. Payment is Net 30.</textarea></div>
+<p><button class="btn" id="aiGo">Run demo scan</button></p><p class="msg" id="aiMsg" role="status"></p></div>
+<div class="card"><h3>Scan result</h3><div class="out" id="aiOut">Demo flags: HIGH — “unlimited liability” vs 12-month cap standard · MEDIUM — “auto-renew” needs a notice-date check. A human lawyer decides; this demo scan never does.</div>
+<p class="mut small">Empty text is refused. Flags route to the deviation queue: 120 pending approvals in the demo portfolio.</p></div></div></section><section class="screen" id="scr-repository" data-label="Repository search"><p class="kicker">Control</p><h2 class="stitle">Repository search</h2><p class="lede">2,400 contracts indexed: 2,352 fully searchable (98%), 48 missing metadata (2%). Search by contract ID — unknown IDs get an honest empty result, never an invented contract.</p>
+<div class="grid2"><div class="card"><h3>Search repository (demo)</h3>
+<div class="field"><label for="repoQ">Contract ID</label><input id="repoQ" value="CTR-2026-0847"></div>
+<p><button class="btn" id="repoGo">Search</button></p><p class="msg" id="repoMsg" role="status"></p></div>
+<div class="card"><h3>Result</h3><div class="out" id="repoOut">CTR-2026-0847 · Padma Textiles MSA · $96,000 over 24 months · out for signature · notice deadline 2 Oct 2027.</div>
+<p class="mut small">Try CTR-2026-0846 (Bengal Retail NDA) or an ID that does not exist.</p></div></div></section><section class="screen" id="scr-analytics" data-label="Analytics"><p class="kicker">Insight</p><h2 class="stitle">Analytics</h2><p class="lede">The demo portfolio in one view: 2,400 contracts, $14,400,000 under management, 6.5-day median cycle, 92% signature completion, 8.0% clause deviation rate.</p>
+<div class="grid2"><div class="card"><h3>Portfolio by type</h3>
+<p>Sales / MSA 720 (30%)</p><div class="bar"><i style="width:30%"></i></div>
+<p>NDA 600 (25%)</p><div class="bar"><i style="width:25%"></i></div>
+<p>Vendor 480 (20%)</p><div class="bar"><i style="width:20%"></i></div>
+<p>Employment &amp; freelancer 360 (15%) · Lease &amp; other 240 (10%)</p><div class="bar"><i style="width:15%"></i></div></div>
+<div class="card"><h3>Cycle time breakdown</h3>
+<p>Draft 1.5 days</p><div class="bar"><i style="width:23%"></i></div>
+<p>Approval 2.0 days</p><div class="bar"><i style="width:31%"></i></div>
+<p>Negotiation 2.0 days</p><div class="bar"><i style="width:31%"></i></div>
+<p>Signing 1.0 day · total 6.5 days (was 13.0, 50% faster)</p><div class="bar"><i style="width:15%"></i></div></div></div>
+<div class="card"><h3>Period switch (demo)</h3><p><button class="mini" data-period="month">Month</button> <button class="mini" data-period="quarter">Quarter</button> <button class="mini" data-period="year">Year</button></p>
+<div class="out" id="periodOut">Month: 240 intake requests · 216 triaged (90%) · 24 waiting · median cycle 6.5 days.</div></div></section><section class="screen" id="scr-labs" data-label="Chukti labs"><p class="kicker">Maths · open formulas</p><h2 class="stitle">Chukti labs</h2><p class="lede">Open maths with invalid inputs refused — demo estimates, not legal or financial advice.</p>
+<div class="grid2">
+<div class="card"><h3>Cycle-time saving</h3>
+<div class="field"><label>Contracts per month</label><input id="labContracts" type="number" value="240"></div>
+<div class="field"><label>Manual hours per contract</label><input id="labManual" type="number" step="0.5" value="5"></div>
+<div class="field"><label>Hours with CHUKTI per contract</label><input id="labFast" type="number" step="0.5" value="2"></div>
+<div class="field"><label>Loaded cost per hour ($)</label><input id="labRate" type="number" value="25"></div>
+<p><button class="btn sm" id="labSave">Calculate saving</button></p><div class="out" id="labSaveOut">(5 − 2) hours × 240 contracts = 720 hours/month saved · 720 × $25 = $18,000/month · $216,000/year.</div></div>
+<div class="card"><h3>Renewal value at risk</h3>
+<div class="field"><label>Renewals in window</label><input id="labRenCount" type="number" value="180"></div>
+<div class="field"><label>Average annual value ($)</label><input id="labRenAvg" type="number" value="8000"></div>
+<div class="field"><label>At-risk share (%)</label><input id="labRenShare" type="number" value="20"></div>
+<p><button class="btn sm" id="labRenew">Calculate at-risk value</button></p><div class="out" id="labRenewOut">180 × $8,000 = $1,440,000 renewing · 20% at risk = $288,000 · saving half protects $144,000.</div></div>
+<div class="card"><h3>Clause deviation rate</h3>
+<div class="field"><label>Deviations found</label><input id="labDevN" type="number" value="960"></div>
+<div class="field"><label>Clause instances reviewed</label><input id="labDevT" type="number" value="12000"></div>
+<div class="field"><label>Review hours per deviation</label><input id="labDevH" type="number" step="0.1" value="0.5"></div>
+<p><button class="btn sm" id="labDev">Calculate deviation rate</button></p><div class="out" id="labDevOut">960 / 12,000 = 8.0% deviation rate · 960 × 0.5 hours = 480 review hours.</div></div>
+<div class="card"><h3>Notice-window buffer</h3>
+<div class="field"><label>Days until expiry</label><input id="labDays" type="number" value="120"></div>
+<div class="field"><label>Notice period (days)</label><input id="labNotice" type="number" value="90"></div>
+<p><button class="btn sm" id="labNoticeGo">Calculate buffer</button></p><div class="out" id="labNoticeOut">120 days to expiry − 90-day notice = act within 30 days. Hero contract deadline: 2 Oct 2027.</div></div>
+</div><p class="msg" id="labMsg" role="status"></p></section><section class="screen" id="scr-phone" data-label="Signer phone app"><p class="kicker">Handheld</p><h2 class="stitle">Signer phone app</h2><p class="lede">Signatures, tasks and renewal deadlines in the signer&rsquo;s pocket — working tabs, demo data.</p>
+<div class="phone"><div class="notch"></div><p class="small mut">CHUKTI signer · R. Chowdhury (demo) · Legal Ops</p>
+<div id="phoneBody"><h3>Awaiting signature</h3><p class="mono" style="font-size:1.35rem;font-weight:700">CTR-2026-0847</p>
+<p>Padma Textiles MSA<br>$96,000 over 24 months · $4,000/month<br>2 of 3 signers signed</p>
+<div class="bar"><i style="width:67%"></i></div><p class="small mut">Envelope ENV-7841 · counterparty to sign</p></div>
+<div class="ptabs"><button data-ptab="Sign" class="on">Sign</button><button data-ptab="Tasks">Tasks</button><button data-ptab="Renewals">Renewals</button><button data-ptab="More">More</button></div></div>
+<p class="mut small" style="text-align:center">Tabs: Sign / Tasks / Renewals / More · notice deadline 2 Oct 2027 · $288,000 renewal value at risk</p></section><section class="screen" id="scr-letters" data-label="EN / Bangla letters"><p class="kicker">Comms</p><h2 class="stitle">EN / Bangla letters</h2><p class="lede">Renewal and signing templates quoting the demo contract — copy, edit, send from your own tools. Templates, not legal advice.</p>
+<div class="grid2"><div class="letter">আসসালামু আলাইকুম,
+
+আপনাদের চুক্তি CTR-2026-0847 (Padma Textiles MSA) স্বাক্ষরের অপেক্ষায় আছে। মোট মূল্য $96,000, মেয়াদ 24 মাস, মাসিক $4,000। অনুগ্রহ করে e-sign লিংকে স্বাক্ষর করুন — 3 জন স্বাক্ষরকারীর মধ্যে 2 জন ইতিমধ্যে স্বাক্ষর করেছেন।
+
+ধন্যবাদ।
+— CHUKTI legal ops (demo)</div>
+<div class="letter">Dear Padma Textiles team,
+
+Renewal notice for contract CTR-2026-0847: the current term ends 31 Dec 2027 and the 90-day notice deadline is 2 Oct 2027. Current value $96,000 over 24 months ($48,000/year).
+
+Please confirm whether you wish to renew, renegotiate, or let the term expire.
+— CHUKTI legal ops (demo)</div></div>
+<p><button class="btn ghost" id="letterCopy">Copy Bangla signing letter</button></p><p class="msg" id="letterMsg" role="status"></p></section><section class="screen" id="scr-quote" data-label="CLM quote builder"><p class="kicker">Sales · CLM pricing</p><h2 class="stitle">CLM quote builder</h2><p class="lede">Price a contract team in the open: $18 per user/month + $2.50 per signature envelope. SEAL10 takes 10% off the first demo year.</p>
+<div class="grid2"><div class="card"><h3>Build a quote (demo)</h3>
+<div class="field"><label for="qUsers">Users</label><input id="qUsers" type="number" value="25"></div>
+<div class="field"><label for="qEnvelopes">Signature envelopes per month</label><input id="qEnvelopes" type="number" value="200"></div>
+<div class="field"><label for="qCoupon">Coupon</label><input id="qCoupon" placeholder="SEAL10"></div>
+<p><button class="btn" id="qCalc">Calculate quote</button> <button class="btn gold" id="qApply">Apply coupon</button></p>
+<p class="msg" id="qMsg" role="status"></p></div>
+<div class="card"><h3>Quote breakdown</h3><div class="out" id="qOut">25 users × $18 = $450 · 200 envelopes × $2.50 = $500 · total $950/month · $11,400/year.</div>
+<p class="mut small">Invalid or non-positive inputs and bad or double coupons are refused with the exact reason. Demo estimate only.</p></div></div></section><section class="screen" id="scr-pricing" data-label="Kit pricing"><p class="kicker">UI/UX FORGE kit</p><h2 class="stitle">Kit pricing</h2><p class="lede">One kit, honest scope: 24 screens of contract-lifecycle UI with working demo flows. Figma file in preparation for this kit.</p>
+<div class="grid2"><div class="card"><h3>CHUKTI kit</h3>
+<p style="font-size:2rem;font-family:Fraunces,serif;font-weight:900"><span class="price87">$87</span> <span class="tag">Launch Offer −20%</span></p>
+<p>Launch price <strong>$69.60</strong> · demo coupon CHUKTI10 → <strong>$62.64</strong> · <span class="priceBdt">৳10,788</span> at demo rate 124.</p>
+<ul><li>24 screens · dark + light · EN/Bangla · USD/BDT toggle</li>
+<li>CUSTOMIZE block at the top of the file — brand, logo, fonts, prices and dark/light colours in one place; buyer customization guide included with delivery</li>
+<li>Agency/Business licence includes full source code</li>
+<li>Figma file in preparation for this kit — HTML/source ships now, honestly labelled</li>
+<li>No fake reviews — this kit is new; judge the live preview</li></ul>
+<p class="mut small">Reviews: honest empty state — no reviews yet for this kit, and none are invented.</p></div>
+<div class="card"><h3>Demo checkout</h3>
+<div class="field"><label for="coName">Buyer name</label><input id="coName" placeholder="Your name"></div>
+<div class="field"><label for="coEmail">Buyer email</label><input id="coEmail" placeholder="you@example.com"></div>
+<div class="field"><label for="coMobile">BD mobile</label><input id="coMobile" placeholder="01712345678"></div>
+<div class="field"><label for="coCoupon">Coupon</label><input id="coCoupon" placeholder="CHUKTI10"></div>
+<div class="field"><label for="coMethod">Payment (demo)</label><select id="coMethod"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+<p><button class="btn ghost sm" id="coApply">Apply coupon</button> <button class="btn" id="coBuy">Pay demo · $69.60</button></p>
+<div class="out" id="coOut">List $87 → Launch Offer −20% = $69.60. No real payment is taken in this demo checkout.</div>
+<p class="msg" id="coMsg" role="status"></p></div></div></section><section class="screen" id="scr-settings" data-label="Settings & help"><p class="kicker">System</p><h2 class="stitle">Settings & help</h2><p class="lede">Theme, language, currency and the signature mascot persist on this device. Demo sign-in included; no real account is created.</p>
+<div class="grid2"><div class="card"><h3>Preferences</h3>
+<p><button class="pillbtn" id="setTheme">Toggle dark / light</button> <button class="pillbtn" id="setLang">Toggle EN / বাংলা</button> <button class="pillbtn" id="setCur">Toggle USD / ৳</button></p>
+<p><label><input type="checkbox" id="mascotToggle" checked> Show signature crystal mascot</label></p>
+<p class="mut small">The mascot is removable: hide it here, or delete the one marked forge-signature-mascot code block — the design works without it.</p>
+<p class="msg" id="setMsg" role="status"></p></div>
+<div class="card"><h3>Demo sign-in</h3>
+<div class="field"><label for="authEmail">Email</label><input id="authEmail" placeholder="you@example.com"></div>
+<div class="field"><label for="authOtp">One-time code (demo: 0847)</label><input id="authOtp" placeholder="0847"></div>
+<p><button class="btn sm" id="authGo">Sign in (demo)</button></p><p class="msg" id="authMsg" role="status"></p>
+<h3 style="margin-top:18px">Help search</h3>
+<div class="field"><input id="helpQ" placeholder="Search help: renewal, seal, coupon…"></div>
+<div class="out" id="helpOut">Try: notice window · deviation approval · SEAL10 quote · CHUKTI10 checkout · mascot removal · CUSTOMIZE block.</div></div></div></section></main>
+<footer>CHUKTI — Contract Lifecycle &amp; E-Sign OS · UI/UX FORGE kit · demo data labelled demo · not legal advice · Figma file in preparation for this kit · Agency/Business licence includes full source code · buyer customization guide included with delivery · No fake reviews.</footer>
+<div id="dirOverlay" role="dialog" aria-label="Screen directory"><div class="dirbox"><h3>24-screen directory</h3><p class="mut small">Ctrl+K anywhere · Esc closes</p><div id="dirGrid"></div></div></div>
+<!-- ===== MASCOT START · forge-signature-mascot · delete this block to remove ===== -->
+<div id="forgeMascot" title="Blouver S signature crystal" style="position:fixed;right:18px;bottom:88px;z-index:60;width:54px;height:54px;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(87,28,70,.45))">
+<svg viewBox="0 0 100 100" width="54" height="54" aria-hidden="true"><defs><linearGradient id="crys" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d9ec"/><stop offset=".55" stop-color="#a64d8f"/><stop offset="1" stop-color="#c9a227"/></linearGradient></defs>
+<polygon points="50,4 82,34 68,92 32,92 18,34" fill="url(#crys)" opacity=".92"/><polygon points="50,4 82,34 50,44 18,34" fill="#ffffff" opacity=".55"/><circle cx="42" cy="52" r="4" fill="#2b1024"/><circle cx="58" cy="52" r="4" fill="#2b1024"/><path d="M42 66 Q50 72 58 66" stroke="#2b1024" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<!-- ===== MASCOT END ===== -->
+<script>
+const $=id=>document.getElementById(id), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* navigation */
+function go(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.ribbonnav button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ $('dirOverlay').classList.remove('on');try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}observeReveals();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+const dirGrid=$('dirGrid');
+$$('.screen').forEach(s=>{const b=document.createElement('button');b.textContent=s.dataset.label;b.onclick=()=>go(s.id.slice(4));dirGrid.appendChild(b);});
+$('dirBtn').onclick=()=>$('dirOverlay').classList.add('on');
+$('dirOverlay').addEventListener('click',e=>{if(e.target.id==='dirOverlay')e.target.classList.remove('on');});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dirOverlay').classList.toggle('on');}
+ if(e.key==='Escape')$('dirOverlay').classList.remove('on');});
+/* prefs */
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set('chukti-theme',t);}
+applyTheme(store.get('chukti-theme','light'));
+const toggleTheme=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('themeBtn').onclick=toggleTheme;$('setTheme').onclick=()=>{toggleTheme();$('setMsg').textContent='Theme saved: '+document.documentElement.dataset.theme;$('setMsg').className='msg ok';};
+let lang=store.get('chukti-lang','en');
+const toggleLang=()=>{lang=lang==='en'?'bn':'en';store.set('chukti-lang',lang);$('langBtn').textContent=lang==='bn'?'বাংলা / EN':'EN / বাংলা';};
+$('langBtn').textContent=lang==='bn'?'বাংলা / EN':'EN / বাংলা';$('langBtn').onclick=toggleLang;
+$('setLang').onclick=()=>{toggleLang();$('setMsg').textContent='Language saved: '+(lang==='bn'?'বাংলা':'English');$('setMsg').className='msg ok';};
+let cur=store.get('chukti-currency','usd');
+function applyCur(){$$('.price87').forEach(el=>el.textContent=cur==='bdt'?'৳10,788':'$87');
+ $$('.priceBdt').forEach(el=>el.textContent=cur==='bdt'?'$87':'৳10,788');store.set('chukti-currency',cur);}
+applyCur();const toggleCur=()=>{cur=cur==='usd'?'bdt':'usd';applyCur();};
+$('curBtn').onclick=toggleCur;$('setCur').onclick=()=>{toggleCur();$('setMsg').textContent='Currency saved: '+(cur==='bdt'?'BDT ৳ (demo rate 124)':'USD');$('setMsg').className='msg ok';};
+const mascot=$('forgeMascot'),mt=$('mascotToggle');
+function applyMascot(show){mascot.style.display=show?'block':'none';mt.checked=show;store.set('chukti-mascot',show?'on':'off');}
+applyMascot(store.get('chukti-mascot','on')!=='off');
+mt.onchange=()=>{applyMascot(mt.checked);$('setMsg').textContent=mt.checked?'Mascot shown.':'Mascot hidden — or delete the marked forge-signature-mascot block.';$('setMsg').className='msg ok';};
+/* counters, tilt, reveal, sparkle */
+$$('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count),txt=el.textContent;
+ const pre=txt.startsWith('$')?'$':'',suf=txt.endsWith('%')?'%':(txt.endsWith('days')?' days':'');
+ const dec=txt.includes('.')?1:0;let n=0;
+ const fmt=v=>pre+(dec?v.toFixed(1):Math.round(v).toLocaleString('en-US'))+suf;
+ const step=()=>{n+=end/36;if(n>=end){el.textContent=txt;return;}el.textContent=fmt(n);requestAnimationFrame(step);};step();});
+const stage=$('stage'),stack=$('stack');
+if(stage){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stack.style.transform=`rotateY(${x*16}deg) rotateX(${-y*12}deg)`;});
+ stage.addEventListener('pointerleave',()=>stack.style.transform='');}
+$$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-2px)`;});
+ el.addEventListener('pointerleave',()=>el.style.transform='');});
+let io;function observeReveals(){if(!('IntersectionObserver' in window)){$$('.reveal').forEach(el=>el.classList.add('in'));return;}if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));}
+observeReveals();
+let lastSpark=0;document.addEventListener('pointermove',e=>{const now=Date.now();if(now-lastSpark<140)return;lastSpark=now;
+ const s=document.createElement('div');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),720);});
+/* registers: search / filter / sort / add / advance / CSV */
+const REGSTATE={};
+$$('[data-reg]').forEach(card=>{const k=card.dataset.reg;const rows=$$('#'+k+'-table tr').map(tr=>[...tr.children].slice(0,4).map(td=>td.textContent.trim()));
+ REGSTATE[k]={rows,sortDir:1};
+ const sel=$(k+'-f');[...new Set(rows.map(r=>r[2]))].forEach(st=>{const o=document.createElement('option');o.value=st;o.textContent=st;sel.appendChild(o);});
+ const render=()=>{const q=$(k+'-q').value.toLowerCase(),f=sel.value;
+  const vis=REGSTATE[k].rows.filter(r=>(!f||r[2]===f)&&r.join(' ').toLowerCase().includes(q));
+  $(k+'-table').innerHTML=vis.length?vis.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="tag">${r[2]}</span></td><td class="mono">${r[3]}</td><td><button class="mini" data-advance="${k}:${r[0]}">Advance</button></td></tr>`).join('')
+   :'<tr><td colspan="5">Honest empty state — nothing matches. Clear the search to see all rows.</td></tr>';};
+ REGSTATE[k].render=render;
+ $(k+'-q').addEventListener('input',render);sel.addEventListener('change',render);
+});
+document.addEventListener('click',e=>{
+ const adv=e.target.closest('[data-advance]');
+ if(adv){const [k,id]=adv.dataset.advance.split(':');const row=REGSTATE[k].rows.find(r=>r[0]===id);
+  if(row){const flow=['Queued','In progress','Checked','Done'];const i=flow.indexOf(row[2]);row[2]=i<0?'In progress':flow[Math.min(i+1,flow.length-1)];
+   REGSTATE[k].render();const m=$(k+'-msg');m.textContent=id+' advanced to '+row[2]+' (demo).';m.className='msg ok';}return;}
+ const srt=e.target.closest('[data-sort]');
+ if(srt){const k=srt.dataset.sort,st=REGSTATE[k];st.sortDir*=-1;
+  const num=r=>parseFloat(String(r[3]).replace(/[^0-9.\-]/g,''))||0;
+  st.rows.sort((a,b)=>(num(a)-num(b))*st.sortDir);st.render();
+  const m=$(k+'-msg');m.textContent='Sorted by value '+(st.sortDir>0?'ascending':'descending')+' (demo).';m.className='msg ok';return;}
+ const add=e.target.closest('[data-add]');
+ if(add){const k=add.dataset.add,m=$(k+'-msg');const id=$(k+'-newid').value.trim(),name=$(k+'-newname').value.trim()||'New entry',amt=$(k+'-newamt').value.trim()||'0';
+  if(!id){m.textContent='Refused: an ID is required.';m.className='msg err';return;}
+  if(REGSTATE[k].rows.some(r=>r[0].toLowerCase()===id.toLowerCase())){m.textContent='Refused: duplicate ID '+id+' already exists.';m.className='msg err';return;}
+  REGSTATE[k].rows.unshift([id,name,'Queued',amt]);REGSTATE[k].render();m.textContent='Added '+id+' (demo).';m.className='msg ok';return;}
+ const csv=e.target.closest('[data-csv]');
+ if(csv){const k=csv.dataset.csv;const text='id,name,status,value\n'+REGSTATE[k].rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='chukti-'+k+'.csv';a.click();}catch(err){}
+  const m=$(k+'-msg');m.textContent='CSV exported: '+REGSTATE[k].rows.length+' rows (demo).';m.className='msg ok';return;}
+});
+/* intake */
+const intakeIds=new Set(['REQ-3101','REQ-3102','REQ-3103','REQ-3104','REQ-3105']);
+$('inGo').onclick=()=>{const m=$('inMsg'),id=$('inId').value.trim().toUpperCase(),party=$('inParty').value.trim(),v=+$('inValue').value;
+ if(!id){m.textContent='Refused: a request ID is required.';m.className='msg err';return;}
+ if(intakeIds.has(id)){m.textContent='Refused: duplicate ID '+id+' already exists in intake.';m.className='msg err';return;}
+ if(!party){m.textContent='Refused: counterparty name is required.';m.className='msg err';return;}
+ if(!(v>=0)){m.textContent='Refused: contract value cannot be negative.';m.className='msg err';return;}
+ intakeIds.add(id);
+ const route=v>50000?'legal review queue (value over $50,000)':'fast track with an approved template (value $50,000 or under)';
+ $('inOut').textContent=id+' · '+party+' · '+money(v)+' → '+route+'.';
+ m.textContent='Request '+id+' submitted (demo) → '+route+'.';m.className='msg ok';};
+/* drafting */
+$('drGo').onclick=()=>{const m=$('drMsg'),party=$('drParty').value.trim(),v=+$('drValue').value,t=+$('drTerm').value;
+ if(!party){m.textContent='Refused: counterparty name is required before drafting.';m.className='msg err';return;}
+ if(!(v>0)){m.textContent='Refused: contract value must be positive.';m.className='msg err';return;}
+ if(!(t>0)){m.textContent='Refused: term in months must be positive.';m.className='msg err';return;}
+ const monthly=v/t,cap=monthly*12;
+ $('drOut').textContent=$('drTemplate').value.split(' · ')[1]+' between our company and '+party+' · '+money(v)+' over '+t+' months = '+money(monthly)+'/month · liability cap '+money(cap)+' (12 months of fees) · Net 30 · 90-day renewal notice. Demo draft — a human reviews before it leaves the building.';
+ m.textContent='Draft generated (demo) for '+party+': '+money(monthly)+'/month.';m.className='msg ok';};
+/* redlines */
+let rlAccepted=18;const rlOpen=new Set(['R-19','R-20','R-21','R-22','R-23','R-24']);
+$('rlGo').onclick=()=>{const m=$('rlMsg'),id=$('rlId').value.trim().toUpperCase();
+ if(!/^R-\d+$/.test(id)){m.textContent='Refused: enter a redline ID like R-19.';m.className='msg err';return;}
+ if(!rlOpen.has(id)){m.textContent='Refused: '+id+' is not open — unknown or already accepted.';m.className='msg err';return;}
+ rlOpen.delete(id);rlAccepted++;
+ $('rlOut').textContent=rlAccepted+' of 24 redlines accepted ('+Math.round(rlAccepted/24*100)+'%) · '+rlOpen.size+' open. Open: '+([...rlOpen].join(' · ')||'none')+'.';
+ m.textContent='Redline '+id+' accepted (demo): '+rlAccepted+' of 24 accepted, '+rlOpen.size+' open.';m.className='msg ok';};
+/* approvals: deviation guard + envelope approval */
+let envApproved=false;
+$('apGo').onclick=()=>{const m=$('apMsg'),cap=+$('apCap').value,role=$('apRole').value;
+ if(!(cap>0)){m.textContent='Refused: liability cap in months must be positive.';m.className='msg err';return;}
+ if(cap>12&&role!=='vp'){m.textContent='Refused: deviation approval guard — a '+cap+'-month liability cap is above the 12-month standard and needs VP Legal, not a Manager.';m.className='msg err';return;}
+ m.textContent='Deviation approved (demo): '+cap+'-month liability cap approved by '+(role==='vp'?'VP Legal':'Manager')+'.';m.className='msg ok';};
+$('apHero').onclick=()=>{const m=$('apHeroMsg');
+ if(envApproved){m.textContent='Refused: ENV-7841 is already approved — no double approval.';m.className='msg err';return;}
+ envApproved=true;m.textContent='ENV-7841 approved for signature (demo) — the e-sign room will now accept the counterparty signature.';m.className='msg ok';};
+/* e-sign */
+let envSigned=false;
+$('esGo').onclick=()=>{const m=$('esMsg'),env=$('esEnv').value,name=$('esName').value.trim();
+ if(env==='ENV-7700'){m.textContent='Refused: expired signing link — ENV-7700 link has expired, send a fresh envelope.';m.className='msg err';return;}
+ if(!name){m.textContent='Refused: signer name is required.';m.className='msg err';return;}
+ if(!envApproved){m.textContent='Refused: sign before approval is not allowed — approve ENV-7841 on the Approvals screen first.';m.className='msg err';return;}
+ if(envSigned){m.textContent='Refused: already signed — ENV-7841 is complete at 3 of 3 signers, no double signing.';m.className='msg err';return;}
+ envSigned=true;
+ $('esOut').textContent='ENV-7841 · CTR-2026-0847 · 3 of 3 signers signed · complete · audit trail sealed (demo).';
+ m.textContent='Signed (demo): '+name+' completed ENV-7841 — 3 of 3 signers, contract CTR-2026-0847 fully executed.';m.className='msg ok';};
+/* counterparty verify */
+$('cpGo').onclick=()=>{const m=$('cpMsg'),email=$('cpEmail').value.trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='Refused: enter a valid signer email.';m.className='msg err';return;}
+ if(!email.endsWith('@padmatextiles.example')){m.textContent='Refused: domain mismatch — signer email must use the verified domain padmatextiles.example.';m.className='msg err';return;}
+ m.textContent='Signer verified (demo): '+email+' matches Padma Textiles verified domain.';m.className='msg ok';};
+/* obligations escalation */
+let obEscalated=false;
+$('obGo').onclick=()=>{const m=$('obMsg'),days=+$('obDays').value;
+ if(!(days>0)){m.textContent='Refused: OBL-902 is not overdue — escalation needs at least 1 day overdue.';m.className='msg err';return;}
+ if(obEscalated){m.textContent='Refused: OBL-902 already escalated — no double escalation.';m.className='msg err';return;}
+ obEscalated=true;
+ m.textContent=days>=30?'Critical escalation (demo): OBL-902 is '+days+' days overdue — escalated to VP.':'Escalated (demo): OBL-902 is '+days+' days overdue — escalated to the obligation owner’s manager.';
+ m.className='msg ok';};
+/* renewals notice maths */
+$('rnGo').onclick=()=>{const m=$('rnMsg'),days=+$('rnDays').value,notice=+$('rnNotice').value;
+ if(!(days>0)||!(notice>0)){m.textContent='Refused: days to expiry and notice period must both be positive.';m.className='msg err';return;}
+ if(days<notice){m.textContent='Refused: notice deadline passed '+(notice-days)+' days ago — with '+days+' days to expiry and a '+notice+'-day notice period, the window is already closed.';m.className='msg err';return;}
+ $('rnOut').textContent=days+' days to expiry − '+notice+'-day notice = act within '+(days-notice)+' days. Hero contract CTR-2026-0847: expires 31 Dec 2027, deadline 2 Oct 2027.';
+ m.textContent='Notice window open (demo): act within '+(days-notice)+' days.';m.className='msg ok';};
+/* amendments */
+$('amGo').onclick=()=>{const m=$('amMsg'),change=+$('amChange').value;
+ if(!isFinite(change)||change===0){m.textContent='Refused: enter a non-zero value change.';m.className='msg err';return;}
+ const total=96000+change;
+ if(total<=0){m.textContent='Refused: amendment would take CTR-2026-0847 to '+money(total)+' — contract value must stay positive.';m.className='msg err';return;}
+ if(Math.abs(change)>9600&&!$('amApproved').checked){m.textContent='Refused: change of '+money(change)+' is over the 10% threshold ($9,600) — VP approval required before applying.';m.className='msg err';return;}
+ $('amOut').textContent=money(change)+' on $96,000 = '+money(total)+' total · '+money(total)+' / 24 months = '+money(total/24)+'/month.';
+ m.textContent='Amendment applied (demo): CTR-2026-0847 now '+money(total)+' · '+money(total/24)+'/month.';m.className='msg ok';};
+/* AI review demo scan */
+$('aiGo').onclick=()=>{const m=$('aiMsg'),text=$('aiText').value.trim().toLowerCase();
+ if(!text){m.textContent='Refused: paste clause text to scan — empty text cannot be reviewed.';m.className='msg err';return;}
+ const flags=[];
+ if(text.includes('unlimited liability'))flags.push('HIGH — “unlimited liability” vs 12-month cap standard');
+ if(text.includes('auto-renew')||text.includes('auto renew'))flags.push('MEDIUM — “auto-renew” needs a notice-date check');
+ if(text.includes('perpetual'))flags.push('MEDIUM — “perpetual” term needs an exit check');
+ if(text.includes('net 60')||text.includes('net 90'))flags.push('LOW — payment terms beyond Net 30 standard');
+ $('aiOut').textContent=flags.length?('Demo flags ('+flags.length+'): '+flags.join(' · ')+'. A human lawyer decides; this demo scan never does.')
+  :'Demo scan: no flags found against the standard clause library. A human lawyer still decides.';
+ m.textContent='Demo scan complete: '+flags.length+' flag(s). Not legal advice.';m.className='msg ok';};
+/* repository search */
+const REPO={'CTR-2026-0847':'CTR-2026-0847 · Padma Textiles MSA · $96,000 over 24 months · out for signature · notice deadline 2 Oct 2027.',
+'CTR-2026-0846':'CTR-2026-0846 · Bengal Retail mutual NDA · signed · confidentiality 3 years.',
+'CTR-2026-0845':'CTR-2026-0845 · Aranya Apparel vendor agreement · active · $48,000/year.',
+'CTR-2026-0844':'CTR-2026-0844 · Delta Logistics SLA · active · $72,000/year.',
+'CTR-2026-0843':'CTR-2026-0843 · Mira Rahman freelancer agreement · signed · $18,000.'};
+$('repoGo').onclick=()=>{const m=$('repoMsg'),q=$('repoQ').value.trim().toUpperCase();
+ if(!q){m.textContent='Refused: enter a contract ID to search.';m.className='msg err';return;}
+ if(!REPO[q]){$('repoOut').textContent='Honest empty state — no contract '+q+' in the demo repository (2,400 contracts indexed).';
+  m.textContent='No match for '+q+' (demo) — nothing invented.';m.className='msg err';return;}
+ $('repoOut').textContent=REPO[q];m.textContent='Found '+q+' (demo).';m.className='msg ok';};
+/* analytics period */
+const PERIODS={month:'Month: 240 intake requests · 216 triaged (90%) · 24 waiting · median cycle 6.5 days.',
+quarter:'Quarter: 720 intake requests · 648 triaged (90%) · 72 waiting · 1,250 envelopes sent · 92% completed.',
+year:'Year: 2,880 intake requests · 2,592 triaged (90%) · 288 waiting · repository 2,400 contracts · $14,400,000 under management.'};
+$$('[data-period]').forEach(b=>b.onclick=()=>$('periodOut').textContent=PERIODS[b.dataset.period]);
+/* labs */
+function labErr(t){const m=$('labMsg');m.textContent=t;m.className='msg err';}
+$('labSave').onclick=()=>{const c=+$('labContracts').value,man=+$('labManual').value,fast=+$('labFast').value,rate=+$('labRate').value;
+ if(!(c>0)||!(man>0)||!(fast>=0)||!(rate>0))return labErr('Refused: contracts, manual hours and hourly rate must be positive; CHUKTI hours cannot be negative.');
+ if(fast>=man)return labErr('Refused: CHUKTI hours per contract must be below manual hours, or there is no saving to calculate.');
+ const hrs=(man-fast)*c;
+ $('labSaveOut').textContent='('+man+' − '+fast+') hours × '+c.toLocaleString()+' contracts = '+hrs.toLocaleString()+' hours/month saved · '+hrs.toLocaleString()+' × '+money(rate)+' = '+money(hrs*rate)+'/month · '+money(hrs*rate*12)+'/year.';
+ $('labMsg').textContent='';};
+$('labRenew').onclick=()=>{const n=+$('labRenCount').value,avg=+$('labRenAvg').value,share=+$('labRenShare').value;
+ if(!(n>0)||!(avg>0)||share<0||share>100)return labErr('Refused: renewals and average value must be positive; at-risk share must be 0–100%.');
+ const total=n*avg,risk=total*share/100;
+ $('labRenewOut').textContent=n.toLocaleString()+' × '+money(avg)+' = '+money(total)+' renewing · '+share+'% at risk = '+money(risk)+' · saving half protects '+money(risk/2)+'.';
+ $('labMsg').textContent='';};
+$('labDev').onclick=()=>{const d=+$('labDevN').value,t=+$('labDevT').value,h=+$('labDevH').value;
+ if(!(t>0)||d<0||d>t||!(h>=0))return labErr('Refused: deviations must be between 0 and instances reviewed, and review hours cannot be negative.');
+ $('labDevOut').textContent=d.toLocaleString()+' / '+t.toLocaleString()+' = '+(d/t*100).toFixed(1)+'% deviation rate · '+d.toLocaleString()+' × '+h+' hours = '+Math.round(d*h).toLocaleString()+' review hours.';
+ $('labMsg').textContent='';};
+$('labNoticeGo').onclick=()=>{const days=+$('labDays').value,notice=+$('labNotice').value;
+ if(!(days>0)||!(notice>0))return labErr('Refused: days to expiry and notice period must both be positive.');
+ if(days<notice)return labErr('Refused: notice deadline passed '+(notice-days)+' days ago — the buffer is negative, renegotiate or accept auto-renewal.');
+ $('labNoticeOut').textContent=days+' days to expiry − '+notice+'-day notice = act within '+(days-notice)+' days. Hero contract deadline: 2 Oct 2027.';
+ $('labMsg').textContent='';};
+/* phone tabs */
+const PHONE={Sign:'<h3>Awaiting signature</h3><p class="mono" style="font-size:1.35rem;font-weight:700">CTR-2026-0847</p><p>Padma Textiles MSA<br>$96,000 over 24 months · $4,000/month<br>2 of 3 signers signed</p><div class="bar"><i style="width:67%"></i></div><p class="small mut">Envelope ENV-7841 · counterparty to sign</p>',
+Tasks:'<h3>Tasks today</h3><p>Approve ENV-7841 for signature<br>120 deviation approvals pending<br>OBL-902 overdue 12 days — escalate</p><p class="small mut">900 approvals · 90% approved · 72 pending</p>',
+Renewals:'<h3>Renewals · 90 days</h3><p class="mono" style="font-size:1.2rem;font-weight:700">180 contracts · $1,440,000</p><p>36 at risk · $288,000<br>Hero notice deadline 2 Oct 2027</p><p class="small mut">Assign an owner to every renewal</p>',
+More:'<h3>More</h3><p>R. Chowdhury (demo) · Legal Ops<br>Median cycle 6.5 days · 92% signed<br>Repository 2,400 contracts</p><p class="small mut">EN / বাংলা · dark + light in Settings</p>'};
+$$('[data-ptab]').forEach(b=>b.onclick=()=>{$$('[data-ptab]').forEach(x=>x.classList.toggle('on',x===b));$('phoneBody').innerHTML=PHONE[b.dataset.ptab];});
+/* letters */
+$('letterCopy').onclick=async()=>{const m=$('letterMsg');
+ try{await navigator.clipboard.writeText('আসসালামু আলাইকুম — চুক্তি CTR-2026-0847 স্বাক্ষরের অপেক্ষায়, $96,000 / 24 মাস (demo).');m.textContent='Bangla signing letter copied (demo).';}
+ catch(e){m.textContent='Copy blocked by the browser — select the letter text manually.';}
+ m.className='msg ok';};
+/* quote */
+let quoteMonthly=950,quoteCouponUsed=false;
+function quoteMaths(){const u=+$('qUsers').value,e=+$('qEnvelopes').value;
+ if(!(u>0)||!(e>=0))return{err:'Refused: users must be positive; envelopes cannot be negative.'};
+ return{u,e,total:u*18+e*2.5};}
+$('qCalc').onclick=()=>{const q=quoteMaths(),m=$('qMsg');
+ if(q.err){m.textContent=q.err;m.className='msg err';return;}
+ quoteMonthly=q.total;quoteCouponUsed=false;
+ $('qOut').textContent=q.u.toLocaleString()+' users × $18 = '+money(q.u*18)+' · '+q.e.toLocaleString()+' envelopes × $2.50 = '+money(q.e*2.5)+' · total '+money(q.total)+'/month · '+money(q.total*12)+'/year.';
+ m.textContent='Quote calculated (demo estimate).';m.className='msg ok';};
+$('qApply').onclick=()=>{const m=$('qMsg'),code=$('qCoupon').value.trim().toUpperCase();
+ if(code!=='SEAL10'){m.textContent='Refused: bad coupon — try SEAL10 for the demo.';m.className='msg err';return;}
+ if(quoteCouponUsed){m.textContent='Refused: double coupon — SEAL10 already applied to this quote.';m.className='msg err';return;}
+ quoteCouponUsed=true;quoteMonthly=Math.round(quoteMonthly*0.9*100)/100;
+ $('qOut').textContent+=' SEAL10 applied: '+money(quoteMonthly)+'/month · '+money(quoteMonthly*12)+' first demo year.';
+ m.textContent='SEAL10 applied (demo): '+money(quoteMonthly)+'/month.';m.className='msg ok';};
+/* checkout */
+let coCouponUsed=false,coPaid=false,coTotal=69.60;
+$('coApply').onclick=()=>{const m=$('coMsg'),code=$('coCoupon').value.trim().toUpperCase();
+ if(code!=='CHUKTI10'){m.textContent='Refused: bad coupon — the demo coupon is CHUKTI10.';m.className='msg err';return;}
+ if(coCouponUsed){m.textContent='Refused: double coupon — CHUKTI10 already applied.';m.className='msg err';return;}
+ coCouponUsed=true;coTotal=62.64;$('coBuy').textContent='Pay demo · $62.64';
+ $('coOut').textContent='List $87 → Launch Offer −20% = $69.60 → CHUKTI10 = $62.64. No real payment is taken.';
+ m.textContent='CHUKTI10 applied: $62.64 (demo).';m.className='msg ok';};
+$('coBuy').onclick=()=>{const m=$('coMsg');
+ if(coPaid){m.textContent='Refused: already paid — this demo order is complete, no double charge.';m.className='msg err';return;}
+ if(!$('coName').value.trim()){m.textContent='Refused: buyer name is required.';m.className='msg err';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('coEmail').value.trim())){m.textContent='Refused: enter a valid buyer email.';m.className='msg err';return;}
+ if(!/^01[3-9]\d{8}$/.test($('coMobile').value.trim())){m.textContent='Refused: invalid BD mobile — use 11 digits starting 01.';m.className='msg err';return;}
+ coPaid=true;m.textContent='Demo order CHUK-214 confirmed: '+money(coTotal)+' via '+$('coMethod').value+' · no real payment taken · buyer customization guide included with delivery.';
+ m.className='msg ok';};
+/* auth + help */
+$('authGo').onclick=()=>{const m=$('authMsg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('authEmail').value.trim())){m.textContent='Refused: enter a valid email for demo sign-in.';m.className='msg err';return;}
+ if($('authOtp').value.trim()!=='0847'){m.textContent='Refused: wrong demo one-time code — the demo code is 0847.';m.className='msg err';return;}
+ m.textContent='Signed in (demo) — no real account was created.';m.className='msg ok';};
+const HELP=[['notice','Notice window: days to expiry minus notice period = days left to act. Hero deadline 2 Oct 2027.'],
+['deviation','Deviation approval: liability cap over 12 months needs VP Legal — the guard refuses a Manager.'],
+['seal10','SEAL10 takes 10% off the first demo CLM quote year: $950/month becomes $855/month.'],
+['chukti10','CHUKTI10: $87 → $69.60 Launch Offer −20% → $62.64 demo checkout.'],
+['mascot','Mascot removal: hide it in Settings or delete the marked forge-signature-mascot block.'],
+['customize','CUSTOMIZE block at the top of the file gathers brand, logo, fonts, prices and colours.']];
+$('helpQ').addEventListener('input',()=>{const q=$('helpQ').value.toLowerCase().trim();
+ if(!q){$('helpOut').textContent='Try: notice window · deviation approval · SEAL10 quote · CHUKTI10 checkout · mascot removal · CUSTOMIZE block.';return;}
+ const hits=HELP.filter(h=>h[0].includes(q)||h[1].toLowerCase().includes(q));
+ $('helpOut').textContent=hits.length?hits.map(h=>h[1]).join(' '):'Honest empty state — no help topic matches "'+q+'".';});
+go('overview');
+</script>
+</body>
+</html>

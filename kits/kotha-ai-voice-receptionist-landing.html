@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOTHA — AI Voice Receptionist Landing UI Kit</title>
+<meta name="description" content="KOTHA AI voice receptionist landing page UI kit (demo). Every call answered. Every booking kept.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: KOTHA   Logo text: KOTHA◉   Tagline: Every call answered. Every booking kept.
+  Fonts: Sora (display) + IBM Plex Mono (numbers) + Hind Siliguri (Bangla)
+  Demo prices: Starter $49/mo · Growth $119/mo · Scale $249/mo · annual −20% · overage $0.12/min
+  Kit price: $87, Launch Offer −20% = $69.60, demo code KOTHA10 −10% = $62.64
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#f5f7fc; --panel:#ffffff; --panel2:#eef2fb; --ink:#0d1526; --mut:#5a6a8a;
+  --cobalt:#2451e6; --cobalt2:#173aab; --tang:#ff7a29; --mint:#17b890; --line:#dbe3f4;
+  --glass:rgba(255,255,255,.72); --shadow:0 18px 44px rgba(13,21,38,.13);
+  --font:'Sora','Hind Siliguri',system-ui,sans-serif; --mono:'IBM Plex Mono',monospace;
+  /* demo prices: Starter $49 · Growth $119 · Scale $249 · kit $87 → $69.60 → $62.64 (KOTHA10) */
+}
+[data-theme="dark"]{
+  --bg:#070b18; --panel:#0e1630; --panel2:#131e3d; --ink:#eef2ff; --mut:#93a4c9;
+  --cobalt:#5b83ff; --cobalt2:#8fabff; --tang:#ff9a52; --mint:#2fd6ae; --line:#22315c;
+  --glass:rgba(14,22,48,.72); --shadow:0 18px 44px rgba(0,0,0,.5);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .3s,color .3s}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;width:100%}
+input:focus,select:focus{outline:2px solid var(--cobalt);outline-offset:1px}
+.mono{font-family:var(--mono)} .mut{color:var(--mut)} .tang{color:var(--tang)} .mint{color:var(--mint)} .cob{color:var(--cobalt)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* floating pill nav */
+.topbar{position:sticky;top:14px;z-index:60;display:flex;justify-content:center;padding:0 12px}
+.pillnav{display:flex;align-items:center;gap:4px;background:var(--glass);backdrop-filter:blur(16px);border:1.5px solid var(--line);border-radius:999px;padding:7px 10px;box-shadow:var(--shadow);max-width:100%;flex-wrap:wrap;justify-content:center}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px;padding:4px 10px}
+.logo i{color:var(--tang);font-style:normal}
+.pillnav nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+.pillnav nav button{padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--mut)}
+.pillnav nav button:hover{color:var(--ink);background:var(--panel2)}
+.pillnav nav button.on{background:var(--cobalt);color:#fff}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);font-size:15px;display:grid;place-items:center}
+.cta{background:var(--tang);color:#fff;font-weight:700;border-radius:999px;padding:10px 18px;font-size:14px;box-shadow:0 8px 20px rgba(255,122,41,.35)}
+.cta:hover{filter:brightness(1.07)}
+.btn{background:var(--cobalt);color:#fff;font-weight:700;border-radius:14px;padding:12px 20px;font-size:14.5px}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{padding:8px 14px;font-size:13px;border-radius:11px}
+.screen{display:none;padding:34px 0 90px}
+.screen.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.vis{opacity:1;transform:none}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cobalt);font-weight:600}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.04;font-weight:800;letter-spacing:-1.5px}
+h2{font-size:clamp(27px,4vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.12}
+h3{font-size:18px;font-weight:700}
+.lede{font-size:17px;color:var(--mut);line-height:1.65;max-width:620px}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 6px 22px rgba(13,21,38,.05);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.card.tilt:hover{transform:translateY(-4px)}
+.card .glow{position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(36,81,230,.14),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card.tilt:hover .glow{opacity:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.kpi{font-size:34px;font-weight:800;letter-spacing:-1px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut)}
+/* hero orb */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:44px 0 10px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.orbwrap{position:relative;height:440px;perspective:1100px}
+.orb{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,#9db9ff,#2451e6 45%,#0d2470 78%,#081338);
+ box-shadow:0 40px 90px rgba(36,81,230,.45),inset -18px -24px 50px rgba(0,0,0,.35),inset 14px 18px 40px rgba(255,255,255,.35);
+ transform-style:preserve-3d;transition:transform .25s ease-out}
+.ring{position:absolute;left:50%;top:50%;border:2px dashed rgba(36,81,230,.4);border-radius:50%;transform:translate(-50%,-50%) rotateX(72deg);animation:spin 26s linear infinite}
+.ring.r1{width:380px;height:380px}.ring.r2{width:470px;height:470px;animation-duration:40s;animation-direction:reverse;border-color:rgba(255,122,41,.45)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotateX(72deg) rotateZ(360deg)}}
+.wave{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:5px;align-items:center;height:90px}
+.wave i{width:7px;border-radius:99px;background:#fff;animation:wv 1.15s ease-in-out infinite}
+@keyframes wv{0%,100%{height:16px}50%{height:78px}}
+.floatcard{position:absolute;background:var(--glass);backdrop-filter:blur(14px);border:1.5px solid var(--line);border-radius:18px;padding:13px 16px;box-shadow:var(--shadow);animation:floaty 5.5s ease-in-out infinite;z-index:3}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px}
+.bars i{flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--cobalt),var(--cobalt2));min-height:8px;transition:height 1s ease}
+.bars i.hot{background:linear-gradient(180deg,var(--tang),#ffb27d)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--panel2)}
+.pill.live{background:rgba(23,184,144,.16);color:var(--mint)} .pill.warn{background:rgba(255,122,41,.16);color:var(--tang)}
+.msg{font-size:14px;font-weight:600;min-height:20px;margin-top:10px}
+.msg.err{color:#e23b3b}.msg.ok{color:var(--mint)}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin:12px 0 5px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.transcript{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow:auto;padding-right:4px}
+.bubble{max-width:82%;padding:12px 16px;border-radius:18px;font-size:14.5px;line-height:1.55;background:var(--panel2);border:1.5px solid var(--line)}
+.bubble.ai{align-self:flex-end;background:var(--cobalt);color:#fff;border-color:var(--cobalt);border-bottom-right-radius:5px}
+.bubble.caller{align-self:flex-start;border-bottom-left-radius:5px}
+.plan{border:2px solid var(--line);border-radius:26px;padding:26px;background:var(--panel);position:relative}
+.plan.hot{border-color:var(--tang);box-shadow:0 22px 50px rgba(255,122,41,.18)}
+.price{font-size:44px;font-weight:800;letter-spacing:-1.5px}
+.toggle{display:inline-flex;background:var(--panel2);border:1.5px solid var(--line);border-radius:999px;padding:4px}
+.toggle button{padding:8px 18px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--mut)}
+.toggle button.on{background:var(--cobalt);color:#fff}
+.faq{border:1.5px solid var(--line);border-radius:18px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+.faq button{width:100%;text-align:left;padding:17px 20px;font-weight:700;font-size:15.5px;display:flex;justify-content:space-between;gap:12px}
+.faq .ans{display:none;padding:0 20px 18px;color:var(--mut);line-height:1.65;font-size:14.5px}
+.faq.open .ans{display:block}
+.dock{display:none}
+.buybar{display:none}
+@media(max-width:760px){
+ .dock{display:flex;position:fixed;left:12px;right:12px;bottom:66px;z-index:70;background:var(--glass);backdrop-filter:blur(16px);border:1.5px solid var(--line);border-radius:22px;padding:8px;box-shadow:var(--shadow);justify-content:space-around}
+ .dock button{font-size:12px;font-weight:700;color:var(--mut);padding:8px 10px;border-radius:14px}
+ .dock button.on{background:var(--cobalt);color:#fff}
+ .buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:71;background:var(--panel);border-top:1.5px solid var(--line);padding:10px 16px;align-items:center;justify-content:space-between;gap:12px}
+ .screen{padding-bottom:170px}.orbwrap{height:380px}
+}
+.phone{width:290px;margin:0 auto;background:var(--ink);border-radius:44px;padding:12px;box-shadow:var(--shadow)}
+.phone .scr{background:var(--bg);border-radius:34px;overflow:hidden;min-height:540px;display:flex;flex-direction:column}
+.phone .tabs{margin-top:auto;display:flex;justify-content:space-around;border-top:1.5px solid var(--line);padding:12px 6px;background:var(--panel)}
+.phone .tabs button{font-size:12px;font-weight:700;color:var(--mut);padding:7px 12px;border-radius:12px}
+.phone .tabs button.on{background:var(--cobalt);color:#fff}
+.dir{position:fixed;inset:0;background:rgba(7,11,24,.55);backdrop-filter:blur(6px);z-index:90;display:none;place-items:start center;padding:70px 16px}
+.dir.on{display:grid}
+.dirbox{background:var(--panel);border-radius:24px;padding:24px;max-width:680px;width:100%;max-height:76vh;overflow:auto}
+.dirgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media(max-width:640px){.dirgrid{grid-template-columns:repeat(2,1fr)}}
+.dirgrid button{text-align:left;background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:13px;font-weight:600;font-size:13.5px}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--tang);pointer-events:none;z-index:95;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translateY(-46px) scale(.2);opacity:0}}
+/* ===== MASCOT START: removable signature crystal — delete this block + the mascot div to remove ===== */
+.mascot{position:fixed;right:18px;bottom:18px;z-index:65;width:52px;height:52px;cursor:pointer;filter:drop-shadow(0 10px 20px rgba(36,81,230,.4));transition:transform .3s}
+.mascot .gem{width:100%;height:100%;background:linear-gradient(140deg,#bcd2ff,#2451e6 55%,#ff7a29);clip-path:polygon(50% 0,92% 34%,72% 100%,28% 100%,8% 34%)}
+@media(max-width:760px){.mascot{bottom:150px}}
+/* ===== MASCOT END ===== */
+footer{border-top:1.5px solid var(--line);padding:36px 0 120px;color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/kotha-ai-voice-receptionist-landing.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="KOTHA — AI Voice Receptionist Landing">
+<meta property="og:description" content="KOTHA AI voice receptionist landing page UI kit (demo). Every call answered. Every booking kept.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/kotha-ai-voice-receptionist-landing.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p219.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KOTHA — AI Voice Receptionist Landing">
+<meta name="twitter:description" content="KOTHA AI voice receptionist landing page UI kit (demo). Every call answered. Every booking kept.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p219.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "KOTHA — AI Voice Receptionist Landing", "description": "KOTHA AI voice receptionist landing page UI kit (demo). Every call answered. Every booking kept.", "category": "3D Landing Pages", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p219.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/kotha-ai-voice-receptionist-landing.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/kotha-ai-voice-receptionist-landing.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<header class="topbar"><div class="pillnav">
+  <button class="logo" data-go="home">KOTHA<i>◉</i></button>
+  <nav id="mainNav"></nav>
+  <button class="iconbtn" id="langBtn" title="EN / বাংলা">বাং</button>
+  <button class="iconbtn" id="curBtn" title="USD / BDT">$</button>
+  <button class="iconbtn" id="themeBtn" title="Dark / light">◐</button>
+  <button class="cta" data-go="waitlist" data-en="Start free trial" data-bn="ফ্রি ট্রায়াল শুরু">Start free trial</button>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <div><b style="color:var(--ink)">KOTHA◉</b> — AI voice receptionist landing kit. Demo brand, demo figures, demo data only.</div>
+    <div class="mono">Ctrl+K directory · 18 views</div>
+  </div>
+  <p style="margin-top:12px">Honest note: this is a UI kit preview. No real calls are placed, no real payment is taken, and Figma file is in preparation for this kit. Buyer customization guide included with delivery.</p>
+</div></footer>
+<div class="dock" id="dock"></div>
+<div class="buybar"><div><b>$69.60</b> <span class="mut" style="text-decoration:line-through">$87</span><div class="tag">Launch Offer −20%</div></div>
+<button class="cta" data-go="kitpricing">Get this kit</button></div>
+<!-- ===== MASCOT START: removable signature crystal ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature crystal — hide in Settings"><div class="gem"></div></div>
+<!-- ===== MASCOT END ===== -->
+<div class="dir" id="dir"><div class="dirbox">
+  <div class="row" style="justify-content:space-between"><h3>All 18 views</h3><button class="iconbtn" id="dirClose">✕</button></div>
+  <p class="mut" style="font-size:13.5px;margin-top:6px">Press Ctrl+K anywhere. Demo data labelled demo throughout.</p>
+  <div class="dirgrid" id="dirGrid"></div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+// persisted keys: kotha-theme, kotha-mascot, kotha-currency, kotha-lang
+const store={get(k,d){try{const v=localStorage.getItem('kotha-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kotha-'+k,JSON.stringify(v))}catch(e){}}};
+let theme=store.get('theme','light'),cur=store.get('currency','USD'),lang=store.get('lang','EN'),mascotOn=store.get('mascot',true);
+const RATE=124; // demo USD/BDT rate
+const money=usd=>cur==='BDT'?'৳'+Math.round(usd*RATE).toLocaleString('en-US'):'$'+(Math.round(usd*100)/100).toLocaleString('en-US',{minimumFractionDigits:usd%1?2:0,maximumFractionDigits:2});
+const fmt=n=>n.toLocaleString('en-US');
+/* demo figures — exact everywhere:
+   12,000 calls/mo · answered 11,400 (95%) · missed 600 (5%) · bookings 3,600 (30% of calls)
+   avg handle 2.5 min → 30,000 minutes · EN 7,200 (60%) + Bangla 4,800 (40%) = 12,000
+   after-hours 3,000 (25%) · FAQ-resolved 4,800 (40%) · human handoff 1,200 (10%) */
+const PLANS=[{id:'starter',name:'Starter',price:49,mins:500,desc:'For solo clinics, salons & small shops'},{id:'growth',name:'Growth',price:119,mins:1500,desc:'For busy practices & multi-branch teams',hot:true},{id:'scale',name:'Scale',price:249,mins:4000,desc:'For call-heavy operations & agencies'}];
+const ADDONS=[{id:'wa',name:'WhatsApp follow-up',price:19},{id:'crm',name:'CRM sync',price:29},{id:'rec',name:'Call recording archive',price:15}];
+let billing='monthly',cart=[],cartCoupon=null,kitCoupon=null,kitPaid=false;
+const VIEWS=[['home','Home'],['tour','Product tour'],['demo','Live demo call'],['voices','Voices & languages'],['workflows','Workflows'],['integrations','Integrations'],['configurator','Plan configurator'],['pricing','Pricing'],['roi','ROI lab'],['compare','Compare'],['security','Security'],['faq','FAQ'],['waitlist','Free trial'],['letters','EN / Bangla letters'],['phone','Phone app'],['kitpricing','Kit pricing'],['settings','Settings'],['help','Help']];
+const NAV=['home','tour','demo','pricing','roi','faq'];
+$('mainNav').innerHTML=NAV.map(v=>`<button data-go="${v}">${VIEWS.find(x=>x[0]===v)[1]}</button>`).join('');
+$('dock').innerHTML=['home','demo','pricing','waitlist'].map(v=>`<button data-go="${v}">${VIEWS.find(x=>x[0]===v)[1]}</button>`).join('');
+$('dirGrid').innerHTML=VIEWS.map(v=>`<button data-go="${v[0]}">${v[1]}</button>`).join('');
+function go(v){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+v));
+ $$('#mainNav button,#dock button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+ $('dir').classList.remove('on');window.scrollTo(0,0);revealInit();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dir').classList.toggle('on');}
+ if(e.key==='Escape')$('dir').classList.remove('on');});
+$('dirClose').onclick=()=>$('dir').classList.remove('on');
+$('dir').addEventListener('click',e=>{if(e.target.id==='dir')$('dir').classList.remove('on');});
+function applyTheme(){document.documentElement.dataset.theme=theme;store.set('theme',theme);}
+$('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();syncSettings();};
+$('curBtn').onclick=()=>{cur=cur==='USD'?'BDT':'USD';store.set('currency',cur);$('curBtn').textContent=cur==='USD'?'$':'৳';renderPrices();syncSettings();};
+$('langBtn').onclick=()=>{lang=lang==='EN'?'BN':'EN';store.set('lang',lang);applyLang();syncSettings();};
+function applyLang(){$('langBtn').textContent=lang==='EN'?'বাং':'EN';
+ $$('[data-en]').forEach(el=>el.textContent=lang==='BN'?el.dataset.bn:el.dataset.en);}
+function applyMascot(){$('mascot').style.display=mascotOn?'block':'none';store.set('mascot',mascotOn);}
+let lastY=window.scrollY;
+window.addEventListener('scroll',()=>{const y=window.scrollY;$('mascot').style.transform=`rotate(${(y-lastY)*.6}deg) translateY(${Math.min(8,Math.abs(y-lastY)/6)}px)`;lastY=y;},{passive:true});
+document.addEventListener('pointermove',e=>{
+ const orb=$('orb');if(orb){const r=orb.parentElement.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  if(Math.abs(x)<1.4&&Math.abs(y)<1.4)orb.style.transform=`rotateY(${x*26}deg) rotateX(${-y*26}deg)`;}
+ if(Math.random()<.10&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const s=document.createElement('div');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),820);}});
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.card.tilt');if(!c)return;
+ const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+ c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
+function revealInit(){if(!('IntersectionObserver' in window)){$$('.reveal').forEach(el=>el.classList.add('vis'));}else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('vis')}),{threshold:.12});
+ $$('.reveal').forEach(el=>io.observe(el));}
+ $$('[data-count]').forEach(el=>{const target=+el.dataset.count;let n=0;const step=Math.max(1,Math.round(target/40));
+  const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t);}el.textContent=fmt(n);},26);});}
+/* ---------- registers ---------- */
+const REGS={
+ integrations:{title:'Integration register',rows:[
+  ['INT-01','Calendar sync (demo)','Live',3600],['INT-02','CRM sync (demo)','Live',2400],
+  ['INT-03','WhatsApp follow-up (demo)','Live',1800],['INT-04','Payment link sender (demo)','Beta',600],
+  ['INT-05','Spreadsheet export (demo)','Live',1200]]},
+ voices:{title:'Voice register',rows:[
+  ['VOI-01','Ayesha — Bangla warm (demo)','Live',4800],['VOI-02','Rahim — Bangla formal (demo)','Live',2400],
+  ['VOI-03','Maya — English friendly (demo)','Live',4200],['VOI-04','Daniel — English crisp (demo)','Live',3000],
+  ['VOI-05','Priya — Bangla + English mix (demo)','Beta',600]]}};
+function regHTML(k){const r=REGS[k];return `<div class="card reveal"><h3>${r.title}</h3>
+ <div class="row" style="margin:14px 0"><input id="${k}-q" placeholder="Search…" style="flex:2;min-width:160px">
+ <select id="${k}-f" style="flex:1;min-width:130px"><option value="">All statuses</option><option>Live</option><option>Beta</option><option>Draft</option></select>
+ <button class="btn small ghost" data-sort="${k}">Sort by value</button>
+ <button class="btn small ghost" data-csv="${k}">Export CSV</button></div>
+ <div style="overflow:auto"><table><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Calls / mo</th><th></th></tr></thead>
+ <tbody id="${k}-table"></tbody></table></div>
+ <div class="row" style="margin-top:14px"><input id="${k}-newid" placeholder="New ID" style="flex:1;min-width:110px">
+ <input id="${k}-newname" placeholder="Name" style="flex:2;min-width:150px">
+ <input id="${k}-newamt" placeholder="Calls" type="number" style="flex:1;min-width:90px">
+ <button class="btn small" data-add="${k}">Add</button></div>
+ <div class="msg" id="${k}-msg"></div></div>`;}
+function renderReg(k){const q=($(k+'-q').value||'').toLowerCase(),f=$(k+'-f').value;
+ const rows=REGS[k].rows.filter(r=>(!f||r[2]===f)&&(r[0]+r[1]).toLowerCase().includes(q));
+ $(k+'-table').innerHTML=rows.length?rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td>
+  <td><span class="pill ${r[2]==='Live'?'live':'warn'}">${r[2]}</span></td><td class="mono">${fmt(r[3])}</td>
+  <td><button class="btn small ghost" data-advance="${k}:${r[0]}">Advance</button></td></tr>`).join('')
+ :'<tr data-empty="1"><td colspan="5" class="mut">Honest empty state — nothing matches. Try clearing search or filter.</td></tr>';}
+function wireRegs(){Object.keys(REGS).forEach(k=>{renderReg(k);
+ $(k+'-q').addEventListener('input',()=>renderReg(k));
+ $(k+'-f').addEventListener('change',()=>renderReg(k));});
+ document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-sort]');if(s){const k=s.dataset.sort;REGS[k].rows.sort((a,b)=>b[3]-a[3]);renderReg(k);$(k+'-msg').textContent='Sorted by value, highest first.';return;}
+  const c=e.target.closest('[data-csv]');if(c){const k=c.dataset.csv;
+   const csv='id,name,status,calls\n'+REGS[k].rows.map(r=>r.join(',')).join('\n');
+   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=k+'.csv';a.click();}catch(err){}
+   $(k+'-msg').textContent='CSV exported ('+REGS[k].rows.length+' rows).';return;}
+  const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;
+   const id=$(k+'-newid').value.trim(),name=$(k+'-newname').value.trim(),amt=parseInt($(k+'-newamt').value,10);
+   const m=$(k+'-msg');
+   if(!id||!name||isNaN(amt)||amt<0){m.className='msg err';m.textContent='Refused: ID, name and a non-negative call count are required.';return;}
+   if(REGS[k].rows.some(r=>r[0].toLowerCase()===id.toLowerCase())){m.className='msg err';m.textContent='Refused: duplicate ID '+id+' already exists.';return;}
+   REGS[k].rows.push([id,name,'Draft',amt]);renderReg(k);m.className='msg ok';m.textContent='Added '+id+' as Draft.';return;}
+  const adv=e.target.closest('[data-advance]');if(adv){const[k,id]=adv.dataset.advance.split(':');
+   const r=REGS[k].rows.find(x=>x[0]===id);const next={Draft:'Beta',Beta:'Live',Live:'Live'}[r[2]];
+   r[2]=next;renderReg(k);$(k+'-msg').className='msg ok';$(k+'-msg').textContent=id+' advanced to '+next+'.';}});}
+/* ---------- screens ---------- */
+const waveBars=Array.from({length:13},(_,i)=>`<i style="animation-delay:${(i*0.09).toFixed(2)}s"></i>`).join('');
+const S={};
+S.home=`
+<section class="hero">
+ <div>
+  <span class="chip">◉ AI voice receptionist · demo</span>
+  <h1 style="margin:18px 0 14px" data-en="Every call answered. Every booking kept." data-bn="প্রতিটি কল ধরা হবে। প্রতিটি বুকিং থাকবে।">Every call answered. Every booking kept.</h1>
+  <p class="lede" data-en="KOTHA answers your business phone in English and Bangla, books appointments, answers FAQs and hands off to a human when it matters — 24/7, even after hours." data-bn="KOTHA আপনার ব্যবসার ফোন ইংরেজি ও বাংলায় ধরে, অ্যাপয়েন্টমেন্ট বুক করে, সাধারণ প্রশ্নের উত্তর দেয় — দিনরাত ২৪/৭।">KOTHA answers your business phone in English and Bangla, books appointments, answers FAQs and hands off to a human when it matters — 24/7, even after hours.</p>
+  <div class="row" style="margin:24px 0">
+    <button class="cta" data-go="waitlist" style="padding:14px 26px;font-size:15px">Start 14-day free trial</button>
+    <button class="btn ghost" data-go="demo" style="padding:14px 24px">▶ Hear a demo call</button>
+  </div>
+  <div class="row"><span class="chip">No card required</span><span class="chip">EN + বাংলা</span><span class="chip">Cancel anytime</span></div>
+  <div class="grid g3" style="margin-top:30px">
+    <div><div class="kpi"><span data-count="12000">0</span></div><div class="tag">Calls / month (demo)</div></div>
+    <div><div class="kpi mint">95%</div><div class="tag">Answered · 11,400 of 12,000</div></div>
+    <div><div class="kpi tang"><span data-count="3600">0</span></div><div class="tag">Bookings · 30% of calls</div></div>
+  </div>
+ </div>
+ <div class="orbwrap" id="orbWrap">
+  <div class="ring r2"></div><div class="ring r1"></div>
+  <div class="orb" id="orb"><div class="wave">${waveBars}</div></div>
+  <div class="floatcard" style="left:0;top:26px"><div class="tag">Answered</div><b class="mono">11,400 · 95%</b><div class="mut" style="font-size:12px">missed only 600 · 5%</div></div>
+  <div class="floatcard" style="right:0;top:96px;animation-delay:1.2s"><div class="tag">After-hours saved</div><b class="mono">3,000 calls · 25%</b></div>
+  <div class="floatcard" style="left:6px;bottom:36px;animation-delay:2.1s"><div class="tag">Avg handle</div><b class="mono">2.5 min · 30,000 min/mo</b></div>
+  <div class="floatcard" style="right:10px;bottom:96px;animation-delay:.6s"><div class="tag">Languages</div><b>EN 7,200 · বাংলা 4,800</b></div>
+ </div>
+</section>
+<section style="margin-top:56px" class="reveal">
+ <div class="eyebrow">Why teams switch</div><h2 style="margin:10px 0 22px">A missed call is a missed booking.</h2>
+ <div class="grid g3">
+  ${[['◉','Answers in 1 ring','11,400 of 12,000 demo calls answered (95%). Only 600 missed (5%) — and every missed caller gets an instant callback offer.'],
+     ['▦','Books while you work','3,600 bookings a month in the demo — 30% of all calls — written straight into your calendar with reminders.'],
+     ['⇄','Hands off gracefully','1,200 calls (10%) go to a human with a full transcript summary, so your team never starts cold.'],
+     ['?','FAQs handled','4,800 calls (40%) resolved by FAQ answers — hours, prices, directions — without ringing your desk.'],
+     ['☾','After-hours cover','3,000 calls (25%) arrive outside office hours. KOTHA answers them all; your team sleeps.'],
+     ['বাং','Bangla + English','7,200 English (60%) and 4,800 Bangla (40%) demo calls, with mid-call language switching.']]
+    .map(x=>`<div class="card tilt reveal"><div class="glow"></div><div style="font-size:26px;color:var(--cobalt)">${x[0]}</div><h3 style="margin:10px 0 8px">${x[1]}</h3><p class="mut" style="line-height:1.65;font-size:14.5px">${x[2]}</p></div>`).join('')}
+ </div>
+</section>
+<section style="margin-top:56px" class="grid g2">
+ <div class="card reveal"><div class="eyebrow">Call volume by hour (demo)</div>
+  <h3 style="margin:8px 0 16px">12,000 calls a month, peak at 11 AM</h3>
+  <div class="bars">${[18,26,44,68,92,100,84,72,88,64,42,24].map((h,i)=>`<i class="${i===5?'hot':''}" style="height:${h}%"></i>`).join('')}</div>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><span class="tag">8 AM</span><span class="tag tang">11 AM peak</span><span class="tag">7 PM</span></div>
+ </div>
+ <div class="card reveal"><div class="eyebrow">Where calls end up (demo)</div>
+  <h3 style="margin:8px 0 16px">Every one of the 12,000 accounted for</h3>
+  ${[['Booked appointment','3,600 · 30%',30,'var(--tang)'],['FAQ resolved','4,800 · 40%',40,'var(--cobalt)'],['Human handoff','1,200 · 10%',10,'var(--mint)'],['Message taken','1,800 · 15%',15,'var(--cobalt2)'],['Missed + callback offer','600 · 5%',5,'#e23b3b']]
+   .map(x=>`<div style="margin-bottom:13px"><div class="row" style="justify-content:space-between"><span style="font-size:14px;font-weight:600">${x[0]}</span><span class="mono" style="font-size:13px">${x[1]}</span></div>
+   <div style="height:10px;background:var(--panel2);border-radius:99px;margin-top:5px"><div style="height:100%;width:${x[2]}%;background:${x[3]};border-radius:99px"></div></div></div>`).join('')}
+  <p class="mut" style="font-size:13px">3,600 + 4,800 + 1,200 + 1,800 + 600 = 12,000 calls. Demo figures, labelled demo.</p>
+ </div>
+</section>
+<section style="margin-top:56px;text-align:center" class="reveal">
+ <h2>Ready to answer every call?</h2>
+ <p class="lede" style="margin:14px auto 22px">Plans from <span data-price="49">$49</span>/mo. 14-day free trial, no card required.</p>
+ <div class="row" style="justify-content:center"><button class="cta" data-go="pricing" style="padding:14px 26px">See pricing</button>
+ <button class="btn ghost" data-go="configurator" style="padding:14px 24px">Build my plan</button></div>
+</section>`;
+S.tour=`
+<div class="eyebrow">Product tour</div><h2 style="margin:10px 0 8px">From ring to booked, in one flow.</h2>
+<p class="lede">Four steps, fully automatic — with a human always one transfer away. Demo workflow.</p>
+<div class="grid g4" style="margin-top:28px">
+ ${[['1 · Answer','Picks up in 1 ring, greets in the caller\u2019s language — EN 7,200 / Bangla 4,800 demo split.'],
+    ['2 · Understand','Detects intent: book, reschedule, price, directions, or urgent. 40% are FAQs, resolved on the spot.'],
+    ['3 · Book','Checks your calendar, offers real slots, confirms by SMS/WhatsApp. 3,600 bookings/mo demo.'],
+    ['4 · Hand off','Complex or urgent? 1,200 calls (10%) transfer to your team with transcript + summary.']]
+  .map(x=>`<div class="card tilt reveal"><div class="glow"></div><h3 class="cob">${x[0]}</h3><p class="mut" style="margin-top:9px;line-height:1.65;font-size:14.5px">${x[1]}</p></div>`).join('')}
+</div>
+<div class="grid g2" style="margin-top:18px">
+ <div class="card reveal"><h3>Live call board (demo)</h3>
+  <table style="margin-top:12px"><tr><th>Caller</th><th>Intent</th><th>Outcome</th></tr>
+  ${[['+8801•• ••• 210','Book check-up','Booked 11:30'],['+8801•• ••• 845','Price question','FAQ answered'],['+8801•• ••• 077','Reschedule','Moved to Thu'],['+8801•• ••• 512','Urgent pain','Human handoff']]
+   .map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="pill live">${r[2]}</span></td></tr>`).join('')}</table>
+  <p class="mut" style="font-size:13px;margin-top:10px">Numbers masked. Demo board, not real callers.</p></div>
+ <div class="card reveal"><h3>What you get every morning</h3>
+  <ul style="margin:12px 0 0 18px;line-height:2;color:var(--mut);font-size:14.5px">
+   <li>Yesterday: <b style="color:var(--ink)">400 calls</b> (12,000 ÷ 30 days)</li>
+   <li><b style="color:var(--ink)">120 bookings</b> made (3,600 ÷ 30)</li>
+   <li><b style="color:var(--ink)">20 missed</b> with callback offers sent (600 ÷ 30)</li>
+   <li>Full transcripts + recordings, searchable</li></ul>
+  <button class="btn" data-go="demo" style="margin-top:16px">Hear it in action</button></div>
+</div>`;
+const DEMO_LINES=[
+ ['caller','আসসালামু আলাইকুম, আগামীকাল ডাক্তারের অ্যাপয়েন্টমেন্ট পাওয়া যাবে?'],
+ ['ai','ওয়ালাইকুম আসসালাম! অবশ্যই। আগামীকাল সকাল ১১:৩০ অথবা বিকেল ৪টায় সময় আছে। কোনটি নেবেন?'],
+ ['caller','সকাল ১১:৩০ ঠিক আছে।'],
+ ['ai','বুক করা হয়েছে — আগামীকাল 11:30 AM। SMS-এ নিশ্চিতকরণ পাঠানো হয়েছে। আর কিছু লাগবে?'],
+ ['caller','না, ধন্যবাদ!'],
+ ['ai','ধন্যবাদ! ভালো থাকবেন। (Demo call — scripted, no real caller.)']];
+S.demo=`
+<div class="eyebrow">Live demo call</div><h2 style="margin:10px 0 8px">Hear KOTHA book an appointment.</h2>
+<p class="lede">A scripted Bangla demo call, played line by line. No real caller, no real recording — demo labelled demo.</p>
+<div class="grid g2" style="margin-top:26px;align-items:start">
+ <div class="card reveal"><div class="row" style="justify-content:space-between">
+   <h3>◉ Demo call · Bangla</h3><span class="pill live" id="demoState">Ready</span></div>
+  <div class="wave" style="position:relative;left:auto;top:auto;transform:none;height:56px;margin:18px 0;justify-content:center" id="demoWave">${waveBars}</div>
+  <div class="transcript" id="transcript"><p class="mut" style="font-size:14px">Press play — the transcript appears as the call unfolds.</p></div>
+  <div class="row" style="margin-top:18px"><button class="btn" id="demoPlay">▶ Play demo call</button>
+  <button class="btn ghost" id="demoReset">Reset</button></div>
+  <div class="msg" id="demoMsg"></div></div>
+ <div class="card reveal"><h3>What just happened</h3>
+  <ul style="margin:12px 0 0 18px;line-height:2.05;color:var(--mut);font-size:14.5px">
+   <li>Language detected: <b style="color:var(--ink)">Bangla</b> (4,800 of 12,000 demo calls)</li>
+   <li>Intent: <b style="color:var(--ink)">book appointment</b> (3,600/mo demo)</li>
+   <li>Slot offered from real calendar gaps, confirmed by SMS</li>
+   <li>Handle time <b style="color:var(--ink)">2.5 min</b> average → 30,000 min/mo</li>
+   <li>Transcript saved + searchable for your team</li></ul>
+  <button class="cta" data-go="waitlist" style="margin-top:18px">Try it on my number</button></div>
+</div>`;
+S.voices=`
+<div class="eyebrow">Voices & languages</div><h2 style="margin:10px 0 8px">Sounds like your best front-desk hire.</h2>
+<p class="lede">English 7,200 (60%) and Bangla 4,800 (40%) of the 12,000 demo calls. Pick a voice, preview the greeting, manage the register.</p>
+<div class="grid g3" style="margin:26px 0">
+ ${[['Ayesha','Bangla · warm','আসসালামু আলাইকুম, আমি আয়েশা বলছি। কীভাবে সাহায্য করতে পারি?'],
+    ['Maya','English · friendly','Hello, thanks for calling! How can I help you today?'],
+    ['Priya','Bangla + English mix','Hello! অ্যাপয়েন্টমেন্ট বুক করতে চান, নাকি অন্য কিছু জানতে চান?']]
+  .map((v,i)=>`<div class="card tilt reveal"><div class="glow"></div><div class="row" style="justify-content:space-between"><h3>${v[0]}</h3><span class="pill">${v[1]}</span></div>
+   <p class="mut" style="margin:12px 0;line-height:1.65;font-size:14.5px">“${v[2]}”</p>
+   <button class="btn small ghost" data-voice="${v[0]}">▶ Preview greeting</button>
+   <div class="msg" id="voice-msg-${i}"></div></div>`).join('')}
+</div>
+<div id="reg-voices"></div>`;
+S.workflows=`
+<div class="eyebrow">Workflows</div><h2 style="margin:10px 0 8px">Built for the calls you actually get.</h2>
+<p class="lede">Demo outcome mix across 12,000 monthly calls — every workflow below maps to a counted slice.</p>
+<div class="grid g3" style="margin-top:26px">
+ ${[['Book & reschedule','3,600 · 30%','Calendar-aware slots, reminders, no-show follow-up.'],
+    ['FAQ answers','4,800 · 40%','Hours, prices, location, services — from your approved answers only.'],
+    ['Human handoff','1,200 · 10%','Warm transfer with transcript summary; never a cold start.'],
+    ['Message taking','1,800 · 15%','Structured messages to your inbox when the team is busy.'],
+    ['Missed-call rescue','600 · 5%','Instant callback offer + WhatsApp follow-up for every missed caller.'],
+    ['After-hours','3,000 · 25%','Nights, weekends, holidays — answered the same as 11 AM.']]
+  .map(x=>`<div class="card tilt reveal"><div class="glow"></div><div class="row" style="justify-content:space-between"><h3>${x[0]}</h3><span class="pill live mono">${x[1]}</span></div>
+   <p class="mut" style="margin-top:10px;line-height:1.65;font-size:14.5px">${x[2]}</p></div>`).join('')}
+</div>
+<p class="mut" style="margin-top:18px;font-size:13.5px">3,600 + 4,800 + 1,200 + 1,800 + 600 = 12,000. After-hours 3,000 overlaps all outcomes (25% of calls arrive outside office hours). Demo figures.</p>`;
+S.integrations=`
+<div class="eyebrow">Integrations</div><h2 style="margin:10px 0 8px">Plugs into the tools you already use.</h2>
+<p class="lede">Generic integration types only — calendar, CRM, messaging, payments, spreadsheets. Manage the demo register below.</p>
+<div style="margin-top:26px" id="reg-integrations"></div>`;
+
+function planCard(p){const price=billing==='annual'?p.price*0.8:p.price;
+ return `<div class="plan ${p.hot?'hot':''} reveal">${p.hot?'<span class="pill warn" style="position:absolute;top:-13px;left:24px;background:var(--tang);color:#fff">Most popular</span>':''}
+ <h3>${p.name}</h3><p class="mut" style="font-size:14px;margin:6px 0 14px">${p.desc}</p>
+ <div class="price"><span data-plan-price="${p.id}">${money(price)}</span><span style="font-size:16px;color:var(--mut)">/mo</span></div>
+ <p class="tag" style="margin:6px 0 16px">${fmt(p.mins)} minutes included · overage $0.12/min</p>
+ <ul style="margin:0 0 20px 18px;line-height:2;color:var(--mut);font-size:14.5px">
+  <li>EN + Bangla voices</li><li>Booking + reminders</li><li>Transcripts & summaries</li>
+  ${p.id!=='starter'?'<li>Human handoff routing</li>':''}${p.id==='scale'?'<li>Multi-branch numbers</li><li>Priority support</li>':''}</ul>
+ <button class="btn ${p.hot?'':'ghost'}" data-add-cart="${p.id}" style="width:100%">Add ${p.name} to cart</button></div>`;}
+S.pricing=`
+<div class="eyebrow" style="text-align:center">Pricing</div>
+<h2 style="margin:10px 0 8px;text-align:center">Pays for itself in saved bookings.</h2>
+<p class="lede" style="margin:0 auto;text-align:center">Annual billing saves 20%: Starter $49 → $39.20, Growth $119 → $95.20, Scale $249 → $199.20 per month.</p>
+<div style="text-align:center;margin:24px 0"><div class="toggle">
+ <button id="billMonthly" class="on">Monthly</button><button id="billAnnual">Annual −20%</button></div></div>
+<div class="grid g3" id="planGrid"></div>
+<div class="card reveal" style="margin-top:22px"><div class="row" style="justify-content:space-between">
+ <h3>Your cart</h3><span class="pill" id="cartCount">0 items</span></div>
+ <div id="cartList" style="margin-top:12px"><p class="mut" style="font-size:14.5px">Cart is empty — add a plan or add-on.</p></div>
+ <div class="row" style="margin-top:16px"><input id="cartCoupon" placeholder="Coupon (try VOICE10)" style="flex:1;min-width:170px">
+ <button class="btn ghost" id="cartCouponBtn">Apply coupon</button></div>
+ <div class="row" style="justify-content:space-between;margin-top:16px;font-size:17px">
+  <span>Monthly total</span><b class="mono" id="cartTotal">$0</b></div>
+ <div class="msg" id="cartMsg"></div>
+ <button class="cta" id="cartCheckout" style="margin-top:12px;padding:13px 26px">Checkout (demo)</button>
+ <p class="mut" style="font-size:13px;margin-top:10px">Demo checkout — no real payment. VOICE10 takes 10% off the cart total.</p></div>
+<div class="grid g3" style="margin-top:18px">
+ ${ADDONS.map(a=>`<div class="card tilt reveal"><div class="glow"></div><h3>${a.name}</h3>
+  <div class="kpi" style="font-size:27px;margin:8px 0"><span data-price="${a.price}">$${a.price}</span><span style="font-size:14px;color:var(--mut)">/mo</span></div>
+  <button class="btn small ghost" data-add-cart="${a.id}">Add to cart</button></div>`).join('')}
+</div>`;
+S.configurator=`
+<div class="eyebrow">Plan configurator</div><h2 style="margin:10px 0 8px">Build the plan that fits your call volume.</h2>
+<p class="lede">Tell us your minutes; we pick the cheapest plan that covers them, plus any add-ons. Overage is $0.12/min.</p>
+<div class="grid g2" style="margin-top:26px;align-items:start">
+ <div class="card reveal">
+  <label>Expected minutes per month (50 – 10,000)</label>
+  <input id="cfgMins" type="number" value="1500" min="50" max="10000">
+  <label>Phone numbers / branches (1 – 20)</label>
+  <input id="cfgLines" type="number" value="1" min="1" max="20">
+  <label>Add-ons</label>
+  ${ADDONS.map(a=>`<label style="display:flex;gap:9px;align-items:center;color:var(--ink);font-size:14.5px;margin:8px 0">
+    <input type="checkbox" class="cfgAddon" value="${a.id}" style="width:auto"> ${a.name} — <span data-price="${a.price}">$${a.price}</span>/mo</label>`).join('')}
+  <label>Coupon</label>
+  <div class="row"><input id="cfgCoupon" placeholder="VOICE10" style="flex:1"><button class="btn ghost" id="cfgQuoteBtn">Get quote</button></div>
+  <div class="msg" id="cfgMsg"></div></div>
+ <div class="card reveal"><h3>Your quote (demo)</h3><div id="cfgOut" style="margin-top:14px">
+  <p class="mut" style="font-size:14.5px">1,500 minutes fits Growth exactly: <b style="color:var(--ink)">$119/mo</b>, no overage. Press “Get quote” to recalculate.</p></div>
+  <button class="cta" data-go="pricing" style="margin-top:18px">See plans & cart</button></div>
+</div>`;
+S.roi=`
+<div class="eyebrow">ROI lab</div><h2 style="margin:10px 0 8px">What are missed calls costing you?</h2>
+<p class="lede">Open maths, demo estimate. Defaults: 2,000 calls × 25% missed = 500 missed; 30% would book = 150 bookings; × $40 value = $6,000/mo recovered.</p>
+<div class="grid g2" style="margin-top:26px;align-items:start">
+ <div class="card reveal">
+  <label>Calls per month</label><input id="roiCalls" type="number" value="2000">
+  <label>Missed-call rate %</label><input id="roiMissed" type="number" value="25">
+  <label>Share of missed callers who would book %</label><input id="roiBook" type="number" value="30">
+  <label>Average booking value ($)</label><input id="roiValue" type="number" value="40">
+  <button class="btn" id="roiBtn" style="margin-top:18px">Calculate</button>
+  <div class="msg" id="roiMsg"></div></div>
+ <div class="card reveal"><h3>Recovered revenue (demo estimate)</h3>
+  <div class="kpi mint" id="roiOut" style="margin:14px 0">$6,000/mo</div>
+  <p class="mut" id="roiMath" style="line-height:1.7;font-size:14.5px">2,000 × 25% = 500 missed · 500 × 30% = 150 bookings · 150 × $40 = $6,000/mo. Against Growth at $119/mo, that is a 50.4× return in this demo model — your numbers will differ.</p>
+  <p class="mut" style="font-size:13px;margin-top:10px">Demo estimate only, not a promise of income.</p></div>
+</div>
+<div class="grid g3" style="margin-top:18px">
+ ${[['Answer rate','95%','11,400 of 12,000 demo calls'],['Booking rate','30%','3,600 of 12,000 demo calls'],['Handle time','2.5 min','30,000 minutes a month']]
+  .map(x=>`<div class="card tilt reveal"><div class="glow"></div><div class="tag">${x[0]}</div><div class="kpi" style="margin:8px 0">${x[1]}</div><p class="mut" style="font-size:14px">${x[2]}</p></div>`).join('')}
+</div>`;
+S.compare=`
+<div class="eyebrow">Compare</div><h2 style="margin:10px 0 8px">KOTHA vs the old way.</h2>
+<p class="lede">Honest comparison against voicemail and a part-time receptionist. Demo figures.</p>
+<div class="card reveal" style="margin-top:26px;overflow:auto"><table>
+ <tr><th></th><th>KOTHA (demo)</th><th>Voicemail</th><th>Part-time receptionist</th></tr>
+ ${[['Answers after hours','Yes — 3,000 demo calls/mo','Records only','No'],
+    ['Books appointments','Yes — 3,600/mo demo','No','Yes, office hours'],
+    ['Bangla + English','Both, mid-call switch','—','Depends on hire'],
+    ['Answer rate','95% (11,400/12,000)','0% live','Varies'],
+    ['Monthly cost','From $49/mo','Free, lost bookings','Salary + training'],
+    ['Sick days / holidays','None','—','Yes']]
+  .map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="mut">${r[2]}</td><td class="mut">${r[3]}</td></tr>`).join('')}
+</table></div>
+<div class="row" style="margin-top:22px"><button class="cta" data-go="waitlist">Start free trial</button>
+<button class="btn ghost" data-go="pricing">See pricing</button></div>`;
+S.security=`
+<div class="eyebrow">Security & privacy</div><h2 style="margin:10px 0 8px">Caller trust, built in.</h2>
+<div class="grid g3" style="margin-top:26px">
+ ${[['Consent first','Recording notice at call start; callers can opt out of recording and still book.'],
+    ['Masked numbers','Boards show masked caller numbers (+8801•• ••• 210). Full numbers stay access-controlled.'],
+    ['Approved answers only','FAQs come from your approved list — the AI never invents prices or medical advice.'],
+    ['Human escape hatch','Any caller can ask for a human; 1,200 demo calls (10%) hand off with a summary.'],
+    ['Data export & delete','Export transcripts anytime; delete a caller\u2019s data on request.'],
+    ['No fake claims','This kit shows demo figures labelled demo. No fake reviews anywhere.']]
+  .map(x=>`<div class="card tilt reveal"><div class="glow"></div><h3>${x[0]}</h3><p class="mut" style="margin-top:9px;line-height:1.65;font-size:14.5px">${x[1]}</p></div>`).join('')}
+</div>`;
+const FAQS=[['Does it really speak Bangla?','Yes — in the demo mix, 4,800 of 12,000 calls (40%) are Bangla and 7,200 (60%) English, with mid-call switching. Voices include Bangla warm, Bangla formal and a Bangla+English mix.'],
+['What happens when it cannot help?','It hands off to your team — 1,200 demo calls a month (10%) — with a transcript summary so the human never starts cold.'],
+['How is pricing counted?','By minutes. Starter $49/mo includes 500 minutes, Growth $119 includes 1,500, Scale $249 includes 4,000. Overage is $0.12/min. Annual billing saves 20%.'],
+['Can it book into my calendar?','Yes, via calendar sync (demo integration INT-01, 3,600 bookings/mo). It only offers slots that are actually free.'],
+['Is my callers\u2019 data safe?','Recording notice first, masked numbers on boards, export/delete on request, and answers limited to your approved FAQ list.'],
+['What is this page, exactly?','A UI kit preview with a fictional brand and demo figures. No real calls, no real payment. Figma file in preparation; buyer customization guide included with delivery.']];
+S.faq=`
+<div class="eyebrow">FAQ</div><h2 style="margin:10px 0 8px">Questions, answered straight.</h2>
+<div class="row" style="margin:20px 0"><input id="faqQ" placeholder="Search questions…" style="flex:1;min-width:200px"></div>
+<div id="faqList"></div><div class="msg" id="faqMsg"></div>`;
+S.waitlist=`
+<div class="eyebrow">Free trial</div><h2 style="margin:10px 0 8px">Start your 14-day free trial.</h2>
+<p class="lede">No card required. Demo form — nothing is really submitted or stored on a server.</p>
+<div class="grid g2" style="margin-top:26px;align-items:start">
+ <div class="card reveal">
+  <label>Your name</label><input id="wlName" placeholder="e.g. Demo Owner">
+  <label>Work email</label><input id="wlEmail" placeholder="you@business.example">
+  <label>BD mobile (01XXXXXXXXX)</label><input id="wlMobile" placeholder="01712345678">
+  <label>Business type</label><select id="wlType"><option>Clinic / chamber</option><option>Salon / spa</option><option>Restaurant</option><option>Agency</option><option>Other</option></select>
+  <label>Team seats (1 – 50)</label><input id="wlSeats" type="number" value="3">
+  <button class="btn" id="wlBtn" style="margin-top:20px;width:100%">Start free trial (demo)</button>
+  <div class="msg" id="wlMsg"></div></div>
+ <div class="card reveal"><h3>What happens next</h3>
+  <ul style="margin:12px 0 0 18px;line-height:2.05;color:var(--mut);font-size:14.5px">
+   <li>Pick a voice — Ayesha (Bangla) or Maya (English)</li>
+   <li>Approve your FAQ answers and opening hours</li>
+   <li>Forward your number; KOTHA answers in 1 ring</li>
+   <li>Morning report: calls, bookings, missed + callbacks</li></ul>
+  <div class="row" style="margin-top:16px"><span class="chip">95% answered (demo)</span><span class="chip">3,600 bookings/mo (demo)</span></div></div>
+</div>`;
+S.letters=`
+<div class="eyebrow">EN / Bangla letters</div><h2 style="margin:10px 0 8px">Ready-to-send customer letters.</h2>
+<p class="lede">Demo templates quoting the demo figures — edit names and numbers before real use.</p>
+<div class="grid g2" style="margin-top:26px">
+ <div class="card reveal"><h3>English — trial welcome</h3>
+  <p class="mut" style="margin-top:12px;line-height:1.75;font-size:14.5px">Dear [Name],<br>Welcome to KOTHA. From today, every call to your business is answered in English and Bangla — even after hours. In our demo month, 11,400 of 12,000 calls were answered (95%) and 3,600 became bookings. Your first morning report arrives tomorrow.<br>— Team KOTHA (demo)</p>
+  <button class="btn small ghost" data-copy="EN letter" style="margin-top:14px">Copy letter</button><div class="msg" id="copyMsgEN"></div></div>
+ <div class="card reveal"><h3>বাংলা — ট্রায়াল স্বাগতম</h3>
+  <p class="mut" style="margin-top:12px;line-height:1.85;font-size:14.5px">আসসালামু আলাইকুম [নাম],<br>KOTHA-তে স্বাগতম। আজ থেকে আপনার ব্যবসার প্রতিটি কল ইংরেজি ও বাংলায় ধরা হবে — অফিস সময়ের পরেও। আমাদের ডেমো মাসে 12,000 কলের মধ্যে 11,400টি ধরা হয়েছে (95%) এবং 3,600টি বুকিং হয়েছে। আগামীকাল সকালে প্রথম রিপোর্ট পাবেন।<br>— টিম KOTHA (ডেমো)</p>
+  <button class="btn small ghost" data-copy="Bangla letter" style="margin-top:14px">Copy letter</button><div class="msg" id="copyMsgBN"></div></div>
+</div>`;
+S.phone=`
+<div class="eyebrow" style="text-align:center">Phone app</div>
+<h2 style="margin:10px 0 8px;text-align:center">Your front desk, in your pocket.</h2>
+<p class="lede" style="margin:0 auto 26px;text-align:center">Owner phone app with working tabs. Demo figures match the landing: 12,000 calls, 95% answered, 3,600 bookings.</p>
+<div class="phone reveal"><div class="scr">
+ <div style="padding:22px 20px 8px"><div class="tag">KOTHA owner app · demo</div>
+ <h3 style="font-size:22px;margin-top:6px" id="phoneTitle">Today</h3></div>
+ <div style="padding:12px 20px" id="phoneBody"></div>
+ <div class="tabs" id="phoneTabs">
+  ${['Today','Calls','Bookings','More'].map((t,i)=>`<button data-phone="${t}" class="${i===0?'on':''}">${t}</button>`).join('')}
+ </div>
+</div></div>`;
+S.kitpricing=`
+<div class="eyebrow">Kit pricing</div><h2 style="margin:10px 0 8px">Get this landing kit.</h2>
+<p class="lede">Single self-contained HTML file, 18 views, dark + light, EN/Bangla, USD/BDT. Agency/Business licence includes full source code. Figma file in preparation for this kit. Buyer customization guide included with delivery.</p>
+<div class="grid g2" style="margin-top:26px;align-items:start">
+ <div class="card reveal"><h3>KOTHA landing kit</h3>
+  <div class="row" style="margin:14px 0"><span class="price" id="kitPrice">$69.60</span>
+  <span class="mut" style="text-decoration:line-through;font-size:20px">$87</span>
+  <span class="pill warn">Launch Offer −20%</span></div>
+  <p class="mut" style="font-size:14px" id="kitBdt">$87 = ৳10,788 at demo rate 124 · $69.60 = ৳8,630</p>
+  <ul style="margin:16px 0 0 18px;line-height:2;color:var(--mut);font-size:14.5px">
+   <li>18 views: hero orb, demo call, configurator, pricing + cart, ROI lab…</li>
+   <li>CUSTOMIZE block at the top — rebrand in minutes</li>
+   <li>Removable signature mascot (Settings toggle)</li>
+   <li>Agency/Business licence includes full source code</li>
+   <li>Figma file in preparation — HTML delivered now</li></ul></div>
+ <div class="card reveal"><h3>Demo checkout</h3>
+  <label>Name</label><input id="coName" placeholder="Your name">
+  <label>Email</label><input id="coEmail" placeholder="you@example.com">
+  <label>BD mobile (01XXXXXXXXX)</label><input id="coMobile" placeholder="01712345678">
+  <label>Payment method (demo)</label>
+  <select id="coMethod"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select>
+  <label>Coupon</label>
+  <div class="row"><input id="coCoupon" placeholder="KOTHA10" style="flex:1"><button class="btn ghost" id="coCouponBtn">Apply</button></div>
+  <div class="row" style="justify-content:space-between;margin-top:16px;font-size:17px"><span>Total</span><b class="mono" id="coTotal">$69.60</b></div>
+  <button class="cta" id="coPay" style="margin-top:14px;width:100%;padding:14px">Pay (demo — no real payment)</button>
+  <div class="msg" id="coMsg"></div></div>
+</div>`;
+S.settings=`
+<div class="eyebrow">Settings</div><h2 style="margin:10px 0 8px">Make it yours.</h2>
+<div class="grid g2" style="margin-top:26px;align-items:start">
+ <div class="card reveal"><h3>Appearance & language</h3>
+  <label>Theme</label><div class="toggle"><button id="setLight">Light</button><button id="setDark">Dark</button></div>
+  <label>Currency (demo rate 124)</label><div class="toggle"><button id="setUSD">USD $</button><button id="setBDT">BDT ৳</button></div>
+  <label>Language</label><div class="toggle"><button id="setEN">English</button><button id="setBN">বাংলা</button></div>
+  <label>Signature crystal mascot</label>
+  <div class="toggle"><button id="setMascotOn">Show</button><button id="setMascotOff">Hide</button></div>
+  <p class="mut" style="font-size:13px;margin-top:12px">All preferences persist on this device. The mascot can also be removed by deleting its marked MASCOT code block.</p>
+  <div class="msg" id="setMsg"></div></div>
+ <div class="card reveal"><h3>Demo sign-in</h3>
+  <label>Email</label><input id="siEmail" placeholder="you@example.com">
+  <label>One-time code (demo code: 246810)</label><input id="siCode" placeholder="6-digit code">
+  <button class="btn" id="siBtn" style="margin-top:18px">Sign in (demo)</button>
+  <div class="msg" id="siMsg"></div>
+  <p class="mut" style="font-size:13px;margin-top:8px">Demo only — no account is created, nothing is sent.</p></div>
+</div>`;
+S.help=`
+<div class="eyebrow">Help</div><h2 style="margin:10px 0 8px">Using this kit.</h2>
+<div class="grid g3" style="margin-top:26px">
+ ${[['Rebrand in minutes','Open the CUSTOMIZE block at the top of the file: brand name, logo text, fonts, demo prices and light/dark colours in one place.'],
+    ['18 views, one file','Hero, tour, demo call, voices, workflows, integrations, configurator, pricing + cart, ROI lab, compare, security, FAQ, trial, letters, phone app, kit pricing, settings, help.'],
+    ['Honest demo data','Every figure is labelled demo and the maths checks out: 11,400 + 600 = 12,000; outcomes sum to 12,000. Replace with your real numbers before launch.'],
+    ['Delivery','HTML now; Figma file in preparation for this kit. Buyer customization guide included with delivery. Agency/Business licence includes full source code.'],
+    ['Keyboard','Ctrl+K opens the 18-view directory. Esc closes it. Reduced-motion preferences are respected.'],
+    ['No fake reviews','This kit contains no testimonials and no invented ratings — add real ones only when you have them.']]
+  .map(x=>`<div class="card tilt reveal"><div class="glow"></div><h3>${x[0]}</h3><p class="mut" style="margin-top:9px;line-height:1.65;font-size:14.5px">${x[1]}</p></div>`).join('')}
+</div>`;
+$('app').innerHTML=VIEWS.map(v=>`<section class="screen" id="scr-${v[0]}">${S[v[0]]}</section>`).join('');
+$('reg-voices').innerHTML=regHTML('voices');
+$('reg-integrations').innerHTML=regHTML('integrations');
+wireRegs();
+/* ---------- pricing / cart ---------- */
+function renderPlans(){$('planGrid').innerHTML=PLANS.map(planCard).join('');
+ $('billMonthly').classList.toggle('on',billing==='monthly');
+ $('billAnnual').classList.toggle('on',billing==='annual');revealInit();}
+function cartTotal(){let t=cart.reduce((s,i)=>s+i.price,0);if(cartCoupon)t*=0.9;return Math.round(t*100)/100;}
+function renderCart(){$('cartCount').textContent=cart.length+' item'+(cart.length===1?'':'s');
+ $('cartList').innerHTML=cart.length?cart.map(i=>`<div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)">
+  <span style="font-weight:600;font-size:14.5px">${i.name}</span>
+  <span class="row"><b class="mono">${money(i.price)}/mo</b>
+  <button class="btn small ghost" data-remove-cart="${i.id}">Remove</button></span></div>`).join('')
+ :'<p class="mut" style="font-size:14.5px">Cart is empty — add a plan or add-on.</p>';
+ $('cartTotal').textContent=money(cartTotal())+'/mo';}
+document.addEventListener('click',e=>{
+ const add=e.target.closest('[data-add-cart]');
+ if(add){const id=add.dataset.addCart;const item=[...PLANS,...ADDONS].find(x=>x.id===id);
+  const m=$('cartMsg');
+  if(cart.some(i=>i.id===id)){m.className='msg err';m.textContent='Refused: duplicate — '+item.name+' is already in the cart.';go('pricing');return;}
+  const price=PLANS.some(p=>p.id===id)&&billing==='annual'?item.price*0.8:item.price;
+  cart.push({id,name:item.name+(PLANS.some(p=>p.id===id)?' plan ('+billing+')':' add-on'),price:Math.round(price*100)/100});
+  renderCart();m.className='msg ok';m.textContent='Added '+item.name+' — '+money(price)+'/mo.';return;}
+ const rem=e.target.closest('[data-remove-cart]');
+ if(rem){cart=cart.filter(i=>i.id!==rem.dataset.removeCart);renderCart();
+  $('cartMsg').className='msg ok';$('cartMsg').textContent='Removed from cart.';}});
+$('billMonthly').onclick=()=>{billing='monthly';renderPlans();};
+$('billAnnual').onclick=()=>{billing='annual';renderPlans();};
+$('cartCouponBtn').onclick=()=>{const code=$('cartCoupon').value.trim().toUpperCase(),m=$('cartMsg');
+ if(cartCoupon){m.className='msg err';m.textContent='Refused: double coupon — VOICE10 is already applied.';return;}
+ if(code!=='VOICE10'){m.className='msg err';m.textContent='Refused: bad coupon code.';return;}
+ cartCoupon=code;renderCart();m.className='msg ok';m.textContent='VOICE10 applied — 10% off. New total '+money(cartTotal())+'/mo.';};
+$('cartCheckout').onclick=()=>{const m=$('cartMsg');
+ if(!cart.length){m.className='msg err';m.textContent='Refused: empty cart — add a plan first.';return;}
+ m.className='msg ok';m.textContent='Demo checkout complete: '+cart.length+' item(s), '+money(cartTotal())+'/mo. No real payment taken.';
+ cart=[];cartCoupon=null;$('cartCoupon').value='';renderCart();};
+/* ---------- configurator ---------- */
+let cfgCouponApplied=false;
+$('cfgQuoteBtn').onclick=()=>{const mins=parseInt($('cfgMins').value,10),lines=parseInt($('cfgLines').value,10),m=$('cfgMsg');
+ if(isNaN(mins)||mins<50||mins>10000){m.className='msg err';m.textContent='Refused: minutes must be between 50 and 10,000.';return;}
+ if(isNaN(lines)||lines<1||lines>20){m.className='msg err';m.textContent='Refused: over-limit — branches must be 1 to 20.';return;}
+ const code=$('cfgCoupon').value.trim().toUpperCase();
+ if(code&&code!=='VOICE10'){m.className='msg err';m.textContent='Refused: bad coupon code.';return;}
+ if(code==='VOICE10'&&cfgCouponApplied){m.className='msg err';m.textContent='Refused: double coupon — VOICE10 already used in this quote.';return;}
+ const plan=PLANS.find(p=>mins<=p.mins)||PLANS[2];
+ const over=Math.max(0,mins-plan.mins),overCost=Math.round(over*0.12*100)/100;
+ const addons=$$('.cfgAddon').filter(c=>c.checked).map(c=>ADDONS.find(a=>a.id===c.value));
+ const addonCost=addons.reduce((s,a)=>s+a.price,0);
+ let total=plan.price+overCost+addonCost;
+ if(code==='VOICE10'){total=Math.round(total*0.9*100)/100;cfgCouponApplied=true;}
+ $('cfgOut').innerHTML=`<table>
+  <tr><td>Plan</td><td style="text-align:right"><b>${plan.name}</b> · ${fmt(plan.mins)} min included</td></tr>
+  <tr><td>Plan price</td><td class="mono" style="text-align:right">${money(plan.price)}/mo</td></tr>
+  <tr><td>Overage</td><td class="mono" style="text-align:right">${fmt(over)} min × $0.12 = ${money(overCost)}</td></tr>
+  <tr><td>Add-ons</td><td class="mono" style="text-align:right">${addons.length?addons.map(a=>a.name).join(', '):'none'} · ${money(addonCost)}</td></tr>
+  ${code==='VOICE10'?'<tr><td>VOICE10</td><td class="mono" style="text-align:right">−10% applied</td></tr>':''}
+  <tr><td><b>Total</b></td><td class="mono" style="text-align:right"><b>${money(total)}/mo</b></td></tr></table>
+  <p class="mut" style="font-size:13px;margin-top:10px">${fmt(mins)} minutes · ${lines} branch(es). Demo quote.</p>`;
+ m.className='msg ok';m.textContent='Quote ready: '+plan.name+' at '+money(total)+'/mo.';};
+/* ---------- ROI lab ---------- */
+$('roiBtn').onclick=()=>{const calls=parseFloat($('roiCalls').value),missed=parseFloat($('roiMissed').value),
+ book=parseFloat($('roiBook').value),val=parseFloat($('roiValue').value),m=$('roiMsg');
+ if([calls,missed,book,val].some(isNaN)||calls<=0||val<=0||missed<0||missed>100||book<0||book>100){
+  m.className='msg err';m.textContent='Refused: enter valid numbers — rates must be 0–100%, calls and value above 0.';return;}
+ const missedCalls=calls*missed/100,bookings=missedCalls*book/100,rev=bookings*val;
+ $('roiOut').textContent=money(rev)+'/mo';
+ $('roiMath').textContent=`${fmt(calls)} × ${missed}% = ${fmt(Math.round(missedCalls))} missed · ${fmt(Math.round(missedCalls))} × ${book}% = ${fmt(Math.round(bookings))} bookings · ${fmt(Math.round(bookings))} × ${money(val)} = ${money(rev)}/mo. Demo estimate — your numbers will differ.`;
+ m.className='msg ok';m.textContent='Calculated with open maths.';};
+/* ---------- demo call ---------- */
+let demoTimer=null,demoIdx=0;
+function demoStep(){if(demoIdx>=DEMO_LINES.length){$('demoState').textContent='Call ended · booked 11:30';
+  $('demoMsg').className='msg ok';$('demoMsg').textContent='Demo call complete — appointment booked, SMS confirmation sent (demo).';return;}
+ const[who,text]=DEMO_LINES[demoIdx++];
+ if(demoIdx===1)$('transcript').innerHTML='';
+ const d=document.createElement('div');d.className='bubble '+who;
+ d.innerHTML='<b>'+(who==='ai'?'KOTHA':'Caller')+':</b> '+text;
+ $('transcript').appendChild(d);$('transcript').scrollTop=99999;
+ demoTimer=setTimeout(demoStep,1500);}
+$('demoPlay').onclick=()=>{if(demoTimer)clearTimeout(demoTimer);demoIdx=0;
+ $('demoState').textContent='On call · 00:00';$('demoMsg').textContent='';demoStep();};
+$('demoReset').onclick=()=>{if(demoTimer)clearTimeout(demoTimer);demoIdx=0;
+ $('transcript').innerHTML='<p class="mut" style="font-size:14px">Press play — the transcript appears as the call unfolds.</p>';
+ $('demoState').textContent='Ready';$('demoMsg').textContent='';};
+document.addEventListener('click',e=>{const v=e.target.closest('[data-voice]');if(!v)return;
+ const idx=[...$$('[data-voice]')].indexOf(v);const m=$('voice-msg-'+idx);
+ m.className='msg ok';m.textContent='▶ Playing '+v.dataset.voice+' greeting (demo — no real audio in this kit).';});
+/* ---------- FAQ ---------- */
+function renderFaq(){const q=($('faqQ').value||'').toLowerCase();
+ const list=FAQS.filter(f=>(f[0]+f[1]).toLowerCase().includes(q));
+ $('faqList').innerHTML=list.length?list.map(f=>`<div class="faq"><button>${f[0]}<span>＋</span></button><div class="ans">${f[1]}</div></div>`).join('')
+ :'<p class="mut">Honest empty state — no question matches your search.</p>';
+ $$('#faqList .faq button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+ $('faqMsg').textContent=list.length+' of '+FAQS.length+' questions shown.';}
+$('faqQ').addEventListener('input',renderFaq);renderFaq();
+/* ---------- waitlist ---------- */
+const trialEmails=new Set();
+$('wlBtn').onclick=()=>{const name=$('wlName').value.trim(),email=$('wlEmail').value.trim().toLowerCase(),
+ mob=$('wlMobile').value.trim(),seats=parseInt($('wlSeats').value,10),m=$('wlMsg');
+ if(name.length<2){m.className='msg err';m.textContent='Refused: please enter your name.';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.className='msg err';m.textContent='Refused: invalid email address.';return;}
+ if(trialEmails.has(email)){m.className='msg err';m.textContent='Refused: duplicate — this email already started a trial (demo).';return;}
+ if(!/^01[3-9]\d{8}$/.test(mob)){m.className='msg err';m.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX.';return;}
+ if(isNaN(seats)||seats<1||seats>50){m.className='msg err';m.textContent='Refused: over-limit — seats must be 1 to 50.';return;}
+ trialEmails.add(email);m.className='msg ok';
+ m.textContent='Trial started (demo) for '+name+' · '+$('wlType').value+' · '+seats+' seat(s). No real account created.';};
+/* ---------- letters copy ---------- */
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(!c)return;
+ const m=$(c.dataset.copy.startsWith('EN')?'copyMsgEN':'copyMsgBN');
+ m.className='msg ok';m.textContent=c.dataset.copy+' ready to copy (demo template).';});
+/* ---------- phone app ---------- */
+const PHONE={Today:`<div class="kpi" style="font-size:30px">400 calls</div><p class="mut" style="font-size:13.5px;margin:6px 0 16px">today (demo) · 12,000 ÷ 30 days</p>
+ ${[['Answered','380 · 95%'],['Bookings','120 · 30%'],['Missed + callback','20 · 5%']]
+  .map(x=>`<div class="card" style="padding:15px 17px;margin-bottom:11px"><div class="row" style="justify-content:space-between"><span style="font-weight:600;font-size:14px">${x[0]}</span><b class="mono">${x[1]}</b></div></div>`).join('')}`,
+ Calls:`${[['+8801•• ••• 210','Booked 11:30'],['+8801•• ••• 845','FAQ answered'],['+8801•• ••• 077','Rescheduled'],['+8801•• ••• 512','Human handoff'],['+8801•• ••• 930','Message taken']]
+  .map(x=>`<div class="card" style="padding:15px 17px;margin-bottom:11px"><div class="row" style="justify-content:space-between"><span class="mono" style="font-size:13.5px">${x[0]}</span><span class="pill live">${x[1]}</span></div></div>`).join('')}
+  <p class="mut" style="font-size:12.5px">Masked numbers · demo calls</p>`,
+ Bookings:`<div class="kpi" style="font-size:30px">3,600</div><p class="mut" style="font-size:13.5px;margin:6px 0 16px">bookings this month (demo) · 30% of 12,000 calls</p>
+ ${[['11:30 AM','Check-up (demo)'],['12:15 PM','Consultation (demo)'],['4:00 PM','Follow-up (demo)']]
+  .map(x=>`<div class="card" style="padding:15px 17px;margin-bottom:11px"><b class="mono">${x[0]}</b><div class="mut" style="font-size:13.5px">${x[1]}</div></div>`).join('')}`,
+ More:`${[['Voice','Ayesha · Bangla'],['Languages','EN 60% · বাংলা 40%'],['Plan','Growth · $119/mo'],['Minutes used','1,500 of 1,500']]
+  .map(x=>`<div class="card" style="padding:15px 17px;margin-bottom:11px"><div class="row" style="justify-content:space-between"><span style="font-weight:600;font-size:14px">${x[0]}</span><b>${x[1]}</b></div></div>`).join('')}`};
+function renderPhone(t){$('phoneTitle').textContent=t;$('phoneBody').innerHTML=PHONE[t];
+ $$('#phoneTabs button').forEach(b=>b.classList.toggle('on',b.dataset.phone===t));}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-phone]');if(p)renderPhone(p.dataset.phone);});
+renderPhone('Today');
+/* ---------- kit checkout ---------- */
+function kitTotal(){return kitCoupon?62.64:69.60;}
+function renderKit(){$('coTotal').textContent=money(kitTotal());$('kitPrice').textContent=money(kitTotal());
+ $('kitBdt').textContent='$87 = ৳10,788 at demo rate 124 · $69.60 = ৳8,630 · $62.64 = ৳7,767';}
+$('coCouponBtn').onclick=()=>{const code=$('coCoupon').value.trim().toUpperCase(),m=$('coMsg');
+ if(kitCoupon){m.className='msg err';m.textContent='Refused: double coupon — KOTHA10 already applied.';return;}
+ if(code!=='KOTHA10'){m.className='msg err';m.textContent='Refused: bad coupon code.';return;}
+ kitCoupon=code;renderKit();m.className='msg ok';m.textContent='KOTHA10 applied — $69.60 → $62.64.';};
+$('coPay').onclick=()=>{const m=$('coMsg');
+ if(kitPaid){m.className='msg err';m.textContent='Refused: double-pay — this demo order is already paid.';return;}
+ if($('coName').value.trim().length<2){m.className='msg err';m.textContent='Refused: please enter your name.';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('coEmail').value.trim())){m.className='msg err';m.textContent='Refused: invalid email address.';return;}
+ if(!/^01[3-9]\d{8}$/.test($('coMobile').value.trim())){m.className='msg err';m.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX.';return;}
+ kitPaid=true;m.className='msg ok';
+ m.textContent='Demo order complete: '+money(kitTotal())+' via '+$('coMethod').value+'. No real payment taken. Buyer customization guide included with delivery.';};
+/* ---------- settings / sign-in ---------- */
+function syncSettings(){const on=(id,c)=>{const el=$(id);if(el)el.classList.toggle('on',c);};
+ on('setLight',theme==='light');on('setDark',theme==='dark');
+ on('setUSD',cur==='USD');on('setBDT',cur==='BDT');
+ on('setEN',lang==='EN');on('setBN',lang==='BN');
+ on('setMascotOn',mascotOn);on('setMascotOff',!mascotOn);}
+$('setLight').onclick=()=>{theme='light';applyTheme();syncSettings();$('setMsg').textContent='Light theme saved.';};
+$('setDark').onclick=()=>{theme='dark';applyTheme();syncSettings();$('setMsg').textContent='Dark theme saved.';};
+$('setUSD').onclick=()=>{cur='USD';store.set('currency',cur);$('curBtn').textContent='$';renderPrices();syncSettings();};
+$('setBDT').onclick=()=>{cur='BDT';store.set('currency',cur);$('curBtn').textContent='৳';renderPrices();syncSettings();};
+$('setEN').onclick=()=>{lang='EN';store.set('lang',lang);applyLang();syncSettings();};
+$('setBN').onclick=()=>{lang='BN';store.set('lang',lang);applyLang();syncSettings();};
+$('setMascotOn').onclick=()=>{mascotOn=true;applyMascot();syncSettings();$('setMsg').textContent='Mascot shown.';};
+$('setMascotOff').onclick=()=>{mascotOn=false;applyMascot();syncSettings();$('setMsg').textContent='Mascot hidden — preference saved.';};
+$('siBtn').onclick=()=>{const m=$('siMsg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('siEmail').value.trim())){m.className='msg err';m.textContent='Refused: invalid email address.';return;}
+ if($('siCode').value.trim()!=='246810'){m.className='msg err';m.textContent='Refused: wrong demo one-time code.';return;}
+ m.className='msg ok';m.textContent='Signed in (demo). Welcome back.';};
+function renderPrices(){$$('[data-price]').forEach(el=>el.textContent=money(+el.dataset.price));
+ renderPlans();renderCart();renderKit();}
+/* init */
+applyTheme();applyLang();applyMascot();$('curBtn').textContent=cur==='USD'?'$':'৳';
+renderPrices();syncSettings();go('home');
+</script>
+</body>
+</html>

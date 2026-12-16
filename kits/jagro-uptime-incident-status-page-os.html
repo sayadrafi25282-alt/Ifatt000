@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAGRO — Uptime, Incident &amp; Status Page OS (demo)</title>
+<meta name="description" content="JAGRO demo UI kit: 24-screen uptime monitoring, incident response and status page OS. Know before your customers do. Demo data only.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: JAGRO
+  Logo text: JAGRO (signal-tower mark, .logo-mark)
+  Headline: Know before your customers do.
+  Fonts: Sora (display) + Inter (UI) + Hind Siliguri (Bangla) + JetBrains Mono (numbers)
+  Demo prices: kit $87, Launch Offer -20% = $69.60, coupon JAGRO10 = $62.64, USD/BDT demo rate 122 ($87 = ৳10,614)
+  Colours: charcoal-ink #101418 + signal green #16a34a / #22c55e + amber #f59e0b + red #ef4444
+  on pale mint-grey paper — edit the :root (light) and [data-theme="dark"] variables in the
+  CUSTOMIZE CSS block below.
+  Buyer customization guide included with delivery — rebrand in minutes from this block.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colours (light + dark), fonts, logo, demo prices — edit here =====
+   Brand: JAGRO · Logo text: JAGRO · Demo price: $87 (Launch -20% $69.60, JAGRO10 $62.64) */
+:root{
+  --bg:#eef3ef; --paper:#f7faf7; --card:#ffffff; --ink:#101418; --muted:#55645c;
+  --green:#16a34a; --signal:#22c55e; --amber:#f59e0b; --red:#ef4444; --charcoal:#101418;
+  --line:#d7e2d9; --soft:#e2f4e7; --soft2:#fdf3e0; --soft3:#fdeaea; --good:#15803d; --bad:#dc2626; --warn:#b45309;
+  --rail:#101418; --rail-ink:#e8f5ec;
+  --shadow:0 24px 54px rgba(16,20,24,.18); --radius:14px;
+  --font-display:"Sora","Hind Siliguri",sans-serif;
+  --font-ui:"Inter","Hind Siliguri",sans-serif;
+  --font-mono:"JetBrains Mono",monospace;
+}
+[data-theme="dark"]{
+  --bg:#0a0e0c; --paper:#10161a; --card:#151d20; --ink:#eef7f0; --muted:#a7bcb0;
+  --green:#22c55e; --signal:#4ade80; --amber:#fbbf24; --red:#f87171; --charcoal:#eef7f0;
+  --line:#26332c; --soft:#12301f; --soft2:#3a2c10; --soft3:#3d1a1a; --good:#4ade80; --bad:#fca5a5; --warn:#fcd34d;
+  --rail:#070a09; --rail-ink:#e8f5ec;
+  --shadow:0 24px 54px rgba(0,0,0,.55);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);overflow-x:hidden;line-height:1.55}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;
+ background:radial-gradient(620px 340px at 96% -90px,rgba(34,197,94,.28),transparent 70%),radial-gradient(520px 300px at 24% 112%,rgba(245,158,11,.16),transparent 70%),radial-gradient(560px 320px at 62% -60px,rgba(16,20,24,.12),transparent 70%)}
+a{color:var(--green)}button,input,select,textarea{font:inherit;color:inherit}
+.bn{font-family:"Hind Siliguri",var(--font-ui)}.mono{font-family:var(--font-mono)}.small{font-size:13px;color:var(--muted)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.05;margin:.2em 0;letter-spacing:-.01em}
+/* left rail — charcoal signal tower */
+.rail{position:fixed;left:0;top:0;bottom:0;width:262px;z-index:60;background:var(--rail);color:var(--rail-ink);
+ padding:20px 16px 26px;overflow-y:auto;border-right:3px solid var(--signal)}
+.logo{display:flex;gap:11px;align-items:center;background:none;border:0;color:var(--rail-ink);text-align:left;cursor:pointer;padding:2px;width:100%}
+.logo-mark{width:48px;height:48px;flex:none;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;
+ font-family:var(--font-display);font-weight:800;font-size:23px;position:relative;box-shadow:0 0 0 3px rgba(34,197,94,.35),0 10px 22px rgba(22,163,74,.45)}
+.logo-mark::after{content:"";position:absolute;right:-5px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--signal);
+ box-shadow:0 0 0 4px rgba(34,197,94,.35);animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.logo b{font-family:var(--font-display);font-size:26px;letter-spacing:.06em;display:block;line-height:1;font-weight:800}
+.logo small{font-family:var(--font-mono);font-size:9px;letter-spacing:1.3px;opacity:.85}
+.rail .tagline{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;margin:14px 2px 4px;color:var(--signal)}
+.rail h4{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.7;margin:18px 4px 8px}
+.rail nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;
+ color:var(--rail-ink);padding:6.5px 9px;font-weight:650;font-size:13.5px;cursor:pointer;border-radius:9px;transition:.18s}
+.rail nav button:hover{background:rgba(34,197,94,.16);transform:translateX(3px)}
+.rail nav button .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 8px var(--signal)}
+.rail nav button .num{font-family:var(--font-mono);font-size:10.5px;opacity:.65}
+.rail nav button.on{background:var(--green);color:#fff}
+.rail nav button.on .dot{background:#fff;box-shadow:0 0 8px #fff}
+.rail .rail-foot{margin-top:20px;border-top:1px solid rgba(34,197,94,.4);padding-top:14px;font-size:12.5px}
+.wrap{margin-left:262px;position:relative;z-index:1}
+/* top status strip */
+.statusstrip{position:sticky;top:0;z-index:55;background:var(--charcoal);color:#e8f5ec;
+ font-family:var(--font-mono);font-size:12px;padding:8px 22px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+[data-theme="dark"] .statusstrip{background:#0d1512}
+.statusstrip .sdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.g{background:var(--signal);box-shadow:0 0 9px var(--signal)}.a{background:var(--amber);box-shadow:0 0 9px var(--amber)}.r{background:var(--red);box-shadow:0 0 9px var(--red)}
+.topbar{position:sticky;top:33px;z-index:54;display:flex;gap:9px;align-items:center;padding:12px 22px;
+ background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer;transition:.18s}
+.pill:hover{transform:translateY(-1px);border-color:var(--green)}
+.pill.hot{background:var(--green);color:#fff;border-color:var(--green)}
+main{padding:8px 26px 90px;max-width:1240px;margin:0 auto}
+.screen{display:none}.screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);font-weight:700}
+.lede{font-size:17px;color:var(--muted);max-width:760px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:22px 0 8px}
+.hero h1{font-size:clamp(42px,6vw,72px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--green);position:relative}
+.btn{border:0;border-radius:11px;padding:12px 20px;font-weight:800;cursor:pointer;background:var(--green);color:#fff;
+ box-shadow:0 12px 26px rgba(22,163,74,.35);transition:.18s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.amber{background:var(--amber);color:#101418}.btn.red{background:var(--red)}
+.btn.small-btn{padding:8px 14px;font-size:13px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.toolbar input,.toolbar select{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.mini{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:8px 12px;font-weight:700;font-size:12.5px;cursor:pointer}
+.mini:hover{border-color:var(--green)}
+/* corner-tick cards */
+.card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;
+ box-shadow:0 10px 30px rgba(16,20,24,.07);transition:transform .25s,box-shadow .25s;transform-style:preserve-3d}
+.card::before,.card::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none}
+.card::before{top:-2px;left:-2px;border-top:3px solid var(--signal);border-left:3px solid var(--signal);border-top-left-radius:14px}
+.card::after{bottom:-2px;right:-2px;border-bottom:3px solid var(--signal);border-right:3px solid var(--signal);border-bottom-right-radius:14px}
+.card:hover{box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.kpi b{font-family:var(--font-mono);font-size:30px;display:block}
+.kpi span{font-size:12.5px;color:var(--muted);font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:var(--soft)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:750;background:var(--soft);color:var(--good)}
+.tag.warn{background:var(--soft2);color:var(--warn)}.tag.bad{background:var(--soft3);color:var(--bad)}
+form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:11px 0}
+label{font-size:12.5px;font-weight:700;color:var(--muted);display:block}
+label input,label select,label textarea{width:100%;margin-top:5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:600}
+.msg{font-weight:750;margin-top:11px;min-height:22px}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--signal));transition:width 1s ease}
+.bar.amber i{background:linear-gradient(90deg,var(--amber),#fbbf24)}
+/* 3D stage */
+.stage{position:relative;perspective:1100px;min-height:430px}
+.tower{position:absolute;inset:34px 40px auto;background:linear-gradient(160deg,var(--charcoal),#1c2a21);color:#e8f5ec;
+ border-radius:20px;padding:24px;transform-style:preserve-3d;box-shadow:var(--shadow);transition:transform .2s ease-out}
+[data-theme="dark"] .tower{background:linear-gradient(160deg,#16211a,#0d1512);border:1.5px solid var(--line)}
+.tower .big{font-family:var(--font-mono);font-size:52px;font-weight:700;color:var(--signal);line-height:1}
+.chip{position:absolute;z-index:3;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(8px);
+ border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:800;font-size:13px;box-shadow:var(--shadow);
+ animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.ecg{width:100%;height:64px}
+.ecg polyline{fill:none;stroke:var(--signal);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;
+ stroke-dasharray:900;stroke-dashoffset:900;animation:pulse 3.2s linear infinite;filter:drop-shadow(0 0 6px rgba(34,197,94,.8))}
+@keyframes pulse{to{stroke-dashoffset:-900}}
+.beacon{display:flex;gap:8px;align-items:flex-end;height:74px;margin-top:14px}
+.beacon i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--signal),var(--green));opacity:.9;transform-origin:bottom;animation:rise 1.1s ease both}
+.beacon i.amber{background:linear-gradient(180deg,#fbbf24,var(--amber))}
+@keyframes rise{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.timeline{border-left:3px solid var(--line);margin-left:8px;padding-left:22px}
+.timeline div{position:relative;padding:8px 0}
+.timeline div::before{content:"";position:absolute;left:-31px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px var(--soft)}
+.phone{width:290px;margin:0 auto;background:var(--charcoal);border-radius:38px;padding:13px;box-shadow:var(--shadow)}
+.phone .scr{background:var(--paper);border-radius:28px;padding:20px 17px;min-height:470px;color:var(--ink)}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.ptabs button{border:0;border-radius:11px;padding:9px 2px;font-weight:800;font-size:12px;background:var(--soft);cursor:pointer;color:var(--ink)}
+.ptabs button.on{background:var(--green);color:#fff}
+.letter{background:var(--paper);border:1.5px dashed var(--green);border-radius:14px;padding:18px;white-space:pre-line;font-size:14.5px}
+.price-card{text-align:center}.price-card .amt{font-family:var(--font-mono);font-size:40px;font-weight:700}
+.dock{display:none}
+.buybar{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--card);border:2px solid var(--green);border-radius:16px;
+ padding:12px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;color:var(--ink)}
+.palette{position:fixed;inset:0;z-index:90;background:rgba(16,20,24,.55);display:none;place-items:start center;padding-top:12vh}
+.palette.open{display:grid}
+.palette .box{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;width:min(560px,92vw);box-shadow:var(--shadow);max-height:70vh;overflow:auto}
+.palette .box button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;padding:10px 8px;border-radius:9px;cursor:pointer;font-weight:650;color:var(--ink)}
+.palette .box button:hover{background:var(--soft)}
+.palette input{padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:95;background:var(--charcoal);color:#e8f5ec;
+ padding:12px 20px;border-radius:999px;font-weight:750;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+details{border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;margin:9px 0;background:var(--card)}
+summary{font-weight:800;cursor:pointer}
+@media(max-width:980px){
+ .rail{display:none}.wrap{margin-left:0}.hero{grid-template-columns:1fr}.g2,.g3,.g4{grid-template-columns:1fr}
+ .topbar{top:31px}
+ .dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:75;
+  background:var(--charcoal);border:2px solid var(--signal);border-radius:18px;padding:7px;box-shadow:var(--shadow)}
+ .dock button{border:0;background:none;font-weight:800;font-size:12px;padding:8px 2px;border-radius:11px;cursor:pointer;color:#e8f5ec}
+ .dock button.on{background:var(--green);color:#fff}
+ .buybar{bottom:84px;right:10px}
+ main{padding:8px 16px 110px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+ .reveal{opacity:1;transform:none}.ecg polyline{stroke-dashoffset:0}
+}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/jagro-uptime-incident-status-page-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="JAGRO — Uptime, Incident &amp; Status Page OS">
+<meta property="og:description" content="JAGRO demo UI kit: 24-screen uptime monitoring, incident response and status page OS. Know before your customers do. Demo data only.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/jagro-uptime-incident-status-page-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p203.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JAGRO — Uptime, Incident &amp; Status Page OS">
+<meta name="twitter:description" content="JAGRO demo UI kit: 24-screen uptime monitoring, incident response and status page OS. Know before your customers do. Demo data only.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p203.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "JAGRO — Uptime, Incident & Status Page OS", "description": "JAGRO demo UI kit: 24-screen uptime monitoring, incident response and status page OS. Know before your customers do. Demo data only.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p203.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/jagro-uptime-incident-status-page-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/jagro-uptime-incident-status-page-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+
+<aside class="rail">
+  <button class="logo" data-go="1" aria-label="JAGRO home"><span class="logo-mark">J</span><span><b>JAGRO</b><small>UPTIME · INCIDENT · STATUS OS · DEMO</small></span></button>
+  <p class="tagline">● ALL SYSTEMS WATCHED ●</p>
+  <div id="railNav"></div>
+  <div class="rail-foot">48 monitors · 99.98% uptime (30d)<br><span class="mono">2,073,600 checks · 7 incidents</span><br><span class="small" style="color:#a7bcb0">Demo data only — fictional brand and figures.</span></div>
+</aside>
+<div class="wrap">
+<div class="statusstrip" role="status">
+  <span><span class="sdot g"></span>All systems operational except Payments Webhook</span>
+  <span><span class="sdot a"></span>Payments Webhook · Degraded</span>
+  <span>Uptime 30d <b>99.98%</b></span>
+  <span>INC-1042 · SEV-2 · acknowledged</span>
+</div>
+<header class="topbar">
+  <b class="mono" id="crumb">1 / 24 · Overview</b><span style="flex:1"></span>
+  <button class="pill" id="themeBtn">🌙 Dark</button>
+  <button class="pill" id="curBtn">USD $</button>
+  <button class="pill" id="langBtn">বাংলা</button>
+  <button class="pill" id="paletteBtn">Ctrl+K · 24 screens</button>
+  <button class="pill hot" data-go="23">Get this kit · $87</button>
+</header>
+<main><div id="screens"></div>
+<p class="small" style="margin-top:34px">Demo data only — fictional brand, people and figures. Channel names (bKash, Nagad, card, email, SMS, chat) are generic words only; no real logos. Figma file in preparation for this kit. Buyer customization guide included with delivery. No fake reviews — demo data is labelled demo.</p></main>
+</div>
+<nav class="dock" id="dock"></nav>
+<div class="buybar"><span><b class="mono" id="buyPrice">$69.60</b> <span class="small">Launch −20%</span></span><button class="btn small-btn" data-go="23">Buy kit</button></div>
+<div class="palette" id="palette"><div class="box"><h3>Go to screen</h3><input id="palQ" placeholder="Search 24 screens…" style="width:100%"><div id="palList"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const dl=(name,content,type)=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}catch(e){}};
+const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)};
+const GROUPS=[["Watch",[1,2,3,14,15,16]],["Respond",[4,5,6,7,8,9,10]],["Tell customers",[11,12,13,22]],["Learn & kit",[17,18,19,20,21,23,24]]];
+const NAMES=["Overview","Monitors ledger","Monitor detail","Incidents ledger","Incident detail INC-1042","Declare incident","On-call schedules","Escalation policies","Alerts inbox","Alert rules","Status page builder","Public status page","Maintenance windows","Heartbeats & cron","SSL & domain expiry","Regions & probes","Postmortems","SLA & error budgets","Analytics","Jagro labs","Integrations, API & webhooks","Status letters EN/Bangla","Kit pricing & demo checkout","Settings, phone app & help"];
+const REG={
+ monitors:{t:"Monitors (48 watched, showing 5 core)",cols:["Monitor","Uptime 30d","Response","Checks 30d","Status"],rows:[
+  ["API Gateway","99.99%","182 ms","43,200","Operational"],
+  ["Checkout API","99.98%","240 ms","43,200","Operational"],
+  ["Marketing Website","100.00%","96 ms","43,200","Operational"],
+  ["Payments Webhook","99.95%","310 ms","43,200","Degraded"],
+  ["Database Primary","99.99%","41 ms","43,200","Operational"]]},
+ incidents:{t:"Incidents (7 in 30 days)",cols:["Incident","Title","Severity","MTTA / MTTR","Status"],rows:[
+  ["INC-1042","Payments Webhook latency","SEV-2","ack 4 min · open 14 min","Acknowledged"],
+  ["INC-1041","Checkout API 5xx spike","SEV-2","4 min / 38 min","Resolved"],
+  ["INC-1040","Marketing Website TLS warning","SEV-3","6 min / 22 min","Resolved"],
+  ["INC-1039","Database Primary replica lag","SEV-2","3 min / 41 min","Resolved"],
+  ["INC-1038","API Gateway rate-limit false alarm","SEV-4","2 min / 9 min","Resolved"]]},
+ oncall:{t:"On-call rotations",cols:["Rotation","Primary","Secondary","Shift","Status"],rows:[
+  ["Platform (Dhaka)","Arif Chowdhury","Farhana Rahman","Mon–Sun · 09:00–21:00","On shift"],
+  ["Platform (night)","Tanvir Hasan","Nasrin Akter","21:00–09:00","Scheduled"],
+  ["Payments","Sharmin Sultana","Arif Chowdhury","Mon–Sun","On shift"],
+  ["Weekend cover","Mehedi Islam","Fatema Begum","Sat–Sun","Scheduled"]]},
+ escalation:{t:"Escalation policies",cols:["Policy","Step 1","Step 2","Step 3","Status"],rows:[
+  ["SEV-1 page","Primary · 0 min","Secondary · 5 min","Eng lead · 10 min","Active"],
+  ["SEV-2 page","Primary · 0 min","Secondary · 10 min","On-call manager · 20 min","Active"],
+  ["SEV-3 notify","Chat channel · 0 min","Primary · 30 min","—","Active"],
+  ["Heartbeat missed","Owner · 0 min","Primary · 15 min","—","Active"]]},
+ alerts:{t:"Alerts inbox (312 in 30 days, 47 actionable = 15.1%)",cols:["Alert","Source","Age","Owner","Status"],rows:[
+  ["AL-9912","Payments Webhook latency > 300 ms","14 min","Arif Chowdhury","Acknowledged"],
+  ["AL-9911","Checkout API error rate 1.8%","2 h","Farhana Rahman","Snoozed"],
+  ["AL-9910","SSL expires in 21 days","1 d","Tanvir Hasan","Open"],
+  ["AL-9909","Cron heartbeat late: nightly-report","1 d","Nasrin Akter","Resolved"]]},
+ rules:{t:"Alert rules",cols:["Rule","Condition","For","Notify","Status"],rows:[
+  ["High latency","Response > 300 ms","5 min","On-call page","Active"],
+  ["Error spike","5xx rate > 2%","3 min","On-call page","Active"],
+  ["Down confirm","3 failed checks in a row","3 min","Page + status page","Active"],
+  ["SSL expiry","Certificate < 21 days","—","Email + chat","Active"]]},
+ maintenance:{t:"Maintenance windows",cols:["Window","Scope","When (demo)","Notify","Status"],rows:[
+  ["MW-31","Database Primary upgrade","Sun 02:00–03:00","12,480 subscribers","Scheduled"],
+  ["MW-30","API Gateway deploy train","Wed 01:00–01:30","12,480 subscribers","Scheduled"],
+  ["MW-29","Payments Webhook key rotation","Done last week","12,480 subscribers","Completed"]]},
+ heartbeats:{t:"Heartbeats & cron monitors",cols:["Job","Expected","Last ping","Grace","Status"],rows:[
+  ["nightly-report","Daily 02:30","02:31 today","10 min","Healthy"],
+  ["invoice-sync","Every 15 min","4 min ago","5 min","Healthy"],
+  ["backup-verify","Daily 04:00","04:02 today","15 min","Healthy"],
+  ["digest-mailer","Hourly","58 min ago","10 min","Late watch"]]},
+ ssl:{t:"SSL & domain expiry",cols:["Host","Certificate","Expires in","Auto-renew","Status"],rows:[
+  ["api.example.com","TLS · RSA 2048","64 days","On","Healthy"],
+  ["status.example.com","TLS · ECDSA","21 days","On","Watch"],
+  ["example.com (domain)","Registrar lock on","212 days","On","Healthy"],
+  ["checkout.example.com","TLS · RSA 2048","48 days","On","Healthy"]]},
+ regions:{t:"Regions & probes",cols:["Probe region","Checks 30d","Median response","Failures","Status"],rows:[
+  ["Dhaka probe","518,400","88 ms","3","Operational"],
+  ["Singapore probe","518,400","112 ms","2","Operational"],
+  ["Frankfurt probe","518,400","164 ms","4","Operational"],
+  ["Virginia probe","518,400","201 ms","5","Operational"]]},
+ postmortems:{t:"Postmortems",cols:["Incident","Root cause (demo)","Action items","Owner","Status"],rows:[
+  ["INC-1041","Deploy without canary","4 items · 3 done","Farhana Rahman","In progress"],
+  ["INC-1039","Replica disk pressure","3 items · 3 done","Tanvir Hasan","Published"],
+  ["INC-1038","Rate-limit rule too tight","2 items · 2 done","Arif Chowdhury","Published"]]},
+ sla:{t:"SLA & error budgets (30 days)",cols:["Service","Target","Budget","Used","Status"],rows:[
+  ["API Gateway","99.95%","21.6 min","4.1 min","Healthy"],
+  ["Checkout API","99.90%","43.2 min","18.0 min","Watch"],
+  ["Payments Webhook","99.90%","43.2 min","21.4 min","Watch"],
+  ["Marketing Website","99.90%","43.2 min","0.0 min","Healthy"]]},
+ apikeys:{t:"API keys (demo, masked)",cols:["Key","Environment","Scope","Last used","Status"],rows:[
+  ["jg_demo_••••42","Sandbox","monitors + incidents","Today","Active"],
+  ["jg_demo_••••41","Sandbox","status page publish","Yesterday","Active"],
+  ["jg_demo_••••39","Sandbox","read-only reports","Last week","Revoked"]]}
+};
+function regHTML(key){const r=REG[key];
+ return `<div class="card reveal"><h3>${r.t}</h3>
+ <div class="toolbar"><input data-q="${key}" placeholder="Search…" aria-label="Search ${r.t}">
+ <select data-f="${key}"><option value="">All statuses</option>${[...new Set(r.rows.map(x=>x[x.length-1]))].map(s=>`<option>${s}</option>`).join("")}</select>
+ <button class="mini" data-sort="${key}">Sort A–Z</button><button class="mini" data-csv="${key}">Export CSV</button>
+ <span class="small" data-count="${key}"></span></div>
+ <div style="overflow:auto"><table><thead><tr>${r.cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody data-body="${key}"></tbody></table></div>
+ <p class="small" data-empty="${key}" style="display:none">Honest empty state — nothing matches. Clear the search to see every row again.</p></div>`}
+function drawReg(key){const r=REG[key],q=($(`[data-q="${key}"]`)?.value||"").toLowerCase(),f=$(`[data-f="${key}"]`)?.value||"";
+ let rows=r.rows.filter(x=>(!q||x.join(" ").toLowerCase().includes(q))&&(!f||x[x.length-1]===f));
+ if(r.sorted)rows=[...rows].sort((a,b)=>String(a[0]).localeCompare(String(b[0])));
+ $(`[data-body="${key}"]`).innerHTML=rows.map(x=>`<tr>${x.map((c,i)=>`<td>${typeof c==="number"?c.toLocaleString("en-US"):(i===x.length-1?`<span class="tag ${/operational|healthy|active|resolved|published|completed|on shift/i.test(c)?"":/degraded|watch|late|snoozed|scheduled|progress/i.test(c)?"warn":"bad"}">${c}</span>`:c)}</td>`).join("")}</tr>`).join("");
+ $(`[data-count="${key}"]`).textContent=rows.length+" of "+r.rows.length+" rows";
+ $(`[data-empty="${key}"]`).style.display=rows.length?"none":"block"}
+function wireRegs(){Object.keys(REG).forEach(k=>{if(!$(`[data-body="${k}"]`))return;drawReg(k);
+ $(`[data-q="${k}"]`).addEventListener("input",()=>drawReg(k));
+ $(`[data-f="${k}"]`).addEventListener("change",()=>drawReg(k));
+ $(`[data-sort="${k}"]`).addEventListener("click",()=>{REG[k].sorted=!REG[k].sorted;drawReg(k);toast(REG[k].sorted?"Sorted A–Z":"Original order")});
+ $(`[data-csv="${k}"]`).addEventListener("click",()=>{const csv=[REG[k].cols.join(","),...REG[k].rows.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(","))].join("\n");
+  dl("jagro-"+k+".csv",csv,"text/csv");toast("CSV exported — "+REG[k].rows.length+" rows")})})}
+
+const head=(n,sub)=>`<p class="eyebrow">Screen ${n} / 24 · ${NAMES[n-1]}</p><h2 style="font-size:clamp(30px,4.4vw,46px)">${NAMES[n-1]}</h2><p class="lede">${sub}</p>`;
+const ecg=`<svg class="ecg" viewBox="0 0 600 64" aria-hidden="true"><polyline points="0,32 70,32 92,32 104,14 118,50 130,32 200,32 222,32 234,10 248,54 260,32 340,32 362,32 374,14 388,50 400,32 480,32 502,32 514,10 528,54 540,32 600,32"/></svg>`;
+const S={};
+S[1]=`<div class="hero"><div>
+ <p class="eyebrow">Uptime · Incidents · Status page</p>
+ <h1>Know before<br><em>your customers do.</em></h1>
+ <p class="lede">JAGRO watches 48 monitors every minute, pages the right human in 4 minutes, and keeps 12,480 status subscribers honest — one signal tower for SaaS teams, SRE and on-call, agencies and freelancers.</p>
+ <p class="bn" style="font-weight:700">আসসালামু আলাইকুম — গ্রাহক জানার আগেই আপনি জানুন।</p>
+ <div class="toolbar"><button class="btn" data-go="2">Open monitors</button><button class="btn ghost" data-go="20">Try the labs</button></div>
+ <p class="small">Demo data only. Fictional brand, people and figures.</p></div>
+ <div class="stage">
+  <div class="chip" style="left:-4px;top:8px">48 monitors</div>
+  <div class="chip" style="right:-2px;top:64px;animation-delay:1s">MTTA 4 min</div>
+  <div class="chip" style="left:6px;bottom:16px;animation-delay:2s">12,480 subscribers</div>
+  <div class="tower tilt" id="heroTower">
+   <p class="mono" style="font-size:11px;letter-spacing:.2em;margin:0;color:#8fe6ae">OVERALL UPTIME · 30 DAYS</p>
+   <div class="big"><span data-count="99.98">99.98</span>%</div>
+   ${ecg}
+   <div class="beacon" aria-hidden="true">${[42,58,50,66,54,72,60,48,64,78,56,70,62,52,68,74,58,66,50,72].map((h,i)=>`<i class="${i===13?"amber":""}" style="height:${h}px;animation-delay:${i*0.05}s"></i>`).join("")}</div>
+   <p class="mono" style="font-size:12.5px;margin:12px 0 0">2,073,600 checks · 7 incidents · MTTR 38 min</p>
+   <p style="margin:6px 0 0"><span class="sdot a"></span>Payments Webhook Degraded · INC-1042 SEV-2</p>
+  </div>
+ </div></div>
+ <div class="grid g4">
+  <div class="card kpi reveal"><span>Monitors watched</span><b>48</b><span>every 60 seconds, 4 probe regions</span></div>
+  <div class="card kpi reveal"><span>Checks · 30 days</span><b>2,073,600</b><span>48 × 43,200 minutes</span></div>
+  <div class="card kpi reveal"><span>Incidents · 30 days</span><b>7</b><span>MTTA 4 min · MTTR 38 min</span></div>
+  <div class="card kpi reveal"><span>Alerts · 30 days</span><b>312</b><span>47 actionable = 15.1%</span></div>
+ </div>
+ <div class="card reveal" style="margin-top:16px"><h3>Needs attention now</h3>
+  <p><span class="sdot a"></span><b>INC-1042 · Payments Webhook latency · SEV-2</b> — acknowledged by Arif Chowdhury (Dhaka), started 14 min ago. Response 310 ms vs 240 ms baseline.</p>
+  <div class="toolbar"><button class="btn small-btn amber" data-go="5">Open INC-1042</button><button class="btn small-btn ghost" data-go="12">Public status page</button><button class="btn small-btn ghost" data-go="9">Alerts inbox</button></div>
+  <p class="small">Everything else is operational: API Gateway 99.99% · 182 ms, Checkout API 99.98% · 240 ms, Marketing Website 100.00% · 96 ms, Database Primary 99.99% · 41 ms.</p></div>`;
+S[2]=head(2,"Every monitor, one ledger. Search, filter by status, sort, export CSV — and add a monitor with duplicate-name and invalid-URL guards.")+
+ regHTML("monitors")+`
+ <form class="card reveal" id="monForm" style="margin-top:16px"><h3>Add a monitor</h3>
+ <div class="row">
+  <label>Monitor name<input id="monName" value="Search API"></label>
+  <label>URL<input id="monUrl" value="https://search.example.com/health"></label>
+  <label>Check every<select id="monEvery"><option>60 seconds</option><option>30 seconds</option><option>5 minutes</option></select></label>
+ </div><button class="btn" type="submit">Add monitor</button><p class="msg" id="monMsg"></p>
+ <p class="small">Guards: duplicate monitor name refused, invalid URL refused. Demo only — nothing is really pinged.</p></form>`;
+S[3]=head(3,"Payments Webhook in detail — the degraded one. Response-time bars, recent checks and the linked incident.")+`
+ <div class="grid g3">
+  <div class="card kpi reveal"><span>Payments Webhook uptime</span><b>99.95%</b><span>30 days · 43,200 checks</span></div>
+  <div class="card kpi reveal"><span>Response now</span><b>310 ms</b><span>baseline 240 ms · Degraded</span></div>
+  <div class="card kpi reveal"><span>Linked incident</span><b>INC-1042</b><span>SEV-2 · acknowledged · 14 min</span></div>
+ </div>
+ <div class="card reveal" style="margin-top:16px"><h3>Response time · last 24 checks (ms)</h3>
+  <div class="beacon" style="height:120px">${[238,242,236,244,240,239,241,246,252,268,284,296,310,312,308,314,309,311,306,310,313,308,310,310].map((v,i)=>`<i class="${v>280?"amber":""}" style="height:${Math.round(v/3.4)}px;animation-delay:${i*0.04}s" title="${v} ms"></i>`).join("")}</div>
+  <p class="small mono">240 ms baseline → 310 ms now · alert rule “High latency &gt; 300 ms for 5 min” fired AL-9912.</p>
+  <div class="toolbar"><button class="btn small-btn amber" data-go="5">Open INC-1042</button><button class="btn small-btn ghost" data-go="10">Edit alert rule</button></div></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Recent checks</h3>
+  <table><thead><tr><th>Check</th><th>Probe</th><th>Result</th><th>Response</th><th>Status</th></tr></thead><tbody>
+  <tr><td class="mono">14:02:00</td><td>Dhaka probe</td><td>HTTP 200</td><td class="mono">310 ms</td><td><span class="tag warn">Degraded</span></td></tr>
+  <tr><td class="mono">14:01:00</td><td>Singapore probe</td><td>HTTP 200</td><td class="mono">308 ms</td><td><span class="tag warn">Degraded</span></td></tr>
+  <tr><td class="mono">13:48:00</td><td>Frankfurt probe</td><td>HTTP 200</td><td class="mono">246 ms</td><td><span class="tag">Operational</span></td></tr>
+  <tr><td class="mono">13:30:00</td><td>Virginia probe</td><td>HTTP 200</td><td class="mono">240 ms</td><td><span class="tag">Operational</span></td></tr>
+  </tbody></table></div>`;
+S[4]=head(4,"7 incidents in 30 days. Filter by severity status, search, export — MTTA 4 min, MTTR 38 min across the month.")+
+ regHTML("incidents")+`
+ <div class="toolbar"><button class="btn" data-go="6">Declare incident</button><button class="btn ghost" data-go="17">Postmortems</button></div>`;
+S[5]=head(5,"One incident, full timeline. Acknowledge, escalate and resolve are guarded — out-of-order actions are refused with a reason.")+`
+ <div class="card reveal"><h3>INC-1042 · Payments Webhook latency · <span class="tag warn">SEV-2</span></h3>
+ <p>Acknowledged by <b>Arif Chowdhury (Dhaka)</b> · started 14 min ago · Payments Webhook 310 ms (baseline 240 ms) · 12,480 subscribers notified on the status page.</p>
+ <p class="mono" id="incState">State: Acknowledged</p>
+ <div class="toolbar">
+  <button class="btn small-btn" id="ackBtn">Acknowledge</button>
+  <button class="btn small-btn amber" id="escBtn">Escalate to secondary</button>
+  <button class="btn small-btn red" id="resBtn">Resolve incident</button>
+ </div><p class="msg" id="incMsg"></p>
+ <p class="small">Guards: acknowledging twice is refused; resolve before escalate is refused in this demo flow; resolved incidents refuse every action.</p></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Timeline</h3><div class="timeline">
+  <div><b>14 min ago</b> — Alert AL-9912 fired: latency &gt; 300 ms for 5 min.</div>
+  <div><b>13 min ago</b> — Status page component “Payments” set to Degraded; 12,480 subscribers emailed.</div>
+  <div><b>10 min ago</b> — Arif Chowdhury acknowledged (MTTA 4 min).</div>
+  <div><b>6 min ago</b> — Webhook queue depth rising; retry backoff widened (demo).</div>
+  <div><b>Now</b> — Latency steady at 310 ms; escalation is the next step.</div>
+ </div></div>`;
+S[6]=head(6,"Declare an incident by hand when a human spots it first. Title and severity are validated; a real row lands in the incidents ledger.")+`
+ <form class="card reveal" id="decForm"><h3>Declare incident</h3>
+ <div class="row">
+  <label>Title<input id="decTitle" value="Search API elevated errors"></label>
+  <label>Severity<select id="decSev"><option>SEV-1</option><option selected>SEV-2</option><option>SEV-3</option><option>SEV-4</option></select></label>
+  <label>Component<select id="decComp"><option>API Gateway</option><option>Checkout API</option><option>Payments Webhook</option><option>Marketing Website</option><option>Database Primary</option></select></label>
+  <label>Commander<input id="decCmd" value="Farhana Rahman"></label>
+ </div><button class="btn red" type="submit">Declare incident</button><p class="msg" id="decMsg"></p>
+ <p class="small">Empty title refused. Demo only — no page is really sent.</p></form>`;
+S[7]=head(7,"Who gets paged, in which order. Swap a shift with one tap; the roster updates in place.")+
+ regHTML("oncall")+`
+ <div class="card reveal" style="margin-top:16px"><h3>Swap a shift</h3>
+ <p id="swapText">Platform (Dhaka) primary: <b>Arif Chowdhury</b> · secondary: Farhana Rahman.</p>
+ <div class="toolbar"><button class="btn small-btn" id="swapBtn">Swap primary ↔ secondary</button></div>
+ <p class="msg" id="swapMsg"></p></div>`;
+S[8]=head(8,"If the first human does not answer, the next one hears it. Timed steps per severity.")+
+ regHTML("escalation")+`
+ <div class="card reveal" style="margin-top:16px"><h3>How SEV-2 escalates</h3>
+ <p class="mono">0 min → primary page · 10 min no ack → secondary · 20 min → on-call manager · status page updates at every step.</p>
+ <p class="small">INC-1042 was acknowledged in 4 min, inside the 10-minute step — no escalation page was needed yet.</p></div>`;
+S[9]=head(9,"312 alerts in 30 days, only 47 actionable (15.1%). Acknowledge or snooze without leaving the inbox.")+
+ regHTML("alerts")+`
+ <div class="card reveal" style="margin-top:16px"><h3>Triage AL-9910 · SSL expires in 21 days</h3>
+ <p class="mono" id="alertState">State: Open · owner Tanvir Hasan</p>
+ <div class="toolbar"><button class="btn small-btn" id="alertAck">Acknowledge</button><button class="btn small-btn ghost" id="alertSnooze">Snooze 24 h</button></div>
+ <p class="msg" id="alertMsg"></p></div>`;
+S[10]=head(10,"Rules that page humans only when it matters. Thresholds are validated before a rule can go live.")+
+ regHTML("rules")+`
+ <form class="card reveal" id="ruleForm" style="margin-top:16px"><h3>Create alert rule</h3>
+ <div class="row">
+  <label>Rule name<input id="ruleName" value="Checkout p95 latency"></label>
+  <label>Threshold (ms)<input id="ruleMs" type="number" value="400"></label>
+  <label>For (minutes)<input id="ruleFor" type="number" value="5"></label>
+ </div><button class="btn" type="submit">Create rule</button><p class="msg" id="ruleMsg"></p>
+ <p class="small">Threshold must be 50–10,000 ms and duration 1–60 min — anything else is refused.</p></form>`;
+S[11]=head(11,"Build the public page your customers trust: components, order and a publish switch.")+`
+ <div class="card reveal"><h3>Components on the status page</h3>
+ ${[["API Gateway","Operational",""], ["Checkout API","Operational",""], ["Payments Webhook","Degraded","warn"], ["Marketing Website","Operational",""], ["Database Primary","Operational",""]].map(([n,s,c])=>`
+ <p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="sdot ${c?"a":"g"}"></span><b style="flex:1">${n}</b><span class="tag ${c}">${s}</span>
+ <button class="mini" data-comp="${n}">Toggle visible</button><span class="small" data-compstate="${n}">visible</span></p>`).join("")}
+ <p class="mono" id="pubState">Published · 12,480 subscribers · overall uptime 99.98%</p>
+ <div class="toolbar"><button class="btn small-btn" id="pubBtn">Unpublish (demo)</button><button class="btn small-btn ghost" data-go="12">Preview public page</button></div>
+ <p class="msg" id="pubMsg"></p></div>`;
+S[12]=head(12,"What customers see. Subscribe with email — invalid addresses and duplicates are refused.")+`
+ <div class="card reveal"><h3><span class="sdot a"></span>All systems operational except Payments Webhook</h3>
+ <p class="mono">Overall uptime 30d · 99.98% · 2,073,600 checks</p>
+ ${[["API Gateway","99.99% · 182 ms","Operational",""],["Checkout API","99.98% · 240 ms","Operational",""],["Marketing Website","100.00% · 96 ms","Operational",""],["Payments Webhook","99.95% · 310 ms","Degraded","warn"],["Database Primary","99.99% · 41 ms","Operational",""]].map(([n,v,s,c])=>`
+ <p style="display:flex;gap:10px;flex-wrap:wrap"><span class="sdot ${c?"a":"g"}"></span><b style="flex:1">${n}</b><span class="mono">${v}</span><span class="tag ${c}">${s}</span></p>`).join("")}
+ <p class="small">Active incident: INC-1042 · SEV-2 · Payments Webhook latency · acknowledged by Arif Chowdhury (Dhaka) · started 14 min ago.</p></div>
+ <form class="card reveal" id="subForm" style="margin-top:16px"><h3>Subscribe to status updates</h3>
+ <p class="small">Join 12,480 subscribers. Demo only — no email is really sent.</p>
+ <div class="row"><label>Email<input id="subEmail" value="farhana@example.com"></label></div>
+ <button class="btn" type="submit">Subscribe</button><p class="msg" id="subMsg"></p>
+ <p class="small mono" id="subCount">Subscribers: 12,480</p></form>`;
+
+S[13]=head(13,"Planned work, announced early. Overlapping windows on the same scope are refused as conflicts.")+
+ regHTML("maintenance")+`
+ <form class="card reveal" id="mntForm" style="margin-top:16px"><h3>Schedule maintenance</h3>
+ <div class="row">
+  <label>Title<input id="mntName" value="Search index rebuild"></label>
+  <label>Scope<select id="mntScope"><option>Database Primary</option><option>API Gateway</option><option>Payments Webhook</option></select></label>
+  <label>Starts<input id="mntStart" type="datetime-local" value="2026-12-20T04:00"></label>
+  <label>Ends<input id="mntEnd" type="datetime-local" value="2026-12-20T05:00"></label>
+ </div><button class="btn" type="submit">Schedule window</button><p class="msg" id="mntMsg"></p>
+ <p class="small">Existing: Database Primary upgrade Sun 2026-12-20 02:00–03:00 (MW-31). Overlap on the same scope is refused; end before start is refused.</p></form>`;
+S[14]=head(14,"Cron jobs and background workers ping Jagro; silence is the alarm.")+
+ regHTML("heartbeats")+`
+ <div class="card reveal" style="margin-top:16px"><h3>How a heartbeat works</h3>
+ <p class="mono">job finishes → ping → Jagro waits grace window → no ping = page the owner.</p>
+ <p class="small">digest-mailer is in Late watch: last ping 58 min ago, grace 10 min — owner paged in this demo story.</p></div>`;
+S[15]=head(15,"Certificates and domains expire quietly. Jagro shouts 21 days early instead.")+
+ regHTML("ssl")+`
+ <div class="card reveal" style="margin-top:16px"><h3>Next expiry</h3>
+ <p><b>status.example.com</b> certificate expires in <b>21 days</b> — auto-renew on, alert AL-9910 open, owner Tanvir Hasan.</p>
+ <div class="bar amber"><i style="width:23%"></i></div><p class="small">21 of 90 days left.</p></div>`;
+S[16]=head(16,"Four probe regions split 2,073,600 checks evenly — 518,400 each — so one bad network never pages you alone.")+
+ regHTML("regions")+`
+ <div class="card reveal" style="margin-top:16px"><h3>Confirm-before-page</h3>
+ <p class="mono">1 probe fails → recheck from 2 more regions → 3 failed checks in a row → page.</p>
+ <p class="small">Dhaka probe median 88 ms keeps Bangladesh users first-class, not an afterthought.</p></div>`;
+S[17]=head(17,"Blameless write-ups with owners and dates. Action items are tracked to done.")+
+ regHTML("postmortems")+`
+ <div class="card reveal" style="margin-top:16px"><h3>INC-1041 action items</h3>
+ ${["Canary deploys for Checkout API — done","5xx burn-rate alert — done","Rollback runbook rehearsal — done","Load test before Eid sale — open, owner Farhana Rahman"].map((t,i)=>`
+ <p><button class="mini" data-action="${i}">Toggle</button> <span data-actiontext="${i}">${t}</span></p>`).join("")}
+ <p class="msg" id="pmMsg"></p></div>`;
+S[18]=head(18,"Error budgets turn “are we reliable enough?” into arithmetic. 99.90% over 30 days allows 43.2 minutes of downtime.")+
+ regHTML("sla")+`
+ <div class="card reveal" style="margin-top:16px"><h3>Checkout API budget</h3>
+ <p class="mono">Target 99.90% · budget 43.2 min · used 18.0 min · left 25.2 min = 58.3% remaining</p>
+ <div class="bar"><i style="width:58.3%"></i></div>
+ <p class="small">Reference: 99.95% = 21.6 min · 99.99% = 4.32 min per 30 days. Try the maths yourself in Jagro labs.</p>
+ <div class="toolbar"><button class="btn small-btn" data-go="20">Open labs</button></div></div>`;
+S[19]=head(19,"Period switch with exact check counts, and a CSV export of the month.")+`
+ <div class="toolbar" id="periodBar">
+  <button class="mini" data-period="7">7 days</button><button class="mini" data-period="30">30 days</button><button class="mini" data-period="90">90 days</button>
+  <button class="mini" id="analyticsCsv">Export CSV</button>
+ </div>
+ <div class="grid g4">
+  <div class="card kpi reveal"><span>Checks</span><b id="anChecks">2,073,600</b><span id="anChecksSub">48 monitors × 43,200 min</span></div>
+  <div class="card kpi reveal"><span>Overall uptime</span><b>99.98%</b><span>30-day headline figure</span></div>
+  <div class="card kpi reveal"><span>Incidents</span><b id="anInc">7</b><span>MTTA 4 min · MTTR 38 min</span></div>
+  <div class="card kpi reveal"><span>Alerts</span><b id="anAlerts">312</b><span>47 actionable = 15.1%</span></div>
+ </div>
+ <div class="card reveal" style="margin-top:16px"><h3>Uptime by monitor (30d)</h3>
+ ${[["Marketing Website","100.00%",100],["API Gateway","99.99%",99.99],["Database Primary","99.99%",99.99],["Checkout API","99.98%",99.98],["Payments Webhook","99.95%",99.95]].map(([n,v,w])=>`
+ <p style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="width:190px">${n}</b><span class="bar" style="flex:1;min-width:140px"><i style="width:${w}%"></i></span><span class="mono">${v}</span></p>`).join("")}
+ <p class="msg" id="anMsg"></p></div>`;
+S[20]=head(20,"Open-maths reliability calculators. Every formula is shown; invalid inputs are refused with a reason. Demo estimates, not financial advice.")+`
+ <div class="grid g2">
+ <form class="card reveal" data-lab="budget" id="labBudget"><h3>Downtime budget lab</h3>
+  <p class="small mono">budget = (100 − SLA%) ÷ 100 × days × 24 × 60</p>
+  <div class="row"><label>SLA %<input id="bdSla" type="number" step="0.01" value="99.9"></label>
+  <label>Days<input id="bdDays" type="number" value="30"></label></div>
+  <button class="btn small-btn" type="submit">Calculate</button><p class="msg" id="bdMsg"></p>
+  <p class="small mono">99.9% → 43.2 min · 99.95% → 21.6 min · 99.99% → 4.32 min (30 days)</p></form>
+ <form class="card reveal" data-lab="errorbudget" id="labError"><h3>Error budget remaining lab</h3>
+  <p class="small mono">left = budget − used · remaining % = left ÷ budget × 100</p>
+  <div class="row"><label>Budget (min)<input id="ebBudget" type="number" step="0.1" value="43.2"></label>
+  <label>Used (min)<input id="ebUsed" type="number" step="0.1" value="18.0"></label></div>
+  <button class="btn small-btn" type="submit">Calculate</button><p class="msg" id="ebMsg"></p>
+  <p class="small mono">18.0 of 43.2 min used → 25.2 min left = 58.3% remaining</p></form>
+ <form class="card reveal" data-lab="cost" id="labCost"><h3>Downtime cost lab (demo estimate)</h3>
+  <p class="small mono">cost = minutes down × cost per minute</p>
+  <div class="row"><label>Minutes down<input id="dcMin" type="number" value="38"></label>
+  <label>Cost / min ($)<input id="dcRate" type="number" value="250"></label></div>
+  <button class="btn small-btn" type="submit">Calculate</button><p class="msg" id="dcMsg"></p>
+  <p class="small mono">38 min × $250/min = $9,500 · demo estimate, not financial advice</p></form>
+ <form class="card reveal" data-lab="alertquality" id="labAlert"><h3>Alert quality lab</h3>
+  <p class="small mono">actionable % = actionable ÷ total alerts × 100</p>
+  <div class="row"><label>Total alerts<input id="aqTotal" type="number" value="312"></label>
+  <label>Actionable<input id="aqAct" type="number" value="47"></label></div>
+  <button class="btn small-btn" type="submit">Calculate</button><p class="msg" id="aqMsg"></p>
+  <p class="small mono">47 ÷ 312 = 15.1% actionable</p></form>
+ <form class="card reveal" data-lab="checks" id="labChecks"><h3>Checks volume lab</h3>
+  <p class="small mono">checks = monitors × minutes in period</p>
+  <div class="row"><label>Monitors<input id="ckMon" type="number" value="48"></label>
+  <label>Minutes<input id="ckMin" type="number" value="43200"></label></div>
+  <button class="btn small-btn" type="submit">Calculate</button><p class="msg" id="ckMsg"></p>
+  <p class="small mono">48 × 43,200 = 2,073,600 checks in 30 days</p></form>
+ </div>`;
+S[21]=head(21,"API keys, webhooks and generic channel words only — email, SMS, chat, paging. No real logos, demo keys only.")+
+ regHTML("apikeys")+`
+ <div class="card reveal" style="margin-top:16px"><h3>Create API key</h3>
+ <p class="small">The full key is shown <b>once</b>. A second reveal is refused — rotate instead.</p>
+ <div class="toolbar"><button class="btn small-btn" id="keyBtn">Create &amp; reveal key</button></div>
+ <p class="mono" id="keyOut">No key created yet.</p><p class="msg" id="keyMsg"></p></div>
+ <div class="card reveal" style="margin-top:16px"><h3>Webhook events (demo)</h3>
+ <p class="mono">monitor.down · monitor.up · incident.declared · incident.resolved · maintenance.scheduled</p>
+ <p class="small">Payloads carry monitor name, status, response ms and incident id — e.g. INC-1042, Payments Webhook, 310 ms, Degraded.</p></div>`;
+S[22]=head(22,"Copy-ready status letters in English and Bangla, quoting INC-1042 exactly.")+`
+ <div class="grid g2">
+ <div class="card reveal"><h3>Incident notice · English</h3>
+ <div class="letter" id="letterEn">Subject: Payments are slower than usual — INC-1042
+
+Assalamu alaikum,
+
+Our Payments Webhook is degraded (310 ms vs 240 ms baseline). Incident INC-1042 (SEV-2) was acknowledged by Arif Chowdhury (Dhaka) and started 14 min ago. Overall uptime is 99.98% over 30 days. No action is needed from you; the next update follows within 30 minutes.
+
+— Team Jagro (demo)</div>
+ <div class="toolbar"><button class="btn small-btn" data-copy="letterEn">Copy letter</button></div></div>
+ <div class="card reveal"><h3 class="bn">ঘটনার নোটিশ · বাংলা</h3>
+ <div class="letter bn" id="letterBn">বিষয়: পেমেন্ট স্বাভাবিকের চেয়ে ধীর — INC-1042
+
+আসসালামু আলাইকুম,
+
+আমাদের Payments Webhook এখন Degraded অবস্থায় আছে (310 ms, স্বাভাবিক 240 ms)। INC-1042 (SEV-2) ঘটনাটি Arif Chowdhury (Dhaka) গ্রহণ করেছেন, শুরু হয়েছে 14 মিনিট আগে। গত 30 দিনে সামগ্রিক আপটাইম 99.98%। আপনার কিছু করার দরকার নেই; পরের আপডেট 30 মিনিটের মধ্যে আসবে।
+
+— টিম JAGRO (ডেমো)</div>
+ <div class="toolbar"><button class="btn small-btn" data-copy="letterBn">Copy letter</button></div></div>
+ <div class="card reveal"><h3>Maintenance notice · English</h3>
+ <div class="letter" id="letterMnt">Subject: Planned maintenance — Database Primary, Sun 02:00–03:00
+
+We will upgrade Database Primary on Sunday 02:00–03:00 (demo time). Brief read-only moments are possible. 12,480 subscribers receive this notice; no action is needed.
+
+— Team Jagro (demo)</div>
+ <div class="toolbar"><button class="btn small-btn" data-copy="letterMnt">Copy letter</button></div></div>
+ <div class="card reveal"><h3>Resolved notice · English</h3>
+ <div class="letter" id="letterRes">Subject: Resolved — Checkout API 5xx spike (INC-1041)
+
+INC-1041 is resolved. Acknowledged in 4 min, resolved in 38 min (MTTA 4 min, MTTR 38 min this month). The postmortem and its 4 action items are on the status page.
+
+— Team Jagro (demo)</div>
+ <div class="toolbar"><button class="btn small-btn" data-copy="letterRes">Copy letter</button></div></div>
+ </div><p class="msg" id="copyMsg"></p>`;
+S[23]=head(23,"This kit, honestly priced. Demo checkout only — no real payment is taken.")+`
+ <div class="grid g3">
+  <div class="card price-card reveal"><h3>Solo</h3><div class="amt">$87</div>
+   <p class="small">List price · Launch Offer −20% = <b>$69.60</b><br>৳10,614 at demo rate 122</p>
+   <p>24 screens · HTML source · dark + light<br>Figma file in preparation for this kit</p></div>
+  <div class="card price-card reveal"><h3>Agency / Business</h3><div class="amt">$87</div>
+   <p class="small">Same launch maths, wider licence</p>
+   <p><b>Agency/Business licence includes full source code.</b><br>Buyer customization guide included with delivery.</p></div>
+  <div class="card price-card reveal"><h3>What you get</h3>
+   <p>Monitors · incidents · on-call · status page · labs · phone app · EN/Bangla letters</p>
+   <p class="small">CUSTOMIZE block at the top of the file: brand, colours, fonts, logo, demo prices. No fake reviews — demo data labelled demo.</p></div>
+ </div>
+ <form class="card reveal" id="cartForm" style="margin-top:16px"><h3>Demo checkout</h3>
+ <div class="row">
+  <label>Quantity<input id="cartQty" type="number" value="1"></label>
+  <label>Coupon<input id="cartCoupon" placeholder="Try JAGRO10"></label>
+  <label>Pay with (demo)<select id="cartRail"><option>bKash</option><option>Nagad</option><option>Card</option></select></label>
+ </div>
+ <p class="mono" id="cartMath">$87.00 → Launch Offer −20% → $69.60</p>
+ <button class="btn" type="submit">Pay (demo)</button><p class="msg" id="cartMsg"></p>
+ <p class="small">Coupon JAGRO10 takes a further 10%: $69.60 → $62.64. Bad coupon and double coupon refused. bKash / Nagad / card are demo rails only — no real payment.</p></form>`;
+S[24]=head(24,"Theme, mascot, language and currency persist. The on-call phone app and demo sign-in live here too.")+`
+ <div class="grid g2">
+ <div>
+ <div class="card reveal"><h3>Settings</h3>
+  <p><button class="mini" id="setTheme">Toggle dark / light</button> <span class="small">visible toggle, persisted</span></p>
+  <p><button class="mini" id="setMascot">Toggle signature mascot</button> <span class="small">or delete its marked code block</span></p>
+  <p><button class="mini" id="setLang">Toggle EN / বাংলা labels</button> <span class="small" id="langState">Language: EN</span></p>
+  <p><button class="mini" id="setCur">Toggle USD / BDT</button> <span class="small">demo rate 122 · $87 = ৳10,614</span></p>
+  <p class="small">Keyboard: Ctrl+K screen directory · T theme · ? directory. Reduced-motion is respected.</p>
+  <p class="msg" id="setMsg"></p></div>
+ <form class="card reveal" id="authForm" style="margin-top:16px"><h3>Demo sign-in</h3>
+  <div class="row"><label>Email<input id="authEmail" value="arif@example.com"></label>
+  <label>One-time code<input id="authOtp" value="123456"></label></div>
+  <button class="btn small-btn" type="submit">Sign in (demo)</button><p class="msg" id="authMsg"></p>
+  <p class="small">Demo code is 123456. Invalid email and wrong code are refused. No real account, no real email.</p></form>
+ <div class="card reveal" style="margin-top:16px"><h3>Help</h3>
+  <div class="toolbar"><input id="helpQ" placeholder="Search help…" aria-label="Search help"></div>
+  <details data-help="monitor add duplicate url"><summary>Why was my monitor refused?</summary><p class="small">Duplicate monitor name or invalid URL — both are refused with a reason on the Monitors ledger.</p></details>
+  <details data-help="incident escalate resolve acknowledge"><summary>Incident action order</summary><p class="small">Acknowledge first, escalate to secondary, then resolve. Out-of-order actions are refused.</p></details>
+  <details data-help="mascot remove signature"><summary>Can I remove the mascot?</summary><p class="small">Yes — toggle it above, or delete the marked MASCOT code block.</p></details>
+  <details data-help="figma source licence customization"><summary>Figma and source code</summary><p class="small">Figma file in preparation for this kit. Agency/Business licence includes full source code, and the buyer customization guide is included with delivery.</p></details>
+  <p class="small" id="helpEmpty" style="display:none">Honest empty state — no help article matches. Try “monitor” or “incident”.</p></div>
+ </div>
+ <div class="card reveal"><h3>On-call phone app</h3>
+  <div class="phone"><div class="scr">
+   <p class="mono" style="font-size:11px;letter-spacing:.18em;margin:0;color:var(--green)">JAGRO ON-CALL · DEMO</p>
+   <h3 style="margin:6px 0">Arif Chowdhury</h3>
+   <p class="small" style="margin:0">Dhaka · Platform primary · on shift</p>
+   <div id="phonePane" style="margin-top:14px"></div>
+   <div class="ptabs" id="ptabs">
+    <button data-pt="Status" class="on">Status</button><button data-pt="Incidents">Incidents</button><button data-pt="On-call">On-call</button><button data-pt="More">More</button>
+   </div>
+  </div></div>
+  <p class="small" style="text-align:center">Tabs: Status / Incidents / On-call / More · uptime 99.98%</p></div>
+ </div>`;
+
+$("#screens").innerHTML=Object.keys(S).map(n=>`<section class="screen" data-screen="${n}">${S[n]}</section>`).join("");
+$("#railNav").innerHTML=GROUPS.map(([g,ns])=>`<h4>${g}</h4><nav>${ns.map(n=>`<button data-go="${n}"><span class="dot"></span><span class="num">${String(n).padStart(2,"0")}</span>${NAMES[n-1]}</button>`).join("")}</nav>`).join("");
+$("#dock").innerHTML=[[1,"Status"],[4,"Incidents"],[7,"On-call"],[24,"More"]].map(([n,t])=>`<button data-go="${n}">${t}</button>`).join("");
+let cur=1;
+function animateIn(scope){
+ scope.querySelectorAll(".reveal").forEach((el,i)=>setTimeout(()=>el.classList.add("in"),60*i));
+ scope.querySelectorAll("[data-count]").forEach(el=>{
+  const target=parseFloat(el.dataset.count);let v=99.0;const step=()=>{v+=0.07;if(v>=target){el.textContent=target.toFixed(2)}else{el.textContent=v.toFixed(2);requestAnimationFrame(step)}};
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=target.toFixed(2)}else requestAnimationFrame(step)});
+}
+function go(n){cur=n;
+ $$("[data-screen]").forEach(s=>s.classList.toggle("on",+s.dataset.screen===n));
+ $$(".rail nav button").forEach(b=>b.classList.toggle("on",+b.dataset.go===n));
+ $$("#dock button").forEach(b=>b.classList.toggle("on",+b.dataset.go===n));
+ $("#crumb").textContent=n+" / 24 · "+NAMES[n-1];
+ animateIn($(`[data-screen="${n}"]`));
+ try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go)});
+/* 3D pointer tilt + card light */
+$$(".tilt,.card").forEach(el=>{
+ el.addEventListener("pointermove",e=>{
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-2px)`;
+ });
+ el.addEventListener("pointerleave",()=>{el.style.transform=""});
+});
+/* scroll reveal */
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("in")}),{threshold:.08});
+ $$(".reveal").forEach(el=>io.observe(el));
+}else $$(".reveal").forEach(el=>el.classList.add("in"));
+/* palette Ctrl+K */
+function palList(){const q=($("#palQ").value||"").toLowerCase();
+ $("#palList").innerHTML=NAMES.map((n,i)=>[n,i+1]).filter(([n])=>n.toLowerCase().includes(q))
+  .map(([n,i])=>`<button data-pal="${i}"><span>${n}</span><span class="mono">${i} / 24</span></button>`).join("")||`<p class="small">Honest empty state — no screen matches.</p>`;
+ $$("#palList button").forEach(b=>b.addEventListener("click",()=>{$("#palette").classList.remove("open");go(+b.dataset.pal)}));}
+$("#paletteBtn").addEventListener("click",()=>{$("#palette").classList.add("open");palList();$("#palQ").focus()});
+$("#palQ").addEventListener("input",palList);
+$("#palette").addEventListener("click",e=>{if(e.target.id==="palette")e.target.classList.remove("open")});
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#palette").classList.add("open");palList();$("#palQ").focus()}
+ else if(e.key==="Escape")$("#palette").classList.remove("open");
+ else if(e.key==="?"&&!/input|textarea|select/i.test(document.activeElement.tagName)){$("#palette").classList.add("open");palList()}
+ else if(e.key.toLowerCase()==="t"&&!/input|textarea|select/i.test(document.activeElement.tagName))toggleTheme();
+});
+/* theme / currency / language persisted */
+function applyTheme(t){document.documentElement.dataset.theme=t;$("#themeBtn").textContent=t==="dark"?"☀️ Light":"🌙 Dark";
+ try{localStorage.setItem("jagro-theme",t)}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");toast("Theme: "+document.documentElement.dataset.theme)}
+$("#themeBtn").addEventListener("click",toggleTheme);
+let currency="USD";
+function applyCurrency(c){currency=c;$("#curBtn").textContent=c==="USD"?"USD $":"BDT ৳";
+ $("#buyPrice").textContent=c==="USD"?"$69.60":"৳8,491";
+ try{localStorage.setItem("jagro-currency",c)}catch(e){}}
+$("#curBtn").addEventListener("click",()=>{applyCurrency(currency==="USD"?"BDT":"USD");toast("Currency: "+currency+" (demo rate 122)")});
+let lang="EN";
+function applyLang(l){lang=l;$("#langBtn").textContent=l==="EN"?"বাংলা":"EN";
+ const ls=$("#langState");if(ls)ls.textContent="Language: "+(l==="EN"?"EN":"বাংলা");
+ try{localStorage.setItem("jagro-lang",l)}catch(e){}}
+$("#langBtn").addEventListener("click",()=>{applyLang(lang==="EN"?"BN":"EN");toast(lang==="EN"?"Language: EN":"ভাষা: বাংলা")});
+try{
+ const t=localStorage.getItem("jagro-theme");if(t)applyTheme(t);
+ const c=localStorage.getItem("jagro-currency");if(c)applyCurrency(c);
+ const l=localStorage.getItem("jagro-lang");if(l)applyLang(l);
+}catch(e){}
+wireRegs();
+const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn)};
+const setMsg=(id,text,ok)=>{const m=$(id);m.textContent=text;m.className="msg "+(ok?"ok":"err")};
+/* monitors add */
+on("#monForm","submit",e=>{e.preventDefault();
+ const name=$("#monName").value.trim(),url=$("#monUrl").value.trim();
+ if(!name)return setMsg("#monMsg","Refused — monitor name is empty.",false);
+ if(REG.monitors.rows.some(r=>r[0].toLowerCase()===name.toLowerCase()))
+  return setMsg("#monMsg","Refused — duplicate monitor name: "+name+" already exists.",false);
+ if(!/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(url))
+  return setMsg("#monMsg","Refused — invalid URL: use a full https:// address.",false);
+ REG.monitors.rows.push([name,"100.00%","—","0","Operational"]);drawReg("monitors");
+ setMsg("#monMsg","Monitor added: "+name+" ("+url+"), checked every "+$("#monEvery").value+" (demo).",true);toast("Monitor added")});
+/* incident state machine */
+let incState="Acknowledged";
+function incUI(){$("#incState").textContent="State: "+incState}
+on("#ackBtn","click",()=>{
+ if(incState==="Resolved")return setMsg("#incMsg","Refused — INC-1042 is already resolved.",false);
+ if(incState!=="Declared")return setMsg("#incMsg","Refused — already acknowledged by Arif Chowdhury (Dhaka).",false);
+ incState="Acknowledged";incUI();setMsg("#incMsg","Acknowledged by Arif Chowdhury (Dhaka).",true)});
+on("#escBtn","click",()=>{
+ if(incState==="Resolved")return setMsg("#incMsg","Refused — INC-1042 is already resolved.",false);
+ if(incState==="Escalated")return setMsg("#incMsg","Refused — already escalated to secondary (Farhana Rahman).",false);
+ if(incState!=="Acknowledged")return setMsg("#incMsg","Refused — acknowledge before escalating.",false);
+ incState="Escalated";incUI();setMsg("#incMsg","Escalated to secondary Farhana Rahman; 12,480 subscribers updated.",true)});
+on("#resBtn","click",()=>{
+ if(incState==="Resolved")return setMsg("#incMsg","Refused — INC-1042 is already resolved.",false);
+ if(incState!=="Escalated")return setMsg("#incMsg","Refused — escalate to secondary before resolving in this demo flow.",false);
+ incState="Resolved";incUI();setMsg("#incMsg","INC-1042 resolved. Postmortem draft created; status page back to operational.",true);toast("INC-1042 resolved")});
+/* declare incident */
+let nextInc=1043;
+on("#decForm","submit",e=>{e.preventDefault();
+ const title=$("#decTitle").value.trim();
+ if(title.length<4)return setMsg("#decMsg","Refused — incident title is too short; say what is broken.",false);
+ const id="INC-"+(nextInc++);
+ REG.incidents.rows.unshift([id,title,$("#decSev").value,"ack pending","Declared"]);drawReg("incidents");
+ setMsg("#decMsg","Declared "+id+" · "+$("#decSev").value+" · "+title+" · commander "+$("#decCmd").value+" (demo page sent).",true);toast(id+" declared")});
+/* on-call swap */
+let swapped=false;
+on("#swapBtn","click",()=>{swapped=!swapped;
+ $("#swapText").innerHTML=swapped
+  ?"Platform (Dhaka) primary: <b>Farhana Rahman</b> · secondary: Arif Chowdhury."
+  :"Platform (Dhaka) primary: <b>Arif Chowdhury</b> · secondary: Farhana Rahman.";
+ setMsg("#swapMsg",swapped?"Shift swapped — Farhana Rahman is primary now (demo).":"Shift swapped back — Arif Chowdhury is primary (demo).",true)});
+/* alerts triage */
+let alertState="Open";
+on("#alertAck","click",()=>{
+ if(alertState!=="Open")return setMsg("#alertMsg","Refused — AL-9910 is already "+alertState.toLowerCase()+".",false);
+ alertState="Acknowledged";$("#alertState").textContent="State: Acknowledged · owner Tanvir Hasan";
+ setMsg("#alertMsg","AL-9910 acknowledged by Tanvir Hasan.",true)});
+on("#alertSnooze","click",()=>{
+ if(alertState==="Snoozed")return setMsg("#alertMsg","Refused — AL-9910 is already snoozed.",false);
+ alertState="Snoozed";$("#alertState").textContent="State: Snoozed 24 h · owner Tanvir Hasan";
+ setMsg("#alertMsg","AL-9910 snoozed for 24 h; it returns if the certificate is still unrenewed.",true)});
+/* alert rule */
+on("#ruleForm","submit",e=>{e.preventDefault();
+ const name=$("#ruleName").value.trim(),ms=+$("#ruleMs").value,mins=+$("#ruleFor").value;
+ if(!name)return setMsg("#ruleMsg","Refused — rule name is empty.",false);
+ if(REG.rules.rows.some(r=>r[0].toLowerCase()===name.toLowerCase()))
+  return setMsg("#ruleMsg","Refused — duplicate rule name: "+name+".",false);
+ if(!(ms>=50&&ms<=10000))return setMsg("#ruleMsg","Refused — threshold must be 50–10,000 ms.",false);
+ if(!(mins>=1&&mins<=60))return setMsg("#ruleMsg","Refused — duration must be 1–60 minutes.",false);
+ REG.rules.rows.push([name,"Response > "+ms+" ms",mins+" min","On-call page","Active"]);drawReg("rules");
+ setMsg("#ruleMsg","Rule created: "+name+" > "+ms+" ms for "+mins+" min (demo).",true)});
+/* status builder */
+$$("[data-comp]").forEach(b=>b.addEventListener("click",()=>{
+ const s=$(`[data-compstate="${b.dataset.comp}"]`);
+ s.textContent=s.textContent==="visible"?"hidden":"visible";
+ toast(b.dataset.comp+" now "+s.textContent+" on status page")}));
+let published=true;
+on("#pubBtn","click",()=>{published=!published;
+ $("#pubState").textContent=published?"Published · 12,480 subscribers · overall uptime 99.98%":"Unpublished (demo) · subscribers keep the last update";
+ $("#pubBtn").textContent=published?"Unpublish (demo)":"Publish (demo)";
+ setMsg("#pubMsg",published?"Status page published (demo).":"Status page unpublished (demo) — customers see a holding note.",true)});
+/* subscribe */
+let subscribers=12480;const subbed=new Set();
+on("#subForm","submit",e=>{e.preventDefault();
+ const email=$("#subEmail").value.trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+  return setMsg("#subMsg","Refused — invalid email address.",false);
+ if(subbed.has(email))
+  return setMsg("#subMsg","Refused — duplicate subscription: "+email+" is already subscribed.",false);
+ subbed.add(email);subscribers++;
+ $("#subCount").textContent="Subscribers: "+subscribers.toLocaleString("en-US");
+ setMsg("#subMsg","Subscribed "+email+" — welcome aboard (demo, no email sent).",true)});
+/* maintenance conflict */
+on("#mntForm","submit",e=>{e.preventDefault();
+ const scope=$("#mntScope").value,start=new Date($("#mntStart").value),end=new Date($("#mntEnd").value);
+ if(isNaN(start)||isNaN(end))return setMsg("#mntMsg","Refused — pick a start and end time.",false);
+ if(end<=start)return setMsg("#mntMsg","Refused — end must be after start.",false);
+ const exStart=new Date("2026-12-20T02:00"),exEnd=new Date("2026-12-20T03:00");
+ if(scope==="Database Primary"&&start<exEnd&&end>exStart)
+  return setMsg("#mntMsg","Refused — maintenance conflict: Database Primary already has MW-31 Sun 02:00–03:00.",false);
+ REG.maintenance.rows.push(["MW-"+(32+REG.maintenance.rows.length-3),$("#mntName").value.trim()||"Maintenance",
+  $("#mntStart").value.replace("T"," "),"12,480 subscribers","Scheduled"]);drawReg("maintenance");
+ setMsg("#mntMsg","Maintenance scheduled for "+scope+" and 12,480 subscribers notified (demo).",true)});
+/* postmortem actions */
+$$("[data-action]").forEach(b=>b.addEventListener("click",()=>{
+ const t=$(`[data-actiontext="${b.dataset.action}"]`);
+ t.style.textDecoration=t.style.textDecoration==="line-through"?"":"line-through";
+ setMsg("#pmMsg","Action item updated: "+t.textContent,true)}));
+/* analytics period */
+const PERIODS={"7":["483,840","48 monitors × 10,080 min","2","73"],
+ "30":["2,073,600","48 monitors × 43,200 min","7","312"],
+ "90":["6,220,800","48 monitors × 129,600 min","19","936"]};
+$$("[data-period]").forEach(b=>b.addEventListener("click",()=>{
+ const p=PERIODS[b.dataset.period];
+ $("#anChecks").textContent=p[0];$("#anChecksSub").textContent=p[1];
+ $("#anInc").textContent=p[2];$("#anAlerts").textContent=p[3];
+ setMsg("#anMsg","Showing "+b.dataset.period+" days: "+p[0]+" checks, "+p[2]+" incidents, "+p[3]+" alerts (demo).",true)}));
+on("#analyticsCsv","click",()=>{
+ dl("jagro-analytics.csv","monitor,uptime_30d,response\nAPI Gateway,99.99%,182 ms\nCheckout API,99.98%,240 ms\nMarketing Website,100.00%,96 ms\nPayments Webhook,99.95%,310 ms\nDatabase Primary,99.99%,41 ms\n","text/csv");
+ setMsg("#anMsg","CSV exported — 5 core monitors, 99.98% overall uptime.",true)});
+/* labs */
+on("#labBudget","submit",e=>{e.preventDefault();
+ const sla=+$("#bdSla").value,days=+$("#bdDays").value;
+ if(!(sla>90&&sla<100)||!(days>=1&&days<=366))
+  return setMsg("#bdMsg","Refused — SLA must be above 90 and below 100, days 1–366.",false);
+ const mins=(100-sla)/100*days*24*60;
+ setMsg("#bdMsg",sla+"% over "+days+" days = "+mins.toFixed(2).replace(/0$/,"")+" min downtime budget.",true)});
+on("#labError","submit",e=>{e.preventDefault();
+ const budget=+$("#ebBudget").value,used=+$("#ebUsed").value;
+ if(!(budget>0)||used<0||used>budget)
+  return setMsg("#ebMsg","Refused — used must be between 0 and the budget.",false);
+ const left=budget-used;
+ setMsg("#ebMsg",used.toFixed(1)+" of "+budget.toFixed(1)+" min used → "+left.toFixed(1)+" min left = "+(left/budget*100).toFixed(1)+"% remaining.",true)});
+on("#labCost","submit",e=>{e.preventDefault();
+ const mins=+$("#dcMin").value,rate=+$("#dcRate").value;
+ if(!(mins>0&&mins<=100000)||!(rate>0&&rate<=100000))
+  return setMsg("#dcMsg","Refused — minutes and cost per minute must both be positive.",false);
+ setMsg("#dcMsg",mins+" min × "+money(rate)+"/min = "+money(mins*rate)+" (demo estimate, not financial advice).",true)});
+on("#labAlert","submit",e=>{e.preventDefault();
+ const total=+$("#aqTotal").value,act=+$("#aqAct").value;
+ if(!(total>0)||act<0||act>total)
+  return setMsg("#aqMsg","Refused — actionable cannot exceed total alerts.",false);
+ setMsg("#aqMsg",act+" ÷ "+total+" = "+(act/total*100).toFixed(1)+"% actionable.",true)});
+on("#labChecks","submit",e=>{e.preventDefault();
+ const mon=+$("#ckMon").value,mins=+$("#ckMin").value;
+ if(!(mon>0&&mon<=100000)||!(mins>0&&mins<=10000000))
+  return setMsg("#ckMsg","Refused — monitors and minutes must both be positive.",false);
+ setMsg("#ckMsg",mon+" × "+mins.toLocaleString("en-US")+" = "+(mon*mins).toLocaleString("en-US")+" checks.",true)});
+/* api key one-time reveal */
+let keyShown=false;
+on("#keyBtn","click",()=>{
+ if(keyShown)return setMsg("#keyMsg","Refused — the key was already shown once. Rotate to get a new one.",false);
+ keyShown=true;
+ $("#keyOut").textContent="jg_demo_live_7f3a9c42 (demo key — copy it now, shown once)";
+ REG.apikeys.rows.unshift(["jg_demo_••••42b","Sandbox","monitors + incidents","Just now","Active"]);drawReg("apikeys");
+ setMsg("#keyMsg","Key created and revealed once. Store it safely (demo).",true)});
+/* copy letters */
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+ const text=document.getElementById(b.dataset.copy).textContent;
+ try{if(navigator.clipboard)navigator.clipboard.writeText(text)}catch(e){}
+ setMsg("#copyMsg","Letter copied — INC-1042 wording included exactly.",true);toast("Letter copied")}));
+/* demo checkout */
+let couponUsed=false;
+on("#cartForm","submit",e=>{e.preventDefault();
+ const qty=+$("#cartQty").value,code=$("#cartCoupon").value.trim().toUpperCase();
+ if(!(qty>=1))return setMsg("#cartMsg","Refused — empty cart: quantity must be at least 1.",false);
+ if(code&&code!=="JAGRO10")return setMsg("#cartMsg","Refused — bad coupon: "+code+" is not valid here.",false);
+ if(code==="JAGRO10"&&couponUsed)return setMsg("#cartMsg","Refused — double coupon: JAGRO10 is already applied.",false);
+ let total=87*qty*0.8;
+ if(code==="JAGRO10"){couponUsed=true;total*=0.9}
+ $("#cartMath").textContent="$87.00 × "+qty+" → Launch Offer −20% → "+money(87*qty*0.8)+(code==="JAGRO10"?" → JAGRO10 −10% → "+money(total):"");
+ setMsg("#cartMsg","Demo checkout complete via "+$("#cartRail").value+": "+money(total)+" — no real payment taken. Buyer customization guide included with delivery.",true);
+ toast("Demo checkout "+money(total))});
+/* settings */
+on("#setTheme","click",toggleTheme);
+on("#setLang","click",()=>{applyLang(lang==="EN"?"BN":"EN");setMsg("#setMsg","Language: "+(lang==="EN"?"EN":"বাংলা")+" (persisted).",true)});
+on("#setCur","click",()=>{applyCurrency(currency==="USD"?"BDT":"USD");setMsg("#setMsg","Currency: "+currency+" at demo rate 122 ($87 = ৳10,614).",true)});
+on("#setMascot","click",()=>{
+ const m=$("#forge-signature-mascot");if(!m)return;
+ const off=m.style.display!=="none";
+ m.style.display=off?"none":"";
+ try{localStorage.setItem("jagro-mascot",off?"off":"on")}catch(e){}
+ setMsg("#setMsg",off?"Signature mascot hidden (persisted).":"Signature mascot shown again.",true)});
+/* auth demo */
+on("#authForm","submit",e=>{e.preventDefault();
+ const email=$("#authEmail").value.trim(),otp=$("#authOtp").value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+  return setMsg("#authMsg","Refused — invalid email address.",false);
+ if(otp!=="123456")return setMsg("#authMsg","Refused — wrong one-time code (demo code is 123456).",false);
+ setMsg("#authMsg","Signed in as "+email+" (demo). Welcome back, Arif Chowdhury.",true)});
+/* help search */
+on("#helpQ","input",e=>{
+ const q=e.target.value.toLowerCase();let shown=0;
+ $$("details[data-help]").forEach(d=>{
+  const hit=!q||d.dataset.help.includes(q)||d.textContent.toLowerCase().includes(q);
+  d.style.display=hit?"":"none";if(hit)shown++});
+ $("#helpEmpty").style.display=shown?"none":"block"});
+/* phone app */
+const PANES={
+ "Status":`<div class="card" style="padding:14px"><b>All systems operational except Payments Webhook</b>
+  <p class="mono" style="margin:8px 0">Uptime 99.98% · 48 monitors</p>
+  <p style="margin:4px 0"><span class="sdot a"></span>Payments Webhook · Degraded · 310 ms</p>
+  <p style="margin:4px 0"><span class="sdot g"></span>API Gateway · 182 ms</p>
+  <p style="margin:4px 0"><span class="sdot g"></span>Checkout API · 240 ms</p></div>`,
+ "Incidents":`<div class="card" style="padding:14px"><b>INC-1042 · SEV-2</b>
+  <p style="margin:8px 0">Payments Webhook latency<br>Acknowledged by Arif Chowdhury (Dhaka)<br>Started 14 min ago</p>
+  <p class="small">7 incidents in 30 days · MTTA 4 min · MTTR 38 min</p></div>`,
+ "On-call":`<div class="card" style="padding:14px"><b>Platform (Dhaka)</b>
+  <p style="margin:8px 0">Primary: Arif Chowdhury<br>Secondary: Farhana Rahman<br>Shift 09:00–21:00</p>
+  <p class="small">Payments: Sharmin Sultana · Night: Tanvir Hasan</p></div>`,
+ "More":`<div class="card" style="padding:14px"><b>More</b>
+  <p style="margin:8px 0">12,480 status subscribers<br>312 alerts · 47 actionable (15.1%)<br>SSL: status.example.com · 21 days</p>
+  <p class="small bn">সেটিংস ও সাহায্য এই স্ক্রিনেই আছে।</p></div>`
+};
+$$("#ptabs button").forEach(b=>b.addEventListener("click",()=>{
+ $$("#ptabs button").forEach(x=>x.classList.toggle("on",x===b));
+ $("#phonePane").innerHTML=PANES[b.dataset.pt]}));
+$("#phonePane").innerHTML=PANES.Status;
+go(1);
+</script>
+
+<!-- ===== MASCOT START: removable Blouver S signature — delete this whole block to remove ===== -->
+<div id="forge-signature-mascot" style="position:fixed;left:16px;bottom:16px;z-index:65;text-align:center;cursor:pointer" title="Blouver S signature — removable in Settings">
+ <svg width="52" height="62" viewBox="0 0 52 62" aria-hidden="true">
+  <defs><linearGradient id="crys" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#a7f3d0"/><stop offset=".55" stop-color="#22c55e"/><stop offset="1" stop-color="#0ea5e9"/>
+  </linearGradient></defs>
+  <polygon points="26,2 46,20 38,56 14,56 6,20" fill="url(#crys)" opacity=".92"/>
+  <polygon points="26,2 34,20 26,56 14,56 6,20" fill="#ffffff" opacity=".28"/>
+  <circle cx="20" cy="30" r="3" fill="#101418"/><circle cx="32" cy="30" r="3" fill="#101418"/>
+  <path d="M20 40 Q26 45 32 40" stroke="#101418" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ </svg>
+ <div style="font-family:monospace;font-size:9px;letter-spacing:1px;color:var(--muted)">BLOUVER S</div>
+</div>
+<script>
+(function(){const m=document.getElementById("forge-signature-mascot");
+ try{if(localStorage.getItem("jagro-mascot")==="off")m.style.display="none"}catch(e){}
+ let lastY=window.scrollY||0;
+ window.addEventListener("scroll",()=>{const y=window.scrollY||0;
+  m.style.transform="rotate("+(y>lastY?7:-7)+"deg) translateY("+(y>lastY?2:-2)+"px)";lastY=y},{passive:true});
+ document.addEventListener("pointermove",e=>{
+  const r=m.getBoundingClientRect(),cx=r.left+r.width/2;
+  m.style.transform="rotate("+Math.max(-9,Math.min(9,(e.clientX-cx)/60))+"deg)"});
+ m.addEventListener("click",()=>{m.style.transform="scale(1.15) rotate(-6deg)";
+  setTimeout(()=>m.style.transform="",260)});
+})();
+</script>
+<!-- ===== MASCOT END ===== -->
+</body>
+</html>

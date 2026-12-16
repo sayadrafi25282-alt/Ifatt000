@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PORIKKHA — Feature Flags &amp; Experimentation OS UI Kit</title>
+<meta name="description" content="PORIKKHA feature flag and A/B experimentation dashboard UI kit (demo). Ship boldly. Measure honestly.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: PORIKKHA   Logo text: PORIKKHA A/B   Tagline: Ship boldly. Measure honestly.
+  Fonts: Chakra Petch (display) + Inter (UI) + Hind Siliguri (Bangla) + JetBrains Mono (numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code PORI10 −10% = $62.64
+  Demo figures: 240 flags · 33,600,000 evaluations/day · 18 experiments running
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#f0eefc; --panel:#ffffff; --panel2:#e6e1fb; --ink:#171233; --mut:#5d5680;
+  --vio:#6d28d9; --vio2:#4c1d95; --lime:#65a30d; --limebg:#d9f99d; --coral:#e11d63;
+  --line:#d5cff2; --glass:rgba(255,255,255,.88); --shadow:0 18px 44px rgba(76,29,149,.18);
+  --font:'Inter','Hind Siliguri',system-ui,sans-serif;
+  --disp:'Chakra Petch','Hind Siliguri',sans-serif; --mono:'JetBrains Mono',monospace;
+  /* demo prices: kit $87 → $69.60 Launch −20% → $62.64 with PORI10 */
+}
+[data-theme="dark"]{
+  --bg:#0d0b1e; --panel:#171233; --panel2:#221a4a; --ink:#f2efff; --mut:#a79fd0;
+  --vio:#a78bfa; --vio2:#c4b5fd; --lime:#a3e635; --limebg:#365314; --coral:#fb7185;
+  --line:#332a66; --glass:rgba(23,18,51,.9); --shadow:0 18px 44px rgba(0,0,0,.55);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .3s,color .3s;font-size:15px;
+ background-image:radial-gradient(circle at 85% -10%,rgba(163,230,53,.16),transparent 42%),radial-gradient(circle at -10% 30%,rgba(109,40,217,.18),transparent 40%)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:6px;padding:9px 11px;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lime);outline-offset:1px}
+.mono{font-family:var(--mono)} .mut{color:var(--mut)} .vio{color:var(--vio)} .lime{color:var(--lime)} .coral{color:var(--coral)}
+h1,h2,h3{font-family:var(--disp)}
+/* left icon rail — lab console shell */
+.rail{position:fixed;left:0;top:0;bottom:0;width:88px;z-index:60;background:var(--glass);backdrop-filter:blur(14px);
+ border-right:2px solid var(--vio);display:flex;flex-direction:column;align-items:stretch;padding:12px 8px;gap:4px;overflow-y:auto;scrollbar-width:none}
+.rail .logo{font-family:var(--disp);font-weight:700;font-size:15px;text-align:center;color:var(--vio);line-height:1.15;margin-bottom:8px}
+.rail .logo i{font-style:normal;color:var(--lime)}
+.rail button{padding:8px 2px;border-radius:8px 2px 8px 2px;font-size:10.5px;font-weight:700;color:var(--mut);text-align:center;line-height:1.25}
+.rail button b{display:block;font-size:16px;font-family:var(--mono)}
+.rail button:hover{background:var(--panel2);color:var(--ink)}
+.rail button.on{background:linear-gradient(135deg,var(--vio),var(--vio2));color:#fff}
+.shell{margin-left:88px}
+.topbar{position:sticky;top:0;z-index:55;background:var(--glass);backdrop-filter:blur(14px);border-bottom:1.5px solid var(--line)}
+.toprow{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto;padding:10px 18px}
+.toprow .tag{font-size:12.5px;color:var(--mut)}
+.topacts{margin-left:auto;display:flex;gap:6px}
+.iconbtn{min-width:38px;height:38px;padding:0 9px;border-radius:8px 2px 8px 2px;border:1.5px solid var(--line);background:var(--panel);font-size:13.5px;font-weight:800;display:grid;place-items:center}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px}
+.screen{display:none;padding-top:26px}
+.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shead{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:16px}
+.shead h2{font-size:clamp(27px,4vw,40px);font-weight:700}
+.shead p{color:var(--mut);max-width:650px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:700}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:16px 4px 16px 4px;padding:18px;position:relative;
+ box-shadow:0 4px 18px rgba(76,29,149,.08);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--vio) 50%,var(--lime) 50%)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card h3{font-size:16.5px;margin-bottom:6px}
+.kpi .lab{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-family:var(--disp);font-size:32px;font-weight:700;color:var(--vio);line-height:1.12}
+.kpi .sub{font-size:13px;color:var(--mut)}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line)}
+.chip.vio{background:var(--vio);color:#fff;border-color:var(--vio)}
+.chip.lime{background:var(--limebg);color:var(--ink);border-color:var(--lime)}
+.chip.coral{background:var(--coral);color:#fff;border-color:var(--coral)}
+.btn{background:var(--vio);color:#fff;font-weight:800;border-radius:10px 3px 10px 3px;padding:11px 18px;font-size:14.5px;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.lime{background:var(--lime);color:#16240a}
+.btn.coral{background:var(--coral)}
+.btn.ghost{background:var(--panel);color:var(--vio);border:1.5px solid var(--vio)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.bar{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--vio),var(--lime));width:0;transition:width 1s ease}
+.bar.coral i{background:linear-gradient(90deg,var(--coral),var(--vio))}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:8px;border-bottom:2px solid var(--vio)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:var(--panel2)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tools input,.tools select{width:auto;flex:1;min-width:150px}
+.msg{font-size:13.5px;font-weight:700;margin-top:10px;min-height:18px}
+.msg.ok{color:var(--lime)} .msg.err{color:var(--coral)}
+.form{display:grid;gap:10px}
+.form label{font-size:12.5px;font-weight:700;color:var(--mut);display:grid;gap:5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1} .row>.btn{flex:0 0 auto}
+.big{font-family:var(--disp);font-size:clamp(33px,5.2vw,56px);font-weight:700;line-height:1.05}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.toprow .tag{display:none}}
+.stage{perspective:1100px;position:relative;min-height:350px}
+.splitcard{position:relative;margin:28px auto;width:min(440px,94%);border-radius:20px 5px 20px 5px;overflow:hidden;
+ box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .18s ease-out;display:grid;grid-template-columns:1fr 1fr}
+.splitcard .half{padding:24px 20px 28px;min-height:250px}
+.splitcard .halfA{background:linear-gradient(160deg,#4c1d95,#6d28d9);color:#ede9fe}
+.splitcard .halfB{background:linear-gradient(160deg,#3f6212,#65a30d);color:#f7fee7}
+.splitcard .bigAB{font-family:var(--disp);font-size:64px;font-weight:700;transform:translateZ(42px)}
+.splitcard .pct{font-family:var(--mono);font-size:21px;font-weight:700;transform:translateZ(34px)}
+.float-chip{position:absolute;background:var(--glass);backdrop-filter:blur(10px);border:1.5px solid var(--line);
+ border-radius:12px 3px 12px 3px;padding:10px 14px;box-shadow:var(--shadow);font-weight:800;font-size:13.5px;animation:floaty 4.5s ease-in-out infinite;z-index:3}
+.float-chip small{display:block;color:var(--mut);font-weight:600}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.phone{width:min(330px,94%);margin:0 auto;background:#171233;border-radius:40px;padding:12px;box-shadow:var(--shadow)}
+.phone .scr{background:var(--bg);border-radius:30px;padding:20px 16px 14px;min-height:520px;display:flex;flex-direction:column}
+.phone .tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.phone .tabs button{padding:10px 2px;border-radius:9px;font-size:12.5px;font-weight:800;background:var(--panel2);color:var(--mut)}
+.phone .tabs button.on{background:var(--vio);color:#fff}
+.dock,.buybar{display:none}
+@media(max-width:760px){
+ .rail{display:none}.shell{margin-left:0}
+ .dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:66px;z-index:70;
+  background:var(--glass);backdrop-filter:blur(14px);border:1.5px solid var(--line);border-radius:14px;padding:7px;box-shadow:var(--shadow)}
+ .dock button{padding:9px 2px;border-radius:9px;font-size:12px;font-weight:800;color:var(--mut)}
+ .dock button.on{background:var(--vio);color:#fff}
+ .buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:71;align-items:center;gap:12px;
+  background:var(--glass);backdrop-filter:blur(14px);border-top:2px solid var(--lime);padding:9px 16px}
+ .buybar b{font-family:var(--disp);font-size:19px;color:var(--vio)}
+ .wrap{padding-bottom:170px}
+}
+.dir{position:fixed;inset:0;z-index:90;background:rgba(13,11,30,.6);display:none;place-items:start center;padding:70px 16px}
+.dir.on{display:grid}
+.dirbox{background:var(--panel);border-radius:16px 4px 16px 4px;border:1.5px solid var(--line);max-width:760px;width:100%;padding:22px;box-shadow:var(--shadow);max-height:78vh;overflow:auto}
+#dirGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:14px}
+#dirGrid button{text-align:left;padding:11px 13px;border-radius:10px 3px 10px 3px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:13.5px}
+#dirGrid button:hover{border-color:var(--vio);color:var(--vio)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--lime);pointer-events:none;z-index:80;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(.2);opacity:0}}
+.letter{white-space:pre-line;line-height:1.65;font-size:14.5px}
+.price{font-family:var(--disp);font-size:44px;font-weight:700;color:var(--vio)}
+.strike{text-decoration:line-through;color:var(--mut)}
+footer{border-top:2px solid var(--vio);margin-top:44px;padding:22px 0;color:var(--mut);font-size:13px}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/porikkha-feature-flags-experimentation-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product">
+<meta property="og:title" content="PORIKKHA — Feature Flags &amp; Experimentation OS UI Kit">
+<meta property="og:description" content="PORIKKHA feature flag and A/B experimentation dashboard UI kit (demo). Ship boldly. Measure honestly.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/porikkha-feature-flags-experimentation-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p221.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "PORIKKHA \u2014 Feature Flags & Experimentation OS", "description": "PORIKKHA feature flag and A/B experimentation dashboard UI kit (demo). Ship boldly. Measure honestly.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p221.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/porikkha-feature-flags-experimentation-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+<nav class="rail" id="rail" aria-label="Screens"></nav>
+<div class="shell">
+<header class="topbar"><div class="toprow">
+ <div><b style="font-family:var(--disp);color:var(--vio)">PORIKKHA</b> <span class="chip lime">A/B</span></div>
+ <div class="tag">Feature flags &amp; experimentation OS · demo data</div>
+ <div class="topacts">
+  <button class="iconbtn" id="dirBtn" title="All 24 screens (Ctrl+K)">Ctrl+K</button>
+  <button class="iconbtn" id="curBtn" title="USD / BDT">$</button>
+  <button class="iconbtn" id="langBtn" title="EN / Bangla">EN</button>
+  <button class="iconbtn" id="themeBtn" title="Dark / light">◐</button>
+ </div>
+</div></header>
+<main class="wrap" id="app">
+<section class="screen" id="scr-overview"><div class="shead"><div><div class="eyebrow">Demo workspace · 240 flags</div><h2>Ship boldly. Measure honestly.</h2></div><p>PORIKKHA is the release layer for product and engineering teams: feature flags, gradual rollouts, A/B experiments and guardrails — demo data throughout.</p></div>
+<div class="hero"><div>
+<div class="grid g2">
+<div class="card kpi reveal"><div class="lab">Flags</div><div class="val ">240</div><div class="sub">168 active · 70.0%</div></div>
+<div class="card kpi reveal"><div class="lab">Evaluations / day</div><div class="val ">33,600,000</div><div class="sub">200,000 per active flag</div></div>
+<div class="card kpi reveal"><div class="lab">Experiments running</div><div class="val lime">18</div><div class="sub">of 66 total · 42 completed</div></div>
+<div class="card kpi reveal"><div class="lab">Hero uplift</div><div class="val lime">B +18.8%</div><div class="sub">9.5% vs 8.0% · 98.2% significance</div></div>
+</div>
+<div class="card reveal" style="margin-top:14px"><h3>Where 240 flags stand</h3>
+<div class="row" style="justify-content:space-between"><span><b>Active</b></span><span class="mono">168 · 70.0%</span></div><div class="bar "><i data-w="70"></i></div>
+<div class="row" style="justify-content:space-between"><span><b>Paused</b></span><span class="mono">24 · 10.0%</span></div><div class="bar "><i data-w="24"></i></div>
+<div class="row" style="justify-content:space-between"><span><b>Stale — cleanup due</b></span><span class="mono">32 · 13.3%</span></div><div class="bar coral"><i data-w="32"></i></div>
+<div class="row" style="justify-content:space-between"><span><b>Archived</b></span><span class="mono">16 · 6.7%</span></div><div class="bar "><i data-w="16"></i></div>
+<p class="mut" style="margin-top:8px">168 + 24 + 32 + 16 = 240 — every flag accounted for.</p></div>
+</div>
+<div class="stage" id="stage">
+<div class="float-chip" style="left:0;top:4px">EXP-2041<small>checkout-button-copy · running</small></div>
+<div class="float-chip" style="right:0;bottom:18px;animation-delay:1.2s">+360 conversions<small>per 48,000 visitors · B wins</small></div>
+<div class="splitcard" id="splitCard">
+<div class="half halfA"><div class="mono">VARIANT</div><div class="bigAB">A</div>
+<div class="pct">8.0%</div><p>1,920 / 24,000 visitors<br>control copy</p></div>
+<div class="half halfB"><div class="mono">VARIANT</div><div class="bigAB">B</div>
+<div class="pct">9.5%</div><p>2,280 / 24,000 visitors<br>new copy · +1.5 pp</p></div>
+</div></div></div>
+<div class="grid g4" style="margin-top:16px">
+<div class="card kpi reveal"><div class="lab">Users / mo</div><div class="val ">480,000</div><div class="sub">audience for rollouts</div></div>
+<div class="card kpi reveal"><div class="lab">Win rate</div><div class="val ">50.0%</div><div class="sub">21 winners of 42 completed</div></div>
+<div class="card kpi reveal"><div class="lab">Guardrail error rate</div><div class="val coral">0.40%</div><div class="sub">auto-rollback at 0.80%</div></div>
+<div class="card kpi reveal"><div class="lab">Kill switches armed</div><div class="val ">12</div><div class="sub">disable in 38 seconds</div></div>
+</div></section>
+<section class="screen" id="scr-flags"><div class="shead"><div><div class="eyebrow">Register</div><h2>Flags register</h2></div><p>Every flag key in the workspace: search, filter, sort, add with duplicate-key refusal, advance status, export CSV. Demo rows.</p></div><div class="card reveal"><h3>All flags (demo)</h3>
+<div class="tools"><input id="flags-q" placeholder="Search…" aria-label="Search All flags (demo)">
+<select id="flags-f" aria-label="Status filter"><option>All statuses</option><option>Active</option><option>Paused</option><option>Stale</option><option>Archived</option></select>
+<button class="btn ghost sm" data-sort="flags">Sort by value</button>
+<button class="btn ghost sm" data-csv="flags">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="flags-table"><thead><tr><th>ID / key</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="form" style="margin-top:12px">
+<div class="row"><input id="flags-newid" placeholder="New flag key e.g. new-checkout" aria-label="New ID"><input id="flags-newname" placeholder="Name" aria-label="Name"><input id="flags-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="flags">Add flag</button></div></div>
+<div class="msg" id="flags-msg" role="status"></div></div><p class="mut" style="margin-top:10px">Workspace truth: 240 flags — active 168 (70.0%), paused 24 (10.0%), stale 32 (13.3%), archived 16 (6.7%). Keys are lowercase with hyphens; a duplicate key is refused.</p></section>
+<section class="screen" id="scr-flagdetail"><div class="shead"><div><div class="eyebrow">Hero flag</div><h2>checkout-v2 — targeting & environments</h2></div><p>One flag, three environments: dev 100%, staging 100%, prod 25% gradual rollout to 120,000 of 480,000 users (demo).</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Environments</h3><div class="row" style="justify-content:space-between"><span><b>dev — 240 flags present</b></span><span class="mono">100% on</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>staging — 216 flags present</b></span><span class="mono">100% on</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>prod — 168 flags active</b></span><span class="mono">25% rollout</span></div><div class="bar "><i data-w="25"></i></div><p class="mut" style="margin-top:8px">Evaluations/day 33,600,000 = prod 30,240,000 (90%) + staging 2,016,000 (6%) + dev 1,344,000 (4%).</p></div>
+<div class="card reveal"><h3>Add a targeting rule</h3><p class="mut">Rule keys must be unique — a duplicate rule key is refused.</p>
+<div class="form"><label>Rule key<input id="ruleKey" value="bd-pro-users"></label>
+<label>Segment<select id="ruleSeg"><option>BD users — 144,000 (30%)</option><option>Pro plan — 96,000 (20%)</option><option>Beta testers — 24,000 (5%)</option></select></label>
+<label>Serve variant<select id="ruleVar"><option>B (new)</option><option>A (control)</option></select></label>
+<div><button class="btn sm" id="ruleBtn">Add rule</button></div></div>
+<div class="msg" id="ruleMsg" role="status"></div>
+<p class="mut" id="ruleList">Rules now: bd-pro-users → B · beta-testers → B · default → A at 25% rollout.</p></div></div>
+<div class="grid g3" style="margin-top:14px"><div class="card kpi reveal"><div class="lab">Prod audience</div><div class="val ">120,000</div><div class="sub">25% of 480,000 users</div></div><div class="card kpi reveal"><div class="lab">Owner</div><div class="val ">Farhana Rahman</div><div class="sub">Dhaka · product (demo)</div></div><div class="card kpi reveal"><div class="lab">Last change</div><div class="val ">2 h ago</div><div class="sub">audit-logged, approved</div></div></div></section>
+<section class="screen" id="scr-rollout"><div class="shead"><div><div class="eyebrow">Gradual rollout</div><h2>Rollout planner</h2></div><p>Stages 1% → 5% → 25% → 50% → 100% of 480,000 users. A rollout percent outside 0–100 is refused, always.</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Plan the next stage</h3><div class="form">
+<label>Flag key<input id="roKey" value="checkout-v2"></label>
+<label>Rollout percent (0–100)<input id="roPct" value="50" inputmode="decimal"></label>
+<div><button class="btn" id="roBtn">Plan stage</button></div></div>
+<div class="msg" id="roMsg" role="status"></div><p class="mut" id="roOut"></p></div>
+<div class="card reveal"><h3>Stage ladder = 480,000 users</h3><div class="row" style="justify-content:space-between"><span><b>1% canary</b></span><span class="mono">4,800 users</span></div><div class="bar "><i data-w="4"></i></div><div class="row" style="justify-content:space-between"><span><b>5%</b></span><span class="mono">24,000 users</span></div><div class="bar "><i data-w="12"></i></div><div class="row" style="justify-content:space-between"><span><b>25% — current</b></span><span class="mono">120,000 users</span></div><div class="bar "><i data-w="25"></i></div><div class="row" style="justify-content:space-between"><span><b>50% — next</b></span><span class="mono">240,000 users</span></div><div class="bar "><i data-w="50"></i></div><div class="row" style="justify-content:space-between"><span><b>100% full</b></span><span class="mono">480,000 users</span></div><div class="bar "><i data-w="100"></i></div><p class="mut">Guardrails watch every stage: error rate 0.40% now, auto-rollback at 0.80%.</p></div></div></section>
+<section class="screen" id="scr-experiments"><div class="shead"><div><div class="eyebrow">Register</div><h2>Experiments register</h2></div><p>66 experiments: 18 running, 42 completed, 6 draft. Search, filter, sort, add with duplicate refusal, CSV. Demo rows.</p></div><div class="card reveal"><h3>All experiments (demo)</h3>
+<div class="tools"><input id="experiments-q" placeholder="Search…" aria-label="Search All experiments (demo)">
+<select id="experiments-f" aria-label="Status filter"><option>All statuses</option><option>Running</option><option>Completed</option><option>Draft</option></select>
+<button class="btn ghost sm" data-sort="experiments">Sort by value</button>
+<button class="btn ghost sm" data-csv="experiments">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="experiments-table"><thead><tr><th>ID / key</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="form" style="margin-top:12px">
+<div class="row"><input id="experiments-newid" placeholder="New ID e.g. EXP-2042" aria-label="New ID"><input id="experiments-newname" placeholder="Name" aria-label="Name"><input id="experiments-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="experiments">Add experiment</button></div></div>
+<div class="msg" id="experiments-msg" role="status"></div></div><p class="mut" style="margin-top:10px">Completed 42 = 21 winners (50.0%) + 14 inconclusive + 7 losers. Average winner uplift +12.4%.</p></section>
+<section class="screen" id="scr-expdetail"><div class="shead"><div><div class="eyebrow">Hero experiment</div><h2>EXP-2041 — checkout-button-copy</h2></div><p>A 8.0% vs B 9.5%: +1.5 percentage points, +18.8% relative uplift, 98.2% significance (demo statistics, labelled).</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Results — 48,000 visitors</h3><div class="row" style="justify-content:space-between"><span><b>A control</b></span><span class="mono">1,920 / 24,000 · 8.0%</span></div><div class="bar "><i data-w="80"></i></div><div class="row" style="justify-content:space-between"><span><b>B new copy</b></span><span class="mono">2,280 / 24,000 · 9.5%</span></div><div class="bar "><i data-w="95"></i></div><p class="mut" style="margin-top:8px">Total conversions 4,200 / 48,000 = 8.75% blended. Extra from B: 2,280 − 1,920 = 360 conversions.
+ At $40 avg order that is $14,400 per 48,000 visitors; full rollout to 480,000 users/mo projects 7,200 extra conversions = $288,000/mo.</p></div>
+<div class="card reveal"><h3>Variant split editor</h3><p class="mut">A + B must sum to exactly 100 — anything else is refused.</p>
+<div class="form"><div class="row">
+<label>Variant A %<input id="splitA" value="50" inputmode="decimal"></label>
+<label>Variant B %<input id="splitB" value="50" inputmode="decimal"></label></div>
+<div><button class="btn sm" id="splitBtn">Apply split</button></div></div>
+<div class="msg" id="splitMsg" role="status"></div><p class="mut" id="splitOut">Now: 50/50 → 24,000 visitors per variant.</p></div></div>
+<div class="grid g3" style="margin-top:14px"><div class="card kpi reveal"><div class="lab">Relative uplift</div><div class="val ">+18.8%</div><div class="sub">(9.5 − 8.0) / 8.0 = 18.75%</div></div><div class="card kpi reveal"><div class="lab">Significance</div><div class="val lime">98.2%</div><div class="sub">demo statistic, labelled</div></div><div class="card kpi reveal"><div class="lab">Decision</div><div class="val ">Ship B</div><div class="sub">guardrails green</div></div></div></section>
+<section class="screen" id="scr-segments"><div class="shead"><div><div class="eyebrow">Audiences</div><h2>Audience segments</h2></div><p>8 segments over 480,000 users/mo. Test a BD mobile against a segment — invalid numbers are refused.</p></div><div class="card reveal"><h3>Segments (demo)</h3>
+<div class="tools"><input id="segments-q" placeholder="Search…" aria-label="Search Segments (demo)">
+<select id="segments-f" aria-label="Status filter"><option>All statuses</option><option>Geo</option><option>Plan</option><option>Behaviour</option><option>Beta</option></select>
+<button class="btn ghost sm" data-sort="segments">Sort by value</button>
+<button class="btn ghost sm" data-csv="segments">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="segments-table"><thead><tr><th>ID / key</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="form" style="margin-top:12px">
+<div class="row"><input id="segments-newid" placeholder="New ID e.g. SEG-09" aria-label="New ID"><input id="segments-newname" placeholder="Name" aria-label="Name"><input id="segments-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="segments">Add segment</button></div></div>
+<div class="msg" id="segments-msg" role="status"></div></div>
+<div class="card reveal" style="margin-top:14px"><h3>Segment sizes</h3><div class="row" style="justify-content:space-between"><span><b>BD users</b></span><span class="mono">144,000 · 30%</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Pro plan</b></span><span class="mono">96,000 · 20%</span></div><div class="bar "><i data-w="67"></i></div><div class="row" style="justify-content:space-between"><span><b>Mobile app users</b></span><span class="mono">240,000 · 50%</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Beta testers</b></span><span class="mono">24,000 · 5%</span></div><div class="bar "><i data-w="17"></i></div><p class="mut">Segments overlap by design (a BD pro user on mobile is in three) — sizes are of 480,000 users/mo.</p>
+<div class="form" style="margin-top:10px"><div class="row">
+<input id="segMobile" value="01712345678" aria-label="BD mobile">
+<button class="btn sm" id="segBtn">Check test user</button></div></div>
+<div class="msg" id="segMsg" role="status"></div></div></section>
+<section class="screen" id="scr-metrics"><div class="shead"><div><div class="eyebrow">Metrics & events</div><h2>Metrics and event stream</h2></div><p>9,600,000 events/day feed experiment analysis; conversion events reconcile with EXP-2041 (demo).</p></div><div class="card reveal"><h3>Tracked metrics (demo)</h3>
+<div class="tools"><input id="metrics-q" placeholder="Search…" aria-label="Search Tracked metrics (demo)">
+<select id="metrics-f" aria-label="Status filter"><option>All statuses</option><option>Primary</option><option>Guardrail</option><option>Secondary</option></select>
+<button class="btn ghost sm" data-sort="metrics">Sort by value</button>
+<button class="btn ghost sm" data-csv="metrics">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="metrics-table"><thead><tr><th>ID / key</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="form" style="margin-top:12px">
+<div class="row"><input id="metrics-newid" placeholder="New ID e.g. MET-09" aria-label="New ID"><input id="metrics-newname" placeholder="Name" aria-label="Name"><input id="metrics-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="metrics">Add metric</button></div></div>
+<div class="msg" id="metrics-msg" role="status"></div></div><div class="grid g3" style="margin-top:14px"><div class="card kpi reveal"><div class="lab">Events / day</div><div class="val ">9,600,000</div><div class="sub">288,000,000 / mo</div></div><div class="card kpi reveal"><div class="lab">Checkout conversions</div><div class="val ">4,200</div><div class="sub">EXP-2041 total, A+B</div></div><div class="card kpi reveal"><div class="lab">Event lag</div><div class="val lime">4 seconds</div><div class="sub">streaming, demo</div></div></div></section>
+<section class="screen" id="scr-guardrails"><div class="shead"><div><div class="eyebrow">Safety</div><h2>Guardrail metrics & auto-rollback</h2></div><p>If a guardrail breaches, the rollout rolls back automatically — no 3 a.m. heroics. Demo thresholds, honestly labelled.</p></div>
+<div class="grid g3"><div class="card kpi reveal"><div class="lab">Error rate</div><div class="val coral">0.40%</div><div class="sub">rollback at 0.80%</div></div><div class="card kpi reveal"><div class="lab">p95 latency</div><div class="val ">182 ms</div><div class="sub">rollback at 250 ms</div></div><div class="card kpi reveal"><div class="lab">Crash-free sessions</div><div class="val lime">99.92%</div><div class="sub">rollback below 99.50%</div></div>
+</div><div class="card reveal" style="margin-top:14px"><h3>Simulate a guardrail check</h3><div class="form">
+<div class="row"><label>Observed error rate %<input id="grRate" value="0.40" inputmode="decimal"></label>
+<label>Rollback threshold %<input id="grThresh" value="0.80" inputmode="decimal"></label></div>
+<div><button class="btn sm" id="grBtn">Run guardrail check</button></div></div>
+<div class="msg" id="grMsg" role="status"></div><p class="mut" id="grOut"></p></div></section>
+<section class="screen" id="scr-killswitch"><div class="shead"><div><div class="eyebrow">Emergency</div><h2>Kill switch desk</h2></div><p>12 kill switches armed; 3 used in 90 days; median disable time 38 seconds. Firing one requires typed confirmation.</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Fire a kill switch</h3>
+<p class="mut">Type <b class="mono">KILL</b> to confirm — anything else is refused and nothing changes.</p>
+<div class="form"><label>Flag key<input id="ksKey" value="checkout-v2"></label>
+<label>Confirmation<input id="ksConfirm" placeholder="Type KILL"></label>
+<div><button class="btn coral" id="ksBtn">Disable flag now</button>
+<button class="btn ghost sm" id="ksRearm">Re-arm</button></div></div>
+<div class="msg" id="ksMsg" role="status"></div></div>
+<div class="card reveal"><h3>Armed switches (demo)</h3><div class="row" style="justify-content:space-between"><span><b>checkout-v2</b></span><span class="mono">prod 25% · armed</span></div><div class="bar coral"><i data-w="25"></i></div><div class="row" style="justify-content:space-between"><span><b>payments-new-rail</b></span><span class="mono">prod 5% · armed</span></div><div class="bar coral"><i data-w="12"></i></div><div class="row" style="justify-content:space-between"><span><b>search-ranking-v3</b></span><span class="mono">prod 50% · armed</span></div><div class="bar coral"><i data-w="50"></i></div><p class="mut">12 armed in total. Every fire and re-arm lands in the audit log with who and why.</p></div></div></section>
+<section class="screen" id="scr-sdks"><div class="shead"><div><div class="eyebrow">Developers</div><h2>SDKs & environments</h2></div><p>6 SDKs across dev, staging and prod. Evaluation split: prod 90%, staging 6%, dev 4% of 33,600,000/day (demo).</p></div>
+<div class="grid g3"><div class="card kpi reveal"><div class="lab">dev</div><div class="val ">240 flags</div><div class="sub">1,344,000 evals/day · 4%</div></div><div class="card kpi reveal"><div class="lab">staging</div><div class="val ">216 flags</div><div class="sub">2,016,000 evals/day · 6%</div></div><div class="card kpi reveal"><div class="lab">prod</div><div class="val lime">168 active</div><div class="sub">30,240,000 evals/day · 90%</div></div>
+</div><div class="card reveal" style="margin-top:14px"><h3>SDK fleet (generic labels)</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>SDK</th><th>Version</th><th>Environments</th><th>Evals/day</th></tr></thead><tbody>
+<tr><td>Web (JS)</td><td class="mono">4.2.0</td><td>dev · staging · prod</td><td class="mono">18,480,000</td></tr>
+<tr><td>Android</td><td class="mono">3.9.1</td><td>staging · prod</td><td class="mono">8,064,000</td></tr>
+<tr><td>iOS</td><td class="mono">3.9.0</td><td>staging · prod</td><td class="mono">4,032,000</td></tr>
+<tr><td>Server (Node)</td><td class="mono">5.1.0</td><td>dev · staging · prod</td><td class="mono">2,016,000</td></tr>
+<tr><td>Server (Python)</td><td class="mono">5.0.2</td><td>dev · staging</td><td class="mono">672,000</td></tr>
+<tr><td>Edge worker</td><td class="mono">2.4.0</td><td>prod</td><td class="mono">336,000</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:8px">18,480,000 + 8,064,000 + 4,032,000 + 2,016,000 + 672,000 + 336,000 = 33,600,000 evaluations/day.</p></div></section>
+<section class="screen" id="scr-apikeys"><div class="shead"><div><div class="eyebrow">Access</div><h2>API keys</h2></div><p>14 keys across 3 environments. The demo key reveals once — a second reveal is refused.</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Production key (demo)</h3>
+<p class="mono" id="apiKey">pk_demo_••••••••••••</p>
+<p class="mut">Reveal once, copy it, store it safely. Second reveal refused by design.</p>
+<div class="row" style="margin-top:10px"><button class="btn sm" id="apiReveal">Reveal key once</button>
+<button class="btn ghost sm" id="apiRotate">Rotate key</button></div>
+<div class="msg" id="apiMsg" role="status"></div></div>
+<div class="card reveal"><h3>Keys by environment</h3><div class="row" style="justify-content:space-between"><span><b>prod</b></span><span class="mono">6 keys</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>staging</b></span><span class="mono">5 keys</span></div><div class="bar "><i data-w="83"></i></div><div class="row" style="justify-content:space-between"><span><b>dev</b></span><span class="mono">3 keys</span></div><div class="bar "><i data-w="50"></i></div><p class="mut">6 + 5 + 3 = 14 keys. Server keys never ship in client bundles — stated in the guide.</p></div></div></section>
+<section class="screen" id="scr-audit"><div class="shead"><div><div class="eyebrow">History</div><h2>Audit log & change history</h2></div><p>12,480 change events/mo — who changed which flag, where, and who approved it (demo register).</p></div><div class="card reveal"><h3>Recent changes (demo)</h3>
+<div class="tools"><input id="audit-q" placeholder="Search…" aria-label="Search Recent changes (demo)">
+<select id="audit-f" aria-label="Status filter"><option>All statuses</option><option>Flag change</option><option>Rollout</option><option>Kill switch</option><option>Approval</option></select>
+<button class="btn ghost sm" data-sort="audit">Sort by value</button>
+<button class="btn ghost sm" data-csv="audit">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="audit-table"><thead><tr><th>ID / key</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="form" style="margin-top:12px">
+<div class="row"><input id="audit-newid" placeholder="New ID e.g. AUD-9001" aria-label="New ID"><input id="audit-newname" placeholder="Name" aria-label="Name"><input id="audit-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="audit">Add entry</button></div></div>
+<div class="msg" id="audit-msg" role="status"></div></div><p class="mut" style="margin-top:10px">Kill-switch fires in 90 days: 3. Every one is in this log with a reason.</p></section>
+<section class="screen" id="scr-approvals"><div class="shead"><div><div class="eyebrow">Governance</div><h2>Approvals workflow</h2></div><p>140 approval requests: 126 approved (90.0%), 9 pending, 5 rejected. The requester can never approve their own change.</p></div><div class="card reveal"><h3>Approval queue (demo)</h3>
+<div class="tools"><input id="approvals-q" placeholder="Search…" aria-label="Search Approval queue (demo)">
+<select id="approvals-f" aria-label="Status filter"><option>All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option></select>
+<button class="btn ghost sm" data-sort="approvals">Sort by value</button>
+<button class="btn ghost sm" data-csv="approvals">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="approvals-table"><thead><tr><th>ID / key</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="form" style="margin-top:12px">
+<div class="row"><input id="approvals-newid" placeholder="New ID e.g. APR-141" aria-label="New ID"><input id="approvals-newname" placeholder="Name" aria-label="Name"><input id="approvals-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="approvals">Add request</button></div></div>
+<div class="msg" id="approvals-msg" role="status"></div></div>
+<div class="card reveal" style="margin-top:14px"><h3>Approve a change</h3><div class="form">
+<div class="row"><label>Requester<input id="apReq" value="farhana"></label>
+<label>Approver<input id="apApp" value="tanvir"></label></div>
+<div><button class="btn sm" id="apBtn">Approve (demo)</button></div></div>
+<div class="msg" id="apMsg" role="status"></div></div></section>
+<section class="screen" id="scr-cleanup"><div class="shead"><div><div class="eyebrow">Hygiene</div><h2>Stale-flag cleanup</h2></div><p>32 stale flags (13.3% of 240) still burn 672,000 evaluations/day (2.0%). Archiving an active prod flag is refused.</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Archive a stale flag</h3><div class="form">
+<label>Flag key<input id="clKey" value="old-banner-2025"></label>
+<label>Flag state<select id="clState"><option>Stale — no prod traffic</option><option>Active in prod</option></select></label>
+<div><button class="btn sm" id="clBtn">Archive flag</button></div></div>
+<div class="msg" id="clMsg" role="status"></div></div>
+<div class="card reveal"><h3>Cleanup queue</h3><div class="row" style="justify-content:space-between"><span><b>Stale over 90 days</b></span><span class="mono">18 flags</span></div><div class="bar coral"><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Stale 30–90 days</b></span><span class="mono">14 flags</span></div><div class="bar "><i data-w="78"></i></div><p class="mut">18 + 14 = 32 stale. Clearing all saves 672,000 evaluations/day and a lot of confusion.</p></div></div></section>
+<section class="screen" id="scr-analytics"><div class="shead"><div><div class="eyebrow">Analytics</div><h2>Win rate, uplift, velocity</h2></div><p>42 completed experiments: 21 winners (50.0%), 14 inconclusive, 7 losers; average winner uplift +12.4% (demo).</p></div>
+<div class="grid g3"><div class="card kpi reveal"><div class="lab">Win rate</div><div class="val ">50.0%</div><div class="sub">21 / 42 completed</div></div><div class="card kpi reveal"><div class="lab">Avg winner uplift</div><div class="val lime">+12.4%</div><div class="sub">relative, winners only</div></div><div class="card kpi reveal"><div class="lab">Experiments running</div><div class="val ">18</div><div class="sub">of 66 total</div></div><div class="card kpi reveal"><div class="lab">Inconclusive</div><div class="val ">14</div><div class="sub">33.3% of completed</div></div><div class="card kpi reveal"><div class="lab">Losers</div><div class="val coral">7</div><div class="sub">16.7% of completed</div></div><div class="card kpi reveal"><div class="lab">Eval cost / mo</div><div class="val ">$504</div><div class="sub">1,008M evals × $0.50/M</div></div>
+</div><div class="card reveal" style="margin-top:14px"><h3>Completed mix = 42</h3><div class="row" style="justify-content:space-between"><span><b>Winners shipped</b></span><span class="mono">21 · 50.0%</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Inconclusive</b></span><span class="mono">14 · 33.3%</span></div><div class="bar "><i data-w="67"></i></div><div class="row" style="justify-content:space-between"><span><b>Losers rolled back</b></span><span class="mono">7 · 16.7%</span></div><div class="bar coral"><i data-w="33"></i></div><p class="mut">Hero EXP-2041 (+18.8%) sits above the +12.4% winner average — and says so honestly.</p></div></section>
+<section class="screen" id="scr-labs"><div class="shead"><div><div class="eyebrow">Open maths</div><h2>Labs — every formula shown</h2></div><p>Four calculators with the arithmetic in the open. Invalid inputs are refused, never silently fixed.</p></div><div class="grid g2"><div class="card reveal"><h3>Uplift maths (EXP-2041)</h3><div class="form"><label>A visitors<input id="labUplift-av" value="24000" inputmode="decimal"></label><label>A conversions<input id="labUplift-ac" value="1920" inputmode="decimal"></label><label>B visitors<input id="labUplift-bv" value="24000" inputmode="decimal"></label><label>B conversions<input id="labUplift-bc" value="2280" inputmode="decimal"></label><div><button class="btn sm" id="labUpliftBtn">Compute uplift</button></div></div><div class="msg" id="labUpliftMsg" role="status"></div><p class="mut" id="labUpliftOut"></p></div><div class="card reveal"><h3>Sample size per variant (approx.)</h3><div class="form"><label>Baseline conversion %<input id="labSample-base" value="8.0" inputmode="decimal"></label><label>Detectable lift (pp)<input id="labSample-mde" value="1.5" inputmode="decimal"></label><div><button class="btn sm" id="labSampleBtn">Compute sample</button></div></div><div class="msg" id="labSampleMsg" role="status"></div><p class="mut" id="labSampleOut"></p></div><div class="card reveal"><h3>Evaluation cost maths</h3><div class="form"><label>Evaluations / day<input id="labEval-perday" value="33600000" inputmode="decimal"></label><label>Cost per million ($)<input id="labEval-rate" value="0.50" inputmode="decimal"></label><div><button class="btn sm" id="labEvalBtn">Compute cost</button></div></div><div class="msg" id="labEvalMsg" role="status"></div><p class="mut" id="labEvalOut"></p></div><div class="card reveal"><h3>Full-rollout revenue maths</h3><div class="form"><label>Users / mo<input id="labRoll-users" value="480000" inputmode="decimal"></label><label>Lift (percentage points)<input id="labRoll-pp" value="1.5" inputmode="decimal"></label><label>Avg order ($)<input id="labRoll-aov" value="40" inputmode="decimal"></label><div><button class="btn sm" id="labRollBtn">Compute projection</button></div></div><div class="msg" id="labRollMsg" role="status"></div><p class="mut" id="labRollOut"></p></div></div><p class="mut" style="margin-top:10px">Sample-size lab uses the normal approximation n ≈ 16·p·(1−p)/δ² per variant — an approximation, labelled as one.</p></section>
+<section class="screen" id="scr-phone"><div class="shead"><div><div class="eyebrow">Phone</div><h2>On-call phone app</h2></div><p>Flags, experiments, alerts — the phone view of the same 240-flag truth (demo).</p></div>
+<div class="phone reveal"><div class="scr">
+<div class="eyebrow">PORIKKHA A/B on-call · demo</div>
+<h3 id="phoneTitle" style="font-size:28px;margin:6px 0">Flags</h3>
+<div id="phoneBody"></div>
+<div class="tabs">
+<button data-phone="Flags" class="on">Flags</button><button data-phone="Tests">Tests</button>
+<button data-phone="Alerts">Alerts</button><button data-phone="More">More</button></div>
+</div></div>
+<p class="mut" style="text-align:center;margin-top:12px">checkout-v2 · prod 25% · 120,000 users · guardrails green</p></section>
+<section class="screen" id="scr-letters"><div class="shead"><div><div class="eyebrow">Letters</div><h2>EN / Bangla release letters</h2></div><p>Ready-to-send rollout letters quoting the demo figures. Both versions live here; switch with the EN/BN toggle.</p></div>
+<div class="grid g2">
+<div class="card reveal"><span class="chip vio">English</span>
+<p class="letter" style="margin-top:10px">Team,
+
+EXP-2041 (checkout-button-copy) is decided: variant B converted at 9.5% vs A at 8.0% across 48,000 visitors — +18.8% relative uplift at 98.2% significance.
+
+We roll B out in stages: 25% (120,000 users) today, then 50%, then 100%, with guardrails armed (auto-rollback if error rate passes 0.80%).
+
+Ship boldly, measure honestly (demo letter).</p></div>
+<div class="card reveal"><span class="chip lime">বাংলা</span>
+<p class="letter" style="margin-top:10px">টিম,
+
+আসসালামু আলাইকুম। EXP-2041 পরীক্ষার সিদ্ধান্ত হয়েছে: B ভ্যারিয়েন্ট 9.5%, A ভ্যারিয়েন্ট 8.0% — মোট 48,000 ভিজিটরে +18.8% উন্নতি, 98.2% সিগনিফিক্যান্স।
+
+B এখন ধাপে ধাপে যাবে: আজ 25% (120,000 ইউজার), তারপর 50%, তারপর 100%। গার্ডরেইল চালু আছে — এরর রেট 0.80% পার হলে অটো-রোলব্যাক হবে।
+
+ধন্যবাদ (ডেমো চিঠি)।</p></div></div></section>
+<section class="screen" id="scr-team"><div class="shead"><div><div class="eyebrow">Team</div><h2>Team & roles</h2></div><p>24 members: 4 admins, 12 editors, 8 viewers (demo people, fictional).</p></div><div class="card reveal"><h3>Team members (demo)</h3>
+<div class="tools"><input id="team-q" placeholder="Search…" aria-label="Search Team members (demo)">
+<select id="team-f" aria-label="Status filter"><option>All statuses</option><option>Admin</option><option>Editor</option><option>Viewer</option></select>
+<button class="btn ghost sm" data-sort="team">Sort by value</button>
+<button class="btn ghost sm" data-csv="team">Export CSV</button></div>
+<div style="overflow-x:auto"><table id="team-table"><thead><tr><th>ID / key</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="form" style="margin-top:12px">
+<div class="row"><input id="team-newid" placeholder="New ID e.g. TM-25" aria-label="New ID"><input id="team-newname" placeholder="Name" aria-label="Name"><input id="team-newamt" placeholder="Value" inputmode="decimal" aria-label="Value"></div>
+<div><button class="btn sm" data-add="team">Add member</button></div></div>
+<div class="msg" id="team-msg" role="status"></div></div><p class="mut" style="margin-top:10px">4 + 12 + 8 = 24 members. Only admins can fire kill switches; editors propose, approvers approve.</p></section>
+<section class="screen" id="scr-integrations"><div class="shead"><div><div class="eyebrow">Developers</div><h2>Integrations & webhooks</h2></div><p>Generic integration terms only. Webhook endpoints must be https — anything else is refused.</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Webhook endpoint</h3><div class="form">
+<label>Endpoint URL<input id="whUrl" value="https://app.example/hooks/porikkha"></label>
+<label>Events<select id="whEv"><option>flag.changed</option><option>experiment.decided</option><option>guardrail.breached</option></select></label>
+<div><button class="btn sm" id="whBtn">Validate &amp; save</button></div></div>
+<div class="msg" id="whMsg" role="status"></div>
+<p class="mut">Events: flag.changed · rollout.stage · experiment.decided · guardrail.breached · killswitch.fired.</p></div>
+<div class="card reveal"><h3>Delivery health (demo)</h3><div class="row" style="justify-content:space-between"><span><b>Webhook success</b></span><span class="mono">99.9% · 12,468 / 12,480</span></div><div class="bar "><i data-w="100"></i></div><div class="row" style="justify-content:space-between"><span><b>Retries queued</b></span><span class="mono">12</span></div><div class="bar coral"><i data-w="8"></i></div><p class="mut">12,468 + 12 = 12,480 events/mo — the same count as the audit log.</p></div></div></section>
+<section class="screen" id="scr-pricing"><div class="shead"><div><div class="eyebrow">This kit</div><h2>PORIKKHA kit pricing & demo checkout</h2></div><p>Kit $87 · Launch Offer −20% = $69.60 · demo code PORI10 −10% = $62.64. bKash/Nagad/card demo rails — no real payment. Figma file in preparation for this kit; Agency/Business licence includes full source code; buyer customization guide included with delivery.</p></div>
+<div class="grid g2"><div class="card reveal"><span class="chip lime">Launch Offer −20%</span>
+<div class="row" style="align-items:end;margin-top:8px"><span class="price" data-price="69.60">$69.60</span>
+<span class="strike" data-price="87">$87</span></div>
+<p class="mut">24 screens · HTML kit · dark + light · PC + phone · CUSTOMIZE block for fast rebrand.<br>
+USD/BDT demo rate 124: $87 = ৳10,788 · $69.60 = ৳8,630 · $62.64 = ৳7,767.</p>
+<h3 style="margin-top:14px">Add-ons (demo cart)</h3>
+<div class="row"><button class="btn ghost sm" data-add-cart="sdk">SDK starter pack — $19</button>
+<button class="btn ghost sm" data-add-cart="stats">Stats cheat-sheet pack — $29</button></div>
+<p style="margin-top:10px">Cart total: <b class="mono" id="cartTotal">$0.00</b> <span class="mut" id="cartItems">(empty)</span></p>
+<div class="row"><button class="btn sm" id="cartCheckout">Checkout cart (demo)</button></div>
+<div class="msg" id="cartMsg" role="status"></div></div>
+<div class="card reveal"><h3>Demo checkout</h3><div class="form">
+<label>Name<input id="coName" value="Demo Buyer"></label>
+<label>Email<input id="coEmail" value="buyer@example.com"></label>
+<label>BD mobile<input id="coMobile" value="01712345678"></label>
+<label>Payment (demo)<select id="coRail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></label>
+<div class="row"><input id="coCoupon" placeholder="Demo code — try PORI10" aria-label="Coupon">
+<button class="btn ghost sm" id="coCouponBtn">Apply code</button></div>
+<p>Total: <b class="mono" id="coTotal">$69.60</b> <span class="mut">(Launch −20% applied)</span></p>
+<div><button class="btn lime" id="coPay">Pay (demo — no real payment)</button></div></div>
+<div class="msg" id="coMsg" role="status"></div>
+<p class="mut">No fake reviews. Figma file in preparation — HTML + source today, honestly labelled.</p></div></div></section>
+<section class="screen" id="scr-settings"><div class="shead"><div><div class="eyebrow">Settings</div><h2>Settings & demo sign-in</h2></div><p>Theme, currency, language and the removable mascot persist on this device. Wrong demo one-time code is refused (demo code 246810).</p></div>
+<div class="grid g2"><div class="card reveal"><h3>Preferences</h3>
+<div class="form">
+<div class="row"><button class="btn ghost sm" id="setLight">Light</button><button class="btn ghost sm" id="setDark">Dark</button></div>
+<div class="row"><button class="btn ghost sm" id="setUSD">USD $</button><button class="btn ghost sm" id="setBDT">BDT ৳ (rate 124)</button></div>
+<div class="row"><button class="btn ghost sm" id="setEN">English</button><button class="btn ghost sm" id="setBN">বাংলা</button></div>
+<div class="row"><button class="btn ghost sm" id="setMascotOn">Mascot on</button><button class="btn ghost sm" id="setMascotOff">Mascot off</button></div>
+</div><div class="msg" id="setMsg" role="status"></div>
+<p class="mut">The crystal mascot is a removable signature: hide it here, or delete its marked MASCOT code block — nothing breaks.</p></div>
+<div class="card reveal"><h3>Demo sign-in</h3><div class="form">
+<label>Email<input id="siEmail" value="demo@example.com"></label>
+<label>One-time code<input id="siCode" placeholder="Demo code 246810"></label>
+<div><button class="btn" id="siBtn">Sign in (demo)</button></div></div>
+<div class="msg" id="siMsg" role="status"></div></div></div></section>
+<section class="screen" id="scr-help"><div class="shead"><div><div class="eyebrow">Help</div><h2>Help & honest answers</h2></div><p>Search the FAQ — an honest empty state beats a fake answer.</p></div>
+<div class="card reveal"><div class="tools"><input id="faqQ" placeholder="Search help… e.g. kill switch, Figma, mascot" aria-label="Search help"></div>
+<div id="faqList"></div><div class="msg" id="faqMsg" role="status"></div></div>
+<div class="card reveal" style="margin-top:14px"><h3>Delivery, honestly</h3>
+<p class="mut">You receive the HTML kit + full source on Agency/Business licence, with the buyer customization guide included with delivery. Figma file in preparation for this kit — it is not included yet, and the listing says so. Demo figures are labelled demo; no fake reviews anywhere.</p></div></section>
+</main>
+<footer><div class="wrap" style="padding-bottom:0">
+<b>PORIKKHA A/B</b> — Ship boldly. Measure honestly. 24-screen feature flags &amp; experimentation OS kit (demo data, fictional brand/people/figures, no real vendor names, no fake reviews).
+Kit $87 · Launch Offer −20% = $69.60 · PORI10 demo = $62.64 · Figma file in preparation · Agency/Business licence includes full source code · buyer customization guide included with delivery.
+</div></footer>
+</div>
+<nav class="dock" aria-label="Phone dock">
+<button data-go="overview" class="on">Overview</button><button data-go="flags">Flags</button>
+<button data-go="experiments">Tests</button><button data-go="phone">App</button><button data-go="pricing">Kit $87</button>
+</nav>
+<div class="buybar"><span>PORIKKHA kit<br><small class="mut">Launch −20%</small></span><b>$69.60</b>
+<button class="btn lime sm" data-go="pricing" style="margin-left:auto">Get the kit</button></div>
+<div class="dir" id="dir" role="dialog" aria-label="All 24 screens"><div class="dirbox">
+<div class="row"><h3 style="font-size:24px">All 24 screens</h3>
+<button class="btn ghost sm" id="dirClose">Close</button></div>
+<div id="dirGrid"></div></div></div>
+<!-- ===== MASCOT START: removable Blouver S signature crystal — delete this whole block to remove ===== -->
+<div id="mascot" title="Blouver S signature mascot (removable in Settings)"
+ style="position:fixed;right:16px;bottom:150px;z-index:65;width:44px;height:44px;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(109,40,217,.4))">
+<svg viewBox="0 0 48 48"><defs><linearGradient id="cry" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ddd6fe"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs>
+<path d="M24 3 L40 18 L24 45 L8 18 Z" fill="url(#cry)" opacity=".92"/>
+<path d="M8 18 H40 M24 3 L17 18 L24 45 M24 3 L31 18 L24 45" stroke="#f0eefc" stroke-width="1.6" fill="none" opacity=".8"/>
+<circle cx="19" cy="24" r="2.2" fill="#171233"/><circle cx="29" cy="24" r="2.2" fill="#171233"/>
+<path d="M19 31 Q24 35 29 31" stroke="#171233" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+<!-- ===== MASCOT END ===== -->
+
+<script>
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+/* persisted keys: porikkha-theme, porikkha-currency, porikkha-lang, porikkha-mascot */
+const store={get(k,d){try{const v=localStorage.getItem('porikkha-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('porikkha-'+k,JSON.stringify(v))}catch(e){}}};
+let theme=store.get('theme','dark'),cur=store.get('currency','USD'),lang=store.get('lang','EN'),
+    mascotOn=store.get('mascot',true);
+const RATE=124;
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const money=usd=>cur==='USD'?'$'+fmt(usd):'৳'+fmt(Math.round(usd*RATE));
+const bdMobile=v=>/^01[3-9]\d{8}$/.test(String(v).trim());
+const emailOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v).trim());
+function say(id,ok,text){const m=$(id);m.className='msg '+(ok?'ok':'err');m.textContent=text;}
+
+/* navigation: left icon rail + Ctrl+K directory + phone dock */
+const SCREENS=[["overview", "Overview", "\u25c8"], ["flags", "Flags", "\u2691"], ["flagdetail", "Flag detail", "\u25ce"], ["rollout", "Rollout", "\u25d0"], ["experiments", "Experiments", "A/B"], ["expdetail", "Exp. detail", "\u03a3"], ["segments", "Segments", "\u25cd"], ["metrics", "Metrics", "\u223f"], ["guardrails", "Guardrails", "\u26e8"], ["killswitch", "Kill switch", "\u23fb"], ["sdks", "SDKs & envs", "\u2318"], ["apikeys", "API keys", "\u26bf"], ["audit", "Audit log", "\u2630"], ["approvals", "Approvals", "\u2713"], ["cleanup", "Cleanup", "\u267b"], ["analytics", "Analytics", "\u2197"], ["labs", "Labs", "\u2697"], ["phone", "Phone app", "\u25a3"], ["letters", "Letters", "\u2709"], ["team", "Team", "\ud83d\udc65"], ["integrations", "Integrations", "\u21c4"], ["pricing", "Kit pricing", "$87"], ["settings", "Settings", "\u2699"], ["help", "Help", "?"]];
+let current='overview';
+function go(id){current=id;
+ $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('#rail button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ $$('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ $('dir').classList.remove('on');
+ requestAnimationFrame(()=>{$$('#scr-'+id+' .bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+  $$('#scr-'+id+' .reveal').forEach(el=>el.classList.add('in'));});
+ try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}
+}
+$('rail').innerHTML='<div class="logo">PORI<br>KKHA<i> A/B</i></div>'+SCREENS.map(s=>
+ `<button data-go="${s[0]}" title="${s[1]}"><b>${s[2]}</b>${s[1]}</button>`).join('');
+$('dirGrid').innerHTML=SCREENS.map((s,i)=>`<button data-go="${s[0]}">${i+1}. ${s[1]}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+$('dirBtn').onclick=()=>$('dir').classList.toggle('on');
+$('dirClose').onclick=()=>$('dir').classList.remove('on');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dir').classList.toggle('on');}
+ if(e.key==='Escape')$('dir').classList.remove('on');});
+
+/* theme / currency / language / mascot */
+function applyTheme(){document.documentElement.dataset.theme=theme;store.set('theme',theme);}
+function applyLang(){$('langBtn').textContent=lang;store.set('lang',lang);}
+function applyMascot(){const m=$('mascot');if(m)m.style.display=mascotOn?'block':'none';store.set('mascot',mascotOn);}
+$('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();};
+$('curBtn').onclick=()=>{cur=cur==='USD'?'BDT':'USD';store.set('currency',cur);$('curBtn').textContent=cur==='USD'?'$':'৳';renderPrices();};
+$('langBtn').onclick=()=>{lang=lang==='EN'?'BN':'EN';applyLang();if(lang==='BN')go('letters');};
+
+/* registers: search/filter/sort/add-duplicate-refusal/advance/CSV/honest-empty */
+const REG={"flags": {"cycle": ["Active", "Paused", "Stale", "Archived"], "rows": [["checkout-v2", "Checkout v2 \u00b7 prod 25%", "Active", 120000], ["search-ranking-v3", "Search ranking \u00b7 prod 50%", "Active", 240000], ["payments-new-rail", "New payment rail \u00b7 prod 5%", "Active", 24000], ["old-banner-2025", "Old banner 2025", "Stale", 0], ["beta-dark-mode", "Beta dark mode", "Paused", 24000], ["legacy-homepage", "Legacy homepage", "Archived", 0]]}, "experiments": {"cycle": ["Running", "Completed", "Draft"], "rows": [["EXP-2041", "checkout-button-copy \u00b7 B +18.8%", "Running", 48000], ["EXP-2038", "pricing-page-order", "Running", 36000], ["EXP-2031", "onboarding-steps", "Completed", 60000], ["EXP-2027", "search-placeholder", "Completed", 24000], ["EXP-2044", "push-timing", "Draft", 0]]}, "segments": {"cycle": ["Geo", "Plan", "Behaviour", "Beta"], "rows": [["SEG-01", "BD users", "Geo", 144000], ["SEG-02", "Pro plan", "Plan", 96000], ["SEG-03", "Mobile app users", "Behaviour", 240000], ["SEG-04", "Beta testers", "Beta", 24000]]}, "metrics": {"cycle": ["Primary", "Guardrail", "Secondary"], "rows": [["MET-01", "Checkout conversion", "Primary", 4200], ["MET-02", "Error rate %", "Guardrail", 0.4], ["MET-03", "p95 latency ms", "Guardrail", 182], ["MET-04", "Crash-free %", "Guardrail", 99.92]]}, "audit": {"cycle": ["Flag change", "Rollout", "Kill switch", "Approval"], "rows": [["AUD-9001", "checkout-v2 rollout 5% \u2192 25%", "Rollout", 25], ["AUD-9002", "EXP-2041 decision: ship B", "Approval", 98.2], ["AUD-9003", "payments-new-rail kill switch test", "Kill switch", 38], ["AUD-9004", "search-ranking-v3 targeting rule", "Flag change", 50]]}, "approvals": {"cycle": ["Pending", "Approved", "Rejected"], "rows": [["APR-141", "checkout-v2 \u2192 50%", "Pending", 50], ["APR-140", "EXP-2041 ship B", "Approved", 98.2], ["APR-139", "archive old-banner-2025", "Pending", 0], ["APR-138", "prod key rotation", "Approved", 14]]}, "team": {"cycle": ["Admin", "Editor", "Viewer"], "rows": [["TM-01", "Farhana Rahman \u2014 product", "Admin", 240], ["TM-02", "Tanvir Hasan \u2014 engineering", "Admin", 168], ["TM-03", "Mitu Akter \u2014 growth", "Editor", 18], ["TM-04", "Arif Chowdhury \u2014 support", "Viewer", 12]]}};
+Object.keys(REG).forEach(k=>{REG[k].rows=REG[k].rows.map(r=>({id:r[0],name:r[1],status:r[2],amt:r[3]}));});
+function renderReg(k){const q=($(k+'-q').value||'').toLowerCase(),f=$(k+'-f').value;
+ const rows=REG[k].rows.filter(r=>(f==='All statuses'||r.status===f)&&
+   (r.id+' '+r.name+' '+r.status).toLowerCase().includes(q));
+ const tb=$(k+'-table').querySelector('tbody');
+ tb.innerHTML=rows.length?rows.map(r=>`<tr><td class="mono">${r.id}</td><td>${r.name}</td>
+  <td><span class="chip">${r.status}</span></td><td class="mono">${fmt(r.amt)}</td>
+  <td><button class="btn ghost sm" data-advance="${k}:${r.id}">Advance</button></td></tr>`).join('')
+  :'<tr data-empty="1"><td colspan="5">Honest empty state — nothing matches. Clear the search or filter.</td></tr>';
+}
+Object.keys(REG).forEach(k=>{renderReg(k);
+ $(k+'-q').addEventListener('input',()=>renderReg(k));
+ $(k+'-f').addEventListener('change',()=>renderReg(k));});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-sort]'),c=e.target.closest('[data-csv]'),
+       a=e.target.closest('[data-add]'),v=e.target.closest('[data-advance]');
+ if(s){const k=s.dataset.sort;REG[k].rows.sort((x,y)=>y.amt-x.amt);renderReg(k);
+   say(k+'-msg',true,'Sorted by value, largest first.');}
+ if(c){const k=c.dataset.csv;
+   const csv='id,name,status,value\n'+REG[k].rows.map(r=>[r.id,'"'+r.name.replace(/"/g,'""')+'"',r.status,r.amt].join(',')).join('\n');
+   try{const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+     const a2=document.createElement('a');a2.href=u;a2.download='porikkha-'+k+'.csv';a2.click();
+     setTimeout(()=>URL.revokeObjectURL(u),400);}catch(err){}
+   say(k+'-msg',true,'CSV exported ('+REG[k].rows.length+' rows, demo).');}
+ if(a){const k=a.dataset.add,id=$(k+'-newid').value.trim(),name=$(k+'-newname').value.trim(),
+       amt=parseFloat($(k+'-newamt').value);
+   if(!id||!name||!(amt>=0)){say(k+'-msg',false,'Refused: give an ID/key, a name and a value of 0 or more.');return;}
+   if(k==='flags'&&!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)){
+     say(k+'-msg',false,'Refused: flag key must be lowercase letters, digits and hyphens.');return;}
+   if(REG[k].rows.some(r=>r.id.toLowerCase()===id.toLowerCase())){
+     say(k+'-msg',false,'Refused: duplicate '+(k==='flags'?'flag key':'ID')+' '+id+' already exists.');return;}
+   REG[k].rows.unshift({id,name,status:REG[k].cycle[0],amt});renderReg(k);
+   say(k+'-msg',true,'Added '+id+' (demo).');}
+ if(v){const [k,id]=v.dataset.advance.split(':');const r=REG[k].rows.find(x=>x.id===id);
+   if(r){const i=REG[k].cycle.indexOf(r.status);r.status=REG[k].cycle[(i+1)%REG[k].cycle.length];
+     renderReg(k);say(k+'-msg',true,id+' advanced to '+r.status+'.');}}
+});
+
+/* split-card tilt + sparkle */
+const stage=$('stage'),card=$('splitCard');
+if(stage&&card){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ card.style.transform=`rotateY(${x*16}deg) rotateX(${-y*13}deg)`;});
+ stage.addEventListener('pointerleave',()=>card.style.transform='');}
+document.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const s=document.createElement('div');s.className='spark';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+ setTimeout(()=>s.remove(),720);});
+
+/* targeting rules */
+const ruleKeys=new Set(['bd-pro-users','beta-testers']);
+$('ruleBtn').onclick=()=>{const key=$('ruleKey').value.trim().toLowerCase();
+ if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(key)){say('ruleMsg',false,'Refused: rule key must be lowercase with hyphens.');return;}
+ if(ruleKeys.has(key)){say('ruleMsg',false,'Refused: duplicate rule key '+key+'.');return;}
+ ruleKeys.add(key);
+ say('ruleMsg',true,'Rule added (demo): '+key+' → '+$('ruleVar').value+' for '+$('ruleSeg').value+'.');
+ $('ruleList').textContent='Rules now: '+[...ruleKeys].join(' · ')+' · default → A at 25% rollout.';};
+
+/* rollout planner */
+$('roBtn').onclick=()=>{const pct=parseFloat($('roPct').value);
+ if(isNaN(pct)||pct<0||pct>100){say('roMsg',false,'Refused: rollout percent must be between 0 and 100.');$('roOut').textContent='';return;}
+ const users=Math.round(480000*pct/100);
+ say('roMsg',true,'Stage planned (demo) for '+$('roKey').value.trim()+'.');
+ $('roOut').textContent=pct+'% of 480,000 users = '+fmt(users)+' users. Guardrails: error 0.40% now, auto-rollback at 0.80%.';};
+
+/* variant split */
+$('splitBtn').onclick=()=>{const a=parseFloat($('splitA').value),b=parseFloat($('splitB').value);
+ if(isNaN(a)||isNaN(b)||a<0||b<0||a>100||b>100){say('splitMsg',false,'Refused: each variant must be 0–100.');return;}
+ if(Math.abs(a+b-100)>0.001){say('splitMsg',false,'Refused: variant split must sum to 100 (you gave '+(a+b)+'%).');return;}
+ say('splitMsg',true,'Split applied (demo).');
+ $('splitOut').textContent='Now: '+a+'/'+b+' → '+fmt(48000*a/100)+' visitors A · '+fmt(48000*b/100)+' visitors B of 48,000.';};
+
+/* segment test user */
+$('segBtn').onclick=()=>{if(!bdMobile($('segMobile').value)){
+   say('segMsg',false,'Refused: invalid BD mobile number.');return;}
+ say('segMsg',true,'Test user matched (demo): BD users (144,000) · mobile app users (240,000).');};
+
+/* guardrails */
+$('grBtn').onclick=()=>{const r=parseFloat($('grRate').value),t=parseFloat($('grThresh').value);
+ if(isNaN(r)||isNaN(t)||r<0||t<=0||t>100){say('grMsg',false,'Refused: rates must be valid percents, threshold above 0.');$('grOut').textContent='';return;}
+ if(r>=t){say('grMsg',false,'Guardrail breached: '+r+'% ≥ '+t+'% — auto-rollback fired (demo), flag back to previous stage.');
+   $('grOut').textContent='Rollback event written to audit log; on-call notified.';return;}
+ say('grMsg',true,'Guardrails green (demo).');
+ $('grOut').textContent='Error rate '+r+'% is below the '+t+'% threshold — rollout may continue.';};
+
+/* kill switch */
+let killed=false;
+$('ksBtn').onclick=()=>{if(killed){say('ksMsg',false,'Refused: '+$('ksKey').value.trim()+' is already disabled — re-arm first.');return;}
+ if($('ksConfirm').value.trim()!=='KILL'){say('ksMsg',false,'Refused: type KILL to confirm — nothing was changed.');return;}
+ killed=true;$('ksConfirm').value='';
+ say('ksMsg',true,'Kill switch fired (demo): '+$('ksKey').value.trim()+' disabled in 38 seconds. Audit-logged.');};
+$('ksRearm').onclick=()=>{if(!killed){say('ksMsg',false,'Refused: switch is already armed.');return;}
+ killed=false;say('ksMsg',true,'Re-armed (demo). Flag restored to its previous stage.');};
+
+/* API key: reveal once */
+let revealed=false;
+$('apiReveal').onclick=()=>{if(revealed){say('apiMsg',false,'Refused: second API-key reveal — rotate the key instead.');return;}
+ revealed=true;$('apiKey').textContent='pk_demo_porikkha_240_prod';
+ say('apiMsg',true,'Key revealed once (demo). Copy it now — it will not show again.');};
+$('apiRotate').onclick=()=>{revealed=false;$('apiKey').textContent='pk_demo_••••••••••••';
+ say('apiMsg',true,'Key rotated (demo). Reveal the new key once when ready.');};
+
+/* approvals: no self-approval */
+$('apBtn').onclick=()=>{const req=$('apReq').value.trim().toLowerCase(),app=$('apApp').value.trim().toLowerCase();
+ if(!req||!app){say('apMsg',false,'Refused: requester and approver are both required.');return;}
+ if(req===app){say('apMsg',false,'Refused: requester cannot approve their own change.');return;}
+ say('apMsg',true,'Approved (demo) by '+app+' — 126 of 140 approved (90.0%), 9 pending.');};
+
+/* stale cleanup */
+$('clBtn').onclick=()=>{if($('clState').value.startsWith('Active')){
+   say('clMsg',false,'Refused: '+$('clKey').value.trim()+' is active in prod — pause it and drain traffic first.');return;}
+ say('clMsg',true,'Archived (demo): '+$('clKey').value.trim()+'. Stale queue 32 → 31; saves its share of 672,000 evals/day.');};
+
+/* webhook */
+$('whBtn').onclick=()=>{const u=$('whUrl').value.trim();
+ if(!/^https:\/\/[^\s]+\.[^\s]+/.test(u)){say('whMsg',false,'Refused: webhook URL must be a valid https:// address.');return;}
+ say('whMsg',true,'Webhook saved (demo): '+$('whEv').value+' → '+u);};
+
+/* phone app */
+const PHONE={Flags:'<div class="card"><b>checkout-v2</b><p class="mut">prod 25% · 120,000 users<br>guardrails green</p></div><div class="card" style="margin-top:10px"><b>240 flags</b><p class="mut">168 active · 32 stale</p></div>',
+ Tests:'<div class="card"><span class="chip lime">EXP-2041</span><h3>B wins +18.8%</h3><p class="mut">9.5% vs 8.0% · 98.2% significance</p></div><div class="card" style="margin-top:10px"><h3>18 running</h3><p class="mut">42 completed · win rate 50.0%</p></div>',
+ Alerts:'<div class="card"><h3>All quiet</h3><p class="mut">Error rate 0.40% · threshold 0.80%. 12 kill switches armed.</p></div>',
+ More:'<div class="card"><h3>More</h3><p class="mut">Language EN/বাংলা · approvals 9 pending · audit 12,480 events/mo.</p></div>'};
+function phone(t){$('phoneTitle').textContent=t;$('phoneBody').innerHTML=PHONE[t];
+ $$('[data-phone]').forEach(b=>b.classList.toggle('on',b.dataset.phone===t));}
+$$('[data-phone]').forEach(b=>b.onclick=()=>phone(b.dataset.phone));
+phone('Flags');
+
+/* labs — open maths, invalid refused */
+const num=id=>parseFloat($(id).value);
+$('labUpliftBtn').onclick=()=>{const av=num('labUplift-av'),ac=num('labUplift-ac'),bv=num('labUplift-bv'),bc=num('labUplift-bc');
+ if(!(av>0)||!(bv>0)||!(ac>=0&&ac<=av)||!(bc>=0&&bc<=bv)){
+   say('labUpliftMsg',false,'Refused: visitors > 0 and conversions cannot exceed visitors.');return;}
+ const ra=ac/av*100,rb=bc/bv*100,up=ra>0?(rb-ra)/ra*100:0;
+ say('labUpliftMsg',true,'Uplift computed.');
+ $('labUpliftOut').textContent=`A ${fmt(ac)}/${fmt(av)} = ${ra.toFixed(1)}% · B ${fmt(bc)}/${fmt(bv)} = ${rb.toFixed(1)}% · +${(rb-ra).toFixed(1)} pp = +${up.toFixed(1)}% relative.`;};
+$('labSampleBtn').onclick=()=>{const base=num('labSample-base'),mde=num('labSample-mde');
+ if(!(base>0&&base<100)||!(mde>0&&mde<100)){say('labSampleMsg',false,'Refused: baseline and lift must be percents between 0 and 100.');return;}
+ const p=base/100,d=mde/100,n=Math.ceil(16*p*(1-p)/(d*d));
+ say('labSampleMsg',true,'Sample computed (approximation).');
+ $('labSampleOut').textContent=`n ≈ 16 × ${p} × ${(1-p).toFixed(3)} / ${d}² = ${fmt(n)} visitors per variant.`;};
+$('labEvalBtn').onclick=()=>{const pd=num('labEval-perday'),rate=num('labEval-rate');
+ if(!(pd>0)||!(rate>=0)){say('labEvalMsg',false,'Refused: evaluations > 0 and rate ≥ 0.');return;}
+ const mo=pd*30;
+ say('labEvalMsg',true,'Cost computed.');
+ $('labEvalOut').textContent=`${fmt(pd)}/day × 30 = ${fmt(mo)}/mo = ${fmt(mo/1e6)}M × $${rate}/M = $${fmt(mo/1e6*rate)}/mo.`;};
+$('labRollBtn').onclick=()=>{const u=num('labRoll-users'),pp=num('labRoll-pp'),aov=num('labRoll-aov');
+ if(!(u>0)||!(pp>=0&&pp<=100)||!(aov>0)){say('labRollMsg',false,'Refused: users > 0, lift 0–100 pp, avg order > 0.');return;}
+ const extra=u*pp/100;
+ say('labRollMsg',true,'Projection computed.');
+ $('labRollOut').textContent=`${fmt(u)} users × ${pp}% = ${fmt(extra)} extra conversions × $${aov} = $${fmt(extra*aov)}/mo at full rollout.`;};
+
+/* cart + kit checkout */
+const ADDONS={sdk:['SDK starter pack',19],stats:['Stats cheat-sheet pack',29]};
+let cart=[],couponUsed=false,paid=false;
+function renderCart(){const total=cart.reduce((s,k)=>s+ADDONS[k][1],0);
+ $('cartTotal').textContent=money(total);
+ $('cartItems').textContent=cart.length?'('+cart.map(k=>ADDONS[k][0]).join(', ')+')':'(empty)';}
+$$('[data-add-cart]').forEach(b=>b.onclick=()=>{const k=b.dataset.addCart;
+ if(cart.includes(k)){say('cartMsg',false,'Refused: duplicate cart item — '+ADDONS[k][0]+' is already in the cart.');return;}
+ cart.push(k);renderCart();say('cartMsg',true,'Added '+ADDONS[k][0]+' (demo).');});
+$('cartCheckout').onclick=()=>{if(!cart.length){say('cartMsg',false,'Refused: empty cart — add an add-on first.');return;}
+ say('cartMsg',true,'Demo cart checkout complete — no real payment taken.');cart=[];renderCart();};
+function kitTotal(){return couponUsed?62.64:69.60;}
+function renderKit(){$('coTotal').textContent=money(kitTotal());}
+$('coCouponBtn').onclick=()=>{const code=$('coCoupon').value.trim().toUpperCase();
+ if(couponUsed){say('coMsg',false,'Refused: double coupon — PORI10 is already applied.');return;}
+ if(code!=='PORI10'){say('coMsg',false,'Refused: bad coupon code.');return;}
+ couponUsed=true;renderKit();
+ say('coMsg',true,'PORI10 applied: $69.60 → $62.64 (demo).');};
+$('coPay').onclick=()=>{if(paid){say('coMsg',false,'Refused: double-pay — this demo order is already complete.');return;}
+ if(!$('coName').value.trim()){say('coMsg',false,'Refused: name is required.');return;}
+ if(!emailOk($('coEmail').value)){say('coMsg',false,'Refused: invalid email address.');return;}
+ if(!bdMobile($('coMobile').value)){say('coMsg',false,'Refused: invalid BD mobile number.');return;}
+ paid=true;say('coMsg',true,'Demo order complete via '+$('coRail').value+' — '+money(kitTotal())+'. No real payment. Buyer customization guide included with delivery.');};
+
+/* FAQ */
+const FAQ=[['What does PORIKKHA do?','Feature flags, gradual rollouts, A/B experiments, guardrails and kill switches for 240 flags and 33,600,000 evaluations/day (demo).'],
+ ['Is Figma included?','Figma file in preparation for this kit — HTML + source today, honestly labelled.'],
+ ['How does the kill switch work?','12 armed switches; firing requires typed KILL confirmation and disables in 38 seconds (demo), audit-logged.'],
+ ['What does +18.8% mean?','EXP-2041: B 9.5% vs A 8.0% conversion — +1.5 percentage points, +18.8% relative, 98.2% significance (demo).'],
+ ['Can I remove the mascot?','Yes — Settings toggle, or delete the marked MASCOT code block. Nothing breaks.'],
+ ['What licence includes source?','Agency/Business licence includes full source code. Buyer customization guide included with delivery.']];
+function renderFaq(){const q=($('faqQ').value||'').toLowerCase();
+ const hits=FAQ.filter(f=>(f[0]+' '+f[1]).toLowerCase().includes(q));
+ $('faqList').innerHTML=hits.length?hits.map(f=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${f[0]}</b><p class="mut">${f[1]}</p></div>`).join('')
+  :'<p class="mut" style="padding:12px 0">Honest empty state — no help article matches. Try “kill switch” or “Figma”.</p>';
+ say('faqMsg',true,hits.length+' of '+FAQ.length+' answers shown.');}
+$('faqQ').addEventListener('input',renderFaq);renderFaq();
+
+/* settings */
+$('setDark').onclick=()=>{theme='dark';applyTheme();say('setMsg',true,'Dark theme saved.');};
+$('setLight').onclick=()=>{theme='light';applyTheme();say('setMsg',true,'Light theme saved.');};
+$('setUSD').onclick=()=>{cur='USD';store.set('currency',cur);$('curBtn').textContent='$';renderPrices();say('setMsg',true,'USD saved.');};
+$('setBDT').onclick=()=>{cur='BDT';store.set('currency',cur);$('curBtn').textContent='৳';renderPrices();say('setMsg',true,'BDT saved at demo rate 124 ($87 = ৳10,788).');};
+$('setEN').onclick=()=>{lang='EN';applyLang();say('setMsg',true,'English saved.');};
+$('setBN').onclick=()=>{lang='BN';applyLang();say('setMsg',true,'বাংলা সেভ হয়েছে।');};
+$('setMascotOn').onclick=()=>{mascotOn=true;applyMascot();say('setMsg',true,'Mascot shown.');};
+$('setMascotOff').onclick=()=>{mascotOn=false;applyMascot();say('setMsg',true,'Mascot hidden — preference saved.');};
+$('siBtn').onclick=()=>{if(!emailOk($('siEmail').value)){say('siMsg',false,'Refused: invalid email address.');return;}
+ if($('siCode').value.trim()!=='246810'){say('siMsg',false,'Refused: wrong demo one-time code.');return;}
+ say('siMsg',true,'Signed in (demo). Welcome back.');};
+
+function renderPrices(){$$('[data-price]').forEach(el=>el.textContent=money(+el.dataset.price));
+ renderCart();renderKit();}
+/* scroll reveal */
+try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+ $$('.reveal').forEach(el=>io.observe(el));}catch(e){$$('.reveal').forEach(el=>el.classList.add('in'));}
+/* init */
+applyTheme();applyLang();applyMascot();$('curBtn').textContent=cur==='USD'?'$':'৳';
+renderPrices();go('overview');
+</script>
+
+</body>
+</html>

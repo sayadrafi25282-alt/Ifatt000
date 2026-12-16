@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPLITARA — BNPL Pay-in-4 &amp; Installment Checkout OS (demo)</title>
+<meta name="description" content="SPLITARA demo UI kit: 24-screen BNPL pay-in-4 and installment checkout OS. Buy today. Split it in four. Demo data only, not financial advice.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: SPLITARA
+  Logo text: SPLITARA (perforated ticket mark, .logo-mark)
+  Headline: Buy today. Split it in four.
+  Fonts: Outfit (display) + Inter (UI) + Hind Siliguri (Bangla) + IBM Plex Mono (numbers)
+  Demo prices: kit $87, Launch Offer -20% = $69.60, coupon SPLIT10 = $62.64, USD/BDT demo rate 122 ($87 = ৳10,614)
+  Colours: cobalt #123a8f + butter #ffd23f + coral #ff6b4a on paper-cream — edit the
+  :root (light) and [data-theme="dark"] variables in the CUSTOMIZE CSS block below.
+  Buyer customization guide included with delivery — rebrand in minutes from this block.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colours (light + dark), fonts, logo, demo prices — edit here =====
+   Brand: SPLITARA · Logo text: SPLITARA · Demo price: $87 (Launch -20% $69.60, SPLIT10 $62.64) */
+:root{
+  --bg:#fff8e7; --paper:#fffdf4; --card:#ffffff; --ink:#14264f; --muted:#5a6a8c;
+  --cobalt:#123a8f; --butter:#ffd23f; --coral:#ff6b4a; --sky:#dbe7ff;
+  --line:#e3d9bd; --soft:#fdf0cd; --soft2:#e8efff; --good:#047857; --bad:#c2410c; --warn:#b45309;
+  --rail:#123a8f; --rail-ink:#fff8e7;
+  --shadow:0 24px 54px rgba(18,58,143,.20); --radius:18px;
+  --font-display:"Outfit","Hind Siliguri",sans-serif;
+  --font-ui:"Inter","Hind Siliguri",sans-serif;
+  --font-mono:"IBM Plex Mono",monospace;
+}
+[data-theme="dark"]{
+  --bg:#0a1836; --paper:#0e2050; --card:#12275c; --ink:#fff6dd; --muted:#b9c6e8;
+  --cobalt:#7aa5ff; --butter:#ffd23f; --coral:#ff8a6b; --sky:#1b3570;
+  --line:#2a4484; --soft:#1a3168; --soft2:#162c5e; --good:#34d399; --bad:#fda48a; --warn:#fbbf24;
+  --rail:#07122c; --rail-ink:#fff6dd;
+  --shadow:0 24px 54px rgba(0,0,0,.55);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);overflow-x:hidden;line-height:1.55}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+ background:radial-gradient(620px 340px at 96% -90px,rgba(255,210,63,.45),transparent 70%),radial-gradient(520px 300px at 30% 112%,rgba(255,107,74,.20),transparent 70%),radial-gradient(560px 320px at 62% -60px,rgba(18,58,143,.16),transparent 70%)}
+a{color:var(--cobalt)}button,input,select,textarea{font:inherit;color:inherit}
+.bn{font-family:"Hind Siliguri",var(--font-ui)}.mono{font-family:var(--font-mono)}.small{font-size:13px;color:var(--muted)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.04;margin:.2em 0;letter-spacing:-.01em}
+/* left rail nav — dashed installment timeline, numbered dots */
+.rail{position:fixed;left:0;top:0;bottom:0;width:264px;z-index:60;background:var(--rail);color:var(--rail-ink);
+ padding:20px 16px 26px;overflow-y:auto;border-right:4px dashed var(--butter)}
+.logo{display:flex;gap:11px;align-items:center;background:none;border:0;color:var(--rail-ink);text-align:left;cursor:pointer;padding:2px;width:100%}
+.logo-mark{width:48px;height:48px;flex:none;border-radius:12px;background:var(--butter);color:#123a8f;display:grid;place-items:center;
+ font-family:var(--font-display);font-weight:900;font-size:24px;position:relative;transform:rotate(-4deg);
+ box-shadow:inset 0 0 0 2px #123a8f}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--rail);top:18px}
+.logo-mark::before{left:-7px}.logo-mark::after{right:-7px}
+.logo b{font-family:var(--font-display);font-size:25px;letter-spacing:.03em;display:block;line-height:1;font-weight:900}
+.logo small{font-family:var(--font-mono);font-size:9px;letter-spacing:1.4px;opacity:.85}
+.rail .tagline{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;margin:14px 2px 4px;color:var(--butter)}
+.rail h4{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.75;margin:18px 4px 8px}
+.rail nav{position:relative;margin-left:13px}
+.rail nav::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;border-left:2.5px dashed rgba(255,210,63,.65)}
+.rail nav button{position:relative;display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:none;border:0;
+ color:var(--rail-ink);padding:6.5px 8px 6.5px 0;font-weight:650;font-size:13.5px;cursor:pointer;border-radius:10px;transition:.18s}
+.rail nav button:hover{background:rgba(255,255,255,.10);transform:translateX(3px)}
+.rail nav button .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--rail);border:2.5px dashed var(--butter);
+ display:grid;place-items:center;font-family:var(--font-mono);font-size:11px;font-weight:700;z-index:1}
+.rail nav button.on{background:var(--butter);color:#123a8f}
+.rail nav button.on .dot{background:#123a8f;color:var(--butter);border-style:solid;border-color:#123a8f}
+.rail .rail-foot{margin-top:20px;border-top:2px dashed rgba(255,210,63,.5);padding-top:14px;font-size:12.5px}
+.wrap{margin-left:264px;position:relative;z-index:1}
+.topbar{position:sticky;top:0;z-index:55;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);
+ border-bottom:2px dashed var(--line);padding:12px 26px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+.pill:hover{transform:translateY(-1px);border-color:var(--coral)}
+.pill.hot{background:var(--coral);color:#fff;border-color:var(--coral)}
+main{padding:28px 26px 130px;max-width:1180px;width:100%;margin:0 auto}
+.screen{display:none}.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);font-weight:700}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,70px);font-weight:900;color:var(--cobalt)}
+[data-theme="dark"] .hero h1{color:var(--ink)}
+.hero h1 em{color:var(--coral);font-style:normal;box-shadow:inset 0 -14px 0 var(--butter)}
+.lede{font-size:16.5px;color:var(--muted);max-width:58ch}
+.btn{background:var(--cobalt);color:#fff8e7;border:2px solid var(--cobalt);border-radius:14px;padding:11px 22px;font-weight:800;cursor:pointer;transition:.2s;box-shadow:0 12px 28px rgba(18,58,143,.30)}
+[data-theme="dark"] .btn{background:var(--butter);border-color:var(--butter);color:#123a8f}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+.mini{background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:700;cursor:pointer;font-size:12.5px}
+.mini:hover{border-color:var(--coral)}
+/* perforated receipt / split ticket */
+.stage{perspective:1200px;min-height:520px;display:grid;place-items:center;position:relative}
+.ticket{position:relative;width:min(460px,92vw);background:var(--paper);border:2.5px solid var(--cobalt);border-radius:20px;
+ box-shadow:var(--shadow);padding:24px;transform-style:preserve-3d;transition:transform .25s ease;color:var(--ink)}
+[data-theme="dark"] .ticket{border-color:var(--butter)}
+.ticket::before,.ticket::after{content:"";position:absolute;width:30px;height:30px;border-radius:50%;background:var(--bg);
+ border:2.5px solid var(--cobalt);top:58%}
+.ticket::before{left:-17px}.ticket::after{right:-17px}
+[data-theme="dark"] .ticket::before,[data-theme="dark"] .ticket::after{border-color:var(--butter)}
+.stubs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border:2px dashed var(--coral);border-radius:14px;overflow:hidden}
+.stub{padding:13px 8px;text-align:center;background:var(--soft)}
+.stub+.stub{border-left:2px dashed var(--coral)}
+.stub b{font-family:var(--font-display);font-size:21px;display:block;color:var(--cobalt)}
+[data-theme="dark"] .stub b{color:var(--butter)}
+.stub span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stub.paid{background:var(--butter)}.stub.paid b,.stub.paid span{color:#123a8f}
+.perf{border-top:2.5px dashed var(--coral);margin:16px -24px 0;padding:14px 24px 0}
+.chip{position:absolute;background:var(--card);border:2px solid var(--cobalt);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;box-shadow:var(--shadow);animation:float 5s ease-in-out infinite;z-index:5;color:var(--ink)}
+[data-theme="dark"] .chip{border-color:var(--butter)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 10px 28px rgba(18,58,143,.10);transition:.22s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:var(--butter)}
+.card.receipt{border-style:dashed;border-color:var(--coral)}
+.kpi b{font-family:var(--font-display);font-size:31px;display:block;line-height:1.08;font-weight:900;color:var(--cobalt)}
+[data-theme="dark"] .kpi b{color:var(--butter)}
+.kpi span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.bar{height:13px;background:var(--soft2);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(45deg,var(--cobalt) 0 12px,#2b5cc4 12px 24px);width:0;transition:width 1s ease}
+.bar.coral i{background:repeating-linear-gradient(45deg,var(--coral) 0 12px,#ff8a6b 12px 24px)}
+.bar.butter i{background:repeating-linear-gradient(45deg,var(--butter) 0 12px,#ffe27a 12px 24px)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1.5px dashed var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800;background:var(--soft2);color:var(--cobalt)}
+[data-theme="dark"] .tag{color:var(--butter)}
+.tag.paid{background:var(--butter);color:#123a8f}.tag.warn{background:rgba(255,107,74,.16);color:var(--warn)}.tag.bad{background:rgba(194,65,12,.14);color:var(--bad)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0;align-items:center}
+input,select,textarea{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--butter) 55%,transparent);border-color:var(--cobalt)}
+label{font-weight:700;font-size:13px;display:grid;gap:5px}
+.form{display:grid;gap:12px}.form.g2{grid-template-columns:1fr 1fr}
+.msg{border-radius:12px;padding:11px 15px;font-weight:700;display:none;margin-top:12px}
+.msg.ok{display:block;background:rgba(4,120,87,.12);color:var(--good);border:1.5px dashed var(--good)}
+.msg.err{display:block;background:rgba(194,65,12,.12);color:var(--bad);border:1.5px dashed var(--bad)}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s ease}.reveal.in{opacity:1;transform:none}
+.phone{width:min(330px,92vw);margin:auto;background:#123a8f;border-radius:40px;padding:13px;box-shadow:var(--shadow)}
+.phone .scr{background:var(--paper);border-radius:30px;padding:20px;min-height:540px;color:var(--ink)}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.ptabs button{border:0;background:var(--soft);border-radius:11px;padding:9px 2px;font-weight:800;font-size:12px;cursor:pointer;color:var(--ink)}
+.ptabs button.on{background:var(--cobalt);color:#fff8e7}
+[data-theme="dark"] .ptabs button.on{background:var(--butter);color:#123a8f}
+.dock{display:none}
+.palette{position:fixed;inset:0;background:rgba(10,24,54,.62);z-index:90;display:none;place-items:start center;padding:12vh 16px}
+.palette.open{display:grid}
+.palette .box{background:var(--card);color:var(--ink);border-radius:18px;max-width:560px;width:100%;padding:18px;box-shadow:var(--shadow);max-height:70vh;overflow:auto;border:2px dashed var(--coral)}
+.palette button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 11px;border-radius:10px;cursor:pointer;font-weight:700;color:var(--ink)}
+.palette button:hover{background:var(--soft)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#123a8f;color:#fff8e7;border:2px dashed var(--butter);padding:12px 20px;border-radius:999px;font-weight:800;z-index:95;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--coral);pointer-events:none;z-index:80;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(.2);opacity:0}}
+.buybar{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--card);border:2.5px dashed var(--coral);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;color:var(--ink)}
+details{border:2px dashed var(--line);border-radius:14px;padding:13px 16px;background:var(--card);margin:9px 0}
+summary{font-weight:800;cursor:pointer}
+.letter{background:var(--paper);border:2px dashed var(--coral);border-radius:14px;padding:18px;white-space:pre-wrap;font-size:14px}
+.timeline{display:grid;gap:0;margin-top:10px}
+.timeline .step{display:flex;gap:14px;position:relative;padding:0 0 22px 0}
+.timeline .step::before{content:"";position:absolute;left:15px;top:34px;bottom:0;border-left:2.5px dashed var(--coral)}
+.timeline .step:last-child::before{display:none}
+.timeline .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--butter);color:#123a8f;border:2.5px dashed var(--cobalt);display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;z-index:1}
+@media(max-width:960px){
+ .rail{display:none}.wrap{margin-left:0}
+ .hero{grid-template-columns:1fr}.g4,.g3{grid-template-columns:1fr 1fr}.g2,.form.g2{grid-template-columns:1fr}
+ main{padding:20px 16px 150px}.topbar{padding:10px 14px}
+ .dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:75;background:#123a8f;border:2px dashed var(--butter);border-radius:18px;padding:7px;box-shadow:var(--shadow)}
+ .dock button{border:0;background:none;font-weight:800;font-size:12px;padding:8px 2px;border-radius:11px;cursor:pointer;color:#fff8e7}
+ .dock button.on{background:var(--butter);color:#123a8f}
+ .buybar{bottom:84px;right:10px}
+}
+@media(max-width:540px){.g4,.g3{grid-template-columns:1fr}.stubs{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/splitara-bnpl-pay-in-4-installment-checkout-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="SPLITARA — BNPL Pay-in-4 &amp; Installment Checkout OS">
+<meta property="og:description" content="SPLITARA demo UI kit: 24-screen BNPL pay-in-4 and installment checkout OS. Buy today. Split it in four. Demo data only, not financial advice.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/splitara-bnpl-pay-in-4-installment-checkout-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p202.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPLITARA — BNPL Pay-in-4 &amp; Installment Checkout OS">
+<meta name="twitter:description" content="SPLITARA demo UI kit: 24-screen BNPL pay-in-4 and installment checkout OS. Buy today. Split it in four. Demo data only, not financial advice.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p202.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "SPLITARA — BNPL Pay-in-4 & Installment Checkout OS", "description": "SPLITARA demo UI kit: 24-screen BNPL pay-in-4 and installment checkout OS. Buy today. Split it in four. Demo data only, not financial advice.", "category": "Banking & Finance", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p202.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/splitara-bnpl-pay-in-4-installment-checkout-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/splitara-bnpl-pay-in-4-installment-checkout-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<aside class="rail">
+  <button class="logo" data-go="1" aria-label="SPLITARA home"><span class="logo-mark">S</span><span><b>SPLITARA</b><small>BNPL PAY-IN-4 OS · DEMO</small></span></button>
+  <p class="tagline">✂ - - - SPLIT IT IN FOUR - - -</p>
+  <div id="railNav"></div>
+  <div class="rail-foot">640 merchants · 96,000 active shoppers<br><span class="mono">GMV 30d $2.4M · approval 80.0%</span><br><span class="small" style="color:#dbe7ff">Demo data only — not financial advice.</span></div>
+</aside>
+<div class="wrap">
+<header class="topbar">
+  <b class="mono" id="crumb">1 / 24 · Overview</b><span style="flex:1"></span>
+  <button class="pill" id="themeBtn">🌙 Dark</button>
+  <button class="pill" id="curBtn">USD $</button>
+  <button class="pill" id="langBtn">বাংলা</button>
+  <button class="pill" id="paletteBtn">Ctrl+K · 24 screens</button>
+  <button class="pill hot" data-go="23">Get this kit · $87</button>
+</header>
+<main><div id="screens"></div>
+<p class="small" style="margin-top:34px">Demo data only — fictional brand, people, merchants and figures. Not financial advice. Channel names (bKash, Nagad, card, bank) are generic words only; no real logos. Figma file in preparation. No fake reviews.</p></main>
+</div>
+<nav class="dock" id="dock"></nav>
+<div class="buybar"><span><b class="mono" id="buyPrice">$69.60</b> <span class="small">Launch −20%</span></span><button class="btn coral" data-go="23">Buy kit</button></div>
+<div class="palette" id="palette"><div class="box"><h3>Go to screen</h3><input id="palQ" placeholder="Search 24 screens…" style="width:100%"><div id="palList"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const dl=(name,content,type)=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}catch(e){}};
+const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)};
+const GROUPS=[["Sell in four",[1,2,3,4,5]],["Merchants",[6,7,13,14]],["Risk & money",[8,9,10,11,12,15,16]],["Grow & kit",[17,18,19,20,21,22,23,24]]];
+const NAMES=["Overview","Checkout builder","Shopper checkout & eligibility","Plans ledger","Plan detail & schedule","Merchants","Merchant onboarding","Applications & underwriting","Risk & fraud rules","Repayments","Collections & late","Refunds & returns","Merchant payouts","Fees & pricing tiers","Disputes","Credit limits","Offers & promos","Analytics","BNPL labs","Shopper phone app","Letters EN/Bangla","Integrations API/webhooks","Kit pricing & demo checkout","Settings & help"];
+const REG={
+ plans:{t:"Plans ledger (20,000 orders / 30 days)",cols:["Plan","Shopper","Merchant","Total","Plan type","Status"],rows:[
+  ["PLN-50041","Farhana Rahman · Dhaka","GadgetGhor Dhaka",240.00,"Pay in 4 · 4 x $60.00","1 of 4 paid"],
+  ["PLN-50042","Tanvir Hasan · Chattogram","StyleBazaar",120.00,"Pay in 4 · 4 x $30.00","On track"],
+  ["PLN-50043","Nasrin Akter · Sylhet","HomeNest Living",360.00,"Pay in 3 · 3 x $120.00","On track"],
+  ["PLN-50040","Arif Chowdhury · Khulna","TechTonic",480.00,"Monthly 6 · 6 x $80.00","Late watch"]]},
+ merchants:{t:"Merchants (640 live)",cols:["Code","Merchant","Category","Fee","GMV 30d","Status"],rows:[
+  ["MER-101","GadgetGhor Dhaka","Electronics","4.5%",720000,"Live"],
+  ["MER-102","StyleBazaar","Fashion","4.5%",960000,"Live"],
+  ["MER-103","HomeNest Living","Home","5.0%",480000,"Live"],
+  ["MER-104","GlowKart Beauty","Beauty","5.5%",240000,"Live"]]},
+ applications:{t:"Applications & underwriting (25,000 in, 20,000 approved)",cols:["Application","Shopper","Basket","Limit","Score band","Status"],rows:[
+  ["APP-70041","Farhana Rahman · Dhaka",240.00,500.00,"A · strong","Approved"],
+  ["APP-70040","Imran Hossain · Dhaka",180.00,300.00,"B · good","Approved"],
+  ["APP-70039","Sharmin Sultana · Rajshahi",420.00,250.00,"C · thin file","Declined"],
+  ["APP-70038","Rasel Mia · Barishal",96.00,200.00,"B · good","In review"]]},
+ repayments:{t:"Repayments (on-time 97.5%)",cols:["Repayment","Plan","Rail (demo)","Amount","Due","Status"],rows:[
+  ["PAY-90041","PLN-50041","bKash",60.00,"Today","Paid"],
+  ["PAY-90042","PLN-50041","bKash",60.00,"In 14 days","Scheduled"],
+  ["PAY-90040","PLN-50042","Nagad",30.00,"Tomorrow","Scheduled"],
+  ["PAY-90039","PLN-50040","Card",80.00,"Yesterday","Late"]]},
+ collections:{t:"Collections & late queue",cols:["Case","Shopper","Plan","Overdue","Days late","Status"],rows:[
+  ["COL-301","Arif Chowdhury · Khulna","PLN-50040",80.00,3,"Promise pending"],
+  ["COL-302","Mehedi Islam · Cumilla","PLN-49987",45.00,7,"Reminder sent"],
+  ["COL-303","Fatema Begum · Dhaka","PLN-49971",60.00,12,"Hardship review"]]},
+ refunds:{t:"Refunds & returns",cols:["Refund","Plan","Reason","Amount","Status"],rows:[
+  ["REF-501","PLN-50012","Returned headphones",60.00,"Approved"],
+  ["REF-502","PLN-49988","Wrong size exchange",0,"Exchange sent"],
+  ["REF-503","PLN-49976","Damaged parcel",45.00,"Inspecting"]]},
+ payouts:{t:"Merchant payouts (upfront, fee deducted)",cols:["Payout","Merchant","Gross","Fee","Net","Status"],rows:[
+  ["OUT-701","GadgetGhor Dhaka",240.00,10.80,229.20,"Ready"],
+  ["OUT-700","StyleBazaar",120.00,5.40,114.60,"Sent"],
+  ["OUT-699","HomeNest Living",360.00,18.00,342.00,"Sent"]]},
+ disputes:{t:"Disputes",cols:["Dispute","Plan","Reason","Amount","Status"],rows:[
+  ["DSP-201","PLN-50009","Item not received",60.00,"Evidence asked"],
+  ["DSP-202","PLN-49995","Double charge claim",30.00,"Investigating"],
+  ["DSP-203","PLN-49980","Merchant refund pending",45.00,"Merchant replied"]]},
+ limits:{t:"Credit limits (96,000 active shoppers)",cols:["Shopper","City","Limit","Used","Headroom","Status"],rows:[
+  ["Farhana Rahman","Dhaka",500.00,240.00,260.00,"Healthy"],
+  ["Tanvir Hasan","Chattogram",300.00,120.00,180.00,"Healthy"],
+  ["Arif Chowdhury","Khulna",600.00,480.00,120.00,"Watch"],
+  ["Nasrin Akter","Sylhet",450.00,360.00,90.00,"Watch"]]},
+ offers:{t:"Offers & promos",cols:["Code","Offer","Merchant","Used","Status"],rows:[
+  ["SPLITFEST","10% off first plan","All merchants",3200,"Running"],
+  ["EID4","Fee-free Pay in 4 weekend","StyleBazaar",1450,"Scheduled"],
+  ["STUDENT5","5% student discount","GadgetGhor Dhaka",860,"Running"]]},
+ fees:{t:"Fees & pricing tiers (demo)",cols:["Tier","Merchant fee","Monthly GMV band","Payout speed","Status"],rows:[
+  ["Launch","5.5%","Under $50,000","Next day","Open"],
+  ["Growth","4.5%","$50,000 – $500,000","Same day","Most popular"],
+  ["Scale","3.8%","Over $500,000","Instant (demo)","By invite"]]},
+ apikeys:{t:"API keys (demo, masked)",cols:["Key","Environment","Scope","Last used","Status"],rows:[
+  ["sk_demo_••••41","Sandbox","checkout + plans","Today","Active"],
+  ["sk_demo_••••42","Sandbox","webhooks","Yesterday","Active"],
+  ["sk_demo_••••39","Sandbox","read-only reports","Last week","Revoked"]]}
+};
+function regHTML(key){const r=REG[key];
+ return `<div class="card reveal"><h3>${r.t}</h3>
+ <div class="toolbar"><input data-q="${key}" placeholder="Search ${r.t.toLowerCase()}…" aria-label="Search">
+ <select data-f="${key}"><option value="">All statuses</option>${[...new Set(r.rows.map(x=>x[x.length-1]))].map(s=>`<option>${s}</option>`).join("")}</select>
+ <button class="mini" data-sort="${key}">Sort A–Z</button><button class="mini" data-csv="${key}">Export CSV</button>
+ <span class="small" data-count="${key}"></span></div>
+ <div style="overflow:auto"><table><thead><tr>${r.cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody data-body="${key}"></tbody></table></div>
+ <p class="small" data-empty="${key}" style="display:none">Honest empty state — nothing matches. Clear the search to see every row again.</p></div>`}
+function drawReg(key){const r=REG[key],q=($(`[data-q="${key}"]`)?.value||"").toLowerCase(),f=$(`[data-f="${key}"]`)?.value||"";
+ let rows=r.rows.filter(x=>(!q||x.join(" ").toLowerCase().includes(q))&&(!f||x[x.length-1]===f));
+ if(r.sorted)rows=[...rows].sort((a,b)=>String(a[0]).localeCompare(String(b[0])));
+ $(`[data-body="${key}"]`).innerHTML=rows.map(x=>`<tr>${x.map((c,i)=>`<td>${typeof c==="number"&&String(c).includes(".")?money(c):typeof c==="number"?c.toLocaleString("en-US"):(i===x.length-1?`<span class="tag ${/paid|live|approved|healthy|running|active|ready/i.test(c)?"paid":/late|watch|review|pending|investigating|asked/i.test(c)?"warn":""}">${c}</span>`:c)}</td>`).join("")}</tr>`).join("");
+ $(`[data-count="${key}"]`).textContent=rows.length+" of "+r.rows.length+" rows";
+ $(`[data-empty="${key}"]`).style.display=rows.length?"none":"block"}
+function wireRegs(){Object.keys(REG).forEach(k=>{if(!$(`[data-body="${k}"]`))return;drawReg(k);
+ $(`[data-q="${k}"]`).addEventListener("input",()=>drawReg(k));
+ $(`[data-f="${k}"]`).addEventListener("change",()=>drawReg(k));
+ $(`[data-sort="${k}"]`).addEventListener("click",()=>{REG[k].sorted=!REG[k].sorted;drawReg(k);toast(REG[k].sorted?"Sorted A–Z":"Original order")});
+ $(`[data-csv="${k}"]`).addEventListener("click",()=>{const csv=[REG[k].cols.join(","),...REG[k].rows.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(","))].join("\n");
+  dl("splitara-"+k+".csv",csv,"text/csv");toast("CSV exported — "+REG[k].rows.length+" rows")})})}
+
+const head=(n,sub)=>`<p class="eyebrow">Screen ${n} / 24 · ${NAMES[n-1]}</p><h2 style="font-size:clamp(30px,4.4vw,46px)">${NAMES[n-1]}</h2><p class="lede">${sub}</p>`;
+const S={};
+S[1]=`<div class="hero"><div>
+ <p class="eyebrow">BNPL · Pay in 4 · Installment checkout</p>
+ <h1>Buy today.<br><em>Split it in four.</em></h1>
+ <p class="lede">SPLITARA is the checkout desk for buy-now-pay-later: shoppers split a basket into four interest-free demo installments, merchants get paid upfront minus a clear fee, and your risk team watches every plan on one perforated ticket.</p>
+ <p class="bn" style="font-weight:700">আসসালামু আলাইকুম — আজ কিনুন, চার কিস্তিতে পরিশোধ করুন।</p>
+ <div class="toolbar"><button class="btn" data-go="3">Try shopper checkout</button><button class="btn ghost" data-go="19">Try the labs</button></div>
+ <p class="small">Demo data only. Fictional brand, people, merchants and figures. Not financial advice.</p></div>
+ <div class="stage">
+  <div class="chip" style="left:-4px;top:26px">GMV 30d $2.4M</div>
+  <div class="chip" style="right:-2px;top:96px;animation-delay:1s">Approval 80.0%</div>
+  <div class="chip" style="right:4px;bottom:26px;animation-delay:1.8s">On-time 97.5%</div>
+  <div class="ticket tilt" id="heroTicket">
+   <p class="eyebrow" style="margin:0">✂ SPLITARA ticket · PLN-50041</p>
+   <h3 style="font-size:24px;margin-top:6px">Auralis headphones — $240.00</h3>
+   <p class="small" style="margin:2px 0">Farhana Rahman · Dhaka · GadgetGhor Dhaka<br>Pay in 4 · total cost $240.00 (0% demo)</p>
+   <div class="stubs">
+    <div class="stub paid"><span>Today · paid</span><b>$60</b><span>stub 1 / 4</span></div>
+    <div class="stub"><span>+14 days</span><b>$60</b><span>stub 2 / 4</span></div>
+    <div class="stub"><span>+28 days</span><b>$60</b><span>stub 3 / 4</span></div>
+    <div class="stub"><span>+42 days</span><b>$60</b><span>stub 4 / 4</span></div>
+   </div>
+   <div class="perf"><p class="mono" style="margin:0;font-size:13.5px">4 x $60.00 = $240.00 · merchant fee 4.5% = $10.80<br>Merchant receives <b>$229.20</b> upfront · next $60.00 due in 14 days</p></div>
+  </div></div></div>
+ <div class="grid g4" style="margin-top:26px">
+  <div class="card kpi reveal"><span>Financed GMV · 30 days</span><b>$2.4M</b><p class="small">$2,400,000 across 20,000 orders</p></div>
+  <div class="card kpi reveal"><span>Average order</span><b>$120.00</b><p class="small">$2,400,000 ÷ 20,000 orders</p></div>
+  <div class="card kpi reveal"><span>Approval rate</span><b><span data-countup="80">0</span>.0%</b><p class="small">20,000 approved of 25,000 applications</p></div>
+  <div class="card kpi reveal"><span>On-time repayment</span><b>97.5%</b><p class="small">Losses $36,000 = 1.5% of GMV</p></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card reveal"><h3>Plan mix — sums to $2,400,000 / 20,000 orders</h3>
+   <p class="small">Pay in 4 · 55% · $1,320,000 · 11,000 orders</p><div class="bar"><i data-w="55"></i></div>
+   <p class="small">Pay in 3 · 25% · $600,000 · 5,000 orders</p><div class="bar coral"><i data-w="25"></i></div>
+   <p class="small">Monthly 6–12 · 20% · $480,000 · 4,000 orders</p><div class="bar butter"><i data-w="20"></i></div></div>
+  <div class="card reveal"><h3>Category mix — sums to $2,400,000</h3>
+   <p class="small">Fashion 40% · $960,000</p><div class="bar"><i data-w="80"></i></div>
+   <p class="small">Electronics 30% · $720,000</p><div class="bar coral"><i data-w="60"></i></div>
+   <p class="small">Home 20% · $480,000</p><div class="bar butter"><i data-w="40"></i></div>
+   <p class="small">Beauty 10% · $240,000</p><div class="bar"><i data-w="20"></i></div></div>
+ </div>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card receipt reveal"><h3>640 merchants</h3><p class="small">Fashion, electronics, home and beauty stores offering SPLITARA at checkout (demo).</p><button class="mini" data-go="6">See merchants</button></div>
+  <div class="card receipt reveal"><h3>96,000 active shoppers</h3><p class="small">Each with a clear credit limit, schedule and reminder in English ও বাংলায়.</p><button class="mini" data-go="16">Credit limits</button></div>
+  <div class="card receipt reveal"><h3>Merchant fees $108,000</h3><p class="small">4.5% × $2,400,000 GMV — the demo engine that pays for 0% shopper plans.</p><button class="mini" data-go="14">Fees &amp; tiers</button></div>
+ </div>`;
+S[2]=head(2,"Design the checkout widget your merchants embed: plan options, fee, and the exact ticket the shopper sees — preview updates live.")+`
+ <div class="grid g2">
+  <div class="card reveal"><h3>Widget settings</h3>
+   <form class="form" id="builderForm">
+    <label>Basket amount ($) <input id="bdBasket" type="number" step="0.01" value="240"></label>
+    <label>Plan offered <select id="bdPlan"><option value="4">Pay in 4 · every 14 days</option><option value="3">Pay in 3 · monthly</option><option value="6">Monthly 6</option><option value="12">Monthly 12</option></select></label>
+    <label>Merchant fee (%) <input id="bdFee" type="number" step="0.1" value="4.5"></label>
+    <label>Widget headline <input id="bdHead" value="Split it in four — 0% demo"></label>
+    <button class="btn" type="submit">Update preview</button>
+    <div class="msg" id="bdMsg"></div>
+   </form></div>
+  <div class="ticket reveal" style="align-self:start">
+   <p class="eyebrow" style="margin:0">✂ Checkout preview</p>
+   <h3 id="bdPrevHead" style="font-size:23px">Split it in four — 0% demo</h3>
+   <p class="small" id="bdPrevSub">Basket $240.00 · Pay in 4</p>
+   <div class="stubs" id="bdStubs"></div>
+   <div class="perf"><p class="mono" id="bdPrevMath" style="margin:0;font-size:13.5px"></p></div>
+  </div>
+ </div>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card reveal"><h3>Eligibility in seconds</h3><p class="small">Age, mobile, limit and duplicate checks run before approval — see screen 3.</p></div>
+  <div class="card reveal"><h3>Honest total cost</h3><p class="small">The ticket always shows total cost next to the installment — no hidden maths.</p></div>
+  <div class="card reveal"><h3>Merchant paid upfront</h3><p class="small">Fee deducted once, net payout same day on Growth tier (demo).</p></div>
+ </div>`;
+S[3]=head(3,"The shopper flow: eligibility first, then the four-stub ticket. Every refusal says exactly why — try breaking it.")+`
+ <div class="grid g2">
+  <div class="card reveal"><h3>Shopper checkout — GadgetGhor Dhaka</h3>
+   <form class="form g2" id="shopForm">
+    <label>Application code <input id="shCode" value="APP-70042"></label>
+    <label>Full name <input id="shName" value="Farhana Rahman"></label>
+    <label>Age <input id="shAge" type="number" value="27"></label>
+    <label>BD mobile <input id="shMobile" value="01712345678"></label>
+    <label>Basket ($) <input id="shBasket" type="number" step="0.01" value="240"></label>
+    <label>Credit limit ($) <input id="shLimit" type="number" step="0.01" value="500"></label>
+    <label>Plan <select id="shPlan"><option value="4">Pay in 4</option><option value="3">Pay in 3</option><option value="6">Monthly 6</option></select></label>
+    <label>First payment rail (demo) <select id="shRail"><option>bKash</option><option>Nagad</option><option>Card</option><option>Bank</option></select></label>
+    <button class="btn coral" type="submit" style="grid-column:1/-1">Check eligibility &amp; approve</button>
+    <div class="msg" id="shMsg" style="grid-column:1/-1"></div>
+   </form>
+   <p class="small">Demo only — no real credit check, no real payment. Existing application APP-70041 is already on file.</p></div>
+  <div>
+   <div class="ticket reveal" style="width:100%">
+    <p class="eyebrow" style="margin:0">✂ Your ticket · PLN-50041</p>
+    <h3 style="font-size:23px">Auralis headphones — $240.00</h3>
+    <p class="small">Farhana Rahman · Dhaka · first $60.00 paid today · next $60.00 due in 14 days · total cost $240.00 (0% demo)</p>
+    <div class="stubs">
+     <div class="stub paid"><span>Today · paid</span><b>$60</b><span>stub 1 / 4</span></div>
+     <div class="stub"><span>+14 days</span><b>$60</b><span>stub 2 / 4</span></div>
+     <div class="stub"><span>+28 days</span><b>$60</b><span>stub 3 / 4</span></div>
+     <div class="stub"><span>+42 days</span><b>$60</b><span>stub 4 / 4</span></div>
+    </div>
+   </div>
+   <div class="card reveal" style="margin-top:16px"><h3>Eligibility checklist</h3>
+    <p class="small">✓ Age 18 or over &nbsp; ✓ Valid BD mobile (01XXXXXXXXX)<br>✓ Basket within credit limit &nbsp; ✓ No duplicate application<br>✓ One active late plan maximum (demo rule)</p></div>
+  </div>
+ </div>`;
+S[4]=head(4,"Every live plan on one ledger. Pay in 4 is 55% of GMV ($1,320,000 / 11,000 orders); Pay in 3 is 25% ($600,000 / 5,000); Monthly 6–12 is 20% ($480,000 / 4,000).")+regHTML("plans");
+S[5]=head(5,"One plan, torn into four honest stubs — PLN-50041 for Farhana Rahman, Dhaka, at GadgetGhor Dhaka.")+`
+ <div class="grid g2">
+  <div class="card reveal"><h3>Schedule — Auralis headphones $240.00</h3>
+   <div class="timeline">
+    <div class="step"><span class="n">1</span><div><b>$60.00 — paid today</b><p class="small">bKash (demo) · stub 1 of 4 · receipt sent EN/Bangla</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>$60.00 — due in 14 days</b><p class="small">Reminder 3 days before · stub 2 of 4</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>$60.00 — due in 28 days</b><p class="small">Auto-debit if shopper opted in · stub 3 of 4</p></div></div>
+    <div class="step"><span class="n">4</span><div><b>$60.00 — due in 42 days</b><p class="small">Final stub · total cost $240.00 (0% demo)</p></div></div>
+   </div>
+   <button class="btn" id="payNextBtn">Pay next $60.00 early (demo)</button>
+   <div class="msg" id="payNextMsg"></div></div>
+  <div>
+   <div class="card receipt reveal"><h3>Merchant side</h3>
+    <p class="mono" style="font-size:14px">Basket $240.00<br>Merchant fee 4.5% = $10.80<br><b>Merchant receives $229.20 upfront</b></p>
+    <p class="small">SPLITARA carries the installment risk (demo model) — losses run at $36,000 = 1.5% of $2,400,000 GMV.</p></div>
+   <div class="card reveal" style="margin-top:16px"><h3>Shopper headroom</h3>
+    <p class="small">Limit $500.00 · used $240.00 · headroom $260.00</p><div class="bar"><i data-w="48"></i></div>
+    <button class="mini" data-go="21">Send schedule letter</button> <button class="mini" data-go="20">Open phone app</button></div>
+  </div>
+ </div>`;
+S[6]=head(6,"640 merchants live. Category GMV: Fashion $960,000 (40%), Electronics $720,000 (30%), Home $480,000 (20%), Beauty $240,000 (10%) — sums to $2,400,000.")+regHTML("merchants");
+S[7]=head(7,"Onboard a merchant in minutes: code, category, fee tier, payout rail. Duplicate codes and fees above 10% are refused with reasons.")+`
+ <div class="grid g2">
+  <div class="card reveal"><h3>New merchant</h3>
+   <form class="form g2" id="merForm">
+    <label>Merchant code <input id="meCode" value="MER-105"></label>
+    <label>Store name <input id="meName" value="Nakshi Home Decor"></label>
+    <label>Category <select id="meCat"><option>Fashion</option><option>Electronics</option><option selected>Home</option><option>Beauty</option></select></label>
+    <label>Merchant fee (%) <input id="meFee" type="number" step="0.1" value="5.0"></label>
+    <label>Payout rail (demo) <select id="meRail"><option>Bank</option><option>bKash</option><option>Nagad</option></select></label>
+    <label>City <input id="meCity" value="Dhaka"></label>
+    <button class="btn" type="submit" style="grid-column:1/-1">Onboard merchant</button>
+    <div class="msg" id="meMsg" style="grid-column:1/-1"></div>
+   </form><p class="small">Existing codes include MER-101 GadgetGhor Dhaka. Success adds a row to the merchants register.</p></div>
+  <div class="card reveal"><h3>Onboarding steps</h3>
+   <div class="timeline">
+    <div class="step"><span class="n">1</span><div><b>Trade licence + owner NID (demo checklist)</b><p class="small">Documents verified before checkout goes live.</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>Fee tier agreed</b><p class="small">Launch 5.5% · Growth 4.5% · Scale 3.8% (demo).</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>Widget + API keys</b><p class="small">Sandbox first, then live — see Integrations.</p></div></div>
+    <div class="step"><span class="n">4</span><div><b>First payout test</b><p class="small">A $240.00 basket at 4.5% pays out $229.20.</p></div></div>
+   </div></div>
+ </div>`;
+S[8]=head(8,"25,000 applications, 20,000 approved — an 80.0% approval rate. Declines always carry a plain-language reason.")+regHTML("applications")+`
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card kpi reveal"><span>Applications</span><b>25,000</b><p class="small">30 days, all merchants</p></div>
+  <div class="card kpi reveal"><span>Approved</span><b>20,000</b><p class="small">Become the 20,000 orders</p></div>
+  <div class="card kpi reveal"><span>Approval rate</span><b>80.0%</b><p class="small">20,000 ÷ 25,000 — check it in the labs</p></div>
+ </div>`;
+
+S[9]=head(9,"Rules that keep approval at 80.0% and losses at 1.5% of GMV ($36,000). Toggle a rule and test it against the hero basket.")+`
+ <div class="grid g2">
+  <div class="card reveal"><h3>Fraud &amp; risk rules (demo)</h3>
+   <div id="ruleList"></div>
+   <button class="btn" id="ruleTestBtn" style="margin-top:10px">Test rules on $240.00 basket</button>
+   <div class="msg" id="ruleMsg"></div></div>
+  <div>
+   <div class="card reveal"><h3>Signals watched</h3>
+    <p class="small">Velocity (many applications, one mobile) · device reuse · basket far above limit · first order in a high-risk category · address mismatch. Signals score the application; humans review the borderline band.</p></div>
+   <div class="card receipt reveal" style="margin-top:16px"><h3>Loss budget</h3>
+    <p class="mono" style="font-size:14px">Losses $36,000 ÷ GMV $2,400,000 = 1.5%<br>Merchant fees $108,000 cover losses 3x (demo maths)</p></div>
+  </div>
+ </div>`;
+S[10]=head(10,"Repayment rails (demo only): bKash, Nagad, card and bank. On-time repayment runs at 97.5%.")+regHTML("repayments")+`
+ <div class="grid g4" style="margin-top:16px">
+  <div class="card reveal"><h3>bKash</h3><p class="small">Demo rail — reminder + pay link in Bangla.</p></div>
+  <div class="card reveal"><h3>Nagad</h3><p class="small">Demo rail — same ticket, same $60.00 stub.</p></div>
+  <div class="card reveal"><h3>Card</h3><p class="small">Demo rail — optional auto-debit with consent.</p></div>
+  <div class="card reveal"><h3>Bank</h3><p class="small">Demo rail — transfer reference = plan code.</p></div>
+ </div>`;
+S[11]=head(11,"Late is a conversation, not a punishment: reminders, promise-to-pay dates and hardship review. A promise date in the past is refused.")+`
+ <div class="grid g2" style="margin-bottom:16px">
+  <div class="card reveal"><h3>Record a promise to pay</h3>
+   <form class="form g2" id="colForm">
+    <label>Case <input id="coCase" value="COL-301"></label>
+    <label>Amount ($) <input id="coAmt" type="number" step="0.01" value="80"></label>
+    <label>Promise date <input id="coDate" type="date"></label>
+    <label>Channel <select id="coChan"><option>Phone call</option><option>SMS (demo)</option><option>Messenger (demo)</option></select></label>
+    <button class="btn coral" type="submit" style="grid-column:1/-1">Save promise</button>
+    <div class="msg" id="colMsg" style="grid-column:1/-1"></div>
+   </form></div>
+  <div class="card receipt reveal"><h3>Collections playbook</h3>
+   <p class="small">Day 1: friendly Bangla reminder · Day 3: call + new date · Day 7: limit paused · Day 12+: hardship review — restructure before it becomes a loss. On-time stays 97.5% because most late plans cure.</p></div>
+ </div>`+regHTML("collections");
+S[12]=head(12,"Returns reverse the ticket stub by stub. Refunding more than the plan total is refused as over-refund.")+`
+ <div class="grid g2" style="margin-bottom:16px">
+  <div class="card reveal"><h3>Issue a refund</h3>
+   <form class="form g2" id="refundForm">
+    <label>Plan <input id="rfPlan" value="PLN-50041"></label>
+    <label>Refundable balance ($) <input id="rfBal" type="number" step="0.01" value="240"></label>
+    <label>Refund amount ($) <input id="rfAmt" type="number" step="0.01" value="60"></label>
+    <label>Reason <select id="rfReason"><option>Returned item</option><option>Damaged parcel</option><option>Wrong item</option></select></label>
+    <button class="btn" type="submit" style="grid-column:1/-1">Refund to shopper (demo)</button>
+    <div class="msg" id="rfMsg" style="grid-column:1/-1"></div>
+   </form></div>
+  <div class="card reveal"><h3>How a $60.00 refund lands</h3>
+   <p class="small">Stub 4 cancels first, then stub 3 — the shopper never pays for a returned item, and the merchant fee on the refunded part is returned too (demo policy).</p></div>
+ </div>`+regHTML("refunds");
+S[13]=head(13,"Merchants are paid upfront: basket minus fee. GadgetGhor Dhaka: $240.00 − $10.80 fee = $229.20. Paying out more than the balance is refused.")+`
+ <div class="grid g2" style="margin-bottom:16px">
+  <div class="card reveal"><h3>Release a payout</h3>
+   <form class="form g2" id="payoutForm">
+    <label>Merchant <input id="poMer" value="GadgetGhor Dhaka"></label>
+    <label>Available balance ($) <input id="poBal" type="number" step="0.01" value="229.20"></label>
+    <label>Payout amount ($) <input id="poAmt" type="number" step="0.01" value="229.20"></label>
+    <label>Rail (demo) <select id="poRail"><option>Bank</option><option>bKash</option><option>Nagad</option></select></label>
+    <button class="btn" type="submit" style="grid-column:1/-1">Release payout (demo)</button>
+    <div class="msg" id="poMsg" style="grid-column:1/-1"></div>
+   </form></div>
+  <div class="card receipt reveal"><h3>Payout maths</h3>
+   <p class="mono" style="font-size:14px">Gross $240.00 − fee 4.5% ($10.80)<br>= <b>net $229.20</b> to merchant, same day (Growth, demo)</p></div>
+ </div>`+regHTML("payouts");
+S[14]=head(14,"Three honest tiers. At 4.5% on $2,400,000 GMV, merchant fees total $108,000 — that funds 0% shopper plans and covers $36,000 losses.")+regHTML("fees");
+S[15]=head(15,"Disputes pause the affected stub while evidence is gathered — the shopper is never charged twice for one ticket.")+regHTML("disputes")+`
+ <div class="card reveal" style="margin-top:16px"><h3>Advance the oldest dispute</h3>
+  <p class="small">DSP-201 · PLN-50009 · item not received · $60.00 stub paused.</p>
+  <button class="btn ghost" id="dspBtn">Request merchant evidence</button>
+  <div class="msg" id="dspMsg"></div></div>`;
+S[16]=head(16,"96,000 active shoppers, each with a limit that grows with on-time stubs and pauses when a plan is late.")+regHTML("limits");
+S[17]=head(17,"Promos that lift conversion without breaking the maths. Discounts above 30% are refused.")+`
+ <div class="grid g2" style="margin-bottom:16px">
+  <div class="card reveal"><h3>Create an offer</h3>
+   <form class="form g2" id="offerForm">
+    <label>Offer code <input id="ofCode" value="FEST15"></label>
+    <label>Discount (%) <input id="ofPct" type="number" step="0.5" value="15"></label>
+    <label>Merchant <input id="ofMer" value="StyleBazaar"></label>
+    <label>Applies to <select id="ofScope"><option>First plan</option><option>All plans</option><option>Pay in 4 only</option></select></label>
+    <button class="btn coral" type="submit" style="grid-column:1/-1">Create offer</button>
+    <div class="msg" id="ofMsg" style="grid-column:1/-1"></div>
+   </form></div>
+  <div class="card reveal"><h3>Promo guardrails</h3>
+   <p class="small">Max 30% discount · one offer per plan · merchant funds the discount, SPLITARA funds the float (demo model). SPLITFEST has 3,200 uses so far.</p></div>
+ </div>`+regHTML("offers");
+S[18]=head(18,"The whole engine on one page — every number below ties back to $2,400,000 GMV and 20,000 orders.")+`
+ <div class="grid g4">
+  <div class="card kpi reveal"><span>GMV 30d</span><b>$2,400,000</b><p class="small">20,000 orders · AOV $120.00</p></div>
+  <div class="card kpi reveal"><span>Approval</span><b>80.0%</b><p class="small">20,000 of 25,000 applications</p></div>
+  <div class="card kpi reveal"><span>Merchant fees</span><b>$108,000</b><p class="small">4.5% of GMV</p></div>
+  <div class="card kpi reveal"><span>Losses</span><b>$36,000</b><p class="small">1.5% of GMV · on-time 97.5%</p></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card reveal"><h3>Plan mix</h3>
+   <p class="small">Pay in 4 · 55% · $1,320,000 · 11,000 orders</p><div class="bar"><i data-w="55"></i></div>
+   <p class="small">Pay in 3 · 25% · $600,000 · 5,000 orders</p><div class="bar coral"><i data-w="25"></i></div>
+   <p class="small">Monthly 6–12 · 20% · $480,000 · 4,000 orders</p><div class="bar butter"><i data-w="20"></i></div></div>
+  <div class="card reveal"><h3>Category mix</h3>
+   <p class="small">Fashion 40% · $960,000</p><div class="bar"><i data-w="80"></i></div>
+   <p class="small">Electronics 30% · $720,000</p><div class="bar coral"><i data-w="60"></i></div>
+   <p class="small">Home 20% · $480,000</p><div class="bar butter"><i data-w="40"></i></div>
+   <p class="small">Beauty 10% · $240,000</p><div class="bar"><i data-w="20"></i></div></div>
+ </div>
+ <div class="card reveal" style="margin-top:16px"><h3>Funnel</h3>
+  <p class="mono" style="font-size:14px">25,000 applications → 20,000 approved (80.0%) → 20,000 orders → $2,400,000 GMV → $108,000 fees − $36,000 losses</p>
+  <p class="small">640 merchants · 96,000 active shoppers · demo figures, internally consistent.</p></div>`;
+
+S[19]=head(19,"Open maths — every formula shown, defaults prefilled from the demo numbers, impossible inputs refused with reasons.")+`
+ <div class="grid g2">
+  <div class="card reveal" data-lab="approval"><h3>Approval rate lab</h3>
+   <form class="form g2" id="labApproval">
+    <label>Approved <input id="apOk" type="number" value="20000"></label>
+    <label>Applications <input id="apAll" type="number" value="25000"></label>
+    <button class="btn" type="submit" style="grid-column:1/-1">Calculate</button>
+    <div class="msg" id="apMsg" style="grid-column:1/-1"></div></form>
+   <p class="small">Formula: approved ÷ applications = 20,000 ÷ 25,000 = 80.0%</p></div>
+  <div class="card reveal" data-lab="aov"><h3>Average order lab</h3>
+   <form class="form g2" id="labAov">
+    <label>GMV ($) <input id="aoGmv" type="number" value="2400000"></label>
+    <label>Orders <input id="aoOrders" type="number" value="20000"></label>
+    <button class="btn" type="submit" style="grid-column:1/-1">Calculate</button>
+    <div class="msg" id="aoMsg" style="grid-column:1/-1"></div></form>
+   <p class="small">Formula: GMV ÷ orders = $2,400,000 ÷ 20,000 = $120.00</p></div>
+  <div class="card reveal" data-lab="fees"><h3>Merchant fees lab</h3>
+   <form class="form g2" id="labFees">
+    <label>Fee (%) <input id="fePct" type="number" step="0.1" value="4.5"></label>
+    <label>GMV ($) <input id="feGmv" type="number" value="2400000"></label>
+    <button class="btn" type="submit" style="grid-column:1/-1">Calculate</button>
+    <div class="msg" id="feMsg" style="grid-column:1/-1"></div></form>
+   <p class="small">Formula: 4.5% × $2,400,000 = $108,000</p></div>
+  <div class="card reveal" data-lab="loss"><h3>Loss rate lab</h3>
+   <form class="form g2" id="labLoss">
+    <label>Losses ($) <input id="loAmt" type="number" value="36000"></label>
+    <label>GMV ($) <input id="loGmv" type="number" value="2400000"></label>
+    <button class="btn" type="submit" style="grid-column:1/-1">Calculate</button>
+    <div class="msg" id="loMsg" style="grid-column:1/-1"></div></form>
+   <p class="small">Formula: $36,000 ÷ $2,400,000 = 1.5%</p></div>
+  <div class="card receipt reveal" data-lab="installment"><h3>Installment lab</h3>
+   <form class="form g2" id="labInst">
+    <label>Basket ($) <input id="inBasket" type="number" step="0.01" value="240"></label>
+    <label>Installments <input id="inN" type="number" value="4"></label>
+    <button class="btn coral" type="submit" style="grid-column:1/-1">Split it</button>
+    <div class="msg" id="inMsg" style="grid-column:1/-1"></div></form>
+   <p class="small">Formula: $240 ÷ 4 = $60.00 per stub · total $240.00 (0% demo)</p></div>
+  <div class="card reveal"><h3>Why open maths?</h3>
+   <p class="small">A BNPL kit buyers can audit sells trust. Change any input — the labs refuse impossible values instead of printing nonsense.</p></div>
+ </div>`;
+S[20]=head(20,"The shopper phone app — same ticket, same numbers as the dashboard: PLN-50041, 4 x $60.00, next due in 14 days.")+`
+ <div class="grid g2">
+  <div class="phone reveal"><div class="scr">
+   <p class="eyebrow" style="margin:0">SPLITARA shopper</p>
+   <p class="bn" style="font-size:19px;font-weight:700;margin:6px 0 0">আসসালামু আলাইকুম, Farhana Rahman</p>
+   <p class="small" style="margin:2px 0">Dhaka · limit $500.00 · headroom $260.00</p>
+   <div id="phonePane" style="margin-top:14px"></div>
+   <div class="ptabs" id="ptabs">
+    <button data-pt="Home" class="on">Home</button><button data-pt="Plans">Plans</button><button data-pt="Pay">Pay</button><button data-pt="More">More</button>
+   </div>
+  </div></div>
+  <div>
+   <div class="card receipt reveal"><h3>Same numbers everywhere</h3>
+    <p class="mono" style="font-size:14px">PLN-50041 · Auralis headphones $240.00<br>4 x $60.00 · first $60.00 paid today<br>Next $60.00 due in 14 days · total $240.00</p></div>
+   <div class="card reveal" style="margin-top:16px"><h3>Pay a stub early</h3>
+    <p class="small">Rails (demo only): bKash, Nagad, card, bank. Early payment is always free in this demo model.</p>
+    <button class="btn" data-go="10">See repayments</button></div>
+  </div>
+ </div>`;
+S[21]=head(21,"Ready-to-send letters in English and Bangla — approval, reminder and merchant payout, all with the hero numbers.")+`
+ <div class="grid g2">
+  <div class="card reveal"><h3>Approval letter (EN)</h3>
+   <div class="letter" id="letterEn">Dear Farhana Rahman (Dhaka),
+
+Your SPLITARA plan PLN-50041 is approved.
+Auralis headphones at GadgetGhor Dhaka: $240.00
+Pay in 4: 4 x $60.00 — first $60.00 paid today,
+next $60.00 due in 14 days.
+Total cost $240.00 (0% demo). No hidden charges.
+
+— SPLITARA (demo)</div>
+   <button class="mini" data-copy="letterEn" style="margin-top:10px">Copy letter</button></div>
+  <div class="card reveal"><h3 class="bn">অনুমোদনের চিঠি (বাংলা)</h3>
+   <div class="letter bn" id="letterBn">আসসালামু আলাইকুম, Farhana Rahman (ঢাকা),
+
+আপনার SPLITARA প্ল্যান PLN-50041 অনুমোদিত হয়েছে।
+GadgetGhor Dhaka থেকে Auralis headphones: $240.00
+Pay in 4: 4 x $60.00 — প্রথম $60.00 আজ পরিশোধ হয়েছে,
+পরের $60.00 ১৪ দিনের মধ্যে দিতে হবে।
+মোট খরচ $240.00 (0% demo)। কোনো লুকানো চার্জ নেই।
+
+— SPLITARA (demo)</div>
+   <button class="mini" data-copy="letterBn" style="margin-top:10px">Copy letter</button></div>
+  <div class="card reveal"><h3>Reminder (EN/Bangla)</h3>
+   <div class="letter" id="letterRem">Reminder: stub 2 of 4 for PLN-50041 — $60.00 due in 14 days.
+Pay via bKash, Nagad, card or bank (demo rails).
+<span class="bn">মনে করিয়ে দিচ্ছি: PLN-50041-এর ২য় কিস্তি $60.00, ১৪ দিনের মধ্যে পরিশোধ করুন।</span></div>
+   <button class="mini" data-copy="letterRem" style="margin-top:10px">Copy reminder</button></div>
+  <div class="card reveal"><h3>Merchant payout letter</h3>
+   <div class="letter" id="letterMer">Dear GadgetGhor Dhaka,
+
+Plan PLN-50041 settled upfront:
+Gross $240.00 − merchant fee 4.5% ($10.80)
+= $229.20 paid to your account (demo).
+
+— SPLITARA merchant desk (demo)</div>
+   <button class="mini" data-copy="letterMer" style="margin-top:10px">Copy letter</button></div>
+ </div>`;
+S[22]=head(22,"Embed SPLITARA with a widget, REST-style API and webhooks. Sandbox keys only in this demo — masked, never real secrets.")+regHTML("apikeys")+`
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card reveal"><h3>Create a plan (demo snippet)</h3>
+   <div class="letter mono" id="apiSnippet" style="font-size:12.5px">POST /v1/plans
+{
+  "merchant": "MER-101",
+  "basket": 240.00,
+  "plan": "pay_in_4",
+  "installments": [60.00, 60.00, 60.00, 60.00]
+}
+→ 201 { "plan": "PLN-50041", "status": "approved" }</div>
+   <button class="mini" data-copy="apiSnippet" style="margin-top:10px">Copy snippet</button>
+   <button class="btn ghost" id="keyBtn" style="margin-left:8px">Generate sandbox key</button>
+   <div class="msg" id="keyMsg"></div></div>
+  <div class="card reveal"><h3>Webhook events</h3>
+   <p class="mono" style="font-size:13px">plan.approved · installment.paid<br>installment.due_soon · installment.late<br>refund.issued · payout.released · dispute.opened</p>
+   <p class="small">Signed payloads, retry with backoff, idempotency keys on every POST (demo design).</p></div>
+ </div>`;
+S[23]=head(23,"This kit itself: 24 screens, 12 registers, dark + light, PC + phone. Honest pricing, demo checkout — no real payment is taken here.")+`
+ <div class="grid g2">
+  <div class="card receipt reveal"><h3>SPLITARA — BNPL Pay-in-4 OS</h3>
+   <p class="mono" style="font-size:15px">List price $87<br>Launch Offer −20% = <b>$69.60</b><br>Coupon SPLIT10 −10% = <b>$62.64</b><br>USD/BDT demo rate 122 · $87 = ৳10,614</p>
+   <p class="small">Agency/Business licence includes full source code. Buyer customization guide included with delivery. Figma file in preparation — HTML/source ships now, Figma follows. No fake reviews: this kit is new and says so.</p>
+   <p class="small">For BNPL startups, banks/NBFIs, merchant platforms, agencies and freelancers — including Bangladesh teams who need bKash/Nagad demo rails and Bangla letters.</p></div>
+  <div class="card reveal"><h3>Demo checkout</h3>
+   <form class="form" id="cartForm">
+    <label>Quantity <input id="cartQty" type="number" value="1"></label>
+    <label>Coupon <input id="cartCoupon" placeholder="Try SPLIT10"></label>
+    <label>Email for delivery <input id="cartEmail" placeholder="you@example.com"></label>
+    <label>Payment (demo only) <select id="cartPay"><option>bKash</option><option>Nagad</option><option>Card</option><option>Cash on delivery</option></select></label>
+    <button class="btn coral" type="submit">Confirm demo order</button>
+    <div class="msg" id="cartMsg"></div>
+   </form>
+   <p class="small">bKash / Nagad / card / Cash on delivery shown as demo rails — no real payment.</p></div>
+ </div>`;
+S[24]=head(24,"Theme, currency, language, the removable signature mascot, and help with an honest empty state.")+`
+ <div class="grid g2">
+  <div class="card reveal"><h3>Settings</h3>
+   <div class="toolbar">
+    <button class="pill" id="setTheme">Toggle dark / light</button>
+    <button class="pill" id="setCur">Toggle USD / BDT</button>
+    <button class="pill" id="setLang">Toggle EN / বাংলা</button>
+    <button class="pill" id="setMascot">Toggle signature mascot</button>
+   </div>
+   <p class="small">Preferences persist on this device (splitara-theme, splitara-currency, splitara-lang, splitara-mascot). USD/BDT demo rate 122 — $87 = ৳10,614. The mascot is a marked code block: delete it and the kit still works.</p>
+   <p class="small" data-i18n data-en="Key labels switch between English and Bangla." data-bn="মূল লেবেলগুলো English ও বাংলায় বদলায়।">Key labels switch between English and Bangla.</p></div>
+  <div class="card reveal"><h3>Help</h3>
+   <input id="helpQ" placeholder="Search help…" style="width:100%">
+   <div id="helpList">
+    <details data-help="customize rebrand colours fonts"><summary>How do I rebrand this kit?</summary><p class="small">Edit the CUSTOMIZE block at the top of the file — brand, colours, fonts, logo and demo prices live there. The buyer customization guide included with delivery walks through it.</p></details>
+    <details data-help="figma source licence agency"><summary>What files do I get?</summary><p class="small">Full HTML/source code (Agency/Business licence includes full source). Figma file in preparation.</p></details>
+    <details data-help="payment bkash nagad refund"><summary>How do payments work?</summary><p class="small">bKash, Nagad, card and bank rails are demo flows in this kit — connect your own provider before taking real money. This is not financial advice.</p></details>
+    <details data-help="mascot remove signature"><summary>Can I remove the mascot?</summary><p class="small">Yes — toggle it above, or delete the marked MASCOT code block.</p></details>
+   </div>
+   <p class="small" id="helpEmpty" style="display:none">Honest empty state — no help article matches. Clear the search.</p></div>
+ </div>`;
+
+/* render + navigation */
+$("#screens").innerHTML=Object.keys(S).map(n=>`<section class="screen" data-screen="${n}">${S[n]}</section>`).join("");
+$("#railNav").innerHTML=GROUPS.map(([g,ns])=>`<h4>${g}</h4><nav>${ns.map(n=>`<button data-go="${n}"><span class="dot">${n}</span>${NAMES[n-1]}</button>`).join("")}</nav>`).join("");
+$("#dock").innerHTML=[[1,"Home"],[4,"Plans"],[18,"Stats"],[24,"More"]].map(([n,t])=>`<button data-go="${n}">${t}</button>`).join("");
+let cur=1;
+function animateIn(sec){
+ sec.querySelectorAll(".bar i").forEach(b=>{b.style.width=(b.dataset.w||0)+"%"});
+ sec.querySelectorAll("[data-countup]").forEach(el=>{const end=+el.dataset.countup;let v=0;
+  const step=()=>{v+=Math.max(1,Math.round(end/24));if(v>=end){el.textContent=end}else{el.textContent=v;requestAnimationFrame(step)}};
+  if(window.requestAnimationFrame)step();else el.textContent=end});
+ sec.querySelectorAll(".reveal").forEach((el,i)=>setTimeout(()=>el.classList.add("in"),60*i%360));
+}
+function go(n){cur=n;
+ $$("[data-screen]").forEach(s=>s.classList.toggle("on",+s.dataset.screen===n));
+ $$(".rail nav button").forEach(b=>b.classList.toggle("on",+b.dataset.go===n));
+ $$("#dock button").forEach(b=>b.classList.toggle("on",+b.dataset.go===n));
+ $("#crumb").textContent=n+" / 24 · "+NAMES[n-1];
+ try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}
+ animateIn($(`[data-screen="${n}"]`));
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-go]");if(b){go(+b.dataset.go)}
+ const sp=document.createElement("span");sp.className="spark";
+ sp.style.left=e.clientX+"px";sp.style.top=e.clientY+"px";document.body.appendChild(sp);
+ setTimeout(()=>sp.remove(),750);
+});
+/* 3D pointer tilt */
+$$(".tilt,.card").forEach(el=>{
+ el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-2px)`});
+ el.addEventListener("pointerleave",()=>{el.style.transform=""});
+});
+/* theme / currency / language (persisted) */
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set("splitara-theme",t);
+ $("#themeBtn").textContent=t==="dark"?"☀️ Light":"🌙 Dark"}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark")}
+applyTheme(store.get("splitara-theme","light"));
+$("#themeBtn").addEventListener("click",toggleTheme);
+let curMode=store.get("splitara-currency","USD");
+function applyCur(){store.set("splitara-currency",curMode);
+ $("#buyPrice").textContent=curMode==="BDT"?"৳8,491":"$69.60";
+ $("#curBtn").textContent=curMode==="BDT"?"BDT ৳":"USD $"}
+function toggleCur(){curMode=curMode==="BDT"?"USD":"BDT";applyCur();toast(curMode==="BDT"?"Prices in BDT (demo rate 122)":"Prices in USD")}
+applyCur();$("#curBtn").addEventListener("click",toggleCur);
+let lang=store.get("splitara-lang","en");
+function applyLang(){store.set("splitara-lang",lang);
+ $$("[data-i18n]").forEach(el=>el.textContent=lang==="bn"?el.dataset.bn:el.dataset.en);
+ $("#langBtn").textContent=lang==="bn"?"English":"বাংলা"}
+function toggleLang(){lang=lang==="bn"?"en":"bn";applyLang();toast(lang==="bn"?"বাংলা লেবেল চালু":"English labels on")}
+applyLang();$("#langBtn").addEventListener("click",toggleLang);
+/* palette Ctrl+K */
+function palList(){const q=($("#palQ").value||"").toLowerCase();
+ $("#palList").innerHTML=NAMES.map((t,i)=>({t,n:i+1})).filter(x=>!q||x.t.toLowerCase().includes(q))
+  .map(x=>`<button data-go="${x.n}">${x.n}. ${x.t}</button>`).join("")||`<p class="small">Honest empty state — no screen matches.</p>`}
+$("#paletteBtn").addEventListener("click",()=>{$("#palette").classList.add("open");palList();$("#palQ").focus()});
+$("#palQ").addEventListener("input",palList);
+$("#palette").addEventListener("click",e=>{if(e.target.id==="palette"||e.target.closest("[data-go]"))$("#palette").classList.remove("open")});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#palette").classList.add("open");palList();$("#palQ").focus()}
+ if(e.key==="Escape")$("#palette").classList.remove("open")});
+/* form helpers */
+const msg=(id,text,ok)=>{const m=$(id);m.textContent=text;m.className="msg "+(ok?"ok":"err")};
+const on=(id,fn)=>{const f=$(id);if(f)f.addEventListener("submit",e=>{e.preventDefault();fn()})};
+/* checkout builder */
+function drawBuilder(){const basket=parseFloat($("#bdBasket").value),n=+$("#bdPlan").value,fee=parseFloat($("#bdFee").value);
+ $("#bdPrevHead").textContent=$("#bdHead").value||"Split it in four — 0% demo";
+ $("#bdPrevSub").textContent=`Basket ${money(basket)} · ${n===4?"Pay in 4":n===3?"Pay in 3":"Monthly "+n}`;
+ const each=basket/n,labels=n===4?["Today","+14 days","+28 days","+42 days"]:Array.from({length:n},(_,i)=>i===0?"Today":"Month "+(i+1));
+ $("#bdStubs").innerHTML=labels.slice(0,4).map((l,i)=>`<div class="stub${i===0?" paid":""}"><span>${l}</span><b>${money(each)}</b><span>stub ${i+1} / ${n}</span></div>`).join("");
+ $("#bdPrevMath").innerHTML=`${n} x ${money(each)} = ${money(basket)} total (0% demo)<br>Merchant fee ${fee}% = ${money(basket*fee/100)} · receives ${money(basket-basket*fee/100)} upfront`;}
+on("#builderForm",()=>{const basket=parseFloat($("#bdBasket").value),fee=parseFloat($("#bdFee").value);
+ if(!(basket>0))return msg("#bdMsg","Refused: basket must be above $0.",false);
+ if(!(fee>=0)||fee>10)return msg("#bdMsg","Refused: merchant fee above 10% is not allowed in this demo.",false);
+ drawBuilder();msg("#bdMsg",`Preview updated — ${money(basket)} split with ${fee}% merchant fee (demo).`,true)});
+drawBuilder();
+/* shopper checkout */
+const seenApps=new Set(["APP-70041","APP-70040","APP-70039","APP-70038"]);
+on("#shopForm",()=>{const code=$("#shCode").value.trim().toUpperCase(),age=+$("#shAge").value,
+ mobile=$("#shMobile").value.trim(),basket=parseFloat($("#shBasket").value),limit=parseFloat($("#shLimit").value),n=+$("#shPlan").value;
+ if(seenApps.has(code))return msg("#shMsg",`Refused: duplicate application — ${code} is already on file.`,false);
+ if(!(age>=18))return msg("#shMsg","Refused: age under 18 — BNPL shoppers must be 18 or over (demo rule).",false);
+ if(!/^01[3-9]\d{8}$/.test(mobile))return msg("#shMsg","Refused: invalid BD mobile — use 01XXXXXXXXX format.",false);
+ if(!(basket>0))return msg("#shMsg","Refused: basket must be above $0.",false);
+ if(basket>limit)return msg("#shMsg",`Refused: basket above credit limit — ${money(basket)} exceeds the ${money(limit)} limit.`,false);
+ seenApps.add(code);
+ REG.applications.rows.unshift([code,$("#shName").value+" · Dhaka",basket,limit,"B · good","Approved"]);
+ if($('[data-body="applications"]'))drawReg("applications");
+ msg("#shMsg",`Approved (demo): ${code} — ${money(basket)} in ${n} x ${money(basket/n)}, first ${money(basket/n)} paid today via ${$("#shRail").value}. Total cost ${money(basket)} (0% demo).`,true);
+ toast("Plan approved (demo)")});
+/* early pay */
+$("#payNextBtn")?.addEventListener("click",()=>msg("#payNextMsg","Stub 2 paid early: $60.00 via bKash (demo). Remaining: 2 x $60.00. Next due in 28 days.",true));
+/* merchant onboarding */
+on("#merForm",()=>{const code=$("#meCode").value.trim().toUpperCase(),fee=parseFloat($("#meFee").value);
+ if(REG.merchants.rows.some(r=>r[0]===code))return msg("#meMsg",`Refused: duplicate merchant code — ${code} already exists.`,false);
+ if(!(fee>=0)||fee>10)return msg("#meMsg","Refused: merchant fee above 10% is not allowed (demo cap).",false);
+ REG.merchants.rows.unshift([code,$("#meName").value,$("#meCat").value,fee.toFixed(1)+"%",0,"Live"]);
+ if($('[data-body="merchants"]'))drawReg("merchants");
+ msg("#meMsg",`Merchant onboarded (demo): ${code} ${$("#meName").value} at ${fee}% fee — widget and sandbox keys ready.`,true)});
+/* risk rules */
+const RULES=[["Basket within credit limit",true],["Age 18+ verified",true],["BD mobile verified",true],["No duplicate application",true],["One late plan maximum",true],["Velocity cap per mobile",false]];
+function drawRules(){$("#ruleList").innerHTML=RULES.map(([t,onR],i)=>`<p style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span>${t}</span><button class="mini" data-rule="${i}">${onR?"On":"Off"}</button></p>`).join("");
+ $$("[data-rule]").forEach(b=>b.addEventListener("click",()=>{RULES[+b.dataset.rule][1]=!RULES[+b.dataset.rule][1];drawRules()}))}
+drawRules();
+$("#ruleTestBtn")?.addEventListener("click",()=>{const active=RULES.filter(r=>r[1]).length;
+ msg("#ruleMsg",`Test passed (demo): $240.00 basket within $500.00 limit — ${active} of ${RULES.length} rules active, application would approve.`,true)});
+/* collections promise */
+on("#colForm",()=>{const d=$("#coDate").value;
+ if(!d)return msg("#colMsg","Refused: pick a promise date first.",false);
+ const today=new Date();today.setHours(0,0,0,0);
+ if(new Date(d+"T00:00:00")<today)return msg("#colMsg","Refused: promise date in the past — choose today or a future date.",false);
+ msg("#colMsg",`Promise saved (demo): ${$("#coCase").value} will pay ${money(parseFloat($("#coAmt").value))} by ${d} via ${$("#coChan").value}.`,true)});
+/* refund */
+on("#refundForm",()=>{const amt=parseFloat($("#rfAmt").value),bal=parseFloat($("#rfBal").value);
+ if(!(amt>0))return msg("#rfMsg","Refused: refund amount must be above $0.",false);
+ if(amt>bal)return msg("#rfMsg",`Refused: over-refund — ${money(amt)} exceeds the refundable balance ${money(bal)}.`,false);
+ REG.refunds.rows.unshift(["REF-"+(504+REG.refunds.rows.length),$("#rfPlan").value,$("#rfReason").value,amt,"Approved"]);
+ if($('[data-body="refunds"]'))drawReg("refunds");
+ msg("#rfMsg",`Refunded ${money(amt)} (demo) on ${$("#rfPlan").value} — final stub cancelled first.`,true)});
+/* payout */
+on("#payoutForm",()=>{const amt=parseFloat($("#poAmt").value),bal=parseFloat($("#poBal").value);
+ if(!(amt>0))return msg("#poMsg","Refused: payout amount must be above $0.",false);
+ if(amt>bal)return msg("#poMsg",`Refused: over-balance payout — ${money(amt)} exceeds the available balance ${money(bal)}.`,false);
+ msg("#poMsg",`Payout released (demo): ${money(amt)} to ${$("#poMer").value} via ${$("#poRail").value}.`,true)});
+/* dispute advance */
+let dspStep=0;
+$("#dspBtn")?.addEventListener("click",e=>{dspStep++;
+ const steps=["Evidence requested from merchant (demo) — stub stays paused.","Merchant evidence received — reviewing delivery proof (demo).","Resolved in shopper favour (demo): $60.00 stub cancelled."];
+ msg("#dspMsg",steps[Math.min(dspStep-1,2)],true);
+ e.target.textContent=dspStep>=3?"Dispute resolved":"Advance dispute"});
+/* offer */
+on("#offerForm",()=>{const code=$("#ofCode").value.trim().toUpperCase(),pct=parseFloat($("#ofPct").value);
+ if(REG.offers.rows.some(r=>r[0]===code))return msg("#ofMsg",`Refused: duplicate offer code — ${code} already exists.`,false);
+ if(!(pct>0)||pct>30)return msg("#ofMsg","Refused: discount above 30% breaks the demo promo guardrail.",false);
+ REG.offers.rows.unshift([code,pct+"% off",$("#ofMer").value,0,"Running"]);
+ if($('[data-body="offers"]'))drawReg("offers");
+ msg("#ofMsg",`Offer ${code} created (demo): ${pct}% off at ${$("#ofMer").value}.`,true)});
+/* labs */
+on("#labApproval",()=>{const okN=+$("#apOk").value,all=+$("#apAll").value;
+ if(!(all>0)||okN<0||okN>all)return msg("#apMsg","Refused: approved cannot exceed applications.",false);
+ msg("#apMsg",`Approval rate = ${okN.toLocaleString()} ÷ ${all.toLocaleString()} = ${(okN/all*100).toFixed(1)}%`,true)});
+on("#labAov",()=>{const g=+$("#aoGmv").value,o=+$("#aoOrders").value;
+ if(!(g>0)||!(o>0))return msg("#aoMsg","Refused: GMV and orders must both be above zero.",false);
+ msg("#aoMsg",`AOV = ${money(g)} ÷ ${o.toLocaleString()} = ${money(g/o)}`,true)});
+on("#labFees",()=>{const p=parseFloat($("#fePct").value),g=+$("#feGmv").value;
+ if(!(p>=0)||p>10||!(g>0))return msg("#feMsg","Refused: fee must be between 0% and 10% and GMV above zero.",false);
+ msg("#feMsg",`Merchant fees = ${p}% × ${money(g)} = ${money(g*p/100)}`,true)});
+on("#labLoss",()=>{const l=+$("#loAmt").value,g=+$("#loGmv").value;
+ if(!(g>0)||l<0||l>g)return msg("#loMsg","Refused: losses cannot exceed GMV.",false);
+ msg("#loMsg",`Loss rate = ${money(l)} ÷ ${money(g)} = ${(l/g*100).toFixed(1)}%`,true)});
+on("#labInst",()=>{const b=parseFloat($("#inBasket").value),n=+$("#inN").value;
+ if(!(b>0)||!(n>=2)||n>24)return msg("#inMsg","Refused: basket above $0 and 2–24 installments.",false);
+ msg("#inMsg",`Installment = ${money(b)} ÷ ${n} = ${money(b/n)} per stub · total ${money(b)} (0% demo)`,true)});
+/* phone app */
+const PANES={
+ Home:`<div class="ticket" style="width:100%;padding:16px"><p class="eyebrow" style="margin:0">✂ PLN-50041 · GadgetGhor Dhaka</p>
+  <h3 style="font-size:20px">Auralis headphones $240.00</h3>
+  <div class="stubs"><div class="stub paid"><span>Today</span><b>$60</b><span>paid</span></div>
+  <div class="stub"><span>+14d</span><b>$60</b><span>due</span></div><div class="stub"><span>+28d</span><b>$60</b><span>due</span></div>
+  <div class="stub"><span>+42d</span><b>$60</b><span>due</span></div></div>
+  <p class="small">First $60.00 paid today · next $60.00 due in 14 days · total $240.00</p></div>
+  <button class="btn coral" id="phoneGo" style="margin-top:12px;width:100%">Pay next $60.00 early</button><div class="msg" id="phoneMsg"></div>`,
+ Plans:`<p><b>PLN-50041</b> · Pay in 4 · 1 of 4 paid · $180.00 left<br><span class="small">GadgetGhor Dhaka · total $240.00 · next $60.00 in 14 days</span></p>
+  <p class="small">Limit $500.00 · headroom $260.00 · on-time streak: perfect (demo)</p>`,
+ Pay:`<p><b>Pay a stub (demo rails)</b></p><p class="small">bKash · Nagad · card · bank — pick a rail, confirm $60.00, stub tears off the ticket.</p>
+  <button class="btn" id="phoneGo" style="width:100%">Pay $60.00 via bKash (demo)</button><div class="msg" id="phoneMsg"></div>`,
+ More:`<p class="bn">সাহায্য English ও বাংলায়।</p><p class="small">Statements, letters, limit increases and hardship help. Demo data only — not financial advice.</p>`};
+$("#ptabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-pt]");if(!b)return;
+ $$("#ptabs button").forEach(x=>x.classList.toggle("on",x===b));$("#phonePane").innerHTML=PANES[b.dataset.pt];wirePhone()});
+function wirePhone(){$("#phoneGo")?.addEventListener("click",()=>msg("#phoneMsg","Paid $60.00 early via bKash (demo) — 2 stubs left on PLN-50041.",true))}
+$("#phonePane").innerHTML=PANES.Home;wirePhone();
+$$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const t=document.getElementById(b.dataset.copy).innerText;
+ try{await navigator.clipboard.writeText(t);toast("Copied")}catch(e){toast("Copy blocked by browser — select the text manually")}}));
+/* sandbox key */
+let keyN=43;
+$("#keyBtn")?.addEventListener("click",()=>{REG.apikeys.rows.unshift(["sk_demo_••••"+(keyN++),"Sandbox","checkout + plans","Just now","Active"]);
+ if($('[data-body="apikeys"]'))drawReg("apikeys");
+ msg("#keyMsg","Sandbox key generated (demo, masked) and added to the register.",true)});
+/* cart */
+let couponUsed=false;
+on("#cartForm",()=>{const qty=parseInt($("#cartQty").value),coupon=$("#cartCoupon").value.trim().toUpperCase(),email=$("#cartEmail").value.trim();
+ if(!(qty>0))return msg("#cartMsg","Refused: empty cart — quantity is 0. Add the kit first.",false);
+ if(coupon&&coupon!=="SPLIT10")return msg("#cartMsg",`Refused: bad coupon "${coupon}" — it does not exist. Try SPLIT10.`,false);
+ if(coupon==="SPLIT10"&&couponUsed)return msg("#cartMsg","Refused: double coupon — SPLIT10 was already applied to this cart.",false);
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return msg("#cartMsg","Refused: that email address does not look valid.",false);
+ let total=69.60*qty;if(coupon==="SPLIT10"){total*=0.9;couponUsed=true}
+ msg("#cartMsg",`Demo order confirmed: ${qty} × SPLITARA kit = ${money(total)} via ${$("#cartPay").value} (demo — no real payment). Launch Offer −20% applied${coupon?" plus SPLIT10 −10%":""}. Buyer customization guide included with delivery.`,true);
+ toast("Demo order confirmed")});
+$("#setTheme")?.addEventListener("click",toggleTheme);
+$("#setCur")?.addEventListener("click",toggleCur);
+$("#setLang")?.addEventListener("click",toggleLang);
+$("#helpQ")?.addEventListener("input",e=>{const q=e.target.value.toLowerCase();let shown=0;
+ $$("#helpList details").forEach(d=>{const hit=!q||(d.dataset.help+" "+d.textContent).toLowerCase().includes(q);
+  d.style.display=hit?"":"none";if(hit)shown++});
+ $("#helpEmpty").style.display=shown?"none":"block"});
+wireRegs();go(1);
+</script>
+<!-- ===== MASCOT START: removable Blouver S signature — delete this whole block to remove ===== -->
+<div id="forge-signature-mascot" style="position:fixed;left:16px;bottom:16px;z-index:65;text-align:center;cursor:pointer" title="Blouver S signature — removable in Settings">
+ <div style="width:46px;height:46px;margin:auto;border-radius:14px;background:linear-gradient(135deg,#a5f3fc,#123a8f 55%,#ffd23f);transform:rotate(45deg);box-shadow:0 12px 28px rgba(18,58,143,.45);display:grid;place-items:center">
+  <span style="transform:rotate(-45deg);font-size:20px">◆</span></div>
+ <small style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;color:var(--muted)">BLOUVER S</small>
+</div>
+<script>
+(function(){const m=document.getElementById("forge-signature-mascot");
+ function apply(v){m.style.display=v==="off"?"none":"block";try{localStorage.setItem("splitara-mascot",v)}catch(e){}}
+ let v="on";try{v=localStorage.getItem("splitara-mascot")||"on"}catch(e){}apply(v);
+ const t=()=>apply(m.style.display==="none"?"on":"off");
+ m.addEventListener("click",t);
+ document.getElementById("setMascot")?.addEventListener("click",t);
+ let last=window.scrollY;
+ addEventListener("scroll",()=>{const y=window.scrollY;m.style.transform=`translateY(${y>last?-4:4}px)`;last=y},{passive:true});
+})();
+</script>
+<!-- ===== MASCOT END ===== -->
+</body>
+</html>

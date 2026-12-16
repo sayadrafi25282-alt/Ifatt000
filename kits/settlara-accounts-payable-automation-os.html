@@ -1,0 +1,975 @@
+<!DOCTYPE html><!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== --><!--
+Brand/logo: SETTLARA (Swiss-grid ledger mark: ultramarine square, chartreuse tick, ruled lines) · Tagline: Every invoice, approved on evidence.
+Fonts: Libre Franklin (display + UI) / IBM Plex Mono (data) / Hind Siliguri (Bangla) — Google Fonts link below.
+Demo prices: kit $87 · Launch Offer -20% -> $69.60 · coupon SETT10 -> $62.64 · modules $19-$49 · USD/BDT demo rate 122 ($87 = ৳10,614)
+Colors: :root (light) + [data-theme="dark"] vars in the marked block atop the style block.
+Buyer customization guide included with delivery — rebrand in minutes from this block.
+===== CUSTOMIZE END ===== --><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SETTLARA — Accounts Payable Automation OS · UI/UX FORGE kit p195</title>
+<meta name="description" content="SETTLARA accounts payable automation OS: invoice inbox with OCR queue, three-way match desk, approvals, vendors, purchase orders, payment batches and rails, early-pay discounts, duplicate shield, spend analytics and audit trail. Original fictional demo data, not financial advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here =====
+Brand/logo: SETTLARA Swiss-grid ledger mark · Fonts: Libre Franklin / IBM Plex Mono / Hind Siliguri
+Demo prices: kit $87 · Launch -20% $69.60 · SETT10 $62.64 · modules $19-$49 · USD/BDT 122
+Edit the vars below: light first, then dark. Buyer customization guide included with delivery. */
+:root{--bg:#f4f6ff;--paper:#ffffff;--card:#ffffff;--ink:#0b1026;--muted:#4a5178;--blue:#2438ff;--chart:#c8f04b;--line:#0b1026;--soft:#dfe4ff;--ok:#3d6b00;--bad:#b3003b;--shadow:6px 6px 0 #0b1026;--shadow-sm:4px 4px 0 #0b1026}
+[data-theme="dark"]{--bg:#070a1e;--paper:#0e1330;--card:#11173a;--ink:#f4f6ff;--muted:#aab3e8;--blue:#7d8bff;--chart:#c8f04b;--line:#f4f6ff;--soft:#1d2560;--ok:#c8f04b;--bad:#ff7aa8;--shadow:6px 6px 0 rgba(200,240,75,.85);--shadow-sm:4px 4px 0 rgba(200,240,75,.85)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Libre Franklin","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;background-image:linear-gradient(var(--soft) 1px,transparent 1px),linear-gradient(90deg,var(--soft) 1px,transparent 1px);background-size:56px 56px}
+a{color:var(--blue)}button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Libre Franklin","Hind Siliguri",sans-serif;line-height:1.02;letter-spacing:-.02em;font-weight:900}
+.mono{font-family:"IBM Plex Mono",monospace}.bn{font-family:"Hind Siliguri",sans-serif}.small{font-size:13px;color:var(--muted)}
+.topnav{position:sticky;top:0;z-index:70;background:var(--paper);border-bottom:3px solid var(--line)}
+.toprow{display:flex;gap:12px;align-items:center;padding:12px 22px;max-width:1320px;margin:auto}
+.mark{width:40px;height:40px;background:var(--blue);border:3px solid var(--line);border-radius:4px;position:relative;flex:none;box-shadow:var(--shadow-sm)}
+.mark:before{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--chart);font-weight:900;font-size:22px}
+.logo{font-weight:900;font-size:27px;letter-spacing:.1em}.logo b{color:var(--blue)}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}.sp{flex:1}
+.pilltabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 22px 14px;max-width:1320px;margin:auto}
+.pilltabs .grp{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.18em;align-self:center;color:var(--muted);text-transform:uppercase;margin:0 2px 0 10px}
+.pilltabs button{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;transition:transform .15s,background .15s}
+.pilltabs button:hover{transform:translateY(-2px);background:var(--soft)}
+.pilltabs button.on{background:var(--blue);color:#fff;box-shadow:var(--shadow-sm)}
+.btn{background:var(--blue);color:#fff;border:2.5px solid var(--line);border-radius:4px;padding:9px 18px;font-weight:800;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .15s}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn.chart{background:var(--chart);color:#0b1026}
+.mini{background:var(--chart);border:2px solid var(--line);border-radius:4px;padding:6px 13px;font-weight:800;cursor:pointer;color:#0b1026;font-size:13px}
+.mini.ghost{background:var(--paper);color:var(--ink)}
+main{padding:28px 22px 70px;max-width:1320px;width:100%;margin:0 auto}
+.sec{display:none}.sec.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sechead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px;border-bottom:3px solid var(--line);padding-bottom:14px}
+.sechead h2{font-size:clamp(28px,4vw,46px);margin:2px 0 6px;text-transform:uppercase}
+.kicker{font-family:"IBM Plex Mono",monospace;letter-spacing:.2em;font-size:11px;color:var(--blue);font-weight:700;margin:0}
+.lede{color:var(--muted);max-width:860px}
+.stamp{border:2.5px solid var(--line);background:var(--chart);color:#0b1026;font-family:"IBM Plex Mono",monospace;font-weight:700;padding:5px 12px;border-radius:4px;white-space:nowrap;transform:rotate(1.5deg);box-shadow:var(--shadow-sm)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:4px;padding:22px;box-shadow:var(--shadow);position:relative;margin-bottom:18px}
+.card h3{margin:0 0 10px;font-size:20px;text-transform:uppercase;letter-spacing:-.01em}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:center;margin-bottom:22px}
+.hero h1{font-size:clamp(42px,5.6vw,76px);margin:10px 0;text-transform:uppercase}.hero h1 em{color:var(--blue);font-style:normal;background:linear-gradient(transparent 62%,var(--chart) 62%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;box-shadow:var(--shadow-sm)}
+.chip.bl{background:var(--blue);color:#fff}.chip.ch{background:var(--chart);color:#0b1026}
+.stage{position:relative;perspective:1100px;padding:34px 8px}
+.stack3d{position:relative;transform-style:preserve-3d;transition:transform .25s;max-width:460px;margin:auto}
+.sheet{background:#ffffff;color:#0b1026;border:2.5px solid #0b1026;border-radius:4px;padding:20px 22px;box-shadow:8px 8px 0 #0b1026;position:relative}
+.sheet.s-back{transform:rotate(-3deg) translateY(14px);background:var(--soft);color:#0b1026}
+.sheet.s-mid{transform:rotate(1.6deg) translateY(-8px);margin:0 22px;background:#eef1ff}
+.sheet.s-top{transform:rotate(-1deg) translateY(-22px);margin:0 6px;z-index:2}
+.sheet .lh{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.1em;border-bottom:2px solid #0b1026;padding-bottom:8px}
+.sheet .row{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:13px;padding:6px 0;border-bottom:1px dashed #9aa3d8}
+.stampring{position:absolute;right:6px;bottom:34px;width:118px;height:118px;border:4px solid var(--blue);border-radius:50%;display:grid;place-items:center;color:var(--blue);font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.14em;transform:rotate(-14deg);background:rgba(200,240,75,.35);animation:spinring 14s linear infinite;z-index:3;text-align:center}
+@keyframes spinring{from{rotate:0deg}to{rotate:360deg}}
+.floaty{position:absolute;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:2.5px solid #0b1026;border-radius:999px;padding:7px 15px;font-weight:800;font-size:13px;box-shadow:4px 4px 0 #0b1026;animation:float 5s ease-in-out infinite;color:#0b1026;z-index:4}
+.f1{top:0;left:0}.f2{top:36%;right:-4px;animation-delay:1.2s;background:var(--chart)}.f3{bottom:0;left:4%;animation-delay:2.2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.kpi{font-weight:900;font-size:37px;margin:6px 0;letter-spacing:-.02em}
+.kpilabel{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.tick{border-top:10px solid var(--blue)}.tick.ch{border-top-color:var(--chart)}.tick.ink{border-top-color:var(--ink)}
+.bar-row{display:grid;grid-template-columns:180px 1fr 150px;gap:12px;align-items:center;margin:9px 0;font-size:14px}
+.bar-track{height:18px;background:var(--bg);border:2px solid var(--line);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;transition:width 1s ease}
+.stackbar{display:flex;height:36px;border:2.5px solid var(--line);border-radius:4px;overflow:hidden}
+.stackbar i{display:block;height:100%}
+.tblwrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--soft);vertical-align:top}
+th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.pill{display:inline-block;padding:2px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--soft);border:1.5px solid var(--line)}
+.pill.ok{background:var(--chart);color:#0b1026}.pill.warn{background:#ffe9a8;color:#0b1026}.pill.bad{background:#ffd3e2;color:#7a0030}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:2px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+.msg{min-height:22px;font-weight:700}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.checks{list-style:none;padding:0;margin:0}.checks li{padding:7px 0;border-bottom:1.5px dashed var(--soft)}
+.letter{background:var(--paper);border:2.5px solid var(--line);border-radius:4px;padding:24px 22px;box-shadow:var(--shadow-sm)}
+.price{font-family:"IBM Plex Mono",monospace;font-weight:700}
+.phone{max-width:340px;margin:auto;background:var(--paper);border:3.5px solid var(--line);border-radius:42px;padding:18px;box-shadow:var(--shadow)}
+.ph-head{display:flex;justify-content:space-between;font-weight:900;letter-spacing:.12em}
+.ph-body{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px;min-height:210px;margin-top:12px}
+.ph-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.ph-tabs button{border:2px solid transparent;background:transparent;padding:9px 2px;border-radius:4px;font-weight:700;cursor:pointer;font-size:12.5px;color:var(--ink)}
+.ph-tabs button.on{background:var(--blue);color:#fff;border-color:var(--line)}
+.regbar{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px;align-items:end}
+.addbar{display:grid;grid-template-columns:1fr 1.2fr 1.2fr auto;gap:12px;align-items:end}
+.empty{padding:22px;text-align:center;border:2.5px dashed var(--line);border-radius:4px;color:var(--muted);display:none}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+.tilt{transition:transform .2s}
+.switch{display:flex;gap:10px;align-items:center;font-weight:700}.switch input{width:auto;margin:0}
+.dock{display:none}.buybar{display:none}
+.palette{position:fixed;inset:0;background:rgba(11,16,38,.66);z-index:95;display:none;place-items:start center;padding:8vh 16px}
+.palette.open{display:grid}
+.palette .box2{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:4px;box-shadow:var(--shadow);padding:22px;width:min(640px,100%);max-height:80vh;overflow:auto}
+.palette button{display:flex;width:100%;gap:10px;text-align:left;background:transparent;border:0;border-bottom:1.5px dashed var(--soft);padding:10px;cursor:pointer;color:var(--ink)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:#0b1026;color:#f4f6ff;padding:12px 20px;border-radius:4px;opacity:0;pointer-events:none;transition:.3s;z-index:96;max-width:92vw;text-align:center;border:2.5px solid var(--chart)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.mascot{position:fixed;right:16px;bottom:16px;z-index:80;width:56px;height:56px;border-radius:16px;background:linear-gradient(150deg,rgba(36,56,255,.92),rgba(200,240,75,.92));border:2.5px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow-sm);animation:float 4.5s ease-in-out infinite}
+.mascot .eyes{display:flex;gap:8px}.mascot .eyes i{width:9px;height:12px;border-radius:5px;background:#ffffff;display:block}
+footer{padding:26px 22px;border-top:3px solid var(--line);color:var(--muted);font-size:13px;background:var(--paper)}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){#paletteBtn,#curBtn{display:none}.toprow{padding:10px 12px;gap:8px}.logo{font-size:21px}.toprow .btn{padding:8px 10px;font-size:13px}main{padding:18px 14px 140px}.hero,.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}.regbar,.addbar{grid-template-columns:1fr}.tag{display:none}.bar-row{grid-template-columns:110px 1fr 96px}.pilltabs{display:none}
+.dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:54px;left:10px;right:10px;z-index:70;background:#0b1026;border:2.5px solid var(--chart);border-radius:4px;padding:8px;box-shadow:var(--shadow-sm)}
+.dock button{background:transparent;border:0;color:#f4f6ff;font-weight:700;font-size:12px;padding:9px 2px;border-radius:4px;cursor:pointer}
+.dock button.on{background:var(--blue);color:#fff}
+.buybar{display:flex;gap:10px;align-items:center;position:fixed;bottom:0;left:0;right:0;z-index:70;background:var(--paper);border-top:3px solid var(--line);padding:9px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style><!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/settlara-accounts-payable-automation-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="SETTLARA — Accounts Payable Automation OS">
+<meta property="og:description" content="SETTLARA accounts payable automation OS: invoice inbox with OCR queue, three-way match desk, approvals, vendors, purchase orders, payment batches and rails, early-pay discounts, duplicate shield, spend analytics and audit trail. Original fictional demo data, not financial advice.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/settlara-accounts-payable-automation-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p195.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SETTLARA — Accounts Payable Automation OS">
+<meta name="twitter:description" content="SETTLARA accounts payable automation OS: invoice inbox with OCR queue, three-way match desk, approvals, vendors, purchase orders, payment batches and rails, early-pay discounts, duplicate shield, spend analytics and audit trail. Original fictional demo data, not financial advice.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p195.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "SETTLARA — Accounts Payable Automation OS", "description": "SETTLARA accounts payable automation OS: invoice inbox with OCR queue, three-way match desk, approvals, vendors, purchase orders, payment batches and rails, early-pay discounts, duplicate shield, spend analytics and audit trail. Original fictional demo data, not financial advice.", "category": "Banking & Finance", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p195.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/settlara-accounts-payable-automation-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/settlara-accounts-payable-automation-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head><body>
+<header class="topnav"><div class="toprow"><span class="mark"></span><span class="logo">SETT<b>LARA</b></span><span class="tag">Every invoice, approved on evidence. · p195 demo</span><span class="sp"></span><button class="mini ghost" id="paletteBtn">Ctrl+K · 24 screens</button>
+<button class="mini ghost" id="curBtn">USD $</button>
+<button class="mini ghost" id="themeBtn">Dark</button>
+<button class="btn" data-go="23">Get SETTLARA $69.60</button></div><nav class="pilltabs" aria-label="Screens"><span class="grp">Pay</span><button data-go="1" class="on">01 Overview</button><button data-go="2" class="">02 Invoice inbox</button><button data-go="3" class="">03 Invoice detail INV-7781</button><button data-go="4" class="">04 Three-way match desk</button><button data-go="5" class="">05 Approvals queue</button><span class="grp">Vendors</span><button data-go="6" class="">06 Vendors</button><button data-go="7" class="">07 Vendor onboarding & bank verification</button><button data-go="8" class="">08 Purchase orders</button><button data-go="9" class="">09 Goods receipts</button><span class="grp">Money</span><button data-go="10" class="">10 Payment batches</button><button data-go="11" class="">11 Payment rails & scheduling</button><button data-go="12" class="">12 Early-pay discounts</button><span class="grp">Control</span><button data-go="13" class="">13 Exceptions & duplicates shield</button><button data-go="14" class="">14 Spend analytics</button><button data-go="15" class="">15 Cash-flow / DPO forecast</button><button data-go="16" class="">16 Multi-entity & currencies</button><button data-go="17" class="">17 Accounting sync & GL coding</button><button data-go="18" class="">18 Audit trail & controls</button><span class="grp">Grow</span><button data-go="19" class="">19 AP labs</button><button data-go="20" class="">20 Approver phone app</button><button data-go="21" class="">21 EN/Bangla letters</button><button data-go="22" class="">22 Modules shop</button><button data-go="23" class="">23 Kit pricing & demo checkout</button><button data-go="24" class="">24 Settings & help</button></nav></header><main><section class="sec on" data-screen="1"><div class="sechead"><div><p class="kicker">01 · OVERVIEW</p><h2>Accounts payable, on evidence</h2><p class="lede">SETTLARA captures every supplier invoice, matches it to the purchase order and goods receipt, routes it to the right approver, and pays on the cheapest safe rail — for finance teams, SMBs, accounting firms and agencies, including Bangladesh teams paying by bank, bKash and Nagad demo rails. Original fictional demo data; not financial advice.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="hero"><div>
+<p class="kicker">ACCOUNTS PAYABLE AUTOMATION OS · DEMO</p>
+<h1>Every invoice, <em>approved on evidence.</em></h1>
+<p class="lede">12,500 invoices a month flow through one ledger: 78% touchless (9,750), 2,750 exceptions (22%) worked by humans, $18.6M spend under management, average invoice $1,488, approval cycle 1.8 days, 97.2% paid on time.</p>
+<div class="chips"><span class="chip bl">12,500 invoices/mo</span><span class="chip ch">78% touchless</span><span class="chip">$18.6M/mo spend</span><span class="chip">DPO 40 days</span><span class="chip">bKash · Nagad demo rails</span></div>
+<p><button class="btn" data-go="2">Open invoice inbox</button> <button class="btn ghost" data-go="3">See INV-7781 · $12,480.00</button> <button class="btn chart" data-go="19">Run AP labs</button></p>
+<p class="small">Demo only — fictional brand, vendors, people and figures. No real payment is taken anywhere in this kit.</p>
+</div>
+<div class="stage" id="stage"><div class="stack3d" id="stack3d">
+<div class="sheet s-back"><div class="lh"><span>PO-3310</span><span>PURCHASE ORDER</span></div><div class="row"><span>Northbeam Packaging Ltd</span><span>$12,480.00</span></div><div class="row"><span>Terms</span><span>2/10 net 30</span></div></div>
+<div class="sheet s-mid"><div class="lh"><span>GRN-1184</span><span>GOODS RECEIPT</span></div><div class="row"><span>Received · Dhaka entity</span><span>3 lines ✓</span></div><div class="row"><span>Match</span><span>PO = GRN = INV</span></div></div>
+<div class="sheet s-top"><div class="lh"><span>INV-7781</span><span>TAX INVOICE · DEMO</span></div>
+<div class="row"><span>Corrugated board · 40t</span><span>$7,200.00</span></div>
+<div class="row"><span>Printed cartons · 18k</span><span>$3,480.00</span></div>
+<div class="row"><span>Freight · Chattogram→Dhaka</span><span>$1,800.00</span></div>
+<div class="row"><b>Total</b><b>$12,480.00</b></div>
+<div class="row"><span>Early-pay 2% saves</span><span>$249.60 → pay $12,230.40</span></div>
+<div class="stampring">APPROVED<br>✓ EVIDENCE</div></div>
+</div>
+<span class="floaty f1">78% touchless · 9,750</span><span class="floaty f2">1.8 days approval</span><span class="floaty f3">97.2% on time</span>
+</div></div>
+<div class="grid g4">
+<div class="card tick tilt reveal"><p class="kpilabel">Invoices / month</p><p class="kpi" data-count="12500" data-fmt="int">0</p><p class="small">9,750 touchless (78%) · 2,750 exceptions (22%)</p></div>
+<div class="card tick ch tilt reveal"><p class="kpilabel">Spend under management</p><p class="kpi" data-count="18.6" data-fmt="usdm">$0</p><p class="small">Average invoice $1,488 = $18.6M ÷ 12,500</p></div>
+<div class="card tick tilt reveal"><p class="kpilabel">Approval cycle</p><p class="kpi" data-count="1.8" data-fmt="days">0</p><p class="small">Submitter Arif Chowdhury → approver Farhana Rahman (never the same person)</p></div>
+<div class="card tick ch tilt reveal"><p class="kpilabel">On-time payment</p><p class="kpi" data-count="97.2" data-fmt="pct1">0%</p><p class="small">AP balance $24.8M · DPO 40 days = $24.8M ÷ $18.6M × 30</p></div>
+</div>
+<div class="grid g2">
+<div class="card reveal"><h3>Spend by category · $18.6M/mo</h3><div class="bar-row"><span>Raw materials</span><span class="bar-track"><span class="bar-fill" style="display:block;width:34%;background:var(--blue)"></span></span><span class="mono">34% · $6.324M</span></div><div class="bar-row"><span>Logistics</span><span class="bar-track"><span class="bar-fill" style="display:block;width:22%;background:#5a6bff"></span></span><span class="mono">22% · $4.092M</span></div><div class="bar-row"><span>SaaS & cloud</span><span class="bar-track"><span class="bar-fill" style="display:block;width:18%;background:#93a0ff"></span></span><span class="mono">18% · $3.348M</span></div><div class="bar-row"><span>Services</span><span class="bar-track"><span class="bar-fill" style="display:block;width:16%;background:var(--chart)"></span></span><span class="mono">16% · $2.976M</span></div><div class="bar-row"><span>Utilities & rent</span><span class="bar-track"><span class="bar-fill" style="display:block;width:10%;background:#0b1026"></span></span><span class="mono">10% · $1.860M</span></div>
+<p class="small">34 + 22 + 18 + 16 + 10 = 100% · $6.324M + $4.092M + $3.348M + $2.976M + $1.860M = $18.600M. Raw materials is the biggest lever; logistics second.</p>
+<p><button class="mini" data-go="14">Spend analytics</button> <button class="mini ghost" data-go="15">Cash-flow / DPO forecast</button></p></div>
+<div class="card reveal"><h3>Payment rails · 12,500 invoices</h3><div class="bar-row"><span>Bank transfer</span><span class="bar-track"><span class="bar-fill" style="display:block;width:62%;background:var(--blue)"></span></span><span class="mono">62% · 7,750</span></div><div class="bar-row"><span>Card</span><span class="bar-track"><span class="bar-fill" style="display:block;width:18%;background:#5a6bff"></span></span><span class="mono">18% · 2,250</span></div><div class="bar-row"><span>Wire</span><span class="bar-track"><span class="bar-fill" style="display:block;width:12%;background:#93a0ff"></span></span><span class="mono">12% · 1,500</span></div><div class="bar-row"><span>Cheque</span><span class="bar-track"><span class="bar-fill" style="display:block;width:8%;background:var(--chart)"></span></span><span class="mono">8% · 1,000</span></div>
+<p class="small">62 + 18 + 12 + 8 = 100% · 7,750 + 2,250 + 1,500 + 1,000 = 12,500. Bangladesh entities add bKash and Nagad demo rails for small local vendors (screen 11).</p>
+<p><button class="mini" data-go="11">Rails &amp; scheduling</button> <button class="mini ghost" data-go="10">Payment batches</button></p></div>
+</div>
+<div class="grid g3">
+<div class="card reveal"><h3>Capture → match</h3><ul class="checks"><li>OCR inbox reads vendor, lines, tax, bank details</li><li>Three-way match: invoice = PO-3310 = GRN-1184</li><li>Duplicate shield before anything is approved</li></ul><p><button class="mini" data-go="4">Match desk</button></p></div>
+<div class="card reveal"><h3>Approve → pay</h3><ul class="checks"><li>Segregation of duties enforced by the system</li><li>Early-pay 2/10 net 30 captured, never guessed</li><li>Pay only after final approval — no exceptions</li></ul><p><button class="mini" data-go="5">Approvals queue</button></p></div>
+<div class="card reveal"><h3>Prove → close</h3><ul class="checks"><li>GL coding and accounting sync every night</li><li>Audit trail: who, what, when, on what evidence</li><li>Month-end close pack in one export</li></ul><p><button class="mini" data-go="18">Audit trail</button></p></div>
+</div></section><section class="sec" data-screen="2"><div class="sechead"><div><p class="kicker">02 · INVOICE INBOX</p><h2>Invoice inbox & OCR queue</h2><p class="lede">Every channel lands here: email PDFs, vendor portal uploads, scanned paper and EDI. OCR extracts vendor, invoice number, lines, tax and bank details; low-confidence fields wait for a human instead of guessing.</p></div><span class="stamp">DEMO DATA</span></div><div class="card" data-register="invoices"><h3>Invoices register</h3>
+<div class="regbar"><label>Search<input class="reg-q" data-reg="invoices" placeholder="Search invoices…"></label>
+<label>Status filter<select class="reg-f" data-reg="invoices"><option value="">All statuses</option><option>Captured</option><option>Matched</option><option>In approval</option><option>Approved</option><option>Paid</option></select></label>
+<label>Sort<select class="reg-s" data-reg="invoices"><option value="id">Sort: ID</option><option value="name">Sort: name</option><option value="status">Sort: status</option></select></label>
+<button class="btn ghost csv" data-reg="invoices">Export CSV</button></div>
+<div class="addbar"><label>Invoice no.<input id="add-invoices-id" placeholder="New ID"></label>
+<label>Vendor<input id="add-invoices-name" placeholder="Name"></label>
+<label>PO · amount · terms<input id="add-invoices-detail" placeholder="Detail"></label>
+<button class="btn addrow" data-reg="invoices">Add row</button></div>
+<p class="msg" id="msg-invoices" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Invoice</th><th>Vendor</th><th>PO · amount · terms</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody-invoices"><tr data-id="INV-7781"><td class="mono">INV-7781</td><td>Northbeam Packaging Ltd</td><td>PO-3310 · $12,480.00 · 2/10 net 30</td><td><span class="pill warn st">In approval</span></td><td><button class="mini adv" data-reg="invoices">Advance</button></td></tr><tr data-id="INV-7782"><td class="mono">INV-7782</td><td>Delta Freight Lines</td><td>PO-3314 · $8,400.00 · net 30</td><td><span class="pill ok st">Matched</span></td><td><button class="mini adv" data-reg="invoices">Advance</button></td></tr><tr data-id="INV-7783"><td class="mono">INV-7783</td><td>CloudNest Hosting</td><td>PO-3290 · $3,269.60 · net 15</td><td><span class="pill ok st">Approved</span></td><td><button class="mini adv" data-reg="invoices">Advance</button></td></tr><tr data-id="INV-7784"><td class="mono">INV-7784</td><td>Sundarban Office Supplies</td><td>PO-3318 · $1,240.00 · net 30</td><td><span class="pill warn st">Captured</span></td><td><button class="mini adv" data-reg="invoices">Advance</button></td></tr><tr data-id="INV-7702"><td class="mono">INV-7702</td><td>Northbeam Packaging Ltd</td><td>PO-3180 · $9,860.00 · net 30</td><td><span class="pill ok st">Paid</span></td><td><button class="mini adv" data-reg="invoices">Advance</button></td></tr><tr data-id="INV-7785"><td class="mono">INV-7785</td><td>Padma Print Works</td><td>PO-3321 · $2,915.50 · 1/10 net 30</td><td><span class="pill ok st">Matched</span></td><td><button class="mini adv" data-reg="invoices">Advance</button></td></tr></tbody></table></div>
+<div class="empty" id="empty-invoices">No rows match — honest empty state. Clear the search or filter to see the register again.</div></div><div class="grid g3">
+<div class="card reveal"><h3>Capture channels</h3><ul class="checks"><li>Email inbox: invoices@ your domain (demo)</li><li>Vendor portal upload with instant duplicate check</li><li>Scan + OCR for paper, Bangla + English mixed</li><li>EDI / API for high-volume suppliers</li></ul></div>
+<div class="card reveal"><h3>OCR confidence</h3><p class="kpi">98.6%</p><p class="small">Fields above 95% confidence flow touchless; below that, a human confirms in one click. That is how 9,750 of 12,500 invoices (78%) never wait for keying.</p></div>
+<div class="card reveal"><h3>Duplicate shield</h3><p>Same invoice number from the same vendor is refused at capture — try adding INV-7781 for Northbeam Packaging Ltd above. The same number from a different vendor is fine; vendors number independently.</p><p><button class="mini" data-go="13">Exceptions &amp; duplicates</button></p></div>
+</div></section><section class="sec" data-screen="3"><div class="sechead"><div><p class="kicker">03 · INVOICE DETAIL</p><h2>INV-7781 · Northbeam Packaging Ltd</h2><p class="lede">The hero invoice, end to end: three lines, PO-3310 and GRN-1184 matched, terms 2/10 net 30, submitted by Arif Chowdhury, approver Farhana Rahman, Dhaka entity. Fictional demo data.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="grid g2">
+<div class="card reveal"><h3>Invoice lines</h3><div class="tblwrap"><table><thead><tr><th>Line</th><th>Qty</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Corrugated board, kraft liner</td><td>40 t</td><td class="mono">$7,200.00</td></tr>
+<tr><td>Printed cartons, 3-colour</td><td>18,000 pcs</td><td class="mono">$3,480.00</td></tr>
+<tr><td>Freight Chattogram → Dhaka</td><td>2 trucks</td><td class="mono">$1,800.00</td></tr>
+<tr><td><b>Total · INV-7781</b></td><td></td><td class="mono"><b>$12,480.00</b></td></tr>
+</tbody></table></div>
+<p class="small">$7,200 + $3,480 + $1,800 = $12,480.00 · Terms 2/10 net 30 · Early-pay discount 2% = $249.60 · Pay early $12,230.40 · Pay on day 30 $12,480.00.</p>
+<p><button class="btn chart" data-go="12">Capture the $249.60 discount</button> <button class="btn ghost" data-go="4">Three-way match</button></p></div>
+<div class="card reveal"><h3>Evidence chain</h3><ul class="checks">
+<li>✓ PO-3310 issued before delivery — $12,480.00</li>
+<li>✓ GRN-1184 goods received, Dhaka warehouse, 3 lines</li>
+<li>✓ Invoice INV-7781 matches PO and GRN to the cent</li>
+<li>✓ Vendor bank details verified by callback (screen 7)</li>
+<li>✓ Submitter Arif Chowdhury ≠ approver Farhana Rahman</li>
+<li>○ Final approval → payment batch (screen 10)</li></ul>
+<p class="small">Segregation of duties: the person who submits can never approve their own invoice. The system refuses it, every time.</p></div>
+</div>
+<div class="grid g3">
+<div class="card tick reveal"><p class="kpilabel">Entity</p><p class="kpi">Dhaka</p><p class="small">BDT books, USD invoice, demo rate 122 shown in checkout.</p></div>
+<div class="card tick ch reveal"><p class="kpilabel">GL coding</p><p class="kpi">5100 · 5200</p><p class="small">Raw materials 5100, freight-in 5200 — synced nightly (screen 17).</p></div>
+<div class="card tick reveal"><p class="kpilabel">Due dates</p><p class="kpi">Day 10 / 30</p><p class="small">Discount date day 10, net date day 30. Scheduling picks the cheaper safe day.</p></div>
+</div></section><section class="sec" data-screen="4"><div class="sechead"><div><p class="kicker">04 · MATCH DESK</p><h2>Three-way match desk</h2><p class="lede">Invoice, purchase order and goods receipt must agree before money moves. Tolerance is 2% for freight and rounding; beyond that, the invoice stops and a human decides — with the reason on record.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="grid g2">
+<div class="card reveal"><h3>Run a match check (demo)</h3>
+<label>Invoice amount $<input id="matchInv" type="number" value="12480" step="0.01"></label>
+<label>Purchase order amount $<input id="matchPo" type="number" value="12480" step="0.01"></label>
+<label>Goods receipt amount $<input id="matchGrn" type="number" value="12480" step="0.01"></label>
+<p><button class="btn" id="matchBtn">Check three-way match</button></p>
+<p class="msg" id="matchMsg" role="status"></p>
+<p class="small">Defaults are INV-7781 = PO-3310 = GRN-1184 = $12,480.00. Try an invoice of $13,500 against the same PO to see the refusal.</p></div>
+<div class="card reveal"><h3>Match rules</h3><ul class="checks">
+<li>Exact match → straight to approvals, touchless</li>
+<li>Within 2% tolerance → matched, variance logged</li>
+<li>Beyond 2% → exception, buyer + vendor notified</li>
+<li>Missing GRN → held until goods are received</li>
+<li>Price differs from PO → PO owner must re-approve</li></ul>
+<p class="small">2,750 exceptions a month (22% of 12,500) start life here or in the duplicate shield — the rest never touch a keyboard.</p></div>
+</div>
+<div class="card reveal"><h3>Today's match board (demo)</h3><div class="tblwrap"><table><thead><tr><th>Invoice</th><th>PO</th><th>GRN</th><th>Variance</th><th>Result</th></tr></thead><tbody>
+<tr><td class="mono">INV-7781</td><td class="mono">PO-3310</td><td class="mono">GRN-1184</td><td class="mono">$0.00</td><td><span class="pill ok">Matched</span></td></tr>
+<tr><td class="mono">INV-7782</td><td class="mono">PO-3314</td><td class="mono">GRN-1189</td><td class="mono">+$42.00 (0.5%)</td><td><span class="pill ok">Within tolerance</span></td></tr>
+<tr><td class="mono">INV-7790</td><td class="mono">PO-3325</td><td class="mono">—</td><td class="mono">no receipt</td><td><span class="pill warn">Held</span></td></tr>
+<tr><td class="mono">INV-7791</td><td class="mono">PO-3326</td><td class="mono">GRN-1192</td><td class="mono">+$610.00 (9.1%)</td><td><span class="pill bad">Exception</span></td></tr>
+</tbody></table></div></div></section><section class="sec" data-screen="5"><div class="sechead"><div><p class="kicker">05 · APPROVALS</p><h2>Approvals queue</h2><p class="lede">Approvers see the invoice, the match evidence and the discount clock in one place. Approval cycle averages 1.8 days; the submitter can never approve their own invoice.</p></div><span class="stamp">DEMO DATA</span></div><div class="card" data-register="approvals"><h3>Approvals register</h3>
+<div class="regbar"><label>Search<input class="reg-q" data-reg="approvals" placeholder="Search approvals…"></label>
+<label>Status filter<select class="reg-f" data-reg="approvals"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Scheduled</option><option>Paid</option></select></label>
+<label>Sort<select class="reg-s" data-reg="approvals"><option value="id">Sort: ID</option><option value="name">Sort: name</option><option value="status">Sort: status</option></select></label>
+<button class="btn ghost csv" data-reg="approvals">Export CSV</button></div>
+<div class="addbar"><label>Approval ID<input id="add-approvals-id" placeholder="New ID"></label>
+<label>Invoice · vendor<input id="add-approvals-name" placeholder="Name"></label>
+<label>Approver · amount<input id="add-approvals-detail" placeholder="Detail"></label>
+<button class="btn addrow" data-reg="approvals">Add row</button></div>
+<p class="msg" id="msg-approvals" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Approval</th><th>Invoice · vendor</th><th>Approver · amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody-approvals"><tr data-id="APR-5101"><td class="mono">APR-5101</td><td>INV-7781 · Northbeam Packaging Ltd</td><td>Farhana Rahman · $12,480.00</td><td><span class="pill warn st">Pending</span></td><td><button class="mini adv" data-reg="approvals">Advance</button></td></tr><tr data-id="APR-5102"><td class="mono">APR-5102</td><td>INV-7782 · Delta Freight Lines</td><td>Tanvir Hasan · $8,400.00</td><td><span class="pill warn st">Pending</span></td><td><button class="mini adv" data-reg="approvals">Advance</button></td></tr><tr data-id="APR-5103"><td class="mono">APR-5103</td><td>INV-7783 · CloudNest Hosting</td><td>Farhana Rahman · $3,269.60</td><td><span class="pill ok st">Approved</span></td><td><button class="mini adv" data-reg="approvals">Advance</button></td></tr><tr data-id="APR-5098"><td class="mono">APR-5098</td><td>INV-7770 · Padma Print Works</td><td>Nusrat Jahan · $2,410.00</td><td><span class="pill ok st">Approved</span></td><td><button class="mini adv" data-reg="approvals">Advance</button></td></tr><tr data-id="APR-5095"><td class="mono">APR-5095</td><td>INV-7761 · Sundarban Office Supplies</td><td>Tanvir Hasan · $980.00</td><td><span class="pill warn st">Scheduled</span></td><td><button class="mini adv" data-reg="approvals">Advance</button></td></tr><tr data-id="APR-5091"><td class="mono">APR-5091</td><td>INV-7750 · Delta Freight Lines</td><td>Farhana Rahman · $6,120.00</td><td><span class="pill ok st">Paid</span></td><td><button class="mini adv" data-reg="approvals">Advance</button></td></tr></tbody></table></div>
+<div class="empty" id="empty-approvals">No rows match — honest empty state. Clear the search or filter to see the register again.</div></div><div class="grid g2">
+<div class="card reveal"><h3>Approve INV-7781 (demo)</h3>
+<label>Submitter<input id="apprSubmitter" value="Arif Chowdhury"></label>
+<label>Approver<input id="apprApprover" value="Farhana Rahman"></label>
+<p><button class="btn" id="approveBtn">Approve $12,480.00</button> <button class="btn ghost" id="rejectBtn">Reject with reason</button></p>
+<p class="msg" id="approveMsg" role="status"></p>
+<p class="small">Try setting the approver to Arif Chowdhury — segregation of duties refuses self-approval.</p></div>
+<div class="card reveal"><h3>Approval policy</h3><ul class="checks">
+<li>Up to $1,000 — team lead, one approval</li>
+<li>$1,000–$10,000 — finance manager</li>
+<li>Above $10,000 — finance manager + controller (INV-7781 qualifies)</li>
+<li>Discount deadline within 48h — escalates automatically</li>
+<li>Out-of-office approvers delegate with an audit note</li></ul></div>
+</div></section><section class="sec" data-screen="6"><div class="sechead"><div><p class="kicker">06 · VENDORS</p><h2>Vendors</h2><p class="lede">One clean vendor master: tax IDs, bank details verified by callback, payment terms, and a risk flag on every change. Duplicate vendors are merged, never paid twice.</p></div><span class="stamp">DEMO DATA</span></div><div class="card" data-register="vendors"><h3>Vendors register</h3>
+<div class="regbar"><label>Search<input class="reg-q" data-reg="vendors" placeholder="Search vendors…"></label>
+<label>Status filter<select class="reg-f" data-reg="vendors"><option value="">All statuses</option><option>Invited</option><option>Verifying</option><option>Active</option></select></label>
+<label>Sort<select class="reg-s" data-reg="vendors"><option value="id">Sort: ID</option><option value="name">Sort: name</option><option value="status">Sort: status</option></select></label>
+<button class="btn ghost csv" data-reg="vendors">Export CSV</button></div>
+<div class="addbar"><label>Vendor ID<input id="add-vendors-id" placeholder="New ID"></label>
+<label>Vendor name<input id="add-vendors-name" placeholder="Name"></label>
+<label>Terms · rail<input id="add-vendors-detail" placeholder="Detail"></label>
+<button class="btn addrow" data-reg="vendors">Add row</button></div>
+<p class="msg" id="msg-vendors" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Vendor ID</th><th>Vendor</th><th>Terms · rail</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody-vendors"><tr data-id="VEN-101"><td class="mono">VEN-101</td><td>Northbeam Packaging Ltd</td><td>2/10 net 30 · bank transfer</td><td><span class="pill ok st">Active</span></td><td><button class="mini adv" data-reg="vendors">Advance</button></td></tr><tr data-id="VEN-102"><td class="mono">VEN-102</td><td>Delta Freight Lines</td><td>net 30 · bank transfer</td><td><span class="pill ok st">Active</span></td><td><button class="mini adv" data-reg="vendors">Advance</button></td></tr><tr data-id="VEN-103"><td class="mono">VEN-103</td><td>CloudNest Hosting</td><td>net 15 · card</td><td><span class="pill ok st">Active</span></td><td><button class="mini adv" data-reg="vendors">Advance</button></td></tr><tr data-id="VEN-104"><td class="mono">VEN-104</td><td>Sundarban Office Supplies</td><td>net 30 · bKash demo</td><td><span class="pill ok st">Active</span></td><td><button class="mini adv" data-reg="vendors">Advance</button></td></tr><tr data-id="VEN-105"><td class="mono">VEN-105</td><td>Padma Print Works</td><td>1/10 net 30 · Nagad demo</td><td><span class="pill warn st">Verifying</span></td><td><button class="mini adv" data-reg="vendors">Advance</button></td></tr><tr data-id="VEN-106"><td class="mono">VEN-106</td><td>Meghna Catering Co</td><td>net 7 · bank transfer</td><td><span class="pill warn st">Invited</span></td><td><button class="mini adv" data-reg="vendors">Advance</button></td></tr></tbody></table></div>
+<div class="empty" id="empty-vendors">No rows match — honest empty state. Clear the search or filter to see the register again.</div></div><div class="grid g3">
+<div class="card reveal"><h3>Vendor health</h3><ul class="checks"><li>Active vendors: 412 (demo)</li><li>Paid on time: 97.2% of invoices</li><li>Bank changes this month: 9, all callback-verified</li><li>Duplicate vendor records merged: 23</li></ul></div>
+<div class="card reveal"><h3>Terms that save money</h3><p>2/10 net 30 on INV-7781 is worth $249.60 — a 37.24% annualised return for paying 20 days early (lab 1, screen 19). SETTLARA flags every discount before it expires.</p><p><button class="mini" data-go="12">Early-pay discounts</button></p></div>
+<div class="card reveal"><h3>Small local vendors</h3><p class="bn">ছোট স্থানীয় বিক্রেতাদের জন্য bKash ও Nagad ডেমো রেল — ব্যাংক অ্যাকাউন্ট ছাড়াই নিরাপদ পেমেন্ট, প্রতিটি পেমেন্টে অডিট ট্রেইল।</p><p class="small">bKash / Nagad demo rails for small Bangladesh vendors, with the same approval evidence as bank transfers.</p></div>
+</div></section><section class="sec" data-screen="7"><div class="sechead"><div><p class="kicker">07 · ONBOARDING</p><h2>Vendor onboarding & bank verification</h2><p class="lede">New vendors self-register tax and bank details, but no bank detail goes live without a callback to a number already on file. This is the single control that stops invoice-redirection fraud.</p></div><span class="stamp">DEMO DATA</span></div><div class="card" data-register="bankchanges"><h3>Bank-detail changes register</h3>
+<div class="regbar"><label>Search<input class="reg-q" data-reg="bankchanges" placeholder="Search bankchanges…"></label>
+<label>Status filter<select class="reg-f" data-reg="bankchanges"><option value="">All statuses</option><option>Requested</option><option>Callback pending</option><option>Verified</option></select></label>
+<label>Sort<select class="reg-s" data-reg="bankchanges"><option value="id">Sort: ID</option><option value="name">Sort: name</option><option value="status">Sort: status</option></select></label>
+<button class="btn ghost csv" data-reg="bankchanges">Export CSV</button></div>
+<div class="addbar"><label>Change ID<input id="add-bankchanges-id" placeholder="New ID"></label>
+<label>Vendor<input id="add-bankchanges-name" placeholder="Name"></label>
+<label>What changed<input id="add-bankchanges-detail" placeholder="Detail"></label>
+<button class="btn addrow" data-reg="bankchanges">Add row</button></div>
+<p class="msg" id="msg-bankchanges" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Change ID</th><th>Vendor</th><th>What changed</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody-bankchanges"><tr data-id="BKC-301"><td class="mono">BKC-301</td><td>Northbeam Packaging Ltd</td><td>Bank account · callback verified</td><td><span class="pill ok st">Verified</span></td><td><button class="mini adv" data-reg="bankchanges">Advance</button></td></tr><tr data-id="BKC-302"><td class="mono">BKC-302</td><td>Padma Print Works</td><td>Nagad demo number · callback pending</td><td><span class="pill warn st">Callback pending</span></td><td><button class="mini adv" data-reg="bankchanges">Advance</button></td></tr><tr data-id="BKC-303"><td class="mono">BKC-303</td><td>Delta Freight Lines</td><td>Branch routing code</td><td><span class="pill warn st">Requested</span></td><td><button class="mini adv" data-reg="bankchanges">Advance</button></td></tr><tr data-id="BKC-298"><td class="mono">BKC-298</td><td>CloudNest Hosting</td><td>Card on file rotated</td><td><span class="pill ok st">Verified</span></td><td><button class="mini adv" data-reg="bankchanges">Advance</button></td></tr><tr data-id="BKC-297"><td class="mono">BKC-297</td><td>Sundarban Office Supplies</td><td>bKash demo number</td><td><span class="pill ok st">Verified</span></td><td><button class="mini adv" data-reg="bankchanges">Advance</button></td></tr></tbody></table></div>
+<div class="empty" id="empty-bankchanges">No rows match — honest empty state. Clear the search or filter to see the register again.</div></div><div class="grid g2">
+<div class="card reveal"><h3>Verify a bank change (demo)</h3>
+<label>Vendor<input id="bankVendor" value="Padma Print Works"></label>
+<label>Callback mobile (BD)<input id="bankMobile" value="01712345678"></label>
+<label class="switch"><input type="checkbox" id="bankCallback"> Callback completed to number on file</label>
+<p><button class="btn" id="bankBtn">Activate new bank details</button></p>
+<p class="msg" id="bankMsg" role="status"></p>
+<p class="small">Without the callback tick, activation is refused. A bad mobile number is refused too.</p></div>
+<div class="card reveal"><h3>Onboarding checklist</h3><ul class="checks">
+<li>Trade licence / tax ID collected and checked</li>
+<li>Bank proof matched to legal vendor name</li>
+<li>Callback to a known number — never the number on the request</li>
+<li>First payment held 24h after any bank change</li>
+<li>Change logged in audit trail with both people named</li></ul>
+<p><button class="mini" data-go="21">Callback letter EN/Bangla</button></p></div>
+</div></section><section class="sec" data-screen="8"><div class="sechead"><div><p class="kicker">08 · PURCHASE ORDERS</p><h2>Purchase orders</h2><p class="lede">No PO, no pay — with a polite exception path for emergencies. POs carry budget codes, so spend is committed before the invoice arrives, not discovered after.</p></div><span class="stamp">DEMO DATA</span></div><div class="card" data-register="pos"><h3>Purchase orders register</h3>
+<div class="regbar"><label>Search<input class="reg-q" data-reg="pos" placeholder="Search pos…"></label>
+<label>Status filter<select class="reg-f" data-reg="pos"><option value="">All statuses</option><option>Draft</option><option>Issued</option><option>Received</option><option>Closed</option></select></label>
+<label>Sort<select class="reg-s" data-reg="pos"><option value="id">Sort: ID</option><option value="name">Sort: name</option><option value="status">Sort: status</option></select></label>
+<button class="btn ghost csv" data-reg="pos">Export CSV</button></div>
+<div class="addbar"><label>PO number<input id="add-pos-id" placeholder="New ID"></label>
+<label>Vendor<input id="add-pos-name" placeholder="Name"></label>
+<label>Amount · budget<input id="add-pos-detail" placeholder="Detail"></label>
+<button class="btn addrow" data-reg="pos">Add row</button></div>
+<p class="msg" id="msg-pos" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>PO</th><th>Vendor</th><th>Amount · budget</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody-pos"><tr data-id="PO-3310"><td class="mono">PO-3310</td><td>Northbeam Packaging Ltd</td><td>$12,480.00 · raw materials</td><td><span class="pill ok st">Received</span></td><td><button class="mini adv" data-reg="pos">Advance</button></td></tr><tr data-id="PO-3314"><td class="mono">PO-3314</td><td>Delta Freight Lines</td><td>$8,400.00 · logistics</td><td><span class="pill ok st">Received</span></td><td><button class="mini adv" data-reg="pos">Advance</button></td></tr><tr data-id="PO-3290"><td class="mono">PO-3290</td><td>CloudNest Hosting</td><td>$3,269.60 · SaaS & cloud</td><td><span class="pill ok st">Closed</span></td><td><button class="mini adv" data-reg="pos">Advance</button></td></tr><tr data-id="PO-3318"><td class="mono">PO-3318</td><td>Sundarban Office Supplies</td><td>$1,240.00 · utilities & rent</td><td><span class="pill warn st">Issued</span></td><td><button class="mini adv" data-reg="pos">Advance</button></td></tr><tr data-id="PO-3321"><td class="mono">PO-3321</td><td>Padma Print Works</td><td>$2,915.50 · services</td><td><span class="pill warn st">Issued</span></td><td><button class="mini adv" data-reg="pos">Advance</button></td></tr><tr data-id="PO-3324"><td class="mono">PO-3324</td><td>Meghna Catering Co</td><td>$640.00 · services</td><td><span class="pill warn st">Draft</span></td><td><button class="mini adv" data-reg="pos">Advance</button></td></tr></tbody></table></div>
+<div class="empty" id="empty-pos">No rows match — honest empty state. Clear the search or filter to see the register again.</div></div><div class="grid g3">
+<div class="card reveal"><h3>Budget check</h3><p>PO-3310 committed $12,480.00 against the raw-materials budget ($6.324M/mo category). Over-budget POs need a budget owner before issue.</p></div>
+<div class="card reveal"><h3>Blanket POs</h3><p>Recurring services (SaaS &amp; cloud, $3.348M/mo) run on blanket POs with monthly drawdowns — invoices still match, humans still approve.</p></div>
+<div class="card reveal"><h3>Emergency path</h3><p>Urgent spend without a PO is allowed once, flagged, and reviewed weekly. The flag is the control; silence is the risk.</p></div>
+</div></section><section class="sec" data-screen="9"><div class="sechead"><div><p class="kicker">09 · GOODS RECEIPTS</p><h2>Goods receipts</h2><p class="lede">Warehouse confirms what actually arrived. GRN-1184 closed the loop on INV-7781: 40t board, 18,000 cartons, freight delivered — quantities match PO-3310 line for line.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="card reveal"><h3>Receipts this week (demo)</h3><div class="tblwrap"><table><thead><tr><th>GRN</th><th>PO</th><th>Vendor</th><th>Lines</th><th>Status</th></tr></thead><tbody>
+<tr><td class="mono">GRN-1184</td><td class="mono">PO-3310</td><td>Northbeam Packaging Ltd</td><td>3 / 3</td><td><span class="pill ok">Received</span></td></tr>
+<tr><td class="mono">GRN-1189</td><td class="mono">PO-3314</td><td>Delta Freight Lines</td><td>2 / 2</td><td><span class="pill ok">Received</span></td></tr>
+<tr><td class="mono">GRN-1192</td><td class="mono">PO-3326</td><td>Padma Print Works</td><td>4 / 5</td><td><span class="pill warn">Partial</span></td></tr>
+<tr><td class="mono">—</td><td class="mono">PO-3325</td><td>Sundarban Office Supplies</td><td>0 / 2</td><td><span class="pill bad">Awaiting</span></td></tr>
+</tbody></table></div>
+<p class="small">Partial receipts pay partially: matched lines flow, missing lines wait. No receipt, no payment — the invoice is held, not lost.</p></div>
+<div class="grid g3">
+<div class="card reveal"><h3>Scan to receive</h3><p>Dock staff scan the delivery note; quantities pre-fill from the PO and differences need a reason code.</p></div>
+<div class="card reveal"><h3>Quality holds</h3><p>Damaged goods go on quality hold; the invoice line is blocked until replacement or credit note.</p></div>
+<div class="card reveal"><h3>Services receipt</h3><p>Services are receipted by the budget owner confirming delivery — same evidence, no warehouse needed.</p></div>
+</div></section><section class="sec" data-screen="10"><div class="sechead"><div><p class="kicker">10 · PAYMENT BATCHES</p><h2>Payment batches</h2><p class="lede">Approved invoices are grouped into batches by rail and due date. A batch cannot include an invoice without final approval, and no invoice can be paid twice — the system refuses both, with reasons.</p></div><span class="stamp">DEMO DATA</span></div><div class="card" data-register="batches"><h3>Payment batches register</h3>
+<div class="regbar"><label>Search<input class="reg-q" data-reg="batches" placeholder="Search batches…"></label>
+<label>Status filter<select class="reg-f" data-reg="batches"><option value="">All statuses</option><option>Draft</option><option>Approved</option><option>Sent</option><option>Settled</option></select></label>
+<label>Sort<select class="reg-s" data-reg="batches"><option value="id">Sort: ID</option><option value="name">Sort: name</option><option value="status">Sort: status</option></select></label>
+<button class="btn ghost csv" data-reg="batches">Export CSV</button></div>
+<div class="addbar"><label>Batch ID<input id="add-batches-id" placeholder="New ID"></label>
+<label>Rail · entity<input id="add-batches-name" placeholder="Name"></label>
+<label>Invoices · total<input id="add-batches-detail" placeholder="Detail"></label>
+<button class="btn addrow" data-reg="batches">Add row</button></div>
+<p class="msg" id="msg-batches" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Batch</th><th>Rail · entity</th><th>Invoices · total</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody-batches"><tr data-id="BAT-881"><td class="mono">BAT-881</td><td>Bank transfer · Dhaka</td><td>214 invoices · $412,300.00</td><td><span class="pill ok st">Approved</span></td><td><button class="mini adv" data-reg="batches">Advance</button></td></tr><tr data-id="BAT-882"><td class="mono">BAT-882</td><td>Card · Dhaka</td><td>96 invoices · $88,410.00</td><td><span class="pill warn st">Draft</span></td><td><button class="mini adv" data-reg="batches">Advance</button></td></tr><tr data-id="BAT-879"><td class="mono">BAT-879</td><td>Wire · Singapore</td><td>31 invoices · $196,020.00</td><td><span class="pill ok st">Settled</span></td><td><button class="mini adv" data-reg="batches">Advance</button></td></tr><tr data-id="BAT-880"><td class="mono">BAT-880</td><td>Cheque · Dhaka</td><td>44 invoices · $37,650.00</td><td><span class="pill warn st">Sent</span></td><td><button class="mini adv" data-reg="batches">Advance</button></td></tr><tr data-id="BAT-883"><td class="mono">BAT-883</td><td>bKash demo · Dhaka</td><td>58 invoices · $9,240.00</td><td><span class="pill warn st">Draft</span></td><td><button class="mini adv" data-reg="batches">Advance</button></td></tr></tbody></table></div>
+<div class="empty" id="empty-batches">No rows match — honest empty state. Clear the search or filter to see the register again.</div></div><div class="grid g2">
+<div class="card reveal"><h3>Pay one invoice (demo)</h3>
+<label>Invoice<input id="payInv" value="INV-7781"></label>
+<label>Approval state<select id="payState"><option value="pending">In approval (not final)</option><option value="approved">Final approval complete</option></select></label>
+<label>Amount $<input id="payAmt" type="number" value="12230.40" step="0.01"></label>
+<p><button class="btn" id="payOneBtn">Release payment</button></p>
+<p class="msg" id="payOneMsg" role="status"></p>
+<p class="small">INV-7702 is already paid — try paying it again. INV-7781 at the early-pay amount is $12,230.40 after the $249.60 discount.</p></div>
+<div class="card reveal"><h3>Batch maths (lab 5 preview)</h3><ul class="checks">
+<li>INV-7781 early-pay · $12,230.40</li>
+<li>INV-7782 Delta Freight · $8,400.00</li>
+<li>INV-7783 CloudNest · $3,269.60</li>
+<li><b>Batch total · $23,900.00</b></li></ul>
+<p><button class="mini" data-go="19">Open AP labs</button></p></div>
+</div></section><section class="sec" data-screen="11"><div class="sechead"><div><p class="kicker">11 · RAILS & SCHEDULING</p><h2>Payment rails & scheduling</h2><p class="lede">Bank transfer carries 62% of invoices (7,750), card 18% (2,250), wire 12% (1,500), cheque 8% (1,000). Scheduling pays on the discount date or the due date — never early without a reason, never late by accident.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="grid g2">
+<div class="card reveal"><h3>Rails mix · 12,500 invoices</h3><div class="bar-row"><span>Bank transfer</span><span class="bar-track"><span class="bar-fill" style="display:block;width:62%;background:var(--blue)"></span></span><span class="mono">62% · 7,750</span></div><div class="bar-row"><span>Card</span><span class="bar-track"><span class="bar-fill" style="display:block;width:18%;background:#5a6bff"></span></span><span class="mono">18% · 2,250</span></div><div class="bar-row"><span>Wire</span><span class="bar-track"><span class="bar-fill" style="display:block;width:12%;background:#93a0ff"></span></span><span class="mono">12% · 1,500</span></div><div class="bar-row"><span>Cheque</span><span class="bar-track"><span class="bar-fill" style="display:block;width:8%;background:var(--chart)"></span></span><span class="mono">8% · 1,000</span></div>
+<p class="small">62 + 18 + 12 + 8 = 100%. Bangladesh small-vendor payments ride bKash and Nagad demo rails inside the bank-transfer share for the Dhaka entity.</p></div>
+<div class="card reveal"><h3>Schedule INV-7781 (demo)</h3>
+<label>Pay on<select id="schedWhen"><option value="discount">Day 10 — discount date, pay $12,230.40</option><option value="net">Day 30 — net date, pay $12,480.00</option><option value="today">Today — no discount, cash leaves early</option></select></label>
+<p><button class="btn" id="schedBtn">Schedule payment</button></p>
+<p class="msg" id="schedMsg" role="status"></p>
+<p class="small">Paying today without a discount wastes working capital; SETTLARA warns before it allows it.</p></div>
+</div>
+<div class="grid g3">
+<div class="card reveal"><h3>Bank transfer</h3><p>Default rail. Same-day local, batch files with dual release.</p></div>
+<div class="card reveal"><h3>Card</h3><p>SaaS &amp; cloud ($3.348M/mo) on virtual cards with per-vendor limits.</p></div>
+<div class="card reveal"><h3>Wire &amp; cheque</h3><p>Cross-border wires for imports; cheques shrinking 8% and falling, printed with positive-pay.</p></div>
+</div></section><section class="sec" data-screen="12"><div class="sechead"><div><p class="kicker">12 · EARLY-PAY</p><h2>Early-pay discounts</h2><p class="lede">2/10 net 30 means: pay in 10 days, take 2% off. On INV-7781 that is $249.60 for paying 20 days early — 37.24% annualised. SETTLARA queues every discount before it expires.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="card reveal"><h3>Discount queue (demo)</h3><div class="tblwrap"><table><thead><tr><th>Invoice</th><th>Vendor</th><th>Terms</th><th>Discount</th><th>Pay early</th><th>Annualised</th></tr></thead><tbody>
+<tr><td class="mono">INV-7781</td><td>Northbeam Packaging Ltd</td><td class="mono">2/10 net 30</td><td class="mono">$249.60</td><td class="mono">$12,230.40</td><td class="mono">37.24%</td></tr>
+<tr><td class="mono">INV-7785</td><td>Padma Print Works</td><td class="mono">1/10 net 30</td><td class="mono">$29.16</td><td class="mono">$2,886.34</td><td class="mono">18.43%</td></tr>
+<tr><td class="mono">INV-7793</td><td>Delta Freight Lines</td><td class="mono">2/15 net 45</td><td class="mono">$168.00</td><td class="mono">$8,232.00</td><td class="mono">24.83%</td></tr>
+</tbody></table></div>
+<p class="small">Annualised = (discount ÷ (100 − discount)) × (365 ÷ days early). For INV-7781: (2/98) × (365/20) = 37.24%. Compare with your cost of capital before paying early — lab 1 shows the maths.</p>
+<p><button class="btn chart" data-go="19">Run the discount lab</button></p></div>
+<div class="grid g3">
+<div class="card tick reveal"><p class="kpilabel">Discounts captured / mo</p><p class="kpi">$41,280</p><p class="small">Demo figure across all entities.</p></div>
+<div class="card tick ch reveal"><p class="kpilabel">Discounts missed</p><p class="kpi">$1,940</p><p class="small">Mostly late approvals — cycle is 1.8 days and falling.</p></div>
+<div class="card tick reveal"><p class="kpilabel">Rule</p><p class="kpi">≥ 15%</p><p class="small">Auto-schedule early-pay when annualised return clears 15% and cash allows.</p></div>
+</div></section><section class="sec" data-screen="13"><div class="sechead"><div><p class="kicker">13 · EXCEPTIONS</p><h2>Exceptions & duplicates shield</h2><p class="lede">2,750 exceptions a month (22% of 12,500) get a named owner, a reason code and a clock. Duplicates are stopped before approval — the cheapest fraud control there is.</p></div><span class="stamp">DEMO DATA</span></div><div class="card" data-register="exceptions"><h3>Exceptions register</h3>
+<div class="regbar"><label>Search<input class="reg-q" data-reg="exceptions" placeholder="Search exceptions…"></label>
+<label>Status filter<select class="reg-f" data-reg="exceptions"><option value="">All statuses</option><option>Open</option><option>In review</option><option>Resolved</option></select></label>
+<label>Sort<select class="reg-s" data-reg="exceptions"><option value="id">Sort: ID</option><option value="name">Sort: name</option><option value="status">Sort: status</option></select></label>
+<button class="btn ghost csv" data-reg="exceptions">Export CSV</button></div>
+<div class="addbar"><label>Exception ID<input id="add-exceptions-id" placeholder="New ID"></label>
+<label>Invoice · vendor<input id="add-exceptions-name" placeholder="Name"></label>
+<label>Reason<input id="add-exceptions-detail" placeholder="Detail"></label>
+<button class="btn addrow" data-reg="exceptions">Add row</button></div>
+<p class="msg" id="msg-exceptions" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Exception</th><th>Invoice · vendor</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody-exceptions"><tr data-id="EXC-901"><td class="mono">EXC-901</td><td>INV-7791 · Padma Print Works</td><td>Amount 9.1% over PO — beyond 2% tolerance</td><td><span class="pill warn st">Open</span></td><td><button class="mini adv" data-reg="exceptions">Advance</button></td></tr><tr data-id="EXC-902"><td class="mono">EXC-902</td><td>INV-7781 · Northbeam Packaging Ltd</td><td>Duplicate submission blocked at capture</td><td><span class="pill ok st">Resolved</span></td><td><button class="mini adv" data-reg="exceptions">Advance</button></td></tr><tr data-id="EXC-903"><td class="mono">EXC-903</td><td>INV-7790 · Sundarban Office Supplies</td><td>No goods receipt yet</td><td><span class="pill warn st">In review</span></td><td><button class="mini adv" data-reg="exceptions">Advance</button></td></tr><tr data-id="EXC-904"><td class="mono">EXC-904</td><td>INV-7794 · Delta Freight Lines</td><td>Bank details changed 12h ago — held 24h</td><td><span class="pill warn st">Open</span></td><td><button class="mini adv" data-reg="exceptions">Advance</button></td></tr><tr data-id="EXC-905"><td class="mono">EXC-905</td><td>INV-7795 · CloudNest Hosting</td><td>Tax ID mismatch on invoice</td><td><span class="pill warn st">In review</span></td><td><button class="mini adv" data-reg="exceptions">Advance</button></td></tr></tbody></table></div>
+<div class="empty" id="empty-exceptions">No rows match — honest empty state. Clear the search or filter to see the register again.</div></div><div class="grid g3">
+<div class="card reveal"><h3>Duplicate logic</h3><ul class="checks"><li>Same vendor + same invoice number → refused</li><li>Same vendor + same amount + same date → flagged</li><li>Same bank account, two vendor names → flagged</li><li>Credit note matching a paid invoice → routed</li></ul></div>
+<div class="card reveal"><h3>Exception ageing</h3><p class="kpi">2,750</p><p class="small">Exceptions a month at 12 minutes each = 550 hours (lab 4). Cutting exceptions is cutting headcount pressure, not quality.</p></div>
+<div class="card reveal"><h3>Fraud patterns</h3><p>Bank-change + urgent payment + new contact is the classic redirection pattern. Any two together freeze the payment for callback verification.</p></div>
+</div></section><section class="sec" data-screen="14"><div class="sechead"><div><p class="kicker">14 · ANALYTICS</p><h2>Spend analytics</h2><p class="lede">$18.6M a month across five categories, 412 vendors and four entities. Analytics answers three questions: where does money go, who do we depend on, and what did we save?</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="grid g2">
+<div class="card reveal"><h3>Category mix · $18.6M/mo</h3><div class="bar-row"><span>Raw materials</span><span class="bar-track"><span class="bar-fill" style="display:block;width:34%;background:var(--blue)"></span></span><span class="mono">34% · $6.324M</span></div><div class="bar-row"><span>Logistics</span><span class="bar-track"><span class="bar-fill" style="display:block;width:22%;background:#5a6bff"></span></span><span class="mono">22% · $4.092M</span></div><div class="bar-row"><span>SaaS & cloud</span><span class="bar-track"><span class="bar-fill" style="display:block;width:18%;background:#93a0ff"></span></span><span class="mono">18% · $3.348M</span></div><div class="bar-row"><span>Services</span><span class="bar-track"><span class="bar-fill" style="display:block;width:16%;background:var(--chart)"></span></span><span class="mono">16% · $2.976M</span></div><div class="bar-row"><span>Utilities & rent</span><span class="bar-track"><span class="bar-fill" style="display:block;width:10%;background:#0b1026"></span></span><span class="mono">10% · $1.860M</span></div>
+<p class="small">Raw materials $6.324M (34%) · Logistics $4.092M (22%) · SaaS &amp; cloud $3.348M (18%) · Services $2.976M (16%) · Utilities &amp; rent $1.860M (10%). Sums to 100% / $18.600M.</p></div>
+<div class="card reveal"><h3>Top vendors (demo)</h3><div class="tblwrap"><table><thead><tr><th>Vendor</th><th>Spend/mo</th><th>On-time</th></tr></thead><tbody>
+<tr><td>Northbeam Packaging Ltd</td><td class="mono">$412,000</td><td class="mono">98.1%</td></tr>
+<tr><td>Delta Freight Lines</td><td class="mono">$356,500</td><td class="mono">96.4%</td></tr>
+<tr><td>CloudNest Hosting</td><td class="mono">$298,200</td><td class="mono">99.0%</td></tr>
+<tr><td>Padma Print Works</td><td class="mono">$121,750</td><td class="mono">95.8%</td></tr>
+</tbody></table></div><p class="small">Overall on-time payment 97.2%. Concentration above 10% with one vendor triggers a dual-sourcing review.</p></div>
+</div>
+<div class="grid g3">
+<div class="card tick reveal"><p class="kpilabel">Cost per invoice</p><p class="kpi">$3.60</p><p class="small">Automated, vs $15.00 manual — saving $11.40 × 12,500 = $142,500/mo (lab 2).</p></div>
+<div class="card tick ch reveal"><p class="kpilabel">Touchless rate</p><p class="kpi">78%</p><p class="small">9,750 of 12,500 invoices need no human touch.</p></div>
+<div class="card tick reveal"><p class="kpilabel">Avg invoice</p><p class="kpi">$1,488</p><p class="small">$18.6M ÷ 12,500 invoices.</p></div>
+</div></section><section class="sec" data-screen="15"><div class="sechead"><div><p class="kicker">15 · CASH FLOW</p><h2>Cash-flow / DPO forecast</h2><p class="lede">AP balance $24.8M against $18.6M monthly spend is 40 days payable outstanding. The forecast shows what leaves the bank each week if discounts are taken and due dates honoured.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="grid g2">
+<div class="card reveal"><h3>DPO maths, open</h3><p class="mono">DPO = AP balance ÷ monthly spend × 30<br>= $24.8M ÷ $18.6M × 30<br>= 1.3333 × 30 = <b>40.0 days</b></p>
+<p class="small">Stretching DPO by paying late damages vendor trust and loses discounts; SETTLARA holds 40 days by scheduling, not by stalling. On-time stays 97.2%.</p>
+<p><button class="mini" data-go="19">DPO lab</button></p></div>
+<div class="card reveal"><h3>Next 4 weeks out (demo)</h3><div class="bar-row"><span>Week 1</span><span class="bar-track"><span class="bar-fill" style="display:block;width:24%;background:var(--blue)"></span></span><span class="mono">24% · $4.46M</span></div><div class="bar-row"><span>Week 2</span><span class="bar-track"><span class="bar-fill" style="display:block;width:27%;background:#5a6bff"></span></span><span class="mono">27% · $5.02M</span></div><div class="bar-row"><span>Week 3</span><span class="bar-track"><span class="bar-fill" style="display:block;width:23%;background:#93a0ff"></span></span><span class="mono">23% · $4.28M</span></div><div class="bar-row"><span>Week 4</span><span class="bar-track"><span class="bar-fill" style="display:block;width:26%;background:var(--chart)"></span></span><span class="mono">26% · $4.84M</span></div>
+<p class="small">24 + 27 + 23 + 26 = 100% of $18.6M monthly spend. Discount dates pull week-2 payments forward on purpose.</p></div>
+</div>
+<div class="grid g3">
+<div class="card reveal"><h3>Cash guardrail</h3><p>Early-pay auto-scheduling pauses if forecast cash falls below the floor you set. Discounts never overdraw the account.</p></div>
+<div class="card reveal"><h3>Scenario toggle</h3><p>Model net-30 → net-45 terms: DPO 40 → 55 days frees roughly $9.3M one-time working capital (demo maths, screen 19).</p></div>
+<div class="card reveal"><h3>Vendor view</h3><p>Vendors see their payment date in the portal — fewer “where is my payment?” emails for everyone.</p></div>
+</div></section><section class="sec" data-screen="16"><div class="sechead"><div><p class="kicker">16 · ENTITIES</p><h2>Multi-entity & currencies</h2><p class="lede">Dhaka, Chattogram, Singapore and Dubai entities share one AP ledger with separate books. Invoices keep their currency; reporting converts at the day rate, demo USD/BDT 122.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="card reveal"><h3>Entities (demo)</h3><div class="tblwrap"><table><thead><tr><th>Entity</th><th>Books</th><th>Invoices/mo</th><th>Rails</th></tr></thead><tbody>
+<tr><td>Dhaka (HQ)</td><td class="mono">BDT</td><td class="mono">7,400</td><td>Bank · bKash demo · Nagad demo · cheque</td></tr>
+<tr><td>Chattogram plant</td><td class="mono">BDT</td><td class="mono">2,650</td><td>Bank · cheque</td></tr>
+<tr><td>Singapore</td><td class="mono">USD</td><td class="mono">1,580</td><td>Bank · wire · card</td></tr>
+<tr><td>Dubai</td><td class="mono">USD</td><td class="mono">870</td><td>Wire · card</td></tr>
+</tbody></table></div>
+<p class="small">7,400 + 2,650 + 1,580 + 870 = 12,500 invoices/mo. Intercompany invoices net off monthly instead of moving cash in circles.</p></div>
+<div class="grid g3">
+<div class="card reveal"><h3>Currency toggle</h3><p>Use USD $ / BDT ৳ in the top bar. Demo rate 122: kit $87 = ৳10,614. Persisted on this device.</p></div>
+<div class="card reveal"><h3>Tax by entity</h3><p>VAT / withholding rules attach to the entity, so a Dhaka invoice and a Singapore invoice code themselves correctly.</p></div>
+<div class="card reveal"><h3>Consolidation</h3><p>Group AP $24.8M, DPO 40 days, one close calendar across entities.</p></div>
+</div></section><section class="sec" data-screen="17"><div class="sechead"><div><p class="kicker">17 · ACCOUNTING SYNC</p><h2>Accounting sync & GL coding</h2><p class="lede">Every approved invoice posts to the general ledger with category, entity, tax and cost centre — nightly, with a reconciliation report that must balance to zero difference.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="card reveal"><h3>GL coding for INV-7781</h3><div class="tblwrap"><table><thead><tr><th>Line</th><th>GL</th><th>Category</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Corrugated board</td><td class="mono">5100</td><td>Raw materials</td><td class="mono">$7,200.00</td></tr>
+<tr><td>Printed cartons</td><td class="mono">5100</td><td>Raw materials</td><td class="mono">$3,480.00</td></tr>
+<tr><td>Freight in</td><td class="mono">5200</td><td>Logistics</td><td class="mono">$1,800.00</td></tr>
+<tr><td>Early-pay discount taken</td><td class="mono">4900</td><td>Discount income</td><td class="mono">−$249.60</td></tr>
+</tbody></table></div>
+<p class="small">Net posting $12,230.40 — exactly the early-pay amount. Category totals roll up to the $18.6M mix on screen 14.</p></div>
+<div class="grid g3">
+<div class="card reveal"><h3>Auto-coding</h3><p>Vendor + line keywords suggest GL codes; humans confirm exceptions. Accuracy 96% first pass (demo).</p></div>
+<div class="card reveal"><h3>Sync status</h3><p class="kpi">0 diff</p><p class="small">Last nightly sync: 12,500 invoices, AP subledger = GL control account.</p></div>
+<div class="card reveal"><h3>Close pack</h3><p>Ageing, accruals, unmatched receipts and discount log in one export for month-end.</p></div>
+</div></section><section class="sec" data-screen="18"><div class="sechead"><div><p class="kicker">18 · AUDIT</p><h2>Audit trail & controls</h2><p class="lede">Every capture, match, approval, bank change and payment is logged with person, time and evidence. Auditors get read-only access; nothing is edited, corrections are new entries.</p></div><span class="stamp">DEMO DATA</span></div><div class="card" data-register="audit"><h3>Audit register</h3>
+<div class="regbar"><label>Search<input class="reg-q" data-reg="audit" placeholder="Search audit…"></label>
+<label>Status filter<select class="reg-f" data-reg="audit"><option value="">All statuses</option><option>Logged</option><option>Reviewed</option><option>Sealed</option></select></label>
+<label>Sort<select class="reg-s" data-reg="audit"><option value="id">Sort: ID</option><option value="name">Sort: name</option><option value="status">Sort: status</option></select></label>
+<button class="btn ghost csv" data-reg="audit">Export CSV</button></div>
+<div class="addbar"><label>Event ID<input id="add-audit-id" placeholder="New ID"></label>
+<label>Event<input id="add-audit-name" placeholder="Name"></label>
+<label>Who · evidence<input id="add-audit-detail" placeholder="Detail"></label>
+<button class="btn addrow" data-reg="audit">Add row</button></div>
+<p class="msg" id="msg-audit" role="status"></p>
+<div class="tblwrap"><table><thead><tr><th>Event ID</th><th>Event</th><th>Who · evidence</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody-audit"><tr data-id="AUD-7001"><td class="mono">AUD-7001</td><td>INV-7781 captured via email OCR</td><td>System · PDF hash stored</td><td><span class="pill ok st">Sealed</span></td><td><button class="mini adv" data-reg="audit">Advance</button></td></tr><tr data-id="AUD-7002"><td class="mono">AUD-7002</td><td>INV-7781 three-way matched PO-3310/GRN-1184</td><td>System · variance $0.00</td><td><span class="pill ok st">Sealed</span></td><td><button class="mini adv" data-reg="audit">Advance</button></td></tr><tr data-id="AUD-7003"><td class="mono">AUD-7003</td><td>INV-7781 submitted for approval</td><td>Arif Chowdhury</td><td><span class="pill warn st">Reviewed</span></td><td><button class="mini adv" data-reg="audit">Advance</button></td></tr><tr data-id="AUD-7004"><td class="mono">AUD-7004</td><td>Bank change BKC-301 callback verified</td><td>Farhana Rahman · call logged</td><td><span class="pill ok st">Sealed</span></td><td><button class="mini adv" data-reg="audit">Advance</button></td></tr><tr data-id="AUD-7005"><td class="mono">AUD-7005</td><td>Duplicate INV-7781 submission blocked</td><td>System · same vendor + number</td><td><span class="pill warn st">Reviewed</span></td><td><button class="mini adv" data-reg="audit">Advance</button></td></tr><tr data-id="AUD-7006"><td class="mono">AUD-7006</td><td>Batch BAT-879 settled by wire</td><td>Tanvir Hasan · dual release</td><td><span class="pill ok st">Sealed</span></td><td><button class="mini adv" data-reg="audit">Advance</button></td></tr></tbody></table></div>
+<div class="empty" id="empty-audit">No rows match — honest empty state. Clear the search or filter to see the register again.</div></div><div class="grid g3">
+<div class="card reveal"><h3>Controls that refuse</h3><ul class="checks">
+<li>Duplicate invoice number for same vendor — refused</li>
+<li>Invoice vs PO mismatch beyond 2% tolerance — refused</li>
+<li>Approver = submitter (segregation of duties) — refused</li>
+<li>Bank change without callback verification — refused</li>
+<li>Pay before final approval — refused</li>
+<li>Double payment of same invoice — refused</li></ul></div>
+<div class="card reveal"><h3>Access</h3><p>Role-based: capture, approve, pay and administer are four different hats. Nobody wears approve + pay on the same invoice.</p></div>
+<div class="card reveal"><h3>Retention</h3><p>Invoice images, match evidence and logs retained per entity policy, exportable for tax audit in one pack.</p></div>
+</div></section><section class="sec" data-screen="19"><div class="sechead"><div><p class="kicker">19 · AP LABS</p><h2>AP labs — open maths</h2><p class="lede">Five calculators with the hero numbers prefilled. Every formula is shown; invalid inputs are refused with reasons. Demo maths, not financial advice.</p></div><span class="stamp">DEMO DATA</span></div><div class="grid g2"><div class="card reveal" data-lab="earlypay"><h3>Lab A · Early-pay discount</h3><label>Invoice amount $<input id="labA-amt" type="number" step="any" value="12480"></label><label>Discount %<input id="labA-pct" type="number" step="any" value="2"></label><label>Days early<input id="labA-days" type="number" step="any" value="20"></label><p><button class="btn labBtn" data-lab="A">Calculate</button></p><p class="msg" id="labA-msg" role="status"></p><div id="labA-out" class="mono">$12,480.00 × 2% = $249.60 discount · pay early $12,230.40 · annualised (2/98) × (365/20) = 37.24%</div><p class="small">INV-7781 terms 2/10 net 30: pay 20 days early, save $249.60.</p></div><div class="card reveal" data-lab="cost"><h3>Lab B · Cost per invoice</h3><label>Manual cost $<input id="labB-manual" type="number" step="any" value="15"></label><label>Automated cost $<input id="labB-auto" type="number" step="any" value="3.60"></label><label>Invoices / month<input id="labB-vol" type="number" step="any" value="12500"></label><p><button class="btn labBtn" data-lab="B">Calculate</button></p><p class="msg" id="labB-msg" role="status"></p><div id="labB-out" class="mono">Saving $15.00 − $3.60 = $11.40 per invoice × 12,500 = $142,500/mo</div><p class="small">Keying, chasing approvals and fixing errors is where the $15.00 goes.</p></div><div class="card reveal" data-lab="dpo"><h3>Lab C · Days payable outstanding</h3><label>AP balance $M<input id="labC-ap" type="number" step="any" value="24.8"></label><label>Monthly spend $M<input id="labC-spend" type="number" step="any" value="18.6"></label><p><button class="btn labBtn" data-lab="C">Calculate</button></p><p class="msg" id="labC-msg" role="status"></p><div id="labC-out" class="mono">DPO = $24.8M ÷ $18.6M × 30 = 40.0 days</div><p class="small">40 days average from invoice to payment across 12,500 invoices.</p></div><div class="card reveal" data-lab="touchless"><h3>Lab D · Touchless rate & exception hours</h3><label>Invoices / month<input id="labD-vol" type="number" step="any" value="12500"></label><label>Touchless %<input id="labD-pct" type="number" step="any" value="78"></label><label>Minutes per exception<input id="labD-min" type="number" step="any" value="12"></label><p><button class="btn labBtn" data-lab="D">Calculate</button></p><p class="msg" id="labD-msg" role="status"></p><div id="labD-out" class="mono">12,500 × 78% = 9,750 touchless · 2,750 exceptions × 12 min = 550 hours</div><p class="small">Exceptions are 22% of volume and nearly all of the manual work.</p></div><div class="card reveal" data-lab="batch"><h3>Lab E · Payment batch total</h3><label>Invoice 1 $ (INV-7781 early-pay)<input id="labE-a" type="number" step="any" value="12230.40"></label><label>Invoice 2 $ (INV-7782)<input id="labE-b" type="number" step="any" value="8400"></label><label>Invoice 3 $ (INV-7783)<input id="labE-c" type="number" step="any" value="3269.60"></label><p><button class="btn labBtn" data-lab="E">Calculate</button></p><p class="msg" id="labE-msg" role="status"></p><div id="labE-out" class="mono">$12,230.40 + $8,400.00 + $3,269.60 = $23,900.00 batch total</div><p class="small">One batch, three approved invoices, one dual release.</p></div><div class="card reveal"><h3>Reading the labs</h3><ul class="checks">
+<li>Discount annualised above your borrowing cost → pay early</li>
+<li>Cost per invoice × volume = the automation business case</li>
+<li>DPO up + on-time down = borrowing from vendors, badly</li>
+<li>Touchless up = exception hours down, same headcount</li></ul>
+<p class="small">All defaults are the kit's consistent demo numbers, so screens agree with each other.</p></div>
+</div></section><section class="sec" data-screen="20"><div class="sechead"><div><p class="kicker">20 · PHONE APP</p><h2>Approver phone app</h2><p class="lede">Farhana Rahman approves from her phone in Dhaka: evidence summary, discount clock, approve or reject with reason. Bangla greeting, bKash/Nagad demo tags for local vendor payments.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="grid g2">
+<div class="phone reveal"><div class="ph-head"><span>SETTLARA</span><span class="mono">Dhaka</span></div>
+<div class="ph-body" id="phBody"></div>
+<div class="ph-tabs">
+<button data-phtab="Approve" class="on">Approve</button><button data-phtab="Queue">Queue</button><button data-phtab="Vendors">Vendors</button><button data-phtab="More">More</button>
+</div></div>
+<div>
+<div class="card reveal"><h3>Approve on the move</h3><ul class="checks">
+<li>INV-7781 · Northbeam Packaging Ltd · $12,480.00</li>
+<li>Match evidence: PO-3310 ✓ GRN-1184 ✓ variance $0.00</li>
+<li>Early-pay saves $249.60 — pay $12,230.40 by day 10</li>
+<li>Submitter Arif Chowdhury — you are not the submitter ✓</li></ul>
+<p class="bn">আসসালামু আলাইকুম, Farhana Rahman — আজ ৩টি ইনভয়েস অনুমোদনের অপেক্ষায়।</p></div>
+<div class="card reveal"><h3>Mobile alerts (demo)</h3>
+<label>Alert mobile (BD)<input id="phMobile" value="01712345678"></label>
+<p><button class="btn" id="phMobileBtn">Save alert number</button></p>
+<p class="msg" id="phMobileMsg" role="status"></p>
+<p class="small">Demo only — nothing is sent. Invalid BD mobile numbers are refused.</p></div>
+</div></div></section><section class="sec" data-screen="21"><div class="sechead"><div><p class="kicker">21 · LETTERS</p><h2>EN / Bangla letters</h2><p class="lede">Vendor payment advice and the bank-change callback letter, in English and Bangla, with copy buttons. Figures match INV-7781 exactly: $12,480.00, discount $249.60, paid $12,230.40.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="grid g2">
+<div class="letter reveal"><h3>Payment advice — English</h3><div id="letterEn">
+<p>Dear Northbeam Packaging Ltd,</p>
+<p>We have paid invoice <b>INV-7781</b> against PO-3310 and GRN-1184. Invoice total $12,480.00, early-pay discount (2/10 net 30) $249.60, amount paid <b>$12,230.40</b> by bank transfer from our Dhaka entity. Approver: Farhana Rahman.</p>
+<p>Thank you for supplying on terms that reward prompt payment.</p>
+<p>— Accounts Payable, SETTLARA demo</p></div>
+<p><button class="mini copyBtn" data-copy="letterEn">Copy letter</button></p></div>
+<div class="letter reveal"><h3 class="bn">পেমেন্ট পরামর্শ — বাংলা</h3><div id="letterBn" class="bn">
+<p>প্রিয় Northbeam Packaging Ltd,</p>
+<p>PO-3310 ও GRN-1184-এর বিপরীতে <b>INV-7781</b> ইনভয়েস পরিশোধ করা হয়েছে। ইনভয়েস মোট $12,480.00, আগাম পেমেন্ট ছাড় (2/10 net 30) $249.60, পরিশোধিত পরিমাণ <b>$12,230.40</b> — ঢাকা এনটিটি থেকে ব্যাংক ট্রান্সফারে। অনুমোদনকারী: Farhana Rahman।</p>
+<p>দ্রুত পেমেন্টে ছাড় দেওয়ার শর্তের জন্য ধন্যবাদ।</p>
+<p>— অ্যাকাউন্টস পেয়েবল, SETTLARA ডেমো</p></div>
+<p><button class="mini copyBtn" data-copy="letterBn">Copy letter</button></p></div>
+<div class="letter reveal"><h3>Bank-change callback — English</h3><div id="letterCbEn">
+<p>Dear vendor,</p>
+<p>We received a request to change your bank details. Before activation we will call the number already on file to verify — we never use a number supplied with the change request. Payments pause for 24 hours after any verified change. If you did not request this, tell us immediately.</p>
+<p>— Vendor master team, SETTLARA demo</p></div>
+<p><button class="mini copyBtn" data-copy="letterCbEn">Copy letter</button></p></div>
+<div class="letter reveal"><h3 class="bn">ব্যাংক পরিবর্তন যাচাই — বাংলা</h3><div id="letterCbBn" class="bn">
+<p>প্রিয় বিক্রেতা,</p>
+<p>আপনার ব্যাংক তথ্য পরিবর্তনের অনুরোধ পেয়েছি। সক্রিয় করার আগে আমাদের ফাইলে থাকা নম্বরে কল করে যাচাই করব — পরিবর্তনের অনুরোধের সঙ্গে দেওয়া নম্বর কখনো ব্যবহার করি না। যাচাইয়ের পর ২৪ ঘণ্টা পেমেন্ট বন্ধ থাকে। আপনি অনুরোধ না করে থাকলে সঙ্গে সঙ্গে জানান।</p>
+<p>— ভেন্ডর মাস্টার টিম, SETTLARA ডেমো</p></div>
+<p><button class="mini copyBtn" data-copy="letterCbBn">Copy letter</button></p></div>
+</div>
+<div class="card reveal"><h3>Send advice by SMS (demo)</h3>
+<label>Vendor mobile (BD)<input id="letterMobile" value="01812345678"></label>
+<p><button class="btn" id="letterSmsBtn">Queue SMS advice</button></p>
+<p class="msg" id="letterSmsMsg" role="status"></p>
+<p class="small">Demo only — nothing was sent. bKash / Nagad demo vendors get the same advice with their rail named.</p></div></section><section class="sec" data-screen="22"><div class="sechead"><div><p class="kicker">22 · MODULES</p><h2>Modules shop</h2><p class="lede">Add-on modules for the SETTLARA kit. Demo shop — search, sort, cart and wishlist work; no real payment is taken.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="card reveal"><div class="regbar">
+<label>Search modules<input id="modQ" placeholder="match, audit, rails…"></label>
+<label>Sort<select id="modSort"><option value="name">Sort: name</option><option value="low">Sort: price low</option><option value="high">Sort: price high</option></select></label>
+<span class="price" id="cartLine">Cart: 0 items · $0.00</span>
+<button class="btn" data-go="23">Checkout</button></div>
+<p class="msg" id="modMsg" role="status"></p></div>
+<div class="grid g4" id="modGrid"><div class="card mod reveal" data-price="29" data-name="ocr capture pack capture"><p class="kpilabel">Capture</p><h3>OCR capture pack</h3><p class="small">Email, scan and portal capture with confidence routing</p><p class="price">$29.00</p><p><button class="mini cartAdd">Add to cart</button> <button class="mini ghost wish">Wishlist</button></p></div><div class="card mod reveal" data-price="39" data-name="three-way match pro match"><p class="kpilabel">Match</p><h3>Three-way match pro</h3><p class="small">Tolerance rules, partial receipts, price-variance routing</p><p class="price">$39.00</p><p><button class="mini cartAdd">Add to cart</button> <button class="mini ghost wish">Wishlist</button></p></div><div class="card mod reveal" data-price="35" data-name="duplicate shield control"><p class="kpilabel">Control</p><h3>Duplicate shield</h3><p class="small">Vendor + number + amount + bank-account duplicate logic</p><p class="price">$35.00</p><p><button class="mini cartAdd">Add to cart</button> <button class="mini ghost wish">Wishlist</button></p></div><div class="card mod reveal" data-price="45" data-name="early-pay optimiser money"><p class="kpilabel">Money</p><h3>Early-pay optimiser</h3><p class="small">Discount queue with annualised-return guardrails</p><p class="price">$45.00</p><p><button class="mini cartAdd">Add to cart</button> <button class="mini ghost wish">Wishlist</button></p></div><div class="card mod reveal" data-price="49" data-name="vendor portal vendors"><p class="kpilabel">Vendors</p><h3>Vendor portal</h3><p class="small">Onboarding, bank callback workflow, payment-date visibility</p><p class="price">$49.00</p><p><button class="mini cartAdd">Add to cart</button> <button class="mini ghost wish">Wishlist</button></p></div><div class="card mod reveal" data-price="25" data-name="bkash / nagad rails pack money"><p class="kpilabel">Money</p><h3>bKash / Nagad rails pack</h3><p class="small">Bangladesh small-vendor demo rails with audit trail</p><p class="price">$25.00</p><p><button class="mini cartAdd">Add to cart</button> <button class="mini ghost wish">Wishlist</button></p></div><div class="card mod reveal" data-price="49" data-name="multi-entity ledger control"><p class="kpilabel">Control</p><h3>Multi-entity ledger</h3><p class="small">Entities, currencies, intercompany netting, consolidation</p><p class="price">$49.00</p><p><button class="mini cartAdd">Add to cart</button> <button class="mini ghost wish">Wishlist</button></p></div><div class="card mod reveal" data-price="39" data-name="audit & close pack control"><p class="kpilabel">Control</p><h3>Audit & close pack</h3><p class="small">Read-only auditor access, ageing, accruals, close export</p><p class="price">$39.00</p><p><button class="mini cartAdd">Add to cart</button> <button class="mini ghost wish">Wishlist</button></p></div></div>
+<div class="empty" id="modEmpty">No modules match — honest empty state. Clear the search to see all modules.</div></section><section class="sec" data-screen="23"><div class="sechead"><div><p class="kicker">23 · PRICING</p><h2>Kit pricing & demo checkout</h2><p class="lede">SETTLARA UI kit p195: 24 screens, HTML source, dark + light, USD/BDT toggle, removable mascot. Figma file in preparation. Buyer customization guide included with delivery. Demo checkout — no real payment.</p></div><span class="stamp">LAUNCH −20%</span></div>
+<div class="grid g3">
+<div class="card tick reveal"><p class="kpilabel">Starter</p><p class="kpi">$69.60</p><p class="small">Launch Offer −20% on $87. 24 screens, HTML source for one product. Figma file in preparation.</p></div>
+<div class="card tick ch reveal"><p class="kpilabel">Agency / Business</p><p class="kpi">$139.20</p><p class="small">Agency/Business licence includes full source code for client work. Buyer customization guide included with delivery.</p></div>
+<div class="card tick reveal"><p class="kpilabel">BDT demo</p><p class="kpi">৳10,614</p><p class="small">$87 × demo rate 122 = ৳10,614. Toggle USD/BDT in the top bar; persisted.</p></div>
+</div>
+<div class="grid g2">
+<div class="card reveal"><h3>Demo checkout</h3>
+<p class="mono">Kit $87.00 · Launch Offer −20% → $69.60</p>
+<label>Coupon<input id="coupon" placeholder="Try SETT10"></label>
+<p><button class="mini" id="couponBtn">Apply coupon</button></p>
+<p class="msg" id="couponMsg" role="status"></p>
+<p class="price" id="totalLine">Total: $69.60</p>
+<label>Delivery email<input id="payEmail" placeholder="buyer@company.com"></label>
+<label>Payment method (demo)<select id="payMethod"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option><option>Bank transfer (demo)</option></select></label>
+<p><button class="btn chart" id="payBtn">Place demo order</button></p>
+<p class="msg" id="payMsg" role="status"></p>
+<p class="small">Demo checkout only — no real payment, no card is charged, nothing is sent.</p></div>
+<div class="card reveal"><h3>What you get</h3><ul class="checks">
+<li>24 screens: inbox → match → approvals → batches → audit</li>
+<li>8 working registers with search, filter, sort, CSV export</li>
+<li>5 AP labs with open maths and refusal handling</li>
+<li>EN + Bangla letters, approver phone app, modules shop</li>
+<li>CUSTOMIZE block at the top of the file — rebrand in minutes</li>
+<li>Buyer customization guide included with delivery</li>
+<li>Figma file in preparation (honest status, not included yet)</li>
+<li>No fake reviews — this kit shows demo data, labelled</li></ul></div>
+</div></section><section class="sec" data-screen="24"><div class="sechead"><div><p class="kicker">24 · SETTINGS</p><h2>Settings & help</h2><p class="lede">Theme, currency, mascot and language persist on this device. The signature mascot can be hidden here or removed by deleting its marked code block.</p></div><span class="stamp">DEMO DATA</span></div>
+<div class="grid g2">
+<div class="card reveal"><h3>Preferences</h3>
+<label class="switch"><input type="checkbox" id="setDark"> Dark mode</label>
+<label class="switch"><input type="checkbox" id="setMascot" checked> Show signature mascot</label>
+<label>USD/BDT demo rate<input id="setRate" type="number" value="122"></label>
+<label>Language<select id="setLang"><option value="en">English</option><option value="bn">বাংলা (Bangla)</option></select></label>
+<p><button class="btn" id="setSave">Save settings</button></p>
+<p class="msg" id="setMsg" role="status"></p>
+<p class="price" id="rateLine">Demo rate 122 · $87 = ৳10,614</p></div>
+<div class="card reveal"><h3>Help topics</h3>
+<label>Search help<input id="helpQ" placeholder="coupon, mascot, customize…"></label>
+<ul class="checks" id="helpList">
+<li>Coupon: SETT10 takes $69.60 to $62.64 at demo checkout.</li>
+<li>Customize: edit the CUSTOMIZE block at the top of the file; buyer customization guide included with delivery.</li>
+<li>Mascot: hide it here, or delete the marked MASCOT code block.</li>
+<li>Approvals: submitter can never approve — segregation of duties.</li>
+<li>Bank changes: callback verification before activation, always.</li>
+<li>Figma: file in preparation for this kit.</li>
+<li>Currency: USD/BDT toggle in the top bar, demo rate 122.</li></ul>
+<div class="empty" id="helpEmpty">No help topics match — honest empty state.</div></div>
+</div></section>
+</main>
+<footer>SETTLARA — Accounts Payable Automation OS · UI/UX FORGE kit p195 · Original fictional brand, vendors, people and figures; demo data labelled throughout, not financial advice. 12,500 invoices/mo · 78% touchless (9,750) · $18.6M/mo spend · DPO 40 days · INV-7781 $12,480.00. No real payment is taken in this demo. Figma file in preparation. Buyer customization guide included with delivery.</footer>
+<nav class="dock" aria-label="Phone dock">
+<button data-go="1" class="on">Home</button><button data-go="2">Invoices</button><button data-go="5">Approve</button><button data-go="10">Pay</button><button data-go="23">Buy $69.60</button>
+</nav>
+<div class="buybar"><span class="price">SETTLARA $69.60 <span class="small">Launch −20%</span></span><span class="sp"></span><button class="btn" data-go="23">Get the kit</button></div>
+<div class="palette" id="palette"><div class="box2"><h3 style="margin-top:0">24-screen directory · Ctrl+K</h3>
+<label>Search screens<input id="paletteQ" placeholder="labs, approvals, phone…"></label>
+<div id="paletteList"></div>
+<div class="empty" id="paletteEmpty">No screens match — honest empty state.</div>
+<p><button class="mini ghost" id="paletteClose">Close</button></p></div></div>
+<div class="toast" id="toast" role="status"></div>
+<!-- ===== MASCOT START: signature mascot — delete this whole block to remove it ===== -->
+<div class="mascot forge-signature-mascot" id="mascot" title="Blouver S signature mascot — hide in Settings (screen 24)"><span class="eyes"><i></i><i></i></span></div>
+<!-- ===== MASCOT END ===== -->
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var toastT=null;
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2600)}
+function msg(id,text,ok){var e=$(id);if(!e)return;e.textContent=text;e.className="msg "+(ok?"ok":"err")}
+function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function num(n){return Math.round(n).toLocaleString("en-US")}
+var BD=/^01[3-9]\d{8}$/;
+/* navigation */
+var NAMES={1:"Overview",2:"Invoice inbox",3:"Invoice detail INV-7781",4:"Three-way match desk",5:"Approvals queue",6:"Vendors",7:"Vendor onboarding & bank verification",8:"Purchase orders",9:"Goods receipts",10:"Payment batches",11:"Payment rails & scheduling",12:"Early-pay discounts",13:"Exceptions & duplicates shield",14:"Spend analytics",15:"Cash-flow / DPO forecast",16:"Multi-entity & currencies",17:"Accounting sync & GL coding",18:"Audit trail & controls",19:"AP labs",20:"Approver phone app",21:"EN/Bangla letters",22:"Modules shop",23:"Kit pricing & demo checkout",24:"Settings & help"};
+function go(n){
+  $$(".sec").forEach(function(s){s.classList.toggle("on",s.getAttribute("data-screen")==String(n))});
+  $$(".pilltabs button[data-go],.dock button[data-go]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")==String(n))});
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-go]"):null;
+  if(b){go(b.getAttribute("data-go"))}
+});
+/* palette */
+var pal=$("#palette"),palList=$("#paletteList");
+Object.keys(NAMES).forEach(function(n){
+  var b=document.createElement("button");b.setAttribute("data-go",n);
+  b.innerHTML="<span class='mono'>"+("0"+n).slice(-2)+"</span> "+NAMES[n];
+  b.addEventListener("click",function(){pal.classList.remove("open")});
+  palList.appendChild(b);
+});
+function openPal(){pal.classList.add("open");var q=$("#paletteQ");if(q)q.focus()}
+$("#paletteBtn").addEventListener("click",openPal);
+$("#paletteClose").addEventListener("click",function(){pal.classList.remove("open")});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();openPal()}
+  if(e.key==="Escape")pal.classList.remove("open");
+});
+$("#paletteQ").addEventListener("input",function(){
+  var q=this.value.toLowerCase(),shown=0;
+  $$("#paletteList button").forEach(function(b){
+    var hit=b.textContent.toLowerCase().indexOf(q)>-1;
+    b.style.display=hit?"":"none";if(hit)shown++;
+  });
+  $("#paletteEmpty").style.display=shown?"none":"block";
+});
+/* theme / currency / mascot persistence */
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  $("#themeBtn").textContent=t==="dark"?"Light":"Dark";
+  var sd=$("#setDark");if(sd)sd.checked=(t==="dark");
+  try{localStorage.setItem("settlara-theme",t)}catch(e){}
+}
+var savedTheme="light";try{savedTheme=localStorage.getItem("settlara-theme")||"light"}catch(e){}
+applyTheme(savedTheme);
+$("#themeBtn").addEventListener("click",function(){
+  applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+  toast("Theme saved on this device.");
+});
+var currency="USD";try{currency=localStorage.getItem("settlara-currency")||"USD"}catch(e){}
+function applyCurrency(c){
+  currency=c;$("#curBtn").textContent=c==="USD"?"USD $":"BDT ৳";
+  try{localStorage.setItem("settlara-currency",c)}catch(e){}
+}
+applyCurrency(currency);
+$("#curBtn").addEventListener("click",function(){
+  applyCurrency(currency==="USD"?"BDT":"USD");
+  toast(currency==="BDT"?"BDT demo rate 122 — $87 = ৳10,614":"USD prices shown.");
+});
+function applyMascot(on){
+  var m=$("#mascot");if(m)m.style.display=on?"":"none";
+  var sm=$("#setMascot");if(sm)sm.checked=on;
+  try{localStorage.setItem("settlara-mascot",on?"on":"off")}catch(e){}
+}
+var savedMascot="on";try{savedMascot=localStorage.getItem("settlara-mascot")||"on"}catch(e){}
+applyMascot(savedMascot!=="off");
+/* counters */
+function fmtCount(el,v){
+  var f=el.getAttribute("data-fmt");
+  if(f==="int")return num(v);
+  if(f==="pct")return Math.round(v)+"%";
+  if(f==="pct1")return v.toFixed(1)+"%";
+  if(f==="usd")return "$"+num(v);
+  if(f==="usdm")return "$"+v.toFixed(1)+"M";
+  if(f==="days")return v.toFixed(1)+" days";
+  return String(v);
+}
+$$("[data-count]").forEach(function(el){
+  var target=parseFloat(el.getAttribute("data-count")),step=0,steps=28;
+  var iv=setInterval(function(){
+    step++;var v=target*Math.min(1,step/steps);
+    el.textContent=fmtCount(el,v);
+    if(step>=steps){el.textContent=fmtCount(el,target);clearInterval(iv)}
+  },30);
+});
+/* 3D invoice stack tilt + card tilt */
+var stage=$("#stage"),stack=$("#stack3d");
+if(stage&&stack){
+  stage.addEventListener("pointermove",function(e){
+    var r=stage.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    stack.style.transform="rotateY("+(x*16)+"deg) rotateX("+(-y*12)+"deg)";
+  });
+  stage.addEventListener("pointerleave",function(){stack.style.transform=""});
+}
+$$(".tilt").forEach(function(c){
+  c.addEventListener("pointermove",function(e){
+    var r=c.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform="perspective(700px) rotateY("+(x*8)+"deg) rotateX("+(-y*8)+"deg)";
+  });
+  c.addEventListener("pointerleave",function(){c.style.transform=""});
+});
+/* scroll reveal */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)en.target.classList.add("in")})},{threshold:.12});
+  $$(".reveal").forEach(function(el){io.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+/* registers */
+var FLOWS={
+ invoices:["Captured","Matched","In approval","Approved","Paid"],
+ vendors:["Invited","Verifying","Active"],
+ pos:["Draft","Issued","Received","Closed"],
+ approvals:["Pending","Approved","Scheduled","Paid"],
+ batches:["Draft","Approved","Sent","Settled"],
+ exceptions:["Open","In review","Resolved"],
+ bankchanges:["Requested","Callback pending","Verified"],
+ audit:["Logged","Reviewed","Sealed"]
+};
+var DUPMSG={invoices:"duplicate invoice number for same vendor",vendors:"duplicate vendor ID",
+ pos:"duplicate PO number",approvals:"duplicate approval ID",batches:"duplicate batch ID",
+ exceptions:"duplicate exception ID",bankchanges:"duplicate bank-change ID",audit:"duplicate audit event ID"};
+function regRows(k){return $$("#tbody-"+k+" tr")}
+function filterReg(k){
+  var q=($(".reg-q[data-reg='"+k+"']").value||"").toLowerCase();
+  var f=$(".reg-f[data-reg='"+k+"']").value,shown=0;
+  regRows(k).forEach(function(r){
+    var st=r.querySelector(".st").textContent.trim();
+    var hit=r.textContent.toLowerCase().indexOf(q)>-1&&(!f||st===f);
+    r.style.display=hit?"":"none";if(hit)shown++;
+  });
+  $("#empty-"+k).style.display=shown?"none":"block";
+}
+Object.keys(FLOWS).forEach(function(k){
+  var q=$(".reg-q[data-reg='"+k+"']");if(!q)return;
+  q.addEventListener("input",function(){filterReg(k)});
+  $(".reg-f[data-reg='"+k+"']").addEventListener("change",function(){filterReg(k)});
+  $(".reg-s[data-reg='"+k+"']").addEventListener("change",function(){
+    var mode=this.value,tb=$("#tbody-"+k),rows=regRows(k);
+    rows.sort(function(a,b){
+      if(mode==="name")return a.children[1].textContent.localeCompare(b.children[1].textContent);
+      if(mode==="status")return a.querySelector(".st").textContent.localeCompare(b.querySelector(".st").textContent);
+      return a.getAttribute("data-id").localeCompare(b.getAttribute("data-id"));
+    });
+    rows.forEach(function(r){tb.appendChild(r)});
+    msg("#msg-"+k,"Sorted by "+mode+".",true);
+  });
+  $(".addrow[data-reg='"+k+"']").addEventListener("click",function(){
+    var id=$("#add-"+k+"-id").value.trim(),name=$("#add-"+k+"-name").value.trim(),detail=$("#add-"+k+"-detail").value.trim();
+    if(!id||!name){msg("#msg-"+k,"Refused: ID and name are both required.",false);return}
+    var exists=regRows(k).some(function(r){
+      if(k==="invoices")return r.getAttribute("data-id")===id&&r.children[1].textContent.trim().toLowerCase()===name.toLowerCase();
+      return r.getAttribute("data-id")===id;
+    });
+    if(exists){msg("#msg-"+k,"Refused: "+DUPMSG[k]+" — "+id+" already exists in this register.",false);return}
+    var tr=document.createElement("tr");tr.setAttribute("data-id",id);
+    tr.innerHTML="<td class='mono'></td><td></td><td></td><td><span class='pill warn st'>"+FLOWS[k][0]+"</span></td><td><button class='mini adv' data-reg='"+k+"'>Advance</button></td>";
+    tr.children[0].textContent=id;tr.children[1].textContent=name;tr.children[2].textContent=detail||"—";
+    $("#tbody-"+k).appendChild(tr);
+    msg("#msg-"+k,"Added "+id+" ("+FLOWS[k][0]+").",true);filterReg(k);
+  });
+  $(".csv[data-reg='"+k+"']").addEventListener("click",function(){
+    var lines=["id,name,detail,status"];
+    regRows(k).forEach(function(r){
+      lines.push([r.getAttribute("data-id"),r.children[1].textContent,r.children[2].textContent,r.querySelector(".st").textContent.trim()]
+        .map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(","));
+    });
+    window.__lastCSV=lines.join("\n");
+    try{
+      var blob=new Blob([window.__lastCSV],{type:"text/csv"});
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="settlara-"+k+".csv";
+      document.body.appendChild(a);a.click();a.remove();
+    }catch(e){}
+    msg("#msg-"+k,"CSV exported: "+regRows(k).length+" rows ("+k+").",true);
+  });
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest(".adv"):null;if(!b)return;
+  var k=b.getAttribute("data-reg"),tr=b.closest("tr"),stEl=tr.querySelector(".st"),st=stEl.textContent.trim();
+  var flow=FLOWS[k],i=flow.indexOf(st);
+  if(k==="invoices"&&st==="Paid"){
+    msg("#msg-invoices","Refused: double payment of the same invoice — "+tr.getAttribute("data-id")+" is already Paid.",false);return;
+  }
+  if(k==="approvals"&&st==="Paid"){
+    msg("#msg-approvals","Refused: double payment of the same invoice — "+tr.getAttribute("data-id")+" is already Paid.",false);return;
+  }
+  if(i<0||i>=flow.length-1){
+    msg("#msg-"+k,"Refused: "+tr.getAttribute("data-id")+" is already at final status "+st+".",false);return;
+  }
+  stEl.textContent=flow[i+1];
+  stEl.className="pill st "+(i+1===flow.length-1?"ok":"warn");
+  msg("#msg-"+k,tr.getAttribute("data-id")+" advanced: "+st+" → "+flow[i+1]+".",true);
+});
+/* three-way match */
+$("#matchBtn").addEventListener("click",function(){
+  var inv=parseFloat($("#matchInv").value),po=parseFloat($("#matchPo").value),grn=parseFloat($("#matchGrn").value);
+  if(isNaN(inv)||inv<=0||isNaN(po)||po<=0||isNaN(grn)||grn<0){msg("#matchMsg","Refused: invoice and PO amounts must be above $0, receipt $0 or more.",false);return}
+  var diff=Math.abs(inv-po),pct=diff/po*100;
+  if(pct>2){msg("#matchMsg","Refused: invoice vs PO amount mismatch beyond 2% tolerance — invoice "+money(inv)+" vs PO "+money(po)+" is "+pct.toFixed(1)+"% apart. Exception raised.",false);return}
+  if(grn===0){msg("#matchMsg","Held: no goods receipt yet — invoice "+money(inv)+" waits for GRN before approval.",false);return}
+  msg("#matchMsg","Matched ✓ invoice "+money(inv)+" = PO "+money(po)+" (variance "+pct.toFixed(1)+"%, within 2% tolerance), goods receipt "+money(grn)+". Routed to approvals.",true);
+});
+/* approvals segregation */
+$("#approveBtn").addEventListener("click",function(){
+  var sub=$("#apprSubmitter").value.trim(),appr=$("#apprApprover").value.trim();
+  if(!sub||!appr){msg("#approveMsg","Refused: submitter and approver are both required.",false);return}
+  if(sub.toLowerCase()===appr.toLowerCase()){msg("#approveMsg","Refused: approver = submitter — segregation of duties. "+appr+" cannot approve their own invoice INV-7781.",false);return}
+  msg("#approveMsg","Approved ✓ INV-7781 $12,480.00 by "+appr+" (submitter "+sub+", Dhaka entity). Early-pay $12,230.40 scheduled for day 10 (demo).",true);
+});
+$("#rejectBtn").addEventListener("click",function(){
+  msg("#approveMsg","Rejected with reason sent to submitter Arif Chowdhury (demo) — invoice returns to inbox, nothing is paid.",true);
+});
+/* bank verification */
+$("#bankBtn").addEventListener("click",function(){
+  var vendor=$("#bankVendor").value.trim(),mob=$("#bankMobile").value.trim();
+  if(!vendor){msg("#bankMsg","Refused: vendor name is required.",false);return}
+  if(!BD.test(mob)){msg("#bankMsg","Refused: invalid BD mobile — use 11 digits starting 01, e.g. 01712345678.",false);return}
+  if(!$("#bankCallback").checked){msg("#bankMsg","Refused: bank-detail change without callback verification — call the number on file for "+vendor+" before activating.",false);return}
+  msg("#bankMsg","Verified ✓ bank details for "+vendor+" activated after callback to "+mob+" (demo). Payments held 24h, change audit-logged.",true);
+});
+/* pay one invoice */
+var PAID={"INV-7702":true};
+$("#payOneBtn").addEventListener("click",function(){
+  var inv=$("#payInv").value.trim(),state=$("#payState").value,amt=parseFloat($("#payAmt").value);
+  if(!inv){msg("#payOneMsg","Refused: invoice number is required.",false);return}
+  if(PAID[inv]){msg("#payOneMsg","Refused: double payment of the same invoice — "+inv+" was already paid.",false);return}
+  if(state!=="approved"){msg("#payOneMsg","Refused: pay before final approval — "+inv+" is still in approval. Final approval must complete first.",false);return}
+  if(isNaN(amt)||amt<=0){msg("#payOneMsg","Refused: payment amount must be above $0.",false);return}
+  PAID[inv]=true;
+  msg("#payOneMsg","Paid ✓ "+inv+" "+money(amt)+" released (demo — no real payment). Payment advice queued to vendor.",true);
+});
+/* scheduling */
+$("#schedBtn").addEventListener("click",function(){
+  var w=$("#schedWhen").value;
+  if(w==="today"){msg("#schedMsg","Warning: paying today leaves cash early with no discount. Scheduled anyway only with a reason (demo) — day-10 discount would save $249.60.",false);return}
+  if(w==="discount"){msg("#schedMsg","Scheduled ✓ INV-7781 on day 10 at $12,230.40 — $249.60 discount captured (demo).",true);return}
+  msg("#schedMsg","Scheduled ✓ INV-7781 on day 30 at $12,480.00 — full amount, no discount (demo).",true);
+});
+/* labs */
+function labA(){
+  var amt=parseFloat($("#labA-amt").value),pct=parseFloat($("#labA-pct").value),days=parseFloat($("#labA-days").value);
+  if(isNaN(amt)||amt<=0){msg("#labA-msg","Refused: invoice amount must be above $0.",false);return}
+  if(isNaN(pct)||pct<=0||pct>=100){msg("#labA-msg","Refused: discount must be above 0% and below 100%.",false);return}
+  if(isNaN(days)||days<=0){msg("#labA-msg","Refused: days early must be above 0.",false);return}
+  var disc=amt*pct/100,ann=(pct/(100-pct))*(365/days)*100;
+  $("#labA-out").textContent=money(amt)+" × "+pct+"% = "+money(disc)+" discount · pay early "+money(amt-disc)+" · annualised ("+pct+"/"+(100-pct)+") × (365/"+days+") = "+ann.toFixed(2)+"%";
+  msg("#labA-msg","Calculated.",true);
+}
+function labB(){
+  var man=parseFloat($("#labB-manual").value),auto=parseFloat($("#labB-auto").value),vol=parseFloat($("#labB-vol").value);
+  if(isNaN(man)||man<0||isNaN(auto)||auto<0){msg("#labB-msg","Refused: costs cannot be negative.",false);return}
+  if(auto>man){msg("#labB-msg","Refused: automated cost above manual cost — no saving to calculate.",false);return}
+  if(isNaN(vol)||vol<=0){msg("#labB-msg","Refused: invoices per month must be above 0.",false);return}
+  var save=man-auto;
+  $("#labB-out").textContent="Saving "+money(man)+" − "+money(auto)+" = "+money(save)+" per invoice × "+num(vol)+" = "+money(save*vol)+"/mo";
+  msg("#labB-msg","Calculated.",true);
+}
+function labC(){
+  var ap=parseFloat($("#labC-ap").value),sp=parseFloat($("#labC-spend").value);
+  if(isNaN(ap)||ap<0){msg("#labC-msg","Refused: AP balance cannot be negative.",false);return}
+  if(isNaN(sp)||sp<=0){msg("#labC-msg","Refused: monthly spend must be above $0M.",false);return}
+  $("#labC-out").textContent="DPO = $"+ap+"M ÷ $"+sp+"M × 30 = "+(ap/sp*30).toFixed(1)+" days";
+  msg("#labC-msg","Calculated.",true);
+}
+function labD(){
+  var vol=parseFloat($("#labD-vol").value),pct=parseFloat($("#labD-pct").value),min=parseFloat($("#labD-min").value);
+  if(isNaN(vol)||vol<=0){msg("#labD-msg","Refused: invoices per month must be above 0.",false);return}
+  if(isNaN(pct)||pct<0||pct>100){msg("#labD-msg","Refused: touchless share must be 0–100%.",false);return}
+  if(isNaN(min)||min<0){msg("#labD-msg","Refused: minutes per exception cannot be negative.",false);return}
+  var touch=vol*pct/100,exc=vol-touch;
+  $("#labD-out").textContent=num(vol)+" × "+pct+"% = "+num(touch)+" touchless · "+num(exc)+" exceptions × "+min+" min = "+num(exc*min/60)+" hours";
+  msg("#labD-msg","Calculated.",true);
+}
+function labE(){
+  var a=parseFloat($("#labE-a").value),b=parseFloat($("#labE-b").value),c=parseFloat($("#labE-c").value);
+  if([a,b,c].some(function(v){return isNaN(v)||v<0})){msg("#labE-msg","Refused: batch lines cannot be negative or empty.",false);return}
+  $("#labE-out").textContent=money(a)+" + "+money(b)+" + "+money(c)+" = "+money(a+b+c)+" batch total";
+  msg("#labE-msg","Calculated.",true);
+}
+var LABS={A:labA,B:labB,C:labC,D:labD,E:labE};
+$$(".labBtn").forEach(function(b){b.addEventListener("click",function(){LABS[b.getAttribute("data-lab")]()})});
+labA();labB();labC();labD();labE();
+/* phone app */
+var PH={
+ Approve:"<p class='bn'><b>আসসালামু আলাইকুম, Farhana Rahman</b> · Dhaka</p><p><b>INV-7781</b> · Northbeam Packaging Ltd<br><span class='price'>$12,480.00</span> · 2/10 net 30<br>Match: PO-3310 ✓ GRN-1184 ✓<br>Early-pay saves <b>$249.60</b> → pay $12,230.40<br>Submitter: Arif Chowdhury</p><p><button class='mini' id='phApproveBtn'>Approve</button> <button class='mini ghost' id='phRejectBtn'>Reject</button></p><p class='msg' id='phApproveMsg'></p><p class='small'>Rails: bank · <span class='pill ok'>bKash demo</span> <span class='pill ok'>Nagad demo</span></p>",
+ Queue:"<p><b>Approval queue · 3 waiting</b></p><ul class='checks'><li>INV-7781 · $12,480.00 · discount clock 6 days</li><li>INV-7782 · Delta Freight · $8,400.00</li><li>INV-7785 · Padma Print · $2,915.50</li></ul><p class='small'>Cycle average 1.8 days · on-time 97.2%</p>",
+ Vendors:"<p><b>Vendors needing you</b></p><ul class='checks'><li>Padma Print Works — bank callback pending</li><li>Northbeam Packaging Ltd — verified ✓</li><li>Sundarban Office Supplies — bKash demo ✓</li></ul>",
+ More:"<p><b>More</b></p><ul class='checks'><li>Spend $18.6M/mo · DPO 40 days</li><li>Touchless 78% · 9,750 invoices</li><li><span class='pill ok'>bKash demo</span> <span class='pill ok'>Nagad demo</span> rails on</li><li>Settings, help and letters in the full kit</li></ul>"
+};
+function phTab(name){
+  $$("[data-phtab]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-phtab")===name)});
+  $("#phBody").innerHTML=PH[name];
+  var ab=$("#phApproveBtn"),rb=$("#phRejectBtn");
+  if(ab)ab.addEventListener("click",function(){msg("#phApproveMsg","Approved ✓ INV-7781 $12,480.00 — pay $12,230.40 on day 10 (demo).",true)});
+  if(rb)rb.addEventListener("click",function(){msg("#phApproveMsg","Rejected with reason sent to Arif Chowdhury (demo).",true)});
+}
+$$("[data-phtab]").forEach(function(b){b.addEventListener("click",function(){phTab(b.getAttribute("data-phtab"))})});
+phTab("Approve");
+$("#phMobileBtn").addEventListener("click",function(){
+  var mob=$("#phMobile").value.trim();
+  if(!BD.test(mob)){msg("#phMobileMsg","Refused: invalid BD mobile — use 11 digits starting 01, e.g. 01712345678.",false);return}
+  msg("#phMobileMsg","Saved ✓ alerts to "+mob+" (demo — nothing was sent).",true);
+});
+/* letters */
+$$(".copyBtn").forEach(function(b){b.addEventListener("click",function(){
+  var el=document.getElementById(b.getAttribute("data-copy"));
+  var text=el?el.textContent.trim():"";
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text)}catch(e){}
+  toast("Letter copied (demo).");
+})});
+$("#letterSmsBtn").addEventListener("click",function(){
+  var mob=$("#letterMobile").value.trim();
+  if(!BD.test(mob)){msg("#letterSmsMsg","Refused: invalid BD mobile — use 11 digits starting 01.",false);return}
+  msg("#letterSmsMsg","SMS advice queued to "+mob+" (demo — nothing was sent). INV-7781 paid $12,230.40.",true);
+});
+/* modules shop */
+var cartCount=0,cartTotal=0;
+function filterMods(){
+  var q=($("#modQ").value||"").toLowerCase(),shown=0;
+  $$("#modGrid .mod").forEach(function(c){
+    var hit=c.getAttribute("data-name").indexOf(q)>-1||c.textContent.toLowerCase().indexOf(q)>-1;
+    c.style.display=hit?"":"none";if(hit)shown++;
+  });
+  $("#modEmpty").style.display=shown?"none":"block";
+}
+$("#modQ").addEventListener("input",filterMods);
+$("#modSort").addEventListener("change",function(){
+  var mode=this.value,grid=$("#modGrid"),cards=$$("#modGrid .mod");
+  cards.sort(function(a,b){
+    if(mode==="low")return (+a.getAttribute("data-price"))-(+b.getAttribute("data-price"));
+    if(mode==="high")return (+b.getAttribute("data-price"))-(+a.getAttribute("data-price"));
+    return a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"));
+  });
+  cards.forEach(function(c){grid.appendChild(c)});
+  msg("#modMsg","Sorted modules by "+mode+".",true);
+});
+$$(".cartAdd").forEach(function(b){b.addEventListener("click",function(){
+  var card=b.closest(".mod");cartCount++;cartTotal+=+card.getAttribute("data-price");
+  $("#cartLine").textContent="Cart: "+cartCount+" items · "+money(cartTotal);
+  msg("#modMsg","Added to cart (demo).",true);
+})});
+$$(".wish").forEach(function(b){b.addEventListener("click",function(){
+  msg("#modMsg","Saved to wishlist (demo).",true);
+})});
+/* coupon + checkout */
+var total=69.60;
+$("#couponBtn").addEventListener("click",function(){
+  var code=$("#coupon").value.trim().toUpperCase();
+  if(code==="SETT10"){total=62.64;$("#totalLine").textContent="Total: $62.64";msg("#couponMsg","SETT10 applied: $69.60 → $62.64.",true)}
+  else{msg("#couponMsg","Refused: bad coupon — "+(code||"(empty)")+" is not a valid SETTLARA coupon.",false)}
+});
+$("#payBtn").addEventListener("click",function(){
+  var email=$("#payEmail").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg("#payMsg","Refused: enter a valid delivery email.",false);return}
+  msg("#payMsg","Demo order placed ✓ total "+money(total)+" via "+$("#payMethod").value+" — no real payment taken. Buyer customization guide included with delivery.",true);
+});
+/* settings */
+$("#setDark").addEventListener("change",function(){applyTheme(this.checked?"dark":"light")});
+$("#setMascot").addEventListener("change",function(){applyMascot(this.checked)});
+$("#setSave").addEventListener("click",function(){
+  var rate=parseFloat($("#setRate").value);
+  if(isNaN(rate)||rate<=0){msg("#setMsg","Refused: demo rate must be above 0.",false);return}
+  try{localStorage.setItem("settlara-rate",String(rate));localStorage.setItem("settlara-lang",$("#setLang").value)}catch(e){}
+  $("#rateLine").textContent="Demo rate "+rate+" · $87 = ৳"+num(87*rate);
+  msg("#setMsg","Settings saved on this device (demo).",true);
+});
+$("#helpQ").addEventListener("input",function(){
+  var q=this.value.toLowerCase(),shown=0;
+  $$("#helpList li").forEach(function(li){
+    var hit=li.textContent.toLowerCase().indexOf(q)>-1;
+    li.style.display=hit?"":"none";if(hit)shown++;
+  });
+  $("#helpEmpty").style.display=shown?"none":"block";
+});
+})();
+</script></body></html>

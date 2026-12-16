@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand: TALIKA (তালিকা = list / catalog) · Logo text: TALIKA ▦ · Tagline: One product truth. Every channel.
+  Fonts: Space Grotesk (display) + Inter (body) + Hind Siliguri (Bangla) + JetBrains Mono (SKU tags)
+  Demo prices: kit list $87 · Launch Offer −20% = $69.60 · demo coupon TALIKA10 = $62.64 · BDT demo rate 124 ($87 = ৳10,788)
+  Demo catalog rates: $0.40 per SKU/month · quote coupon CATALOG10 · hero kurta $48.00, cost $28.80
+  Demo catalog figures: 12,480 SKUs · 11,232 published (90%) · 85% average completeness · 6 channels · 312 validation errors
+  Colors live in the CSS CUSTOMIZE block below (:root light + [data-theme="dark"] lines).
+===== CUSTOMIZE END ===== -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TALIKA — Product Information &amp; Catalog Syndication OS</title>
+<meta name="description" content="24-screen product information and catalog syndication dashboard: product register, attributes, variants, media, enrichment, EN/Bangla translations, data quality, validation, channel feeds, mapping, imports, approvals, versions, channel pricing, inventory sync, analytics, labs and seller phone app. Demo data labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors — edit here ===== */
+:root{--bg:#fff6e9;--panel:#fffdf7;--panel2:#ffe9d2;--ink:#1d1a16;--mut:#6f6152;--line:#ecd9bd;--tang:#ff6b35;--teal:#0e7c7b;--must:#e9b44c;--bad:#c2273f;--good:#0e7a67;--shadow:0 16px 38px rgba(255,107,53,.16)}
+[data-theme="dark"]{--bg:#171310;--panel:#241d17;--panel2:#33281e;--ink:#fff3e2;--mut:#cbb59a;--line:#4a3826;--tang:#ff8a5c;--teal:#2dd4bf;--must:#f2c14e;--bad:#fb7185;--good:#34d399;--shadow:0 16px 38px rgba(0,0,0,.5)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Hind Siliguri",sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 92% -8%,rgba(255,107,53,.22),transparent 42%),radial-gradient(circle at -8% 92%,rgba(14,124,123,.18),transparent 44%)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0}button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:"JetBrains Mono",monospace}.bn{font-family:"Hind Siliguri",sans-serif}.mut{color:var(--mut)}.small{font-size:.86rem}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 22px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);border-bottom:2px dashed var(--must);position:sticky;top:0;z-index:50;margin-left:284px}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.16em;font-size:1.45rem}.logo b{color:var(--tang)}.logo i{color:var(--teal);font-style:normal}
+.sp{flex:1}.pillbtn{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}
+.pillbtn:hover{border-color:var(--tang);color:var(--tang)}
+.btn{background:var(--tang);color:#fff;border:0;border-radius:8px 18px 18px 18px;padding:11px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(255,107,53,.32)}
+.btn:hover{background:var(--teal)}.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.must{background:var(--must);color:#231300}.btn.sm{padding:8px 13px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.mini{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 11px;cursor:pointer;font-weight:700;font-size:.85rem}.mini:hover{border-color:var(--teal);color:var(--teal)}
+/* DUAL rail — TALIKA identity: icon rail + context column */
+.iconrail{position:fixed;left:0;top:0;bottom:0;width:64px;z-index:56;background:linear-gradient(180deg,#ff6b35,#e9b44c 55%,#0e7c7b);color:#fff;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:10px}
+.iconrail .mark{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.5rem;background:rgba(255,255,255,.22);width:44px;height:44px;display:grid;place-items:center;border-radius:14px}
+.iconrail button{width:44px;height:44px;border-radius:14px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.iconrail button.on{background:#1d1a16}
+.ctx{position:fixed;left:64px;top:0;bottom:0;width:220px;z-index:55;background:var(--panel);border-right:2px dashed var(--must);padding:16px 12px;overflow-y:auto;scrollbar-width:thin}
+.ctx .clogo{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.14em;font-size:1.25rem;padding:2px 8px}.ctx .clogo b{color:var(--tang)}
+.ctx .csub{font-size:.72rem;color:var(--mut);padding:2px 8px 12px;line-height:1.45}
+.ctx h4{margin:14px 8px 6px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.ctxnav{display:grid;gap:3px}
+.ctxnav button{display:flex;gap:9px;align-items:baseline;text-align:left;border:0;background:transparent;color:var(--ink);border-radius:10px;padding:7px 10px;cursor:pointer;font-weight:600;font-size:.84rem}
+.ctxnav button .code{font-family:"JetBrains Mono",monospace;font-size:.64rem;color:var(--tang)}
+.ctxnav button:hover{background:var(--panel2)}
+.ctxnav button.on{background:var(--tang);color:#fff}.ctxnav button.on .code{color:#ffe9d2}
+main{max-width:1080px;margin:0 auto 0 284px;padding:26px 26px 70px;position:relative}
+.screen{display:none;animation:rise .45s ease both}.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.kicker{letter-spacing:.22em;font-weight:800;color:var(--teal);font-size:.78rem;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4rem);line-height:1.04;margin:10px 0;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--tang)}.hero h1 u{text-decoration:none;box-shadow:inset 0 -.30em 0 color-mix(in srgb,var(--must) 65%,transparent)}
+.lede{color:var(--mut);font-size:1.05rem;line-height:1.6;max-width:58ch}
+.stitle{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:700;margin:8px 0}
+.stage{perspective:1100px;min-height:410px;position:relative;display:grid;place-items:center}
+.stack3d{transform-style:preserve-3d;transition:transform .18s ease;position:relative;width:300px;height:330px}
+.pcard{position:absolute;inset:0;background:var(--panel);border:2px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+.pcard::before{content:"";position:absolute;left:16px;top:16px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--must)}
+.pcard.back1{transform:rotate(-7deg) translate(-26px,14px);border-color:var(--teal)}
+.pcard.back2{transform:rotate(6deg) translate(26px,10px);border-color:var(--must)}
+.pcard.front{transform:translateZ(46px);border-color:var(--tang)}
+.pcard .sku{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--teal);letter-spacing:.08em;margin-left:30px}
+.pcard h3{font-size:1.35rem;margin:14px 0 6px}
+.perf{height:2px;margin:14px 0;background-image:linear-gradient(90deg,var(--must) 55%,transparent 45%);background-size:14px 2px;background-repeat:repeat-x}
+.chip{position:absolute;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(8px);border:1.5px solid var(--must);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-weight:800;animation:floaty 6s ease-in-out infinite;z-index:4}
+.chip span{display:block;font-size:.68rem;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.chanrow{display:grid;grid-template-columns:150px 1fr 52px;gap:12px;align-items:center;margin:8px 0;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.kpi,.card{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);position:relative}
+.kpi::before,.card.reg::before{content:"";position:absolute;left:12px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--must)}
+.kpi{border-top:6px solid var(--tang);padding-left:34px}.kpi:nth-child(2){border-top-color:var(--teal)}.kpi:nth-child(3){border-top-color:var(--must)}.kpi:nth-child(4){border-top-color:var(--tang)}
+.kpi span{display:block;color:var(--mut);font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.kpi strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:1.8rem;margin:6px 0 2px}.kpi small{color:var(--mut)}
+.tilt{transition:transform .18s ease;transform-style:preserve-3d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.card h3{font-size:1.12rem;margin-bottom:8px}.card p{line-height:1.55}
+.tag{display:inline-block;background:color-mix(in srgb,var(--must) 26%,var(--panel));border:1px dashed var(--must);border-radius:6px;padding:2px 10px;font-size:.8rem;font-weight:700;font-family:"JetBrains Mono",monospace}
+.bar{height:14px;background:var(--panel2);border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tang),var(--must));border-radius:8px;transition:width .8s ease}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select,.field input,.field select,.field textarea{border:1.5px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px}
+.tools input{flex:1;min-width:150px}.addrow input{flex:1}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px dashed var(--line)}th{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.msg{min-height:1.4em;font-weight:700}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}.msg.warn{color:#b97d10}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-weight:700;font-size:.9rem}
+.out{background:var(--panel2);border:1.5px dashed var(--tang);border-radius:14px;padding:14px;line-height:1.65}
+.labelcard{background:linear-gradient(135deg,var(--panel),var(--panel2));border:2px solid var(--tang);border-radius:14px;padding:22px;position:relative;overflow:hidden}
+.labelcard::before{content:"";position:absolute;left:16px;top:16px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--must)}
+.phone{width:min(330px,100%);margin:0 auto;background:var(--panel);border:3px solid var(--tang);border-radius:36px;padding:18px;box-shadow:var(--shadow)}
+.phone .notch{width:90px;height:20px;background:var(--panel2);border-radius:12px;margin:0 auto 14px}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.ptabs button{border:1.5px solid var(--line);background:var(--panel2);border-radius:14px;padding:9px 2px;font-weight:800;font-size:.78rem;cursor:pointer}
+.ptabs button.on{background:var(--tang);color:#fff;border-color:var(--must)}
+.letter{background:var(--panel);border:1.5px solid var(--line);border-left:8px solid var(--must);border-radius:14px;padding:18px;line-height:1.65;white-space:pre-line}
+#dirOverlay{position:fixed;inset:0;background:rgba(29,26,22,.68);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:8vh 16px}
+#dirOverlay.on{display:flex}.dirbox{background:var(--panel);border-radius:18px;max-width:760px;width:100%;padding:22px;box-shadow:var(--shadow);max-height:82vh;overflow:auto}
+#dirGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+#dirGrid button{border:1.5px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px;cursor:pointer;font-weight:700;text-align:left}
+#dirGrid button:hover{border-color:var(--tang)}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--tang);pointer-events:none;z-index:95;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(.3);opacity:0}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
+.buybar{display:none}
+footer{border-top:2px dashed var(--must);padding:22px;color:var(--mut);margin-left:284px}
+@media(max-width:980px){.hero,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}#dirGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){body{padding-bottom:132px}.iconrail,.ctx{display:none}.topbar{margin-left:0;position:static}main{margin-left:0;padding:20px 14px 50px}footer{margin-left:0}
+.dock{display:flex!important;position:fixed;left:0;right:0;bottom:52px;z-index:60;height:66px;padding:6px 8px;background:var(--panel);border-top:2px dashed var(--must);overflow-x:auto;align-items:stretch}
+.dock button{flex:0 0 auto;border:1.5px solid var(--line);border-radius:12px;min-width:74px;color:var(--mut);background:var(--panel2);font-weight:700;cursor:pointer}
+.dock button.on{background:var(--tang);color:#fff}
+.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:61;background:#1d1a16;color:#fff;padding:8px 14px;align-items:center;gap:12px;font-weight:800}
+.kpis{grid-template-columns:1fr 1fr}.stage{min-height:380px}}
+.dock{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<!-- SEO: canonical/OG/structured data (2026-12-16) -->
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/talika-product-information-catalog-syndication-os.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="TALIKA — Product Information &amp; Catalog Syndication OS">
+<meta property="og:description" content="24-screen product information and catalog syndication dashboard: product register, attributes, variants, media, enrichment, EN/Bangla translations, data quality, validation, channel feeds, mapping, imports, approvals, versions, channel pricing, inventory sync, analytics, labs and seller phone app. Demo data labelled.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/talika-product-information-catalog-syndication-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p216.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TALIKA — Product Information &amp; Catalog Syndication OS">
+<meta name="twitter:description" content="24-screen product information and catalog syndication dashboard: product register, attributes, variants, media, enrichment, EN/Bangla translations, data quality, validation, channel feeds, mapping, imports, approvals, versions, channel pricing, inventory sync, analytics, labs and seller phone app. Demo data labelled.">
+<meta name="twitter:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p216.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "TALIKA — Product Information & Catalog Syndication OS", "description": "24-screen product information and catalog syndication dashboard: product register, attributes, variants, media, enrichment, EN/Bangla translations, data quality, validation, channel feeds, mapping, imports, approvals, versions, channel pricing, inventory sync, analytics, labs and seller phone app. Demo data labelled.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p216.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/talika-product-information-catalog-syndication-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "url": "https://blouvers-softwareusa.vercel.app/kits/talika-product-information-catalog-syndication-os.html", "priceCurrency": "USD", "price": "69.60", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+</head>
+<body>
+<aside class="iconrail" aria-label="Talika icon rail"><div class="mark">▦</div>
+<button data-go="overview" class="on" title="Catalog">▦</button><button data-go="enrichment" title="Enrich">✎</button><button data-go="feeds" title="Syndicate">⇪</button><button data-go="pricing-ch" title="Sell">$</button><button data-go="settings" title="Settings">⚙</button></aside>
+<aside class="ctx" aria-label="Screen context column">
+<div class="clogo">TALI<b>KA</b> ▦</div>
+<div class="csub">Product Information &amp; Catalog Syndication OS · তালিকা = catalog · demo data labelled · generic channel names only</div>
+<h4>Catalog</h4><nav class="ctxnav railnav" aria-label="Catalog"><button data-go="overview" class="on"><span class="code">SKU-01</span>Overview</button><button data-go="products" class=""><span class="code">SKU-02</span>Product register</button><button data-go="hero" class=""><span class="code">SKU-03</span>Hero product</button><button data-go="taxonomy" class=""><span class="code">SKU-04</span>Attributes & taxonomy</button><button data-go="variants" class=""><span class="code">SKU-05</span>Variants & SKUs</button><button data-go="media" class=""><span class="code">SKU-06</span>Media & assets</button></nav><h4>Enrich</h4><nav class="ctxnav railnav" aria-label="Enrich"><button data-go="enrichment" class=""><span class="code">SKU-07</span>Content enrichment</button><button data-go="translations" class=""><span class="code">SKU-08</span>Translations</button><button data-go="quality" class=""><span class="code">SKU-09</span>Data quality</button><button data-go="validation" class=""><span class="code">SKU-10</span>Validation rules</button></nav><h4>Syndicate</h4><nav class="ctxnav railnav" aria-label="Syndicate"><button data-go="feeds" class=""><span class="code">SKU-11</span>Channel feeds</button><button data-go="mapping" class=""><span class="code">SKU-12</span>Channel mapping</button><button data-go="imports" class=""><span class="code">SKU-13</span>Imports & supplier feeds</button><button data-go="approvals" class=""><span class="code">SKU-14</span>Approvals & workflow</button><button data-go="versions" class=""><span class="code">SKU-15</span>Version history</button></nav><h4>Sell</h4><nav class="ctxnav railnav" aria-label="Sell"><button data-go="pricing-ch" class=""><span class="code">SKU-16</span>Channel pricing</button><button data-go="inventory" class=""><span class="code">SKU-17</span>Inventory sync</button><button data-go="analytics" class=""><span class="code">SKU-18</span>Analytics</button><button data-go="labs" class=""><span class="code">SKU-19</span>Talika labs</button><button data-go="phone" class=""><span class="code">SKU-20</span>Seller phone app</button></nav><h4>Grow</h4><nav class="ctxnav railnav" aria-label="Grow"><button data-go="letters" class=""><span class="code">SKU-21</span>EN / Bangla letters</button><button data-go="quote" class=""><span class="code">SKU-22</span>Catalog quote builder</button><button data-go="pricing" class=""><span class="code">SKU-23</span>Kit pricing</button><button data-go="settings" class=""><span class="code">SKU-24</span>Settings & help</button></nav></aside><header class="topbar"><div class="logo">TALI<b>KA</b><i> ▦</i></div><span class="mut small">One product truth. Every channel.</span><div class="sp"></div>
+<button class="pillbtn" id="dirBtn">Ctrl+K · 24 screens</button><button class="pillbtn" id="langBtn">EN / বাংলা</button><button class="pillbtn" id="curBtn">USD / ৳</button><button class="pillbtn" id="themeBtn">Dark / Light</button>
+<button class="btn must sm" data-go="pricing">Get this kit · <span class="price87">$87</span></button></header>
+<nav class="dock" aria-label="Phone dock"><button data-go="overview" class="on">Overview</button><button data-go="products" class="">Product register</button><button data-go="hero" class="">Hero product</button><button data-go="taxonomy" class="">Attributes & taxonomy</button><button data-go="variants" class="">Variants & SKUs</button><button data-go="media" class="">Media & assets</button><button data-go="enrichment" class="">Content enrichment</button><button data-go="translations" class="">Translations</button><button data-go="quality" class="">Data quality</button><button data-go="validation" class="">Validation rules</button><button data-go="feeds" class="">Channel feeds</button><button data-go="mapping" class="">Channel mapping</button><button data-go="imports" class="">Imports & supplier feeds</button><button data-go="approvals" class="">Approvals & workflow</button><button data-go="versions" class="">Version history</button><button data-go="pricing-ch" class="">Channel pricing</button><button data-go="inventory" class="">Inventory sync</button><button data-go="analytics" class="">Analytics</button><button data-go="labs" class="">Talika labs</button><button data-go="phone" class="">Seller phone app</button><button data-go="letters" class="">EN / Bangla letters</button><button data-go="quote" class="">Catalog quote builder</button><button data-go="pricing" class="">Kit pricing</button><button data-go="settings" class="">Settings & help</button></nav>
+<main><section class="screen" id="scr-overview" data-label="Overview">
+<div class="hero"><div>
+<p class="kicker">Product information &amp; catalog syndication · demo catalog</p>
+<h1>One <em>product truth.</em> Every <u>channel.</u></h1>
+<p class="lede">One catalog for DTC brands, retailers, manufacturers and marketplace sellers: 12,480 SKUs, 11,232 published (90%), 85% average completeness across 6 channels, and 312 validation errors to clear — all demo figures, labelled demo.</p>
+<p><button class="btn" data-go="products">Open the product register</button> <button class="btn ghost" data-go="labs">Run Talika labs</button></p>
+<p class="mut small">Draft 1,248 SKUs (10%) · media assets 49,920 (4 per SKU) · Bangla copy 9,984 of 12,480 (80%).</p>
+</div>
+<div class="stage" id="stage"><div class="stack3d" id="stack3d">
+<div class="pcard back1"><p class="sku">TLK-8842 · LINEN SHIRT</p><h3>92% complete</h3><p class="mut">Published · $54.00</p></div>
+<div class="pcard back2"><p class="sku">TLK-8843 · TOTE BAG</p><h3>88% complete</h3><p class="mut">Published · $24.00</p></div>
+<div class="pcard front"><p class="sku">TLK-8841 · HERO SKU</p><h3>Jamdani-weave cotton kurta</h3><p class="mono" style="font-size:1.3rem">$48.00 · cost $28.80</p><div class="perf"></div><p>Margin $19.20 (40%) · 96% complete · 12 variants</p><div class="bar"><i style="width:96%"></i></div><p class="mut small">Stock 840 units (demo) · EN + Bangla copy ready</p></div>
+<div class="chip" style="left:-44px;top:8px"><span>Total SKUs</span>12,480</div>
+<div class="chip" style="right:-36px;top:44px;animation-delay:1.2s"><span>Published</span>11,232 · 90%</div>
+<div class="chip" style="left:-30px;bottom:20px;animation-delay:2s"><span>Completeness</span>85% average</div>
+<div class="chip" style="right:-28px;bottom:58px;animation-delay:.6s"><span>Validation errors</span>312 · 2.5%</div>
+</div></div></div>
+<div class="card reveal"><h3>Channel completeness — average 85%</h3><div class="chanrow"><span>Own store</span><div class="bar"><i style="width:96%"></i></div><strong class="mono">96%</strong></div><div class="chanrow"><span>Marketplace A</span><div class="bar"><i style="width:92%"></i></div><strong class="mono">92%</strong></div><div class="chanrow"><span>Marketplace B</span><div class="bar"><i style="width:88%"></i></div><strong class="mono">88%</strong></div><div class="chanrow"><span>Social shop</span><div class="bar"><i style="width:84%"></i></div><strong class="mono">84%</strong></div><div class="chanrow"><span>Wholesale portal</span><div class="bar"><i style="width:78%"></i></div><strong class="mono">78%</strong></div><div class="chanrow"><span>Retail POS</span><div class="bar"><i style="width:72%"></i></div><strong class="mono">72%</strong></div><p class="mut small">(96 + 92 + 88 + 84 + 78 + 72) / 6 = 510 / 6 = 85% average completeness. Publish threshold is 85%.</p></div>
+<div class="kpis"><div class="kpi tilt"><span>Total SKUs</span><strong data-count="12480">12,480</strong><small>Published 11,232 (90%) + draft 1,248 (10%)</small></div><div class="kpi tilt"><span>Average completeness</span><strong data-count="85">85%</strong><small>6 channels · threshold 85% to publish</small></div><div class="kpi tilt"><span>Validation errors</span><strong data-count="312">312</strong><small>2.5% of 12,480 SKUs</small></div><div class="kpi tilt"><span>Media assets</span><strong data-count="49920">49,920</strong><small>4 assets per SKU on average</small></div></div>
+<div class="grid3">
+<div class="card reveal"><h3>Error breakdown</h3><p>Missing images 156 + missing required attributes 96 + price mismatches 60 = 312 validation errors. Feed export is blocked while errors remain.</p><button class="mini" data-go="validation">Open validation rules</button></div>
+<div class="card reveal"><h3>Hero product</h3><p>TLK-8841 kurta: $48.00 price, $28.80 cost, $19.20 margin (40%). 12 variants = 4 sizes × 3 colours, 840 units in stock (demo).</p><button class="mini" data-go="hero">Open hero product</button></div>
+<div class="card reveal"><h3>Demo honesty</h3><p>Every brand, product and figure is fictional demo data. Channels use generic names only — own store, marketplace A/B, social shop, wholesale portal, retail POS.</p><button class="mini" data-go="feeds">See channel feeds</button></div>
+</div></section><section class="screen" id="scr-products" data-label="Product register"><p class="kicker">The catalog</p><h2 class="stitle">Product register</h2><p class="lede">12,480 SKUs in total: 11,232 published (90%) and 1,248 draft (10%). Duplicate SKUs are refused — one product truth, one SKU.</p><div class="kpis"><div class="kpi tilt"><span>Total SKUs</span><strong data-count="12480">12,480</strong><small>All demo catalog</small></div><div class="kpi tilt"><span>Published</span><strong data-count="11232">11,232</strong><small>90% of 12,480</small></div><div class="kpi tilt"><span>Draft</span><strong data-count="1248">1,248</strong><small>10% · below publish bar</small></div><div class="kpi tilt"><span>Hero completeness</span><strong data-count="96">96%</strong><small>TLK-8841 kurta</small></div></div><div class="card reg" data-reg="products"><div class="reghead"><h3>Product register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="products-q" placeholder="Search product…" aria-label="Search products"><select id="products-f" aria-label="Filter products"><option value="">All statuses</option></select><button class="mini" data-sort="products">Sort by value</button><button class="mini" data-csv="products">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>SKU / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="products-table"><tr><td class="mono">TLK-8841</td><td>Jamdani-weave cotton kurta (demo) · 96% complete</td><td><span class="tag">Published</span></td><td class="mono">48</td><td><button class="mini" data-advance="products:TLK-8841">Advance</button></td></tr><tr><td class="mono">TLK-8842</td><td>Handloom linen shirt (demo) · 92% complete</td><td><span class="tag">Published</span></td><td class="mono">54</td><td><button class="mini" data-advance="products:TLK-8842">Advance</button></td></tr><tr><td class="mono">TLK-8843</td><td>Recycled tote bag (demo) · 88% complete</td><td><span class="tag">Published</span></td><td class="mono">24</td><td><button class="mini" data-advance="products:TLK-8843">Advance</button></td></tr><tr><td class="mono">TLK-8844</td><td>Brass desk lamp (demo) · 71% complete</td><td><span class="tag">Draft</span></td><td class="mono">72</td><td><button class="mini" data-advance="products:TLK-8844">Advance</button></td></tr><tr><td class="mono">TLK-8845</td><td>Ceramic dinner set (demo) · 64% complete</td><td><span class="tag">Draft</span></td><td class="mono">96</td><td><button class="mini" data-advance="products:TLK-8845">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="products-newid" placeholder="New ID e.g. TLK-9999"><input id="products-newname" placeholder="New product name"><input id="products-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="products">Add product</button></div>
+<p class="msg" id="products-msg" role="status"></p></div>
+<div class="card"><h3>Reconciliation</h3><p class="mono">11,232 published + 1,248 draft = 12,480 SKUs.</p><p>Register searches show an honest empty state when nothing matches. Adding TLK-8841 again is refused as a duplicate SKU.</p></div></section><section class="screen" id="scr-hero" data-label="Hero product"><p class="kicker">Hero SKU</p><h2 class="stitle">Hero product — TLK-8841</h2><p class="lede">Jamdani-weave cotton kurta (fictional demo product). Index-card label with punched hole and perforation.</p>
+<div class="labelcard reveal"><p class="kicker" style="margin-left:30px">SKU label · demo</p><h3 style="font-size:1.6rem;margin-left:30px">Jamdani-weave cotton kurta — TLK-8841</h3>
+<p class="mono" style="font-size:1.15rem">Price $48.00 · cost $28.80 · margin $19.20 (40%)</p>
+<div class="perf"></div>
+<p>Completeness 96% (above the 85% publish threshold). Variants 12 = 4 sizes (S/M/L/XL) × 3 colours (Indigo, Marigold, Ivory). Stock 840 units (demo). EN and Bangla titles ready.</p>
+<p class="mut">Channel prices: own store $48.00 · marketplace A $52.80 (+10%) · marketplace B $50.40 (+5%) · social shop $48.00 · wholesale $36.00 (margin $7.20 = 20%).</p>
+<div class="bar"><i style="width:96%"></i></div><p class="mut small">96% complete · 4 media assets · required attributes filled</p></div>
+<div class="grid2"><div class="card"><h3>Publish gate</h3><p>Publishing is blocked below 85% completeness, with a missing required attribute, or with no image. Try the gate:</p>
+<div class="field"><label for="pubScore">Completeness (%)</label><input id="pubScore" type="number" value="96"></div>
+<div class="field"><label for="pubAttr">Required attributes</label><select id="pubAttr"><option value="ok">All filled</option><option value="missing">One missing (fabric)</option></select></div>
+<div class="field"><label for="pubImg">Images</label><select id="pubImg"><option value="ok">4 images attached</option><option value="missing">No image</option></select></div>
+<p><button class="btn sm" id="pubGo">Publish TLK-8841 (demo)</button></p><p class="msg" id="pubMsg" role="status"></p>
+<div class="out" id="pubOut">TLK-8841 at 96% with attributes and images passes the 85% publish gate (demo).</div></div>
+<div class="card"><h3>Duplicate SKU guard</h3><p>A SKU is the product truth key. Creating TLK-8841 twice would split stock, price and content — so it is refused.</p>
+<div class="field"><label for="dupSku">New SKU</label><input id="dupSku" value="TLK-8841"></div>
+<p><button class="btn sm" id="dupGo">Create SKU (demo)</button></p><p class="msg" id="dupMsg" role="status"></p>
+<div class="out" id="dupOut">Existing SKUs include TLK-8841 to TLK-8845 (demo register).</div></div></div></section><section class="screen" id="scr-taxonomy" data-label="Attributes & taxonomy"><p class="kicker">Structure</p><h2 class="stitle">Attributes & taxonomy</h2><p class="lede">Required attributes gate publishing: fabric, size, colour and origin. Category tree keeps 12,480 SKUs findable.</p><div class="kpis"><div class="kpi tilt"><span>Required attributes</span><strong data-count="4">4</strong><small>Fabric, size, colour, origin</small></div><div class="kpi tilt"><span>Missing required</span><strong data-count="96">96</strong><small>SKUs blocked from publish</small></div><div class="kpi tilt"><span>Categories</span><strong data-count="48">48</strong><small>Demo taxonomy nodes</small></div><div class="kpi tilt"><span>Attribute fill</span><strong data-count="92">92%</strong><small>Across published SKUs</small></div></div><div class="card reg" data-reg="attributes"><div class="reghead"><h3>Attribute register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="attributes-q" placeholder="Search attribute…" aria-label="Search attributes"><select id="attributes-f" aria-label="Filter attributes"><option value="">All statuses</option></select><button class="mini" data-sort="attributes">Sort by value</button><button class="mini" data-csv="attributes">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>SKU / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="attributes-table"><tr><td class="mono">ATT-FABRIC</td><td>Fabric composition · required</td><td><span class="tag">Required</span></td><td class="mono">100</td><td><button class="mini" data-advance="attributes:ATT-FABRIC">Advance</button></td></tr><tr><td class="mono">ATT-SIZE</td><td>Size · required</td><td><span class="tag">Required</span></td><td class="mono">100</td><td><button class="mini" data-advance="attributes:ATT-SIZE">Advance</button></td></tr><tr><td class="mono">ATT-COLOR</td><td>Colour · required</td><td><span class="tag">Required</span></td><td class="mono">100</td><td><button class="mini" data-advance="attributes:ATT-COLOR">Advance</button></td></tr><tr><td class="mono">ATT-CARE</td><td>Care instructions · recommended</td><td><span class="tag">Recommended</span></td><td class="mono">80</td><td><button class="mini" data-advance="attributes:ATT-CARE">Advance</button></td></tr><tr><td class="mono">ATT-ORIGIN</td><td>Country of origin · required</td><td><span class="tag">Required</span></td><td class="mono">100</td><td><button class="mini" data-advance="attributes:ATT-ORIGIN">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="attributes-newid" placeholder="New ID e.g. TLK-9999"><input id="attributes-newname" placeholder="New attribute name"><input id="attributes-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="attributes">Add attribute</button></div>
+<p class="msg" id="attributes-msg" role="status"></p></div>
+<div class="card"><h3>Taxonomy (demo)</h3><p>Apparel → Kurtas → Jamdani weave · Apparel → Shirts · Accessories → Bags · Home → Lighting · Home → Tableware. TLK-8841 sits in Apparel → Kurtas → Jamdani weave.</p></div></section><section class="screen" id="scr-variants" data-label="Variants & SKUs"><p class="kicker">Sizes & colours</p><h2 class="stitle">Variants & SKUs</h2><p class="lede">Hero kurta: 12 variants = 4 sizes × 3 colours, each with its own SKU, stock and price $48.00.</p><div class="kpis"><div class="kpi tilt"><span>Hero variants</span><strong data-count="12">12</strong><small>4 sizes × 3 colours</small></div><div class="kpi tilt"><span>Hero stock</span><strong data-count="840">840</strong><small>Units across 12 variants (70 each)</small></div><div class="kpi tilt"><span>Variant price</span><strong data-count="48">$48.00</strong><small>Same across hero variants</small></div><div class="kpi tilt"><span>Colours</span><strong data-count="3">3</strong><small>Indigo, Marigold, Ivory</small></div></div><div class="card reg" data-reg="variants"><div class="reghead"><h3>Variant register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="variants-q" placeholder="Search variant…" aria-label="Search variants"><select id="variants-f" aria-label="Filter variants"><option value="">All statuses</option></select><button class="mini" data-sort="variants">Sort by value</button><button class="mini" data-csv="variants">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>SKU / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="variants-table"><tr><td class="mono">TLK-8841-S-IND</td><td>Kurta · S · Indigo</td><td><span class="tag">Published</span></td><td class="mono">48</td><td><button class="mini" data-advance="variants:TLK-8841-S-IND">Advance</button></td></tr><tr><td class="mono">TLK-8841-M-IND</td><td>Kurta · M · Indigo</td><td><span class="tag">Published</span></td><td class="mono">48</td><td><button class="mini" data-advance="variants:TLK-8841-M-IND">Advance</button></td></tr><tr><td class="mono">TLK-8841-L-IND</td><td>Kurta · L · Indigo</td><td><span class="tag">Published</span></td><td class="mono">48</td><td><button class="mini" data-advance="variants:TLK-8841-L-IND">Advance</button></td></tr><tr><td class="mono">TLK-8841-XL-IND</td><td>Kurta · XL · Indigo</td><td><span class="tag">Published</span></td><td class="mono">48</td><td><button class="mini" data-advance="variants:TLK-8841-XL-IND">Advance</button></td></tr><tr><td class="mono">TLK-8841-M-MAR</td><td>Kurta · M · Marigold</td><td><span class="tag">Published</span></td><td class="mono">48</td><td><button class="mini" data-advance="variants:TLK-8841-M-MAR">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="variants-newid" placeholder="New ID e.g. TLK-9999"><input id="variants-newname" placeholder="New variant name"><input id="variants-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="variants">Add variant</button></div>
+<p class="msg" id="variants-msg" role="status"></p></div>
+<div class="card"><h3>Stock maths</h3><p class="mono">840 units / 12 variants = 70 units per variant (demo).</p><p>Variant SKUs follow TLK-8841-SIZE-COLOUR, e.g. TLK-8841-M-IND. Duplicate variant SKUs are refused in the register.</p></div></section><section class="screen" id="scr-media" data-label="Media & assets"><p class="kicker">Digital assets</p><h2 class="stitle">Media & assets</h2><p class="lede">49,920 assets = 4 per SKU across 12,480 SKUs. 156 SKUs are missing images and cannot publish.</p><div class="kpis"><div class="kpi tilt"><span>Total assets</span><strong data-count="49920">49,920</strong><small>4 per SKU average</small></div><div class="kpi tilt"><span>SKUs missing images</span><strong data-count="156">156</strong><small>Publish blocked</small></div><div class="kpi tilt"><span>Hero assets</span><strong data-count="4">4</strong><small>Photo, close-up, size chart, lifestyle</small></div><div class="kpi tilt"><span>Approved assets</span><strong data-count="92">92%</strong><small>Rest in review or draft</small></div></div><div class="card reg" data-reg="assets"><div class="reghead"><h3>Digital asset register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="assets-q" placeholder="Search asset…" aria-label="Search assets"><select id="assets-f" aria-label="Filter assets"><option value="">All statuses</option></select><button class="mini" data-sort="assets">Sort by value</button><button class="mini" data-csv="assets">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>SKU / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="assets-table"><tr><td class="mono">AST-1001</td><td>Kurta hero photo (demo)</td><td><span class="tag">Approved</span></td><td class="mono">1</td><td><button class="mini" data-advance="assets:AST-1001">Advance</button></td></tr><tr><td class="mono">AST-1002</td><td>Kurta fabric close-up (demo)</td><td><span class="tag">Approved</span></td><td class="mono">1</td><td><button class="mini" data-advance="assets:AST-1002">Advance</button></td></tr><tr><td class="mono">AST-1003</td><td>Kurta size chart (demo)</td><td><span class="tag">Approved</span></td><td class="mono">1</td><td><button class="mini" data-advance="assets:AST-1003">Advance</button></td></tr><tr><td class="mono">AST-1004</td><td>Kurta lifestyle shot (demo)</td><td><span class="tag">In review</span></td><td class="mono">1</td><td><button class="mini" data-advance="assets:AST-1004">Advance</button></td></tr><tr><td class="mono">AST-1005</td><td>Kurta care video (demo)</td><td><span class="tag">Draft</span></td><td class="mono">1</td><td><button class="mini" data-advance="assets:AST-1005">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="assets-newid" placeholder="New ID e.g. TLK-9999"><input id="assets-newname" placeholder="New asset name"><input id="assets-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="assets">Add asset</button></div>
+<p class="msg" id="assets-msg" role="status"></p></div>
+<div class="card"><h3>Image rule</h3><p>Whatever a listing image shows must be inside the design and the product record — no look-alike photos. Missing image = publish blocked, no exceptions in this demo gate.</p></div></section><section class="screen" id="scr-enrichment" data-label="Content enrichment"><p class="kicker">Content</p><h2 class="stitle">Content enrichment</h2><p class="lede">Titles, bullets and care copy enriched once, syndicated everywhere. Hero kurta content is 96% complete.</p>
+<div class="grid2"><div class="card"><h3>Enrichment checklist — TLK-8841</h3><p>Title ✓ · 5 bullets ✓ · fabric 100% cotton (demo) ✓ · care instructions ✓ · size chart ✓ · Bangla title ✓ · search keywords 8 of 10.</p><div class="bar"><i style="width:96%"></i></div><p class="mut small">96% complete — above the 85% publish threshold.</p></div>
+<div class="card"><h3>Completeness calculator (demo)</h3>
+<div class="field"><label for="enFilled">Fields filled</label><input id="enFilled" type="number" value="46"></div>
+<div class="field"><label for="enTotal">Fields required</label><input id="enTotal" type="number" value="50"></div>
+<p><button class="btn sm" id="enGo">Score completeness</button></p><p class="msg" id="enMsg" role="status"></p>
+<div class="out" id="enOut">46 / 50 fields = 92% completeness — passes the 85% publish threshold (demo).</div></div></div></section><section class="screen" id="scr-translations" data-label="Translations"><p class="kicker">Localisation</p><h2 class="stitle">Translations — EN / Bangla</h2><p class="lede">English copy 12,480 of 12,480 (100%). Bangla copy 9,984 of 12,480 (80%); 2,496 SKUs still need Bangla titles.</p><div class="kpis"><div class="kpi tilt"><span>EN coverage</span><strong data-count="100">100%</strong><small>12,480 of 12,480</small></div><div class="kpi tilt"><span>Bangla coverage</span><strong data-count="80">80%</strong><small>9,984 of 12,480</small></div><div class="kpi tilt"><span>Bangla missing</span><strong data-count="2496">2,496</strong><small>20% of catalog</small></div><div class="kpi tilt"><span>At 120/day</span><strong data-count="21">20.8 days</strong><small>2,496 / 120 = 20.8 days</small></div></div>
+<div class="grid2"><div class="card"><h3>Hero titles</h3><p><strong>EN:</strong> Jamdani-weave cotton kurta — Indigo</p><p class="bn"><strong>বাংলা:</strong> জামদানি বুননের সুতি কুর্তা — নীল</p><p class="mut small">TLK-8841 has both titles, so no fallback is needed.</p></div>
+<div class="card"><h3>Fallback check (demo)</h3>
+<div class="field"><label for="trLang">Requested language</label><select id="trLang"><option value="bn-ok">Bangla — available (TLK-8841)</option><option value="bn-missing">Bangla — missing (TLK-8844 lamp)</option><option value="en">English — available</option></select></div>
+<p><button class="btn sm" id="trGo">Serve title (demo)</button></p><p class="msg" id="trMsg" role="status"></p>
+<div class="out" id="trOut">TLK-8841 Bangla title served directly — no fallback (demo).</div></div></div></section><section class="screen" id="scr-quality" data-label="Data quality"><p class="kicker">Trust</p><h2 class="stitle">Data quality & completeness</h2><p class="lede">Average completeness 85% across 6 channels. 312 validation errors = 2.5% of 12,480 SKUs.</p>
+<div class="card"><h3>Channel completeness</h3><div class="chanrow"><span>Own store</span><div class="bar"><i style="width:96%"></i></div><strong class="mono">96%</strong></div><div class="chanrow"><span>Marketplace A</span><div class="bar"><i style="width:92%"></i></div><strong class="mono">92%</strong></div><div class="chanrow"><span>Marketplace B</span><div class="bar"><i style="width:88%"></i></div><strong class="mono">88%</strong></div><div class="chanrow"><span>Social shop</span><div class="bar"><i style="width:84%"></i></div><strong class="mono">84%</strong></div><div class="chanrow"><span>Wholesale portal</span><div class="bar"><i style="width:78%"></i></div><strong class="mono">78%</strong></div><div class="chanrow"><span>Retail POS</span><div class="bar"><i style="width:72%"></i></div><strong class="mono">72%</strong></div><p class="mut small">Own store leads at 96%; retail POS trails at 72% and needs size-chart assets.</p></div>
+<div class="kpis"><div class="kpi tilt"><span>Missing images</span><strong data-count="156">156</strong><small>50% of 312 errors</small></div><div class="kpi tilt"><span>Missing attributes</span><strong data-count="96">96</strong><small>Required fields empty</small></div><div class="kpi tilt"><span>Price mismatches</span><strong data-count="60">60</strong><small>Channel price drift</small></div><div class="kpi tilt"><span>Error rate</span><strong data-count="3">2.5%</strong><small>312 / 12,480 = 2.5%</small></div></div>
+<div class="card"><h3>Fix order</h3><p>1) Attach images to 156 SKUs. 2) Fill required attributes on 96 SKUs. 3) Reconcile 60 price mismatches. 156 + 96 + 60 = 312 errors cleared, then feeds can export clean.</p></div></section><section class="screen" id="scr-validation" data-label="Validation rules"><p class="kicker">Rules</p><h2 class="stitle">Validation rules</h2><p class="lede">Feed export is blocked while validation errors remain. Clear 312 errors to 0, then export.</p>
+<div class="grid2"><div class="card"><h3>Feed export gate (demo)</h3>
+<div class="field"><label for="valErrors">Open validation errors</label><input id="valErrors" type="number" value="312"></div>
+<div class="field"><label for="valChannel">Channel</label><select id="valChannel"><option>Own store</option><option>Marketplace A</option><option>Marketplace B</option><option>Social shop</option><option>Wholesale portal</option><option>Retail POS</option></select></div>
+<p><button class="btn sm" id="valGo">Export feed (demo)</button></p><p class="msg" id="valMsg" role="status"></p>
+<div class="out" id="valOut">312 open errors block export. Set errors to 0 to export 11,232 published SKUs (demo).</div></div>
+<div class="card"><h3>Rule set (demo)</h3><p>Required attribute present · at least 1 image · price above cost · SKU unique · Bangla title or explicit fallback · variant stock not negative. Each failed rule adds one validation error.</p></div></div></section><section class="screen" id="scr-feeds" data-label="Channel feeds"><p class="kicker">Syndication</p><h2 class="stitle">Channel feeds</h2><p class="lede">6 channels syndicated from one product truth. Own store 96% complete; wholesale portal paused at 78%.</p><div class="card reg" data-reg="feeds"><div class="reghead"><h3>Channel feed register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="feeds-q" placeholder="Search feed…" aria-label="Search feeds"><select id="feeds-f" aria-label="Filter feeds"><option value="">All statuses</option></select><button class="mini" data-sort="feeds">Sort by value</button><button class="mini" data-csv="feeds">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>SKU / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="feeds-table"><tr><td class="mono">FEED-OWN</td><td>Own store feed · 96% complete</td><td><span class="tag">Live</span></td><td class="mono">96</td><td><button class="mini" data-advance="feeds:FEED-OWN">Advance</button></td></tr><tr><td class="mono">FEED-MKTA</td><td>Marketplace A feed · 92% complete</td><td><span class="tag">Live</span></td><td class="mono">92</td><td><button class="mini" data-advance="feeds:FEED-MKTA">Advance</button></td></tr><tr><td class="mono">FEED-MKTB</td><td>Marketplace B feed · 88% complete</td><td><span class="tag">Live</span></td><td class="mono">88</td><td><button class="mini" data-advance="feeds:FEED-MKTB">Advance</button></td></tr><tr><td class="mono">FEED-SOC</td><td>Social shop feed · 84% complete</td><td><span class="tag">Live</span></td><td class="mono">84</td><td><button class="mini" data-advance="feeds:FEED-SOC">Advance</button></td></tr><tr><td class="mono">FEED-WHO</td><td>Wholesale portal feed · 78% complete</td><td><span class="tag">Paused</span></td><td class="mono">78</td><td><button class="mini" data-advance="feeds:FEED-WHO">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="feeds-newid" placeholder="New ID e.g. TLK-9999"><input id="feeds-newname" placeholder="New feed name"><input id="feeds-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="feeds">Add feed</button></div>
+<p class="msg" id="feeds-msg" role="status"></p></div>
+<div class="card"><h3>Syndication reach</h3><p class="mono">11,232 published SKUs × 6 channels = 67,392 channel listings at full sync (demo maths).</p><p>Feeds refresh from the catalog — edit once in Talika, every channel updates. Generic channel names only.</p></div></section><section class="screen" id="scr-mapping" data-label="Channel mapping"><p class="kicker">Syndication</p><h2 class="stitle">Channel mapping</h2><p class="lede">Catalog fields map to each channel template: title, price, stock, images, attributes.</p>
+<div class="grid3">
+<div class="card reveal"><h3>Own store · 96%</h3><p>All 50 fields mapped. Bangla + EN titles, 4 images, full attributes.</p><div class="bar"><i style="width:96%"></i></div></div>
+<div class="card reveal"><h3>Marketplace A · 92%</h3><p>46 of 50 fields mapped. Price $52.80 for hero kurta (+10% channel fee cover, demo).</p><div class="bar"><i style="width:92%"></i></div></div>
+<div class="card reveal"><h3>Retail POS · 72%</h3><p>36 of 50 fields mapped. Needs size charts and care copy to pass 85%.</p><div class="bar"><i style="width:72%"></i></div></div>
+</div>
+<div class="card"><h3>Mapping maths</h3><p class="mono">46 / 50 = 92% · 48 / 50 = 96% · 36 / 50 = 72%.</p><p>Unmapped required fields become validation errors and block that channel feed.</p></div></section><section class="screen" id="scr-imports" data-label="Imports & supplier feeds"><p class="kicker">Intake</p><h2 class="stitle">Imports & supplier feeds</h2><p class="lede">Supplier sheets land as drafts, pass validation, then join the 12,480-SKU catalog.</p><div class="card reg" data-reg="imports"><div class="reghead"><h3>Import register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="imports-q" placeholder="Search import…" aria-label="Search imports"><select id="imports-f" aria-label="Filter imports"><option value="">All statuses</option></select><button class="mini" data-sort="imports">Sort by value</button><button class="mini" data-csv="imports">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>SKU / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="imports-table"><tr><td class="mono">IMP-301</td><td>Supplier sheet (demo) · 1,200 rows</td><td><span class="tag">Imported</span></td><td class="mono">1,200</td><td><button class="mini" data-advance="imports:IMP-301">Advance</button></td></tr><tr><td class="mono">IMP-302</td><td>Factory price list (demo) · 840 rows</td><td><span class="tag">Imported</span></td><td class="mono">840</td><td><button class="mini" data-advance="imports:IMP-302">Advance</button></td></tr><tr><td class="mono">IMP-303</td><td>Photo batch (demo) · 480 files</td><td><span class="tag">Checking</span></td><td class="mono">480</td><td><button class="mini" data-advance="imports:IMP-303">Advance</button></td></tr><tr><td class="mono">IMP-304</td><td>Bangla copy sheet (demo) · 2,496 rows</td><td><span class="tag">Queued</span></td><td class="mono">2,496</td><td><button class="mini" data-advance="imports:IMP-304">Advance</button></td></tr><tr><td class="mono">IMP-305</td><td>Old catalog export (demo)</td><td><span class="tag">Archived</span></td><td class="mono">0</td><td><button class="mini" data-advance="imports:IMP-305">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="imports-newid" placeholder="New ID e.g. TLK-9999"><input id="imports-newname" placeholder="New import name"><input id="imports-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="imports">Add import</button></div>
+<p class="msg" id="imports-msg" role="status"></p></div>
+<div class="card"><h3>Import guard</h3><p>Rows with duplicate SKUs are refused at import, not silently merged. The Bangla copy sheet (2,496 rows) exactly covers the 2,496 SKUs missing Bangla titles.</p></div></section><section class="screen" id="scr-approvals" data-label="Approvals & workflow"><p class="kicker">Workflow</p><h2 class="stitle">Approvals & workflow</h2><p class="lede">Price changes, new colours and publish requests need approval. Blocked items stay draft.</p><div class="card reg" data-reg="approvals"><div class="reghead"><h3>Approval register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="approvals-q" placeholder="Search approval…" aria-label="Search approvals"><select id="approvals-f" aria-label="Filter approvals"><option value="">All statuses</option></select><button class="mini" data-sort="approvals">Sort by value</button><button class="mini" data-csv="approvals">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>SKU / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="approvals-table"><tr><td class="mono">APR-71</td><td>Kurta price change $46 to $48</td><td><span class="tag">Approved</span></td><td class="mono">48</td><td><button class="mini" data-advance="approvals:APR-71">Advance</button></td></tr><tr><td class="mono">APR-72</td><td>New colour Marigold</td><td><span class="tag">In review</span></td><td class="mono">1</td><td><button class="mini" data-advance="approvals:APR-72">Advance</button></td></tr><tr><td class="mono">APR-73</td><td>Wholesale price list</td><td><span class="tag">Pending</span></td><td class="mono">36</td><td><button class="mini" data-advance="approvals:APR-73">Advance</button></td></tr><tr><td class="mono">APR-74</td><td>Bangla title batch</td><td><span class="tag">Approved</span></td><td class="mono">2,496</td><td><button class="mini" data-advance="approvals:APR-74">Advance</button></td></tr><tr><td class="mono">APR-75</td><td>Lamp draft publish</td><td><span class="tag">Blocked</span></td><td class="mono">71</td><td><button class="mini" data-advance="approvals:APR-75">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="approvals-newid" placeholder="New ID e.g. TLK-9999"><input id="approvals-newname" placeholder="New approval name"><input id="approvals-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="approvals">Add approval</button></div>
+<p class="msg" id="approvals-msg" role="status"></p></div>
+<div class="card"><h3>Workflow</h3><p>Draft → In review → Approved → Published. TLK-8844 lamp at 71% completeness is blocked until it passes the 85% publish threshold.</p></div></section><section class="screen" id="scr-versions" data-label="Version history"><p class="kicker">Audit</p><h2 class="stitle">Version history & audit</h2><p class="lede">Every edit versioned: who changed price, title or stock, and when (demo log).</p>
+<div class="grid2"><div class="card"><h3>TLK-8841 history (demo)</h3><p class="mono">v12 · price $46.00 → $48.00 · approved APR-71<br>v11 · Bangla title added<br>v10 · Marigold colour added (12 variants)<br>v9 · stock set to 840 units</p></div>
+<div class="card"><h3>Rollback (demo)</h3><p>Rolling back restores the earlier version as a new version — history is never rewritten.</p>
+<div class="field"><label for="verPick">Restore version</label><select id="verPick"><option>v11</option><option>v10</option><option>v9</option></select></div>
+<p><button class="btn sm" id="verGo">Restore (demo)</button></p><p class="msg" id="verMsg" role="status"></p>
+<div class="out" id="verOut">Current version v12 at $48.00 (demo).</div></div></div></section><section class="screen" id="scr-pricing-ch" data-label="Channel pricing"><p class="kicker">Sell</p><h2 class="stitle">Pricing & price lists per channel</h2><p class="lede">Hero kurta: own store $48.00, marketplace A $52.80, marketplace B $50.40, wholesale $36.00. Price below cost $28.80 is refused.</p><div class="card reg" data-reg="pricelists"><div class="reghead"><h3>Price list register</h3><span class="mut small">Search, filter, sort, add, advance, Export CSV — demo data</span></div>
+<div class="tools"><input id="pricelists-q" placeholder="Search price list…" aria-label="Search pricelists"><select id="pricelists-f" aria-label="Filter pricelists"><option value="">All statuses</option></select><button class="mini" data-sort="pricelists">Sort by value</button><button class="mini" data-csv="pricelists">Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>SKU / ID</th><th>Name / detail</th><th>Status</th><th>Value</th><th>Action</th></tr></thead><tbody id="pricelists-table"><tr><td class="mono">PL-OWN</td><td>Own store · kurta $48.00</td><td><span class="tag">Live</span></td><td class="mono">48</td><td><button class="mini" data-advance="pricelists:PL-OWN">Advance</button></td></tr><tr><td class="mono">PL-MKTA</td><td>Marketplace A · kurta $52.80</td><td><span class="tag">Live</span></td><td class="mono">53</td><td><button class="mini" data-advance="pricelists:PL-MKTA">Advance</button></td></tr><tr><td class="mono">PL-MKTB</td><td>Marketplace B · kurta $50.40</td><td><span class="tag">Live</span></td><td class="mono">50</td><td><button class="mini" data-advance="pricelists:PL-MKTB">Advance</button></td></tr><tr><td class="mono">PL-SOC</td><td>Social shop · kurta $48.00</td><td><span class="tag">Live</span></td><td class="mono">48</td><td><button class="mini" data-advance="pricelists:PL-SOC">Advance</button></td></tr><tr><td class="mono">PL-WHO</td><td>Wholesale portal · kurta $36.00</td><td><span class="tag">Live</span></td><td class="mono">36</td><td><button class="mini" data-advance="pricelists:PL-WHO">Advance</button></td></tr></tbody></table></div>
+<div class="tools addrow"><input id="pricelists-newid" placeholder="New ID e.g. TLK-9999"><input id="pricelists-newname" placeholder="New price list name"><input id="pricelists-newamt" type="number" placeholder="Value"><button class="btn sm" data-add="pricelists">Add price list</button></div>
+<p class="msg" id="pricelists-msg" role="status"></p></div>
+<div class="grid2"><div class="card"><h3>Price guard (demo)</h3>
+<div class="field"><label for="prPrice">New channel price ($)</label><input id="prPrice" type="number" value="48"></div>
+<div class="field"><label for="prCost">Unit cost ($)</label><input id="prCost" type="number" value="28.80"></div>
+<p><button class="btn sm" id="prGo">Set price (demo)</button></p><p class="msg" id="prMsg" role="status"></p>
+<div class="out" id="prOut">$48.00 price − $28.80 cost = $19.20 margin (40%) (demo).</div></div>
+<div class="card"><h3>Channel maths</h3><p class="mono">$48.00 × 1.10 = $52.80 (marketplace A)<br>$48.00 × 1.05 = $50.40 (marketplace B)<br>$36.00 − $28.80 = $7.20 wholesale margin (20%)</p></div></div></section><section class="screen" id="scr-inventory" data-label="Inventory sync"><p class="kicker">Sell</p><h2 class="stitle">Inventory & availability sync</h2><p class="lede">Demo stock sync: hero kurta 840 units shared across 6 channels, 70 per variant.</p><div class="kpis"><div class="kpi tilt"><span>Hero stock</span><strong data-count="840">840</strong><small>Units, demo</small></div><div class="kpi tilt"><span>Per variant</span><strong data-count="70">70</strong><small>840 / 12 variants</small></div><div class="kpi tilt"><span>Channels synced</span><strong data-count="6">6</strong><small>Own store to retail POS</small></div><div class="kpi tilt"><span>Oversell guard</span><strong data-count="1">On</strong><small>Stock cannot go negative</small></div></div>
+<div class="grid2"><div class="card"><h3>Reserve stock (demo)</h3>
+<div class="field"><label for="invQty">Units to reserve</label><input id="invQty" type="number" value="120"></div>
+<p><button class="btn sm" id="invGo">Reserve (demo)</button></p><p class="msg" id="invMsg" role="status"></p>
+<div class="out" id="invOut">840 units available. Reserve up to 840; more is refused (demo).</div></div>
+<div class="card"><h3>Sync note</h3><p>Availability is demo data in this kit — connect your real warehouse or POS when you build on it. One stock pool prevents overselling the same kurta twice.</p></div></div></section><section class="screen" id="scr-analytics" data-label="Analytics"><p class="kicker">Insight</p><h2 class="stitle">Analytics</h2><p class="lede">Catalog health at a glance: 90% published, 85% completeness, 2.5% error rate, 80% Bangla coverage.</p>
+<div class="card"><h3>Channel completeness trend (demo)</h3><div class="chanrow"><span>Own store</span><div class="bar"><i style="width:96%"></i></div><strong class="mono">96%</strong></div><div class="chanrow"><span>Marketplace A</span><div class="bar"><i style="width:92%"></i></div><strong class="mono">92%</strong></div><div class="chanrow"><span>Marketplace B</span><div class="bar"><i style="width:88%"></i></div><strong class="mono">88%</strong></div><div class="chanrow"><span>Social shop</span><div class="bar"><i style="width:84%"></i></div><strong class="mono">84%</strong></div><div class="chanrow"><span>Wholesale portal</span><div class="bar"><i style="width:78%"></i></div><strong class="mono">78%</strong></div><div class="chanrow"><span>Retail POS</span><div class="bar"><i style="width:72%"></i></div><strong class="mono">72%</strong></div><p class="mut small">Average 85% — exactly at the publish threshold, so the next fixes matter.</p></div>
+<div class="kpis"><div class="kpi tilt"><span>Published share</span><strong data-count="90">90%</strong><small>11,232 of 12,480</small></div><div class="kpi tilt"><span>Bangla coverage</span><strong data-count="80">80%</strong><small>9,984 of 12,480</small></div><div class="kpi tilt"><span>Error rate</span><strong data-count="3">2.5%</strong><small>312 errors</small></div><div class="kpi tilt"><span>Channel listings</span><strong data-count="67392">67,392</strong><small>11,232 × 6 channels</small></div></div>
+<div class="card"><h3>Next wins</h3><p>Clear 156 missing images (+completeness), finish 2,496 Bangla titles in 20.8 days at 120/day, lift retail POS from 72% past 85%.</p></div></section><section class="screen" id="scr-labs" data-label="Talika labs"><p class="kicker">Calculators</p><h2 class="stitle">Talika labs</h2><p class="lede">Open maths, invalid inputs refused. Demo estimates for catalog teams.</p>
+<div class="grid2">
+<div class="card"><h3>Lab 1 · Completeness score</h3>
+<div class="field"><label>Fields filled</label><input id="lab1Filled" type="number" value="46"></div>
+<div class="field"><label>Fields required</label><input id="lab1Total" type="number" value="50"></div>
+<p><button class="btn sm" id="lab1Go">Run lab 1</button></p><p class="msg" id="lab1Msg" role="status"></p>
+<div class="out" id="lab1Out">46 / 50 = 92% completeness — passes 85% threshold.</div></div>
+<div class="card"><h3>Lab 2 · Feed error rate</h3>
+<div class="field"><label>Validation errors</label><input id="lab2Err" type="number" value="312"></div>
+<div class="field"><label>Total SKUs</label><input id="lab2Skus" type="number" value="12480"></div>
+<p><button class="btn sm" id="lab2Go">Run lab 2</button></p><p class="msg" id="lab2Msg" role="status"></p>
+<div class="out" id="lab2Out">312 / 12,480 = 2.5% error rate.</div></div>
+<div class="card"><h3>Lab 3 · Margin &amp; markup</h3>
+<div class="field"><label>Price ($)</label><input id="lab3Price" type="number" value="48"></div>
+<div class="field"><label>Cost ($)</label><input id="lab3Cost" type="number" value="28.80"></div>
+<p><button class="btn sm" id="lab3Go">Run lab 3</button></p><p class="msg" id="lab3Msg" role="status"></p>
+<div class="out" id="lab3Out">$48.00 − $28.80 = $19.20 margin (40%); markup 66.7%.</div></div>
+<div class="card"><h3>Lab 4 · Translation runway</h3>
+<div class="field"><label>SKUs missing Bangla</label><input id="lab4Missing" type="number" value="2496"></div>
+<div class="field"><label>Titles per day</label><input id="lab4Rate" type="number" value="120"></div>
+<p><button class="btn sm" id="lab4Go">Run lab 4</button></p><p class="msg" id="lab4Msg" role="status"></p>
+<div class="out" id="lab4Out">2,496 / 120 per day = 20.8 days to 100% Bangla coverage.</div></div>
+<div class="card"><h3>Lab 5 · Enrichment time saved</h3>
+<div class="field"><label>SKUs</label><input id="lab5Skus" type="number" value="12480"></div>
+<div class="field"><label>Minutes saved per SKU</label><input id="lab5Min" type="number" value="14"></div>
+<p><button class="btn sm" id="lab5Go">Run lab 5</button></p><p class="msg" id="lab5Msg" role="status"></p>
+<div class="out" id="lab5Out">12,480 × 14 minutes = 174,720 minutes = 2,912 hours saved (18 min manual → 4 min with Talika, demo).</div></div>
+<div class="card"><h3>How labs work</h3><p>Every formula is shown with its inputs. Non-positive or impossible inputs are refused instead of faking a number.</p></div>
+</div></section><section class="screen" id="scr-phone" data-label="Seller phone app"><p class="kicker">Mobile</p><h2 class="stitle">Seller phone app</h2><p class="lede">Catalog, Feeds, Alerts and More — the catalog in your pocket (demo).</p>
+<div class="phone"><div class="notch"></div><p class="mut small">TALIKA seller · demo</p><div id="phoneBody"></div>
+<div class="ptabs"><button data-ptab="Catalog" class="on">Catalog</button><button data-ptab="Feeds">Feeds</button><button data-ptab="Alerts">Alerts</button><button data-ptab="More">More</button></div></div>
+<p class="mut small" style="text-align:center;margin-top:14px">12,480 SKUs · 85% completeness · 312 errors · hero TLK-8841 $48.00</p></section><section class="screen" id="scr-letters" data-label="EN / Bangla letters"><p class="kicker">Letters</p><h2 class="stitle">EN / Bangla letters</h2><p class="lede">Supplier and channel letters quoting the demo catalog figures.</p>
+<div class="grid2">
+<div class="letter">Dear supplier partner (demo),
+
+Please send fabric composition and care data for the 96 SKUs missing required attributes, and photos for the 156 SKUs without images. Our catalog holds 12,480 SKUs with 11,232 published (90%) and 85% average completeness across 6 channels.
+
+Clearing these 312 validation errors lets every channel feed export clean.
+
+— Catalog team, Talika demo</div>
+<div class="letter bn">আসসালামু আলাইকুম (ডেমো),
+
+আমাদের ক্যাটালগে ১২,৪৮০টি SKU আছে, যার ১১,২৩২টি প্রকাশিত (৯০%)। বাংলা শিরোনাম আছে ৯,৯৮৪টি SKU-তে (৮০%); বাকি ২,৪৯৬টির কাজ চলছে। ছবি নেই ১৫৬টি SKU-তে — ছবি পাঠালে প্রকাশের বাধা দূর হবে।
+
+— ক্যাটালগ টিম, তালিকা ডেমো</div>
+</div></section><section class="screen" id="scr-quote" data-label="Catalog quote builder"><p class="kicker">Quote</p><h2 class="stitle">Catalog quote builder</h2><p class="lede">Demo platform pricing: $0.40 per SKU per month. Coupon CATALOG10 takes 10% off.</p>
+<div class="grid2"><div class="card"><h3>Build a quote (demo)</h3>
+<div class="field"><label for="qSkus">SKUs</label><input id="qSkus" type="number" value="12480"></div>
+<div class="field"><label for="qCoupon">Coupon</label><input id="qCoupon" placeholder="CATALOG10"></div>
+<p><button class="btn sm" id="qGo">Calculate quote</button> <button class="btn ghost sm" id="qApply">Apply coupon</button></p>
+<p class="msg" id="qMsg" role="status"></p>
+<div class="out" id="qOut">12,480 SKUs × $0.40 = $4,992.00/month = $59,904.00/year. With CATALOG10: $4,492.80/month = $53,913.60/year.</div></div>
+<div class="card"><h3>What the quote covers (demo)</h3><p>Catalog, enrichment, EN/Bangla translations, validation, 6 channel feeds, approvals, versions and analytics for every SKU on the plan. Demo pricing for the kit screens — not a real offer.</p></div></div></section><section class="screen" id="scr-pricing" data-label="Kit pricing"><p class="kicker">This kit</p><h2 class="stitle">Kit pricing & demo checkout</h2><p class="lede">TALIKA UI kit: list $87, Launch Offer −20% = $69.60, demo coupon TALIKA10 = $62.64. No real payment is taken.</p>
+<div class="grid2"><div class="card"><h3>TALIKA kit — <span class="price87">$87</span> <span class="mut small">(<span class="priceBdt">৳10,788</span> at demo rate 124)</span></h3>
+<p>24 screens, dark + light themes, USD/BDT toggle, EN/Bangla toggle, removable signature crystal mascot, CUSTOMIZE block at the top of the file, buyer customization guide included with delivery.</p>
+<p>Launch Offer −20%: $87 → $69.60. Demo coupon TALIKA10: $69.60 → $62.64.</p>
+<p>Agency/Business licence includes full source code. Figma file in preparation for this kit. No fake reviews — demo reviews below are labelled demo.</p>
+<div class="out"><strong>Demo review (labelled demo):</strong> "The SKU-label cards made our catalog feel like a card index we could trust." — fictional reviewer, demo data.<br><strong>Demo review (labelled demo):</strong> "Publish gate refuses politely instead of shipping broken listings." — fictional reviewer, demo data.</div></div>
+<div class="card"><h3>Demo checkout</h3>
+<div class="field"><label for="coName">Name</label><input id="coName" placeholder="Your name"></div>
+<div class="field"><label for="coEmail">Email</label><input id="coEmail" placeholder="you@example.com"></div>
+<div class="field"><label for="coMobile">BD mobile</label><input id="coMobile" placeholder="01712345678"></div>
+<div class="field"><label for="coRail">Payment rail (demo)</label><select id="coRail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+<div class="field"><label for="coCoupon">Coupon</label><input id="coCoupon" placeholder="TALIKA10"></div>
+<p><button class="btn ghost sm" id="coApply">Apply coupon</button> <button class="btn sm" id="coBuy">Pay (demo)</button></p>
+<p class="msg" id="coMsg" role="status"></p>
+<div class="out" id="coOut">Total today (demo): $69.60 after Launch Offer −20% on $87. bKash/Nagad/card demo rails only — No real payment.</div></div></div></section><section class="screen" id="scr-settings" data-label="Settings & help"><p class="kicker">Settings</p><h2 class="stitle">Settings & help</h2><p class="lede">Theme, language, currency and the removable signature mascot — all persisted on this device.</p>
+<div class="grid2"><div class="card"><h3>Preferences</h3>
+<p><button class="pillbtn" id="setTheme">Toggle dark / light</button> <button class="pillbtn" id="setLang">Toggle EN / বাংলা</button> <button class="pillbtn" id="setCur">Toggle USD / ৳</button></p>
+<div class="field"><label><input type="checkbox" id="mascotToggle" checked> Show signature crystal mascot</label></div>
+<p class="mut small">The mascot is removable: hide it here, or delete the one marked forge-signature-mascot code block — the design works without it.</p>
+<p class="msg" id="setMsg" role="status"></p></div>
+<div class="card"><h3>Demo sign-in</h3>
+<div class="field"><label for="authEmail">Email</label><input id="authEmail" placeholder="you@example.com"></div>
+<div class="field"><label for="authOtp">One-time code (demo: 0216)</label><input id="authOtp" placeholder="0216"></div>
+<p><button class="btn sm" id="authGo">Sign in (demo)</button></p><p class="msg" id="authMsg" role="status"></p>
+<h3 style="margin-top:18px">Help search</h3>
+<div class="field"><input id="helpQ" placeholder="Search help: publish, feed, coupon…"></div>
+<div class="out" id="helpOut">Try: publish gate · duplicate SKU · feed export · Bangla fallback · CATALOG10 quote · TALIKA10 checkout · mascot removal · CUSTOMIZE block.</div></div></div></section></main>
+<footer>TALIKA — Product Information &amp; Catalog Syndication OS · UI/UX FORGE kit · demo data labelled demo · generic channel names only · Figma file in preparation for this kit · Agency/Business licence includes full source code · buyer customization guide included with delivery · No fake reviews.</footer>
+<div class="buybar"><span>TALIKA kit · <span class="price87">$87</span> · Launch Offer −20%</span><span class="sp"></span><button class="btn must sm" data-go="pricing">Get this kit</button></div>
+<div id="dirOverlay" role="dialog" aria-label="Screen directory"><div class="dirbox"><h3>24-screen directory</h3><p class="mut small">Ctrl+K anywhere · Esc closes</p><div id="dirGrid"></div></div></div>
+<!-- ===== MASCOT START · forge-signature-mascot · delete this block to remove ===== -->
+<div id="forgeMascot" title="Blouver S signature crystal" style="position:fixed;right:18px;bottom:88px;z-index:60;width:54px;height:54px;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(255,107,53,.45))">
+<svg viewBox="0 0 100 100" width="54" height="54" aria-hidden="true"><defs><linearGradient id="crys" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9d2"/><stop offset=".55" stop-color="#ff6b35"/><stop offset="1" stop-color="#0e7c7b"/></linearGradient></defs>
+<polygon points="50,4 82,34 68,92 32,92 18,34" fill="url(#crys)" opacity=".92"/><polygon points="50,4 82,34 50,44 18,34" fill="#ffffff" opacity=".55"/><circle cx="42" cy="52" r="4" fill="#1d1a16"/><circle cx="58" cy="52" r="4" fill="#1d1a16"/><path d="M42 66 Q50 72 58 66" stroke="#1d1a16" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<!-- ===== MASCOT END ===== -->
+<script>
+const $=id=>document.getElementById(id), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=n=>Math.round(n).toLocaleString('en-US');
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function go(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('[data-go]').forEach(b=>{if(b.closest('.ctxnav')||b.closest('.dock')||b.closest('.iconrail'))b.classList.toggle('on',b.dataset.go===id);});
+ $('dirOverlay').classList.remove('on');try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}observeReveals();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+const dirGrid=$('dirGrid');
+$$('.screen').forEach(s=>{const b=document.createElement('button');b.textContent=s.dataset.label;b.onclick=()=>go(s.id.slice(4));dirGrid.appendChild(b);});
+$('dirBtn').onclick=()=>$('dirOverlay').classList.add('on');
+$('dirOverlay').addEventListener('click',e=>{if(e.target.id==='dirOverlay')e.target.classList.remove('on');});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dirOverlay').classList.toggle('on');}
+ if(e.key==='Escape')$('dirOverlay').classList.remove('on');});
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set('talika-theme',t);}
+applyTheme(store.get('talika-theme','light'));
+const toggleTheme=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('themeBtn').onclick=toggleTheme;$('setTheme').onclick=()=>{toggleTheme();$('setMsg').textContent='Theme saved: '+document.documentElement.dataset.theme;$('setMsg').className='msg ok';};
+let lang=store.get('talika-lang','en');
+const toggleLang=()=>{lang=lang==='en'?'bn':'en';store.set('talika-lang',lang);$('langBtn').textContent=lang==='bn'?'বাংলা / EN':'EN / বাংলা';};
+$('langBtn').textContent=lang==='bn'?'বাংলা / EN':'EN / বাংলা';$('langBtn').onclick=toggleLang;
+$('setLang').onclick=()=>{toggleLang();$('setMsg').textContent='Language saved: '+(lang==='bn'?'বাংলা':'English');$('setMsg').className='msg ok';};
+let cur=store.get('talika-currency','usd');
+function applyCur(){$$('.price87').forEach(el=>el.textContent=cur==='bdt'?'৳10,788':'$87');
+ $$('.priceBdt').forEach(el=>el.textContent=cur==='bdt'?'$87':'৳10,788');store.set('talika-currency',cur);}
+applyCur();const toggleCur=()=>{cur=cur==='usd'?'bdt':'usd';applyCur();};
+$('curBtn').onclick=toggleCur;$('setCur').onclick=()=>{toggleCur();$('setMsg').textContent='Currency saved: '+(cur==='bdt'?'BDT ৳ (demo rate 124)':'USD');$('setMsg').className='msg ok';};
+const mascot=$('forgeMascot'),mt=$('mascotToggle');
+function applyMascot(show){mascot.style.display=show?'block':'none';mt.checked=show;store.set('talika-mascot',show?'on':'off');}
+applyMascot(store.get('talika-mascot','on')!=='off');
+mt.onchange=()=>{applyMascot(mt.checked);$('setMsg').textContent=mt.checked?'Mascot shown.':'Mascot hidden — or delete the marked forge-signature-mascot block.';$('setMsg').className='msg ok';};
+$$('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count),txt=el.textContent;
+ const pre=txt.startsWith('$')?'$':'',suf=txt.endsWith('%')?'%':'';
+ const dec=txt.includes('.')?2:0;let n=0;
+ const fmt=v=>pre+(dec?v.toFixed(2):Math.round(v).toLocaleString('en-US'))+suf;
+ const step=()=>{n+=end/36;if(n>=end){el.textContent=txt;return;}el.textContent=fmt(n);requestAnimationFrame(step);};step();});
+const stage=$('stage'),stack3d=$('stack3d');
+if(stage){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stack3d.style.transform=`rotateY(${x*16}deg) rotateX(${-y*12}deg)`;});
+ stage.addEventListener('pointerleave',()=>stack3d.style.transform='');}
+$$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-2px)`;});
+ el.addEventListener('pointerleave',()=>el.style.transform='');});
+let io;function observeReveals(){if(!('IntersectionObserver' in window)){$$('.reveal').forEach(el=>el.classList.add('in'));return;}if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));}
+observeReveals();
+let lastSpark=0;document.addEventListener('pointermove',e=>{const now=Date.now();if(now-lastSpark<140)return;lastSpark=now;
+ const s=document.createElement('div');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),720);});
+/* registers */
+const REGSTATE={};
+$$('[data-reg]').forEach(card=>{const k=card.dataset.reg;const rows=$$('#'+k+'-table tr').map(tr=>[...tr.children].slice(0,4).map(td=>td.textContent.trim()));
+ REGSTATE[k]={rows,sortDir:1};
+ const sel=$(k+'-f');[...new Set(rows.map(r=>r[2]))].forEach(st=>{const o=document.createElement('option');o.value=st;o.textContent=st;sel.appendChild(o);});
+ const render=()=>{const q=$(k+'-q').value.toLowerCase(),f=sel.value;
+  const vis=REGSTATE[k].rows.filter(r=>(!f||r[2]===f)&&r.join(' ').toLowerCase().includes(q));
+  $(k+'-table').innerHTML=vis.length?vis.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="tag">${r[2]}</span></td><td class="mono">${r[3]}</td><td><button class="mini" data-advance="${k}:${r[0]}">Advance</button></td></tr>`).join('')
+   :'<tr><td colspan="5">Honest empty state — nothing matches. Clear the search to see all rows.</td></tr>';};
+ REGSTATE[k].render=render;
+ $(k+'-q').addEventListener('input',render);sel.addEventListener('change',render);
+});
+document.addEventListener('click',e=>{
+ const adv=e.target.closest('[data-advance]');
+ if(adv){const [k,id]=adv.dataset.advance.split(':');const row=REGSTATE[k].rows.find(r=>r[0]===id);
+  if(row){const flow=['Queued','In progress','Checked','Done'];const i=flow.indexOf(row[2]);row[2]=i<0?'In progress':flow[Math.min(i+1,flow.length-1)];
+   REGSTATE[k].render();const m=$(k+'-msg');m.textContent=id+' advanced to '+row[2]+' (demo).';m.className='msg ok';}return;}
+ const srt=e.target.closest('[data-sort]');
+ if(srt){const k=srt.dataset.sort,st=REGSTATE[k];st.sortDir*=-1;
+  const numv=r=>parseFloat(String(r[3]).replace(/[^0-9.\-]/g,''))||0;
+  st.rows.sort((a,b)=>(numv(a)-numv(b))*st.sortDir);st.render();
+  const m=$(k+'-msg');m.textContent='Sorted by value '+(st.sortDir>0?'ascending':'descending')+' (demo).';m.className='msg ok';return;}
+ const add=e.target.closest('[data-add]');
+ if(add){const k=add.dataset.add,m=$(k+'-msg');const id=$(k+'-newid').value.trim(),name=$(k+'-newname').value.trim()||'New entry',amt=$(k+'-newamt').value.trim()||'0';
+  if(!id){m.textContent='Refused: an ID is required.';m.className='msg err';return;}
+  if(REGSTATE[k].rows.some(r=>r[0].toLowerCase()===id.toLowerCase())){m.textContent='Refused: duplicate ID '+id+' already exists — duplicate SKU refused.';m.className='msg err';return;}
+  REGSTATE[k].rows.unshift([id,name,'Queued',amt]);REGSTATE[k].render();m.textContent='Added '+id+' (demo).';m.className='msg ok';return;}
+ const csv=e.target.closest('[data-csv]');
+ if(csv){const k=csv.dataset.csv;const text='id,name,status,value\n'+REGSTATE[k].rows.map(r=>r.map(c=>'\"'+String(c).replace(/\"/g,'\"\"')+'\"').join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='talika-'+k+'.csv';a.click();}catch(err){}
+  const m=$(k+'-msg');m.textContent='CSV exported: '+REGSTATE[k].rows.length+' rows (demo).';m.className='msg ok';return;}
+});
+function refuse(m,t){m.textContent='Refused: '+t;m.className='msg err';}
+function okmsg(m,t){m.textContent=t;m.className='msg ok';}
+/* publish gate + duplicate SKU */
+$('pubGo').onclick=()=>{const m=$('pubMsg'),score=+$('pubScore').value;
+ if(!(score>=0&&score<=100)){refuse(m,'completeness must be between 0 and 100.');return;}
+ if(score<85){refuse(m,'publish blocked — completeness '+score+'% is below the 85% publish threshold.');return;}
+ if($('pubAttr').value==='missing'){refuse(m,'publish blocked — missing required attribute (fabric).');return;}
+ if($('pubImg').value==='missing'){refuse(m,'publish blocked — missing image; at least 1 image required.');return;}
+ $('pubOut').textContent='TLK-8841 published to 6 channels at '+score+'% completeness (demo). 11,232 published SKUs stay in sync.';
+ okmsg(m,'Published (demo): TLK-8841 at '+score+'%.');};
+$('dupGo').onclick=()=>{const m=$('dupMsg'),sku=$('dupSku').value.trim().toUpperCase();
+ if(!sku){refuse(m,'SKU is required.');return;}
+ if(['TLK-8841','TLK-8842','TLK-8843','TLK-8844','TLK-8845'].includes(sku)){refuse(m,'duplicate SKU '+sku+' already exists — one product truth, one SKU.');return;}
+ $('dupOut').textContent='SKU '+sku+' created as draft (demo). Catalog would become 12,481 SKUs.';
+ okmsg(m,'SKU created (demo): '+sku+'.');};
+/* enrichment */
+$('enGo').onclick=()=>{const m=$('enMsg'),f=+$('enFilled').value,t=+$('enTotal').value;
+ if(!(t>0)||f<0||f>t){refuse(m,'filled fields must be between 0 and the required total.');return;}
+ const pct=f/t*100;
+ $('enOut').textContent=num(f)+' / '+num(t)+' fields = '+pct.toFixed(0)+'% completeness — '+(pct>=85?'passes':'below')+' the 85% publish threshold (demo).';
+ okmsg(m,'Completeness scored (demo): '+pct.toFixed(0)+'%.');};
+/* translations fallback */
+$('trGo').onclick=()=>{const m=$('trMsg'),v=$('trLang').value;
+ if(v==='bn-missing'){$('trOut').textContent='Warning: Bangla title missing for TLK-8844 — serving English fallback title "Brass desk lamp" until Bangla copy lands (demo).';
+  m.textContent='Warning: translation missing — English fallback served (demo).';m.className='msg warn';return;}
+ if(v==='bn-ok'){$('trOut').textContent='TLK-8841 Bangla title served directly: জামদানি বুননের সুতি কুর্তা — নীল (demo).';okmsg(m,'Bangla title served (demo).');return;}
+ $('trOut').textContent='English title served: Jamdani-weave cotton kurta — Indigo (demo).';okmsg(m,'English title served (demo).');};
+/* feed export gate */
+$('valGo').onclick=()=>{const m=$('valMsg'),errs=+$('valErrors').value,ch=$('valChannel').value;
+ if(!(errs>=0)){refuse(m,'error count cannot be negative.');return;}
+ if(errs>0){refuse(m,'feed export blocked — '+num(errs)+' validation errors open for '+ch+'. Clear errors to 0 first.');return;}
+ $('valOut').textContent='Feed exported to '+ch+': 11,232 published SKUs, 0 validation errors (demo).';
+ okmsg(m,'Feed exported (demo): '+ch+'.');};
+/* version rollback */
+$('verGo').onclick=()=>{const v=$('verPick').value;
+ $('verOut').textContent='Restored '+v+' as new version v13 (demo). History kept — v12 remains in the audit log.';
+ okmsg($('verMsg'),'Rollback done (demo): '+v+' restored as v13.');};
+/* price guard */
+$('prGo').onclick=()=>{const m=$('prMsg'),p=+$('prPrice').value,c=+$('prCost').value;
+ if(!(p>0)||!(c>=0)){refuse(m,'price must be positive and cost cannot be negative.');return;}
+ if(p<c){refuse(m,'price below cost guard — '+money(p)+' is below unit cost '+money(c)+'.');return;}
+ const margin=p-c,pct=p>0?margin/p*100:0;
+ $('prOut').textContent=money(p)+' price − '+money(c)+' cost = '+money(margin)+' margin ('+pct.toFixed(0)+'%) (demo).';
+ okmsg(m,'Price set (demo): '+money(p)+'.');};
+/* inventory */
+$('invGo').onclick=()=>{const m=$('invMsg'),q=+$('invQty').value;
+ if(!(q>0)){refuse(m,'reserve quantity must be positive.');return;}
+ if(q>840){refuse(m,'cannot reserve '+num(q)+' — only 840 units in stock (demo).');return;}
+ $('invOut').textContent='Reserved '+num(q)+' units (demo). Remaining available: 840 − '+num(q)+' = '+num(840-q)+' units across 6 channels.';
+ okmsg(m,'Stock reserved (demo): '+num(q)+' units.');};
+/* labs */
+$('lab1Go').onclick=()=>{const m=$('lab1Msg'),f=+$('lab1Filled').value,t=+$('lab1Total').value;
+ if(!(t>0)||f<0||f>t){refuse(m,'filled fields must be between 0 and the required total.');return;}
+ $('lab1Out').textContent=num(f)+' / '+num(t)+' = '+(f/t*100).toFixed(0)+'% completeness — '+(f/t*100>=85?'passes':'below')+' 85% threshold.';
+ okmsg(m,'Lab 1 done (demo).');};
+$('lab2Go').onclick=()=>{const m=$('lab2Msg'),e=+$('lab2Err').value,s=+$('lab2Skus').value;
+ if(!(s>0)||e<0){refuse(m,'SKUs must be positive and errors cannot be negative.');return;}
+ $('lab2Out').textContent=num(e)+' / '+num(s)+' = '+(e/s*100).toFixed(1)+'% error rate.';
+ okmsg(m,'Lab 2 done (demo).');};
+$('lab3Go').onclick=()=>{const m=$('lab3Msg'),p=+$('lab3Price').value,c=+$('lab3Cost').value;
+ if(!(p>0)||!(c>0)){refuse(m,'price and cost must be positive.');return;}
+ if(p<c){refuse(m,'price below cost guard — '+money(p)+' is below cost '+money(c)+'.');return;}
+ $('lab3Out').textContent=money(p)+' − '+money(c)+' = '+money(p-c)+' margin ('+((p-c)/p*100).toFixed(0)+'%); markup '+((p-c)/c*100).toFixed(1)+'%.';
+ okmsg(m,'Lab 3 done (demo).');};
+$('lab4Go').onclick=()=>{const m=$('lab4Msg'),miss=+$('lab4Missing').value,rate=+$('lab4Rate').value;
+ if(!(miss>=0)||!(rate>0)){refuse(m,'missing count cannot be negative and daily rate must be positive.');return;}
+ $('lab4Out').textContent=num(miss)+' / '+num(rate)+' per day = '+(miss/rate).toFixed(1)+' days to 100% Bangla coverage.';
+ okmsg(m,'Lab 4 done (demo).');};
+$('lab5Go').onclick=()=>{const m=$('lab5Msg'),s=+$('lab5Skus').value,mins=+$('lab5Min').value;
+ if(!(s>0)||!(mins>0)){refuse(m,'SKUs and minutes saved must be positive.');return;}
+ $('lab5Out').textContent=num(s)+' × '+num(mins)+' minutes = '+num(s*mins)+' minutes = '+num(s*mins/60)+' hours saved (demo).';
+ okmsg(m,'Lab 5 done (demo).');};
+/* phone */
+const PHONE={Catalog:'<h3>Catalog</h3><p class="mono" style="font-size:1.3rem">12,480 SKUs · 90% published</p><p>11,232 published, 1,248 draft. Hero TLK-8841 kurta $48.00, 96% complete.</p><div class="bar"><i style="width:90%"></i></div><p class="mut small">85% average completeness</p>',
+Feeds:'<h3>Channel feeds</h3><p class="mono">Own store 96% · Marketplace A 92%<br>Marketplace B 88% · Social shop 84%</p><p>Wholesale portal 78% paused, retail POS 72%. 67,392 channel listings at full sync.</p>',
+Alerts:'<h3>Alerts</h3><p class="mono" style="font-size:1.3rem">312 validation errors</p><p>156 missing images, 96 missing attributes, 60 price mismatches. Feed export blocked until cleared.</p>',
+More:'<h3>More</h3><p>Bangla coverage 80% (9,984 of 12,480) · stock hero 840 units · publish threshold 85% · demo data, generic channels only.</p>'};
+function phoneTab(t){$('phoneBody').innerHTML=PHONE[t];$$('[data-ptab]').forEach(b=>b.classList.toggle('on',b.dataset.ptab===t));}
+$$('[data-ptab]').forEach(b=>b.onclick=()=>phoneTab(b.dataset.ptab));
+phoneTab('Catalog');
+/* quote */
+let qCouponApplied=false;
+function quoteRender(){const s=+$('qSkus').value;const monthly=s*0.40*(qCouponApplied?0.9:1);
+ $('qOut').textContent=num(s)+' SKUs × $0.40 = '+money(monthly)+'/month = '+money(monthly*12)+'/year'+(qCouponApplied?' with CATALOG10 (10% off).':'. With CATALOG10: '+money(monthly*0.9)+'/month = '+money(monthly*12*0.9)+'/year.');}
+$('qGo').onclick=()=>{const m=$('qMsg'),s=+$('qSkus').value;
+ if(!(s>0)){refuse(m,'SKU count must be positive.');return;}
+ quoteRender();okmsg(m,'Quote calculated (demo).');};
+$('qApply').onclick=()=>{const m=$('qMsg'),c=$('qCoupon').value.trim().toUpperCase();
+ if(qCouponApplied){refuse(m,'double coupon — CATALOG10 is already applied.');return;}
+ if(c!=='CATALOG10'){refuse(m,'bad coupon — try CATALOG10.');return;}
+ qCouponApplied=true;quoteRender();okmsg(m,'CATALOG10 applied: 10% off (demo).');};
+/* checkout */
+let coCouponApplied=false,coPaid=false;
+function coTotal(){return coCouponApplied?62.64:69.60;}
+$('coApply').onclick=()=>{const m=$('coMsg'),c=$('coCoupon').value.trim().toUpperCase();
+ if(coCouponApplied){refuse(m,'double coupon — TALIKA10 is already applied.');return;}
+ if(c!=='TALIKA10'){refuse(m,'bad coupon — try TALIKA10.');return;}
+ coCouponApplied=true;
+ $('coOut').textContent='Total today (demo): $62.64 — $87 list, Launch Offer −20% to $69.60, TALIKA10 to $62.64. bKash/Nagad/card demo rails only — No real payment.';
+ okmsg(m,'TALIKA10 applied (demo).');};
+$('coBuy').onclick=()=>{const m=$('coMsg');
+ if(coPaid){refuse(m,'already paid — double-pay refused (demo order TLK-216).');return;}
+ const name=$('coName').value.trim(),email=$('coEmail').value.trim(),mobile=$('coMobile').value.trim();
+ if(!name){refuse(m,'name is required.');return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){refuse(m,'invalid email address.');return;}
+ if(!/^01[3-9]\d{8}$/.test(mobile)){refuse(m,'invalid BD mobile — use 11 digits starting 01.');return;}
+ coPaid=true;
+ $('coOut').textContent='Demo order TLK-216 confirmed: '+money(coTotal())+' via '+$('coRail').value+'. No real payment was taken. Buyer customization guide included with delivery (demo).';
+ okmsg(m,'Paid (demo) — order TLK-216.');};
+/* auth + help */
+$('authGo').onclick=()=>{const m=$('authMsg'),email=$('authEmail').value.trim(),otp=$('authOtp').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){refuse(m,'invalid email address.');return;}
+ if(otp!=='0216'){refuse(m,'wrong demo one-time code — hint: 0216.');return;}
+ okmsg(m,'Signed in (demo) as '+email+'.');};
+$('helpQ').addEventListener('input',()=>{const q=$('helpQ').value.toLowerCase();const out=$('helpOut');
+ if(q.includes('publish'))out.textContent='Publish gate: completeness at least 85%, required attributes filled, at least 1 image — otherwise publish is blocked.';
+ else if(q.includes('duplicate')||q.includes('sku'))out.textContent='Duplicate SKU refused: one product truth, one SKU. TLK-8841 already exists.';
+ else if(q.includes('feed'))out.textContent='Feed export blocked while validation errors remain — clear 312 errors to 0, then export 11,232 SKUs.';
+ else if(q.includes('bangla')||q.includes('fallback'))out.textContent='Bangla fallback: missing Bangla title serves English with a warning. Coverage today 80% (9,984 of 12,480).';
+ else if(q.includes('catalog10'))out.textContent='CATALOG10: 10% off the catalog quote — 12,480 SKUs $4,992.00/month → $4,492.80/month (demo).';
+ else if(q.includes('talika10')||q.includes('coupon'))out.textContent='TALIKA10: kit checkout $87 → $69.60 Launch Offer −20% → $62.64 (demo).';
+ else if(q.includes('mascot'))out.textContent='Mascot removal: hide it in Settings, or delete the marked forge-signature-mascot block.';
+ else if(q.includes('custom'))out.textContent='CUSTOMIZE block: brand, colors, fonts, logo and demo prices live at the top of the file.';
+ else out.textContent='Try: publish gate · duplicate SKU · feed export · Bangla fallback · CATALOG10 quote · TALIKA10 checkout · mascot removal · CUSTOMIZE block.';});
+</script>
+</body>
+</html>
