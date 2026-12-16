@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAHARA — Fraud Prevention &amp; Chargeback Defense OS UI Kit</title>
+<meta name="description" content="PAHARA fraud prevention and chargeback defense dashboard UI kit (demo). Fraud stopped. Revenue kept.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: PAHARA   Logo text: PAHARA ⬢   Tagline: Fraud stopped. Revenue kept.
+  Fonts: Space Grotesk (display) + Inter (UI) + Hind Siliguri (Bangla) + IBM Plex Mono (numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code PAHARA10 −10% = $62.64
+  Demo figures: 480,000 orders/mo screened · 456,000 approved (95.0%) · 14,400 fraud blocked (3.0%)
+                9,600 manual review (2.0%) · 1,440 chargebacks (0.30%) · 864 disputes won (60.0%)
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --panel2:#e8edf5; --ink:#14213d; --mut:#5a6a86;
+  --slate:#274690; --slate2:#16233f; --red:#d90429; --redbg:#ffe3e8; --mint:#0e9f7a; --mintbg:#d8f5ec;
+  --line:#c9d4e6; --glass:rgba(255,255,255,.92); --shadow:0 20px 46px rgba(22,35,63,.22);
+  --font:'Inter','Hind Siliguri',system-ui,sans-serif;
+  --disp:'Space Grotesk','Hind Siliguri',sans-serif; --mono:'IBM Plex Mono',monospace;
+  /* demo prices: kit $87 → $69.60 Launch −20% → $62.64 with PAHARA10 */
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --panel:#131e33; --panel2:#1a2947; --ink:#eef3fb; --mut:#9db1cf;
+  --slate:#6ea8ff; --slate2:#0b1220; --red:#ff5d73; --redbg:#3d1220; --mint:#2ec4a6; --mintbg:#0c2e28;
+  --line:#2a3d63; --glass:rgba(11,18,32,.92); --shadow:0 20px 46px rgba(0,0,0,.55);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .3s,color .3s;font-size:15px;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+ background-size:34px 34px;background-position:center top}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 85% -10%,rgba(217,4,41,.14),transparent 42%),radial-gradient(circle at -10% 30%,rgba(39,70,144,.16),transparent 45%);pointer-events:none;z-index:0}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);padding:10px 13px;font-size:14px;width:100%;
+ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+.mono{font-family:var(--mono)} .mut{color:var(--mut)} .red{color:var(--red)} .mint{color:var(--mint)} .slate{color:var(--slate)}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.01em}
+/* top command bar */
+.topbar{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(14px);border-bottom:2px solid var(--ink)}
+.toprow{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto;padding:10px 18px}
+.logo{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--slate2);white-space:nowrap;letter-spacing:.04em}
+[data-theme="dark"] .logo{color:var(--ink)}
+.logo i{font-style:normal;color:var(--red)}
+.tag{font-size:12.5px;color:var(--mut)}
+.cmd{margin-left:auto;display:flex;align-items:center;gap:6px}
+.cmd .searchbox{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--panel);padding:7px 12px;font-size:13px;color:var(--mut);
+ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:1px 5px;background:var(--panel2)}
+.iconbtn{min-width:38px;height:38px;padding:0 10px;border:1.5px solid var(--line);background:var(--panel);font-size:13px;font-weight:800;display:grid;place-items:center;
+ clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+/* bottom floating dock nav (PC) — clipped command dock */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:70;max-width:min(1060px,96vw);
+ display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px;background:var(--slate2);box-shadow:var(--shadow);
+ clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.dock button{white-space:nowrap;padding:8px 12px;font-size:12.5px;font-weight:700;color:#c7d5ee;display:flex;gap:6px;align-items:center;
+ clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.dock button.on{background:var(--red);color:#fff}
+.dock button:hover{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 120px;position:relative;z-index:1}
+.screen{display:none;padding-top:26px}
+.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shead{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:16px}
+.shead h2{font-size:clamp(27px,4vw,40px);font-weight:700}
+.shead p{color:var(--mut);max-width:680px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--panel);border:1.5px solid var(--line);padding:18px;position:relative;
+ clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+ transition:transform .25s,box-shadow .25s}
+.card:before{content:"";position:absolute;left:0;top:0;width:5px;height:100%;background:linear-gradient(180deg,var(--red),var(--slate))}
+.card:hover{transform:translateY(-3px)}
+.card h3{font-size:16.5px;margin-bottom:6px}
+.kpi .lab{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-family:var(--disp);font-size:29px;font-weight:700;margin:4px 0}
+.kpi .sub{font-size:13px;color:var(--mut)}
+.bar{height:10px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--slate),var(--mint));transition:width .8s ease}
+.bar.redbar i{background:linear-gradient(90deg,var(--red),#ff7a59)}
+.barrow{display:grid;grid-template-columns:170px 1fr 130px;gap:10px;align-items:center;margin:9px 0;font-size:13.5px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;background:linear-gradient(135deg,var(--slate),var(--slate2));color:#fff;font-weight:800;font-size:14px;transition:transform .2s;
+ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.btn:hover{transform:translateY(-2px)}
+.btn.redb{background:linear-gradient(135deg,var(--red),#8f0220)}
+.btn.mintb{background:linear-gradient(135deg,var(--mint),#076b52)}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:12.5px}
+.chip{display:inline-block;padding:3px 10px;background:var(--panel2);font-size:12px;font-weight:700;
+ clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+.chip.ok{background:var(--mintbg);color:var(--mint)} .chip.bad{background:var(--redbg);color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.tools{display:grid;grid-template-columns:2fr 1fr auto auto;gap:8px;margin-bottom:12px}
+.addrow{display:grid;grid-template-columns:1fr 2fr 1fr auto;gap:8px;margin-top:12px}
+.msg{min-height:22px;font-size:13.5px;font-weight:700;margin-top:10px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.03;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--red)}
+/* shield + radar centrepiece */
+.shieldWrap{perspective:950px;display:grid;place-items:center;padding:16px;position:relative}
+.shield{width:min(320px,78vw);aspect-ratio:.88;position:relative;transform-style:preserve-3d;transition:transform .25s ease;
+ background:linear-gradient(160deg,var(--slate),var(--slate2) 70%);
+ clip-path:polygon(50% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%);
+ box-shadow:var(--shadow);display:grid;place-items:center;color:#fff;text-align:center}
+.shield .radar{position:absolute;inset:12% 14%;border-radius:50%;border:2px solid rgba(255,255,255,.35);
+ background:radial-gradient(circle,transparent 30%,rgba(255,255,255,.12) 31%,transparent 32%,transparent 58%,rgba(255,255,255,.12) 59%,transparent 60%),
+ conic-gradient(from 0deg,rgba(46,196,166,.75),transparent 70deg,transparent 360deg);
+ animation:sweep 4.5s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.shield .core{position:relative;z-index:2;padding:0 34px}
+.shield .core b{font-family:var(--disp);font-size:30px;display:block}
+.shield .core span{font-size:13px;opacity:.85}
+.floatChip{position:absolute;padding:7px 12px;background:var(--glass);border:1.5px solid var(--line);font-weight:800;font-size:12.5px;box-shadow:var(--shadow);animation:floaty 4s ease-in-out infinite;z-index:3;
+ clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+.phone{width:min(300px,86vw);margin:0 auto;background:#0b1220;padding:12px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.phoneScr{background:var(--panel);padding:16px;min-height:430px;display:flex;flex-direction:column;gap:10px}
+.phoneTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
+.phoneTab{padding:9px 4px;font-size:12px;font-weight:800;background:var(--panel2);color:var(--mut)}
+.phoneTab.on{background:var(--red);color:#fff}
+.dir{position:fixed;inset:0;z-index:90;background:rgba(11,18,32,.72);display:none;place-items:start center;padding:70px 16px}
+.dir.on{display:grid}
+.dirBox{background:var(--panel);max-width:760px;width:100%;padding:20px;max-height:76vh;overflow:auto;
+ clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}
+.dirGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
+.dirGrid button{text-align:left;padding:11px 13px;border:1.5px solid var(--line);background:var(--panel2);font-weight:700;font-size:13.5px}
+.buybar{position:fixed;right:16px;bottom:86px;z-index:65;background:var(--glass);border:1.5px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow);
+ clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.spark{position:fixed;width:7px;height:7px;background:var(--mint);pointer-events:none;z-index:99;transform:rotate(45deg)}
+.letter{white-space:pre-wrap;font-size:14px;line-height:1.65}
+.check{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-size:14px}
+.check input{width:auto;margin-top:3px}
+footer{max-width:1180px;margin:0 auto;padding:26px 18px 130px;color:var(--mut);font-size:13px;position:relative;z-index:1}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr}.tag{display:none}.cmd .searchbox span{display:none}
+ .tools,.addrow{grid-template-columns:1fr 1fr}.barrow{grid-template-columns:110px 1fr 96px}
+ .dock{bottom:0;left:0;transform:none;max-width:100vw;width:100vw}
+ .buybar{bottom:64px;right:10px;left:10px;justify-content:space-between}
+ table{font-size:12.5px} th:nth-child(3),td:nth-child(3){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}.shield .radar{animation:none}
+}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/pahara-fraud-prevention-chargeback-defense-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="PAHARA — Fraud Prevention &amp; Chargeback Defense OS">
+<meta property="og:description" content="PAHARA fraud prevention and chargeback defense dashboard UI kit (demo). Fraud stopped. Revenue kept.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/pahara-fraud-prevention-chargeback-defense-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p223.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "PAHARA — Fraud Prevention & Chargeback Defense OS", "description": "PAHARA fraud prevention and chargeback defense dashboard UI kit (demo). Fraud stopped. Revenue kept.", "category": "Banking & Finance", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p223.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/pahara-fraud-prevention-chargeback-defense-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+
+<header class="topbar"><div class="toprow">
+ <div><div class="logo">PAHARA <i>⬢</i></div><div class="tag" data-i18n="tag">Fraud stopped. Revenue kept. · demo data</div></div>
+ <div class="cmd">
+  <button class="searchbox" id="dirBtn"><span>All 24 screens</span><kbd>Ctrl+K</kbd></button>
+  <button class="iconbtn" id="langBtn" aria-label="Language">বাংলা</button>
+  <button class="iconbtn" id="curBtn" aria-label="Currency">৳ BDT</button>
+  <button class="iconbtn" id="themeBtn" aria-label="Theme">◐ Dark</button>
+ </div></div></header>
+<div class="dir" id="dir"><div class="dirBox"><h3>24-screen directory</h3>
+<p class="mut">Jump anywhere. Press Ctrl+K to open, Esc to close.</p>
+<div class="dirGrid" id="dirGrid"><button data-go="overview">⬢ Overview</button><button data-go="queue">◈ Risk Queue</button><button data-go="transaction">⬣ Transaction</button><button data-go="rules">⚖ Rules Engine</button><button data-go="signals">◎ Signals</button><button data-go="lists">▦ Block / Allow</button><button data-go="chargebacks">↩ Chargebacks</button><button data-go="dispute">▤ Dispute Evidence</button><button data-go="alerts">⚠ Pre-Dispute Alerts</button><button data-go="representment">⇪ Representment</button><button data-go="winrate">◔ Win-Rate Analytics</button><button data-go="reasons">☰ Reason Codes</button><button data-go="refunds">↺ Refund Deflection</button><button data-go="ato">⬡ Account-Takeover</button><button data-go="returns">⤺ Return Abuse</button><button data-go="team">◉ Analyst Team & SLA</button><button data-go="integrations">⌁ API & Webhooks</button><button data-go="labs">ƒx Labs</button><button data-go="phone">▯ Merchant Phone</button><button data-go="letters">✉ Letters EN/বাংলা</button><button data-go="pricing">৳ Pricing & Checkout</button><button data-go="settings">⚙ Settings</button><button data-go="help">? Help & FAQ</button><button data-go="signin">➜ Demo Sign-In</button></div></div></div>
+<main class="wrap">
+<section class="screen on" id="scr-overview">
+<div class="hero"><div>
+<div class="eyebrow">Fraud prevention · chargeback defense · demo</div>
+<h1>Fraud stopped.<br><em>Revenue kept.</em></h1>
+<p class="mut" style="margin:14px 0;max-width:560px">PAHARA screens every order before it ships, defends every dispute with evidence, and turns chargebacks into recovered revenue — for online stores, subscription brands, fintech startups and agencies, including Bangladesh. All figures are original demo data.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn redb" data-go="queue">Open risk queue — 9,600</button>
+<button class="btn ghost" data-go="chargebacks">1,440 chargebacks</button>
+<button class="btn ghost" data-go="pricing">Get this kit — $87</button></div>
+<p class="mut" style="margin-top:12px;font-size:13px">480,000 orders screened/mo · approval 95.0% · chargeback rate 0.30% · dispute win rate 60.0%</p>
+</div>
+<div class="shieldWrap"><div class="shield tilt" id="shieldCard"><div class="radar"></div>
+<div class="core"><span>SCREENED / MONTH</span><b data-count="480000">480,000</b>
+<span>456,000 approved · 14,400 blocked<br>9,600 to review</span></div></div>
+<div class="floatChip" style="top:6px;left:2%">⛨ $1,800,000 fraud blocked</div>
+<div class="floatChip" style="bottom:26px;right:0;animation-delay:1.2s">↩ 864 disputes won · $64,800</div>
+<div class="floatChip" style="bottom:-4px;left:8%;animation-delay:2s">0.30% chargeback rate</div>
+</div></div>
+<div class="grid g4" style="margin-top:22px">
+<div class="card kpi tilt reveal"><div class="lab">Orders screened</div><div class="val">480,000</div><div class="sub">per month · demo</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Approved instantly</div><div class="val">456,000</div><div class="sub">95.0% of screened</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Fraud blocked</div><div class="val">14,400</div><div class="sub">3.0% · $1,800,000 at $125 avg</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Manual review</div><div class="val">9,600</div><div class="sub">2.0% · 7,200 approved after review</div></div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card reveal"><h3>Where 480,000 orders went</h3>
+<div class="barrow"><span>Approved instantly</span><div class="bar"><i style="width:95%"></i></div><b class="mono">456,000 · 95.0%</b></div>
+<div class="barrow"><span>Fraud blocked</span><div class="bar"><i style="width:3%"></i></div><b class="mono">14,400 · 3.0%</b></div>
+<div class="barrow"><span>Manual review</span><div class="bar"><i style="width:2%"></i></div><b class="mono">9,600 · 2.0%</b></div>
+<p class="mut">Review outcome: 7,200 approved (75.0%) + 2,400 declined (25.0%). Final approved 463,200 at $50 average order = $23,160,000 approved revenue; $360,000 of it saved from false declines (7,200 × $50).</p></div>
+<div class="card reveal"><h3>Chargeback defense, counted</h3>
+<div class="barrow"><span>Disputes won</span><div class="bar"><i style="width:60%"></i></div><b class="mono">864 · 60.0%</b></div>
+<div class="barrow"><span>Disputes lost</span><div class="bar"><i style="width:40%"></i></div><b class="mono">576 · 40.0%</b></div>
+<p class="mut">1,440 chargebacks on 480,000 screened = 0.30% chargeback rate. At $75 average dispute: $108,000 disputed, $64,800 recovered, $43,200 lost. Pre-dispute alerts stopped 1,920 more (80.0% of 2,400).</p>
+<button class="btn sm mintb" data-go="winrate">See win-rate analytics</button></div>
+</div></section><section class="screen" id="scr-queue"><div class="shead"><div><div class="eyebrow">Risk operations</div><h2>Risk queue & review</h2><p>Analysts clear 320 reviews a day — 40 each across 8 analysts — inside a 4-hour SLA met 96.0% of the time (9,216 of 9,600).</p></div></div><div class="card reveal"><h3>Risk review queue</h3><p class="mut">9,600 orders held for review this month (2.0% of 480,000 screened). 7,200 approved after review (75.0%), 2,400 declined (25.0%). Demo data.</p>
+<div class="tools"><input id="queue-q" placeholder="Search register…" aria-label="Search queue">
+<select id="queue-f" aria-label="Filter queue"><option value="">All statuses</option><option>Held</option><option>Reviewing</option><option>Approved</option><option>Declined</option></select>
+<button class="btn ghost sm" data-sort="queue">Sort by value</button>
+<button class="btn ghost sm" data-csv="queue">Export CSV</button></div>
+<div id="queue-table"></div>
+<div class="addrow"><input id="queue-newid" placeholder="New ID e.g. QUEUE-900">
+<input id="queue-newname" placeholder="Name / note"><input id="queue-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="queue">Add row</button></div>
+<p class="msg" id="queue-msg" role="status"></p></div></section><section class="screen" id="scr-transaction"><div class="shead"><div><div class="eyebrow">Hero transaction</div><h2>Transaction TXN-88412</h2><p>The order the shield held: risk score 92/100, $240 total, every signal shown before an analyst decides.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>Order TXN-88412 · Arif Chowdhury · Dhaka</h3>
+<table><tr><th>Item</th><th>Qty</th><th>Amount</th></tr>
+<tr><td>Wireless earbuds (demo)</td><td>2</td><td class="mono">$190</td></tr>
+<tr><td>Fast charger (demo)</td><td>1</td><td class="mono">$50</td></tr>
+<tr><td><b>Total held for review</b></td><td></td><td class="mono"><b>$240</b></td></tr></table>
+<p class="mut" style="margin-top:10px">2 × $95 + $50 = $240. First order on a 2-day-old account, delivery address differs from billing, ordered at 03:12 local time.</p>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+<button class="btn sm mintb" id="txnApprove">Approve order</button>
+<button class="btn sm redb" id="txnDecline">Decline order</button></div>
+<p class="msg" id="txnMsg" role="status"></p></div>
+<div class="card reveal"><h3>Risk score 92 / 100 — why</h3>
+<div class="barrow"><span>Velocity burst (30)</span><div class="bar"><i style="width:100%"></i></div><b class="mono">30 / 30</b></div>
+<div class="barrow"><span>Device mismatch (25)</span><div class="bar"><i style="width:96%"></i></div><b class="mono">24 / 25</b></div>
+<div class="barrow"><span>Address mismatch (20)</span><div class="bar"><i style="width:90%"></i></div><b class="mono">18 / 20</b></div>
+<div class="barrow"><span>New account, high value (15)</span><div class="bar"><i style="width:80%"></i></div><b class="mono">12 / 15</b></div>
+<div class="barrow"><span>Odd-hour ordering (10)</span><div class="bar"><i style="width:80%"></i></div><b class="mono">8 / 10</b></div>
+<p class="mut">30 + 24 + 18 + 12 + 8 = 92. Score ≥ 85 auto-holds for review; 60–84 asks for extra verification; below 60 approves instantly — that is how 456,000 orders (95.0%) never wait.</p></div>
+</div></section><section class="screen" id="scr-rules"><div class="shead"><div><div class="eyebrow">Rules engine</div><h2>Rules engine</h2><p>Weights must sum to 100 and thresholds must sit between 1 and 100 — invalid rules are refused, never silently saved.</p></div></div>
+<div class="card reveal"><h3>Rules register</h3><p class="mut">Score weights 30+25+20+15+10 = 100. Thresholds must sit between 1 and 100 — anything else is refused. Demo data.</p>
+<div class="tools"><input id="rules-q" placeholder="Search register…" aria-label="Search rules">
+<select id="rules-f" aria-label="Filter rules"><option value="">All statuses</option><option>Active</option><option>Paused</option><option>Testing</option></select>
+<button class="btn ghost sm" data-sort="rules">Sort by value</button>
+<button class="btn ghost sm" data-csv="rules">Export CSV</button></div>
+<div id="rules-table"></div>
+<div class="addrow"><input id="rules-newid" placeholder="New ID e.g. RULES-900">
+<input id="rules-newname" placeholder="Name / note"><input id="rules-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="rules">Add row</button></div>
+<p class="msg" id="rules-msg" role="status"></p></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card reveal"><h3>Score weights</h3>
+<div class="addrow" style="grid-template-columns:repeat(5,1fr)">
+<input class="ruleW" value="30" aria-label="Velocity weight"><input class="ruleW" value="25" aria-label="Device weight">
+<input class="ruleW" value="20" aria-label="Address weight"><input class="ruleW" value="15" aria-label="Account weight">
+<input class="ruleW" value="10" aria-label="Hour weight"></div>
+<button class="btn sm" id="ruleBtn" style="margin-top:12px">Validate weights</button>
+<p class="msg" id="ruleMsg" role="status"></p></div>
+<div class="card reveal"><h3>Hold threshold</h3>
+<p class="mut">Orders scoring at or above the threshold go to manual review. Current: 85.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="thresh" value="85" inputmode="numeric" aria-label="Hold threshold">
+<button class="btn sm redb" id="threshBtn">Save threshold</button></div>
+<p class="msg" id="threshMsg" role="status"></p></div></div></section><section class="screen" id="scr-signals"><div class="shead"><div><div class="eyebrow">Signals</div><h2>Velocity & device signals</h2><p>The raw signals behind the score — counted across all 480,000 screened orders.</p></div></div>
+<div class="grid g4">
+<div class="card kpi tilt reveal"><div class="lab">Velocity bursts</div><div class="val">18,000</div><div class="sub">3.75% of screened</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Device mismatches</div><div class="val">24,000</div><div class="sub">5.0% of screened</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Address mismatches</div><div class="val">36,000</div><div class="sub">7.5% of screened</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Odd-hour orders</div><div class="val">48,000</div><div class="sub">10.0% of screened</div></div>
+</div>
+<div class="card reveal" style="margin-top:14px"><h3>Signal strength this month</h3>
+<div class="barrow"><span>Odd-hour ordering</span><div class="bar"><i style="width:100%"></i></div><b class="mono">48,000</b></div>
+<div class="barrow"><span>Address mismatch</span><div class="bar"><i style="width:75%"></i></div><b class="mono">36,000</b></div>
+<div class="barrow"><span>Device mismatch</span><div class="bar"><i style="width:50%"></i></div><b class="mono">24,000</b></div>
+<div class="barrow"><span>Velocity burst</span><div class="bar"><i style="width:37%"></i></div><b class="mono">18,000</b></div>
+<p class="mut">No single signal blocks an order — the weighted score decides. 14,400 orders (3.0%) crossed the block line; $1,800,000 of fraud value stopped at a $125 average blocked order.</p></div></section><section class="screen" id="scr-lists"><div class="shead"><div><div class="eyebrow">Lists</div><h2>Blocklists & allowlists</h2><p>Stop known abusers at the door; let proven regulars sail through.</p></div></div><div class="card reveal"><h3>Blocklists & allowlists</h3><p class="mut">Blocked identities never reach checkout; allowlisted regulars skip review. Demo data.</p>
+<div class="tools"><input id="lists-q" placeholder="Search register…" aria-label="Search lists">
+<select id="lists-f" aria-label="Filter lists"><option value="">All statuses</option><option>Blocked</option><option>Allowed</option><option>Watching</option></select>
+<button class="btn ghost sm" data-sort="lists">Sort by value</button>
+<button class="btn ghost sm" data-csv="lists">Export CSV</button></div>
+<div id="lists-table"></div>
+<div class="addrow"><input id="lists-newid" placeholder="New ID e.g. LISTS-900">
+<input id="lists-newname" placeholder="Name / note"><input id="lists-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="lists">Add row</button></div>
+<p class="msg" id="lists-msg" role="status"></p></div></section><section class="screen" id="scr-chargebacks"><div class="shead"><div><div class="eyebrow">Chargebacks</div><h2>Chargebacks register</h2><p>1,440 chargebacks = 0.30% of screened orders. Every one tracked from alert to representment outcome.</p></div></div><div class="card reveal"><h3>Chargebacks register</h3><p class="mut">1,440 chargebacks = 0.30% of 480,000 screened orders. 864 won (60.0%), 576 lost (40.0%). Demo data.</p>
+<div class="tools"><input id="chargebacks-q" placeholder="Search register…" aria-label="Search chargebacks">
+<select id="chargebacks-f" aria-label="Filter chargebacks"><option value="">All statuses</option><option>Open</option><option>Evidence</option><option>Won</option><option>Lost</option></select>
+<button class="btn ghost sm" data-sort="chargebacks">Sort by value</button>
+<button class="btn ghost sm" data-csv="chargebacks">Export CSV</button></div>
+<div id="chargebacks-table"></div>
+<div class="addrow"><input id="chargebacks-newid" placeholder="New ID e.g. CHARGEBACKS-900">
+<input id="chargebacks-newname" placeholder="Name / note"><input id="chargebacks-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="chargebacks">Add row</button></div>
+<p class="msg" id="chargebacks-msg" role="status"></p></div></section><section class="screen" id="scr-dispute"><div class="shead"><div><div class="eyebrow">Dispute detail</div><h2>Dispute DSP-1042 — evidence builder</h2><p>$180 order, fraud claim. Evidence must be attached before submitting, the deadline is real, and double-submits are refused.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>Case DSP-1042 · $180 · deadline in 6 days</h3>
+<p class="mut">Order $180 + $15 dispute fee = $195 total exposure. Winning recovers the $180; the fee is not returned. Average dispute across the register is $75 — this one is above average, so it gets senior review.</p>
+<label class="check"><input type="checkbox" class="ev"> Delivery confirmation with signature</label>
+<label class="check"><input type="checkbox" class="ev"> Device &amp; IP match to account history</label>
+<label class="check"><input type="checkbox" class="ev"> Customer communication thread</label>
+<label class="check"><input type="checkbox" class="ev"> Refund-policy acceptance record</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+<button class="btn sm redb" id="dspSubmit">Submit evidence</button>
+<button class="btn sm ghost" id="dspExpired">Try expired case DSP-0991</button></div>
+<p class="msg" id="dspMsg" role="status"></p></div>
+<div class="card reveal"><h3>Evidence strength</h3>
+<div class="barrow"><span>Delivery proof</span><div class="bar"><i style="width:100%"></i></div><b class="mono">attached = strongest</b></div>
+<div class="barrow"><span>Device match</span><div class="bar"><i style="width:80%"></i></div><b class="mono">score 92 case file</b></div>
+<div class="barrow"><span>Comms thread</span><div class="bar"><i style="width:65%"></i></div><b class="mono">3 messages</b></div>
+<div class="barrow"><span>Policy record</span><div class="bar"><i style="width:50%"></i></div><b class="mono">checkout log</b></div>
+<p class="mut">Cases submitted with 3+ evidence types win 72.0% in this demo book; with 1 type only 38.0%. The register average is 864 won of 1,440 = 60.0%.</p></div>
+</div></section><section class="screen" id="scr-alerts"><div class="shead"><div><div class="eyebrow">Early warning</div><h2>Pre-dispute alerts</h2><p>Refund inside the window and the chargeback never happens: 1,920 of 2,400 alerts refunded in time (80.0%).</p></div></div><div class="card reveal"><h3>Pre-dispute alerts</h3><p class="mut">2,400 alerts this month: 1,920 refunded in time (80.0%), 480 escalated (20.0%). Demo data.</p>
+<div class="tools"><input id="alerts-q" placeholder="Search register…" aria-label="Search alerts">
+<select id="alerts-f" aria-label="Filter alerts"><option value="">All statuses</option><option>Open</option><option>Refunded</option><option>Escalated</option></select>
+<button class="btn ghost sm" data-sort="alerts">Sort by value</button>
+<button class="btn ghost sm" data-csv="alerts">Export CSV</button></div>
+<div id="alerts-table"></div>
+<div class="addrow"><input id="alerts-newid" placeholder="New ID e.g. ALERTS-900">
+<input id="alerts-newname" placeholder="Name / note"><input id="alerts-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="alerts">Add row</button></div>
+<p class="msg" id="alerts-msg" role="status"></p></div></section><section class="screen" id="scr-representment"><div class="shead"><div><div class="eyebrow">Representment</div><h2>Representment pipeline</h2><p>From evidence to verdict — where the 1,440 disputes stand right now.</p></div></div>
+<div class="grid g4">
+<div class="card kpi tilt reveal"><div class="lab">Submitted</div><div class="val">1,440</div><div class="sub">100% of disputes</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Recovered</div><div class="val">$64,800</div><div class="sub">864 × $75 average</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Won</div><div class="val">864</div><div class="sub">60.0% of all disputes</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Lost</div><div class="val">576</div><div class="sub">40.0% of all disputes</div></div>
+</div>
+<div class="card reveal" style="margin-top:14px"><h3>Pipeline maths, open</h3>
+<p class="mut">864 won + 576 lost = 1,440 disputes decided in this demo month. Recovered: 864 × $75 = $64,800 of $108,000 disputed (1,440 × $75); $43,200 lost (576 × $75).</p>
+<button class="btn sm" data-go="dispute">Build evidence for DSP-1042</button></div></section><section class="screen" id="scr-winrate"><div class="shead"><div><div class="eyebrow">Analytics</div><h2>Win-rate analytics</h2><p>60.0% overall — but the rate by evidence depth tells analysts where to spend the next hour.</p></div></div>
+<div class="grid g3">
+<div class="card kpi tilt reveal"><div class="lab">Overall win rate</div><div class="val">60.0%</div><div class="sub">864 of 1,440</div></div>
+<div class="card kpi tilt reveal"><div class="lab">3+ evidence types</div><div class="val">72.0%</div><div class="sub">demo book</div></div>
+<div class="card kpi tilt reveal"><div class="lab">1 evidence type</div><div class="val">38.0%</div><div class="sub">demo book</div></div>
+</div>
+<div class="card reveal" style="margin-top:14px"><h3>Monthly trend (demo)</h3>
+<div class="barrow"><span>Month −3</span><div class="bar"><i style="width:50%"></i></div><b class="mono">52.0% won</b></div>
+<div class="barrow"><span>Month −2</span><div class="bar"><i style="width:58%"></i></div><b class="mono">56.0% won</b></div>
+<div class="barrow"><span>Month −1</span><div class="bar"><i style="width:64%"></i></div><b class="mono">58.0% won</b></div>
+<div class="barrow"><span>This month</span><div class="bar"><i style="width:70%"></i></div><b class="mono">60.0% won</b></div>
+<p class="mut">Recovered $64,800 this month at a $75 average dispute. Each extra point of win rate on 1,440 disputes is worth 14.4 disputes × $75 = $1,080.</p></div></section><section class="screen" id="scr-reasons"><div class="shead"><div><div class="eyebrow">Reason codes</div><h2>Reason-code breakdown</h2><p>Why the 1,440 chargebacks happened — fix the top reason and the rate falls fastest.</p></div></div>
+<div class="card reveal"><h3>1,440 chargebacks by reason</h3>
+<div class="barrow"><span>Fraud claim</span><div class="bar"><i style="width:100%"></i></div><b class="mono">720 · 50.0%</b></div>
+<div class="barrow"><span>Product not received</span><div class="bar"><i style="width:40%"></i></div><b class="mono">288 · 20.0%</b></div>
+<div class="barrow"><span>Subscription cancelled</span><div class="bar"><i style="width:30%"></i></div><b class="mono">216 · 15.0%</b></div>
+<div class="barrow"><span>Duplicate charge</span><div class="bar"><i style="width:20%"></i></div><b class="mono">144 · 10.0%</b></div>
+<div class="barrow"><span>Other</span><div class="bar"><i style="width:10%"></i></div><b class="mono">72 · 5.0%</b></div>
+<p class="mut">720 + 288 + 216 + 144 + 72 = 1,440. Fraud claims alone are half — exactly what screening 480,000 orders attacks before checkout completes.</p></div></section><section class="screen" id="scr-refunds"><div class="shead"><div><div class="eyebrow">Refunds</div><h2>Refund deflection</h2><p>Exchange or credit first, cash last: 2,160 of 3,600 requests deflected (60.0%).</p></div></div><div class="card reveal"><h3>Refund deflection register</h3><p class="mut">3,600 refund requests: 2,160 deflected to exchange/credit (60.0%), 1,440 refunded (40.0%). Demo data.</p>
+<div class="tools"><input id="refunds-q" placeholder="Search register…" aria-label="Search refunds">
+<select id="refunds-f" aria-label="Filter refunds"><option value="">All statuses</option><option>Open</option><option>Deflected</option><option>Refunded</option></select>
+<button class="btn ghost sm" data-sort="refunds">Sort by value</button>
+<button class="btn ghost sm" data-csv="refunds">Export CSV</button></div>
+<div id="refunds-table"></div>
+<div class="addrow"><input id="refunds-newid" placeholder="New ID e.g. REFUNDS-900">
+<input id="refunds-newname" placeholder="Name / note"><input id="refunds-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="refunds">Add row</button></div>
+<p class="msg" id="refunds-msg" role="status"></p></div></section><section class="screen" id="scr-ato"><div class="shead"><div><div class="eyebrow">Account security</div><h2>Account-takeover watch</h2><p>Credential-stuffing and session hijack attempts, stopped before stored payment methods are touched.</p></div></div>
+<div class="grid g4">
+<div class="card kpi tilt reveal"><div class="lab">Login attempts flagged</div><div class="val">12,000</div><div class="sub">this month · demo</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Blocked outright</div><div class="val">9,600</div><div class="sub">80.0% of flagged</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Step-up verification</div><div class="val">2,400</div><div class="sub">20.0% of flagged</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Confirmed takeovers</div><div class="val">24</div><div class="sub">0.2% of flagged</div></div>
+</div>
+<div class="card reveal" style="margin-top:14px"><h3>How the watch works</h3>
+<p class="mut">9,600 blocked + 2,400 challenged = 12,000 flagged attempts. Only 24 confirmed takeovers slipped through (0.2%), each force-reset with sessions revoked. Challenged users who pass keep shopping — security without killing conversion.</p></div></section><section class="screen" id="scr-returns"><div class="shead"><div><div class="eyebrow">Returns</div><h2>Return & refund abuse</h2><p>480 of 4,800 returns flagged abusive (10.0%) — protect margin without punishing honest buyers.</p></div></div><div class="card reveal"><h3>Return & refund abuse register</h3><p class="mut">4,800 returns this month, 480 flagged abusive (10.0%) — wardrobing, empty-box and serial-return patterns. Demo data.</p>
+<div class="tools"><input id="returns-q" placeholder="Search register…" aria-label="Search returns">
+<select id="returns-f" aria-label="Filter returns"><option value="">All statuses</option><option>Flagged</option><option>Watching</option><option>Cleared</option><option>Blocked</option></select>
+<button class="btn ghost sm" data-sort="returns">Sort by value</button>
+<button class="btn ghost sm" data-csv="returns">Export CSV</button></div>
+<div id="returns-table"></div>
+<div class="addrow"><input id="returns-newid" placeholder="New ID e.g. RETURNS-900">
+<input id="returns-newname" placeholder="Name / note"><input id="returns-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="returns">Add row</button></div>
+<p class="msg" id="returns-msg" role="status"></p></div></section><section class="screen" id="scr-team"><div class="shead"><div><div class="eyebrow">People</div><h2>Analyst team & SLA</h2><p>8 analysts, 320 reviews a day, 4-hour SLA met 96.0% (9,216 of 9,600).</p></div></div><div class="card reveal"><h3>Analyst team & SLA</h3><p class="mut">8 analysts clear 320 reviews/day (40 each). 9,216 of 9,600 reviews inside the 4-hour SLA = 96.0%. Demo data.</p>
+<div class="tools"><input id="team-q" placeholder="Search register…" aria-label="Search team">
+<select id="team-f" aria-label="Filter team"><option value="">All statuses</option><option>On shift</option><option>Off shift</option><option>Training</option></select>
+<button class="btn ghost sm" data-sort="team">Sort by value</button>
+<button class="btn ghost sm" data-csv="team">Export CSV</button></div>
+<div id="team-table"></div>
+<div class="addrow"><input id="team-newid" placeholder="New ID e.g. TEAM-900">
+<input id="team-newname" placeholder="Name / note"><input id="team-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="team">Add row</button></div>
+<p class="msg" id="team-msg" role="status"></p></div></section><section class="screen" id="scr-integrations"><div class="shead"><div><div class="eyebrow">Developers</div><h2>Integrations, API & webhooks</h2><p>Screen an order in one call. Keys reveal once; webhooks must be https — anything else is refused.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>API key (demo)</h3>
+<p class="mut mono" id="keyOut">pah_live_••••••••••••••••</p>
+<button class="btn sm" id="keyBtn">Reveal key once</button>
+<p class="msg" id="apiMsg" role="status"></p>
+<p class="mut">Screening cost in this demo book: 480,000 orders × $0.04 = $19,200/mo at list, before volume tiers.</p></div>
+<div class="card reveal"><h3>Webhook endpoint</h3>
+<input id="hookUrl" value="https://demo-shop.example/pahara-hook" aria-label="Webhook URL">
+<button class="btn sm mintb" id="hookBtn" style="margin-top:10px">Save webhook</button>
+<p class="msg" id="hookMsg" role="status"></p>
+<p class="mut">Events: order.held, order.blocked, dispute.opened, dispute.won, alert.expiring.</p></div>
+</div></section><section class="screen" id="scr-labs"><div class="shead"><div><div class="eyebrow">Labs</div><h2>Labs — open maths</h2><p>Every formula shown, every input editable, invalid inputs refused.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>1 · Approval rate</h3>
+<div class="addrow" style="grid-template-columns:1fr 1fr"><input id="labApproved" value="456000" aria-label="Approved"><input id="labScreened" value="480000" aria-label="Screened"></div>
+<button class="btn sm" data-lab="0" style="margin-top:10px">Calculate</button><p class="msg" id="labMsg0"></p>
+<p class="mut">456,000 / 480,000 = 95.0%</p></div>
+<div class="card reveal"><h3>2 · Chargeback rate</h3>
+<div class="addrow" style="grid-template-columns:1fr 1fr"><input id="labCb" value="1440" aria-label="Chargebacks"><input id="labOrders" value="480000" aria-label="Orders"></div>
+<button class="btn sm" data-lab="1" style="margin-top:10px">Calculate</button><p class="msg" id="labMsg1"></p>
+<p class="mut">1,440 / 480,000 = 0.30%</p></div>
+<div class="card reveal"><h3>3 · Fraud value blocked</h3>
+<div class="addrow" style="grid-template-columns:1fr 1fr"><input id="labBlocked" value="14400" aria-label="Blocked orders"><input id="labAvg" value="125" aria-label="Average blocked value"></div>
+<button class="btn sm" data-lab="2" style="margin-top:10px">Calculate</button><p class="msg" id="labMsg2"></p>
+<p class="mut">14,400 × $125 = $1,800,000</p></div>
+<div class="card reveal"><h3>4 · Dispute recovery</h3>
+<div class="addrow" style="grid-template-columns:1fr 1fr 1fr"><input id="labWon" value="864" aria-label="Disputes won"><input id="labTotal" value="1440" aria-label="Disputes total"><input id="labDispAvg" value="75" aria-label="Average dispute"></div>
+<button class="btn sm" data-lab="3" style="margin-top:10px">Calculate</button><p class="msg" id="labMsg3"></p>
+<p class="mut">864 / 1,440 = 60.0% · 864 × $75 = $64,800 recovered</p></div>
+</div></section><section class="screen" id="scr-phone"><div class="shead"><div><div class="eyebrow">Mobile</div><h2>Merchant phone app</h2><p>Approve held orders and refund alerts from anywhere — the queue never waits for a desk.</p></div></div>
+<div class="grid g2"><div class="card reveal"><h3>Built for the owner on the move</h3>
+<p class="mut">2,400 pre-dispute alerts a month arrive as push notifications; refunding inside the window stopped 1,920 chargebacks (80.0%). Held orders show the same 92/100 score breakdown as desktop.</p>
+<div class="card kpi tilt reveal"><div class="lab">Alerts refunded in time</div><div class="val">1,920</div><div class="sub">80.0% of 2,400</div></div>
+<p class="msg" id="phoneMsg" role="status"></p></div>
+<div class="phone"><div class="phoneScr">
+<div class="mut" style="font-size:12px">PAHARA merchant · demo</div>
+<h3 id="phoneTitle">Alerts</h3><div id="phoneBody"></div>
+<div class="phoneTabs">
+<button class="phoneTab on" data-ptab="Alerts">Alerts</button>
+<button class="phoneTab" data-ptab="Queue">Queue</button>
+<button class="phoneTab" data-ptab="Disputes">Disputes</button>
+<button class="phoneTab" data-ptab="More">More</button></div>
+</div></div></div></section><section class="screen" id="scr-letters"><div class="shead"><div><div class="eyebrow">Templates</div><h2>Letters — English & বাংলা</h2><p>Ready-to-send merchant and customer letters quoting the demo figures honestly.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>English — dispute evidence cover letter</h3>
+<p class="letter">Dear Dispute Team,
+
+Re: Dispute DSP-1042 — order value $180.
+
+The order was screened by PAHARA (risk score recorded at checkout), delivered with signature confirmation, and the customer communicated with our store before disputing. Evidence attached: delivery proof, device match, message thread and policy-acceptance record.
+
+This month our store screened 480,000 orders, blocked 14,400 fraudulent orders (3.0%) and holds a 0.30% chargeback rate (1,440 disputes, 864 won).
+
+Please reverse the chargeback. — Farhana Rahman, Rahman Traders (demo)</p></div>
+<div class="card reveal"><h3>বাংলা — গ্রাহককে চিঠি</h3>
+<p class="letter">আসসালামু আলাইকুম,
+
+আপনার অর্ডারটি (TXN-88412, $240) নিরাপত্তা যাচাইয়ের জন্য সাময়িকভাবে ধরে রাখা হয়েছে। এটি প্রতারণা রোধের একটি সাধারণ ধাপ — আপনার টাকা কাটা হয়নি।
+
+যাচাই শেষ হলেই অর্ডারটি ছেড়ে দেওয়া হবে। এই মাসে আমরা 480,000 অর্ডার যাচাই করেছি, যার 95.0% (456,000) সঙ্গে সঙ্গে অনুমোদিত হয়েছে।
+
+ধন্যবাদান্তে,
+রহমান ট্রেডার্স (ডেমো)</p></div>
+</div></section><section class="screen" id="scr-pricing"><div class="shead"><div><div class="eyebrow">Pricing</div><h2>Kit pricing & demo checkout</h2><p>One kit, honest maths. Launch Offer −20% applied in the shop; demo code PAHARA10 takes a further 10% here.</p></div></div>
+<div class="grid g3">
+<div class="card reveal"><h3>Standard licence</h3><div class="val" style="font-family:var(--disp);font-size:30px">$87</div>
+<p class="mut">24 screens, dark + light, EN/Bangla, USD/BDT. Launch Offer −20% = $69.60.</p></div>
+<div class="card reveal"><h3>Agency / Business licence</h3><div class="val" style="font-family:var(--disp);font-size:30px">$87</div>
+<p class="mut">Agency/Business licence includes full source code. Figma file in preparation for this kit — HTML is complete today.</p></div>
+<div class="card reveal"><h3>What ships with delivery</h3>
+<p class="mut">The kit HTML with a CUSTOMIZE block at the top, plus the buyer customization guide included with delivery so you can rebrand in minutes.</p></div>
+</div>
+<div class="card reveal" style="margin-top:14px"><h3>Demo checkout</h3>
+<p class="mut" id="coSummary">PAHARA kit $87 → Launch Offer −20% = $69.60. Demo code PAHARA10 → $62.64. Rate 124 BDT/USD: $87 = ৳10,788.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="coCode" placeholder="Demo code (try PAHARA10)" aria-label="Demo code">
+<button class="btn sm ghost" id="coApply">Apply code</button></div>
+<div class="addrow" style="grid-template-columns:1fr 1fr 1fr">
+<input id="coEmail" placeholder="Email" aria-label="Email">
+<input id="coMobile" placeholder="BD mobile 01XXXXXXXXX" aria-label="BD mobile">
+<select id="coMethod" aria-label="Payment method"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+<button class="btn redb" id="coPayBtn">Pay demo checkout</button>
+<button class="btn ghost" id="coClear">Clear cart</button></div>
+<p class="msg" id="coMsg" role="status"></p>
+<p class="mut">Demo only — no real payment is taken. bKash / Nagad / card shown as demo rails.</p></div></section><section class="screen" id="scr-settings"><div class="shead"><div><div class="eyebrow">Settings</div><h2>Settings</h2><p>Theme, language, currency and the signature mascot — all persisted on this device.</p></div></div>
+<div class="card reveal"><h3>Preferences</h3>
+<label class="check"><input type="checkbox" id="mascotToggle" checked> Show signature crystal mascot (or delete its marked MASCOT code block — the design works without it)</label>
+<p class="mut">Use the top bar for dark/light, EN/বাংলা and USD/BDT (demo rate 124). Choices persist via localStorage keys pahara-theme, pahara-lang, pahara-currency, pahara-mascot.</p>
+<button class="btn sm ghost" data-go="signin">Go to demo sign-in</button>
+<button class="btn sm ghost" data-go="help">Open help & FAQ</button></div></section><section class="screen" id="scr-help"><div class="shead"><div><div class="eyebrow">Help</div><h2>Help & FAQ</h2><p>Search the answers. No fake reviews, no invented ratings — demo data labelled demo.</p></div></div>
+<div class="card reveal"><input id="faqQ" placeholder="Search FAQ — try: chargeback, figma, source" aria-label="Search FAQ">
+<div id="faqOut" style="margin-top:12px"></div></div></section><section class="screen" id="scr-signin"><div class="shead"><div><div class="eyebrow">Account</div><h2>Demo sign-in</h2><p>Demo one-time code is 246810. A wrong code is refused — try it.</p></div></div>
+<div class="card reveal" style="max-width:520px"><h3>Sign in to PAHARA (demo)</h3>
+<input id="otp" placeholder="6-digit demo code" inputmode="numeric" aria-label="Demo one-time code">
+<button class="btn redb" id="otpBtn" style="margin-top:12px">Verify & sign in</button>
+<p class="msg" id="otpMsg" role="status"></p>
+<p class="mut">Demo account: Farhana Rahman, Rahman Traders, Dhaka. No real account, no real payment.</p></div></section>
+</main>
+<footer>PAHARA — Fraud Prevention &amp; Chargeback Defense OS · UI/UX FORGE kit p223 · Original fictional brand, people and figures; demo data labelled demo. No real vendor names. No fake reviews. Figma file in preparation for this kit. Agency/Business licence includes full source code. Buyer customization guide included with delivery.</footer>
+<nav class="dock" id="dock" aria-label="Screens"><button data-go="overview" class="on"><span>⬢</span>Overview</button><button data-go="queue" class=""><span>◈</span>Risk Queue</button><button data-go="transaction" class=""><span>⬣</span>Transaction</button><button data-go="rules" class=""><span>⚖</span>Rules Engine</button><button data-go="signals" class=""><span>◎</span>Signals</button><button data-go="lists" class=""><span>▦</span>Block / Allow</button><button data-go="chargebacks" class=""><span>↩</span>Chargebacks</button><button data-go="dispute" class=""><span>▤</span>Dispute Evidence</button><button data-go="alerts" class=""><span>⚠</span>Pre-Dispute Alerts</button><button data-go="representment" class=""><span>⇪</span>Representment</button><button data-go="winrate" class=""><span>◔</span>Win-Rate Analytics</button><button data-go="reasons" class=""><span>☰</span>Reason Codes</button><button data-go="refunds" class=""><span>↺</span>Refund Deflection</button><button data-go="ato" class=""><span>⬡</span>Account-Takeover</button><button data-go="returns" class=""><span>⤺</span>Return Abuse</button><button data-go="team" class=""><span>◉</span>Analyst Team & SLA</button><button data-go="integrations" class=""><span>⌁</span>API & Webhooks</button><button data-go="labs" class=""><span>ƒx</span>Labs</button><button data-go="phone" class=""><span>▯</span>Merchant Phone</button><button data-go="letters" class=""><span>✉</span>Letters EN/বাংলা</button><button data-go="pricing" class=""><span>৳</span>Pricing & Checkout</button><button data-go="settings" class=""><span>⚙</span>Settings</button><button data-go="help" class=""><span>?</span>Help & FAQ</button><button data-go="signin" class=""><span>➜</span>Demo Sign-In</button></nav>
+<div class="buybar"><span><b id="buyPrice">$69.60</b> <span class="mut">Launch −20%</span></span>
+<button class="btn sm redb" data-go="pricing">Get PAHARA</button></div>
+<!-- ===== MASCOT START: signature crystal — delete this whole block to remove ===== -->
+<div id="mascot" title="Blouver S signature crystal" style="position:fixed;left:14px;bottom:86px;z-index:65;width:44px;height:44px;cursor:pointer;
+ background:linear-gradient(150deg,#bfe9ff,#6ea8ff 55%,#274690);clip-path:polygon(50% 0,100% 38%,78% 100%,22% 100%,0 38%);
+ box-shadow:var(--shadow);transition:transform .3s"></div>
+<!-- ===== MASCOT END ===== -->
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+ set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* navigation */
+function go(key){
+ document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id==='scr-'+key)});
+ document.querySelectorAll('#dock button').forEach(function(b){b.classList.toggle('on',b.dataset.go===key)});
+ $('dir').classList.remove('on');
+ try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}
+ reveal();
+}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+$('dirBtn').addEventListener('click',function(){$('dir').classList.add('on')});
+$('dir').addEventListener('click',function(e){if(e.target===$('dir'))$('dir').classList.remove('on')});
+document.addEventListener('keydown',function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dir').classList.toggle('on')}
+ if(e.key==='Escape')$('dir').classList.remove('on');
+});
+/* reveal + counters */
+function reveal(){
+ var els=document.querySelectorAll('.screen.on .reveal');
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+  els.forEach(function(el){io.observe(el)});
+ } else els.forEach(function(el){el.classList.add('in')});
+}
+document.querySelectorAll('[data-count]').forEach(function(el){
+ var target=+el.dataset.count,start=null;
+ function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/1200);
+  el.textContent=Math.round(target*p).toLocaleString('en-US');
+  if(p<1&&window.requestAnimationFrame)requestAnimationFrame(step);else el.textContent=target.toLocaleString('en-US');}
+ if(window.requestAnimationFrame)requestAnimationFrame(step);else el.textContent=target.toLocaleString('en-US');
+});
+/* tilt + sparkle */
+document.querySelectorAll('.tilt').forEach(function(el){
+ el.addEventListener('pointermove',function(e){
+  var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform='rotateY('+(x*16)+'deg) rotateX('+(-y*14)+'deg) translateZ(6px)';
+ });
+ el.addEventListener('pointerleave',function(){el.style.transform=''});
+});
+var lastSpark=0;
+document.addEventListener('pointermove',function(e){
+ var now=Date.now();if(now-lastSpark<90)return;lastSpark=now;
+ var s=document.createElement('div');s.className='spark';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+ setTimeout(function(){s.remove()},420);
+ var m=$('mascot');if(m&&m.style.display!=='none')m.style.transform='translateY('+(e.clientY%2?-4:0)+'px) rotate('+(e.clientX%2?6:-6)+'deg)';
+});
+/* registers */
+var REG={"queue": {"rows": [["TXN-88412", "Arif Chowdhury \u00b7 Dhaka \u00b7 $240", "Held", 240], ["TXN-88413", "Maya Sen \u00b7 Chattogram \u00b7 $96", "Held", 96], ["TXN-88414", "Rohan Das \u00b7 Sylhet \u00b7 $58", "Reviewing", 58], ["TXN-88415", "Nusrat Jahan \u00b7 Khulna \u00b7 $132", "Approved", 132], ["TXN-88416", "Tanvir Islam \u00b7 Rajshahi \u00b7 $74", "Declined", 74]], "statuses": ["Held", "Reviewing", "Approved", "Declined"]}, "rules": {"rows": [["R-01", "Velocity burst \u2014 5 orders / 10 min", "Active", 30], ["R-02", "Device mismatch", "Active", 25], ["R-03", "Address mismatch", "Active", 20], ["R-04", "New account, high value", "Paused", 15], ["R-05", "Odd-hour ordering", "Active", 10]], "statuses": ["Active", "Paused", "Testing"]}, "lists": {"rows": [["BL-101", "Device fingerprint D-9917", "Blocked", 14], ["BL-102", "Email domain demo-temp.example", "Blocked", 9], ["AL-201", "Corporate buyer \u2014 Rahman Traders", "Allowed", 22], ["AL-202", "Repeat buyer \u2014 Maya Sen", "Allowed", 17], ["BL-103", "Phone prefix flagged for abuse", "Watching", 6]], "statuses": ["Blocked", "Allowed", "Watching"]}, "chargebacks": {"rows": [["DSP-1042", "Order $180 \u00b7 fraud claim", "Won", 180], ["DSP-1043", "Order $64 \u00b7 not received", "Open", 64], ["DSP-1044", "Order $210 \u00b7 subscription cancelled", "Evidence", 210], ["DSP-1045", "Order $45 \u00b7 duplicate", "Lost", 45], ["DSP-1046", "Order $128 \u00b7 fraud claim", "Open", 128]], "statuses": ["Open", "Evidence", "Won", "Lost"]}, "alerts": {"rows": [["ALT-301", "Order $88 \u00b7 refund window 48h", "Refunded", 88], ["ALT-302", "Order $150 \u00b7 refund window 24h", "Open", 150], ["ALT-303", "Order $39 \u00b7 refund window 72h", "Refunded", 39], ["ALT-304", "Order $260 \u00b7 refund window 12h", "Escalated", 260], ["ALT-305", "Order $72 \u00b7 refund window 48h", "Open", 72]], "statuses": ["Open", "Refunded", "Escalated"]}, "refunds": {"rows": [["REF-501", "Wrong size \u2014 exchange offered", "Deflected", 54], ["REF-502", "Late delivery \u2014 credit offered", "Deflected", 38], ["REF-503", "Damaged item \u2014 full refund", "Refunded", 92], ["REF-504", "Changed mind \u2014 credit offered", "Open", 47], ["REF-505", "Duplicate order \u2014 refunded", "Refunded", 66]], "statuses": ["Open", "Deflected", "Refunded"]}, "returns": {"rows": [["RET-701", "Serial returner \u2014 9 returns / 30 days", "Flagged", 9], ["RET-702", "Empty-box claim \u2014 weight mismatch", "Flagged", 4], ["RET-703", "Wardrobing pattern \u2014 event wear", "Watching", 6], ["RET-704", "Honest return \u2014 size exchange", "Cleared", 1], ["RET-705", "Refund-to-different-account attempt", "Blocked", 3]], "statuses": ["Flagged", "Watching", "Cleared", "Blocked"]}, "team": {"rows": [["AN-01", "Farhana Rahman \u2014 senior analyst", "On shift", 42], ["AN-02", "Imran Hossain \u2014 analyst", "On shift", 39], ["AN-03", "Priya Nair \u2014 dispute specialist", "On shift", 36], ["AN-04", "Karim Uddin \u2014 analyst", "Off shift", 0], ["AN-05", "Sadia Akter \u2014 night analyst", "On shift", 41]], "statuses": ["On shift", "Off shift", "Training"]}};
+Object.keys(REG).forEach(function(key){
+ var data=REG[key].rows.map(function(r){return{id:r[0],name:r[1],status:r[2],value:r[3]}});
+ var statuses=REG[key].statuses;
+ function render(){
+  var q=($(key+'-q').value||'').toLowerCase(),f=$(key+'-f').value;
+  var rows=data.filter(function(r){return(!f||r.status===f)&&(!q||(r.id+' '+r.name+' '+r.status).toLowerCase().indexOf(q)>-1)});
+  if(!rows.length){$(key+'-table').innerHTML='<p class="mut">Honest empty state — no rows match. Clear the search or filter.</p>';return}
+  var html='<table><tr><th>ID</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr>';
+  rows.forEach(function(r){
+   var cls=(r.status==='Won'||r.status==='Approved'||r.status==='Allowed'||r.status==='Refunded'||r.status==='Deflected'||r.status==='Cleared')?'ok':
+           (r.status==='Lost'||r.status==='Declined'||r.status==='Blocked'||r.status==='Flagged'||r.status==='Escalated')?'bad':'';
+   html+='<tr><td class="mono">'+r.id+'</td><td>'+r.name+'</td><td><span class="chip '+cls+'">'+r.status+'</span></td><td class="mono">'+r.value+'</td>'+
+   '<td><button class="btn ghost sm" data-advance="'+key+':'+r.id+'">Advance</button></td></tr>';
+  });
+  $(key+'-table').innerHTML=html+'</table>';
+  $(key+'-table').querySelectorAll('[data-advance]').forEach(function(b){
+   b.addEventListener('click',function(){
+    var id=b.dataset.advance.split(':')[1];
+    var row=data.filter(function(r){return r.id===id})[0];
+    var i=statuses.indexOf(row.status);row.status=statuses[(i+1)%statuses.length];
+    $(key+'-msg').textContent=id+' advanced to '+row.status+'.';render();
+   });
+  });
+ }
+ $(key+'-q').addEventListener('input',render);
+ $(key+'-f').addEventListener('change',render);
+ document.querySelector('[data-sort="'+key+'"]').addEventListener('click',function(){
+  data.sort(function(a,b){return b.value-a.value});
+  $(key+'-msg').textContent='Sorted by value, highest first.';render();
+ });
+ document.querySelector('[data-csv="'+key+'"]').addEventListener('click',function(){
+  var csv='id,name,status,value\n'+data.map(function(r){return[r.id,'"'+r.name.replace(/"/g,'""')+'"',r.status,r.value].join(',')}).join('\n');
+  try{
+   var a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+   a.download='pahara-'+key+'.csv';a.click();
+  }catch(e){}
+  $(key+'-msg').textContent='CSV exported — '+data.length+' rows.';
+ });
+ document.querySelector('[data-add="'+key+'"]').addEventListener('click',function(){
+  var id=$(key+'-newid').value.trim(),name=$(key+'-newname').value.trim(),amt=$(key+'-newamt').value.trim();
+  if(!id||!name||!amt){$(key+'-msg').textContent='Refused — empty field. ID, name and value are all required.';return}
+  if(data.some(function(r){return r.id.toLowerCase()===id.toLowerCase()})){
+   $(key+'-msg').textContent='Refused — duplicate ID '+id+' already exists in this register.';return}
+  var v=parseFloat(amt);if(isNaN(v)||v<0){$(key+'-msg').textContent='Refused — value must be a number, 0 or more.';return}
+  data.unshift({id:id,name:name,status:statuses[0],value:v});
+  $(key+'-msg').textContent='Added '+id+' as '+statuses[0]+'.';render();
+ });
+ render();
+});
+/* transaction decision */
+var txnDone=false;
+function txn(decision){
+ if(txnDone){$('txnMsg').textContent='Refused — TXN-88412 already decided. Decisions are final in the audit log.';return}
+ txnDone=true;
+ $('txnMsg').textContent=decision==='Approved'
+  ?'TXN-88412 approved — $240 released. It joins the 7,200 review approvals (75.0%).'
+  :'TXN-88412 declined — $240 stopped. It joins the 2,400 review declines (25.0%).';
+}
+$('txnApprove').addEventListener('click',function(){txn('Approved')});
+$('txnDecline').addEventListener('click',function(){txn('Declined')});
+/* rules */
+$('ruleBtn').addEventListener('click',function(){
+ var sum=0,bad=false;
+ document.querySelectorAll('.ruleW').forEach(function(i){var v=parseFloat(i.value);if(isNaN(v)||v<0)bad=true;else sum+=v});
+ if(bad){$('ruleMsg').textContent='Refused — every weight must be a number, 0 or more.';return}
+ $('ruleMsg').textContent=sum===100
+  ?'Weights sum to 100 — rules saved. Velocity 30, device 25, address 20, account 15, hour 10.'
+  :'Refused — weights must sum to 100; yours sum to '+sum+'.';
+});
+$('threshBtn').addEventListener('click',function(){
+ var v=parseFloat($('thresh').value);
+ if(isNaN(v)||v<1||v>100){$('threshMsg').textContent='Refused — rule threshold invalid. Enter a score between 1 and 100.';return}
+ $('threshMsg').textContent='Hold threshold saved at '+v+'. Orders scoring '+v+'+ go to manual review.';
+});
+/* dispute evidence */
+var dspDone=false;
+$('dspSubmit').addEventListener('click',function(){
+ if(dspDone){$('dspMsg').textContent='Refused — double dispute submit. DSP-1042 evidence is already with the reviewer.';return}
+ var n=document.querySelectorAll('.ev:checked').length;
+ if(n===0){$('dspMsg').textContent='Refused — evidence missing. Attach at least one evidence type before submitting.';return}
+ dspDone=true;
+ $('dspMsg').textContent='Evidence submitted for DSP-1042 with '+n+' evidence type(s) — $180 at stake, verdict pending.';
+});
+$('dspExpired').addEventListener('click',function(){
+ $('dspMsg').textContent='Refused — expired deadline. DSP-0991 closed 3 days ago; late evidence is not accepted.';
+});
+/* integrations */
+var keyShown=false;
+$('keyBtn').addEventListener('click',function(){
+ if(keyShown){$('apiMsg').textContent='Refused — second API-key reveal. Rotate the key to see a new one.';return}
+ keyShown=true;$('keyOut').textContent='pah_demo_7f3k9x2m8q4w6e1r';
+ $('apiMsg').textContent='Key revealed once — copy it now, it will not be shown again.';
+});
+$('hookBtn').addEventListener('click',function(){
+ var u=$('hookUrl').value.trim();
+ if(u.indexOf('https://')!==0){$('hookMsg').textContent='Refused — webhook must start with https:// so events stay encrypted.';return}
+ $('hookMsg').textContent='Webhook saved — dispute and alert events will post to '+u;
+});
+/* labs */
+function num(id){return parseFloat($(id).value)}
+function money(v){return '$'+Math.round(v).toLocaleString('en-US')}
+var labs=[
+ function(){var a=num('labApproved'),s=num('labScreened');
+  if(isNaN(a)||isNaN(s)||s<=0||a<0||a>s)return null;
+  return 'Approval rate = '+a.toLocaleString('en-US')+' / '+s.toLocaleString('en-US')+' = '+(a/s*100).toFixed(1)+'%';},
+ function(){var c=num('labCb'),o=num('labOrders');
+  if(isNaN(c)||isNaN(o)||o<=0||c<0||c>o)return null;
+  return 'Chargeback rate = '+c.toLocaleString('en-US')+' / '+o.toLocaleString('en-US')+' = '+(c/o*100).toFixed(2)+'%';},
+ function(){var b=num('labBlocked'),a=num('labAvg');
+  if(isNaN(b)||isNaN(a)||b<0||a<0)return null;
+  return 'Fraud blocked = '+b.toLocaleString('en-US')+' × $'+a+' = '+money(b*a);},
+ function(){var w=num('labWon'),t=num('labTotal'),a=num('labDispAvg');
+  if(isNaN(w)||isNaN(t)||isNaN(a)||t<=0||w<0||w>t||a<0)return null;
+  return 'Win rate = '+w.toLocaleString('en-US')+' / '+t.toLocaleString('en-US')+' = '+(w/t*100).toFixed(1)+'% · recovered '+money(w*a);}
+];
+document.querySelectorAll('[data-lab]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var i=+b.dataset.lab,r=labs[i]();
+  $('labMsg'+i).textContent=r||'Refused — invalid inputs. Check the numbers (counts cannot exceed their totals).';
+ });
+});
+/* phone tabs */
+var phoneData={
+ 'Alerts':'<div class="card"><h3>2,400 alerts</h3><p class="mut">1,920 refunded in time (80.0%) · 480 escalated</p></div>',
+ 'Queue':'<div class="card"><h3>9,600 in review</h3><p class="mut">TXN-88412 · $240 · score 92/100 held</p></div>',
+ 'Disputes':'<div class="card"><h3>864 won</h3><p class="mut">60.0% win rate · $64,800 recovered</p></div>',
+ 'More':'<div class="card"><h3>480,000 screened</h3><p class="mut">95.0% approved · 0.30% chargebacks</p></div>'
+};
+function phone(tab){
+ $('phoneTitle').textContent=tab;$('phoneBody').innerHTML=phoneData[tab];
+ document.querySelectorAll('.phoneTab').forEach(function(b){b.classList.toggle('on',b.dataset.ptab===tab)});
+ $('phoneMsg').textContent=tab+' — 1,920 of 2,400 alerts refunded in time (80.0%).';
+}
+document.querySelectorAll('.phoneTab').forEach(function(b){b.addEventListener('click',function(){phone(b.dataset.ptab)})});
+phone('Alerts');
+/* checkout */
+var cart=true,coupon=false,paid=false;
+$('coApply').addEventListener('click',function(){
+ if(!cart){$('coMsg').textContent='Refused — empty cart. Add the kit before applying a code.';return}
+ if(coupon){$('coMsg').textContent='Refused — double coupon. PAHARA10 is already applied: $62.64.';return}
+ if($('coCode').value.trim().toUpperCase()!=='PAHARA10'){
+  $('coMsg').textContent='Refused — bad coupon. Try the demo code PAHARA10.';return}
+ coupon=true;
+ $('coMsg').textContent='PAHARA10 applied — $87 → $69.60 Launch Offer −20% → $62.64.';
+});
+$('coClear').addEventListener('click',function(){
+ cart=false;coupon=false;paid=false;
+ $('coMsg').textContent='Cart cleared — empty cart. Reload the demo to buy again.';
+});
+$('coPayBtn').addEventListener('click',function(){
+ if(!cart){$('coMsg').textContent='Refused — empty cart. Nothing to pay for.';return}
+ if(paid){$('coMsg').textContent='Refused — double-pay. This demo order is already paid.';return}
+ var email=$('coEmail').value.trim(),mob=$('coMobile').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('coMsg').textContent='Refused — invalid email address.';return}
+ if(!/^01[3-9]\d{8}$/.test(mob)){$('coMsg').textContent='Refused — invalid BD mobile. Use 01 followed by 9 digits.';return}
+ paid=true;
+ $('coMsg').textContent='Demo order paid via '+$('coMethod').value+' — '+(coupon?'$62.64':'$69.60')+'. No real payment taken. Buyer customization guide included with delivery.';
+});
+/* faq */
+var FAQ=[
+ ['What is the chargeback rate in the demo?','1,440 chargebacks on 480,000 screened orders = 0.30%. 864 won (60.0%), 576 lost (40.0%).'],
+ ['Is a Figma file included?','Figma file in preparation for this kit. The HTML kit is complete today; listing copy says so honestly.'],
+ ['Does the licence include source code?','Agency/Business licence includes full source code. Standard licence is for one end product.'],
+ ['How do I rebrand it?','Edit the CUSTOMIZE block at the top of the file — brand, colours, fonts, logo and demo prices in one place. The buyer customization guide included with delivery walks through it.'],
+ ['Which payment rails are shown?','bKash, Nagad and card as demo rails in the checkout. No real payment is taken in this preview.'],
+ ['Are the figures real?','No — original fictional demo data, labelled demo. No fake reviews, no real vendor names.']
+];
+function faq(){
+ var q=($('faqQ').value||'').toLowerCase();
+ var hits=FAQ.filter(function(f){return!q||(f[0]+' '+f[1]).toLowerCase().indexOf(q)>-1});
+ $('faqOut').innerHTML=hits.length
+  ?hits.map(function(f){return '<p style="margin:10px 0"><b>'+f[0]+'</b><br><span class="mut">'+f[1]+'</span></p>'}).join('')
+  :'<p class="mut">Honest empty state — no FAQ matches that search.</p>';
+}
+$('faqQ').addEventListener('input',faq);faq();
+/* otp */
+$('otpBtn').addEventListener('click',function(){
+ if($('otp').value.trim()==='246810')$('otpMsg').textContent='Signed in (demo) — welcome back, Farhana Rahman.';
+ else $('otpMsg').textContent='Refused — wrong demo one-time code. The demo code is 246810.';
+});
+/* prefs: theme / lang / currency / mascot */
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set('pahara-theme',t);
+ $('themeBtn').textContent=t==='dark'?'◐ Light':'◐ Dark';}
+applyTheme(store.get('pahara-theme')||'light');
+$('themeBtn').addEventListener('click',function(){
+ applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');});
+var I18N={en:{tag:'Fraud stopped. Revenue kept. · demo data'},
+ bn:{tag:'প্রতারণা থামল। আয় রইল। · ডেমো ডেটা'}};
+function applyLang(l){store.set('pahara-lang',l);
+ document.querySelector('[data-i18n="tag"]').textContent=I18N[l].tag;
+ $('langBtn').textContent=l==='bn'?'EN':'বাংলা';}
+applyLang(store.get('pahara-lang')||'en');
+$('langBtn').addEventListener('click',function(){
+ applyLang(store.get('pahara-lang')==='bn'?'en':'bn');});
+function applyCur(c){store.set('pahara-currency',c);
+ $('buyPrice').textContent=c==='BDT'?'৳8,630':'$69.60';
+ $('curBtn').textContent=c==='BDT'?'$ USD':'৳ BDT';}
+applyCur(store.get('pahara-currency')||'USD');
+$('curBtn').addEventListener('click',function(){
+ applyCur(store.get('pahara-currency')==='BDT'?'USD':'BDT');});
+function applyMascot(on){var m=$('mascot');if(m)m.style.display=on?'':'none';
+ store.set('pahara-mascot',on?'on':'off');$('mascotToggle').checked=on;}
+applyMascot(store.get('pahara-mascot')!=='off');
+$('mascotToggle').addEventListener('change',function(){applyMascot(this.checked)});
+reveal();
+})();
+</script>
+</body>
+</html>

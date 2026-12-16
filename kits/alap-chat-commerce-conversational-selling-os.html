@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALAP — Chat Commerce & Conversational Selling OS</title>
+<meta name="description" content="24-screen chat commerce dashboard kit: unified inbox, chat catalogue, quick replies, broadcasts, COD, courier and fake-order shield for page sellers and agencies. Demo data.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Manrope:wght@500;700;800&family=Hind+Siliguri:wght@500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<!-- Brand: ALAP · Logo text: ALAP · Demo prices: kit $87, Launch Offer −20% $69.60, code ALAP10 $62.64, hero product $40, AOV $40 -->
+<!-- ===== CUSTOMIZE END ===== -->
+<style>
+/* ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here =====
+   Brand: ALAP — Chat Commerce & Conversational Selling OS
+   Logo text: ALAP   Demo kit price: $87 (Launch Offer −20% = $69.60, demo code ALAP10 = $62.64)
+   Fonts: Bricolage Grotesque (display) + Manrope (body) + Hind Siliguri (Bangla) + Space Mono (numbers) */
+:root{--bg:#fff8ee;--panel:#ffffff;--panel2:#f3ecff;--ink:#1d1430;--mut:#6a5f85;--brand:#6c3df4;--brand2:#ff7a59;--mint:#0e9f6e;--gold:#f5a623;--line:#e4d9f7;--bubble:#efe8ff;--shadow:0 18px 44px rgba(108,61,244,.16)}
+[data-theme="dark"]{--bg:#140e24;--panel:#1f1738;--panel2:#2a1f4d;--ink:#f4efff;--mut:#b7a8d9;--brand:#9d7bff;--brand2:#ff9a7a;--mint:#2fd598;--gold:#ffc65c;--line:#3a2c63;--bubble:#2a1f4d;--shadow:0 18px 44px rgba(0,0,0,.45)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,"Hind Siliguri",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Manrope,"Hind Siliguri",sans-serif;margin:.2em 0}
+.mut{color:var(--mut);line-height:1.55}.mono{font-family:"Space Mono",monospace}
+.topbar{position:sticky;top:0;z-index:40;display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:2px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-size:26px;font-weight:800;letter-spacing:.5px}
+.logobubble{background:var(--brand);color:#fff;border-radius:16px 16px 16px 4px;padding:4px 12px;box-shadow:var(--shadow)}
+.topbar .sp{flex:1}.btn{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:var(--panel2);color:var(--ink);border:2px solid var(--line)}
+.btn.coral{background:var(--brand2)}.btn.mint{background:var(--mint)}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px;max-width:1380px;margin:0 auto;padding:18px}
+.rail{background:var(--panel);border:2px solid var(--line);border-radius:26px;padding:12px;height:fit-content;position:sticky;top:74px;box-shadow:var(--shadow)}
+.rail h3{padding:4px 8px}.tab{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:9px 10px;border-radius:16px;cursor:pointer;font-family:inherit;font-weight:600}
+.tab .dot{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--bubble);display:grid;place-items:center;border:2px solid var(--line)}
+.tab:hover{background:var(--panel2)}.tab.on{background:var(--brand);color:#fff}.tab.on .dot{background:#fff;color:var(--brand)}
+.screen{display:none}.screen.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1.02}
+.hero h1 em{color:var(--brand);font-style:normal}.hero h1 .coral{color:var(--brand2)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chip{background:var(--panel);border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px;box-shadow:var(--shadow)}
+.chip b{display:block;font-size:20px;font-family:"Space Mono"}.chip span{color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.chat3d{perspective:900px}.chatstack{transform-style:preserve-3d;transition:transform .25s ease;position:relative;min-height:380px}
+.msgbub{position:absolute;max-width:78%;padding:16px 18px;border-radius:24px;box-shadow:var(--shadow);line-height:1.45}
+.msgbub.buyer{left:0;background:var(--panel);border:2px solid var(--line);border-bottom-left-radius:6px}
+.msgbub.seller{right:0;background:var(--brand);color:#fff;border-bottom-right-radius:6px}
+.msgbub.order{right:6%;background:var(--mint);color:#fff;border-bottom-right-radius:6px}
+.msgbub b{font-family:"Space Mono"}.ticks{opacity:.85;font-size:12px}
+.typing{display:inline-flex;gap:5px}.typing i{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:tp 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+.bubble{border-radius:26px 26px 26px 8px}.reveal{opacity:0;transform:translateY(14px);transition:.5s}.reveal.vis{opacity:1;transform:none}
+.bar{margin:12px 0}.bar label{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.track{height:16px;background:var(--panel2);border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:999px;transition:width .8s ease}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font-family:inherit;min-width:0}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pill{background:var(--bubble);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:700;font-size:12px;white-space:nowrap}
+.msg{font-weight:700;min-height:1.4em}.msg.err{color:#d92d20}.msg.ok{color:var(--mint)}
+.phone{width:min(340px,100%);margin:0 auto;background:var(--panel);border:3px solid var(--ink);border-radius:38px;padding:16px;box-shadow:var(--shadow)}
+.phone .scr{min-height:300px}.phonenav{display:flex;gap:6px;margin-top:12px}
+.phonenav button{flex:1;padding:9px 2px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
+.phonenav button.on{background:var(--brand);color:#fff}
+.buybar{display:none}
+.modal{position:fixed;inset:0;background:rgba(20,14,36,.55);z-index:60;display:none;place-items:start center;padding:8vh 14px}
+.modal.on{display:grid}.modalbox{background:var(--panel);color:var(--ink);border-radius:24px;max-width:560px;width:100%;max-height:76vh;overflow:auto;padding:18px}
+.diritem{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:none;color:var(--ink);border-radius:14px;cursor:pointer;font-family:inherit;font-weight:600}
+.diritem:hover{background:var(--panel2)}
+.mascot{position:fixed;right:16px;bottom:16px;z-index:50;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#cdb9ff 45%,#6c3df4);border:3px solid #fff;box-shadow:var(--shadow);display:grid;place-items:center;font-size:22px;cursor:pointer}
+.spark{position:fixed;pointer-events:none;z-index:70;color:var(--gold);animation:sp .7s ease forwards}
+@keyframes sp{to{transform:translateY(-34px) rotate(40deg);opacity:0}}
+footer{padding:28px 18px;color:var(--mut);text-align:center}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:12px}.rail{position:static;display:flex;overflow-x:auto;gap:4px}.rail h3{display:none}.tab{width:auto;white-space:nowrap}.tab span.lbl{display:none}.hero{grid-template-columns:1fr}
+.buybar{display:flex;position:sticky;bottom:0;z-index:45;gap:10px;align-items:center;background:var(--panel);border-top:2px solid var(--line);padding:10px 14px}.buybar b{font-family:"Space Mono"}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style><link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/alap-chat-commerce-conversational-selling-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="ALAP — Chat Commerce &amp; Conversational Selling OS">
+<meta property="og:description" content="24-screen chat commerce dashboard kit: unified inbox, chat catalogue, quick replies, broadcasts, COD, courier and fake-order shield for page sellers and agencies. Demo data.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/alap-chat-commerce-conversational-selling-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p237.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "ALAP — Chat Commerce & Conversational Selling OS", "description": "24-screen chat commerce dashboard kit: unified inbox, chat catalogue, quick replies, broadcasts, COD, courier and fake-order shield for page sellers and agencies. Demo data.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p237.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/alap-chat-commerce-conversational-selling-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head><body>
+<header class="topbar"><div class="logo"><span class="logobubble">ALAP</span><span>Chat Commerce OS</span></div><div class="sp"></div>
+<button class="btn ghost" id="dir-btn">Ctrl+K Directory</button>
+<button class="btn ghost" id="lang-btn">EN / বাংলা</button>
+<button class="btn ghost" id="cur-btn">USD $ · rate 124</button>
+<button class="btn ghost" id="theme-btn">🌙 Dark</button>
+<button class="btn coral" data-goto="pricing">Buy kit — $87</button></header>
+<div class="layout"><nav class="rail" aria-label="Screens"><h3>💬 Conversations</h3>
+<button class="tab on" data-goto="overview"><span class="dot">◉</span><span class="lbl">Overview</span></button><button class="tab" data-goto="inbox"><span class="dot">✉</span><span class="lbl">Unified Inbox</span></button><button class="tab" data-goto="chat"><span class="dot">💬</span><span class="lbl">Conversation</span></button><button class="tab" data-goto="orders"><span class="dot">▤</span><span class="lbl">Orders Register</span></button><button class="tab" data-goto="builder"><span class="dot">✎</span><span class="lbl">Chat-to-Order Builder</span></button><button class="tab" data-goto="catalogue"><span class="dot">▦</span><span class="lbl">Chat Catalogue</span></button><button class="tab" data-goto="quick"><span class="dot">⚡</span><span class="lbl">Quick Replies</span></button><button class="tab" data-goto="broadcasts"><span class="dot">📣</span><span class="lbl">Broadcasts</span></button><button class="tab" data-goto="flows"><span class="dot">↻</span><span class="lbl">Automations & Flows</span></button><button class="tab" data-goto="agents"><span class="dot">♥</span><span class="lbl">Agents & Shifts</span></button><button class="tab" data-goto="customers"><span class="dot">◎</span><span class="lbl">Customers</span></button><button class="tab" data-goto="segments"><span class="dot">◇</span><span class="lbl">Segments</span></button><button class="tab" data-goto="recovery"><span class="dot">↩</span><span class="lbl">Abandoned-Chat Recovery</span></button><button class="tab" data-goto="cod"><span class="dot">৳</span><span class="lbl">COD & Payments</span></button><button class="tab" data-goto="courier"><span class="dot">➤</span><span class="lbl">Courier & Dispatch</span></button><button class="tab" data-goto="shield"><span class="dot">🛡</span><span class="lbl">Fake-Order Shield</span></button><button class="tab" data-goto="analytics"><span class="dot">▥</span><span class="lbl">Analytics</span></button><button class="tab" data-goto="labs"><span class="dot">∑</span><span class="lbl">Alap Labs</span></button><button class="tab" data-goto="phone"><span class="dot">▯</span><span class="lbl">Buyer Phone App</span></button><button class="tab" data-goto="letters"><span class="dot">অ</span><span class="lbl">EN / বাংলা Letters</span></button><button class="tab" data-goto="quote"><span class="dot">◆</span><span class="lbl">Quote Builder</span></button><button class="tab" data-goto="integrations"><span class="dot">⬡</span><span class="lbl">Integrations & API</span></button><button class="tab" data-goto="pricing"><span class="dot">✦</span><span class="lbl">Kit Pricing & Checkout</span></button><button class="tab" data-goto="settings"><span class="dot">⚙</span><span class="lbl">Settings, Help & Sign-In</span></button>
+</nav><main>
+<section class="screen on" id="scr-overview"><div class="hero"><div>
+<p class="pill">Chat commerce OS · demo data</p>
+<h1>Every chat.<br><em>Turned into</em><br><span class="coral">an order.</span></h1>
+<p class="mut" data-en="ALAP is a 24-screen chat-commerce dashboard for social-page sellers, mobile-chat shops, DTC brands and agencies/freelancers — including Bangladesh EN/Bangla selling. Unified inbox, chat catalogue, quick replies, broadcasts, COD and courier, in one bubble-bright shell." data-bn="ALAP হলো social-page seller, mobile-chat shop, DTC brand আর agency/freelancer-দের জন্য 24-screen chat-commerce dashboard — Bangladesh EN/Bangla selling সহ।">ALAP is a 24-screen chat-commerce dashboard for social-page sellers, mobile-chat shops, DTC brands and agencies/freelancers — including Bangladesh EN/Bangla selling. Unified inbox, chat catalogue, quick replies, broadcasts, COD and courier, in one bubble-bright shell.</p>
+<div class="chips">
+<div class="chip"><span>Conversations / mo</span><b>96,000</b></div>
+<div class="chip"><span>Orders / mo</span><b>12,000</b></div>
+<div class="chip"><span>Conversion</span><b>12.5%</b></div>
+<div class="chip"><span>Booked revenue</span><b>$480,000</b></div>
+<div class="chip"><span>Revenue / chat</span><b>$5.00</b></div>
+<div class="chip"><span>First reply</span><b>2 min</b></div></div>
+<p><button class="btn coral" data-goto="builder">Build an order from chat</button> <button class="btn ghost" data-goto="pricing">Kit pricing — $87</button></p>
+<p class="mut">Launch Offer −20% in shop · demo code ALAP10 · Figma file in preparation for this kit · no fake reviews · Demo data, original fictional brand and figures.</p></div>
+<div class="chat3d"><div class="chatstack" id="chatstack">
+<div class="msgbub buyer" style="top:0;transform:translateZ(30px)">আসসালামু আলাইকুম, Jamdani Scarf-এর দাম কত? <span class="ticks">09:41</span></div>
+<div class="msgbub seller" style="top:86px;transform:translateZ(60px)">ওয়ালাইকুম আসসালাম! Handloom Jamdani Scarf (demo) <b>$40</b> · Dhaka delivery $1 · COD আছে ✓✓</div>
+<div class="msgbub buyer" style="top:196px;transform:translateZ(45px)">ঠিক আছে, একটা নিব। ঠিকানা দিচ্ছি… <span class="typing"><i></i><i></i><i></i></span></div>
+<div class="msgbub order" style="top:286px;transform:translateZ(80px)">✓ Order ORD-23701 confirmed — <b>$40</b> COD · courier booked · tracking sent</div>
+</div></div></div>
+<div class="grid"><div class="card bubble reveal"><h3>Chat funnel (demo)</h3>
+<div class="bar"><label><span>Conversations</span><span class="mono">96,000</span></label><div class="track"><div class="fill" style="width:100%"></div></div></div><div class="bar"><label><span>Price asked</span><span class="mono">48,000 · 50%</span></label><div class="track"><div class="fill" style="width:50%"></div></div></div><div class="bar"><label><span>Address shared</span><span class="mono">24,000 · 25%</span></label><div class="track"><div class="fill" style="width:25%"></div></div></div><div class="bar"><label><span>Orders</span><span class="mono">12,000 · 12.5%</span></label><div class="track"><div class="fill" style="width:12.5%"></div></div></div><div class="bar"><label><span>Delivered</span><span class="mono">10,800 · 90% of orders</span></label><div class="track"><div class="fill" style="width:11.25%"></div></div></div></div>
+<div class="card bubble reveal"><h3>Channel mix</h3>
+<div class="bar"><label><span>Page inbox</span><span class="mono">48,000 · 50%</span></label><div class="track"><div class="fill" style="width:50%"></div></div></div><div class="bar"><label><span>Mobile chat</span><span class="mono">28,800 · 30%</span></label><div class="track"><div class="fill" style="width:30%"></div></div></div><div class="bar"><label><span>Photo DM</span><span class="mono">12,000 · 12.5%</span></label><div class="track"><div class="fill" style="width:12.5%"></div></div></div><div class="bar"><label><span>Web live chat</span><span class="mono">7,200 · 7.5%</span></label><div class="track"><div class="fill" style="width:7.5%"></div></div></div>
+<p class="mut">Auto-reply resolves 38,400 (40%); 24 human agents handle 57,600 (60%) — 2,400 conversations and 500 orders per agent a month.</p></div>
+<div class="card bubble reveal"><h3>Hero product (demo)</h3><p class="mut">Handloom Jamdani Scarf — <b class="mono">$40</b></p>
+<div class="bar"><label><span>Conversations → orders</span><span class="mono">9,600 → 1,920 · 20%</span></label><div class="track"><div class="fill" style="width:20%"></div></div></div>
+<p class="mut">Revenue <b class="mono">$76,800</b> = 16% of the $480,000 month. AOV $40 across 12,000 orders. Delivered revenue $432,000; COD 9,600 orders (80%), prepaid mobile money 2,400 (20%).</p></div></div></section><section class="screen" id="scr-inbox"><h2>Unified Inbox</h2><div class="card bubble reveal"><h3>Unified inbox register</h3><p class="mut">96,000 conversations a month: Page inbox 48,000 (50%), mobile chat 28,800 (30%), photo DM 12,000 (12.5%), web live chat 7,200 (7.5%). Auto-reply resolves 38,400 (40%), human agents 57,600 (60%). Duplicate conversation IDs are refused. Demo data.</p>
+<div class="tools"><input id="inbox-q" placeholder="Search…" aria-label="Search Unified inbox register"><select id="inbox-f" aria-label="Filter"><option value="">All statuses</option><option>Waiting</option><option>Replied</option><option>Order-ready</option><option>Escalated</option></select><button class="btn ghost" data-sort="inbox">Sort by value</button><button class="btn ghost" data-csv="inbox">Export CSV</button></div>
+<div id="inbox-table" class="tablewrap"></div>
+<div class="tools"><input id="inbox-newid" placeholder="New ID e.g. CNV-23799"><input id="inbox-newname" placeholder="Name / note"><input id="inbox-newamt" type="number" placeholder="Value"><button class="btn" data-add="inbox">Add row</button></div>
+<p id="inbox-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-chat"><h2>Conversation</h2><div class="card bubble reveal"><h3>Demo Buyer — Page inbox</h3>
+<div id="chatlog"><p><span class="pill">Buyer</span> দাম কত? ঢাকায় ডেলিভারি কতদিন?</p>
+<p><span class="pill">Agent</span> Handloom Jamdani Scarf (demo) $40, Dhaka delivery 2 days, COD available ✓✓</p></div>
+<div class="tools"><input id="chat-in" placeholder="Type a reply…" size="34"><button class="btn" id="chat-send">Send reply</button>
+<button class="btn ghost" id="chat-quick">Quick reply: price + delivery</button><button class="btn mint" data-goto="builder">Build order</button></div>
+<p id="chat-out" class="msg" role="status"></p><p class="mut">Empty replies are refused. Discount promises below the $36 floor price are refused.</p></div>
+<div class="grid"><div class="card bubble reveal"><h3>Live conversation (demo)</h3><p class="mut">Buyer: “দাম কত? ঢাকায় ডেলিভারি কতদিন?” — Agent quick reply: Handloom Jamdani Scarf (demo) $40, Dhaka delivery 2 days, COD available. Order-ready in 4 messages.</p></div><div class="card bubble reveal"><h3>Typing & presence</h3><p class="mut">Typing dots, read ticks and agent presence show buyers a human is there. Median first reply 2 minutes (demo).</p></div><div class="card bubble reveal"><h3>Guardrail</h3><p class="mut">Agents cannot promise a discount below the floor price set in Settings — the send is refused with a clear reason.</p></div></div></section><section class="screen" id="scr-orders"><h2>Orders Register</h2><div class="card bubble reveal"><h3>Orders register</h3><p class="mut">12,000 orders a month from 96,000 conversations (12.5% conversion), AOV $40, booked revenue $480,000. Delivered 10,800 (90%), returned/refused 1,200 (10%), delivered revenue $432,000. Duplicate order IDs are refused. Demo data.</p>
+<div class="tools"><input id="orders-q" placeholder="Search…" aria-label="Search Orders register"><select id="orders-f" aria-label="Filter"><option value="">All statuses</option><option>Held</option><option>Confirmed</option><option>Dispatched</option><option>Delivered</option><option>Returned</option></select><button class="btn ghost" data-sort="orders">Sort by value</button><button class="btn ghost" data-csv="orders">Export CSV</button></div>
+<div id="orders-table" class="tablewrap"></div>
+<div class="tools"><input id="orders-newid" placeholder="New ID e.g. ORD-23799"><input id="orders-newname" placeholder="Name / note"><input id="orders-newamt" type="number" placeholder="Value"><button class="btn" data-add="orders">Add row</button></div>
+<p id="orders-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-builder"><h2>Chat-to-Order Builder</h2><div class="card bubble reveal"><h3>Turn this chat into an order</h3>
+<p class="mut">Guarded: empty address, invalid BD mobile, out-of-stock, duplicate order and COD over $200 without advance are all refused with a clear reason. Demo data.</p>
+<div class="tools"><input id="ob-id" value="ORD-23799"><input id="ob-name" value="Demo Buyer" placeholder="Buyer name"><input id="ob-phone" value="01712345678" placeholder="BD mobile 01XXXXXXXXX"></div>
+<div class="tools"><input id="ob-addr" value="House 12, Road 5, Mirpur, Dhaka" size="36"><select id="ob-product"><option value="40">Handloom Jamdani Scarf (demo) — $40</option><option value="40">Cotton Three-Piece (demo) — $40</option><option value="0">Sold-out Eid Box (demo) — out of stock</option></select>
+<input id="ob-qty" type="number" value="1" min="1"><select id="ob-pay"><option value="cod">Cash on delivery</option><option value="prepaid">Prepaid mobile money (demo)</option></select>
+<label><input type="checkbox" id="ob-advance"> Advance paid</label><button class="btn coral" id="ob-go">Confirm order</button></div>
+<p id="ob-out" class="msg" role="status"></p></div>
+<div class="grid"><div class="card bubble reveal"><h3>Live conversation (demo)</h3><p class="mut">Buyer: “দাম কত? ঢাকায় ডেলিভারি কতদিন?” — Agent quick reply: Handloom Jamdani Scarf (demo) $40, Dhaka delivery 2 days, COD available. Order-ready in 4 messages.</p></div><div class="card bubble reveal"><h3>Typing & presence</h3><p class="mut">Typing dots, read ticks and agent presence show buyers a human is there. Median first reply 2 minutes (demo).</p></div><div class="card bubble reveal"><h3>Guardrail</h3><p class="mut">Agents cannot promise a discount below the floor price set in Settings — the send is refused with a clear reason.</p></div></div></section><section class="screen" id="scr-catalogue"><h2>Chat Catalogue</h2><div class="card bubble reveal"><h3>Chat catalogue register</h3><p class="mut">480 products sellers can drop into any chat as a card with price, stock and order button. Hero: Handloom Jamdani Scarf (demo) $40 — 9,600 conversations, 1,920 orders (20%), $76,800 revenue (16% of month). Duplicate product IDs are refused. Demo data.</p>
+<div class="tools"><input id="catalogue-q" placeholder="Search…" aria-label="Search Chat catalogue register"><select id="catalogue-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>Live</option><option>Low stock</option><option>Archived</option></select><button class="btn ghost" data-sort="catalogue">Sort by value</button><button class="btn ghost" data-csv="catalogue">Export CSV</button></div>
+<div id="catalogue-table" class="tablewrap"></div>
+<div class="tools"><input id="catalogue-newid" placeholder="New ID e.g. PRD-23799"><input id="catalogue-newname" placeholder="Name / note"><input id="catalogue-newamt" type="number" placeholder="Value"><button class="btn" data-add="catalogue">Add row</button></div>
+<p id="catalogue-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-quick"><h2>Quick Replies</h2><div class="grid"><div class="card bubble reveal"><h3>Price + delivery reply</h3><p class="mut">“আসসালামু আলাইকুম! দাম $40, ঢাকার ভিতরে ডেলিভারি $1, বাইরে $2, ক্যাশ অন ডেলিভারি আছে।” — one tap, EN/Bangla pair.</p></div><div class="card bubble reveal"><h3>Address ask</h3><p class="mut">Name, full address, mobile number — structured fields, invalid BD mobile is refused before the order is built.</p></div><div class="card bubble reveal"><h3>Saved replies library</h3><p class="mut">48 saved replies (demo): price, size, delivery, return policy, payment, Eid greeting — searched with Ctrl+K.</p></div></div></section><section class="screen" id="scr-broadcasts"><h2>Broadcasts</h2><div class="card bubble reveal"><h3>Broadcasts register</h3><p class="mut">Opt-in list 60,000 buyers. Hero broadcast sent 60,000, read 45,000 (75%), orders 3,000 (5% of sent), revenue $120,000. Broadcasts to non-opted-in buyers are refused. Duplicate broadcast IDs are refused. Demo data.</p>
+<div class="tools"><input id="broadcasts-q" placeholder="Search…" aria-label="Search Broadcasts register"><select id="broadcasts-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>Sending</option><option>Sent</option><option>Archived</option></select><button class="btn ghost" data-sort="broadcasts">Sort by value</button><button class="btn ghost" data-csv="broadcasts">Export CSV</button></div>
+<div id="broadcasts-table" class="tablewrap"></div>
+<div class="tools"><input id="broadcasts-newid" placeholder="New ID e.g. BRC-23799"><input id="broadcasts-newname" placeholder="Name / note"><input id="broadcasts-newamt" type="number" placeholder="Value"><button class="btn" data-add="broadcasts">Add row</button></div>
+<p id="broadcasts-msg" class="msg" role="status"></p></div><div class="card bubble reveal"><h3>Send a broadcast (guarded)</h3>
+<div class="tools"><input id="bc-msg" value="Eid Sale — Jamdani Scarf $40, COD available" size="38"><input id="bc-count" type="number" value="60000"><label><input type="checkbox" id="bc-optin" checked> Opt-in list only</label><button class="btn" id="bc-go">Send broadcast</button></div>
+<p class="mut">Opt-in list 60,000. Hero broadcast: sent 60,000, read 45,000 (75%), orders 3,000 (5%), revenue $120,000.</p><p id="bc-out" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-flows"><h2>Automations & Flows</h2><div class="grid"><div class="card bubble reveal"><h3>Welcome flow</h3><p class="mut">First message → catalogue card → price/delivery quick reply → address ask. Resolves 38,400 of 96,000 conversations (40%) without an agent.</p></div><div class="card bubble reveal"><h3>Order-confirm flow</h3><p class="mut">Order built → confirmation call task → courier label → tracking message at dispatch and delivery.</p></div><div class="card bubble reveal"><h3>Win-back flow</h3><p class="mut">No order in 90 days → opt-in check → Bangla win-back letter → recovery offer. Non-opted-in buyers are never messaged.</p></div></div></section><section class="screen" id="scr-agents"><h2>Agents & Shifts</h2><div class="grid"><div class="card bubble reveal"><h3>24 agents, 3 shifts</h3><p class="mut">57,600 human-handled conversations ÷ 24 agents = 2,400 each a month; 12,000 orders ÷ 24 = 500 orders per agent (demo).</p></div><div class="card bubble reveal"><h3>Fair routing</h3><p class="mut">Round-robin by language (EN/Bangla), product skill and current load — no agent drowns while another idles.</p></div><div class="card bubble reveal"><h3>Quality guard</h3><p class="mut">Senior review queue for escalated chats: 240 escalations a month (demo), all answered same day.</p></div></div></section><section class="screen" id="scr-customers"><h2>Customers</h2><div class="card bubble reveal"><h3>Customers register</h3><p class="mut">Repeat buyers place 3,600 of 12,000 orders (30%). Segments: VIP repeat 2,400 buyers, regular 7,200, new 12,000, at-risk 4,800. Duplicate customer IDs are refused. Demo data.</p>
+<div class="tools"><input id="customers-q" placeholder="Search…" aria-label="Search Customers register"><select id="customers-f" aria-label="Filter"><option value="">All statuses</option><option>New</option><option>Regular</option><option>VIP</option><option>At-risk</option><option>Blocked</option></select><button class="btn ghost" data-sort="customers">Sort by value</button><button class="btn ghost" data-csv="customers">Export CSV</button></div>
+<div id="customers-table" class="tablewrap"></div>
+<div class="tools"><input id="customers-newid" placeholder="New ID e.g. CUS-23799"><input id="customers-newname" placeholder="Name / note"><input id="customers-newamt" type="number" placeholder="Value"><button class="btn" data-add="customers">Add row</button></div>
+<p id="customers-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-segments"><h2>Segments</h2><div class="grid"><div class="card bubble reveal"><h3>VIP repeat — 2,400 buyers</h3><p class="mut">9+ orders lifetime (demo). Early access broadcasts, first restock alerts.</p></div><div class="card bubble reveal"><h3>Regular — 7,200 buyers</h3><p class="mut">Repeat buyers place 3,600 of 12,000 orders (30%). Loyalty price locked in chat.</p></div><div class="card bubble reveal"><h3>At-risk — 4,800 buyers</h3><p class="mut">No order in 90 days. Win-back flow only with opt-in; opted-out buyers are refused.</p></div></div></section><section class="screen" id="scr-recovery"><h2>Abandoned-Chat Recovery</h2><div class="grid"><div class="card bubble reveal"><h3>Abandoned chats</h3><p class="mut">19,200 chats stall after the price reply (demo). Recovery message within 2 hours, opt-in only.</p></div><div class="card bubble reveal"><h3>Recovered orders</h3><p class="mut">2,400 orders recovered (20% of all 12,000 orders) = $96,000 revenue at $40 AOV.</p></div><div class="card bubble reveal"><h3>Honest limit</h3><p class="mut">Recovery stops after 2 messages. No spam, no fake urgency, opted-out buyers refused.</p></div></div></section><section class="screen" id="scr-cod"><h2>COD & Payments</h2><div class="grid"><div class="card bubble reveal"><h3>Cash on delivery</h3><p class="mut">9,600 of 12,000 orders (80%) are COD. Delivered COD parcels 8,640 × $40 = $345,600 collected (demo).</p></div><div class="card bubble reveal"><h3>Prepaid mobile money</h3><p class="mut">2,400 orders (20%) prepaid by mobile money = $96,000. bKash/Nagad shown as demo rails only.</p></div><div class="card bubble reveal"><h3>Refused parcels</h3><p class="mut">1,200 returned/refused (10%). Repeat refusers are flagged by the Fake-Order Shield before dispatch.</p></div></div></section><section class="screen" id="scr-courier"><h2>Courier & Dispatch</h2><div class="card bubble reveal"><h3>Courier & dispatch register</h3><p class="mut">10,800 delivered of 12,000 dispatched orders (90%). COD collected on delivered COD parcels: 8,640 × $40 = $345,600. Prepaid mobile money $96,000 (2,400 orders × $40). Duplicate parcel IDs are refused. Demo data.</p>
+<div class="tools"><input id="courier-q" placeholder="Search…" aria-label="Search Courier & dispatch register"><select id="courier-f" aria-label="Filter"><option value="">All statuses</option><option>Awaiting pickup</option><option>Out for delivery</option><option>Retry</option><option>Delivered</option><option>Returning</option></select><button class="btn ghost" data-sort="courier">Sort by value</button><button class="btn ghost" data-csv="courier">Export CSV</button></div>
+<div id="courier-table" class="tablewrap"></div>
+<div class="tools"><input id="courier-newid" placeholder="New ID e.g. PAR-23799"><input id="courier-newname" placeholder="Name / note"><input id="courier-newamt" type="number" placeholder="Value"><button class="btn" data-add="courier">Add row</button></div>
+<p id="courier-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-shield"><h2>Fake-Order Shield</h2><div class="grid"><div class="card bubble reveal"><h3>Flagged orders</h3><p class="mut">1,200 orders flagged a month (demo): duplicate phone, incomplete address, repeat refuser, impossible quantity.</p></div><div class="card bubble reveal"><h3>Verified vs blocked</h3><p class="mut">960 verified by confirmation call and released; 240 blocked before dispatch — courier cost saved.</p></div><div class="card bubble reveal"><h3>Confirmation call</h3><p class="mut">Every COD order over $200 needs an advance or a verified call — the builder refuses it otherwise.</p></div></div></section><section class="screen" id="scr-analytics"><h2>Analytics</h2><div class="card bubble reveal"><h3>Period switch (demo)</h3>
+<div class="tools"><button class="btn ghost" data-period="month">Month</button><button class="btn ghost" data-period="week">Week</button><button class="btn ghost" data-period="day">Day</button></div>
+<p id="an-out" class="msg mono" role="status">Month: 96,000 conversations · 12,000 orders · $480,000 booked · $5.00 per conversation</p>
+<div class="bar"><label><span>Page inbox</span><span class="mono">48,000 · 50%</span></label><div class="track"><div class="fill" style="width:50%"></div></div></div><div class="bar"><label><span>Mobile chat</span><span class="mono">28,800 · 30%</span></label><div class="track"><div class="fill" style="width:30%"></div></div></div><div class="bar"><label><span>Photo DM</span><span class="mono">12,000 · 12.5%</span></label><div class="track"><div class="fill" style="width:12.5%"></div></div></div><div class="bar"><label><span>Web live chat</span><span class="mono">7,200 · 7.5%</span></label><div class="track"><div class="fill" style="width:7.5%"></div></div></div></div>
+<div class="grid"><div class="card bubble reveal"><h3>Funnel</h3><p class="mut">96,000 conversations → 48,000 price-asked (50%) → 24,000 address shared (25%) → 12,000 orders (12.5%) → 10,800 delivered (90% of orders).</p></div><div class="card bubble reveal"><h3>Revenue per conversation</h3><p class="mut">$480,000 booked ÷ 96,000 conversations = $5.00 per conversation (demo). Delivered revenue $432,000.</p></div><div class="card bubble reveal"><h3>Channel mix</h3><p class="mut">Page inbox 50%, mobile chat 30%, photo DM 12.5%, web live chat 7.5% — staff shifts follow the mix.</p></div></div></section><section class="screen" id="scr-labs"><h2>Alap Labs</h2><p class="mut">7 labs with open maths. Impossible inputs (orders above conversations, zero or negative) are refused.</p><div class="grid"><div class="card bubble reveal"><h3>Conversion rate</h3><p class="mut">orders ÷ conversations — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab0-a" type="number" value="12000"><span>÷</span><input id="lab0-b" type="number" value="96000"><button class="btn ghost" data-lab="0" data-unit="%">Calculate</button></div>
+<p id="lab0-out" class="msg mono" role="status"></p></div><div class="card bubble reveal"><h3>Revenue per conversation</h3><p class="mut">booked revenue ÷ conversations — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab1-a" type="number" value="480000"><span>÷</span><input id="lab1-b" type="number" value="96000"><button class="btn ghost" data-lab="1" data-unit="$">Calculate</button></div>
+<p id="lab1-out" class="msg mono" role="status"></p></div><div class="card bubble reveal"><h3>Delivered rate</h3><p class="mut">delivered ÷ orders — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab2-a" type="number" value="10800"><span>÷</span><input id="lab2-b" type="number" value="12000"><button class="btn ghost" data-lab="2" data-unit="%">Calculate</button></div>
+<p id="lab2-out" class="msg mono" role="status"></p></div><div class="card bubble reveal"><h3>Hero share of revenue</h3><p class="mut">hero revenue ÷ booked revenue — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab3-a" type="number" value="76800"><span>÷</span><input id="lab3-b" type="number" value="480000"><button class="btn ghost" data-lab="3" data-unit="%">Calculate</button></div>
+<p id="lab3-out" class="msg mono" role="status"></p></div><div class="card bubble reveal"><h3>Broadcast read rate</h3><p class="mut">read ÷ sent — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab4-a" type="number" value="45000"><span>÷</span><input id="lab4-b" type="number" value="60000"><button class="btn ghost" data-lab="4" data-unit="%">Calculate</button></div>
+<p id="lab4-out" class="msg mono" role="status"></p></div><div class="card bubble reveal"><h3>Recovery share</h3><p class="mut">recovered orders ÷ all orders — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab5-a" type="number" value="2400"><span>÷</span><input id="lab5-b" type="number" value="12000"><button class="btn ghost" data-lab="5" data-unit="%">Calculate</button></div>
+<p id="lab5-out" class="msg mono" role="status"></p></div><div class="card bubble reveal"><h3>COD collected</h3><p class="mut">delivered COD parcels × $40 — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab6-a" type="number" value="8640"><span>×</span><input id="lab6-b" type="number" value="40"><button class="btn ghost" data-lab="6" data-unit="x">Calculate</button></div>
+<p id="lab6-out" class="msg mono" role="status"></p></div></div></section><section class="screen" id="scr-phone"><h2>Buyer Phone App</h2><div class="phone reveal"><h3>ALAP Shop (demo)</h3><div class="scr" id="phone-scr">
+<p><span class="pill">Chat</span> আসসালামু আলাইকুম! Jamdani Scarf $40, COD আছে।</p>
+<p class="mut">Handloom Jamdani Scarf (demo) — <b class="mono">$40</b> · Dhaka delivery $1 · 2 days</p>
+<button class="btn coral" id="phone-order">Order in chat — $40 COD</button><p id="phone-out" class="msg" role="status"></p></div>
+<div class="phonenav"><button data-ptab="Chat" class="on">Chat</button><button data-ptab="Catalogue">Catalogue</button><button data-ptab="Orders">Orders</button><button data-ptab="More">More</button></div></div>
+<p class="mut" style="text-align:center">Working tabs. Double-tap ordering is refused — one order per chat.</p></section><section class="screen" id="scr-letters"><h2>EN / বাংলা Letters</h2><div class="grid">
+<div class="card bubble reveal"><h3>English (demo)</h3><p class="mut">Assalamu alaikum! Your Handloom Jamdani Scarf (demo) order ORD-23701 is confirmed — $40 cash on delivery, Dhaka delivery in 2 days. Eid Mubarak! Reply here any time; a human answers in about 2 minutes.</p></div>
+<div class="card bubble reveal"><h3>বাংলা (demo)</h3><p class="mut">আসসালামু আলাইকুম! আপনার Handloom Jamdani Scarf (demo) অর্ডার ORD-23701 কনফার্ম হয়েছে — $40 ক্যাশ অন ডেলিভারি, ঢাকায় ২ দিনে ডেলিভারি। ঈদ মোবারক! যেকোনো সময় এখানে রিপ্লাই দিন; প্রায় ২ মিনিটে মানুষ উত্তর দেবে।</p></div>
+<div class="card bubble reveal"><h3>Same figures, both languages</h3><p class="mut">96,000 conversations · 12,000 orders · $40 AOV · $480,000 booked · 10,800 delivered (90%). Broadcast letter: sent 60,000, read 45,000 (75%), orders 3,000, revenue $120,000.</p></div></div></section><section class="screen" id="scr-quote"><h2>Quote Builder</h2><div class="card bubble reveal"><h3>Growth plan quote (demo)</h3>
+<p class="mut">$49 base + $0.01 per conversation. 20,000 conversations = $49 + $200 = $249. Demo code ALAP10 takes 10% off = $224.10. Growth plan list $149/mo for 10,000 conversations.</p>
+<div class="tools"><input id="qt-conv" type="number" value="20000"><input id="qt-code" placeholder="Demo code (ALAP10)"><button class="btn" id="qt-go">Build quote</button></div>
+<p id="qt-out" class="msg mono" role="status"></p></div></section><section class="screen" id="scr-integrations"><h2>Integrations & API</h2><div class="grid"><div class="card bubble reveal"><h3>Catalogue sync</h3><p class="mut">480 products synced to chat cards; stock and price changes update every open conversation card.</p></div><div class="card bubble reveal"><h3>Courier & payment rails</h3><p class="mut">Generic courier label + COD reconciliation, mobile-money demo rails (bKash/Nagad demo only).</p></div><div class="card bubble reveal"><h3>API & webhooks</h3><p class="mut">Order-created, parcel-delivered and broadcast-read webhooks (demo keys, no real vendor names).</p></div></div></section><section class="screen" id="scr-pricing"><h2>Kit Pricing & Checkout</h2><div class="grid">
+<div class="card bubble reveal"><h3>ALAP kit — <span class="mono" data-price>$87</span></h3>
+<p class="mut">Launch Offer −20% in shop: $87 → <b class="mono">$69.60</b>. Demo code ALAP10 → <b class="mono">$62.64</b>. At demo rate 124: $87 = ৳10,788, $69.60 = ৳8,630.</p>
+<p class="mut">24 screens, HTML kit. Agency/Business licence includes full source code. Figma file in preparation for this kit. Buyer customization guide included with delivery. No fake reviews.</p></div>
+<div class="card bubble reveal"><h3>Demo checkout</h3>
+<div class="tools"><input id="ck-email" placeholder="you@example.com"><input id="ck-phone" placeholder="BD mobile 01XXXXXXXXX"><input id="ck-code" placeholder="Demo code ALAP10"></div>
+<div class="tools"><select id="ck-pay"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select>
+<button class="btn ghost" id="ck-apply">Apply code</button><button class="btn coral" id="ck-pay-btn">Pay $69.60 (demo)</button></div>
+<p id="ck-out" class="msg" role="status"></p><p class="mut">No real payment is taken. bKash/Nagad/card are demo rails only.</p></div></div></section><section class="screen" id="scr-settings"><h2>Settings, Help & Sign-In</h2><div class="grid">
+<div class="card bubble reveal"><h3>Workspace settings</h3>
+<p class="mut">Floor price $36 — agents cannot promise below it. COD advance required over $200. Broadcasts opt-in only, max 2 recovery messages.</p>
+<label><input type="checkbox" id="mascot-toggle" checked> Show signature mascot</label>
+<p class="mut">Or delete the one marked FORGE SIGNATURE MASCOT code block — nothing else breaks.</p></div>
+<div class="card bubble reveal"><h3>Demo sign-in</h3>
+<div class="tools"><input id="si-email" placeholder="you@example.com"><input id="si-code" placeholder="One-time code (demo: 237237)"><button class="btn" id="si-go">Sign in (demo)</button></div>
+<p id="si-out" class="msg" role="status"></p></div>
+<div class="card bubble reveal"><h3>Help</h3><p class="mut">Ctrl+K opens the 24-screen directory. Dark/light, USD/BDT (rate 124) and EN/Bangla toggles persist. CUSTOMIZE block at the top of the file gathers brand, logo, fonts, prices and colours — buyer customization guide included with delivery.</p></div></div></section>
+</main></div>
+<div class="buybar"><span>ALAP kit</span><b>$87 → $69.60</b><span class="mut">Launch Offer −20%</span><div class="sp" style="flex:1"></div><button class="btn coral" data-goto="pricing">Buy (demo)</button></div>
+<footer>ALAP — original fictional brand, people and figures. Demo data labelled demo. No fake reviews. Figma file in preparation for this kit. Agency/Business licence includes full source code. Buyer customization guide included with delivery.</footer>
+<div class="modal" id="dir" role="dialog" aria-label="Screen directory"><div class="modalbox">
+<h3>24-screen directory</h3><div class="tools"><input id="dir-q" placeholder="Search screens…" style="flex:1"><button class="btn ghost" id="dir-close">Close</button></div>
+<button class="diritem" data-goto="overview">◉ Overview</button><button class="diritem" data-goto="inbox">✉ Unified Inbox</button><button class="diritem" data-goto="chat">💬 Conversation</button><button class="diritem" data-goto="orders">▤ Orders Register</button><button class="diritem" data-goto="builder">✎ Chat-to-Order Builder</button><button class="diritem" data-goto="catalogue">▦ Chat Catalogue</button><button class="diritem" data-goto="quick">⚡ Quick Replies</button><button class="diritem" data-goto="broadcasts">📣 Broadcasts</button><button class="diritem" data-goto="flows">↻ Automations & Flows</button><button class="diritem" data-goto="agents">♥ Agents & Shifts</button><button class="diritem" data-goto="customers">◎ Customers</button><button class="diritem" data-goto="segments">◇ Segments</button><button class="diritem" data-goto="recovery">↩ Abandoned-Chat Recovery</button><button class="diritem" data-goto="cod">৳ COD & Payments</button><button class="diritem" data-goto="courier">➤ Courier & Dispatch</button><button class="diritem" data-goto="shield">🛡 Fake-Order Shield</button><button class="diritem" data-goto="analytics">▥ Analytics</button><button class="diritem" data-goto="labs">∑ Alap Labs</button><button class="diritem" data-goto="phone">▯ Buyer Phone App</button><button class="diritem" data-goto="letters">অ EN / বাংলা Letters</button><button class="diritem" data-goto="quote">◆ Quote Builder</button><button class="diritem" data-goto="integrations">⬡ Integrations & API</button><button class="diritem" data-goto="pricing">✦ Kit Pricing & Checkout</button><button class="diritem" data-goto="settings">⚙ Settings, Help & Sign-In</button>
+</div></div>
+<!-- ===== FORGE SIGNATURE MASCOT START — removable: hide in Settings or delete this whole block ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature mascot (removable)">◆</div>
+<!-- ===== FORGE SIGNATURE MASCOT END ===== -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function goto(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.goto===id));
+ $('#dir').classList.remove('on');window.scrollTo({top:0,behavior:'smooth'});reveal();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)goto(g.dataset.goto);});
+function reveal(){$$('.reveal').forEach(el=>el.classList.add('vis'));}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.08});
+ $$('.reveal').forEach(el=>io.observe(el));}else reveal();setTimeout(reveal,600);
+// toggles
+function setTheme(t){document.documentElement.dataset.theme=t;store.set('alap-theme',t);$('#theme-btn').textContent=t==='dark'?'☀ Light':'🌙 Dark';}
+setTheme(store.get('alap-theme')||'light');
+$('#theme-btn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+let cur=store.get('alap-currency')||'USD';
+function setCur(c){cur=c;store.set('alap-currency',c);$('#cur-btn').textContent=c==='USD'?'USD $ · rate 124':'BDT ৳ · rate 124';
+ $$('[data-price]').forEach(el=>el.textContent=c==='USD'?'$87':'৳10,788');}
+setCur(cur);$('#cur-btn').onclick=()=>setCur(cur==='USD'?'BDT':'USD');
+let lang=store.get('alap-lang')||'en';
+function setLang(l){lang=l;store.set('alap-lang',l);$('#lang-btn').textContent=l==='en'?'EN / বাংলা':'বাংলা / EN';
+ $$('[data-en]').forEach(el=>el.textContent=l==='en'?el.dataset.en:el.dataset.bn);}
+setLang(lang);$('#lang-btn').onclick=()=>setLang(lang==='en'?'bn':'en');
+// directory Ctrl+K
+$('#dir-btn').onclick=()=>{$('#dir').classList.add('on');$('#dir-q').focus();};
+$('#dir-close').onclick=()=>$('#dir').classList.remove('on');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#dir').classList.add('on');$('#dir-q').focus();}
+ if(e.key==='Escape')$('#dir').classList.remove('on');});
+$('#dir-q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
+ $$('.diritem').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none');});
+// pointer 3D tilt + sparkle
+const stack=$('#chatstack');
+if(stack&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ stack.parentElement.addEventListener('pointermove',e=>{const r=stack.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  stack.style.transform=`rotateY(${x*16}deg) rotateX(${-y*12}deg)`;});
+ stack.parentElement.addEventListener('pointerleave',()=>stack.style.transform='');}
+document.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const s=document.createElement('span');s.className='spark';s.textContent='✦';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),750);});
+// registers
+const REG={"inbox": [["CNV-23701", "Price question (demo) \u2014 Handloom Jamdani Scarf, Page inbox, replied in 2 min", "Replied", 9600], ["CNV-23702", "Size question (demo) \u2014 mobile chat, quick reply sent", "Replied", 7200], ["CNV-23703", "Address shared (demo) \u2014 photo DM, order ready to build", "Order-ready", 4800], ["CNV-23704", "Delivery charge question (demo) \u2014 web live chat", "Waiting", 1200], ["CNV-23705", "Angry customer (demo) \u2014 escalated to senior agent", "Escalated", 240]], "orders": [["ORD-23701", "Handloom Jamdani Scarf (demo) \u2014 COD, Dhaka, confirmed by call", "Delivered", 40], ["ORD-23702", "Cotton Three-Piece (demo) \u2014 prepaid mobile money", "Delivered", 40], ["ORD-23703", "Baby Care Bundle (demo) \u2014 COD, Chattogram", "Dispatched", 40], ["ORD-23704", "Kitchen Gadget Set (demo) \u2014 address incomplete, held", "Held", 40], ["ORD-23705", "Attar Gift Box (demo) \u2014 refused at door, returned", "Returned", 40]], "catalogue": [["PRD-23701", "Handloom Jamdani Scarf (demo) \u2014 $40, in stock, hero product", "Live", 76800], ["PRD-23702", "Cotton Three-Piece (demo) \u2014 $40, sizes S\u2013XL", "Live", 48000], ["PRD-23703", "Baby Care Bundle (demo) \u2014 $40, repeat-buyer favourite", "Live", 36000], ["PRD-23704", "Kitchen Gadget Set (demo) \u2014 low stock, 120 left", "Low stock", 24000], ["PRD-23705", "Attar Gift Box (demo) \u2014 Eid edition, draft card", "Draft", 0]], "broadcasts": [["BRC-23701", "Eid Sale broadcast (demo) \u2014 sent 60,000, read 45,000, orders 3,000", "Sent", 120000], ["BRC-23702", "New arrivals (demo) \u2014 opt-in segment, Bangla + EN", "Sent", 48000], ["BRC-23703", "Restock alert (demo) \u2014 waitlist only", "Sending", 24000], ["BRC-23704", "Weekend offer (demo) \u2014 approval pending", "Draft", 0], ["BRC-23705", "Old promo (demo) \u2014 archived after Eid", "Archived", 0]], "customers": [["CUS-23701", "VIP repeat buyer (demo) \u2014 9 orders, always COD, Dhaka", "VIP", 360], ["CUS-23702", "Regular buyer (demo) \u2014 3 orders, prepaid mobile money", "Regular", 120], ["CUS-23703", "New buyer (demo) \u2014 first order from Eid broadcast", "New", 40], ["CUS-23704", "At-risk buyer (demo) \u2014 no order in 90 days, win-back queued", "At-risk", 40], ["CUS-23705", "Blocked buyer (demo) \u2014 3 refused COD parcels", "Blocked", 0]], "courier": [["PAR-23701", "Dhaka same-city parcel (demo) \u2014 delivered, COD $40 collected", "Delivered", 40], ["PAR-23702", "Chattogram parcel (demo) \u2014 out for delivery", "Out for delivery", 40], ["PAR-23703", "Sylhet parcel (demo) \u2014 buyer phone unreachable, retry", "Retry", 40], ["PAR-23704", "Khulna parcel (demo) \u2014 refused at door, returning", "Returning", 40], ["PAR-23705", "Rajshahi parcel (demo) \u2014 label printed, awaiting pickup", "Awaiting pickup", 40]]};
+function renderReg(k){const q=($('#'+k+'-q').value||'').toLowerCase(),f=$('#'+k+'-f').value;
+ const rows=REG[k].filter(r=>(!f||r[2]===f)&&(r[0]+' '+r[1]).toLowerCase().includes(q));
+ $('#'+k+'-table').innerHTML=rows.length?'<table><tr><th>ID</th><th>Detail</th><th>Status</th><th>Value</th><th></th></tr>'+
+  rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="pill">${r[2]}</span></td><td class="mono">${r[3].toLocaleString()}</td><td><button class="btn ghost" data-adv="${k}:${r[0]}">Advance</button></td></tr>`).join('')+'</table>'
+  :'<p class="mut">Honest empty state — no rows match. Nothing is hidden; clear the search or filter.</p>';}
+Object.keys(REG).forEach(k=>{renderReg(k);
+ $('#'+k+'-q').addEventListener('input',()=>renderReg(k));
+ $('#'+k+'-f').addEventListener('change',()=>renderReg(k));});
+document.addEventListener('click',e=>{
+ const adv=e.target.closest('[data-adv]'),add=e.target.closest('[data-add]'),
+ sort=e.target.closest('[data-sort]'),csv=e.target.closest('[data-csv]');
+ if(adv){const[k,id]=adv.dataset.adv.split(':');const r=REG[k].find(x=>x[0]===id);
+  const flow=['Waiting','Replied','Order-ready','Held','Confirmed','Dispatched','Delivered','Draft','Sending','Sent','New','Regular','VIP','Awaiting pickup','Out for delivery','Live'];
+  const i=flow.indexOf(r[2]);if(i>=0&&i<flow.length-1)r[2]=flow[i+1];
+  $('#'+k+'-msg').textContent=id+' advanced to '+r[2]+' (demo).';$('#'+k+'-msg').className='msg ok';renderReg(k);}
+ if(add){const k=add.dataset.add,id=$('#'+k+'-newid').value.trim(),name=$('#'+k+'-newname').value.trim(),amt=parseFloat($('#'+k+'-newamt').value);
+  const m=$('#'+k+'-msg');
+  if(!id||!name||isNaN(amt)){m.textContent='Refused: empty field — ID, name and value are all required.';m.className='msg err';return;}
+  if(REG[k].some(r=>r[0]===id)){m.textContent='Refused: duplicate ID '+id+' already exists.';m.className='msg err';return;}
+  REG[k].push([id,name+' (demo)','Draft',amt]);m.textContent='Added '+id+' (demo).';m.className='msg ok';renderReg(k);}
+ if(sort){const k=sort.dataset.sort;REG[k].sort((a,b)=>b[3]-a[3]);renderReg(k);
+  $('#'+k+'-msg').textContent='Sorted by value, highest first.';$('#'+k+'-msg').className='msg ok';}
+ if(csv){const k=csv.dataset.csv;const txt='id,detail,status,value\n'+REG[k].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=k+'-demo.csv';a.click();}catch(err){}
+  $('#'+k+'-msg').textContent='Export CSV ready: '+REG[k].length+' rows (demo).';$('#'+k+'-msg').className='msg ok';}});
+// chat reply
+const chatSend=$('#chat-send');
+if(chatSend){const send=t=>{const out=$('#chat-out');
+  if(!t.trim()){out.textContent='Refused: empty reply.';out.className='msg err';return;}
+  const m=t.match(/\$(\d+(?:\.\d+)?)/);if(m&&parseFloat(m[1])<36){out.textContent='Refused: discount below the $36 floor price.';out.className='msg err';return;}
+  const p=document.createElement('p');p.innerHTML='<span class="pill">Agent</span> ';p.appendChild(document.createTextNode(t+' ✓✓'));
+  $('#chatlog').appendChild(p);out.textContent='Reply sent (demo). Median first reply 2 min.';out.className='msg ok';};
+ chatSend.onclick=()=>{send($('#chat-in').value);$('#chat-in').value='';};
+ $('#chat-quick').onclick=()=>send('আসসালামু আলাইকুম! দাম $40, ঢাকার ভিতরে ডেলিভারি $1, বাইরে $2, ক্যাশ অন ডেলিভারি আছে।');}
+// order builder
+const seenOrders=new Set(['ORD-23701']);
+$('#ob-go').onclick=()=>{const out=$('#ob-out'),id=$('#ob-id').value.trim(),phone=$('#ob-phone').value.trim(),
+ addr=$('#ob-addr').value.trim(),price=parseFloat($('#ob-product').value),qty=parseInt($('#ob-qty').value)||0,
+ pay=$('#ob-pay').value,adv=$('#ob-advance').checked;
+ const refuse=t=>{out.textContent='Refused: '+t;out.className='msg err';};
+ if(!id||!$('#ob-name').value.trim())return refuse('empty field — order ID and buyer name required.');
+ if(seenOrders.has(id))return refuse('duplicate order '+id+' already exists.');
+ if(!/^01[3-9]\d{8}$/.test(phone))return refuse('invalid BD mobile — use 01XXXXXXXXX.');
+ if(addr.length<10)return refuse('empty/incomplete address — full address required before dispatch.');
+ if(price<=0)return refuse('out of stock — this product cannot be ordered.');
+ if(qty<1||qty>20)return refuse('impossible quantity — 1 to 20 per chat order.');
+ const total=price*qty;
+ if(pay==='cod'&&total>200&&!adv)return refuse('COD over $200 needs an advance or verified call (Fake-Order Shield).');
+ seenOrders.add(id);
+ out.textContent=`Order ${id} confirmed (demo) — $${total.toFixed(2)} ${pay==='cod'?'COD':'prepaid mobile money'}, confirmation call queued, courier label ready.`;
+ out.className='msg ok';};
+// broadcast guard
+const bcGo=$('#bc-go');
+if(bcGo)bcGo.onclick=()=>{const out=$('#bc-out'),msg=$('#bc-msg').value.trim(),n=parseInt($('#bc-count').value)||0;
+ const refuse=t=>{out.textContent='Refused: '+t;out.className='msg err';};
+ if(!msg)return refuse('empty message.');
+ if(!$('#bc-optin').checked)return refuse('non-opted-in buyers are never messaged.');
+ if(n<1)return refuse('empty audience.');
+ if(n>60000)return refuse('over-quota — opt-in list is 60,000.');
+ out.textContent=`Broadcast sent to ${n.toLocaleString()} opted-in buyers (demo). Expected reads 75% = ${Math.round(n*.75).toLocaleString()}.`;
+ out.className='msg ok';};
+// labs
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(!b)return;
+ const i=b.dataset.lab,a=parseFloat($('#lab'+i+'-a').value),c=parseFloat($('#lab'+i+'-b').value),out=$('#lab'+i+'-out');
+ if(isNaN(a)||isNaN(c)||a<0||c<=0){out.textContent='Refused: labs need non-negative numbers and a positive divisor.';out.className='msg err mono';return;}
+ if(b.dataset.unit==='%'&&a>c){out.textContent='Refused: numerator above denominator is impossible here.';out.className='msg err mono';return;}
+ const v=b.dataset.unit==='x'?a*c:a/c;
+ out.textContent='= '+(b.dataset.unit==='%'?(v*100).toFixed(2)+'%':b.dataset.unit==='$'?'$'+v.toFixed(2):'$'+v.toLocaleString());
+ out.className='msg ok mono';});
+// analytics period
+document.addEventListener('click',e=>{const b=e.target.closest('[data-period]');if(!b)return;
+ const map={month:'Month: 96,000 conversations · 12,000 orders · $480,000 booked · $5.00 per conversation',
+ week:'Week: 24,000 conversations · 3,000 orders · $120,000 booked · $5.00 per conversation',
+ day:'Day: 3,200 conversations · 400 orders · $16,000 booked · $5.00 per conversation'};
+ $('#an-out').textContent=map[b.dataset.period];});
+// phone
+let phoneOrdered=false;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ptab]');if(!t)return;
+ $$('[data-ptab]').forEach(x=>x.classList.toggle('on',x===t));
+ const scr=$('#phone-scr'),name=t.dataset.ptab;
+ if(name==='Chat')scr.innerHTML='<p><span class="pill">Chat</span> আসসালামু আলাইকুম! Jamdani Scarf $40, COD আছে।</p><p class="mut">Handloom Jamdani Scarf (demo) — <b class="mono">$40</b></p><button class="btn coral" id="phone-order">Order in chat — $40 COD</button><p id="phone-out" class="msg" role="status"></p>';
+ else if(name==='Catalogue')scr.innerHTML='<p class="mut">480 products (demo). Hero: Handloom Jamdani Scarf $40 · Cotton Three-Piece $40 · Baby Care Bundle $40.</p>';
+ else if(name==='Orders')scr.innerHTML='<p class="mut">'+(phoneOrdered?'ORD-23701 confirmed — $40 COD, Dhaka delivery 2 days (demo).':'No orders yet (demo).')+'</p>';
+ else scr.innerHTML='<p class="mut">EN/Bangla · COD + prepaid mobile money (demo) · human reply in about 2 minutes.</p>';
+ bindPhone();});
+function bindPhone(){const b=$('#phone-order');if(!b)return;b.onclick=()=>{const out=$('#phone-out');
+ if(phoneOrdered){out.textContent='Refused: double order — one order per chat (demo).';out.className='msg err';return;}
+ phoneOrdered=true;out.textContent='Order confirmed (demo) — $40 COD. ধন্যবাদ!';out.className='msg ok';};}
+bindPhone();
+// quote
+$('#qt-go').onclick=()=>{const out=$('#qt-out'),n=parseInt($('#qt-conv').value)||0,code=$('#qt-code').value.trim().toUpperCase();
+ if(n<1){out.textContent='Refused: conversations must be at least 1.';out.className='msg err mono';return;}
+ if(code&&code!=='ALAP10'){out.textContent='Refused: bad quote code.';out.className='msg err mono';return;}
+ let total=49+n*0.01;const base=total;if(code==='ALAP10')total*=0.9;
+ out.textContent=`Quote: $49 + ${n.toLocaleString()} × $0.01 = $${base.toFixed(2)}${code?' → ALAP10 −10% = $'+total.toFixed(2):''} / month (demo)`;
+ out.className='msg ok mono';};
+// checkout
+let ckApplied=false,ckPaid=false;
+$('#ck-apply').onclick=()=>{const out=$('#ck-out'),code=$('#ck-code').value.trim().toUpperCase();
+ if(ckApplied){out.textContent='Refused: double coupon — ALAP10 already applied.';out.className='msg err';return;}
+ if(code!=='ALAP10'){out.textContent='Refused: bad coupon code.';out.className='msg err';return;}
+ ckApplied=true;$('#ck-pay-btn').textContent='Pay $62.64 (demo)';
+ out.textContent='ALAP10 applied: $87 → $69.60 Launch Offer −20% → $62.64 (demo).';out.className='msg ok';};
+$('#ck-pay-btn').onclick=()=>{const out=$('#ck-out');
+ if(ckPaid){out.textContent='Refused: double-pay — this demo order is already paid.';out.className='msg err';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#ck-email').value.trim())){out.textContent='Refused: invalid email.';out.className='msg err';return;}
+ if(!/^01[3-9]\d{8}$/.test($('#ck-phone').value.trim())){out.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX.';out.className='msg err';return;}
+ ckPaid=true;out.textContent='Demo checkout complete — '+(ckApplied?'$62.64':'$69.60')+' via '+$('#ck-pay').value+'. No real payment taken. Buyer customization guide included with delivery.';
+ out.className='msg ok';};
+// sign-in + mascot
+$('#si-go').onclick=()=>{const out=$('#si-out');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#si-email').value.trim())){out.textContent='Refused: invalid email.';out.className='msg err';return;}
+ if($('#si-code').value.trim()!=='237237'){out.textContent='Refused: wrong demo one-time code.';out.className='msg err';return;}
+ out.textContent='Signed in (demo). Welcome to ALAP.';out.className='msg ok';};
+const mt=$('#mascot-toggle');
+if(mt)mt.onchange=()=>{$('#mascot').style.display=mt.checked?'grid':'none';};
+</script></body></html>

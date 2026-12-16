@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABAR — Pre-Loved Fashion Resale Marketplace OS UI Kit</title>
+<meta name="description" content="ABAR pre-loved fashion resale marketplace dashboard UI kit (demo). Loved once. Loved again.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: ABAR   Logo text: ABAR ❧   Tagline: Loved once. Loved again.
+  Fonts: Fraunces (serif display) + Hind Siliguri (UI + Bangla) + IBM Plex Mono (numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code ABAR10 −10% = $62.64, BDT demo rate 124
+  Demo figures: GMV $480,000/mo · 12,000 orders · average item $40 · commission 20% = $96,000
+                seller payouts $384,000 · 60,000 live listings · hero jacket $80, seller payout $64
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#f6f0e2; --panel:#fffaf0; --panel2:#efe4cd; --ink:#22301f; --mut:#5f6b58;
+  --forest:#1e3d2f; --forest2:#2e5c46; --olive:#7a8b3d; --rust:#c1502e; --rust2:#9c3d20;
+  --mustard:#d9a441; --bad:#a61c1c; --line:#22301f; --stitch:#c1502e; --glass:rgba(255,250,240,.94);
+  --shadow:0 14px 32px rgba(34,48,31,.18);
+  --font:'Hind Siliguri',system-ui,sans-serif;
+  --disp:'Fraunces','Hind Siliguri',serif; --mono:'IBM Plex Mono',monospace;
+  /* demo prices: kit $87 → $69.60 Launch −20% → $62.64 with ABAR10 · BDT demo rate 124 */
+}
+[data-theme="dark"]{
+  --bg:#101c15; --panel:#1a2b20; --panel2:#24382a; --ink:#f2ead6; --mut:#a9b39e;
+  --forest:#9fd3ae; --forest2:#c4e6cc; --olive:#b5c46a; --rust:#e07a52; --rust2:#efa07e;
+  --mustard:#e8bc62; --bad:#ff9a9a; --line:#f2ead6; --stitch:#e07a52; --glass:rgba(16,28,21,.94);
+  --shadow:0 14px 32px rgba(0,0,0,.5);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .3s,color .3s;font-size:15px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:9px;padding:10px 13px;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--mustard);outline-offset:1px}
+.mono{font-family:var(--mono)} .mut{color:var(--mut)} .forest{color:var(--forest2)} .rust{color:var(--rust)}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.01em}
+.stitchline{border-top:2px dashed var(--stitch);opacity:.75}
+/* left rail nav with tag-shaped items */
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--forest);color:#f6f0e2;padding:20px 16px 90px;scrollbar-width:thin}
+[data-theme="dark"] .rail{background:#0b1710}
+.logo{font-family:var(--disp);font-weight:900;font-size:34px;letter-spacing:.06em;color:#f6f0e2;line-height:1}
+.logo i{font-style:normal;color:var(--mustard)}
+.rail .tagline{font-size:12.5px;color:#cfd8c2;font-weight:600;margin:7px 0 16px;line-height:1.5}
+.rail .grp{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--mustard);font-weight:700;margin:16px 4px 7px}
+.rail nav button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 12px 8px 16px;margin:3px 0;
+ font-size:13.5px;font-weight:700;color:#e7eedd;background:rgba(246,240,226,.07);
+ border:1.5px dashed rgba(246,240,226,.45);border-radius:4px 14px 14px 4px;position:relative;transition:transform .18s,background .18s}
+.rail nav button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--mustard);flex:none;margin-left:-9px}
+.rail nav button:hover{background:rgba(246,240,226,.18);transform:translateX(4px) rotate(-.4deg)}
+.rail nav button.on{background:var(--rust);color:#fff;border-style:solid;border-color:#f6f0e2;transform:rotate(-.6deg)}
+.col{min-width:0}
+.topbar{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(14px);border-bottom:2px dashed var(--stitch)}
+.toprow{display:flex;align-items:center;gap:10px;max-width:1120px;margin:0 auto;padding:10px 20px;flex-wrap:wrap}
+.toprow .crumb{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--mut);font-weight:700}
+.toprow .sp{flex:1}
+.pillbtn{border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-weight:700;font-size:13px;background:var(--panel)}
+.pillbtn:hover{background:var(--mustard);color:#22301f}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 140px}
+.screen{display:none;animation:fade .35s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scrhead{margin-bottom:18px}
+.scrhead h2{font-size:clamp(27px,4vw,40px);line-height:1.08;color:var(--forest)}
+[data-theme="dark"] .scrhead h2{color:var(--forest2)}
+.scrhead p{color:var(--mut);margin-top:7px;max-width:780px;line-height:1.6}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+/* stitched clothing-label / price-tag cards */
+.card{background:var(--panel);border:2px solid var(--line);border-radius:6px 20px 20px 6px;padding:22px;
+ box-shadow:var(--shadow);position:relative;outline:1.5px dashed var(--stitch);outline-offset:-9px}
+.card h3{font-size:20px;margin-bottom:8px}
+.kpi .lab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mut);font-weight:700;text-transform:uppercase}
+.kpi .val{font-family:var(--disp);font-size:33px;font-weight:900;margin:6px 0 2px;color:var(--forest)}
+[data-theme="dark"] .kpi .val{color:var(--mustard)}
+.kpi .sub{color:var(--mut);font-size:13px;line-height:1.55}
+.tilt{transition:transform .25s ease;transform-style:preserve-3d;will-change:transform}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.btn{display:inline-block;background:var(--forest);color:#f6f0e2;font-weight:700;padding:11px 20px;border-radius:6px 14px 14px 6px;border:2px solid var(--line);font-size:14px}
+[data-theme="dark"] .btn{background:var(--rust);color:#fff}
+.btn:hover{background:var(--rust);color:#fff}
+.btn.ghost{background:var(--panel);color:var(--ink)}
+.btn.rustb{background:var(--rust);color:#fff}
+.btn.sm{padding:8px 14px;font-size:13px}
+.msg{margin-top:12px;font-weight:700;font-size:14px;min-height:20px;line-height:1.55}
+.msg.bad{color:var(--bad)} .msg.good{color:var(--forest2)}
+[data-theme="dark"] .msg.good{color:var(--olive)}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.tools input{flex:2;min-width:160px}.tools select{flex:1;min-width:130px}
+.addrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.addrow input{flex:1;min-width:120px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--mut);padding:8px;border-bottom:2px solid var(--line)}
+td{padding:9px 8px;border-bottom:1.5px dashed var(--stitch);vertical-align:top;line-height:1.45}
+.tag{display:inline-block;padding:2px 11px;border-radius:4px 11px 11px 4px;border:1.5px dashed var(--stitch);font-size:11.5px;font-weight:700;background:var(--panel2);white-space:nowrap}
+.tag.hot{background:var(--rust);color:#fff;border-style:solid}
+.tag.cool{background:var(--forest);color:#f6f0e2;border-style:solid}
+[data-theme="dark"] .tag.cool{background:var(--olive);color:#101c15}
+.barrow{display:grid;grid-template-columns:170px 1fr 170px;gap:12px;align-items:center;margin:11px 0;font-size:13.5px}
+.bar{height:16px;border:1.5px solid var(--line);border-radius:5px;overflow:hidden;background:var(--panel2)}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--forest2) 0 10px,var(--rust) 10px 13px);transition:width 1s ease}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,66px);line-height:1.0;font-weight:900;color:var(--forest)}
+[data-theme="dark"] .hero h1{color:var(--forest2)}
+.hero h1 .a{color:var(--rust)} .hero h1 .b{color:var(--olive)}
+.lede{color:var(--mut);font-size:16.5px;line-height:1.65;margin:14px 0 18px;max-width:560px}
+.chiprow{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.gchip{background:var(--glass);backdrop-filter:blur(10px);border:1.5px dashed var(--stitch);border-radius:5px 13px 13px 5px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:var(--shadow)}
+.gchip b{font-family:var(--mono);color:var(--rust)}
+/* CSS-3D hanging garment + price-tag stack centrepiece */
+.rackwrap{perspective:1100px;display:flex;justify-content:center;padding:6px 0 14px}
+.rack{width:min(430px,88vw);height:430px;position:relative;transform-style:preserve-3d;transition:transform .3s ease}
+.railbar{position:absolute;left:4%;right:4%;top:34px;height:9px;border-radius:99px;background:var(--forest);border:2px solid var(--line)}
+[data-theme="dark"] .railbar{background:var(--olive)}
+.garment{position:absolute;top:44px;width:150px;height:270px;border:2.5px solid var(--line);border-radius:8px 8px 22px 22px;
+ box-shadow:var(--shadow);outline:1.5px dashed rgba(246,240,226,.8);outline-offset:-9px;animation:sway 4.6s ease-in-out infinite alternate;transform-origin:50% 0}
+.garment::before{content:"";position:absolute;left:50%;top:-30px;width:26px;height:26px;margin-left:-13px;
+ border:4px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0}
+.garment .glabel{position:absolute;left:12px;right:12px;bottom:14px;background:var(--glass);border:1.5px dashed var(--stitch);
+ border-radius:4px 11px 11px 4px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.45}
+.garment .glabel b{font-family:var(--mono);color:var(--rust)}
+.g1{left:2%;background:linear-gradient(160deg,#2e5c46,#1e3d2f);transform:rotate(-5deg) translateZ(10px)}
+.g2{left:34%;background:linear-gradient(160deg,#d06a45,#c1502e);transform:rotate(2deg) translateZ(55px);animation-delay:.8s;z-index:2}
+.g3{right:0;background:linear-gradient(160deg,#97a94f,#7a8b3d);transform:rotate(6deg) translateZ(25px);animation-delay:1.5s}
+@keyframes sway{from{margin-top:0}to{margin-top:9px}}
+.pricetag{position:absolute;right:6%;bottom:44px;z-index:4;background:var(--mustard);color:#22301f;border:2.5px solid var(--line);
+ border-radius:6px 20px 20px 6px;padding:13px 18px 13px 26px;transform:rotate(-7deg) translateZ(80px);box-shadow:var(--shadow);
+ outline:1.5px dashed #9c3d20;outline-offset:-8px}
+.pricetag::before{content:"";position:absolute;left:8px;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:var(--bg);border:2.5px solid var(--line)}
+.pricetag b{font-family:var(--disp);font-size:30px;display:block;line-height:1}
+.pricetag span{font-size:11.5px;font-weight:700}
+.fchip{position:absolute;background:var(--glass);border:1.5px dashed var(--stitch);border-radius:5px 13px 13px 5px;padding:8px 12px;
+ font-size:12.5px;font-weight:700;box-shadow:var(--shadow);animation:floaty 4s ease-in-out infinite alternate;z-index:5;color:var(--ink)}
+.fchip b{font-family:var(--mono);color:var(--rust)}
+@keyframes floaty{from{transform:translateY(-5px) translateZ(70px)}to{transform:translateY(7px) translateZ(70px)}}
+.receipt{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:24px;position:relative;outline:1.5px dashed var(--stitch);outline-offset:-9px}
+.labgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.lab .formula{font-family:var(--mono);font-size:13.5px;background:var(--panel2);border:1.5px dashed var(--stitch);border-radius:10px;padding:12px;margin:10px 0;line-height:1.6;word-break:break-word}
+.labrow{display:flex;gap:9px;flex-wrap:wrap}.labrow input,.labrow select{flex:1;min-width:110px}
+.phone{width:min(330px,88vw);margin:0 auto;border:3px solid var(--line);border-radius:36px;background:var(--panel);padding:20px 18px 16px;box-shadow:var(--shadow);outline:1.5px dashed var(--stitch);outline-offset:-10px}
+.phone .notch{width:110px;height:7px;border-radius:99px;background:var(--line);margin:0 auto 16px;opacity:.7}
+.phoneTabs{display:flex;gap:6px;margin-top:16px}
+.phoneTabs button{flex:1;padding:9px 2px;border:1.5px dashed var(--stitch);border-radius:5px 11px 11px 5px;font-weight:700;font-size:12.5px;background:var(--panel2)}
+.phoneTabs button.on{background:var(--rust);color:#fff;border-style:solid}
+.buybar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:65;background:var(--glass);backdrop-filter:blur(14px);
+ border:2px solid var(--line);outline:1.5px dashed var(--stitch);outline-offset:-7px;border-radius:8px 18px 18px 8px;
+ padding:10px 14px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);max-width:94vw}
+.buybar .p{font-family:var(--disp);font-weight:900;font-size:20px;white-space:nowrap}
+.buybar .s{font-size:11.5px;color:var(--mut);font-weight:700;white-space:nowrap}
+.phonenav{display:none}
+.dir{position:fixed;inset:0;z-index:90;background:rgba(16,28,21,.74);backdrop-filter:blur(6px);display:none;padding:5vh 16px}
+.dir.open{display:block}
+.dirbox{max-width:760px;margin:0 auto;background:var(--panel);border:2.5px solid var(--line);outline:1.5px dashed var(--stitch);outline-offset:-9px;border-radius:8px 20px 20px 8px;padding:24px;max-height:86vh;overflow:auto}
+#dirGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px;margin-top:14px}
+#dirGrid button{text-align:left;border:1.5px dashed var(--stitch);border-radius:5px 13px 13px 5px;padding:11px 13px;font-weight:700;font-size:13.5px;background:var(--panel2)}
+#dirGrid button:hover{background:var(--mustard);color:#22301f}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--rust);pointer-events:none;z-index:95;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(.2);opacity:0}}
+.letter{background:var(--panel);border:2px solid var(--line);outline:1.5px dashed var(--stitch);outline-offset:-9px;border-radius:6px 18px 18px 6px;padding:24px;line-height:1.75}
+.letter h3{margin-bottom:10px}
+.faqitem{border-bottom:1.5px dashed var(--stitch);padding:13px 2px}
+.faqitem b{display:block;margin-bottom:4px}
+.switch{display:flex;gap:12px;align-items:center;font-weight:700;margin:13px 0}
+.switch input{width:auto;transform:scale(1.35)}
+.pricecard{text-align:center}
+.pricecard .amt{font-family:var(--disp);font-size:46px;font-weight:900;color:var(--forest)}
+[data-theme="dark"] .pricecard .amt{color:var(--mustard)}
+.strike{text-decoration:line-through;color:var(--mut)}
+ul.ticklist{list-style:none;line-height:2;font-size:14px}
+ul.ticklist li::before{content:"❧ ";color:var(--rust);font-weight:700}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}
+ .rail{position:static;height:auto;padding:16px 16px 10px}
+ .rail nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+ .rail nav button{width:auto;white-space:nowrap;flex:none}
+ .rail .grp{display:none}
+ .hero{grid-template-columns:1fr}
+ .barrow{grid-template-columns:105px 1fr 115px}
+ main{padding-bottom:180px}
+ .buybar{bottom:78px}
+ .phonenav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:66;background:var(--glass);backdrop-filter:blur(14px);
+  border-top:2px dashed var(--stitch);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+ .phonenav button{flex:1;font-size:11.5px;font-weight:700;color:var(--mut);padding:6px 2px;border-radius:10px}
+ .phonenav button.on{background:var(--rust);color:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+ html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.garment,.fchip{animation:none}
+}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/abar-preloved-fashion-resale-marketplace-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="ABAR — Pre-Loved Fashion Resale Marketplace OS">
+<meta property="og:description" content="ABAR pre-loved fashion resale marketplace dashboard UI kit (demo). Loved once. Loved again.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/abar-preloved-fashion-resale-marketplace-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p229.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "ABAR — Pre-Loved Fashion Resale Marketplace OS", "description": "ABAR pre-loved fashion resale marketplace dashboard UI kit (demo). Loved once. Loved again.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p229.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/abar-preloved-fashion-resale-marketplace-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+
+<div class="shell">
+<aside class="rail">
+ <div class="logo">ABAR <i>❧</i></div>
+ <div class="tagline" data-en="Loved once. Loved again." data-bn="একবার ভালোবাসা। আবার ভালোবাসা।">Loved once. Loved again.</div>
+ <nav id="dock" aria-label="Screens"><div class="grp">MARKETPLACE</div><button data-go="overview" class="tabbtn">❧ Overview</button><button data-go="listings" class="tabbtn">🏷 Listings & Catalogue</button><button data-go="listing" class="tabbtn">✂ Listing Detail</button><div class="grp">SELL SIDE</div><button data-go="intake" class="tabbtn">♺ Sell & Intake</button><button data-go="grading" class="tabbtn">✓ Grading & Authentication</button><button data-go="pricingengine" class="tabbtn">ƒ Pricing Engine</button><button data-go="sellers" class="tabbtn">☰ Sellers</button><button data-go="seller" class="tabbtn">▤ Seller Detail & Payouts</button><div class="grp">TRADE</div><button data-go="orders" class="tabbtn">▭ Orders</button><button data-go="order" class="tabbtn">▧ Order Detail</button><button data-go="offers" class="tabbtn">⇄ Offers & Negotiation</button><button data-go="disputes" class="tabbtn">⚖ Buyer Protection & Trust</button><button data-go="shipping" class="tabbtn">➤ Shipping & Labels</button><button data-go="returns" class="tabbtn">↩ Returns</button><button data-go="payouts" class="tabbtn">৳ Payouts & Fees</button><button data-go="promotions" class="tabbtn">✦ Promotions & Drops</button><div class="grp">INSIGHT</div><button data-go="analytics" class="tabbtn">◑ Analytics & Sustainability</button><button data-go="notifications" class="tabbtn">✉ Notifications EN/বাংলা</button><button data-go="labs" class="tabbtn">ƒx Abar Labs</button><button data-go="letters" class="tabbtn">? Letters & Help EN/বাংলা</button><div class="grp">KIT & ACCOUNT</div><button data-go="phone" class="tabbtn">▯ Phone App</button><button data-go="pricing" class="tabbtn">◆ Kit Pricing & Checkout</button><button data-go="settings" class="tabbtn">⚙ Settings</button><button data-go="signin" class="tabbtn">➜ Demo Sign-In</button></nav>
+</aside>
+<div class="col">
+<header class="topbar">
+ <div class="toprow">
+  <span class="crumb">ABAR · PRE-LOVED RESALE OS · DEMO</span>
+  <span class="sp"></span>
+  <button class="pillbtn" id="dirBtn" title="All 24 screens">Ctrl+K · 24 screens</button>
+  <button class="pillbtn" id="langBtn">EN / বাংলা</button>
+  <button class="pillbtn" id="curBtn">USD / BDT</button>
+  <button class="pillbtn" id="themeBtn">◐ Theme</button>
+ </div>
+</header>
+<div class="dir" id="dir" role="dialog" aria-label="Screen directory">
+ <div class="dirbox"><h3 style="font-size:22px">All 24 screens</h3>
+ <p class="mut">Press Ctrl+K anywhere. Demo data throughout.</p>
+ <div id="dirGrid"><button data-go="overview">❧ Overview</button><button data-go="listings">🏷 Listings & Catalogue</button><button data-go="listing">✂ Listing Detail</button><button data-go="intake">♺ Sell & Intake</button><button data-go="grading">✓ Grading & Authentication</button><button data-go="pricingengine">ƒ Pricing Engine</button><button data-go="sellers">☰ Sellers</button><button data-go="seller">▤ Seller Detail & Payouts</button><button data-go="orders">▭ Orders</button><button data-go="order">▧ Order Detail</button><button data-go="offers">⇄ Offers & Negotiation</button><button data-go="disputes">⚖ Buyer Protection & Trust</button><button data-go="shipping">➤ Shipping & Labels</button><button data-go="returns">↩ Returns</button><button data-go="payouts">৳ Payouts & Fees</button><button data-go="promotions">✦ Promotions & Drops</button><button data-go="analytics">◑ Analytics & Sustainability</button><button data-go="notifications">✉ Notifications EN/বাংলা</button><button data-go="labs">ƒx Abar Labs</button><button data-go="letters">? Letters & Help EN/বাংলা</button><button data-go="phone">▯ Phone App</button><button data-go="pricing">◆ Kit Pricing & Checkout</button><button data-go="settings">⚙ Settings</button><button data-go="signin">➜ Demo Sign-In</button></div>
+ <button class="btn ghost sm" id="dirClose" style="margin-top:16px">Close</button></div>
+</div>
+<main>
+<section class="screen" id="scr-overview" aria-label="Overview">
+<div class="hero">
+ <div>
+  <span class="tag hot">PRE-LOVED FASHION RESALE MARKETPLACE OS · DEMO</span>
+  <h1 data-en="Loved once. Loved again." data-bn="একবার ভালোবাসা। আবার ভালোবাসা।">Loved <span class="a">once</span>.<br>Loved <span class="b">again</span>.</h1>
+  <p class="lede">ABAR is a working dashboard kit for pre-loved and resale fashion marketplaces, thrift and vintage boutiques, and brand resale programmes: clean-out bag intake, grading and authentication, pricing, offers, buyer protection and seller payouts — stitched into one shell. Every figure is fictional demo data.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" data-go="listings">Browse the rail</button>
+    <button class="btn ghost" data-go="pricing">Kit pricing — $87</button>
+  </div>
+  <div class="chiprow">
+    <span class="gchip">GMV <b>$480,000/mo</b></span>
+    <span class="gchip">Orders <b>12,000 · avg $40</b></span>
+    <span class="gchip">Seller payouts <b>$384,000 · 80%</b></span>
+  </div>
+ </div>
+ <div class="rackwrap">
+  <div class="rack tilt" id="garmentRack" aria-label="Demo hanging garment rail with price tag">
+    <div class="railbar"></div>
+    <div class="garment g1"><div class="glabel">Wool overcoat (demo)<br><b>$55 · Good</b></div></div>
+    <div class="garment g2"><div class="glabel">Vintage denim jacket (demo)<br><b>$80 · Excellent ✓</b></div></div>
+    <div class="garment g3"><div class="glabel">Silk panjabi (demo)<br><b>$42 · Excellent</b></div></div>
+    <span class="fchip" style="top:52px;left:-2%">Grade <b>Excellent ✓ authenticated</b></span>
+    <span class="fchip" style="top:118px;right:-3%;animation-delay:.7s">Seller payout <b>$64 of $80</b></span>
+    <span class="fchip" style="bottom:118px;left:-2%;animation-delay:1.3s">CO₂ saved (demo) <b>30,000 kg/mo</b></span>
+    <div class="pricetag"><span>ABAR · DEMO TAG</span><b>$80</b><span>retail $200 · 60% below</span></div>
+  </div>
+ </div>
+</div>
+<div class="grid g4" style="margin-top:22px">
+ <div class="card tagcard kpi tilt reveal"><div class="lab">GMV / month</div><div class="val">$480,000</div><div class="sub">12,000 orders × $40 average item. Commission 20% = $96,000; sellers keep $384,000 (80%). Demo.</div></div>
+ <div class="card tagcard kpi tilt reveal"><div class="lab">Live listings</div><div class="val">60,000</div><div class="sub">Like New 18,000 (30%) · Excellent 24,000 (40%) · Good 12,000 (20%) · Fair 6,000 (10%).</div></div>
+ <div class="card tagcard kpi tilt reveal"><div class="lab">Sell-through</div><div class="val">20%</div><div class="sub">12,000 sold of 60,000 live listings this month. Intake accepted 12,000 of 15,000 (80%).</div></div>
+ <div class="card tagcard kpi tilt reveal"><div class="lab">Avg vs retail</div><div class="val">60% below</div><div class="sub">Average resale $40 vs $100 average retail. Hero jacket $80 vs $200 retail.</div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+ <div class="card tagcard reveal"><h3>GMV by category — $480,000</h3>
+  <div class="barrow"><span>Women</span><div class="bar"><i style="width:100%"></i></div><b class="mono">$240,000 · 50%</b></div>
+  <div class="barrow"><span>Men</span><div class="bar"><i style="width:60%"></i></div><b class="mono">$144,000 · 30%</b></div>
+  <div class="barrow"><span>Kids</span><div class="bar"><i style="width:20%"></i></div><b class="mono">$48,000 · 10%</b></div>
+  <div class="barrow"><span>Accessories</span><div class="bar"><i style="width:20%"></i></div><b class="mono">$48,000 · 10%</b></div>
+  <p class="mut" style="margin-top:10px">8,000 sellers and 40,000 buyers (demo) trade on one rail; hero seller Ruma’s Closet sold 50 items for $2,000.</p></div>
+ <div class="card tagcard reveal"><h3>Where the money goes</h3>
+  <div class="barrow"><span>Seller payouts</span><div class="bar"><i style="width:100%"></i></div><b class="mono">$384,000 · 80%</b></div>
+  <div class="barrow"><span>Platform commission</span><div class="bar"><i style="width:25%"></i></div><b class="mono">$96,000 · 20%</b></div>
+  <div class="barrow"><span>Authentication pass</span><div class="bar"><i style="width:90%"></i></div><b class="mono">13,500 of 15,000 · 90%</b></div>
+  <div class="barrow"><span>Disputes</span><div class="bar"><i style="width:2%"></i></div><b class="mono">240 of 12,000 orders · 2.0%</b></div>
+  <p class="mut" style="margin-top:10px">Hero jacket: sold $80, commission $16, seller payout $64 — open the listing detail for every stitch.</p>
+  <button class="btn sm" data-go="listing" style="margin-top:12px">See hero jacket $80</button></div>
+</div>
+<div class="card tagcard reveal" style="margin-top:16px"><h3>How ABAR flows</h3>
+ <div class="grid g4">
+  <div><b class="mono rust">01 · INTAKE</b><p class="mut" style="margin-top:6px;line-height:1.6">15,000 items arrive in clean-out bags and consignment lots; below-grade items are refused kindly.</p></div>
+  <div><b class="mono rust">02 · GRADE &amp; AUTHENTICATE</b><p class="mut" style="margin-top:6px;line-height:1.6">13,500 pass authentication (90%); every flaw is photographed before listing.</p></div>
+  <div><b class="mono rust">03 · PRICE &amp; SELL</b><p class="mut" style="margin-top:6px;line-height:1.6">Grade-based pricing, offers above seller floors, buyer protection on every order.</p></div>
+  <div><b class="mono rust">04 · PAYOUT</b><p class="mut" style="margin-top:6px;line-height:1.6">$384,000 paid to sellers (80% of GMV); minimum payout $20, maths shown openly.</p></div>
+ </div></div>
+</section>
+<section class="screen" id="scr-listings" aria-label="Listings & Catalogue"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Listings & catalogue</h2><p>60,000 live listings across four condition grades: Like New 18,000 (30%), Excellent 24,000 (40%), Good 12,000 (20%), Fair 6,000 (10%). Search, filter, sort, add (duplicate listing IDs refused), advance, export CSV. Demo data.</p></div><div class="card tagcard reveal"><h3>Listings register</h3><p class="mut">60,000 live listings: Like New 18,000 (30%), Excellent 24,000 (40%), Good 12,000 (20%), Fair 6,000 (10%). Average resale price $40 vs $100 average retail — 60% below retail. Demo data.</p>
+<div class="tools"><input id="listings-q" placeholder="Search register…" aria-label="Search listings">
+<select id="listings-f" aria-label="Filter listings"><option value="">All statuses</option><option>Like New</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Sold</option></select>
+<button class="btn ghost sm" data-sort="listings">Sort by value</button>
+<button class="btn ghost sm" data-csv="listings">Export CSV</button></div>
+<div id="listings-table"></div>
+<div class="addrow"><input id="listings-newid" placeholder="New ID e.g. LISTINGS-900">
+<input id="listings-newname" placeholder="Name / note"><input id="listings-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="listings">Add row</button></div>
+<p class="msg" id="listings-msg" role="status"></p></div>
+<div class="card tagcard reveal" style="margin-top:16px"><h3>Condition-grade mix</h3>
+<div class="barrow"><span>Like New</span><div class="bar"><i style="width:75%"></i></div><b class="mono">18,000 · 30%</b></div><div class="barrow"><span>Excellent</span><div class="bar"><i style="width:100%"></i></div><b class="mono">24,000 · 40%</b></div><div class="barrow"><span>Good</span><div class="bar"><i style="width:50%"></i></div><b class="mono">12,000 · 20%</b></div><div class="barrow"><span>Fair</span><div class="bar"><i style="width:25%"></i></div><b class="mono">6,000 · 10%</b></div>
+<p class="mut" style="margin-top:10px">Every listing shows its grade, its flaws and its authentication status — whatever the cover shows is inside the design.</p></div></section>
+<section class="screen" id="scr-listing" aria-label="Listing Detail"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Listing detail — vintage denim jacket (demo)</h2><p>The hero item, worked stitch by stitch: retail $200, listed $80 (60% below retail), grade Excellent, authentication passed. Generic description only — no real brand names. Demo data.</p></div>
+<div class="grid g2">
+ <div class="receipt reveal"><h3>🏷 LST-2291 · Vintage denim jacket (demo)</h3>
+  <div class="stitchline" style="margin:12px 0"></div>
+  <table><tr><th>LINE</th><th>MATHS</th><th style="text-align:right">AMOUNT</th></tr>
+  <tr><td>Original retail (demo)</td><td class="mono">reference price</td><td class="mono" style="text-align:right">$200</td></tr>
+  <tr><td>ABAR resale price</td><td class="mono">Excellent grade = 40% of retail</td><td class="mono" style="text-align:right">$80</td></tr>
+  <tr><td>Discount vs retail</td><td class="mono">($200 − $80) ÷ $200</td><td class="mono" style="text-align:right">60% below</td></tr>
+  <tr><td>Platform commission</td><td class="mono">20% of $80</td><td class="mono" style="text-align:right">$16</td></tr>
+  <tr><td><b>Seller payout</b></td><td class="mono">$80 − $16</td><td class="mono" style="text-align:right"><b>$64</b></td></tr></table>
+  <p class="mut" style="margin-top:12px">Condition: <span class="tag cool">Excellent</span> <span class="tag">✓ Authenticated</span> — stitching, labels and hardware checked; light fading at cuffs photographed honestly. Demo data.</p></div>
+ <div>
+  <div class="grid g2">
+   <div class="card tagcard kpi tilt reveal"><div class="lab">Offer floor</div><div class="val">$64</div><div class="sub">Sellers set a floor at 80% of list: offers below $64 are refused.</div></div><div class="card tagcard kpi tilt reveal"><div class="lab">Buyer total</div><div class="val">$90</div><div class="sub">$80 item + $4 buyer protection (5%) + $6 shipping (demo).</div></div>
+  </div>
+  <div class="card tagcard reveal" style="margin-top:16px"><h3>Make an offer (demo guard)</h3>
+   <p class="mut" style="line-height:1.6">Try it: an offer below the $64 floor is refused; at or above the floor it goes to the seller.</p>
+   <div class="labrow" style="margin-top:12px"><input id="offerAmt" placeholder="Your offer $ (floor $64)" inputmode="numeric" value="72"><button class="btn sm" id="offerBtn">Send offer</button></div>
+   <p class="msg" id="offerMsg" role="status"></p></div>
+ </div>
+</div></section>
+<section class="screen" id="scr-intake" aria-label="Sell & Intake"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Sell & intake — clean-out bags</h2><p>15,000 items received this month: accepted 12,000 (80%), rejected 3,000 (20%) — 1,500 failed authentication and 1,500 graded below the Fair minimum. Below-minimum grades are refused at intake. Demo data.</p></div><div class="card tagcard reveal"><h3>Clean-out bag intake register</h3><p class="mut">15,000 items received this month: accepted 12,000 (80%), rejected 3,000 (20%) — 1,500 failed authentication + 1,500 graded below the Fair minimum. Demo data.</p>
+<div class="tools"><input id="intake-q" placeholder="Search register…" aria-label="Search intake">
+<select id="intake-f" aria-label="Filter intake"><option value="">All statuses</option><option>Received</option><option>Grading</option><option>Accepted</option><option>Rejected</option><option>Returned</option></select>
+<button class="btn ghost sm" data-sort="intake">Sort by value</button>
+<button class="btn ghost sm" data-csv="intake">Export CSV</button></div>
+<div id="intake-table"></div>
+<div class="addrow"><input id="intake-newid" placeholder="New ID e.g. INTAKE-900">
+<input id="intake-newname" placeholder="Name / note"><input id="intake-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="intake">Add row</button></div>
+<p class="msg" id="intake-msg" role="status"></p></div>
+<div class="card tagcard reveal" style="margin-top:16px"><h3>Grade an incoming item (demo guard)</h3>
+ <p class="mut" style="line-height:1.6">Pick a condition grade. Fair is the minimum ABAR accepts; anything below Fair (Poor) is refused and returned to the seller with care tips.</p>
+ <div class="labrow" style="margin-top:12px">
+  <select id="intakeGrade" aria-label="Condition grade">
+   <option>Like New</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option>
+  </select>
+  <button class="btn sm" id="intakeBtn">Submit to intake</button></div>
+ <p class="msg" id="intakeMsg" role="status"></p></div></section>
+<section class="screen" id="scr-grading" aria-label="Grading & Authentication"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Grading & authentication queue</h2><p>15,000 items checked: authentication pass 13,500 (90%), fail 1,500 (10%). Fails never reach the catalogue. Graders photograph every flaw so buyers see exactly what they get. Demo data.</p></div><div class="card tagcard reveal"><h3>Grading & authentication queue</h3><p class="mut">15,000 items checked: authentication pass 13,500 (90%), fail 1,500 (10%). Grade mix of the 60,000 live listings: Like New 30%, Excellent 40%, Good 20%, Fair 10%. Demo data.</p>
+<div class="tools"><input id="grading-q" placeholder="Search register…" aria-label="Search grading">
+<select id="grading-f" aria-label="Filter grading"><option value="">All statuses</option><option>Queued</option><option>In review</option><option>Passed</option><option>Failed</option></select>
+<button class="btn ghost sm" data-sort="grading">Sort by value</button>
+<button class="btn ghost sm" data-csv="grading">Export CSV</button></div>
+<div id="grading-table"></div>
+<div class="addrow"><input id="grading-newid" placeholder="New ID e.g. GRADING-900">
+<input id="grading-newname" placeholder="Name / note"><input id="grading-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="grading">Add row</button></div>
+<p class="msg" id="grading-msg" role="status"></p></div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card tagcard kpi tilt reveal"><div class="lab">Checked</div><div class="val">15,000</div><div class="sub">Every intake item is graded and authenticated (demo).</div></div><div class="card tagcard kpi tilt reveal"><div class="lab">Passed</div><div class="val">13,500</div><div class="sub">90% pass — listed with grade and flaw photos.</div></div><div class="card tagcard kpi tilt reveal"><div class="lab">Failed</div><div class="val">1,500</div><div class="sub">10% fail — returned, never listed, seller notified.</div></div>
+</div></section>
+<section class="screen" id="scr-pricingengine" aria-label="Pricing Engine"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Pricing engine</h2><p>Grade-based suggested pricing, shown openly: Like New 50% of retail, Excellent 40%, Good 30%, Fair 20%. Hero jacket: $200 retail × 40% (Excellent) = $80. Average item $40 vs $100 average retail. Demo data.</p></div>
+<div class="grid g2">
+ <div class="card tagcard reveal"><h3>Suggest a price (demo)</h3>
+  <p class="mut" style="line-height:1.6">Enter the original retail price and pick a grade. Invalid or non-positive retail prices are refused.</p>
+  <div class="labrow" style="margin-top:12px">
+   <input id="priceRetail" placeholder="Retail $ e.g. 200" inputmode="numeric" value="200">
+   <select id="priceGrade" aria-label="Grade for pricing">
+    <option>Like New</option><option selected>Excellent</option><option>Good</option><option>Fair</option>
+   </select>
+   <button class="btn sm" id="priceBtn">Suggest price</button></div>
+  <p class="msg" id="priceMsg" role="status"></p>
+  <div class="stitchline" style="margin:10px 0"></div>
+  <p class="mut mono" style="font-size:13px">Like New 50% · Excellent 40% · Good 30% · Fair 20% of retail</p></div>
+ <div class="card tagcard reveal"><h3>Grade price ladder — $200 retail</h3>
+ <div class="barrow"><span>Like New</span><div class="bar"><i style="width:100%"></i></div><b class="mono">50% → $100</b></div><div class="barrow"><span>Excellent</span><div class="bar"><i style="width:80%"></i></div><b class="mono">40% → $80</b></div><div class="barrow"><span>Good</span><div class="bar"><i style="width:60%"></i></div><b class="mono">30% → $60</b></div><div class="barrow"><span>Fair</span><div class="bar"><i style="width:40%"></i></div><b class="mono">20% → $40</b></div>
+  <p class="mut" style="margin-top:10px">Sellers can price above or below the suggestion, and set an offer floor at 80% of list.</p></div>
+</div></section>
+<section class="screen" id="scr-sellers" aria-label="Sellers"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Sellers</h2><p>8,000 sellers: closet sellers, thrift and vintage boutiques, consignment shops and brand resale programmes. Duplicate seller IDs are refused in the register. Demo data.</p></div><div class="card tagcard reveal"><h3>Sellers register</h3><p class="mut">8,000 sellers; hero seller Ruma’s Closet (demo, Dhaka) sold 50 items for $2,000 GMV this month. Duplicate seller IDs are refused. Demo data.</p>
+<div class="tools"><input id="sellers-q" placeholder="Search register…" aria-label="Search sellers">
+<select id="sellers-f" aria-label="Filter sellers"><option value="">All statuses</option><option>New</option><option>Verified</option><option>Top seller</option><option>Paused</option></select>
+<button class="btn ghost sm" data-sort="sellers">Sort by value</button>
+<button class="btn ghost sm" data-csv="sellers">Export CSV</button></div>
+<div id="sellers-table"></div>
+<div class="addrow"><input id="sellers-newid" placeholder="New ID e.g. SELLERS-900">
+<input id="sellers-newname" placeholder="Name / note"><input id="sellers-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="sellers">Add row</button></div>
+<p class="msg" id="sellers-msg" role="status"></p></div>
+<div class="card tagcard reveal" style="margin-top:16px"><h3>Hero seller</h3>
+<p class="mut" style="line-height:1.65">Ruma’s Closet (demo, Dhaka) sold 50 items at a $40 average = $2,000 GMV; commission $400 (20%), payout $1,600 (80%).</p>
+<button class="btn sm" data-go="seller" style="margin-top:12px">Ruma’s Closet detail</button></div></section>
+<section class="screen" id="scr-seller" aria-label="Seller Detail & Payouts"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Seller detail & payouts — Ruma’s Closet (demo, Dhaka)</h2><p>The hero seller, worked openly: 50 items sold, $2,000 GMV, $400 commission, $1,600 payout balance. Minimum payout $20; requests over balance are refused. Demo data.</p></div>
+<div class="grid g2">
+ <div class="receipt reveal"><h3>🏷 SEL-2291 · Ruma’s Closet (demo, Dhaka)</h3>
+  <div class="stitchline" style="margin:12px 0"></div>
+  <table><tr><th>LINE</th><th>MATHS</th><th style="text-align:right">AMOUNT</th></tr>
+  <tr><td>Items sold</td><td class="mono">50 items × $40 average</td><td class="mono" style="text-align:right">$2,000 GMV</td></tr>
+  <tr><td>Platform commission</td><td class="mono">20% of $2,000</td><td class="mono" style="text-align:right">−$400</td></tr>
+  <tr><td><b>Payout balance</b></td><td class="mono">$2,000 − $400</td><td class="mono" style="text-align:right"><b>$1,600</b></td></tr></table>
+  <p class="mut" style="margin-top:12px">Status: <span class="tag hot">Top seller</span> · one of 8,000 sellers sharing $384,000 in payouts this month. Demo data, fictional person.</p></div>
+ <div class="card tagcard reveal"><h3>Request payout (demo guards)</h3>
+  <p class="mut" style="line-height:1.6">Balance $1,600, minimum payout $20. A request over balance is refused; a request below the $20 minimum is refused.</p>
+  <div class="labrow" style="margin-top:12px"><input id="payoutAmt" placeholder="Payout $ (balance $1,600, min $20)" inputmode="numeric" value="1600"><button class="btn sm rustb" id="payoutBtn">Request payout</button></div>
+  <p class="msg" id="payoutMsg" role="status"></p>
+  <p class="mut" style="margin-top:6px">Payout rails are demo only in this kit — bKash/Nagad shown as demo checkout rails, no real money moves.</p></div>
+</div></section>
+<section class="screen" id="scr-orders" aria-label="Orders"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Orders</h2><p>12,000 orders, GMV $480,000, average item $40, sell-through 20% of 60,000 live listings. Every order carries buyer protection. Demo data.</p></div><div class="card tagcard reveal"><h3>Orders register</h3><p class="mut">12,000 orders this month, GMV $480,000, average item $40. Sell-through 12,000 of 60,000 live listings = 20%. Demo data.</p>
+<div class="tools"><input id="orders-q" placeholder="Search register…" aria-label="Search orders">
+<select id="orders-f" aria-label="Filter orders"><option value="">All statuses</option><option>Paid</option><option>Packed</option><option>Shipped</option><option>Delivered</option><option>Returned</option></select>
+<button class="btn ghost sm" data-sort="orders">Sort by value</button>
+<button class="btn ghost sm" data-csv="orders">Export CSV</button></div>
+<div id="orders-table"></div>
+<div class="addrow"><input id="orders-newid" placeholder="New ID e.g. ORDERS-900">
+<input id="orders-newname" placeholder="Name / note"><input id="orders-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="orders">Add row</button></div>
+<p class="msg" id="orders-msg" role="status"></p></div></section>
+<section class="screen" id="scr-order" aria-label="Order Detail"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Order detail — ORD-2291</h2><p>The hero order with every taka accounted for: item, buyer protection, shipping, commission and seller payout. Demo data.</p></div>
+<div class="grid g2">
+ <div class="receipt reveal"><h3>🏷 ORD-2291 · Vintage denim jacket (demo)</h3>
+  <div class="stitchline" style="margin:12px 0"></div>
+  <table><tr><th>LINE</th><th>MATHS</th><th style="text-align:right">AMOUNT</th></tr>
+  <tr><td>Item price</td><td class="mono">Excellent grade, authenticated</td><td class="mono" style="text-align:right">$80</td></tr>
+  <tr><td>Buyer protection fee</td><td class="mono">5% of $80</td><td class="mono" style="text-align:right">$4</td></tr>
+  <tr><td>Shipping (demo)</td><td class="mono">prepaid label</td><td class="mono" style="text-align:right">$6</td></tr>
+  <tr><td><b>Buyer pays</b></td><td class="mono">$80 + $4 + $6</td><td class="mono" style="text-align:right"><b>$90</b></td></tr>
+  <tr><td>Seller payout</td><td class="mono">$80 − 20% commission ($16)</td><td class="mono" style="text-align:right">$64</td></tr></table>
+  <p class="mut" style="margin-top:12px">Status: <span class="tag cool">Delivered</span> · condition matched the listing photos, no dispute. Demo data.</p></div>
+ <div class="card tagcard reveal"><h3>Order actions (demo guards)</h3>
+  <p class="mut" style="line-height:1.6">A refund cannot release before a returned item is received and inspected — the honest sequence protects both sides.</p>
+  <button class="btn sm" id="refundBtn" style="margin-top:14px">Release refund now</button>
+  <button class="btn sm ghost" id="inspectBtn" style="margin-top:14px">Mark return inspected</button>
+  <p class="msg" id="refundMsg" role="status"></p>
+  <p class="mut" style="margin-top:8px">Returns run at 600 this month (5.0% of orders); disputes at 240 (2.0%).</p></div>
+</div></section>
+<section class="screen" id="scr-offers" aria-label="Offers & Negotiation"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Offers & negotiation</h2><p>20,000 offers: accepted 8,000 (40%), declined 7,000 (35%), expired 5,000 (25%). Seller floors keep negotiation honest — offers below floor are refused before they reach the seller. Demo data.</p></div><div class="card tagcard reveal"><h3>Offers & negotiation register</h3><p class="mut">20,000 offers this month: accepted 8,000 (40%), declined 7,000 (35%), expired 5,000 (25%). Offers below a seller floor are refused. Demo data.</p>
+<div class="tools"><input id="offers-q" placeholder="Search register…" aria-label="Search offers">
+<select id="offers-f" aria-label="Filter offers"><option value="">All statuses</option><option>Pending</option><option>Accepted</option><option>Declined</option><option>Expired</option></select>
+<button class="btn ghost sm" data-sort="offers">Sort by value</button>
+<button class="btn ghost sm" data-csv="offers">Export CSV</button></div>
+<div id="offers-table"></div>
+<div class="addrow"><input id="offers-newid" placeholder="New ID e.g. OFFERS-900">
+<input id="offers-newname" placeholder="Name / note"><input id="offers-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="offers">Add row</button></div>
+<p class="msg" id="offers-msg" role="status"></p></div>
+<div class="card tagcard reveal" style="margin-top:16px"><h3>Offer funnel</h3>
+<div class="barrow"><span>Offers sent</span><div class="bar"><i style="width:100%"></i></div><b class="mono">20,000</b></div><div class="barrow"><span>Accepted</span><div class="bar"><i style="width:40%"></i></div><b class="mono">8,000 · 40%</b></div><div class="barrow"><span>Declined</span><div class="bar"><i style="width:35%"></i></div><b class="mono">7,000 · 35%</b></div><div class="barrow"><span>Expired</span><div class="bar"><i style="width:25%"></i></div><b class="mono">5,000 · 25%</b></div></div></section>
+<section class="screen" id="scr-disputes" aria-label="Buyer Protection & Trust"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Buyer protection, disputes & trust</h2><p>240 disputes = 2.0% of 12,000 orders: buyer won 144 (60%), seller won 72 (30%), pending 24 (10%). Buyer protection fee is 5% of item price. Trust & safety moderation sits in the same desk. Demo data.</p></div><div class="card tagcard reveal"><h3>Buyer protection & disputes register</h3><p class="mut">240 disputes = 2.0% of 12,000 orders: resolved for buyer 144 (60%), for seller 72 (30%), pending 24 (10%). Demo data.</p>
+<div class="tools"><input id="disputes-q" placeholder="Search register…" aria-label="Search disputes">
+<select id="disputes-f" aria-label="Filter disputes"><option value="">All statuses</option><option>Pending</option><option>Buyer won</option><option>Seller won</option><option>Closed</option></select>
+<button class="btn ghost sm" data-sort="disputes">Sort by value</button>
+<button class="btn ghost sm" data-csv="disputes">Export CSV</button></div>
+<div id="disputes-table"></div>
+<div class="addrow"><input id="disputes-newid" placeholder="New ID e.g. DISPUTES-900">
+<input id="disputes-newname" placeholder="Name / note"><input id="disputes-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="disputes">Add row</button></div>
+<p class="msg" id="disputes-msg" role="status"></p></div><div style="margin-top:16px"></div><div class="card tagcard reveal"><h3>Trust & safety moderation register</h3><p class="mut">Counterfeit reports, spam listings and repeat offenders in one queue. Authentication fails (1,500 this month, 10%) never reach the catalogue. Demo data.</p>
+<div class="tools"><input id="moderation-q" placeholder="Search register…" aria-label="Search moderation">
+<select id="moderation-f" aria-label="Filter moderation"><option value="">All statuses</option><option>Reviewing</option><option>Warned</option><option>Cleared</option><option>Banned</option></select>
+<button class="btn ghost sm" data-sort="moderation">Sort by value</button>
+<button class="btn ghost sm" data-csv="moderation">Export CSV</button></div>
+<div id="moderation-table"></div>
+<div class="addrow"><input id="moderation-newid" placeholder="New ID e.g. MODERATION-900">
+<input id="moderation-newname" placeholder="Name / note"><input id="moderation-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="moderation">Add row</button></div>
+<p class="msg" id="moderation-msg" role="status"></p></div></section>
+<section class="screen" id="scr-shipping" aria-label="Shipping & Labels"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Shipping & labels</h2><p>Prepaid labels for 12,000 orders; hero parcel shipping $6 (demo). Tracking states advance from label ready to delivered. Demo data.</p></div><div class="card tagcard reveal"><h3>Shipping & labels register</h3><p class="mut">12,000 orders shipped with prepaid labels; buyer pays $6 demo shipping on the hero order. Demo data.</p>
+<div class="tools"><input id="shipping-q" placeholder="Search register…" aria-label="Search shipping">
+<select id="shipping-f" aria-label="Filter shipping"><option value="">All statuses</option><option>Label ready</option><option>In transit</option><option>Delivered</option><option>Returned</option></select>
+<button class="btn ghost sm" data-sort="shipping">Sort by value</button>
+<button class="btn ghost sm" data-csv="shipping">Export CSV</button></div>
+<div id="shipping-table"></div>
+<div class="addrow"><input id="shipping-newid" placeholder="New ID e.g. SHIPPING-900">
+<input id="shipping-newname" placeholder="Name / note"><input id="shipping-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="shipping">Add row</button></div>
+<p class="msg" id="shipping-msg" role="status"></p></div></section>
+<section class="screen" id="scr-returns" aria-label="Returns"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Returns — condition mismatch</h2><p>600 returns = 5.0% of 12,000 orders. Condition mismatch is the top reason; refunds release only after inspection, and good items are relisted. Demo data.</p></div><div class="card tagcard reveal"><h3>Returns register — condition mismatch</h3><p class="mut">600 returns = 5.0% of 12,000 orders, mostly condition mismatch. Refund releases only after the item is received back. Demo data.</p>
+<div class="tools"><input id="returns-q" placeholder="Search register…" aria-label="Search returns">
+<select id="returns-f" aria-label="Filter returns"><option value="">All statuses</option><option>Requested</option><option>Inspecting</option><option>Refund issued</option><option>Relisted</option><option>Refused</option></select>
+<button class="btn ghost sm" data-sort="returns">Sort by value</button>
+<button class="btn ghost sm" data-csv="returns">Export CSV</button></div>
+<div id="returns-table"></div>
+<div class="addrow"><input id="returns-newid" placeholder="New ID e.g. RETURNS-900">
+<input id="returns-newname" placeholder="Name / note"><input id="returns-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="returns">Add row</button></div>
+<p class="msg" id="returns-msg" role="status"></p></div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card tagcard kpi tilt reveal"><div class="lab">Return rate</div><div class="val">5.0%</div><div class="sub">600 returns of 12,000 orders (demo).</div></div><div class="card tagcard kpi tilt reveal"><div class="lab">Dispute rate</div><div class="val">2.0%</div><div class="sub">240 disputes of 12,000 orders (demo).</div></div><div class="card tagcard kpi tilt reveal"><div class="lab">Buyer protection</div><div class="val">5%</div><div class="sub">Fee on item price funds refunds — $4 on the $80 hero jacket.</div></div>
+</div></section>
+<section class="screen" id="scr-payouts" aria-label="Payouts & Fees"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Payouts & fees</h2><p>GMV $480,000 splits openly: seller payouts $384,000 (80%), platform commission $96,000 (20%). Minimum payout $20; over-balance and below-minimum requests are refused on the seller screen. Demo data.</p></div><div class="card tagcard reveal"><h3>Payouts & fees register</h3><p class="mut">Seller payouts $384,000 = 80% of $480,000 GMV; platform commission 20% = $96,000. Minimum payout $20. Demo data.</p>
+<div class="tools"><input id="payouts-q" placeholder="Search register…" aria-label="Search payouts">
+<select id="payouts-f" aria-label="Filter payouts"><option value="">All statuses</option><option>Pending</option><option>Paid</option><option>Held</option><option>Failed</option></select>
+<button class="btn ghost sm" data-sort="payouts">Sort by value</button>
+<button class="btn ghost sm" data-csv="payouts">Export CSV</button></div>
+<div id="payouts-table"></div>
+<div class="addrow"><input id="payouts-newid" placeholder="New ID e.g. PAYOUTS-900">
+<input id="payouts-newname" placeholder="Name / note"><input id="payouts-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="payouts">Add row</button></div>
+<p class="msg" id="payouts-msg" role="status"></p></div>
+<div class="card tagcard reveal" style="margin-top:16px"><h3>Fee split — $480,000 GMV</h3>
+<div class="barrow"><span>Seller payouts</span><div class="bar"><i style="width:100%"></i></div><b class="mono">$384,000 · 80%</b></div><div class="barrow"><span>Commission</span><div class="bar"><i style="width:25%"></i></div><b class="mono">$96,000 · 20%</b></div>
+<p class="mut" style="margin-top:10px">Hero seller check: $2,000 GMV → $400 commission → $1,600 payout. Hero item check: $80 → $16 → $64.</p></div></section>
+<section class="screen" id="scr-promotions" aria-label="Promotions & Drops"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Promotions & drops</h2><p>Weekend vintage drops, grade sales and seller spotlights keep the rail moving. Duplicate promotion codes are refused. Demo data.</p></div><div class="card tagcard reveal"><h3>Promotions & drops register</h3><p class="mut">Weekend drops, condition-grade sales and seller spotlights. Demo coupon ABAR10 takes 10% off the kit on the pricing screen. Demo data.</p>
+<div class="tools"><input id="promotions-q" placeholder="Search register…" aria-label="Search promotions">
+<select id="promotions-f" aria-label="Filter promotions"><option value="">All statuses</option><option>Live</option><option>Scheduled</option><option>Paused</option><option>Expired</option></select>
+<button class="btn ghost sm" data-sort="promotions">Sort by value</button>
+<button class="btn ghost sm" data-csv="promotions">Export CSV</button></div>
+<div id="promotions-table"></div>
+<div class="addrow"><input id="promotions-newid" placeholder="New ID e.g. PROMOTIONS-900">
+<input id="promotions-newname" placeholder="Name / note"><input id="promotions-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="promotions">Add row</button></div>
+<p class="msg" id="promotions-msg" role="status"></p></div></section>
+<section class="screen" id="scr-analytics" aria-label="Analytics & Sustainability"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Analytics & sustainability</h2><p>GMV $480,000 (Women $240,000 · Men $144,000 · Kids $48,000 · Accessories $48,000), sell-through 20%, authentication pass 90%, dispute rate 2.0%. Sustainability figures are demo-labelled estimates. Demo data.</p></div>
+<div class="grid g2">
+ <div class="card tagcard reveal"><h3>Category GMV</h3>
+ <div class="barrow"><span>Women</span><div class="bar"><i style="width:100%"></i></div><b class="mono">$240,000 · 50%</b></div><div class="barrow"><span>Men</span><div class="bar"><i style="width:60%"></i></div><b class="mono">$144,000 · 30%</b></div><div class="barrow"><span>Kids</span><div class="bar"><i style="width:20%"></i></div><b class="mono">$48,000 · 10%</b></div><div class="barrow"><span>Accessories</span><div class="bar"><i style="width:20%"></i></div><b class="mono">$48,000 · 10%</b></div>
+  <p class="mut" style="margin-top:10px">Take-rate check: $96,000 commission ÷ $480,000 GMV = 20%.</p></div>
+ <div class="card tagcard reveal"><h3>Sustainability (demo estimates)</h3>
+  <p class="mut" style="line-height:1.7">Demo factors, labelled as estimates: each resold item saves 2.5 kg CO₂ and 500 litres of water versus buying new (demo).</p>
+ <div class="barrow"><span>CO₂ saved</span><div class="bar"><i style="width:100%"></i></div><b class="mono">12,000 × 2.5 kg = 30,000 kg</b></div><div class="barrow"><span>Water saved</span><div class="bar"><i style="width:100%"></i></div><b class="mono">12,000 × 500 L = 6,000,000 L</b></div><div class="barrow"><span>Items reloved</span><div class="bar"><i style="width:60%"></i></div><b class="mono">12,000 orders this month</b></div>
+  <p class="mut" style="margin-top:10px">Always label impact factors as demo estimates until your marketplace measures its own.</p></div>
+</div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card tagcard kpi tilt reveal"><div class="lab">Sell-through</div><div class="val">20%</div><div class="sub">12,000 sold of 60,000 live listings.</div></div><div class="card tagcard kpi tilt reveal"><div class="lab">Auth pass rate</div><div class="val">90%</div><div class="sub">13,500 passed of 15,000 checked.</div></div><div class="card tagcard kpi tilt reveal"><div class="lab">Offer acceptance</div><div class="val">40%</div><div class="sub">8,000 accepted of 20,000 offers.</div></div>
+</div></section>
+<section class="screen" id="scr-notifications" aria-label="Notifications EN/বাংলা"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Notifications EN/বাংলা</h2><p>Sold, payout and grading notices in English and Bangla, so Dhaka sellers read marketplace mail in their own language. Demo copy.</p></div>
+<div class="grid g2">
+ <div class="letter reveal"><h3>Item sold — English (demo)</h3>
+  <p>Assalamu alaikum, Ruma — your vintage denim jacket (demo) sold for $80. Commission $16 (20%), your payout $64. Your balance is now $1,600 from 50 items sold.</p></div>
+ <div class="letter reveal"><h3>পণ্য বিক্রি — বাংলা (ডেমো)</h3>
+  <p>আসসালামু আলাইকুম, রুমা — আপনার ভিনটেজ ডেনিম জ্যাকেট (ডেমো) $80-তে বিক্রি হয়েছে। কমিশন $16 (20%), আপনার পেআউট $64। 50টি পণ্য বিক্রি করে আপনার ব্যালান্স এখন $1,600।</p></div>
+ <div class="letter reveal"><h3>Grading result — English (demo)</h3>
+  <p>Good news: 12,000 of 15,000 intake items (80%) were accepted this month. Items graded below Fair are returned with care tips, never listed.</p></div>
+ <div class="letter reveal"><h3>গ্রেডিং ফলাফল — বাংলা (ডেমো)</h3>
+  <p>সুখবর: এই মাসে 15,000টি পণ্যের মধ্যে 12,000টি (80%) গৃহীত হয়েছে। Fair-এর নিচের গ্রেডের পণ্য যত্নের টিপসসহ ফেরত দেওয়া হয়, কখনো তালিকাভুক্ত হয় না।</p></div>
+</div></section>
+<section class="screen" id="scr-labs" aria-label="Abar Labs"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Abar Labs — open maths</h2><p>Seven worked calculations with every formula shown. Change the inputs and recalculate; invalid inputs (negative, zero divisors, impossible rates) are refused. Demo figures.</p></div><div class="labgrid"><div class="card tagcard lab reveal"><h3>1 · Commission & payout split</h3><p class="mut">20% commission, 80% to the seller.</p>
+<div class="formula">$480,000 GMV → commission $96,000 · payouts $384,000</div>
+<div class="labrow"><input id="labGmv" value="480000" aria-label="GMV $" placeholder="GMV $"><input id="labRate" value="20" aria-label="Commission %" placeholder="Commission %"><button class="btn sm" data-lab="0">Calculate</button></div>
+<p class="msg" id="labMsg0" role="status"></p></div><div class="card tagcard lab reveal"><h3>2 · Sell-through rate</h3><p class="mut">Sold share of live listings.</p>
+<div class="formula">12,000 ÷ 60,000 = 20%</div>
+<div class="labrow"><input id="labSold" value="12000" aria-label="Sold" placeholder="Sold"><input id="labLive" value="60000" aria-label="Live listings" placeholder="Live listings"><button class="btn sm" data-lab="1">Calculate</button></div>
+<p class="msg" id="labMsg1" role="status"></p></div><div class="card tagcard lab reveal"><h3>3 · Authentication pass rate</h3><p class="mut">Passed share of checked items.</p>
+<div class="formula">13,500 ÷ 15,000 = 90%</div>
+<div class="labrow"><input id="labPass" value="13500" aria-label="Passed" placeholder="Passed"><input id="labChecked" value="15000" aria-label="Checked" placeholder="Checked"><button class="btn sm" data-lab="2">Calculate</button></div>
+<p class="msg" id="labMsg2" role="status"></p></div><div class="card tagcard lab reveal"><h3>4 · Discount vs retail</h3><p class="mut">How far below retail a resale price sits.</p>
+<div class="formula">($200 − $80) ÷ $200 = 60% below retail</div>
+<div class="labrow"><input id="labRetail" value="200" aria-label="Retail $" placeholder="Retail $"><input id="labResale" value="80" aria-label="Resale $" placeholder="Resale $"><button class="btn sm" data-lab="3">Calculate</button></div>
+<p class="msg" id="labMsg3" role="status"></p></div><div class="card tagcard lab reveal"><h3>5 · CO₂ saved (demo factor)</h3><p class="mut">Demo estimate: 2.5 kg CO₂ saved per resold item.</p>
+<div class="formula">12,000 items × 2.5 kg = 30,000 kg CO₂ (demo)</div>
+<div class="labrow"><input id="labItems" value="12000" aria-label="Items" placeholder="Items"><input id="labCo2" value="2.5" aria-label="kg per item" placeholder="kg per item"><button class="btn sm" data-lab="4">Calculate</button></div>
+<p class="msg" id="labMsg4" role="status"></p></div><div class="card tagcard lab reveal"><h3>6 · Take-rate check</h3><p class="mut">Commission as a share of GMV.</p>
+<div class="formula">$96,000 ÷ $480,000 = 20% take rate</div>
+<div class="labrow"><input id="labComm" value="96000" aria-label="Commission $" placeholder="Commission $"><input id="labGmv2" value="480000" aria-label="GMV $" placeholder="GMV $"><button class="btn sm" data-lab="5">Calculate</button></div>
+<p class="msg" id="labMsg5" role="status"></p></div><div class="card tagcard lab reveal"><h3>7 · Dispute & return rates</h3><p class="mut">Trust health in two numbers.</p>
+<div class="formula">Disputes 240 ÷ 12,000 = 2.0% · returns 600 ÷ 12,000 = 5.0%</div>
+<div class="labrow"><input id="labDisp" value="240" aria-label="Disputes" placeholder="Disputes"><input id="labOrders" value="12000" aria-label="Orders" placeholder="Orders"><button class="btn sm" data-lab="6">Calculate</button></div>
+<p class="msg" id="labMsg6" role="status"></p></div></div></section>
+<section class="screen" id="scr-letters" aria-label="Letters & Help EN/বাংলা"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Letters & help EN/বাংলা</h2><p>Ready-to-send seller letters in English and Bangla, plus a searchable help desk with an honest empty state. Demo copy quoting demo figures.</p></div>
+<div class="grid g2">
+ <div class="letter reveal"><h3>Welcome letter — English (demo)</h3>
+  <p>Assalamu alaikum and welcome to ABAR. Send us a clean-out bag, we grade and authenticate every item, price it by condition (Excellent = 40% of retail), and you keep 80% of every sale. Loved once, loved again — your closet earns while clothes live longer.</p></div>
+ <div class="letter reveal"><h3>স্বাগতম চিঠি — বাংলা (ডেমো)</h3>
+  <p>আসসালামু আলাইকুম, ABAR-এ স্বাগতম। ক্লিন-আউট ব্যাগ পাঠান, আমরা প্রতিটি পণ্য গ্রেড ও যাচাই করি, অবস্থা অনুযায়ী দাম ঠিক করি (Excellent = খুচরা দামের 40%), আর প্রতিটি বিক্রির 80% আপনার। একবার ভালোবাসা, আবার ভালোবাসা — আপনার আলমারি আয় করবে, পোশাক বাঁচবে আরও দিন।</p></div>
+</div>
+<div class="card tagcard reveal" style="margin-top:16px"><h3>Help &amp; FAQ</h3>
+ <input id="faqQ" placeholder="Search help… e.g. grading, payout, offer floor" aria-label="Search help">
+ <div id="faqOut" style="margin-top:8px"></div></div></section>
+<section class="screen" id="scr-phone" aria-label="Phone App"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Phone app</h2><p>The buyer-and-seller companion: shop the rail, sell from a bag, track orders and payouts in a pocket shell with working tabs. Demo data.</p></div>
+<div class="phone reveal"><div class="notch"></div>
+ <p class="mut" style="font-size:12.5px;font-weight:700">ABAR · Ruma’s Closet (demo)</p>
+ <h3 style="font-size:26px;margin:4px 0 12px" id="phoneTitle">Shop</h3>
+ <div id="phoneBody"></div>
+ <div class="phoneTabs">
+  <button class="phoneTab on" data-ptab="shop">Shop</button>
+  <button class="phoneTab" data-ptab="sell">Sell</button>
+  <button class="phoneTab" data-ptab="orders">Orders</button>
+  <button class="phoneTab" data-ptab="payout">Payout</button>
+ </div>
+ <p class="msg" id="phoneMsg" role="status"></p></div></section>
+<section class="screen" id="scr-pricing" aria-label="Kit Pricing & Checkout"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Kit pricing & demo checkout</h2><p>ABAR itself: $87 list, Launch Offer −20% = $69.60, demo coupon ABAR10 → $62.64. Agency/Business licence includes full source code. Figma file in preparation for this kit (honest status). The buyer customization guide is included with delivery.</p></div>
+<div class="grid g3">
+ <div class="card pricecard tagcard reveal"><div class="lab mono mut">PERSONAL</div>
+  <div class="amt">$69.60</div><p class="mut"><span class="strike">$87</span> · Launch Offer −20%</p>
+  <ul class="ticklist" style="text-align:left;margin-top:12px"><li>24 screens, dark + light</li><li>EN/Bangla toggle</li><li>Buyer customization guide included with delivery</li></ul></div>
+ <div class="card pricecard tagcard reveal"><div class="lab mono mut">AGENCY / BUSINESS</div>
+  <div class="amt">$69.60</div><p class="mut"><span class="strike">$87</span> · Launch Offer −20%</p>
+  <ul class="ticklist" style="text-align:left;margin-top:12px"><li>Agency/Business licence includes full source code</li><li>Use in client projects</li><li>CUSTOMIZE block for fast rebrand</li></ul></div>
+ <div class="card pricecard tagcard reveal"><div class="lab mono mut">FIGMA</div>
+  <div class="amt" style="font-size:30px;padding:9px 0">In preparation</div>
+  <p class="mut">Figma file in preparation for this kit — HTML is the deliverable today, stated honestly.</p>
+  <ul class="ticklist" style="text-align:left;margin-top:12px"><li>No fake reviews — reviews wall below is honestly empty</li><li>Demo checkout, no real payment</li></ul></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+ <div class="card tagcard reveal"><h3>Demo checkout</h3>
+  <p class="mut" style="line-height:1.6">Cart: ABAR kit × 1 — <b>$87</b> → Launch Offer −20% = <b>$69.60</b> → ABAR10 = <b>$62.64</b>. At demo rate 124: $87 = ৳10,788 · $69.60 = ৳8,630. Rails (demo only): bKash · Nagad · card.</p>
+  <div class="labrow" style="margin-top:12px"><input id="coCode" placeholder="Coupon code e.g. ABAR10"><button class="btn sm ghost" id="coApply">Apply coupon</button></div>
+  <div class="labrow" style="margin-top:10px"><input id="coEmail" placeholder="Email for delivery (demo)"></div>
+  <div class="labrow" style="margin-top:10px"><input id="coMobile" placeholder="BD mobile e.g. 01712345678"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+   <button class="btn" id="coPayBtn">Pay $69.60 (demo)</button>
+   <button class="btn ghost sm" id="coClear">Clear cart</button></div>
+  <p class="msg" id="coMsg" role="status"></p></div>
+ <div class="card tagcard reveal"><h3>Reviews</h3>
+  <p class="mut" style="line-height:1.7">Honest empty state: no reviews yet for ABAR. We do not publish fake reviews — this wall fills only with real buyer words after real sales.</p>
+  <div class="stitchline" style="margin:14px 0"></div>
+  <p class="mut">What buyers get today: 24-screen HTML kit, CUSTOMIZE markers, buyer customization guide included with delivery, Agency/Business source code. Figma in preparation.</p></div>
+</div></section>
+<section class="screen" id="scr-settings" aria-label="Settings"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Settings</h2><p>Theme, language, currency and the signature mascot — all persisted on this device. The crystal mascot is removable: turn it off here, or delete its marked code block.</p></div>
+<div class="card tagcard reveal"><h3>Preferences</h3>
+ <label class="switch"><input type="checkbox" id="mascotToggle" checked> Show signature crystal mascot (removable)</label>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+  <button class="btn ghost sm" id="setTheme">Toggle dark / light</button>
+  <button class="btn ghost sm" id="setLang">EN / বাংলা</button>
+  <button class="btn ghost sm" id="setCur">USD / BDT (demo rate 124)</button></div>
+ <p class="msg" id="setMsg" role="status"></p>
+ <p class="mut" style="line-height:1.7">Rebranding: open the file and edit the CUSTOMIZE block at the very top — brand name, logo text, fonts, demo prices and light/dark colours live there. The buyer customization guide included with delivery walks through it step by step.</p></div></section>
+<section class="screen" id="scr-signin" aria-label="Demo Sign-In"><div class="scrhead"><div class="stitchline" aria-hidden="true"></div><h2>Demo sign-in</h2><p>A demo gate for the kit preview. The demo one-time code is 229229 — a wrong demo one-time code is refused. No real account, no real data.</p></div>
+<div class="card tagcard reveal" style="max-width:520px"><h3>Sign in (demo)</h3>
+ <p class="mut" style="line-height:1.6">Enter the demo one-time code <b class="mono">229229</b> to open the overview.</p>
+ <div class="labrow" style="margin-top:12px"><input id="otp" placeholder="6-digit demo code" inputmode="numeric">
+ <button class="btn sm" id="otpBtn">Sign in</button></div>
+ <p class="msg" id="otpMsg" role="status"></p></div></section>
+
+</main>
+</div>
+</div>
+<div class="buybar"><div><div class="p" id="buyPrice">$69.60 <span class="strike" style="font-size:14px">$87</span></div>
+<div class="s">Launch Offer −20% · demo rate 124</div></div>
+<button class="btn sm" data-go="pricing">Get ABAR</button></div>
+<nav class="phonenav" aria-label="Phone navigation">
+ <button data-go="overview" class="pnav on">❧ Home</button>
+ <button data-go="listings" class="pnav">🏷 Rail</button>
+ <button data-go="intake" class="pnav">♺ Sell</button>
+ <button data-go="labs" class="pnav">ƒx Labs</button>
+ <button data-go="pricing" class="pnav">◆ Pricing</button>
+</nav>
+<!-- ===== FORGE SIGNATURE MASCOT START — removable: hide in Settings or delete this whole block ===== -->
+<div id="mascot" aria-hidden="true" style="position:fixed;right:16px;bottom:96px;z-index:64;width:52px;height:64px;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(30,61,47,.4))">
+ <svg viewBox="0 0 52 64" width="52" height="64"><defs><linearGradient id="crys" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0" stop-color="#d9f2e2"/><stop offset=".55" stop-color="#7a8b3d"/><stop offset="1" stop-color="#c1502e"/></linearGradient></defs>
+ <polygon points="26,2 46,22 38,58 14,58 6,22" fill="url(#crys)" opacity=".92" stroke="#22301f" stroke-width="2"/>
+ <polygon points="26,2 34,22 26,58 18,22" fill="#ffffff" opacity=".35"/>
+ <circle cx="20" cy="30" r="2.6" fill="#22301f"/><circle cx="32" cy="30" r="2.6" fill="#22301f"/>
+ <path d="M20 40 Q26 45 32 40" stroke="#22301f" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+</div>
+<!-- ===== FORGE SIGNATURE MASCOT END ===== -->
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function msg(id,text,good){var e=$(id);if(!e)return;e.textContent=text;e.className='msg '+(good?'good':'bad');}
+function fmt(n){return n.toLocaleString('en-US');}
+function money(n){return '$'+fmt(Math.round(n*100)/100);}
+
+/* navigation */
+function show(id){
+  $$('.screen').forEach(function(s){s.classList.toggle('on',s.id==='scr-'+id);});
+  $$('#dock button').forEach(function(b){b.classList.toggle('on',b.dataset.go===id);});
+  $$('.pnav').forEach(function(b){b.classList.toggle('on',b.dataset.go===id);});
+  $('dir').classList.remove('open');
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+  reveal();
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-go]'):null;
+  if(b)show(b.dataset.go);
+});
+$('dirBtn').addEventListener('click',function(){$('dir').classList.add('open');});
+$('dirClose').addEventListener('click',function(){$('dir').classList.remove('open');});
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dir').classList.toggle('open');}
+  if(e.key==='Escape')$('dir').classList.remove('open');
+});
+
+/* reveal + tilt + sparkle */
+function reveal(){
+  $$('.reveal').forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight+80)el.classList.add('in');
+  });
+}
+window.addEventListener('scroll',reveal,{passive:true});
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced){
+  $$('.tilt').forEach(function(el){
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*12)+'deg) translateZ(6px)';
+    });
+    el.addEventListener('pointerleave',function(){el.style.transform='';});
+  });
+  var lastSpark=0;
+  document.addEventListener('pointermove',function(e){
+    var now=Date.now(); if(now-lastSpark<140)return; lastSpark=now;
+    var s=document.createElement('span');s.className='spark';
+    s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+    document.body.appendChild(s);setTimeout(function(){s.remove();},720);
+  });
+}
+
+/* registers */
+var REG={"listings": {"rows": [["LST-2291", "Vintage denim jacket (demo) \u2014 Excellent, authenticated", "Excellent", 80], ["LST-2292", "Jamdani-motif saree (demo) \u2014 Like New", "Like New", 65], ["LST-2293", "Wool overcoat (demo) \u2014 Good", "Good", 55], ["LST-2294", "Canvas sneakers (demo) \u2014 Fair, flaws photographed", "Fair", 18], ["LST-2295", "Silk panjabi (demo) \u2014 Excellent", "Excellent", 42]], "statuses": ["Like New", "Excellent", "Good", "Fair", "Sold"]}, "intake": {"rows": [["BAG-2291", "Clean-out bag \u2014 Dhaka seller (demo), 24 items", "Grading", 24], ["BAG-2292", "Clean-out bag \u2014 Chattogram seller (demo), 18 items", "Accepted", 18], ["BAG-2293", "Boutique consignment lot (demo), 120 items", "Accepted", 120], ["BAG-2294", "Clean-out bag \u2014 below-grade items returned (demo)", "Rejected", 9], ["BAG-2295", "Brand resale programme lot (demo), 300 items", "Grading", 300]], "statuses": ["Received", "Grading", "Accepted", "Rejected", "Returned"]}, "grading": {"rows": [["GRD-2291", "Vintage denim jacket (demo) \u2014 stitching, labels, hardware checked", "Passed", 80], ["GRD-2292", "Designer-style handbag (demo) \u2014 serial and lining check", "In review", 140], ["GRD-2293", "Running shoes (demo) \u2014 sole wear graded Good", "Passed", 38], ["GRD-2294", "Logo tee (demo) \u2014 print and label mismatch", "Failed", 0], ["GRD-2295", "Evening dress (demo) \u2014 seams and zip checked", "Passed", 95]], "statuses": ["Queued", "In review", "Passed", "Failed"]}, "sellers": {"rows": [["SEL-2291", "Ruma\u2019s Closet (demo, Dhaka) \u2014 50 items sold", "Top seller", 2000], ["SEL-2292", "Thrift Corner (demo, Chattogram) \u2014 boutique", "Verified", 1450], ["SEL-2293", "Vintage Vault BD (demo, Dhaka) \u2014 vintage", "Verified", 1180], ["SEL-2294", "Campus Closet (demo, Rajshahi) \u2014 student seller", "New", 320], ["SEL-2295", "Heritage Hangers (demo, Sylhet) \u2014 consignment", "Verified", 860]], "statuses": ["New", "Verified", "Top seller", "Paused"]}, "orders": {"rows": [["ORD-2291", "Vintage denim jacket (demo) \u2014 buyer protection on", "Delivered", 80], ["ORD-2292", "Jamdani-motif saree (demo)", "Shipped", 65], ["ORD-2293", "Wool overcoat (demo)", "Paid", 55], ["ORD-2294", "Canvas sneakers (demo)", "Delivered", 18], ["ORD-2295", "Silk panjabi (demo)", "Packed", 42]], "statuses": ["Paid", "Packed", "Shipped", "Delivered", "Returned"]}, "offers": {"rows": [["OFF-2291", "Offer on vintage denim jacket (demo) \u2014 floor $64", "Accepted", 72], ["OFF-2292", "Offer on wool overcoat (demo) \u2014 floor $44", "Pending", 48], ["OFF-2293", "Offer on silk panjabi (demo) \u2014 floor $34", "Declined", 30], ["OFF-2294", "Offer on evening dress (demo) \u2014 floor $76", "Expired", 70], ["OFF-2295", "Offer on handbag (demo) \u2014 floor $112", "Pending", 120]], "statuses": ["Pending", "Accepted", "Declined", "Expired"]}, "disputes": {"rows": [["DSP-2291", "Condition mismatch claim (demo) \u2014 photos compared", "Pending", 55], ["DSP-2292", "Item not as described (demo) \u2014 refund issued", "Buyer won", 65], ["DSP-2293", "Fit issue, listing accurate (demo)", "Seller won", 42], ["DSP-2294", "Suspected counterfeit report (demo) \u2014 re-authentication", "Pending", 140], ["DSP-2295", "Late delivery claim (demo)", "Buyer won", 18]], "statuses": ["Pending", "Buyer won", "Seller won", "Closed"]}, "moderation": {"rows": [["MOD-2291", "Counterfeit report queue (demo)", "Reviewing", 140], ["MOD-2292", "Spam listing sweep (demo)", "Cleared", 0], ["MOD-2293", "Repeat below-grade seller warning (demo)", "Warned", 9], ["MOD-2294", "Photo-theft report (demo)", "Reviewing", 65], ["MOD-2295", "Verified boutique badge check (demo)", "Cleared", 120]], "statuses": ["Reviewing", "Warned", "Cleared", "Banned"]}, "shipping": {"rows": [["SHP-2291", "Hero jacket parcel (demo) \u2014 label printed", "Delivered", 6], ["SHP-2292", "Saree parcel (demo) \u2014 courier collected", "In transit", 6], ["SHP-2293", "Overcoat parcel (demo) \u2014 label printed", "Label ready", 6], ["SHP-2294", "Sneakers parcel (demo) \u2014 returned to seller", "Returned", 6], ["SHP-2295", "Panjabi parcel (demo) \u2014 packed", "Label ready", 6]], "statuses": ["Label ready", "In transit", "Delivered", "Returned"]}, "returns": {"rows": [["RET-2291", "Overcoat \u2014 condition mismatch claim (demo)", "Inspecting", 55], ["RET-2292", "Sneakers \u2014 wear not shown in photos (demo)", "Refund issued", 18], ["RET-2293", "Dress \u2014 fit return, resale relisted (demo)", "Relisted", 95], ["RET-2294", "Handbag \u2014 re-authentication on return (demo)", "Inspecting", 140], ["RET-2295", "Tee \u2014 buyer remorse, seller accepted (demo)", "Refund issued", 22]], "statuses": ["Requested", "Inspecting", "Refund issued", "Relisted", "Refused"]}, "payouts": {"rows": [["PAY-2291", "Ruma\u2019s Closet payout (demo) \u2014 50 items", "Paid", 1600], ["PAY-2292", "Thrift Corner payout (demo)", "Paid", 1160], ["PAY-2293", "Vintage Vault BD payout (demo)", "Pending", 944], ["PAY-2294", "Campus Closet payout (demo)", "Paid", 256], ["PAY-2295", "Heritage Hangers payout (demo)", "Pending", 688]], "statuses": ["Pending", "Paid", "Held", "Failed"]}, "promotions": {"rows": [["ABAR10", "Kit demo coupon \u2014 10% off after Launch Offer", "Live", 10], ["DROP-WKND", "Weekend vintage drop (demo)", "Live", 15], ["GRADE-SALE", "Excellent-grade sale (demo)", "Scheduled", 20], ["CAMPUS5", "Campus sellers boost (demo)", "Paused", 5], ["OLD2025", "Expired Eid closet sale (demo)", "Expired", 25]], "statuses": ["Live", "Scheduled", "Paused", "Expired"]}};
+var state={};
+Object.keys(REG).forEach(function(k){state[k]=REG[k].rows.map(function(r){return r.slice();});});
+function render(k){
+  var q=($(k+'-q').value||'').toLowerCase(), f=$(k+'-f').value;
+  var rows=state[k].filter(function(r){
+    return (!f||r[2]===f)&&(!q||(r[0]+' '+r[1]+' '+r[2]).toLowerCase().indexOf(q)>-1);
+  });
+  var box=$(k+'-table');
+  if(!rows.length){box.innerHTML='<p class="mut" style="padding:14px 2px">Honest empty state — no rows match. Clear the search or filter to see the register again.</p>';return;}
+  var html='<table><tr><th>ID</th><th>DETAIL</th><th>STATUS</th><th style="text-align:right">VALUE</th><th></th></tr>';
+  rows.forEach(function(r){
+    html+='<tr><td class="mono"><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td><span class="tag">'+r[2]+'</span></td>'+
+      '<td class="mono" style="text-align:right">'+fmt(r[3])+'</td>'+
+      '<td><button class="btn ghost sm" data-advance="'+k+':'+r[0]+'">Advance</button></td></tr>';
+  });
+  box.innerHTML=html+'</table>';
+}
+Object.keys(REG).forEach(function(k){
+  render(k);
+  $(k+'-q').addEventListener('input',function(){render(k);});
+  $(k+'-f').addEventListener('change',function(){render(k);});
+});
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.sort){var k=t.dataset.sort;
+    state[k].sort(function(a,b){return b[3]-a[3];});render(k);
+    msg(k+'-msg','Sorted by value, highest first.',true);}
+  if(t.dataset&&t.dataset.csv){var k2=t.dataset.csv;
+    var csv='id,detail,status,value\n'+state[k2].map(function(r){return r.join(',');}).join('\n');
+    try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+      a.download='abar-'+k2+'.csv';a.click();}catch(err){}
+    msg(k2+'-msg','CSV exported — '+state[k2].length+' rows (demo).',true);}
+  if(t.dataset&&t.dataset.add){var k3=t.dataset.add;
+    var id=$(k3+'-newid').value.trim(),name=$(k3+'-newname').value.trim(),amt=parseFloat($(k3+'-newamt').value);
+    if(!id||!name||isNaN(amt)){msg(k3+'-msg','Refused — ID, name and a numeric value are all required.',false);return;}
+    if(state[k3].some(function(r){return r[0].toLowerCase()===id.toLowerCase();})){
+      msg(k3+'-msg','Refused — duplicate ID '+id+' already exists in this register.',false);return;}
+    state[k3].push([id,name,REG[k3].statuses[0],amt]);render(k3);
+    msg(k3+'-msg','Added '+id+' to the register (demo).',true);}
+  if(t.dataset&&t.dataset.advance){var parts=t.dataset.advance.split(':'),k4=parts[0],rid=parts[1];
+    var row=state[k4].filter(function(r){return r[0]===rid;})[0];
+    if(row){var sts=REG[k4].statuses,i=sts.indexOf(row[2]);
+      row[2]=sts[(i+1)%sts.length];render(k4);
+      msg(k4+'-msg',rid+' advanced to '+row[2]+' (demo).',true);}}
+});
+
+/* guards */
+$('offerBtn').addEventListener('click',function(){
+  var v=parseFloat($('offerAmt').value);
+  if(isNaN(v)||v<=0){msg('offerMsg','Refused — enter a positive offer amount.',false);return;}
+  if(v<64){msg('offerMsg','Refused — offer below floor: the seller floor on this jacket is $64 (80% of $80).',false);return;}
+  msg('offerMsg','Offer sent — '+money(v)+' is at or above the $64 floor; the seller has 24 hours (demo).',true);
+});
+$('intakeBtn').addEventListener('click',function(){
+  var g=$('intakeGrade').value;
+  if(g==='Poor'){msg('intakeMsg','Refused — grade below minimum: Poor is under the Fair minimum, so this item is returned with care tips.',false);return;}
+  msg('intakeMsg','Accepted for grading — grade '+g+' meets the Fair minimum; authentication is next (demo).',true);
+});
+$('priceBtn').addEventListener('click',function(){
+  var r=parseFloat($('priceRetail').value),g=$('priceGrade').value;
+  var f={'Like New':0.5,'Excellent':0.4,'Good':0.3,'Fair':0.2}[g];
+  if(isNaN(r)||r<=0||!f){msg('priceMsg','Refused — retail price must be above $0.',false);return;}
+  msg('priceMsg',g+' at '+Math.round(f*100)+'% of '+money(r)+' retail → suggested '+money(r*f)+' (hero: $200 × 40% = $80).',true);
+});
+$('payoutBtn').addEventListener('click',function(){
+  var v=parseFloat($('payoutAmt').value);
+  if(isNaN(v)||v<=0){msg('payoutMsg','Refused — enter a positive payout amount.',false);return;}
+  if(v<20){msg('payoutMsg','Refused — payout below minimum: the minimum payout is $20.',false);return;}
+  if(v>1600){msg('payoutMsg','Refused — payout over balance: Ruma’s Closet balance is $1,600.',false);return;}
+  msg('payoutMsg','Payout requested — '+money(v)+' of the $1,600 balance (demo rail, no real money).',true);
+});
+var returnInspected=false;
+$('refundBtn').addEventListener('click',function(){
+  if(!returnInspected){msg('refundMsg','Refused — refund before return received and inspected is not allowed.',false);return;}
+  msg('refundMsg','Refund released after inspection (demo) — buyer protection covered the claim.',true);
+});
+$('inspectBtn').addEventListener('click',function(){
+  returnInspected=true;
+  msg('refundMsg','Return marked inspected (demo) — refund can now release.',true);
+});
+
+/* labs */
+function num(id){return parseFloat($(id).value);}
+function labBad(i,why){msg('labMsg'+i,'Refused — invalid input: '+why,false);}
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-lab]'):null; if(!b)return;
+  var i=parseInt(b.dataset.lab,10);
+  if(i===0){var g=num('labGmv'),r=num('labRate');
+    if(isNaN(g)||isNaN(r)||g<0||r<0||r>100)return labBad(i,'commission must be 0–100%.');
+    msg('labMsg0',money(g)+' GMV → commission '+money(g*r/100)+' · seller payouts '+money(g*(100-r)/100)+'.',true);}
+  if(i===1){var s=num('labSold'),l=num('labLive');
+    if(isNaN(s)||isNaN(l)||l<=0||s<0||s>l)return labBad(i,'sold cannot exceed live listings.');
+    msg('labMsg1',fmt(s)+' ÷ '+fmt(l)+' = '+(Math.round(s/l*1000)/10)+'% sell-through.',true);}
+  if(i===2){var p=num('labPass'),c=num('labChecked');
+    if(isNaN(p)||isNaN(c)||c<=0||p<0||p>c)return labBad(i,'passed cannot exceed checked.');
+    msg('labMsg2',fmt(p)+' ÷ '+fmt(c)+' = '+(Math.round(p/c*1000)/10)+'% authentication pass rate.',true);}
+  if(i===3){var rt=num('labRetail'),rs=num('labResale');
+    if(isNaN(rt)||isNaN(rs)||rt<=0||rs<0||rs>rt)return labBad(i,'resale cannot exceed retail.');
+    msg('labMsg3','('+money(rt)+' − '+money(rs)+') ÷ '+money(rt)+' = '+(Math.round((rt-rs)/rt*1000)/10)+'% below retail.',true);}
+  if(i===4){var it=num('labItems'),kg=num('labCo2');
+    if(isNaN(it)||isNaN(kg)||it<0||kg<0)return labBad(i,'items and factor must be 0 or more.');
+    msg('labMsg4',fmt(it)+' items × '+kg+' kg = '+fmt(Math.round(it*kg))+' kg CO₂ saved (demo factor).',true);}
+  if(i===5){var cm=num('labComm'),g2=num('labGmv2');
+    if(isNaN(cm)||isNaN(g2)||g2<=0||cm<0||cm>g2)return labBad(i,'commission cannot exceed GMV.');
+    msg('labMsg5',money(cm)+' ÷ '+money(g2)+' = '+(Math.round(cm/g2*1000)/10)+'% take rate.',true);}
+  if(i===6){var dp=num('labDisp'),od=num('labOrders');
+    if(isNaN(dp)||isNaN(od)||od<=0||dp<0||dp>od)return labBad(i,'disputes cannot exceed orders.');
+    msg('labMsg6',fmt(dp)+' ÷ '+fmt(od)+' = '+(Math.round(dp/od*1000)/10)+'% dispute rate (returns 600 ÷ 12,000 = 5.0%).',true);}
+});
+
+/* phone tabs */
+var PHONE={
+ shop:['Shop','<p class="mut" style="line-height:1.7">60,000 live listings · average $40, 60% below retail.<br>Hero jacket <b class="mono">$80 · Excellent ✓</b></p>','Shop: 60,000 listings, hero jacket $80 (demo).'],
+ sell:['Sell','<p class="mut" style="line-height:1.7">Clean-out bag: 15,000 items in, 12,000 accepted (80%). Below Fair is returned with care tips.</p>','Sell: intake accepted 12,000 of 15,000 = 80% (demo).'],
+ orders:['Orders','<p class="mut" style="line-height:1.7">ORD-2291 · <b class="mono">$90 paid</b> ($80 + $4 protection + $6 shipping) · Delivered.</p>','Orders: 12,000 this month, GMV $480,000 (demo).'],
+ payout:['Payout','<p class="mut" style="line-height:1.7">Balance <b class="mono">$1,600</b> from 50 items ($2,000 GMV − $400 commission). Minimum payout $20.</p>','Payout balance $1,600 · minimum $20 (demo).']
+};
+$$('.phoneTab').forEach(function(b){b.addEventListener('click',function(){
+  $$('.phoneTab').forEach(function(x){x.classList.toggle('on',x===b);});
+  var p=PHONE[b.dataset.ptab];
+  $('phoneTitle').textContent=p[0];$('phoneBody').innerHTML=p[1];
+  msg('phoneMsg',p[2],true);
+});});
+$('phoneBody').innerHTML=PHONE.shop[1];
+
+/* faq */
+var FAQ=[
+ ['grading','Every item is graded Like New, Excellent, Good or Fair. Below Fair (Poor) is refused at intake and returned with care tips — 1,500 items this month.'],
+ ['authentication','13,500 of 15,000 checked items passed authentication (90%). Fails never reach the catalogue.'],
+ ['payout','Sellers keep 80% of every sale: $384,000 of $480,000 GMV. Minimum payout $20; over-balance requests are refused.'],
+ ['offer floor','Sellers set a floor at 80% of list — $64 on the $80 hero jacket. Offers below floor are refused.'],
+ ['buyer protection','Buyer protection is 5% of item price ($4 on $80) and funds refunds when condition does not match the listing.'],
+ ['coupon','ABAR10 takes 10% off after the Launch Offer on the pricing screen: $87 → $69.60 → $62.64.'],
+ ['figma','Figma file in preparation for this kit — HTML deliverable today, stated honestly.']
+];
+function renderFaq(q){
+  q=(q||'').toLowerCase();
+  var hits=FAQ.filter(function(f){return !q||(f[0]+' '+f[1]).toLowerCase().indexOf(q)>-1;});
+  $('faqOut').innerHTML=hits.length
+    ? hits.map(function(f){return '<div class="faqitem"><b>'+f[0]+'</b><span class="mut">'+f[1]+'</span></div>';}).join('')
+    : '<p class="mut" style="padding:12px 2px">Honest empty state — no help article matches. Try “grading”, “payout” or “offer floor”.</p>';
+}
+renderFaq('');
+$('faqQ').addEventListener('input',function(){renderFaq(this.value);});
+
+/* checkout */
+var cart={items:1,coupon:false,paid:false};
+$('coApply').addEventListener('click',function(){
+  var code=$('coCode').value.trim().toUpperCase();
+  if(cart.coupon){msg('coMsg','Refused — double coupon: ABAR10 is already applied ($62.64).',false);return;}
+  if(code!=='ABAR10'){msg('coMsg','Refused — bad coupon code. Try the demo code ABAR10.',false);return;}
+  cart.coupon=true;
+  msg('coMsg','ABAR10 applied — $69.60 → $62.64 (demo).',true);
+});
+$('coClear').addEventListener('click',function(){
+  cart.items=0;cart.coupon=false;cart.paid=false;
+  msg('coMsg','Cart cleared — empty cart. Reload the pricing screen demo to add ABAR again.',true);
+});
+$('coPayBtn').addEventListener('click',function(){
+  if(cart.items===0){msg('coMsg','Refused — empty cart: nothing to pay for.',false);return;}
+  if(cart.paid){msg('coMsg','Refused — double-pay: this demo order is already paid.',false);return;}
+  var email=$('coEmail').value.trim(),mob=$('coMobile').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('coMsg','Refused — invalid email address for delivery.',false);return;}
+  if(!/^01[3-9]\d{8}$/.test(mob)){msg('coMsg','Refused — invalid BD mobile. Use an 11-digit number starting 01.',false);return;}
+  cart.paid=true;
+  msg('coMsg','Demo order complete — '+(cart.coupon?'$62.64':'$69.60')+' via bKash/Nagad/card demo rail. No real payment was taken.',true);
+});
+
+/* sign-in */
+$('otpBtn').addEventListener('click',function(){
+  if($('otp').value.trim()==='229229'){msg('otpMsg','Signed in (demo) — opening overview…',true);show('overview');}
+  else msg('otpMsg','Refused — wrong demo one-time code. Hint: 229229.',false);
+});
+
+/* preferences */
+function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('abar-theme',t);}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');}
+$('themeBtn').addEventListener('click',toggleTheme);
+$('setTheme').addEventListener('click',function(){toggleTheme();msg('setMsg','Theme: '+document.documentElement.dataset.theme+' (persisted).',true);});
+function applyLang(l){
+  $$('[data-en]').forEach(function(el){el.textContent=(l==='bn')?el.dataset.bn:el.dataset.en;});
+  try{localStorage.setItem('abar-lang',l);}catch(e){}
+}
+function toggleLang(){
+  var cur='en';try{cur=localStorage.getItem('abar-lang')||'en';}catch(e){}
+  applyLang(cur==='bn'?'en':'bn');
+}
+$('langBtn').addEventListener('click',toggleLang);
+$('setLang').addEventListener('click',function(){toggleLang();msg('setMsg','Language toggled EN/বাংলা (persisted).',true);});
+function applyCur(c){
+  $('buyPrice').innerHTML=(c==='BDT')
+    ? '৳8,630 <span class="strike" style="font-size:14px">৳10,788</span>'
+    : '$69.60 <span class="strike" style="font-size:14px">$87</span>';
+  try{localStorage.setItem('abar-currency',c);}catch(e){}
+}
+function toggleCur(){
+  var cur='USD';try{cur=localStorage.getItem('abar-currency')||'USD';}catch(e){}
+  applyCur(cur==='BDT'?'USD':'BDT');
+}
+$('curBtn').addEventListener('click',toggleCur);
+$('setCur').addEventListener('click',function(){toggleCur();msg('setMsg','Currency toggled at demo rate 124 (persisted).',true);});
+$('mascotToggle').addEventListener('change',function(){
+  var on=this.checked;
+  $('mascot').style.display=on?'':'none';
+  try{localStorage.setItem('forge-signature-mascot',on?'on':'off');}catch(e){}
+  msg('setMsg',on?'Mascot shown.':'Mascot hidden (persisted). Delete its marked block to remove forever.',true);
+});
+try{
+  var th=localStorage.getItem('abar-theme'); if(th)document.documentElement.dataset.theme=th;
+  var lg=localStorage.getItem('abar-lang'); if(lg==='bn')applyLang('bn');
+  var cu=localStorage.getItem('abar-currency'); if(cu==='BDT')applyCur('BDT');
+  if(localStorage.getItem('forge-signature-mascot')==='off'){$('mascot').style.display='none';$('mascotToggle').checked=false;}
+}catch(e){}
+
+show('overview');
+reveal();
+})();
+</script>
+</body>
+</html>

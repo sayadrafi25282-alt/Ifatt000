@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RINSETU — SME Loan Origination & Credit Decision OS UI Kit</title>
+<meta name="description" content="24-screen SME loan origination and credit decision dashboard UI kit: applications, underwriting, scoring, KYC, offers, disbursement, portfolio, collections, labs, borrower app. Demo data labelled.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand: RINSETU · Logo text: RINSETU (bridge arc mark in the sidebar)
+  Demo prices: kit list $87, Launch -20% = $69.60, demo coupon RIN10 = $62.64, demo USD/BDT 124
+  Fonts: Fraunces (display) + Inter (UI) + Hind Siliguri (Bangla) + JetBrains Mono (numbers)
+  Buyer customization guide ships with delivery — rebrand from this block only.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&family=Hind+Siliguri:wght@400;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START (CSS): color variables — light + dark ===== */
+:root{--bg:#f6efe3;--panel:#fffaf0;--panel2:#efe3cd;--ink:#2b1608;--mut:#7a5c40;--brand:#9a3412;--brand2:#0f766e;--gold:#d97706;--red:#b91c1c;--line:#e2d2b4;--shadow:rgba(90,45,10,.18)}
+[data-theme="dark"]{--bg:#170c06;--panel:#241207;--panel2:#311a0a;--ink:#f7ead2;--mut:#c9a87c;--brand:#fb923c;--brand2:#2dd4bf;--gold:#fbbf24;--red:#f87171;--line:#4a2c14;--shadow:rgba(0,0,0,.5)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Hind Siliguri",sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:Fraunces,serif}button,input,select{font:inherit}
+.layout{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;padding:20px 14px;background:linear-gradient(180deg,var(--panel),var(--panel2));border-right:3px double var(--gold)}
+.logo{display:flex;gap:10px;align-items:center;font-family:Fraunces,serif;font-size:26px;font-weight:800;letter-spacing:1px}
+.arc{width:42px;height:24px;border:5px solid var(--brand);border-bottom:0;border-radius:42px 42px 0 0;position:relative}
+.arc:after{content:"";position:absolute;left:-8px;right:-8px;bottom:-6px;height:5px;background:var(--gold);border-radius:4px}
+.tag{color:var(--mut);font-size:12px;margin:6px 0 16px}
+.nav{display:grid;gap:4px}.tab{display:flex;gap:10px;align-items:center;text-align:left;padding:9px 11px;border:1px solid transparent;border-radius:14px 4px 14px 4px;background:transparent;color:var(--ink);cursor:pointer}
+.tab:hover{border-color:var(--line);background:var(--panel)}.tab.on{background:var(--brand);color:#fff;font-weight:700}
+.main{padding:26px;max-width:1240px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.screen{display:none}.screen.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.eyebrow{letter-spacing:2px;font-size:12px;color:var(--brand);font-weight:800}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;margin:8px 0}h1 em{color:var(--brand)}
+.lede{font-size:18px;color:var(--mut);max-width:56ch}
+.btn{background:var(--brand);color:#fff;border:0;padding:10px 16px;border-radius:14px 4px 14px 4px;cursor:pointer;font-weight:700}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.btn.big{padding:14px 22px;font-size:17px}
+.herobtns{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.note{color:var(--mut);font-size:14px}.pill{background:var(--panel2);border:1px solid var(--line);padding:3px 10px;border-radius:99px;font-size:12px}
+.stage{position:relative;min-height:340px;perspective:900px}
+.bridge3d{position:absolute;inset:40px 10px;transform-style:preserve-3d;transition:transform .25s ease}
+.deck{position:absolute;left:0;right:0;top:150px;height:16px;background:linear-gradient(90deg,var(--brand),var(--gold),var(--brand2));border-radius:8px;box-shadow:0 24px 34px var(--shadow)}
+.arch{position:absolute;top:150px;width:150px;height:110px;border:10px solid var(--brand);border-top:0;border-radius:0 0 90px 90px}
+.a1{left:36px}.a2{right:36px;border-color:var(--brand2)}
+.tower{position:absolute;top:26px;width:14px;height:140px;background:var(--ink);border-radius:6px}.t1{left:104px}.t2{right:104px}
+.cable{position:absolute;top:34px;width:170px;height:120px;border-top:4px solid var(--gold);border-radius:50%}
+.c1{left:8px;transform:rotate(16deg)}.c2{right:8px;transform:rotate(-16deg)}
+.coin{position:absolute;left:50%;top:66px;transform:translateX(-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fde68a,var(--gold));display:grid;place-items:center;font-size:36px;font-weight:800;color:#7c2d12;box-shadow:0 18px 30px var(--shadow);animation:float 3.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0) rotateY(-14deg)}50%{transform:translateX(-50%) translateY(-16px) rotateY(18deg)}}
+.float{position:absolute;background:var(--panel);border:1px solid var(--line);padding:9px 13px;border-radius:14px 4px 14px 4px;font-weight:700;box-shadow:0 14px 28px var(--shadow);animation:float2 4s ease-in-out infinite}
+.f1{left:0;top:6px}.f2{right:0;top:52px;animation-delay:.7s}.f3{right:26px;bottom:8px;animation-delay:1.3s}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.kpi,.card{background:var(--panel);border:1px solid var(--line);border-radius:22px 6px 22px 6px;padding:20px;box-shadow:0 12px 26px var(--shadow)}
+.kpi small{letter-spacing:1.6px;color:var(--mut);font-weight:800}.kpi strong{display:block;font-family:"JetBrains Mono",monospace;font-size:30px;margin:8px 0;color:var(--brand)}
+.kpi span{color:var(--mut);font-size:14px}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.check li,.timeline li{margin:9px 0;line-height:1.5}
+.barrow{display:grid;grid-template-columns:170px 1fr 150px;gap:12px;align-items:center;margin:12px 0}
+.bar{height:16px;background:var(--panel2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--gold),var(--brand2));border-radius:99px;transition:width .8s ease}
+.tools,.addform{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+input,select{padding:10px 12px;border:1px solid var(--line);border-radius:12px 4px 12px 4px;background:var(--bg);color:var(--ink)}
+label{display:block;margin:12px 0}label input,label select{display:block;width:100%;margin-top:5px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}
+.bigresult{font-family:"JetBrains Mono",monospace;font-size:20px;color:var(--brand2);font-weight:700}
+.phonewrap{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
+.phone{background:var(--panel);border:3px solid var(--ink);border-radius:38px;padding:22px;min-height:560px;box-shadow:0 24px 44px var(--shadow)}
+.notch{width:110px;height:8px;background:var(--ink);border-radius:99px;margin:0 auto 16px}
+.apptabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.apptab{padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.apptab.on{background:var(--brand2);color:#fff;font-weight:700}
+.apppane{display:none}.apppane.on{display:block}.minicard{background:var(--panel2);border-radius:18px 5px 18px 5px;padding:16px;margin:12px 0}
+.mascot{position:fixed;right:18px;bottom:76px;width:54px;height:54px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 34% 28%,#fff,#bae6fd 55%,#38bdf8);display:grid;place-items:center;font-size:24px;box-shadow:0 14px 28px var(--shadow);z-index:30;animation:float2 3.6s ease-in-out infinite}
+.buybar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px;display:none;justify-content:space-between;align-items:center;z-index:25}
+.dir{position:fixed;inset:0;background:rgba(20,8,2,.62);display:none;place-items:start center;padding-top:8vh;z-index:50}
+.dir.on{display:grid}.dirbox{background:var(--panel);border-radius:22px 6px 22px 6px;padding:20px;width:min(680px,92vw);max-height:76vh;overflow:auto}
+.dirgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.diritem{text-align:left;padding:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px 4px 12px 4px;cursor:pointer}
+.spark{position:fixed;pointer-events:none;color:var(--gold);z-index:60;animation:spark .8s ease forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(.4);opacity:0}}
+.reveal{opacity:0;transform:translateY(16px);transition:.55s ease}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;height:auto}.nav{grid-template-columns:repeat(3,1fr)}.hero,.grid2,.phonewrap{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.buybar{display:flex}.main{padding:18px 14px 92px}.barrow{grid-template-columns:110px 1fr 110px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/rinsetu-sme-loan-origination-credit-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="RINSETU — SME Loan Origination &amp; Credit Decision OS">
+<meta property="og:description" content="24-screen SME loan origination and credit decision dashboard UI kit: applications, underwriting, scoring, KYC, offers, disbursement, portfolio, collections, labs, borrower app. Demo data labelled.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/rinsetu-sme-loan-origination-credit-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p241.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "RINSETU — SME Loan Origination & Credit Decision OS", "description": "24-screen SME loan origination and credit decision dashboard UI kit: applications, underwriting, scoring, KYC, offers, disbursement, portfolio, collections, labs, borrower app. Demo data labelled.", "category": "Banking & Finance", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p241.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/rinsetu-sme-loan-origination-credit-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head><body>
+<!-- ===== CUSTOMIZE END ===== -->
+<div class="layout"><aside class="side"><div class="logo"><span class="arc"></span>RINSETU</div>
+<p class="tag">SME loan origination & credit OS · demo data labelled · Ctrl+K for all 24 screens</p>
+<nav class="nav"><button class="tab on" data-goto="overview"><span>◉</span><span>Overview</span></button><button class="tab" data-goto="applications"><span>▤</span><span>Applications</span></button><button class="tab" data-goto="appdetail"><span>◎</span><span>Application Detail</span></button><button class="tab" data-goto="underwriting"><span>⚖</span><span>Underwriting</span></button><button class="tab" data-goto="scoring"><span>◔</span><span>Credit Scoring</span></button><button class="tab" data-goto="kyc"><span>▣</span><span>Documents & KYC</span></button><button class="tab" data-goto="offers"><span>✉</span><span>Offers</span></button><button class="tab" data-goto="disbursement"><span>⇢</span><span>Disbursement</span></button><button class="tab" data-goto="portfolio"><span>▦</span><span>Portfolio</span></button><button class="tab" data-goto="repayments"><span>↻</span><span>Repayments</span></button><button class="tab" data-goto="collections"><span>☎</span><span>Collections</span></button><button class="tab" data-goto="collateral"><span>⬢</span><span>Collateral</span></button><button class="tab" data-goto="guarantors"><span>♟</span><span>Guarantors</span></button><button class="tab" data-goto="rates"><span>%</span><span>Pricing & Rates</span></button><button class="tab" data-goto="risk"><span>▲</span><span>Portfolio Risk</span></button><button class="tab" data-goto="fraud"><span>⛨</span><span>Fraud Checks</span></button><button class="tab" data-goto="bureau"><span>⌘</span><span>Bureau & Data</span></button><button class="tab" data-goto="agents"><span>⌂</span><span>Branches & Agents</span></button><button class="tab" data-goto="analytics"><span>▥</span><span>Analytics</span></button><button class="tab" data-goto="labs"><span>ƒ</span><span>Rinsetu Labs</span></button><button class="tab" data-goto="borrower"><span>▯</span><span>Borrower App</span></button><button class="tab" data-goto="letters"><span>✎</span><span>Letters EN/বাংলা</span></button><button class="tab" data-goto="pricing"><span>◈</span><span>Kit Pricing</span></button><button class="tab" data-goto="settings"><span>⚙</span><span>Settings & Help</span></button></nav></aside>
+<main class="main"><div class="topbar"><span class="pill">24 screens · finance / banking kit</span>
+<span><button class="btn ghost" id="themeBtn">Dark / Light</button> <button class="btn" data-goto="pricing">Get this kit — $69.60</button></span></div>
+<section class="screen on" id="scr-overview"><h2>Overview</h2>
+<div class="hero"><div><p class="eyebrow">SME LOAN ORIGINATION · CREDIT DECISION OS (DEMO)</p>
+<h1>Credit decisions,<br><em>built like a bridge.</em></h1>
+<p class="lede">From application to disbursement to repayment — one honest ledger for SME lenders, microfinance teams, NBFCs and agencies. Every figure below is demo data, labelled demo.</p>
+<div class="herobtns"><button class="btn big" data-goto="applications">Open applications</button><button class="btn ghost big" data-goto="labs">Try the EMI lab</button></div>
+<p class="note">Hero file (demo): Rahim Uddin, Dhaka — $12,000 · 24 months · 14% APR · EMI $576.15 · DTI 39.0% · score 742.</p></div>
+<div class="stage" id="stage"><div class="bridge3d" aria-hidden="true"><div class="deck"></div><div class="arch a1"></div><div class="arch a2"></div><div class="tower t1"></div><div class="tower t2"></div><div class="cable c1"></div><div class="cable c2"></div><div class="coin">$</div></div>
+<div class="float f1">Approved 288 / 480 · 60%</div><div class="float f2">Decision 2.4 days</div><div class="float f3">PAR30 2.5%</div></div></div>
+<div class="grid4"><div class="kpi tilt"><small>APPLICATIONS / MO</small><strong class="count" data-v="480">480</strong><span>approved 288 · declined 96 · in review 96</span></div><div class="kpi tilt"><small>DISBURSED / MO</small><strong class="count" data-v="$3,600,000">$3,600,000</strong><span>288 loans × $12,500 average</span></div><div class="kpi tilt"><small>DECISION TIME</small><strong class="count" data-v="2.4 days">2.4 days</strong><span>manual 9.6 days — 75% faster</span></div><div class="kpi tilt"><small>COLLECTION RATE</small><strong class="count" data-v="97.5%">97.5%</strong><span>portfolio $24,000,000 outstanding</span></div></div>
+<div class="grid2"><div class="card"><h3>Needs attention today (demo)</h3><ul class="check">
+<li><b>96</b> applications in review — pipeline value $1,200,000 (96 × $12,500)</li>
+<li><b>60</b> loans 30+ days past due — $600,000 = 2.5% of $24,000,000</li>
+<li><b>30</b> non-performing loans — $300,000 = 1.25% NPL</li>
+<li><b>12</b> KYC files missing one document each</li></ul>
+<button class="btn" data-goto="collections">Open collections</button></div>
+<div class="card"><h3>Score bands — 480 applications (demo)</h3><div class="barrow"><span>Prime 720+</span><div class="bar"><i style="width:40%"></i></div><b>192 · 40%</b></div><div class="barrow"><span>Near-prime 660–719</span><div class="bar"><i style="width:35%"></i></div><b>168 · 35%</b></div><div class="barrow"><span>Below 660</span><div class="bar"><i style="width:25%"></i></div><b>120 · 25%</b></div><p class="note">192 + 168 + 120 = 480. Approval is never score alone — cash-flow, DTI and documents decide together.</p></div></div></section><section class="screen" id="scr-applications"><h2>Applications</h2><div class="card reg" data-reg="applications"><div class="cardhead"><h3>Applications register</h3><span class="pill">demo data</span></div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search applications"><select class="f"><option>All</option><option>In review</option><option>Approved</option><option>Declined</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Applicant (demo)</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID e.g. APP-4809" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="1" placeholder="Value" required><button class="btn">Add record</button></form></div><div class="card"><h3>Intake funnel (demo)</h3><div class="barrow"><span>Started</span><div class="bar"><i style="width:100%"></i></div><b>600</b></div><div class="barrow"><span>Completed</span><div class="bar"><i style="width:80%"></i></div><b>480 · 80%</b></div><div class="barrow"><span>Approved</span><div class="bar"><i style="width:48%"></i></div><b>288 · 48% of started</b></div><p class="note">120 started but never finished — the borrower app saves drafts and resumes by mobile number.</p></div></section><section class="screen" id="scr-appdetail"><h2>Application Detail</h2><div class="grid2"><div class="card"><h3>APP-4801 — Rahim Uddin, Dhaka (demo)</h3><ul class="check">
+<li>Requested <b>$12,000</b> · 24 months · working capital for a trading shop</li>
+<li>Income $2,400/mo · existing debts $360/mo · new EMI $576.15</li>
+<li>DTI = (360 + 576.15) ÷ 2,400 = <b>39.0%</b> — inside the 45% policy cap</li>
+<li>Credit score <b>742</b> (prime band) · bureau: no defaults (demo)</li>
+<li>Documents 18 / 20 verified · trade licence + bank statement pending</li></ul>
+<button class="btn" id="approveBtn">Approve (needs 20/20 docs)</button> <button class="btn ghost" id="docsBtn">Mark 2 docs verified</button>
+<p class="note" id="approveMsg">Approval is blocked until documents reach 20/20 — try it.</p></div>
+<div class="card"><h3>Timeline (demo)</h3><ol class="timeline"><li>Day 0 — application submitted in borrower app</li><li>Day 1 — KYC + bureau pull complete</li><li>Day 2 — underwriting review, DTI 39.0%</li><li>Day 2.4 — median decision point for this cohort</li></ol></div></div></section><section class="screen" id="scr-underwriting"><h2>Underwriting</h2><div class="grid2"><div class="card"><h3>Underwriting checklist (demo)</h3><ul class="check">
+<li>Cash-flow cover: shop surplus $1,150/mo vs EMI $576.15 → cover 2.0×</li>
+<li>DTI 39.0% ≤ 45% cap ✓ · Score 742 ≥ 660 floor ✓</li>
+<li>Collateral cover: inventory $18,000 ÷ loan $12,000 = 1.5×</li>
+<li>Guarantor verified ✓ · Fraud checks 9/9 passed ✓</li></ul>
+<label>Decision <select id="uwDecision"><option>Approve</option><option>Approve with conditions</option><option>Decline</option></select></label>
+<label>Reason (required for decline) <input id="uwReason" placeholder="Reason…"></label>
+<button class="btn" id="uwBtn">Record decision</button><p class="note" id="uwMsg"></p></div>
+<div class="card"><h3>Policy guardrails (demo)</h3><ul class="check"><li>Self-approval is refused — maker ≠ checker</li><li>Decline without a reason is refused</li><li>Loan above $25,000 needs a second approver</li><li>DTI above 45% cannot be overridden at desk level</li></ul></div></div></section><section class="screen" id="scr-scoring"><h2>Credit Scoring</h2><div class="card"><h3>Credit score explorer (demo model)</h3>
+<label>Payment history (0–100) <input type="number" id="scPay" value="92"></label>
+<label>Cash-flow stability (0–100) <input type="number" id="scCash" value="84"></label>
+<label>Existing debt load (0–100, lower is better) <input type="number" id="scDebt" value="38"></label>
+<button class="btn" id="scBtn">Compute score</button><p class="bigresult" id="scOut">Hero file score: 742 (prime)</p>
+<p class="note">Demo weights: history 50% + cash-flow 35% + (100 − debt) 15%, mapped to 300–850. Inputs outside 0–100 are refused.</p></div>
+<div class="card"><h3>Band outcomes (demo)</h3><div class="barrow"><span>Prime approval</span><div class="bar"><i style="width:90%"></i></div><b>173 / 192 ≈ 90%</b></div><div class="barrow"><span>Near-prime approval</span><div class="bar"><i style="width:60%"></i></div><b>101 / 168 ≈ 60%</b></div><div class="barrow"><span>Below-660 approval</span><div class="bar"><i style="width:12%"></i></div><b>14 / 120 ≈ 12%</b></div><p class="note">173 + 101 + 14 = 288 approved — matches the 480-application funnel.</p></div></section><section class="screen" id="scr-kyc"><h2>Documents & KYC</h2><div class="grid2"><div class="card"><h3>Documents & KYC (demo)</h3><ul class="check">
+<li>NID / passport verified ✓ · Photo match ✓ · Address proof ✓</li>
+<li>Trade licence — pending · Bank statement (6 mo) — pending</li>
+<li>18 / 20 documents verified for APP-4801</li></ul>
+<label>BD mobile for OTP <input id="kycMobile" placeholder="01XXXXXXXXX"></label>
+<button class="btn" id="kycBtn">Send demo OTP</button><p class="note" id="kycMsg">Demo OTP is 123456 — never a real code.</p></div>
+<div class="card"><h3>Verification queue (demo)</h3><ul class="check"><li>12 files missing one document</li><li>4 files awaiting address visit</li><li>Median KYC time 1.1 days</li></ul></div></div></section><section class="screen" id="scr-offers"><h2>Offers</h2><div class="card reg" data-reg="offers"><div class="cardhead"><h3>Offers register</h3><span class="pill">demo data</span></div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search offers"><select class="f"><option>All</option><option>Draft</option><option>Sent</option><option>Accepted</option><option>Expired</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Borrower (demo)</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID e.g. OFF-909" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="1" placeholder="Value" required><button class="btn">Add record</button></form></div><div class="card"><h3>Offer builder (demo)</h3><p>Offer OFF-903: $12,000 · 14% APR · 24 months · EMI $576.15 · total repayable $13,827.71 · interest $1,827.71. Fees shown before acceptance — no hidden charges in the demo terms.</p>
+<button class="btn" id="offerBtn">Send offer</button><p class="note" id="offerMsg">Sending twice is refused.</p></div></section><section class="screen" id="scr-disbursement"><h2>Disbursement</h2><div class="grid2"><div class="card"><h3>Disbursement desk (demo)</h3><ul class="check">
+<li>288 loans disbursed this month · $3,600,000 total</li>
+<li>Rails (demo): bank transfer 60% · mobile wallet 30% · agent cash 10%</li>
+<li>60% of $3,600,000 = $2,160,000 by bank; wallet $1,080,000; cash $360,000</li></ul>
+<label>Amount <input type="number" id="disAmt" value="12000"></label>
+<label>Rail <select id="disRail"><option>Bank transfer</option><option>Mobile wallet (demo)</option><option>Agent cash</option></select></label>
+<button class="btn" id="disBtn">Disburse (demo)</button><p class="note" id="disMsg">Disbursing an unaccepted offer is refused — accept OFF-903 first in Offers, or use an accepted offer.</p></div>
+<div class="card"><h3>Controls</h3><ul class="check"><li>Amount must match the accepted offer exactly</li><li>Double disbursement of one offer is refused</li><li>Every payout writes an audit entry</li></ul></div></div></section><section class="screen" id="scr-portfolio"><h2>Portfolio</h2><div class="card reg" data-reg="portfolio"><div class="cardhead"><h3>Loan portfolio register</h3><span class="pill">demo data</span></div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search portfolio"><select class="f"><option>All</option><option>Current</option><option>Watch</option><option>Overdue</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Borrower (demo)</th><th>Outstanding</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID e.g. LN-2409" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="1" placeholder="Value" required><button class="btn">Add record</button></form></div><div class="card"><h3>Portfolio snapshot (demo)</h3><div class="barrow"><span>Current</span><div class="bar"><i style="width:92.5%"></i></div><b>2,220 / 2,400 · 92.5%</b></div><div class="barrow"><span>Watch (1–30 DPD)</span><div class="bar"><i style="width:5%"></i></div><b>120 · 5%</b></div><div class="barrow"><span>30+ DPD (PAR30)</span><div class="bar"><i style="width:2.5%"></i></div><b>60 · 2.5%</b></div><p class="note">2,400 loans × $10,000 average = $24,000,000 outstanding.</p></div></section><section class="screen" id="scr-repayments"><h2>Repayments</h2><div class="grid2"><div class="card"><h3>Repayment schedule — LN-2401 (demo)</h3><ul class="check">
+<li>EMI $576.15 × 24 = $13,827.71 total · interest $1,827.71</li>
+<li>Paid 0 / 24 · next due in 30 days (demo)</li>
+<li>Early settlement quote = outstanding principal + 1% fee (demo terms)</li></ul>
+<label>Pay amount <input type="number" id="payAmt" value="576.15" step="0.01"></label>
+<button class="btn" id="payBtn">Record repayment (demo)</button><p class="note" id="payMsg">Overpayment beyond the outstanding balance is refused.</p></div>
+<div class="card"><h3>Collection rails (demo)</h3><ul class="check"><li>Auto-debit 55% · mobile wallet 30% · agent 15%</li><li>Reminder 3 days before due, Bangla + English</li><li>Grace period 5 days before late fee (demo terms)</li></ul></div></div></section><section class="screen" id="scr-collections"><h2>Collections</h2><div class="card reg" data-reg="collections"><div class="cardhead"><h3>Collections register</h3><span class="pill">demo data</span></div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search collections"><select class="f"><option>All</option><option>Due soon</option><option>Contacted</option><option>Promised</option><option>Escalated</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Borrower (demo)</th><th>Due</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID e.g. COL-309" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="1" placeholder="Value" required><button class="btn">Add record</button></form></div><div class="card"><h3>Collections playbook (demo)</h3><ul class="check"><li>Day 1–7: friendly Bangla/English reminder</li><li>Day 8–30: call + promise-to-pay date</li><li>Day 31+: field visit + restructure review</li><li>PAR30 held at 2.5% — 60 of 2,400 loans</li></ul></div></section><section class="screen" id="scr-collateral"><h2>Collateral</h2><div class="card reg" data-reg="collateral"><div class="cardhead"><h3>Collateral register</h3><span class="pill">demo data</span></div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search collateral"><select class="f"><option>All</option><option>Pending</option><option>Valued</option><option>Verified</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Asset (demo)</th><th>Value</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID e.g. COLA-19" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="1" placeholder="Value" required><button class="btn">Add record</button></form></div><div class="card"><h3>Cover maths (demo)</h3><p>Hero loan: inventory $18,000 ÷ $12,000 = <b>1.5× cover</b>. Policy minimum 1.25× for secured SME loans; unsecured cap $8,000.</p></div></section><section class="screen" id="scr-guarantors"><h2>Guarantors</h2><div class="grid2"><div class="card"><h3>Guarantors (demo)</h3><ul class="check">
+<li>APP-4801 guarantor: spouse, income verified, consent signed</li>
+<li>1,680 of 2,400 loans carry a guarantor (70%)</li>
+<li>Guarantor DTI is checked the same way — cap 45%</li></ul>
+<label>Guarantor mobile (BD) <input id="guaMobile" placeholder="01XXXXXXXXX"></label>
+<button class="btn" id="guaBtn">Verify guarantor</button><p class="note" id="guaMsg"></p></div>
+<div class="card"><h3>Rules</h3><ul class="check"><li>Borrower cannot guarantee their own loan</li><li>One guarantor may back at most 2 active loans</li><li>Consent is re-confirmed before disbursement</li></ul></div></div></section><section class="screen" id="scr-rates"><h2>Pricing & Rates</h2><div class="card"><h3>Pricing & rates (demo)</h3><div class="barrow"><span>Prime APR</span><div class="bar"><i style="width:14%"></i></div><b>14% · score 720+</b></div><div class="barrow"><span>Near-prime APR</span><div class="bar"><i style="width:17%"></i></div><b>17% · 660–719</b></div><div class="barrow"><span>Below-660 APR</span><div class="bar"><i style="width:21%"></i></div><b>21% · secured only</b></div><p class="note">Risk-based pricing shown to the borrower before acceptance, with total repayable — hero file $13,827.71 on $12,000.</p>
+<label>APR % <input type="number" id="rateApr" value="14" step="0.1"></label><button class="btn" id="rateBtn">Preview EMI on $12,000 / 24 mo</button><p class="bigresult" id="rateOut"></p></div></section><section class="screen" id="scr-risk"><h2>Portfolio Risk</h2><div class="card"><h3>Portfolio risk (demo)</h3><div class="barrow"><span>PAR30</span><div class="bar"><i style="width:2.5%"></i></div><b>60 loans · $600,000 · 2.5%</b></div><div class="barrow"><span>NPL (90+ DPD)</span><div class="bar"><i style="width:1.25%"></i></div><b>30 loans · $300,000 · 1.25%</b></div><div class="barrow"><span>Provision cover</span><div class="bar"><i style="width:150%"></i></div><b>150% of NPL = $450,000</b></div><p class="note">Expected loss demo: $24,000,000 × 1.25% default × 40% loss-given-default = $120,000.</p></div>
+<div class="card"><h3>Concentration (demo)</h3><div class="barrow"><span>Trading / retail</span><div class="bar"><i style="width:40%"></i></div><b>$9,600,000 · 40%</b></div><div class="barrow"><span>Manufacturing</span><div class="bar"><i style="width:25%"></i></div><b>$6,000,000 · 25%</b></div><div class="barrow"><span>Services</span><div class="bar"><i style="width:20%"></i></div><b>$4,800,000 · 20%</b></div><div class="barrow"><span>Agri & other</span><div class="bar"><i style="width:15%"></i></div><b>$3,600,000 · 15%</b></div></div></section><section class="screen" id="scr-fraud"><h2>Fraud Checks</h2><div class="grid2"><div class="card"><h3>Fraud checks — APP-4801 (demo)</h3><ul class="check">
+<li>Device fingerprint ✓ · Duplicate application scan ✓</li>
+<li>Document tamper scan ✓ · Income plausibility ✓</li>
+<li>9 / 9 checks passed · 14 of 480 applications flagged this month (2.9%)</li></ul>
+<button class="btn" id="fraudBtn">Re-run checks</button><p class="note" id="fraudMsg"></p></div>
+<div class="card"><h3>Flagged queue (demo)</h3><ul class="check"><li>6 duplicate-identity flags</li><li>5 edited-statement flags</li><li>3 velocity flags (3+ applications / week)</li></ul></div></div></section><section class="screen" id="scr-bureau"><h2>Bureau & Data</h2><div class="grid2"><div class="card"><h3>Bureau & data (demo)</h3><ul class="check">
+<li>Bureau pull with borrower consent only — consent logged</li>
+<li>Hero file: 2 active facilities, 0 defaults, oldest account 4 years</li>
+<li>Alternative data (demo): wallet inflows, utility payments</li></ul>
+<label><input type="checkbox" id="bureauConsent"> Borrower consent recorded</label><br>
+<button class="btn" id="bureauBtn">Pull bureau report (demo)</button><p class="note" id="bureauMsg">Pulling without consent is refused.</p></div>
+<div class="card"><h3>Data honesty</h3><p>No real bureau is connected in this kit. Wire your licensed bureau / data provider behind this screen; the consent gate and audit log are already shaped for it.</p></div></div></section><section class="screen" id="scr-agents"><h2>Branches & Agents</h2><div class="card reg" data-reg="agents"><div class="cardhead"><h3>Branches & agents register</h3><span class="pill">demo data</span></div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search agents"><select class="f"><option>All</option><option>Active</option><option>Training</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Branch / agent (demo)</th><th>Disbursed</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID e.g. BR-DH9" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="1" placeholder="Value" required><button class="btn">Add record</button></form></div><div class="card"><h3>Branch share (demo)</h3><p>Dhaka $1,440,000 (40%) · Chattogram $900,000 (25%) · Khulna $540,000 (15%) · Sylhet $360,000 (10%) · Rajshahi $360,000 (10%) = $3,600,000 disbursed.</p></div></section><section class="screen" id="scr-analytics"><h2>Analytics</h2><div class="card"><div class="cardhead"><h3>Analytics (demo)</h3><div><button class="btn ghost per" data-p="mo">Monthly</button> <button class="btn ghost per" data-p="q">Quarterly</button></div></div>
+<p class="bigresult" id="anaOut">Monthly: 480 applications · 288 approved (60%) · $3,600,000 disbursed</p>
+<div class="barrow"><span>Approval rate</span><div class="bar"><i style="width:60%"></i></div><b>288 / 480 · 60%</b></div><div class="barrow"><span>Collection rate</span><div class="bar"><i style="width:97.5%"></i></div><b>97.5%</b></div><div class="barrow"><span>Decision in ≤3 days</span><div class="bar"><i style="width:80%"></i></div><b>384 / 480 · 80%</b></div>
+<button class="btn" id="anaCsv">Export analytics CSV</button></div></section><section class="screen" id="scr-labs"><h2>Rinsetu Labs</h2><div class="grid2">
+<div class="card"><h3>Lab 1 · EMI calculator</h3><label>Principal $ <input type="number" id="emiP" value="12000"></label><label>APR % <input type="number" id="emiR" value="14" step="0.1"></label><label>Months <input type="number" id="emiN" value="24"></label><button class="btn" id="emiBtn">Compute EMI</button><p class="bigresult" id="emiOut"></p><p class="note">Open maths: EMI = P·r·(1+r)^n ÷ ((1+r)^n − 1), r = APR ÷ 12. Invalid inputs refused.</p></div>
+<div class="card"><h3>Lab 2 · DTI check</h3><label>Income / mo $ <input type="number" id="dtiInc" value="2400"></label><label>Existing debts $ <input type="number" id="dtiDebt" value="360"></label><label>New EMI $ <input type="number" id="dtiEmi" value="576.15" step="0.01"></label><button class="btn" id="dtiBtn">Compute DTI</button><p class="bigresult" id="dtiOut"></p><p class="note">Policy cap 45%. Hero file: 39.0% — pass.</p></div>
+<div class="card"><h3>Lab 3 · Max affordable loan</h3><label>Income / mo $ <input type="number" id="affInc" value="2400"></label><label>Existing debts $ <input type="number" id="affDebt" value="360"></label><label>APR % <input type="number" id="affR" value="14" step="0.1"></label><label>Months <input type="number" id="affN" value="24"></label><button class="btn" id="affBtn">Compute max loan</button><p class="bigresult" id="affOut"></p><p class="note">Max EMI = 45% of income − debts; loan = EMI annuity value.</p></div>
+<div class="card"><h3>Lab 4 · Expected loss</h3><label>Portfolio $ <input type="number" id="elP" value="24000000"></label><label>Default rate % <input type="number" id="elD" value="1.25" step="0.01"></label><label>Loss given default % <input type="number" id="elL" value="40"></label><button class="btn" id="elBtn">Compute expected loss</button><p class="bigresult" id="elOut"></p><p class="note">Demo: $24,000,000 × 1.25% × 40% = $120,000.</p></div></div></section><section class="screen" id="scr-borrower"><h2>Borrower App</h2><div class="phonewrap"><div class="phone"><div class="notch"></div><h3>Rinsetu Borrower (demo)</h3>
+<div class="apptabs"><button class="apptab on" data-tab="home">Home</button><button class="apptab" data-tab="apply">Apply</button><button class="apptab" data-tab="loan">My loan</button><button class="apptab" data-tab="help">Help</button></div>
+<div class="apppane on" id="pane-home"><p>Assalamu alaikum, Rahim (demo)</p><div class="minicard">Application APP-4801<br><b>In review · decision in ~2.4 days</b></div><div class="minicard">Eligible up to <b>$14,996</b> at 14% / 24 mo (DTI cap)</div></div>
+<div class="apppane" id="pane-apply"><label>Amount $ <input type="number" id="appAmt" value="12000"></label><button class="btn" id="appBtn">Submit application</button><p class="note" id="appMsg">Amounts above the $14,996 affordability cap are refused here.</p></div>
+<div class="apppane" id="pane-loan"><div class="minicard">LN-2401 · EMI $576.15<br>Next due in 30 days (demo)</div><button class="btn" id="appPay">Pay EMI (demo)</button><p class="note" id="appPayMsg"></p></div>
+<div class="apppane" id="pane-help"><input id="helpQ" placeholder="Search help…"><ul class="check" id="helpList"><li>How is my EMI calculated?</li><li>What documents do I need?</li><li>Can I repay early?</li><li>What if I miss a payment?</li></ul><p class="note" id="helpEmpty" hidden>No help topic matches — honest empty state.</p></div>
+</div><div class="card"><h3>Borrower app notes</h3><ul class="check"><li>Draft saves and resumes by mobile number</li><li>Bangla + English, large tap targets</li><li>Every amount shows total repayable before acceptance</li></ul></div></div></section><section class="screen" id="scr-letters"><h2>Letters EN/বাংলা</h2><div class="grid2"><div class="card"><h3>Approval letter — English (demo)</h3><p>Dear Rahim Uddin (demo), your SME loan of $12,000 over 24 months at 14% APR is approved in principle. Monthly instalment $576.15; total repayable $13,827.71. Please complete the two pending documents to receive disbursement.</p><button class="btn ghost copyBtn">Copy letter</button></div>
+<div class="card"><h3>অনুমোদন পত্র — বাংলা (ডেমো)</h3><p>প্রিয় রহিম উদ্দিন (ডেমো), আপনার $12,000 এসএমই ঋণ 24 মাসে 14% APR-এ নীতিগতভাবে অনুমোদিত। মাসিক কিস্তি $576.15; মোট পরিশোধ $13,827.71। বিতরণ পেতে বাকি দুটি কাগজ সম্পূর্ণ করুন।</p><button class="btn ghost copyBtn">চিঠি কপি করুন</button><p class="note" id="copyMsg"></p></div></div></section><section class="screen" id="scr-pricing"><h2>Kit Pricing</h2><div class="grid2"><div class="card"><h3>RINSETU kit pricing</h3><ul class="check">
+<li>List price <b>$87</b> · Launch Offer −20% → <b>$69.60</b></li>
+<li>Demo coupon RIN10 → $62.64 (try it below; bad/double coupon refused)</li>
+<li>Agency / Business licence includes source code</li>
+<li>Figma file: <b>in preparation</b> for this kit — HTML kit is what you preview here</li>
+<li>Delivery includes the buyer customization guide (rebrand in minutes via the CUSTOMIZE block)</li></ul></div>
+<div class="card"><h3>Demo checkout</h3><label>Name <input id="coName" placeholder="Your name"></label>
+<label>Email <input id="coEmail" placeholder="you@example.com"></label>
+<label>Coupon <input id="coCoupon" placeholder="RIN10"></label>
+<label>Pay with (demo) <select id="coRail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></label>
+<p class="bigresult" id="coTotal">Total: $69.60</p>
+<button class="btn" id="coApply">Apply coupon</button> <button class="btn" id="coPay">Pay (demo)</button>
+<p class="note" id="coMsg">Demo checkout — no real payment is taken in this preview.</p></div></div></section><section class="screen" id="scr-settings"><h2>Settings & Help</h2><div class="grid2"><div class="card"><h3>Settings</h3>
+<label>Theme <select id="setTheme"><option value="light">Light ledger</option><option value="dark">Dark vault</option></select></label>
+<label>Currency <select id="setCur"><option value="USD">USD</option><option value="BDT">BDT (demo rate 124)</option></select></label>
+<label>Language <select id="setLang"><option value="en">English</option><option value="bn">বাংলা</option></select></label>
+<label><input type="checkbox" id="setMascot" checked> Show signature mascot</label>
+<p class="note" id="setMsg">Kit price $87 = ৳10,788 at the demo rate 124. Settings persist on this device.</p></div>
+<div class="card"><h3>Demo sign-in & help</h3>
+<label>Email <input id="siEmail" placeholder="you@example.com"></label>
+<label>Demo OTP <input id="siOtp" placeholder="123456"></label>
+<button class="btn" id="siBtn">Sign in (demo)</button><p class="note" id="siMsg">Wrong OTP is refused. Demo OTP is 123456.</p>
+<input id="setHelpQ" placeholder="Search help…"><ul class="check" id="setHelpList"><li>Rebrand via the CUSTOMIZE block</li><li>Wire a real bureau provider</li><li>Change APR bands</li><li>Remove the mascot block</li></ul><p class="note" id="setHelpEmpty" hidden>No matching help topic.</p></div></div></section>
+<footer class="note">RINSETU is an original fictional brand. All people, figures and rails are demo. Figma file in preparation for this kit. Agency/Business licence includes source. Buyer customization guide ships with delivery.</footer>
+</main></div>
+<!-- ===== MASCOT START: removable signature mascot — delete this block to remove ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature mascot">◆</div>
+<!-- ===== MASCOT END ===== -->
+<div class="buybar"><b>RINSETU · $69.60</b><button class="btn" data-goto="pricing">Get kit</button></div>
+<div class="dir" id="dir"><div class="dirbox"><h3>All 24 screens (Ctrl+K)</h3><div class="dirgrid"><button class="diritem" data-goto="overview">◉ Overview</button><button class="diritem" data-goto="applications">▤ Applications</button><button class="diritem" data-goto="appdetail">◎ Application Detail</button><button class="diritem" data-goto="underwriting">⚖ Underwriting</button><button class="diritem" data-goto="scoring">◔ Credit Scoring</button><button class="diritem" data-goto="kyc">▣ Documents & KYC</button><button class="diritem" data-goto="offers">✉ Offers</button><button class="diritem" data-goto="disbursement">⇢ Disbursement</button><button class="diritem" data-goto="portfolio">▦ Portfolio</button><button class="diritem" data-goto="repayments">↻ Repayments</button><button class="diritem" data-goto="collections">☎ Collections</button><button class="diritem" data-goto="collateral">⬢ Collateral</button><button class="diritem" data-goto="guarantors">♟ Guarantors</button><button class="diritem" data-goto="rates">% Pricing & Rates</button><button class="diritem" data-goto="risk">▲ Portfolio Risk</button><button class="diritem" data-goto="fraud">⛨ Fraud Checks</button><button class="diritem" data-goto="bureau">⌘ Bureau & Data</button><button class="diritem" data-goto="agents">⌂ Branches & Agents</button><button class="diritem" data-goto="analytics">▥ Analytics</button><button class="diritem" data-goto="labs">ƒ Rinsetu Labs</button><button class="diritem" data-goto="borrower">▯ Borrower App</button><button class="diritem" data-goto="letters">✎ Letters EN/বাংলা</button><button class="diritem" data-goto="pricing">◈ Kit Pricing</button><button class="diritem" data-goto="settings">⚙ Settings & Help</button></div><p class="note">Press Esc to close.</p></div></div>
+<script>
+const REG={"applications": {"title": "Applications register", "cols": ["ID", "Applicant (demo)", "Amount", "Status"], "rows": [["APP-4801", "Rahim Uddin \u2014 Dhaka", 12000, "In review"], ["APP-4802", "Nasrin Akter \u2014 Chattogram", 8500, "Approved"], ["APP-4803", "Tanvir Hasan \u2014 Khulna", 20000, "In review"], ["APP-4804", "Farhana Islam \u2014 Sylhet", 6000, "Declined"], ["APP-4805", "Ariful Islam \u2014 Rajshahi", 15000, "Approved"], ["APP-4806", "Shirin Sultana \u2014 Barishal", 9500, "In review"]], "statuses": ["In review", "Approved", "Declined"], "advance": {"In review": "Approved", "Approved": "Approved", "Declined": "Declined"}}, "offers": {"title": "Offers register", "cols": ["ID", "Borrower (demo)", "Amount", "Status"], "rows": [["OFF-901", "Nasrin Akter", 8500, "Accepted"], ["OFF-902", "Ariful Islam", 15000, "Sent"], ["OFF-903", "Rahim Uddin", 12000, "Draft"], ["OFF-904", "Mizanur Rahman", 11000, "Expired"], ["OFF-905", "Khaleda Begum", 7000, "Sent"]], "statuses": ["Draft", "Sent", "Accepted", "Expired"], "advance": {"Draft": "Sent", "Sent": "Accepted", "Accepted": "Accepted", "Expired": "Expired"}}, "portfolio": {"title": "Loan portfolio register", "cols": ["ID", "Borrower (demo)", "Outstanding", "Status"], "rows": [["LN-2401", "Rahim Uddin", 12000, "Current"], ["LN-2402", "Nasrin Akter", 7600, "Current"], ["LN-2403", "Tanvir Hasan", 18400, "Watch"], ["LN-2404", "Farhana Islam", 4200, "Overdue"], ["LN-2405", "Ariful Islam", 13900, "Current"], ["LN-2406", "Shirin Sultana", 8100, "Watch"]], "statuses": ["Current", "Watch", "Overdue"], "advance": {"Overdue": "Watch", "Watch": "Current", "Current": "Current"}}, "collections": {"title": "Collections register", "cols": ["ID", "Borrower (demo)", "Due", "Status"], "rows": [["COL-301", "Farhana Islam", 576, "Promised"], ["COL-302", "Tanvir Hasan", 912, "Contacted"], ["COL-303", "Rahim Uddin", 576, "Due soon"], ["COL-304", "Mizanur Rahman", 640, "Escalated"], ["COL-305", "Khaleda Begum", 388, "Promised"]], "statuses": ["Due soon", "Contacted", "Promised", "Escalated"], "advance": {"Due soon": "Contacted", "Contacted": "Promised", "Promised": "Promised", "Escalated": "Escalated"}}, "collateral": {"title": "Collateral register", "cols": ["ID", "Asset (demo)", "Value", "Status"], "rows": [["COLA-11", "Shop inventory \u2014 Dhaka", 18000, "Verified"], ["COLA-12", "Delivery van", 16000, "Valued"], ["COLA-13", "Machinery set", 24000, "Verified"], ["COLA-14", "Land deed copy", 32000, "Pending"], ["COLA-15", "Gold ornaments", 9000, "Verified"]], "statuses": ["Pending", "Valued", "Verified"], "advance": {"Pending": "Valued", "Valued": "Verified", "Verified": "Verified"}}, "agents": {"title": "Branches & agents register", "cols": ["ID", "Branch / agent (demo)", "Disbursed", "Status"], "rows": [["BR-DHK", "Dhaka \u2014 Motijheel desk", 1440000, "Active"], ["BR-CTG", "Chattogram desk", 900000, "Active"], ["BR-KHL", "Khulna desk", 540000, "Active"], ["BR-SYL", "Sylhet desk", 360000, "Training"], ["BR-RAJ", "Rajshahi desk", 360000, "Active"]], "statuses": ["Active", "Training"], "advance": {"Training": "Active", "Active": "Active"}}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+let docsVerified=18, offerSent=false, offerAccepted=false, disbursed=false, couponApplied=false, paid=false, cartPaid=false;
+function goto(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.goto===id));$('#dir').classList.remove('on');window.scrollTo(0,0);reveal();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)goto(g.dataset.goto);});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#dir').classList.add('on');}if(e.key==='Escape')$('#dir').classList.remove('on');});
+function reveal(){$$('.card,.kpi').forEach(el=>{el.classList.add('reveal');requestAnimationFrame(()=>el.classList.add('in'));});}
+/* registers */
+$$('.reg').forEach(box=>{const key=box.dataset.reg;let rows=REG[key].rows.map(r=>[...r]);let dir=1;
+ const tb=box.querySelector('.tbody'),empty=box.querySelector('.empty');
+ function render(){const q=box.querySelector('.q').value.toLowerCase(),f=box.querySelector('.f').value;
+  const view=rows.filter(r=>(f==='All'||r[3]===f)&&(r.join(' ').toLowerCase().includes(q)));
+  tb.innerHTML=view.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${money(r[2])}</td><td>${r[3]}</td><td><button class="btn ghost adv" data-id="${r[0]}">Advance</button></td></tr>`).join('');
+  empty.hidden=view.length>0;
+  tb.querySelectorAll('.adv').forEach(b=>b.onclick=()=>{const row=rows.find(r=>r[0]===b.dataset.id);const nxt=REG[key].advance[row[3]];if(nxt===row[3]){alert('Already at final state: '+row[3]);}else{row[3]=nxt;if(key==='offers'&&row[0]==='OFF-903'&&nxt==='Accepted')offerAccepted=true;render();}});}
+ box.querySelector('.q').oninput=render;box.querySelector('.f').onchange=render;
+ box.querySelector('.sort').onclick=()=>{dir*=-1;rows.sort((a,b)=>dir*(b[2]-a[2]));render();};
+ box.querySelector('.csv').onclick=()=>{const csv=[REG[key].cols.join(',')].concat(rows.map(r=>r.join(','))).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=key+'.csv';a.click();};
+ box.querySelector('.addform').onsubmit=e=>{e.preventDefault();const id=box.querySelector('.nid').value.trim(),name=box.querySelector('.nname').value.trim(),val=Number(box.querySelector('.nval').value);
+  if(!id||!name||!(val>0)){alert('Refused: ID, name and a positive value are required.');return;}
+  if(rows.some(r=>r[0].toLowerCase()===id.toLowerCase())){alert('Refused: duplicate ID '+id);return;}
+  rows.unshift([id,name,val,REG[key].statuses[0]]);e.target.reset();render();};
+ render();});
+/* hero 3D tilt + sparkle */
+const stage=$('#stage');if(stage)stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.querySelector('.bridge3d').style.transform=`rotateY(${x*22}deg) rotateX(${-y*14}deg)`;});
+document.addEventListener('pointermove',e=>{if(Math.random()>.86){const s=document.createElement('span');s.className='spark';s.textContent='✦';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),820);}});
+$$('.tilt').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${-.5*((e.clientY-r.top)/r.height-.5)*10}deg)`;}));
+/* flows */
+$('#docsBtn').onclick=()=>{docsVerified=20;$('#approveMsg').textContent='Documents now 20/20 verified — approval unlocked (demo).';};
+$('#approveBtn').onclick=()=>{$('#approveMsg').textContent=docsVerified<20?'Refused: documents '+docsVerified+'/20 — approval needs 20/20.':'Approved in principle (demo): $12,000 · EMI $576.15 · DTI 39.0%. Offer OFF-903 is ready to send.';};
+$('#uwBtn').onclick=()=>{const d=$('#uwDecision').value,r=$('#uwReason').value.trim();$('#uwMsg').textContent=(d==='Decline'&&!r)?'Refused: a decline needs a written reason.':'Decision recorded (demo): '+d+(r?' — '+r:'');};
+function emi(p,apr,n){const r=apr/1200;return r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}
+$('#scBtn').onclick=()=>{const a=Number($('#scPay').value),b=Number($('#scCash').value),c=Number($('#scDebt').value);
+ if([a,b,c].some(v=>!(v>=0&&v<=100))){$('#scOut').textContent='Refused: every input must be 0–100.';return;}
+ const pct=a*.5+b*.35+(100-c)*.15,score=Math.round(300+pct*5.5);$('#scOut').textContent='Demo score: '+score+' ('+(score>=720?'prime':score>=660?'near-prime':'below 660')+')';};
+const bdMobile=v=>/^01[3-9]\d{8}$/.test(v.trim());
+$('#kycBtn').onclick=()=>{$('#kycMsg').textContent=bdMobile($('#kycMobile').value)?'Demo OTP sent: 123456 (never a real code).':'Refused: enter a valid BD mobile like 01712345678.';};
+$('#offerBtn').onclick=()=>{if(offerSent){$('#offerMsg').textContent='Refused: offer already sent — double-send blocked.';return;}offerSent=true;$('#offerMsg').textContent='Offer OFF-903 sent (demo). Advance it to Accepted in the register above, then disburse.';};
+$('#disBtn').onclick=()=>{const amt=Number($('#disAmt').value);
+ if(disbursed){$('#disMsg').textContent='Refused: this offer was already disbursed — double disbursement blocked.';return;}
+ if(!offerAccepted){$('#disMsg').textContent='Refused: offer OFF-903 is not Accepted yet. Send it, then Advance Draft → Sent → Accepted.';return;}
+ if(amt!==12000){$('#disMsg').textContent='Refused: amount must match the accepted offer exactly ($12,000).';return;}
+ disbursed=true;$('#disMsg').textContent='Disbursed $12,000 via '+$('#disRail').value+' (demo). Audit entry written.';};
+$('#payBtn').onclick=()=>{const amt=Number($('#payAmt').value);
+ if(!(amt>0)){$('#payMsg').textContent='Refused: enter a positive amount.';return;}
+ if(amt>13827.71){$('#payMsg').textContent='Refused: overpayment — total repayable is $13,827.71.';return;}
+ $('#payMsg').textContent='Repayment recorded (demo): '+money(amt)+' · remaining '+money(13827.71-amt)+'.';};
+$('#guaBtn').onclick=()=>{$('#guaMsg').textContent=bdMobile($('#guaMobile').value)?'Guarantor verified (demo) — consent re-confirmed before disbursement.':'Refused: enter a valid BD mobile for the guarantor.';};
+$('#rateBtn').onclick=()=>{const apr=Number($('#rateApr').value);$('#rateOut').textContent=(apr>=0&&apr<=40)?'EMI on $12,000 / 24 mo at '+apr+'% = '+money(Math.round(emi(12000,apr,24)*100)/100):'Refused: APR must be 0–40%.';};
+$('#fraudBtn').onclick=()=>{$('#fraudMsg').textContent='Checks re-run (demo): 9/9 passed for APP-4801.';};
+$('#bureauBtn').onclick=()=>{$('#bureauMsg').textContent=$('#bureauConsent').checked?'Bureau report pulled (demo): score 742, 0 defaults, 2 active facilities.':'Refused: borrower consent must be recorded first.';};
+$$('.per').forEach(b=>b.onclick=()=>{$('#anaOut').textContent=b.dataset.p==='q'?'Quarterly: 1,440 applications · 864 approved (60%) · $10,800,000 disbursed':'Monthly: 480 applications · 288 approved (60%) · $3,600,000 disbursed';});
+$('#anaCsv').onclick=()=>{const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('metric,value\napplications,480\napproved,288\ndisbursed,3600000');a.download='rinsetu-analytics.csv';a.click();};
+/* labs */
+$('#emiBtn').onclick=()=>{const p=Number($('#emiP').value),r=Number($('#emiR').value),n=Number($('#emiN').value);
+ if(!(p>0&&r>=0&&r<=40&&n>=1&&n<=360)){$('#emiOut').textContent='Refused: principal > 0, APR 0–40%, months 1–360.';return;}
+ const e=emi(p,r,n);$('#emiOut').textContent='EMI '+money(Math.round(e*100)/100)+' · total '+money(Math.round(e*n*100)/100)+' · interest '+money(Math.round((e*n-p)*100)/100);};
+$('#dtiBtn').onclick=()=>{const inc=Number($('#dtiInc').value),d=Number($('#dtiDebt').value),e=Number($('#dtiEmi').value);
+ if(!(inc>0&&d>=0&&e>=0)){$('#dtiOut').textContent='Refused: income must be positive, debts/EMI non-negative.';return;}
+ const dti=(d+e)/inc*100;$('#dtiOut').textContent='DTI '+dti.toFixed(1)+'% — '+(dti<=45?'PASS (cap 45%)':'FAIL — above the 45% policy cap');};
+$('#affBtn').onclick=()=>{const inc=Number($('#affInc').value),d=Number($('#affDebt').value),apr=Number($('#affR').value),n=Number($('#affN').value);
+ if(!(inc>0&&d>=0&&apr>=0&&apr<=40&&n>=1)){$('#affOut').textContent='Refused: check income, debts, APR and months.';return;}
+ const maxEmi=inc*.45-d;if(maxEmi<=0){$('#affOut').textContent='Refused: existing debts already use the full 45% DTI cap.';return;}
+ const r=apr/1200,loan=r===0?maxEmi*n:maxEmi*(1-Math.pow(1+r,-n))/r;
+ $('#affOut').textContent='Max EMI '+money(Math.round(maxEmi*100)/100)+' → max loan '+money(Math.round(loan));};
+$('#elBtn').onclick=()=>{const p=Number($('#elP').value),d=Number($('#elD').value),l=Number($('#elL').value);
+ if(!(p>0&&d>=0&&d<=100&&l>=0&&l<=100)){$('#elOut').textContent='Refused: portfolio > 0, rates 0–100%.';return;}
+ $('#elOut').textContent='Expected loss '+money(Math.round(p*d/100*l/100));};
+/* borrower app */
+$$('.apptab').forEach(t=>t.onclick=()=>{$$('.apptab').forEach(x=>x.classList.toggle('on',x===t));$$('.apppane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+t.dataset.tab));});
+$('#appBtn').onclick=()=>{const amt=Number($('#appAmt').value);$('#appMsg').textContent=!(amt>0)?'Refused: enter a positive amount.':amt>14996?'Refused: above your $14,996 affordability cap (DTI 45%).':'Application submitted (demo): '+money(amt)+' — decision in ~2.4 days.';};
+$('#appPay').onclick=()=>{if(paid){$('#appPayMsg').textContent='Refused: this EMI is already paid — double-pay blocked.';return;}paid=true;$('#appPayMsg').textContent='EMI $576.15 paid (demo). Receipt saved.';};
+function helpFilter(q,list,empty){let any=false;list.querySelectorAll('li').forEach(li=>{const show=li.textContent.toLowerCase().includes(q.toLowerCase());li.style.display=show?'':'none';if(show)any=true;});empty.hidden=any;}
+$('#helpQ').oninput=e=>helpFilter(e.target.value,$('#helpList'),$('#helpEmpty'));
+$('#setHelpQ').oninput=e=>helpFilter(e.target.value,$('#setHelpList'),$('#setHelpEmpty'));
+$$('.copyBtn').forEach(b=>b.onclick=()=>{$('#copyMsg').textContent='Letter copied (demo).';});
+/* checkout */
+$('#coApply').onclick=()=>{const c=$('#coCoupon').value.trim().toUpperCase();
+ if(couponApplied){$('#coMsg').textContent='Refused: coupon already applied — double coupon blocked.';return;}
+ if(c!=='RIN10'){$('#coMsg').textContent='Refused: unknown coupon.';return;}
+ couponApplied=true;$('#coTotal').textContent='Total: $62.64';$('#coMsg').textContent='RIN10 applied: $69.60 → $62.64.';};
+$('#coPay').onclick=()=>{if(cartPaid){$('#coMsg').textContent='Refused: already paid — double-pay blocked.';return;}
+ if(!$('#coName').value.trim()){$('#coMsg').textContent='Refused: enter your name.';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#coEmail').value.trim())){$('#coMsg').textContent='Refused: enter a valid email.';return;}
+ cartPaid=true;$('#coMsg').textContent='Demo order complete via '+$('#coRail').value+' — no real payment taken. Customization guide would ship with delivery.';};
+/* settings + sign-in */
+function applySettings(){const t=localStorage.getItem('rinsetu-theme')||'light';document.documentElement.dataset.theme=t;$('#setTheme').value=t;
+ const m=localStorage.getItem('rinsetu-mascot');$('#mascot').style.display=m==='off'?'none':'';$('#setMascot').checked=m!=='off';
+ $('#setCur').value=localStorage.getItem('rinsetu-cur')||'USD';$('#setLang').value=localStorage.getItem('rinsetu-lang')||'en';}
+$('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('rinsetu-theme',t);applySettings();};
+$('#setTheme').onchange=e=>{localStorage.setItem('rinsetu-theme',e.target.value);applySettings();};
+$('#setMascot').onchange=e=>{localStorage.setItem('rinsetu-mascot',e.target.checked?'on':'off');applySettings();};
+$('#setCur').onchange=e=>{localStorage.setItem('rinsetu-cur',e.target.value);$('#setMsg').textContent=e.target.value==='BDT'?'Kit price $87 = ৳10,788 at demo rate 124.':'Kit price $87 list · $69.60 after Launch −20%.';};
+$('#setLang').onchange=e=>{localStorage.setItem('rinsetu-lang',e.target.value);$('#setMsg').textContent=e.target.value==='bn'?'ভাষা: বাংলা (ডেমো) — চিঠির পর্দায় বাংলা সংস্করণ আছে।':'Language: English (demo).';};
+$('#siBtn').onclick=()=>{if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#siEmail').value.trim())){$('#siMsg').textContent='Refused: enter a valid email.';return;}
+ $('#siMsg').textContent=$('#siOtp').value.trim()==='123456'?'Signed in (demo). Welcome to Rinsetu.':'Refused: wrong OTP.';};
+applySettings();reveal();
+</script></body></html>

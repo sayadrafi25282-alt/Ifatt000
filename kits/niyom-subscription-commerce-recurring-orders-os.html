@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIYOM — Subscription Commerce & Recurring Orders OS</title>
+<meta name="description" content="24-screen subscription commerce dashboard kit: plans, renewals, skip/pause/cancel save flow, dunning, cohorts, inventory forecast and EN/Bangla notifications for DTC and subscription-box brands. Demo data.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Public+Sans:wght@500;700;800&family=Hind+Siliguri:wght@500;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Brand: NIYOM · Logo text: NIYOM · Demo prices: kit $87, Launch Offer −20% $69.60, code NIYOM10 $62.64, AOV $45 -->
+<!-- ===== CUSTOMIZE END ===== -->
+<style>
+/* ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here =====
+   Brand: NIYOM — Subscription Commerce & Recurring Orders OS
+   Logo text: NIYOM   Demo kit price: $87 (Launch Offer −20% = $69.60, demo code NIYOM10 = $62.64)
+   Demo AOV: $45   Fonts: Fraunces (display) + Public Sans (body) + Hind Siliguri (Bangla) + IBM Plex Mono (numbers) */
+:root{--bg:#fff6e9;--panel:#fffdf7;--panel2:#f7e8d3;--ink:#33101f;--mut:#7a5a68;--wine:#6d1f3c;--mustard:#e8a317;--sage:#7a9b6d;--line:#e3cdb4;--rail:#6d1f3c;--shadow:0 18px 44px rgba(109,31,60,.16)}
+[data-theme="dark"]{--bg:#220a17;--panel:#33101f;--panel2:#45182c;--ink:#fff6e9;--mut:#d8b7c4;--wine:#e58cae;--mustard:#f2b63d;--sage:#a8c49a;--line:#5c2740;--rail:#180612;--shadow:0 18px 44px rgba(0,0,0,.5)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans","Hind Siliguri",sans-serif}
+h1,h2,h3{font-family:Fraunces,"Public Sans","Hind Siliguri",serif;margin:.2em 0}
+.mut{color:var(--mut);line-height:1.55}.mono{font-family:"IBM Plex Mono",monospace}
+.topbar{position:sticky;top:0;z-index:40;display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:3px dashed var(--mustard);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:27px;font-weight:700;letter-spacing:1px}
+.logocal{display:grid;grid-template-columns:repeat(3,7px);gap:3px;background:var(--wine);border-radius:9px;padding:7px}
+.logocal i{width:7px;height:7px;border-radius:2px;background:#fff6e9;display:block}
+.logocal i:nth-child(2){background:var(--mustard)}.logocal i:nth-child(5){background:var(--sage)}
+.topbar .sp{flex:1}.btn{background:var(--wine);color:#fff6e9;border:0;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer;font-family:inherit}
+[data-theme="dark"] .btn{color:#220a17}.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:2px solid var(--line)}
+.btn.mustard{background:var(--mustard);color:#33101f}.btn.sage{background:var(--sage);color:#16240f}
+.layout{display:grid;grid-template-columns:262px 1fr;gap:18px;max-width:1380px;margin:0 auto;padding:18px}
+.rail{background:var(--rail);color:#fff6e9;border-radius:6px 20px 20px 6px;padding:16px 12px 16px 26px;height:fit-content;position:sticky;top:74px;box-shadow:var(--shadow);background-image:radial-gradient(circle at 13px 24px,#fff6e9 5px,transparent 6px);background-size:100% 52px;background-repeat:repeat-y}
+.rail h3{padding:2px 8px;color:var(--mustard)}
+.railgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:4px 8px 12px}
+.railgrid i{aspect-ratio:1;border-radius:4px;background:rgba(255,246,233,.18);display:block}
+.railgrid i.on{background:var(--mustard)}.railgrid i.sg{background:var(--sage)}
+.tab{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#fff6e9;padding:7px 10px;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.tab .dot{width:30px;height:30px;flex:0 0 30px;border-radius:5px;background:rgba(255,246,233,.14);color:var(--mustard);display:grid;place-items:center;border:1px dashed rgba(255,246,233,.5);font-family:"IBM Plex Mono";font-size:12px}
+.tab:hover{background:rgba(255,246,233,.12)}.tab.on{background:var(--mustard);color:#33101f}.tab.on .dot{background:#6d1f3c;color:#fff6e9;border-color:#6d1f3c}
+.screen{display:none}.screen.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.04}
+.hero h1 em{color:var(--wine);font-style:italic}.hero h1 .must{background:var(--mustard);color:#33101f;padding:0 10px;border-radius:8px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chip{background:var(--panel);border:2px solid var(--line);border-top:5px dashed var(--wine);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+.chip:nth-child(2n){border-top-color:var(--mustard)}.chip:nth-child(3n){border-top-color:var(--sage)}
+.chip b{display:block;font-size:20px;font-family:"IBM Plex Mono"}.chip span{color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.wheelwrap{perspective:900px}.wheelbox{transform-style:preserve-3d;transition:transform .25s ease;position:relative;min-height:400px;background:radial-gradient(circle at 50% 46%,#45182c,#220a17 72%);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.wheel{position:absolute;left:50%;top:46%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;transform:translateZ(50px);background:conic-gradient(#e8a317 0 50%,#7a9b6d 50% 80%,#e58cae 80% 100%);animation:spin 26s linear infinite;box-shadow:inset 0 0 0 14px rgba(255,246,233,.16)}
+.wheel::after{content:"";position:absolute;inset:52px;border-radius:50%;background:#220a17;border:3px dashed rgba(255,246,233,.55)}
+@keyframes spin{to{transform:translateZ(50px) rotate(360deg)}}
+.wheelcore{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) translateZ(80px);text-align:center;color:#fff6e9;font-weight:800}
+.wheelcore b{display:block;font-family:"IBM Plex Mono";font-size:26px;color:var(--mustard)}
+.wheelcore span{font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.float-chip{position:absolute;background:rgba(255,246,233,.94);color:#33101f;border-radius:12px;padding:10px 14px;box-shadow:var(--shadow);font-weight:700;transform:translateZ(90px)}
+.float-chip b{font-family:"IBM Plex Mono";display:block;font-size:18px}
+.float-chip span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#7a5a68}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);transition:transform .2s ease}
+.tear-card{border-top:4px dashed var(--mustard)}
+.reveal{opacity:0;transform:translateY(14px);transition:.5s}.reveal.vis{opacity:1;transform:none}
+.dline{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 14px;border:2px solid var(--line);border-left:6px solid var(--sage);border-radius:12px;background:var(--panel);margin:10px 0;align-items:start}
+.dline .dt{font-family:"IBM Plex Mono";font-weight:700;color:var(--wine);text-align:center;border:2px dashed var(--mustard);border-radius:8px;padding:6px 2px}
+.dline p{margin:0;color:var(--mut);line-height:1.5}.dline b{color:var(--ink)}
+.bar{margin:12px 0}.bar label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:10px}
+.track{height:16px;background:var(--panel2);border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:repeating-linear-gradient(90deg,var(--wine) 0 10px,var(--mustard) 10px 16px);transition:width .8s ease}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+input,select,textarea{padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-family:inherit;min-width:0}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}
+.pill{background:var(--panel2);border:1px dashed var(--mustard);border-radius:999px;padding:2px 10px;font-weight:700;font-size:12px;white-space:nowrap}
+.msg{font-weight:700;min-height:1.4em}.msg.err{color:#c81e3a}.msg.ok{color:#4c7a3d}
+[data-theme="dark"] .msg.ok{color:var(--sage)}[data-theme="dark"] .msg.err{color:#ff8fa8}
+.phone{width:min(340px,100%);margin:0 auto;background:var(--panel);border:3px solid var(--ink);border-radius:38px;padding:16px;box-shadow:var(--shadow)}
+.phone .scr{min-height:300px}.phonenav{display:flex;gap:6px;margin-top:12px}
+.phonenav button{flex:1;padding:9px 2px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
+.phonenav button.on{background:var(--mustard);color:#33101f}
+.buybar{display:none}
+.modal{position:fixed;inset:0;background:rgba(34,10,23,.62);z-index:60;display:none;place-items:start center;padding:8vh 14px}
+.modal.on{display:grid}.modalbox{background:var(--panel);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:76vh;overflow:auto;padding:18px}
+.diritem{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:none;color:var(--ink);border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.diritem:hover{background:var(--panel2)}
+.mascot{position:fixed;right:16px;bottom:16px;z-index:50;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#f3d9e4 45%,#b04a72);border:3px solid #fff;box-shadow:var(--shadow);display:grid;place-items:center;font-size:22px;cursor:pointer}
+.spark{position:fixed;pointer-events:none;z-index:70;color:var(--mustard);animation:sp .7s ease forwards}
+@keyframes sp{to{transform:translateY(-34px) rotate(40deg);opacity:0}}
+footer{padding:28px 18px;color:var(--mut);text-align:center}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:12px}.rail{position:static;display:flex;overflow-x:auto;gap:4px;align-items:center;padding:12px}.rail h3,.railgrid{display:none}.tab{width:auto;white-space:nowrap}.tab span.lbl{display:none}.hero{grid-template-columns:1fr}
+.buybar{display:flex;position:sticky;bottom:0;z-index:45;gap:10px;align-items:center;background:var(--panel);border-top:3px dashed var(--mustard);padding:10px 14px}.buybar b{font-family:"IBM Plex Mono"}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style><link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/niyom-subscription-commerce-recurring-orders-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="NIYOM — Subscription Commerce &amp; Recurring Orders OS">
+<meta property="og:description" content="24-screen subscription commerce dashboard kit: plans, renewals, skip/pause/cancel save flow, dunning, cohorts, inventory forecast and EN/Bangla notifications for DTC and subscription-box brands. Demo data.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/niyom-subscription-commerce-recurring-orders-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p239.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "NIYOM — Subscription Commerce & Recurring Orders OS", "description": "24-screen subscription commerce dashboard kit: plans, renewals, skip/pause/cancel save flow, dunning, cohorts, inventory forecast and EN/Bangla notifications for DTC and subscription-box brands. Demo data.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p239.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/niyom-subscription-commerce-recurring-orders-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head><body>
+<header class="topbar"><div class="logo"><span class="logocal"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>NIYOM</span></div><div class="sp"></div>
+<button class="btn ghost" id="dir-btn">Ctrl+K Directory</button>
+<button class="btn ghost" id="lang-btn">EN / বাংলা</button>
+<button class="btn ghost" id="cur-btn">USD $ · rate 124</button>
+<button class="btn ghost" id="theme-btn">🌙 Dark</button>
+<button class="btn mustard" data-goto="pricing">Buy kit — $87</button></header>
+<div class="layout"><nav class="rail" aria-label="Screens"><h3>▦ Renewal calendar</h3><div class="railgrid" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="sg"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="sg"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<button class="tab on" data-goto="overview"><span class="dot">01</span><span class="lbl">Overview</span></button><button class="tab" data-goto="subscribers"><span class="dot">02</span><span class="lbl">Subscribers Register</span></button><button class="tab" data-goto="subscriber"><span class="dot">03</span><span class="lbl">Subscriber Detail</span></button><button class="tab" data-goto="plans"><span class="dot">04</span><span class="lbl">Plans Register</span></button><button class="tab" data-goto="planbuilder"><span class="dot">05</span><span class="lbl">Plan Builder & Quote</span></button><button class="tab" data-goto="renewals"><span class="dot">06</span><span class="lbl">Upcoming Renewals</span></button><button class="tab" data-goto="orders"><span class="dot">07</span><span class="lbl">Orders Register</span></button><button class="tab" data-goto="saveflow"><span class="dot">08</span><span class="lbl">Skip / Pause / Cancel Save Flow</span></button><button class="tab" data-goto="dunning"><span class="dot">09</span><span class="lbl">Failed Payments & Dunning</span></button><button class="tab" data-goto="churn"><span class="dot">10</span><span class="lbl">Churn & Save Analytics</span></button><button class="tab" data-goto="cohorts"><span class="dot">11</span><span class="lbl">Cohorts & Retention</span></button><button class="tab" data-goto="offers"><span class="dot">12</span><span class="lbl">Offers & Subscribe-and-Save</span></button><button class="tab" data-goto="inventory"><span class="dot">13</span><span class="lbl">Inventory Forecast</span></button><button class="tab" data-goto="fulfilment"><span class="dot">14</span><span class="lbl">Fulfilment Calendar</span></button><button class="tab" data-goto="shipping"><span class="dot">15</span><span class="lbl">Shipping Zones</span></button><button class="tab" data-goto="payments"><span class="dot">16</span><span class="lbl">Payments</span></button><button class="tab" data-goto="notifications"><span class="dot">17</span><span class="lbl">Notifications EN / বাংলা</span></button><button class="tab" data-goto="integrations"><span class="dot">18</span><span class="lbl">Integrations & API</span></button><button class="tab" data-goto="analytics"><span class="dot">19</span><span class="lbl">Analytics</span></button><button class="tab" data-goto="labs"><span class="dot">20</span><span class="lbl">Niyom Labs</span></button><button class="tab" data-goto="phone"><span class="dot">21</span><span class="lbl">Phone App</span></button><button class="tab" data-goto="letters"><span class="dot">22</span><span class="lbl">EN / বাংলা Letters</span></button><button class="tab" data-goto="pricing"><span class="dot">23</span><span class="lbl">Kit Pricing & Demo Checkout</span></button><button class="tab" data-goto="settings"><span class="dot">24</span><span class="lbl">Settings, Help & Sign-In</span></button>
+</nav><main>
+<section class="screen on" id="scr-overview"><div class="hero"><div>
+<p class="pill">Subscription commerce OS · demo data</p>
+<h1>Never run out.<br><em>Never</em> <span class="must">overstock.</span></h1>
+<p class="mut" data-en="NIYOM is a 24-screen subscription commerce and recurring orders dashboard for DTC brands and subscription-box / replenishment sellers — beauty, pantry/grocery, pet and home — plus agencies and freelancers, including Bangladesh. Plans, renewals, skip/pause/cancel save flow, dunning, cohorts and inventory forecast in one calendar." data-bn="NIYOM হলো DTC brand আর subscription-box / replenishment বিক্রেতাদের জন্য 24-screen recurring orders dashboard — beauty, pantry, pet, home সহ, বাংলাদেশের agency/freelancer-দের জন্যও।">NIYOM is a 24-screen subscription commerce and recurring orders dashboard for DTC brands and subscription-box / replenishment sellers — beauty, pantry/grocery, pet and home — plus agencies and freelancers, including Bangladesh. Plans, renewals, skip/pause/cancel save flow, dunning, cohorts and inventory forecast in one calendar.</p>
+<div class="chips">
+<div class="chip"><span>Active subscribers</span><b data-count="36000">36,000</b></div>
+<div class="chip"><span>GMV / mo</span><b>$999,000</b></div>
+<div class="chip"><span>Orders / mo</span><b data-count="22200">22,200</b></div>
+<div class="chip"><span>Churn</span><b>5.0%</b></div>
+<div class="chip"><span>Cancel intents saved</span><b>40%</b></div>
+<div class="chip"><span>AOV</span><b>$45</b></div></div>
+<p><button class="btn mustard" data-goto="saveflow">Open save flow</button> <button class="btn ghost" data-goto="pricing">Kit pricing — $87</button></p>
+<p class="mut">Launch Offer −20% in shop · demo code NIYOM10 · Figma file in preparation for this kit · no fake reviews · Demo data, original fictional brand, people and figures.</p></div>
+<div class="wheelwrap"><div class="wheelbox" id="wheelbox"><div class="wheel"></div>
+<div class="wheelcore"><span>Renewal cycle</span><b>22,200</b><span>orders / mo</span></div>
+<div class="float-chip" style="left:18px;top:18px"><span>Subscribers</span><b>36,000</b></div>
+<div class="float-chip" style="right:18px;top:64px"><span>GMV / mo</span><b>$999,000</b></div>
+<div class="float-chip" style="left:18px;bottom:22px"><span>Churn</span><b>5.0%</b></div>
+<div class="float-chip" style="right:18px;bottom:70px"><span>Saved</span><b>40%</b></div>
+</div></div></div>
+<div class="grid"><div class="card tear-card reveal"><h3>Plan mix — 36,000 subscribers</h3>
+<div class="bar"><label><span>Monthly replenishment</span><span class="mono">18,000 · 50%</span></label><div class="track"><div class="fill" style="width:50%"></div></div></div><div class="bar"><label><span>Quarterly box</span><span class="mono">10,800 · 30%</span></label><div class="track"><div class="fill" style="width:30%"></div></div></div><div class="bar"><label><span>Annual prepaid</span><span class="mono">7,200 · 20%</span></label><div class="track"><div class="fill" style="width:20%"></div></div></div>
+<p class="mut">Orders/mo 22,200 = 18,000 + 3,600 (10,800 ÷ 3) + 600 (7,200 ÷ 12). Paused 3,600 (10%).</p></div>
+<div class="card tear-card reveal"><h3>Category orders — 22,200/mo</h3>
+<div class="bar"><label><span>Beauty</span><span class="mono">7,770 · 35%</span></label><div class="track"><div class="fill" style="width:35%"></div></div></div><div class="bar"><label><span>Pantry</span><span class="mono">6,660 · 30%</span></label><div class="track"><div class="fill" style="width:30%"></div></div></div><div class="bar"><label><span>Pet</span><span class="mono">4,440 · 20%</span></label><div class="track"><div class="fill" style="width:20%"></div></div></div><div class="bar"><label><span>Home</span><span class="mono">3,330 · 15%</span></label><div class="track"><div class="fill" style="width:15%"></div></div></div>
+<p class="mut">22,200 orders × $45 AOV = $999,000 GMV/mo. Inventory next cycle 24,420 units with 10% buffer.</p></div>
+<div class="card tear-card reveal"><h3>Hero subscriber (demo)</h3><p class="mut">Farhana Rahman (demo, Dhaka) — Beauty replenishment <b class="mono">$45/mo</b>, retail $50, subscribe-and-save 10% saves $5.</p>
+<div class="bar"><label><span>Orders so far</span><span class="mono">12 orders · LTV $540</span></label><div class="track"><div class="fill" style="width:100%"></div></div></div>
+<p class="mut">Next renewal in 6 days (demo). LTV $450 average (10 months × $45), CAC $60, LTV:CAC 7.5.</p></div></div></section><section class="screen" id="scr-subscribers"><h2>Subscribers Register</h2><div class="card tear-card reveal"><h3>Subscribers register</h3><p class="mut">36,000 active subscribers = Monthly replenishment 18,000 (50%) + Quarterly box 10,800 (30%) + Annual prepaid 7,200 (20%). Paused subscribers 3,600 (10%). Duplicate subscriber IDs are refused. Demo data.</p>
+<div class="tools"><input id="subscribers-q" placeholder="Search…" aria-label="Search Subscribers register"><select id="subscribers-f" aria-label="Filter"><option value="">All statuses</option><option>Active</option><option>Skipped</option><option>Paused</option><option>Cancelled</option><option>Past due</option></select><button class="btn ghost" data-sort="subscribers">Sort by value</button><button class="btn ghost" data-csv="subscribers">Export CSV</button></div>
+<div id="subscribers-table" class="tablewrap"></div>
+<div class="tools"><input id="subscribers-newid" placeholder="New ID e.g. SUB-23999"><input id="subscribers-newname" placeholder="Name / note"><input id="subscribers-newamt" type="number" placeholder="Value"><button class="btn" data-add="subscribers">Add row</button></div>
+<p id="subscribers-msg" class="msg" role="status"></p></div><div class="dline reveal"><span class="dt">6d</span><p><b>Farhana Rahman (demo, Dhaka)</b><br>Beauty replenishment $45/mo · 12 orders · LTV so far $540 · next renewal in 6 days (demo).</p></div><div class="grid"></div></section><section class="screen" id="scr-subscriber"><h2>Subscriber Detail — Farhana Rahman (demo)</h2>
+<div class="grid"><div class="card tear-card reveal"><h3>Farhana Rahman (demo, Dhaka)</h3>
+<p class="mut">Beauty replenishment <b class="mono">$45/mo</b> — retail $50, subscribe-and-save 10% saves $5. 12 orders, LTV so far <b class="mono">$540</b> (12 × $45). Next renewal in 6 days (demo).</p>
+<div class="bar"><label><span>Tenure vs 10-month average</span><span class="mono">12 orders · $540</span></label><div class="track"><div class="fill" style="width:100%"></div></div></div>
+<p class="mut">Average LTV $450 (10 months × $45); Farhana is past average and still active.</p></div>
+<div class="card tear-card reveal"><h3>Skip / pause (guarded)</h3>
+<div class="tools"><label>Pause days <input id="sd-days" type="number" value="120"></label><button class="btn mustard" id="sd-pause">Pause plan</button>
+<button class="btn sage" id="sd-skip">Skip next cycle</button></div>
+<p class="mut">Pause longer than 90 days is refused. Double-skip in the same cycle is refused; skipping with no upcoming renewal is refused.</p>
+<p id="sd-out" class="msg" role="status"></p></div></div>
+<div class="dline reveal"><span class="dt">6d</span><p><b>Next renewal (demo)</b><br>Beauty box $45 — reminder sent, skip/pause offered before any charge.</p></div>
+<div class="dline reveal"><span class="dt">12</span><p><b>Order history (demo)</b><br>12 orders × $45 = $540 LTV so far. No failed payments on this account (demo).</p></div></section><section class="screen" id="scr-plans"><h2>Plans Register</h2><div class="card tear-card reveal"><h3>Plans register</h3><p class="mut">Orders/mo 22,200 = 18,000 monthly + 3,600 quarterly (10,800 ÷ 3) + 600 annual (7,200 ÷ 12). AOV $45, GMV $999,000/mo. Duplicate plan IDs are refused. Demo data.</p>
+<div class="tools"><input id="plans-q" placeholder="Search…" aria-label="Search Plans register"><select id="plans-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>Live</option><option>Paused</option><option>Archived</option></select><button class="btn ghost" data-sort="plans">Sort by value</button><button class="btn ghost" data-csv="plans">Export CSV</button></div>
+<div id="plans-table" class="tablewrap"></div>
+<div class="tools"><input id="plans-newid" placeholder="New ID e.g. PLN-23999"><input id="plans-newname" placeholder="Name / note"><input id="plans-newamt" type="number" placeholder="Value"><button class="btn" data-add="plans">Add row</button></div>
+<p id="plans-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-planbuilder"><h2>Plan Builder & Quote</h2><div class="grid">
+<div class="card tear-card reveal"><h3>Build a plan (guarded)</h3>
+<div class="tools"><input id="pb-name" value="Beauty replenishment (demo)" size="28"><label>Discount % <input id="pb-pct" type="number" value="10"></label>
+<label>First renewal date <input id="pb-date" type="date"></label><button class="btn mustard" id="pb-go">Create plan</button></div>
+<p class="mut">Discount above the 30% cap is refused. A renewal date in the past is refused.</p>
+<p id="pb-out" class="msg" role="status"></p></div>
+<div class="card tear-card reveal"><h3>GMV quote (demo)</h3>
+<p class="mut">1,000 subscribers × $45 = $45,000/mo GMV. Demo code NIYOM10 takes 10% off = $40,500.</p>
+<div class="tools"><label>Subscribers <input id="qt-subs" type="number" value="1000"></label><input id="qt-code" placeholder="Demo code (NIYOM10)"><button class="btn mustard" id="qt-go">Build quote</button></div>
+<p id="qt-out" class="msg mono" role="status"></p></div></div></section><section class="screen" id="scr-renewals"><h2>Upcoming Renewals</h2><div class="card tear-card reveal"><h3>Reschedule a renewal (guarded)</h3>
+<p class="mut">22,200 renewals a month: 18,000 monthly + 3,600 quarterly + 600 annual-prepaid. A renewal date in the past is refused.</p>
+<div class="tools"><input id="rn-id" value="SUB-23901"><label>New renewal date <input id="rn-date" type="date"></label><button class="btn mustard" id="rn-go">Reschedule</button></div>
+<p id="rn-out" class="msg" role="status"></p></div>
+<div class="dline reveal"><span class="dt">6d</span><p><b>Farhana Rahman (demo, Dhaka)</b><br>Beauty $45 renewal — reminder with skip/pause options already sent (demo).</p></div>
+<div class="dline reveal"><span class="dt">7d</span><p><b>Pantry quarterly wave (demo)</b><br>Part of 3,600 quarterly-box orders this month (10,800 ÷ 3).</p></div>
+<div class="dline reveal"><span class="dt">9d</span><p><b>Annual prepaid drop (demo)</b><br>Part of 600 annual-prepaid orders this month (7,200 ÷ 12).</p></div></section><section class="screen" id="scr-orders"><h2>Orders Register</h2><div class="card tear-card reveal"><h3>Orders register</h3><p class="mut">22,200 orders/mo × $45 AOV = $999,000 GMV/mo. Category orders: Beauty 7,770 (35%), Pantry 6,660 (30%), Pet 4,440 (20%), Home 3,330 (15%). Duplicate order IDs are refused. Demo data.</p>
+<div class="tools"><input id="orders-q" placeholder="Search…" aria-label="Search Orders register"><select id="orders-f" aria-label="Filter"><option value="">All statuses</option><option>Scheduled</option><option>Packed</option><option>Shipped</option><option>Delivered</option><option>Past due</option><option>Cancelled</option></select><button class="btn ghost" data-sort="orders">Sort by value</button><button class="btn ghost" data-csv="orders">Export CSV</button></div>
+<div id="orders-table" class="tablewrap"></div>
+<div class="tools"><input id="orders-newid" placeholder="New ID e.g. ORD-23999"><input id="orders-newname" placeholder="Name / note"><input id="orders-newamt" type="number" placeholder="Value"><button class="btn" data-add="orders">Add row</button></div>
+<p id="orders-msg" class="msg" role="status"></p></div><div class="dline reveal"><span class="dt">35%</span><p><b>Beauty leads</b><br>7,770 Beauty orders of 22,200 (35%) — Pantry 6,660 (30%), Pet 4,440 (20%), Home 3,330 (15%).</p></div><div class="grid"></div></section><section class="screen" id="scr-saveflow"><h2>Skip / Pause / Cancel Save Flow</h2><div class="card tear-card reveal"><h3>Cancel intents 3,000/mo — saved 1,200 (40%)</h3>
+<p class="mut">Cancelled 1,800 = churn 5.0% of 36,000. Cancel without the save-offer step shown is refused — skip, pause (max 90 days) and discount (max 30%) offers come first.</p>
+<div class="tools"><button class="btn sage" id="sv-show">1 · Show save offers</button>
+<label>Pause days <input id="sv-days" type="number" value="30"></label><button class="btn ghost" id="sv-pause">Pause instead</button>
+<button class="btn ghost" id="sv-skip">Skip a cycle</button>
+<button class="btn" id="sv-cancel">2 · Cancel anyway</button></div>
+<p id="sv-out" class="msg" role="status"></p></div>
+<div class="grid"><div class="card tear-card reveal"><h3>Skip</h3><p class="mut">No charge, no box this cycle. Double-skip in the same cycle and skip with no upcoming renewal are refused.</p></div>
+<div class="card tear-card reveal"><h3>Pause</h3><p class="mut">Paused subscribers 3,600 (10%). Pause longer than 90 days is refused — resume date keeps inventory honest.</p></div>
+<div class="card tear-card reveal"><h3>Discount</h3><p class="mut">Save offers up to the 30% cap. Hero subscribe-and-save is 10%: $50 retail → $45.</p></div></div></section><section class="screen" id="scr-dunning"><h2>Failed Payments & Dunning</h2><div class="card tear-card reveal"><h3>Dunning register</h3><p class="mut">Failed payments 2,220/mo (10% of 22,200 orders); recovered by dunning 1,665 (75%); lost 555. Duplicate dunning IDs are refused. Demo data.</p>
+<div class="tools"><input id="dunning-q" placeholder="Search…" aria-label="Search Dunning register"><select id="dunning-f" aria-label="Filter"><option value="">All statuses</option><option>Retrying</option><option>Recovered</option><option>Final notice</option><option>Lost</option></select><button class="btn ghost" data-sort="dunning">Sort by value</button><button class="btn ghost" data-csv="dunning">Export CSV</button></div>
+<div id="dunning-table" class="tablewrap"></div>
+<div class="tools"><input id="dunning-newid" placeholder="New ID e.g. DUN-23999"><input id="dunning-newname" placeholder="Name / note"><input id="dunning-newamt" type="number" placeholder="Value"><button class="btn" data-add="dunning">Add row</button></div>
+<p id="dunning-msg" class="msg" role="status"></p></div><div class="card tear-card reveal"><h3>Dunning run (guarded)</h3>
+<div class="tools"><label>Failed payments <input id="dn-failed" type="number" value="2220"></label><button class="btn mustard" id="dn-go">Run recovery</button></div>
+<p class="mut">2,220 failed (10% of 22,200 orders) → recovered 1,665 (75%), lost 555.</p><p id="dn-out" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-churn"><h2>Churn & Save Analytics</h2><div class="grid"><div class="card tear-card reveal"><h3>Cancel intents 3,000/mo</h3><p class="mut">Saved by skip/pause/discount offers 1,200 (40%); cancelled 1,800 = churn 5.0% of 36,000 active subscribers.</p></div><div class="card tear-card reveal"><h3>Paused, not lost</h3><p class="mut">Paused subscribers 3,600 (10% of 36,000) — pause is capped at 90 days so stock and cash-flow forecasts stay honest.</p></div><div class="card tear-card reveal"><h3>Save flow first</h3><p class="mut">Cancel without the save-offer step shown is refused. Skip, pause and discount offers appear before any cancel completes.</p></div></div></section><section class="screen" id="scr-cohorts"><h2>Cohorts & Retention</h2><div class="grid"><div class="card tear-card reveal"><h3>LTV $450</h3><p class="mut">Average tenure 10 months × $45 AOV = $450 LTV. CAC $60, so LTV:CAC = 7.5 (450 ÷ 60).</p></div><div class="card tear-card reveal"><h3>Plan mix retention</h3><p class="mut">Monthly replenishment 18,000 (50%), Quarterly box 10,800 (30%), Annual prepaid 7,200 (20%) — cohorts tracked per plan and category.</p></div><div class="card tear-card reveal"><h3>Churn 5.0%</h3><p class="mut">1,800 cancelled of 36,000 subscribers a month, after 1,200 of 3,000 cancel intents were saved (40% save rate).</p></div></div></section><section class="screen" id="scr-offers"><h2>Offers & Subscribe-and-Save</h2><div class="card tear-card reveal"><h3>Offers register</h3><p class="mut">Subscribe-and-save discounts are capped at 30% — anything above the cap is refused. Hero offer: retail $50, save 10% ($5), pay $45. Duplicate offer IDs are refused. Demo data.</p>
+<div class="tools"><input id="offers-q" placeholder="Search…" aria-label="Search Offers register"><select id="offers-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>Live</option><option>Paused</option><option>Archived</option></select><button class="btn ghost" data-sort="offers">Sort by value</button><button class="btn ghost" data-csv="offers">Export CSV</button></div>
+<div id="offers-table" class="tablewrap"></div>
+<div class="tools"><input id="offers-newid" placeholder="New ID e.g. OFR-23999"><input id="offers-newname" placeholder="Name / note"><input id="offers-newamt" type="number" placeholder="Value"><button class="btn" data-add="offers">Add row</button></div>
+<p id="offers-msg" class="msg" role="status"></p></div><div class="card tear-card reveal"><h3>Set a discount (guarded)</h3>
+<div class="tools"><label>Discount % <input id="of-pct" type="number" value="35"></label><button class="btn mustard" id="of-go">Publish offer</button></div>
+<p class="mut">Subscribe-and-save cap is 30%. Hero offer 10%: retail $50 → $45, saves $5.</p><p id="of-out" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-inventory"><h2>Inventory Forecast</h2><div class="grid"><div class="card tear-card reveal"><h3>Next cycle forecast</h3><p class="mut">22,200 units for 22,200 orders + 10% buffer 2,220 = 24,420 units to hold. Never run out, never overstock.</p></div><div class="card tear-card reveal"><h3>Category split</h3><p class="mut">Beauty 7,770 (35%), Pantry 6,660 (30%), Pet 4,440 (20%), Home 3,330 (15%) — forecast follows the same split, buffer on top.</p></div><div class="card tear-card reveal"><h3>Paused stock freed</h3><p class="mut">3,600 paused subscribers (10%) release their units back to the pool until their resume date.</p></div></div></section><section class="screen" id="scr-fulfilment"><h2>Fulfilment Calendar</h2><div class="grid"><div class="card tear-card reveal"><h3>Renewal calendar</h3><p class="mut">22,200 orders/mo spread by renewal date: 18,000 monthly + 3,600 quarterly + 600 annual-prepaid drops.</p></div><div class="card tear-card reveal"><h3>Pick waves</h3><p class="mut">Beauty 7,770, Pantry 6,660, Pet 4,440 and Home 3,330 orders picked in dated waves, not one end-of-month pile-up.</p></div><div class="card tear-card reveal"><h3>Skip-aware packing</h3><p class="mut">Skipped and paused cycles never reach the packing bench — saved subscribers stay, wasted boxes do not.</p></div></div></section><section class="screen" id="scr-shipping"><h2>Shipping Zones</h2><div class="grid"><div class="card tear-card reveal"><h3>Zones (demo)</h3><p class="mut">Dhaka metro, nationwide Bangladesh and international demo zones with per-zone cut-offs on the fulfilment calendar.</p></div><div class="card tear-card reveal"><h3>Renewal-day promise</h3><p class="mut">Next renewal in 6 days for hero subscriber Farhana Rahman (demo, Dhaka) — dispatch is planned backwards from that date.</p></div><div class="card tear-card reveal"><h3>Honest delays</h3><p class="mut">If a zone misses cut-off, the subscriber gets an EN/বাংলা notice before renewal day, never after a surprise charge.</p></div></div></section><section class="screen" id="scr-payments"><h2>Payments</h2><div class="grid"><div class="card tear-card reveal"><h3>GMV $999,000/mo</h3><p class="mut">22,200 orders × $45 AOV = $999,000 GMV/mo. bKash/Nagad shown only as demo checkout rails in this kit.</p></div><div class="card tear-card reveal"><h3>Failed payments</h3><p class="mut">2,220 failed (10% of orders); dunning recovers 1,665 (75%); 555 lost. Retry, remind, offer pause — in that order.</p></div><div class="card tear-card reveal"><h3>Subscribe-and-save</h3><p class="mut">Retail $50, save 10% ($5), pay $45 on the hero Beauty plan. Discounts above the 30% cap are refused.</p></div></div></section><section class="screen" id="scr-notifications"><h2>Notifications EN / বাংলা</h2><div class="grid"><div class="card tear-card reveal"><h3>66,600 notifications/mo</h3><p class="mut">22,200 orders × 3 messages (renewal reminder, payment result, dispatch) = 66,600 notifications a month, EN and বাংলা.</p></div><div class="card tear-card reveal"><h3>Renewal reminder</h3><p class="mut">“Your next renewal is in 6 days” — skip, pause or swap offered in the same message, before any charge.</p></div><div class="card tear-card reveal"><h3>Dunning notices</h3><p class="mut">Failed-payment notices stay friendly: retry link, pause option, no threats. 1,665 of 2,220 recovered (75%).</p></div></div><div class="card tear-card reveal"><h3>Send a renewal notice (guarded)</h3>
+<div class="tools"><input id="nt-email" placeholder="subscriber@example.com"><input id="nt-phone" placeholder="BD mobile 01XXXXXXXXX"><button class="btn mustard" id="nt-go">Send EN/বাংলা notice</button></div>
+<p id="nt-out" class="msg" role="status"></p></div></section><section class="screen" id="scr-integrations"><h2>Integrations & API</h2><div class="card tear-card reveal"><h3>Integrations register</h3><p class="mut">Generic storefront, shipping, messaging and webhook rails — no real vendor names. Notifications 66,600/mo = 22,200 orders × 3. Duplicate integration IDs are refused. Demo data.</p>
+<div class="tools"><input id="integrations-q" placeholder="Search…" aria-label="Search Integrations register"><select id="integrations-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>Live</option><option>Paused</option><option>Archived</option></select><button class="btn ghost" data-sort="integrations">Sort by value</button><button class="btn ghost" data-csv="integrations">Export CSV</button></div>
+<div id="integrations-table" class="tablewrap"></div>
+<div class="tools"><input id="integrations-newid" placeholder="New ID e.g. INT-23999"><input id="integrations-newname" placeholder="Name / note"><input id="integrations-newamt" type="number" placeholder="Value"><button class="btn" data-add="integrations">Add row</button></div>
+<p id="integrations-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-analytics"><h2>Analytics</h2><div class="card tear-card reveal"><h3>Period switch (demo)</h3>
+<div class="tools"><button class="btn ghost" data-period="month">Month</button><button class="btn ghost" data-period="quarter">Quarter</button><button class="btn ghost" data-period="year">Year</button></div>
+<p id="an-out" class="msg mono" role="status">Month: 36,000 subscribers · 22,200 orders · $999,000 GMV · churn 5.0% · saved 40%</p>
+<div class="bar"><label><span>Beauty</span><span class="mono">7,770 · 35%</span></label><div class="track"><div class="fill" style="width:35%"></div></div></div><div class="bar"><label><span>Pantry</span><span class="mono">6,660 · 30%</span></label><div class="track"><div class="fill" style="width:30%"></div></div></div><div class="bar"><label><span>Pet</span><span class="mono">4,440 · 20%</span></label><div class="track"><div class="fill" style="width:20%"></div></div></div><div class="bar"><label><span>Home</span><span class="mono">3,330 · 15%</span></label><div class="track"><div class="fill" style="width:15%"></div></div></div></div>
+<div class="grid"><div class="card tear-card reveal"><h3>Cancel intents 3,000/mo</h3><p class="mut">Saved by skip/pause/discount offers 1,200 (40%); cancelled 1,800 = churn 5.0% of 36,000 active subscribers.</p></div><div class="card tear-card reveal"><h3>Paused, not lost</h3><p class="mut">Paused subscribers 3,600 (10% of 36,000) — pause is capped at 90 days so stock and cash-flow forecasts stay honest.</p></div><div class="card tear-card reveal"><h3>Save flow first</h3><p class="mut">Cancel without the save-offer step shown is refused. Skip, pause and discount offers appear before any cancel completes.</p></div><div class="card tear-card reveal"><h3>LTV $450</h3><p class="mut">Average tenure 10 months × $45 AOV = $450 LTV. CAC $60, so LTV:CAC = 7.5 (450 ÷ 60).</p></div><div class="card tear-card reveal"><h3>Plan mix retention</h3><p class="mut">Monthly replenishment 18,000 (50%), Quarterly box 10,800 (30%), Annual prepaid 7,200 (20%) — cohorts tracked per plan and category.</p></div><div class="card tear-card reveal"><h3>Churn 5.0%</h3><p class="mut">1,800 cancelled of 36,000 subscribers a month, after 1,200 of 3,000 cancel intents were saved (40% save rate).</p></div></div></section><section class="screen" id="scr-labs"><h2>Niyom Labs</h2><p class="mut">7 labs with open maths. Impossible inputs (numerator above denominator, zero or negative) are refused.</p><div class="grid"><div class="card tear-card reveal"><h3>Orders/mo build-up</h3><p class="mut">monthly orders + quarterly/annual orders (18,000 + 3,600 + 600 = 22,200; quarterly 10,800 ÷ 3, annual 7,200 ÷ 12) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab0-a" type="number" value="18000"><span>+</span><input id="lab0-b" type="number" value="4200"><button class="btn ghost" data-lab="0" data-unit="sum">Calculate</button></div>
+<p id="lab0-out" class="msg mono" role="status"></p></div><div class="card tear-card reveal"><h3>GMV per month</h3><p class="mut">orders × AOV (22,200 × $45) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab1-a" type="number" value="22200"><span>×</span><input id="lab1-b" type="number" value="45"><button class="btn ghost" data-lab="1" data-unit="x">Calculate</button></div>
+<p id="lab1-out" class="msg mono" role="status"></p></div><div class="card tear-card reveal"><h3>Churn rate</h3><p class="mut">cancelled ÷ active subscribers (1,800 ÷ 36,000) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab2-a" type="number" value="1800"><span>÷</span><input id="lab2-b" type="number" value="36000"><button class="btn ghost" data-lab="2" data-unit="%">Calculate</button></div>
+<p id="lab2-out" class="msg mono" role="status"></p></div><div class="card tear-card reveal"><h3>Save rate</h3><p class="mut">saved ÷ cancel intents (1,200 ÷ 3,000) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab3-a" type="number" value="1200"><span>÷</span><input id="lab3-b" type="number" value="3000"><button class="btn ghost" data-lab="3" data-unit="%">Calculate</button></div>
+<p id="lab3-out" class="msg mono" role="status"></p></div><div class="card tear-card reveal"><h3>Dunning recovery</h3><p class="mut">recovered ÷ failed payments (1,665 ÷ 2,220) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab4-a" type="number" value="1665"><span>÷</span><input id="lab4-b" type="number" value="2220"><button class="btn ghost" data-lab="4" data-unit="%">Calculate</button></div>
+<p id="lab4-out" class="msg mono" role="status"></p></div><div class="card tear-card reveal"><h3>LTV</h3><p class="mut">tenure months × AOV (10 × $45; CAC $60, LTV:CAC 7.5) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab5-a" type="number" value="10"><span>×</span><input id="lab5-b" type="number" value="45"><button class="btn ghost" data-lab="5" data-unit="x">Calculate</button></div>
+<p id="lab5-out" class="msg mono" role="status"></p></div><div class="card tear-card reveal"><h3>Inventory forecast</h3><p class="mut">next-cycle units × 1.10 buffer (22,200 + 2,220 buffer) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab6-a" type="number" value="22200"><span>×</span><input id="lab6-b" type="number" value="1.1"><button class="btn ghost" data-lab="6" data-unit="units">Calculate</button></div>
+<p id="lab6-out" class="msg mono" role="status"></p></div></div></section><section class="screen" id="scr-phone"><h2>Phone App</h2><div class="phone reveal"><h3>NIYOM (demo)</h3><div class="scr" id="phone-scr">
+<p><span class="pill">Next renewal</span> Farhana Rahman (demo) — Beauty $45 in 6 days.</p>
+<p class="mut">12 orders · LTV $540 · save 10% ($50 → $45)</p>
+<button class="btn mustard" id="phone-skip">Skip next cycle</button><p id="phone-out" class="msg" role="status"></p></div>
+<div class="phonenav"><button data-ptab="Renewal" class="on">Renewal</button><button data-ptab="Plans">Plans</button><button data-ptab="Orders">Orders</button><button data-ptab="More">More</button></div></div>
+<p class="mut" style="text-align:center">Working tabs: Renewal / Plans / Orders / More.</p></section><section class="screen" id="scr-letters"><h2>EN / বাংলা Letters</h2><div class="grid">
+<div class="card tear-card reveal"><h3>English (demo)</h3><p class="mut">Hello Farhana (demo) — your Beauty replenishment renews in 6 days at $45 (retail $50, subscribe-and-save 10% saves $5). 12 orders so far, $540 total. Skip, pause up to 90 days, or keep it coming — your choice, before any charge. Across NIYOM: 36,000 subscribers, 22,200 orders/mo, $999,000 GMV/mo.</p></div>
+<div class="card tear-card reveal"><h3>বাংলা (demo)</h3><p class="mut">আসসালামু আলাইকুম ফারহানা (demo) — আপনার Beauty replenishment ৬ দিনে renew হবে $45-এ (retail $50, subscribe-and-save 10% ছাড়ে $5 সাশ্রয়)। এখন পর্যন্ত 12টি order, মোট $540। Skip করুন, 90 দিন পর্যন্ত pause করুন, অথবা চালিয়ে যান — charge-এর আগেই আপনার সিদ্ধান্ত। NIYOM জুড়ে: 36,000 subscriber, মাসে 22,200 order, $999,000 GMV।</p></div>
+<div class="card tear-card reveal"><h3>Same figures, both languages</h3><p class="mut">36,000 subscribers (18,000 / 10,800 / 7,200) · 22,200 orders · $45 AOV · $999,000 GMV/mo · churn 5.0% · saved 40% · dunning recovery 75% · LTV $450, CAC $60.</p></div></div></section><section class="screen" id="scr-pricing"><h2>Kit Pricing & Demo Checkout</h2><div class="grid">
+<div class="card tear-card reveal"><h3>NIYOM kit — <span class="mono" data-price>$87</span></h3>
+<p class="mut">Launch Offer −20% in shop: $87 → <b class="mono">$69.60</b>. Demo code NIYOM10 → <b class="mono">$62.64</b>. At demo rate 124: $87 = ৳10,788, $69.60 = ৳8,630.</p>
+<p class="mut">24 screens, HTML kit. Agency/Business licence includes full source code. Figma file in preparation for this kit. Buyer customization guide included with delivery. No fake reviews.</p></div>
+<div class="card tear-card reveal"><h3>Demo checkout</h3>
+<div class="tools"><label>Kit quantity <input id="ck-qty" type="number" value="1"></label><input id="ck-email" placeholder="you@example.com"><input id="ck-phone" placeholder="BD mobile 01XXXXXXXXX"><input id="ck-code" placeholder="Demo code NIYOM10"></div>
+<div class="tools"><select id="ck-pay"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select>
+<button class="btn ghost" id="ck-apply">Apply code</button><button class="btn mustard" id="ck-pay-btn">Pay $69.60 (demo)</button></div>
+<p id="ck-out" class="msg" role="status"></p><p class="mut">No real payment is taken. bKash/Nagad/card are demo rails only.</p></div></div></section><section class="screen" id="scr-settings"><h2>Settings, Help & Sign-In</h2><div class="grid">
+<div class="card tear-card reveal"><h3>Workspace settings</h3>
+<p class="mut">Pause cap 90 days, discount cap 30%, save-offer step before cancel — always on (demo). Churn 5.0%, save rate 40%.</p>
+<label><input type="checkbox" id="mascot-toggle" checked> Show signature mascot</label>
+<p class="mut">Or delete the one marked FORGE SIGNATURE MASCOT code block — nothing else breaks.</p></div>
+<div class="card tear-card reveal"><h3>Demo sign-in</h3>
+<div class="tools"><input id="si-email" placeholder="you@example.com"><input id="si-code" placeholder="One-time code (demo: 239239)"><button class="btn" id="si-go">Sign in (demo)</button></div>
+<p id="si-out" class="msg" role="status"></p></div>
+<div class="card tear-card reveal"><h3>Help</h3><p class="mut">Ctrl+K opens the 24-screen directory. Dark/light, USD/BDT (rate 124) and EN/Bangla toggles persist. CUSTOMIZE block at the top of the file gathers brand, logo, fonts, prices and colours — buyer customization guide included with delivery.</p></div></div></section>
+</main></div>
+<div class="buybar"><span>NIYOM kit</span><b>$87 → $69.60</b><span class="mut">Launch Offer −20%</span><div class="sp" style="flex:1"></div><button class="btn mustard" data-goto="pricing">Buy (demo)</button></div>
+<footer>NIYOM — original fictional brand, people and figures. Demo data labelled demo. No fake reviews. Figma file in preparation for this kit. Agency/Business licence includes full source code. Buyer customization guide included with delivery.</footer>
+<div class="modal" id="dir" role="dialog" aria-label="Screen directory"><div class="modalbox">
+<h3>24-screen directory</h3><div class="tools"><input id="dir-q" placeholder="Search screens…" style="flex:1"><button class="btn ghost" id="dir-close">Close</button></div>
+<button class="diritem" data-goto="overview">01 Overview</button><button class="diritem" data-goto="subscribers">02 Subscribers Register</button><button class="diritem" data-goto="subscriber">03 Subscriber Detail</button><button class="diritem" data-goto="plans">04 Plans Register</button><button class="diritem" data-goto="planbuilder">05 Plan Builder & Quote</button><button class="diritem" data-goto="renewals">06 Upcoming Renewals</button><button class="diritem" data-goto="orders">07 Orders Register</button><button class="diritem" data-goto="saveflow">08 Skip / Pause / Cancel Save Flow</button><button class="diritem" data-goto="dunning">09 Failed Payments & Dunning</button><button class="diritem" data-goto="churn">10 Churn & Save Analytics</button><button class="diritem" data-goto="cohorts">11 Cohorts & Retention</button><button class="diritem" data-goto="offers">12 Offers & Subscribe-and-Save</button><button class="diritem" data-goto="inventory">13 Inventory Forecast</button><button class="diritem" data-goto="fulfilment">14 Fulfilment Calendar</button><button class="diritem" data-goto="shipping">15 Shipping Zones</button><button class="diritem" data-goto="payments">16 Payments</button><button class="diritem" data-goto="notifications">17 Notifications EN / বাংলা</button><button class="diritem" data-goto="integrations">18 Integrations & API</button><button class="diritem" data-goto="analytics">19 Analytics</button><button class="diritem" data-goto="labs">20 Niyom Labs</button><button class="diritem" data-goto="phone">21 Phone App</button><button class="diritem" data-goto="letters">22 EN / বাংলা Letters</button><button class="diritem" data-goto="pricing">23 Kit Pricing & Demo Checkout</button><button class="diritem" data-goto="settings">24 Settings, Help & Sign-In</button>
+</div></div>
+<!-- ===== FORGE SIGNATURE MASCOT START — removable: hide in Settings or delete this whole block ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature mascot (removable)">◆</div>
+<!-- ===== FORGE SIGNATURE MASCOT END ===== -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function goto(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.goto===id));
+ $('#dir').classList.remove('on');window.scrollTo({top:0,behavior:'smooth'});reveal();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)goto(g.dataset.goto);});
+function reveal(){$$('.reveal').forEach(el=>el.classList.add('vis'));}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.08});
+ $$('.reveal').forEach(el=>io.observe(el));}else reveal();setTimeout(reveal,600);
+$$('[data-count]').forEach(el=>{const target=+el.dataset.count;let n=0;const step=Math.max(1,Math.round(target/40));
+ const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t);}el.textContent=n.toLocaleString();},24);});
+function setTheme(t){document.documentElement.dataset.theme=t;store.set('niyom-theme',t);$('#theme-btn').textContent=t==='dark'?'☀ Light':'🌙 Dark';}
+setTheme(store.get('niyom-theme')||'light');
+$('#theme-btn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+let cur=store.get('niyom-currency')||'USD';
+function setCur(c){cur=c;store.set('niyom-currency',c);$('#cur-btn').textContent=c==='USD'?'USD $ · rate 124':'BDT ৳ · rate 124';
+ $$('[data-price]').forEach(el=>el.textContent=c==='USD'?'$87':'৳10,788');}
+setCur(cur);$('#cur-btn').onclick=()=>setCur(cur==='USD'?'BDT':'USD');
+let lang=store.get('niyom-lang')||'en';
+function setLang(l){lang=l;store.set('niyom-lang',l);$('#lang-btn').textContent=l==='en'?'EN / বাংলা':'বাংলা / EN';
+ $$('[data-en]').forEach(el=>el.textContent=l==='en'?el.dataset.en:el.dataset.bn);}
+setLang(lang);$('#lang-btn').onclick=()=>setLang(lang==='en'?'bn':'en');
+$('#dir-btn').onclick=()=>{$('#dir').classList.add('on');$('#dir-q').focus();};
+$('#dir-close').onclick=()=>$('#dir').classList.remove('on');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#dir').classList.add('on');$('#dir-q').focus();}
+ if(e.key==='Escape')$('#dir').classList.remove('on');});
+$('#dir-q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
+ $$('.diritem').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none');});
+const wb=$('#wheelbox');
+if(wb&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ wb.parentElement.addEventListener('pointermove',e=>{const r=wb.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  wb.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;});
+ wb.parentElement.addEventListener('pointerleave',()=>wb.style.transform='');}
+$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ c.style.transform=`perspective(700px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-2px)`;
+ c.style.boxShadow=`${-x*18}px ${14-y*10}px 40px rgba(109,31,60,.30)`;});
+ c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.boxShadow='';});});
+document.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const s=document.createElement('span');s.className='spark';s.textContent='✦';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),750);});
+const REG={"subscribers": [["SUB-23901", "Farhana Rahman (demo, Dhaka) \u2014 Beauty replenishment $45/mo, next renewal in 6 days", "Active", 45], ["SUB-23902", "Pantry quarterly box (demo) \u2014 $45 AOV, renews quarterly", "Active", 45], ["SUB-23903", "Pet monthly plan (demo) \u2014 skip used this cycle", "Skipped", 45], ["SUB-23904", "Home annual prepaid (demo) \u2014 1 of 12 monthly orders due", "Active", 45], ["SUB-23905", "Beauty subscriber (demo) \u2014 paused, inside 90-day limit", "Paused", 0]], "plans": [["PLN-23901", "Monthly replenishment (demo) \u2014 18,000 subscribers, $45 AOV", "Live", 18000], ["PLN-23902", "Quarterly box (demo) \u2014 10,800 subscribers, 3,600 orders/mo", "Live", 10800], ["PLN-23903", "Annual prepaid (demo) \u2014 7,200 subscribers, 600 orders/mo", "Live", 7200], ["PLN-23904", "Beauty subscribe-and-save (demo) \u2014 retail $50, save 10%, pay $45", "Live", 7770], ["PLN-23905", "Seasonal gift plan (demo) \u2014 draft, discount cap 30%", "Draft", 0]], "orders": [["ORD-23901", "Farhana Rahman (demo) \u2014 Beauty order 12, $45, renews in 6 days", "Packed", 45], ["ORD-23902", "Pantry order (demo) \u2014 quarterly box cycle", "Shipped", 45], ["ORD-23903", "Pet order (demo) \u2014 monthly replenishment", "Delivered", 45], ["ORD-23904", "Home order (demo) \u2014 annual prepaid monthly drop", "Scheduled", 45], ["ORD-23905", "Beauty order (demo) \u2014 payment failed, in dunning", "Past due", 45]], "offers": [["OFR-23901", "Subscribe-and-save 10% (demo) \u2014 $50 retail to $45", "Live", 10], ["OFR-23902", "Pause-instead save offer (demo) \u2014 saved 1,200 of 3,000 intents", "Live", 40], ["OFR-23903", "Skip-a-cycle offer (demo) \u2014 no charge this cycle", "Live", 0], ["OFR-23904", "Win-back 20% (demo) \u2014 inside the 30% cap", "Draft", 20], ["OFR-23905", "Old 15% bundle offer (demo) \u2014 archived", "Archived", 15]], "dunning": [["DUN-23901", "Card retry day 1 (demo) \u2014 friendly EN/\u09ac\u09be\u0982\u09b2\u09be reminder", "Retrying", 45], ["DUN-23902", "bKash demo rail retry (demo) \u2014 payment link resent", "Retrying", 45], ["DUN-23903", "Nagad demo rail retry (demo) \u2014 recovered", "Recovered", 45], ["DUN-23904", "Final notice (demo) \u2014 pause offered before cancel", "Final notice", 45], ["DUN-23905", "Lost after dunning (demo) \u2014 555 lost of 2,220", "Lost", 45]], "integrations": [["INT-23901", "Storefront sync (demo) \u2014 plans and subscribers", "Live", 36000], ["INT-23902", "Renewal webhook (demo) \u2014 signed payload per order", "Live", 22200], ["INT-23903", "Shipping labels (demo) \u2014 fulfilment calendar feed", "Live", 22200], ["INT-23904", "Notification rail (demo) \u2014 66,600 messages/mo", "Live", 66600], ["INT-23905", "API keys (demo) \u2014 workspace scoped, rotatable", "Draft", 0]]};
+function renderReg(k){const q=($('#'+k+'-q').value||'').toLowerCase(),f=$('#'+k+'-f').value;
+ const rows=REG[k].filter(r=>(!f||r[2]===f)&&(r[0]+' '+r[1]).toLowerCase().includes(q));
+ $('#'+k+'-table').innerHTML=rows.length?'<table><tr><th>ID</th><th>Detail</th><th>Status</th><th>Value</th><th></th></tr>'+
+  rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="pill">${r[2]}</span></td><td class="mono">${r[3].toLocaleString()}</td><td><button class="btn ghost" data-adv="${k}:${r[0]}">Advance</button></td></tr>`).join('')+'</table>'
+  :'<p class="mut">Honest empty state — no rows match. Nothing is hidden; clear the search or filter.</p>';}
+Object.keys(REG).forEach(k=>{renderReg(k);
+ $('#'+k+'-q').addEventListener('input',()=>renderReg(k));
+ $('#'+k+'-f').addEventListener('change',()=>renderReg(k));});
+document.addEventListener('click',e=>{
+ const adv=e.target.closest('[data-adv]'),add=e.target.closest('[data-add]'),
+ sort=e.target.closest('[data-sort]'),csv=e.target.closest('[data-csv]');
+ if(adv){const[k,id]=adv.dataset.adv.split(':');const r=REG[k].find(x=>x[0]===id);
+  const flow=['Scheduled','Packed','Shipped','Delivered','Draft','Live','Retrying','Recovered','Active','Skipped','Paused'];
+  const i=flow.indexOf(r[2]);if(i>=0&&i<flow.length-1)r[2]=flow[i+1];
+  $('#'+k+'-msg').textContent=id+' advanced to '+r[2]+' (demo).';$('#'+k+'-msg').className='msg ok';renderReg(k);}
+ if(add){const k=add.dataset.add,id=$('#'+k+'-newid').value.trim(),name=$('#'+k+'-newname').value.trim(),amt=parseFloat($('#'+k+'-newamt').value);
+  const m=$('#'+k+'-msg');
+  if(!id||!name||isNaN(amt)){m.textContent='Refused: empty field — ID, name and value are all required.';m.className='msg err';return;}
+  if(REG[k].some(r=>r[0]===id)){m.textContent='Refused: duplicate ID '+id+' already exists.';m.className='msg err';return;}
+  REG[k].push([id,name+' (demo)','Draft',amt]);m.textContent='Added '+id+' (demo).';m.className='msg ok';renderReg(k);}
+ if(sort){const k=sort.dataset.sort;REG[k].sort((a,b)=>b[3]-a[3]);renderReg(k);
+  $('#'+k+'-msg').textContent='Sorted by value, highest first.';$('#'+k+'-msg').className='msg ok';}
+ if(csv){const k=csv.dataset.csv;const txt='id,detail,status,value\n'+REG[k].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=k+'-demo.csv';a.click();}catch(err){}
+  $('#'+k+'-msg').textContent='Export CSV ready: '+REG[k].length+' rows (demo).';$('#'+k+'-msg').className='msg ok';}});
+const todayStr=()=>new Date().toISOString().slice(0,10);
+// subscriber detail pause/skip
+let sdSkipped=false;
+$('#sd-pause').onclick=()=>{const out=$('#sd-out'),days=parseInt($('#sd-days').value)||0;
+ if(days<1){out.textContent='Refused: pause days must be at least 1.';out.className='msg err';return;}
+ if(days>90){out.textContent='Refused: pause longer than 90 days — maximum pause is 90 days.';out.className='msg err';return;}
+ out.textContent='Paused for '+days+' days (demo) — Farhana Rahman joins 3,600 paused subscribers (10%).';out.className='msg ok';};
+$('#sd-skip').onclick=()=>{const out=$('#sd-out');
+ if(sdSkipped){out.textContent='Refused: double-skip in the same cycle — next renewal already skipped, no upcoming renewal left to skip.';out.className='msg err';return;}
+ sdSkipped=true;out.textContent='Skipped next cycle (demo) — no $45 charge, renewal moves one cycle.';out.className='msg ok';};
+// offers discount cap
+$('#of-go').onclick=()=>{const out=$('#of-out'),pct=parseFloat($('#of-pct').value);
+ if(isNaN(pct)||pct<0){out.textContent='Refused: discount must be 0% or more.';out.className='msg err';return;}
+ if(pct>30){out.textContent='Refused: discount above 30% cap — maximum subscribe-and-save discount is 30%.';out.className='msg err';return;}
+ out.textContent='Offer published (demo) at '+pct+'% — inside the 30% cap.';out.className='msg ok';};
+// dunning run
+$('#dn-go').onclick=()=>{const out=$('#dn-out'),n=parseInt($('#dn-failed').value)||0;
+ if(n<1){out.textContent='Refused: failed payments must be at least 1.';out.className='msg err';return;}
+ if(n>22200){out.textContent='Refused: failed payments cannot exceed 22,200 orders.';out.className='msg err';return;}
+ const rec=Math.round(n*0.75);out.textContent='Dunning run (demo): '+n.toLocaleString()+' failed → recovered '+rec.toLocaleString()+' (75%), lost '+(n-rec).toLocaleString()+'.';
+ out.className='msg ok';};
+// plan builder + quote
+$('#pb-go').onclick=()=>{const out=$('#pb-out'),pct=parseFloat($('#pb-pct').value),date=$('#pb-date').value;
+ if(!$('#pb-name').value.trim()){out.textContent='Refused: empty plan name.';out.className='msg err';return;}
+ if(isNaN(pct)||pct<0||pct>30){out.textContent='Refused: discount above 30% cap — maximum is 30%.';out.className='msg err';return;}
+ if(!date){out.textContent='Refused: empty first renewal date.';out.className='msg err';return;}
+ if(date<todayStr()){out.textContent='Refused: renewal date in the past — pick a future date.';out.className='msg err';return;}
+ out.textContent='Plan created (demo) at '+pct+'% subscribe-and-save, first renewal '+date+'.';out.className='msg ok';};
+$('#qt-go').onclick=()=>{const out=$('#qt-out'),n=parseInt($('#qt-subs').value)||0,code=$('#qt-code').value.trim().toUpperCase();
+ if(n<1){out.textContent='Refused: subscribers must be at least 1.';out.className='msg err mono';return;}
+ if(code&&code!=='NIYOM10'){out.textContent='Refused: bad quote code.';out.className='msg err mono';return;}
+ let total=n*45;const base=total;if(code==='NIYOM10')total*=0.9;
+ out.textContent=`Quote: ${n.toLocaleString()} subscribers × $45 = $${base.toLocaleString()}${code?' → NIYOM10 −10% = $'+total.toLocaleString():''} / month GMV (demo)`;
+ out.className='msg ok mono';};
+// renewals reschedule
+$('#rn-go').onclick=()=>{const out=$('#rn-out'),date=$('#rn-date').value;
+ if(!$('#rn-id').value.trim()){out.textContent='Refused: empty subscriber ID.';out.className='msg err';return;}
+ if(!date){out.textContent='Refused: empty renewal date.';out.className='msg err';return;}
+ if(date<todayStr()){out.textContent='Refused: renewal date in the past — pick a future date.';out.className='msg err';return;}
+ out.textContent='Renewal rescheduled (demo) for '+$('#rn-id').value.trim()+' to '+date+'.';out.className='msg ok';};
+// save flow
+let svShown=false,svSkipped=false,svCancelled=false;
+$('#sv-show').onclick=()=>{svShown=true;const out=$('#sv-out');
+ out.textContent='Save offers shown (demo): skip a cycle, pause up to 90 days, or discount up to 30% — 1,200 of 3,000 intents saved (40%).';
+ out.className='msg ok';};
+$('#sv-pause').onclick=()=>{const out=$('#sv-out'),days=parseInt($('#sv-days').value)||0;
+ if(!svShown){out.textContent='Refused: show the save offers first.';out.className='msg err';return;}
+ if(days<1||days>90){out.textContent='Refused: pause longer than 90 days — maximum pause is 90 days.';out.className='msg err';return;}
+ out.textContent='Saved by pause (demo) — '+days+' days, joins 3,600 paused (10%).';out.className='msg ok';};
+$('#sv-skip').onclick=()=>{const out=$('#sv-out');
+ if(!svShown){out.textContent='Refused: show the save offers first.';out.className='msg err';return;}
+ if(svSkipped){out.textContent='Refused: double-skip in the same cycle — no upcoming renewal left to skip.';out.className='msg err';return;}
+ svSkipped=true;out.textContent='Saved by skip (demo) — no charge this cycle.';out.className='msg ok';};
+$('#sv-cancel').onclick=()=>{const out=$('#sv-out');
+ if(svCancelled){out.textContent='Refused: already cancelled — no double-cancel.';out.className='msg err';return;}
+ if(!svShown){out.textContent='Refused: cancel without save-offer step shown — show skip/pause/discount offers first.';out.className='msg err';return;}
+ svCancelled=true;out.textContent='Cancelled (demo) after save offers — counted in 1,800 cancelled, churn 5.0%.';out.className='msg ok';};
+// notifications guard
+$('#nt-go').onclick=()=>{const out=$('#nt-out');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#nt-email').value.trim())){out.textContent='Refused: invalid email — notice not sent.';out.className='msg err';return;}
+ if(!/^01[3-9]\d{8}$/.test($('#nt-phone').value.trim())){out.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX.';out.className='msg err';return;}
+ out.textContent='Renewal notice sent EN/বাংলা (demo) — part of 66,600 notifications/mo.';out.className='msg ok';};
+// labs
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(!b)return;
+ const i=b.dataset.lab,a=parseFloat($('#lab'+i+'-a').value),c=parseFloat($('#lab'+i+'-b').value),out=$('#lab'+i+'-out');
+ if(isNaN(a)||isNaN(c)||a<0||c<=0){out.textContent='Refused: labs need non-negative numbers and a positive second number.';out.className='msg err mono';return;}
+ if(b.dataset.unit==='%'&&a>c){out.textContent='Refused: numerator above denominator is impossible here.';out.className='msg err mono';return;}
+ let v,txt;
+ if(b.dataset.unit==='%'){v=a/c;txt=(v*100).toFixed(2)+'%';}
+ else if(b.dataset.unit==='sum'){v=a+c;txt=v.toLocaleString()+' orders/mo';}
+ else if(b.dataset.unit==='units'){v=Math.round(a*c);txt=v.toLocaleString()+' units';}
+ else{v=a*c;txt='$'+v.toLocaleString();}
+ out.textContent='= '+txt;out.className='msg ok mono';});
+// analytics period
+document.addEventListener('click',e=>{const b=e.target.closest('[data-period]');if(!b)return;
+ const map={month:'Month: 36,000 subscribers · 22,200 orders · $999,000 GMV · churn 5.0% · saved 40%',
+ quarter:'Quarter: 66,600 orders · $2,997,000 GMV · 199,800 notifications · churn 5.0%/mo',
+ year:'Year: 266,400 orders · $11,988,000 GMV · LTV $450 · CAC $60 · LTV:CAC 7.5'};
+ $('#an-out').textContent=map[b.dataset.period];});
+// phone
+let phoneSkipped=false;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ptab]');if(!t)return;
+ $$('[data-ptab]').forEach(x=>x.classList.toggle('on',x===t));
+ const scr=$('#phone-scr'),name=t.dataset.ptab;
+ if(name==='Renewal')scr.innerHTML='<p><span class="pill">Next renewal</span> Farhana Rahman (demo) — Beauty $45 in 6 days.</p><p class="mut">12 orders · LTV $540 · save 10% ($50 → $45)</p><button class="btn mustard" id="phone-skip">Skip next cycle</button><p id="phone-out" class="msg" role="status"></p>';
+ else if(name==='Plans')scr.innerHTML='<p class="mut">36,000 subscribers (demo): Monthly 18,000 (50%) · Quarterly 10,800 (30%) · Annual 7,200 (20%).</p>';
+ else if(name==='Orders')scr.innerHTML='<p class="mut">'+(phoneSkipped?'Next cycle skipped ✓ — no $45 charge.':'22,200 orders/mo · $999,000 GMV · Beauty 7,770 (35%).')+'</p>';
+ else scr.innerHTML='<p class="mut">Churn 5.0% · saved 40% · paused 3,600 (10%) · dunning recovery 75%.</p>';
+ bindPhone();});
+function bindPhone(){const b=$('#phone-skip');if(!b)return;b.onclick=()=>{const out=$('#phone-out');
+ if(phoneSkipped){out.textContent='Refused: double-skip in the same cycle — already skipped (demo).';out.className='msg err';return;}
+ phoneSkipped=true;out.textContent='Skipped (demo) — no charge this cycle, plan stays active.';out.className='msg ok';};}
+bindPhone();
+// checkout
+let ckApplied=false,ckPaid=false;
+$('#ck-apply').onclick=()=>{const out=$('#ck-out'),code=$('#ck-code').value.trim().toUpperCase();
+ if(ckApplied){out.textContent='Refused: double coupon — NIYOM10 already applied.';out.className='msg err';return;}
+ if(code!=='NIYOM10'){out.textContent='Refused: bad coupon code.';out.className='msg err';return;}
+ ckApplied=true;$('#ck-pay-btn').textContent='Pay $62.64 (demo)';
+ out.textContent='NIYOM10 applied: $87 → $69.60 Launch Offer −20% → $62.64 (demo).';out.className='msg ok';};
+$('#ck-pay-btn').onclick=()=>{const out=$('#ck-out');
+ if(ckPaid){out.textContent='Refused: double-pay — this demo order is already paid.';out.className='msg err';return;}
+ if((parseInt($('#ck-qty').value)||0)<1){out.textContent='Refused: empty cart — kit quantity must be at least 1.';out.className='msg err';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#ck-email').value.trim())){out.textContent='Refused: invalid email.';out.className='msg err';return;}
+ if(!/^01[3-9]\d{8}$/.test($('#ck-phone').value.trim())){out.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX.';out.className='msg err';return;}
+ ckPaid=true;out.textContent='Demo checkout complete — '+(ckApplied?'$62.64':'$69.60')+' via '+$('#ck-pay').value+'. No real payment taken. Buyer customization guide included with delivery.';
+ out.className='msg ok';};
+// sign-in + mascot
+$('#si-go').onclick=()=>{const out=$('#si-out');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#si-email').value.trim())){out.textContent='Refused: invalid email.';out.className='msg err';return;}
+ if($('#si-code').value.trim()!=='239239'){out.textContent='Refused: wrong demo one-time code.';out.className='msg err';return;}
+ out.textContent='Signed in (demo). Welcome to NIYOM.';out.className='msg ok';};
+const mt=$('#mascot-toggle');
+if(mt)mt.onchange=()=>{$('#mascot').style.display=mt.checked?'grid':'none';};
+</script></body></html>

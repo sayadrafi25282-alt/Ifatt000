@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAPON — Usage-Based Billing &amp; Metering OS UI Kit</title>
+<meta name="description" content="MAPON usage-based billing and metering dashboard UI kit (demo). Meter every unit. Bill every taka.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: MAPON   Logo text: MAPON ≋   Tagline: Meter every unit. Bill every taka.
+  Fonts: Space Grotesk (display) + Inter / IBM Plex Sans (UI) + Hind Siliguri (Bangla) + IBM Plex Mono (numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code MAPON10 −10% = $62.64, BDT demo rate 124
+  Demo figures: $720,000 revenue/mo · 600 customers · 10,000,000 events, 9,500,000 accepted (95.0%)
+                invoices 540 paid (90.0%) $648,000 · hero Nodi Analytics invoice $1,799
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#f7f1e3; --panel:#fffdf6; --panel2:#f1e7d2; --ink:#17203a; --mut:#5c6478;
+  --cobalt:#1d4ed8; --cobalt2:#123a9e; --amber:#f59e0b; --amber2:#b45309; --teal:#0e7490;
+  --bad:#b4232a; --badbg:#ffe4e4; --line:#17203a; --glass:rgba(255,253,246,.94);
+  --shadow:0 14px 34px rgba(23,32,58,.16); --radius:14px;
+  --font:'Inter','IBM Plex Sans','Hind Siliguri',system-ui,sans-serif;
+  --disp:'Space Grotesk','Hind Siliguri',sans-serif; --mono:'IBM Plex Mono',monospace;
+  /* demo prices: kit $87 → $69.60 Launch −20% → $62.64 with MAPON10 · BDT demo rate 124 */
+}
+[data-theme="dark"]{
+  --bg:#0d1226; --panel:#161d3d; --panel2:#1e2750; --ink:#f2ecdc; --mut:#a8aec4;
+  --cobalt:#6f9bff; --cobalt2:#9db9ff; --amber:#ffb52e; --amber2:#ffc46b; --teal:#38bdf8;
+  --bad:#ff9a9a; --badbg:#3d1220; --line:#f2ecdc; --glass:rgba(13,18,38,.94);
+  --shadow:0 14px 34px rgba(0,0,0,.5);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .3s,color .3s;font-size:15px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:9px;padding:10px 13px;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--amber);outline-offset:1px}
+.mono{font-family:var(--mono)} .mut{color:var(--mut)} .cobalt{color:var(--cobalt)} .amber{color:var(--amber2)}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.01em}
+.ticks{height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 12px);opacity:.55;
+ -webkit-mask-image:linear-gradient(180deg,#000 0 55%,transparent 55%);mask-image:linear-gradient(180deg,#000 0 55%,transparent 55%)}
+.ticks.big{height:22px;background:repeating-linear-gradient(90deg,var(--cobalt) 0 3px,transparent 3px 16px)}
+/* slim top bar + horizontal grouped tab strip */
+.topbar{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(14px);border-bottom:2.5px solid var(--line)}
+.toprow{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto;padding:9px 18px;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-weight:700;font-size:27px;letter-spacing:.04em;color:var(--cobalt2);white-space:nowrap}
+[data-theme="dark"] .logo{color:var(--cobalt2)}
+.logo i{font-style:normal;color:var(--amber)}
+.tagline{font-size:12.5px;color:var(--mut);font-weight:600}
+.toprow .sp{flex:1}
+.pillbtn{border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-weight:700;font-size:13px;background:var(--panel)}
+.pillbtn:hover{background:var(--amber);color:#17203a}
+.tabstrip{border-top:1.5px dashed var(--mut);overflow-x:auto;scrollbar-width:thin}
+.tabs{display:flex;gap:4px;max-width:1180px;margin:0 auto;padding:7px 18px;align-items:center;white-space:nowrap}
+.tabs .grp{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--amber2);font-weight:700;margin:0 4px 0 14px}
+.tabs .grp:first-child{margin-left:0}
+.tabs button{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mut);border:1.5px solid transparent}
+.tabs button:hover{border-color:var(--line);color:var(--ink)}
+.tabs button.on{background:var(--cobalt);color:#fff;border-color:var(--line)}
+[data-theme="dark"] .tabs button.on{color:#0d1226}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 130px}
+.screen{display:none;animation:fade .35s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scrhead{margin-bottom:18px}
+.scrhead h2{font-size:clamp(26px,4vw,38px);line-height:1.1}
+.scrhead p{color:var(--mut);margin-top:6px;max-width:760px;line-height:1.55}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative}
+.card.perf{border-style:solid}
+.card.perf::before{content:"";position:absolute;left:14px;right:14px;top:8px;height:2px;
+ background:repeating-linear-gradient(90deg,var(--mut) 0 7px,transparent 7px 14px);opacity:.6}
+.card h3{font-size:19px;margin-bottom:8px}
+.kpi .lab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mut);font-weight:700;text-transform:uppercase}
+.kpi .val{font-family:var(--disp);font-size:32px;font-weight:700;margin:6px 0 2px;color:var(--cobalt2)}
+[data-theme="dark"] .kpi .val{color:var(--cobalt)}
+.kpi .sub{color:var(--mut);font-size:13px;line-height:1.5}
+.tilt{transition:transform .25s ease;transform-style:preserve-3d;will-change:transform}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.btn{display:inline-block;background:var(--cobalt);color:#fff;font-weight:800;padding:11px 20px;border-radius:10px;border:2px solid var(--line);font-size:14px}
+[data-theme="dark"] .btn{color:#0d1226}
+.btn:hover{background:var(--amber);color:#17203a}
+.btn.ghost{background:var(--panel);color:var(--ink)}
+.btn.amberb{background:var(--amber);color:#17203a}
+.btn.sm{padding:8px 14px;font-size:13px}
+.msg{margin-top:12px;font-weight:700;font-size:14px;min-height:20px;line-height:1.5}
+.msg.bad{color:var(--bad)} .msg.good{color:var(--teal)}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.tools input{flex:2;min-width:160px}.tools select{flex:1;min-width:130px}
+.addrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.addrow input{flex:1;min-width:120px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--mut);padding:8px 8px;border-bottom:2px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px dashed var(--mut);vertical-align:top;line-height:1.45}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;border:1.5px solid var(--line);font-size:11.5px;font-weight:800;background:var(--panel2);white-space:nowrap}
+.tag.hot{background:var(--amber);color:#17203a}.tag.cool{background:var(--cobalt);color:#fff}
+[data-theme="dark"] .tag.cool{color:#0d1226}
+.barrow{display:grid;grid-template-columns:170px 1fr 150px;gap:12px;align-items:center;margin:11px 0;font-size:13.5px}
+.bar{height:16px;border:1.5px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel2)}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--cobalt) 0 10px,var(--amber) 10px 13px);border-radius:4px;transition:width 1s ease}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02}
+.hero h1 .a{color:var(--cobalt)} .hero h1 .b{color:var(--amber2)}
+.lede{color:var(--mut);font-size:16.5px;line-height:1.65;margin:14px 0 18px;max-width:560px}
+.chiprow{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.gchip{background:var(--glass);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:var(--shadow)}
+.gchip b{font-family:var(--mono);color:var(--cobalt2)}
+[data-theme="dark"] .gchip b{color:var(--amber)}
+/* CSS-3D meter dial centrepiece */
+.dialwrap{perspective:1100px;display:flex;justify-content:center;padding:8px 0}
+.dial{width:min(400px,86vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--line);position:relative;
+ background:radial-gradient(circle at 50% 42%,var(--panel) 0 58%,var(--panel2) 59% 100%);
+ box-shadow:var(--shadow),inset 0 0 0 10px var(--panel2);transform-style:preserve-3d;transition:transform .3s ease}
+.dial .ring{position:absolute;inset:16px;border-radius:50%;
+ background:repeating-conic-gradient(var(--line) 0deg 1.6deg,transparent 1.6deg 9deg);
+ -webkit-mask-image:radial-gradient(circle,transparent 0 71%,#000 72% 84%,transparent 85%);
+ mask-image:radial-gradient(circle,transparent 0 71%,#000 72% 84%,transparent 85%);opacity:.75}
+.dial .arc{position:absolute;inset:30px;border-radius:50%;
+ background:conic-gradient(from 225deg,var(--cobalt) 0deg 171deg,var(--amber) 171deg 255deg,transparent 255deg 360deg);
+ -webkit-mask-image:radial-gradient(circle,transparent 0 76%,#000 77% 88%,transparent 89%);
+ mask-image:radial-gradient(circle,transparent 0 76%,#000 77% 88%,transparent 89%)}
+.needle{position:absolute;left:calc(50% - 4px);bottom:50%;width:8px;height:36%;border-radius:6px;
+ background:linear-gradient(180deg,var(--amber),var(--amber2));border:1.5px solid var(--line);
+ transform-origin:50% 100%;transform:rotate(38deg);animation:needle 3.2s ease-in-out infinite alternate}
+@keyframes needle{from{transform:rotate(24deg)}to{transform:rotate(52deg)}}
+.hub{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--cobalt);border:3px solid var(--line)}
+.dial .read{position:absolute;left:0;right:0;bottom:17%;text-align:center}
+.dial .read b{font-family:var(--disp);font-size:30px;color:var(--cobalt2)}
+[data-theme="dark"] .dial .read b{color:var(--amber)}
+.dial .read span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mut);font-weight:700}
+.fchip{position:absolute;background:var(--glass);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;
+ font-size:12.5px;font-weight:800;box-shadow:var(--shadow);animation:floaty 4s ease-in-out infinite alternate;z-index:3}
+.fchip b{font-family:var(--mono);color:var(--cobalt2)} [data-theme="dark"] .fchip b{color:var(--amber)}
+@keyframes floaty{from{transform:translateY(-5px) translateZ(40px)}to{transform:translateY(7px) translateZ(40px)}}
+.invoice-paper{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:24px;position:relative}
+.invoice-paper::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:11px;
+ background:linear-gradient(-45deg,transparent 8px,var(--panel) 0) 0 0/16px 16px repeat-x,
+ linear-gradient(45deg,transparent 8px,var(--panel) 0) 8px 0/16px 16px repeat-x}
+.labgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.lab .formula{font-family:var(--mono);font-size:13.5px;background:var(--panel2);border:1.5px dashed var(--mut);border-radius:10px;padding:12px;margin:10px 0;line-height:1.6;word-break:break-word}
+.labrow{display:flex;gap:9px;flex-wrap:wrap}.labrow input{flex:1;min-width:110px}
+.phone{width:min(330px,88vw);margin:0 auto;border:3px solid var(--line);border-radius:36px;background:var(--panel);padding:20px 18px 16px;box-shadow:var(--shadow)}
+.phone .notch{width:110px;height:7px;border-radius:99px;background:var(--line);margin:0 auto 16px;opacity:.7}
+.phoneTabs{display:flex;gap:6px;margin-top:16px}
+.phoneTabs button{flex:1;padding:9px 2px;border:1.5px solid var(--line);border-radius:10px;font-weight:800;font-size:12.5px;background:var(--panel2)}
+.phoneTabs button.on{background:var(--cobalt);color:#fff}
+[data-theme="dark"] .phoneTabs button.on{color:#0d1226}
+.buybar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:65;background:var(--glass);backdrop-filter:blur(14px);
+ border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);max-width:94vw}
+.buybar .p{font-family:var(--disp);font-weight:700;font-size:19px;white-space:nowrap}
+.buybar .s{font-size:11.5px;color:var(--mut);font-weight:700;white-space:nowrap}
+.phonenav{display:none}
+.dir{position:fixed;inset:0;z-index:90;background:rgba(13,18,38,.72);backdrop-filter:blur(6px);display:none;padding:5vh 16px}
+.dir.open{display:block}
+.dirbox{max-width:760px;margin:0 auto;background:var(--panel);border:2.5px solid var(--line);border-radius:18px;padding:22px;max-height:86vh;overflow:auto}
+#dirGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px;margin-top:14px}
+#dirGrid button{text-align:left;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;font-weight:700;font-size:13.5px;background:var(--panel2)}
+#dirGrid button:hover{background:var(--amber);color:#17203a}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--amber);pointer-events:none;z-index:95;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(.2);opacity:0}}
+.letter{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:24px;line-height:1.75}
+.letter h3{margin-bottom:10px}
+.faqitem{border-bottom:1.5px dashed var(--mut);padding:13px 2px}
+.faqitem b{display:block;margin-bottom:4px}
+.switch{display:flex;gap:12px;align-items:center;font-weight:700;margin:13px 0}
+.switch input{width:auto;transform:scale(1.35)}
+.pricecard{text-align:center}
+.pricecard .amt{font-family:var(--disp);font-size:46px;font-weight:700;color:var(--cobalt2)}
+[data-theme="dark"] .pricecard .amt{color:var(--amber)}
+.strike{text-decoration:line-through;color:var(--mut)}
+ul.ticklist{list-style:none;line-height:2;font-size:14px}
+ul.ticklist li::before{content:"≋ ";color:var(--amber2);font-weight:800}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr}
+ .barrow{grid-template-columns:110px 1fr 105px}
+ main{padding-bottom:170px}
+ .buybar{bottom:76px}
+ .phonenav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:66;background:var(--glass);backdrop-filter:blur(14px);
+  border-top:2.5px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+ .phonenav button{flex:1;font-size:11.5px;font-weight:800;color:var(--mut);padding:6px 2px;border-radius:10px}
+ .phonenav button.on{background:var(--cobalt);color:#fff}
+ [data-theme="dark"] .phonenav button.on{color:#0d1226}
+ .tagline{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+ html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.needle{animation:none}
+}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/mapon-usage-based-billing-metering-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="MAPON — Usage-Based Billing &amp; Metering OS">
+<meta property="og:description" content="MAPON usage-based billing and metering dashboard UI kit (demo). Meter every unit. Bill every taka.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/mapon-usage-based-billing-metering-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p228.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "MAPON — Usage-Based Billing & Metering OS", "description": "MAPON usage-based billing and metering dashboard UI kit (demo). Meter every unit. Bill every taka.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p228.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/mapon-usage-based-billing-metering-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="toprow">
+  <span class="logo">MAPON <i>≋</i></span>
+  <span class="tagline" data-en="Meter every unit. Bill every taka." data-bn="প্রতিটি ইউনিট মাপুন। প্রতিটি টাকা বিল করুন।">Meter every unit. Bill every taka.</span>
+  <span class="sp"></span>
+  <button class="pillbtn" id="dirBtn" title="All 24 screens">Ctrl+K · 24 screens</button>
+  <button class="pillbtn" id="langBtn">EN / বাংলা</button>
+  <button class="pillbtn" id="curBtn">USD / BDT</button>
+  <button class="pillbtn" id="themeBtn">◐ Theme</button>
+ </div>
+ <nav class="tabstrip" aria-label="Screens"><div class="tabs" id="dock"><span class="grp">METER DESK</span><button data-go="overview" class="tabbtn">◎ Overview</button><button data-go="customers" class="tabbtn">☰ Customers</button><button data-go="customer" class="tabbtn">▤ Customer Detail</button><button data-go="meters" class="tabbtn">≋ Meters & Ingestion</button><button data-go="events" class="tabbtn">≡ Event Explorer</button><span class="grp">PRICING</span><button data-go="plans" class="tabbtn">▦ Plans & Tier Builder</button><button data-go="subscriptions" class="tabbtn">↻ Subscriptions</button><button data-go="alerts" class="tabbtn">⚠ Alerts & Caps</button><button data-go="credits" class="tabbtn">◉ Credits & Wallets</button><span class="grp">MONEY</span><button data-go="invoices" class="tabbtn">▭ Invoices</button><button data-go="invoice" class="tabbtn">▧ Invoice Detail</button><button data-go="dunning" class="tabbtn">↩ Payments & Dunning</button><span class="grp">INSIGHT</span><button data-go="analytics" class="tabbtn">◑ Analytics & Simulator</button><button data-go="backfill" class="tabbtn">⟲ Backfill & Corrections</button><button data-go="coupons" class="tabbtn">% Discounts & Coupons</button><button data-go="tax" class="tabbtn">৳ Taxes & Multi-Currency</button><button data-go="integrations" class="tabbtn">⇄ Integrations, Keys & Webhooks</button><button data-go="notifications" class="tabbtn">✉ Notifications EN/বাংলা</button><button data-go="labs" class="tabbtn">ƒx Mapon Labs</button><button data-go="letters" class="tabbtn">? Letters & Help EN/বাংলা</button><span class="grp">KIT & ACCOUNT</span><button data-go="phone" class="tabbtn">▯ Phone App</button><button data-go="pricing" class="tabbtn">◆ Kit Pricing & Checkout</button><button data-go="settings" class="tabbtn">⚙ Settings</button><button data-go="signin" class="tabbtn">➜ Demo Sign-In</button></div></nav>
+</header>
+<div class="dir" id="dir" role="dialog" aria-label="Screen directory">
+ <div class="dirbox"><h3 style="font-size:22px">All 24 screens</h3>
+ <p class="mut">Press Ctrl+K anywhere. Demo data throughout.</p>
+ <div id="dirGrid"><button data-go="overview">◎ Overview</button><button data-go="customers">☰ Customers</button><button data-go="customer">▤ Customer Detail</button><button data-go="meters">≋ Meters & Ingestion</button><button data-go="events">≡ Event Explorer</button><button data-go="plans">▦ Plans & Tier Builder</button><button data-go="subscriptions">↻ Subscriptions</button><button data-go="alerts">⚠ Alerts & Caps</button><button data-go="credits">◉ Credits & Wallets</button><button data-go="invoices">▭ Invoices</button><button data-go="invoice">▧ Invoice Detail</button><button data-go="dunning">↩ Payments & Dunning</button><button data-go="analytics">◑ Analytics & Simulator</button><button data-go="backfill">⟲ Backfill & Corrections</button><button data-go="coupons">% Discounts & Coupons</button><button data-go="tax">৳ Taxes & Multi-Currency</button><button data-go="integrations">⇄ Integrations, Keys & Webhooks</button><button data-go="notifications">✉ Notifications EN/বাংলা</button><button data-go="labs">ƒx Mapon Labs</button><button data-go="letters">? Letters & Help EN/বাংলা</button><button data-go="phone">▯ Phone App</button><button data-go="pricing">◆ Kit Pricing & Checkout</button><button data-go="settings">⚙ Settings</button><button data-go="signin">➜ Demo Sign-In</button></div>
+ <button class="btn ghost sm" id="dirClose" style="margin-top:16px">Close</button></div>
+</div>
+<main>
+<section class="screen" id="scr-overview" aria-label="Overview">
+<div class="hero">
+ <div>
+  <span class="tag hot">USAGE-BASED BILLING &amp; METERING OS · DEMO</span>
+  <h1 data-en="Meter every unit. Bill every taka." data-bn="প্রতিটি ইউনিট মাপুন। প্রতিটি টাকা বিল করুন।">Meter every <span class="a">unit</span>.<br>Bill every <span class="b">taka</span>.</h1>
+  <p class="lede">MAPON is a working dashboard kit for SaaS, AI and API startups that charge by usage: ingest events, meter units, price in tiers, invoice hybrid plans, run dunning and watch revenue — all in one shell. Every figure on this page is fictional demo data.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" data-go="meters">Open the meters</button>
+    <button class="btn ghost" data-go="pricing">Kit pricing — $87</button>
+  </div>
+  <div class="chiprow">
+    <span class="gchip">Revenue <b>$720,000/mo</b></span>
+    <span class="gchip">Events accepted <b>9,500,000 · 95.0%</b></span>
+    <span class="gchip">Invoices paid <b>540 · 90.0%</b></span>
+  </div>
+ </div>
+ <div class="dialwrap" id="dialWrap">
+  <div class="dial tilt" id="meterDial" aria-label="Demo meter dial">
+    <div class="ring"></div><div class="arc"></div><div class="needle"></div><div class="hub"></div>
+    <div class="read"><b>$720,000</b><span>REVENUE / MONTH · DEMO</span></div>
+    <span class="fchip" style="top:6%;left:-4%">API <b>6,000,000 × $0.02</b></span>
+    <span class="fchip" style="top:16%;right:-5%;animation-delay:.7s">AI credits <b>$120,000</b></span>
+    <span class="fchip" style="bottom:9%;left:-3%;animation-delay:1.3s">Paid <b>$648,000 · 90.0%</b></span>
+  </div>
+ </div>
+</div>
+<div class="grid g4" style="margin-top:24px">
+ <div class="card kpi tilt reveal"><div class="lab">Revenue / month</div><div class="val">$720,000</div><div class="sub">Base $360,000 (50%) + usage $288,000 (40%) + overage $72,000 (10%). Demo.</div></div>
+ <div class="card kpi tilt reveal"><div class="lab">Customers</div><div class="val">600</div><div class="sub">Hybrid 300 (50%) · Usage-only 180 (30%) · Subscription + overage 120 (20%).</div></div>
+ <div class="card kpi tilt reveal"><div class="lab">Events / month</div><div class="val">10,000,000</div><div class="sub">Accepted 9,500,000 (95.0%) · duplicates 300,000 (3.0%) · invalid/late 200,000 (2.0%).</div></div>
+ <div class="card kpi tilt reveal"><div class="lab">Average invoice</div><div class="val">$1,200</div><div class="sub">600 invoices · paid 540 (90.0%) $648,000 · pending 36 · failed 24.</div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+ <div class="card perf reveal"><h3>Revenue mix — $720,000</h3>
+  <div class="barrow"><span>Base subscriptions</span><div class="bar"><i style="width:100%"></i></div><b class="mono">$360,000 · 50%</b></div>
+  <div class="barrow"><span>Usage charges</span><div class="bar"><i style="width:80%"></i></div><b class="mono">$288,000 · 40%</b></div>
+  <div class="barrow"><span>Overage</span><div class="bar"><i style="width:20%"></i></div><b class="mono">$72,000 · 10%</b></div>
+  <p class="mut" style="margin-top:10px">Hybrid pricing is the centre of gravity: half the money is predictable base, half follows real usage.</p></div>
+ <div class="card perf reveal"><h3>Usage by meter — $288,000</h3>
+  <div class="barrow"><span>API calls</span><div class="bar"><i style="width:100%"></i></div><b class="mono">6,000,000 × $0.02 = $120,000</b></div>
+  <div class="barrow"><span>AI credits</span><div class="bar"><i style="width:100%"></i></div><b class="mono">2,400,000 × $0.05 = $120,000</b></div>
+  <div class="barrow"><span>Storage</span><div class="bar"><i style="width:40%"></i></div><b class="mono">480,000 × $0.10 = $48,000</b></div>
+  <p class="mut" style="margin-top:10px">8,880,000 billable units this month. Hero customer Nodi Analytics (demo, Dhaka) invoices at $1,799 — open the customer detail to see every line.</p>
+  <button class="btn sm" data-go="customer" style="margin-top:12px">See hero invoice $1,799</button></div>
+</div>
+<div class="card perf reveal" style="margin-top:16px"><h3>How MAPON flows</h3>
+ <div class="grid g4">
+  <div><b class="mono cobalt">01 · INGEST</b><p class="mut" style="margin-top:6px;line-height:1.6">10,000,000 events arrive; idempotency keys reject 300,000 duplicates before they can double-bill.</p></div>
+  <div><b class="mono cobalt">02 · METER</b><p class="mut" style="margin-top:6px;line-height:1.6">Accepted events roll into meters: API calls, AI credits, storage GB-months.</p></div>
+  <div><b class="mono cobalt">03 · PRICE</b><p class="mut" style="margin-top:6px;line-height:1.6">Tiers, included units, caps and credits turn units into money — maths shown openly in Labs.</p></div>
+  <div><b class="mono cobalt">04 · COLLECT</b><p class="mut" style="margin-top:6px;line-height:1.6">600 invoices, 540 paid (90.0%); dunning works the 24 failed worth $28,800.</p></div>
+ </div></div>
+</section>
+<section class="screen" id="scr-customers" aria-label="Customers"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Customers</h2><p>600 customers on three plan shapes: Hybrid 300 (50%), Usage-only 180 (30%), Subscription + overage 120 (20%). Search, filter, sort, add (duplicate customer IDs refused), advance status, export CSV. Demo data.</p></div><div class="card perf reveal"><h3>Customers register</h3><p class="mut">600 customers: Hybrid 300 (50%), Usage-only 180 (30%), Subscription + overage 120 (20%). Demo data.</p>
+<div class="tools"><input id="customers-q" placeholder="Search register…" aria-label="Search customers">
+<select id="customers-f" aria-label="Filter customers"><option value="">All statuses</option><option>Hybrid</option><option>Usage-only</option><option>Sub + overage</option><option>Paused</option></select>
+<button class="btn ghost sm" data-sort="customers">Sort by value</button>
+<button class="btn ghost sm" data-csv="customers">Export CSV</button></div>
+<div id="customers-table"></div>
+<div class="addrow"><input id="customers-newid" placeholder="New ID e.g. CUSTOMERS-900">
+<input id="customers-newname" placeholder="Name / note"><input id="customers-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="customers">Add row</button></div>
+<p class="msg" id="customers-msg" role="status"></p></div>
+<div class="card perf reveal" style="margin-top:16px"><h3>Plan-shape mix</h3>
+<div class="barrow"><span>Hybrid</span><div class="bar"><i style="width:100%"></i></div><b class="mono">300 · 50%</b></div><div class="barrow"><span>Usage-only</span><div class="bar"><i style="width:60%"></i></div><b class="mono">180 · 30%</b></div><div class="barrow"><span>Sub + overage</span><div class="bar"><i style="width:40%"></i></div><b class="mono">120 · 20%</b></div>
+<p class="mut" style="margin-top:10px">Hybrid wins because buyers get a predictable base plus honest usage. Open Nodi Analytics for the full worked invoice.</p>
+<button class="btn sm" data-go="customer" style="margin-top:12px">Nodi Analytics detail</button></div></section>
+<section class="screen" id="scr-customer" aria-label="Customer Detail"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Customer detail — Nodi Analytics (demo, Dhaka)</h2><p>The hero account, worked line by line. Hybrid plan: base plus three meters, with included units deducted before pricing. Demo data.</p></div>
+<div class="grid g2">
+ <div class="invoice-paper reveal"><h3>Invoice INV-2281 · Nodi Analytics (demo, Dhaka)</h3>
+  <div class="ticks" aria-hidden="true" style="margin:10px 0"></div>
+  <table><tr><th>LINE</th><th>MATHS</th><th style="text-align:right">AMOUNT</th></tr>
+  <tr><td>Hybrid base subscription</td><td class="mono">flat / month</td><td class="mono" style="text-align:right">$199</td></tr>
+  <tr><td>API calls (billable)</td><td class="mono">50,000 total − 10,000 included = 40,000 × $0.02</td><td class="mono" style="text-align:right">$800</td></tr>
+  <tr><td>AI credits</td><td class="mono">12,000 × $0.05</td><td class="mono" style="text-align:right">$600</td></tr>
+  <tr><td>Storage</td><td class="mono">2,000 GB-months × $0.10</td><td class="mono" style="text-align:right">$200</td></tr>
+  <tr><td><b>Invoice total</b></td><td class="mono">$199 + $800 + $600 + $200</td><td class="mono" style="text-align:right"><b>$1,799</b></td></tr></table>
+  <p class="mut" style="margin-top:12px">Status: <span class="tag cool">Paid</span> · one of 540 paid invoices (90.0%) worth $648,000. Demo data, no real company.</p></div>
+ <div>
+  <div class="grid g2">
+   <div class="card kpi tilt reveal"><div class="lab">API usage</div><div class="val">50,000</div><div class="sub">10,000 included in base · 40,000 billable × $0.02 = $800.</div></div><div class="card kpi tilt reveal"><div class="lab">Wallet credits</div><div class="val">$4,200</div><div class="sub">Prepaid balance (demo) inside the $36,000 remaining pool.</div></div>
+  </div>
+  <div class="card perf reveal" style="margin-top:16px"><h3>Account actions (demo guards)</h3>
+   <p class="mut" style="line-height:1.6">Try the guards: a spend cap below current usage is refused, and a credit grant bigger than the $36,000 remaining pool is refused.</p>
+   <div class="labrow" style="margin-top:12px"><input id="capAmt" placeholder="New monthly cap $ (current usage $1,799)" inputmode="numeric"><button class="btn sm" id="capBtn">Set cap</button></div>
+   <p class="msg" id="capMsg" role="status"></p>
+   <div class="labrow"><input id="grantAmt" placeholder="Credit grant $ (pool remaining $36,000)" inputmode="numeric"><button class="btn sm amberb" id="grantBtn">Grant credits</button></div>
+   <p class="msg" id="grantMsg" role="status"></p></div>
+ </div>
+</div></section>
+<section class="screen" id="scr-meters" aria-label="Meters & Ingestion"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Meters & events ingestion</h2><p>Three billable meters carry the month: API calls 6,000,000 × $0.02 = $120,000 · AI credits 2,400,000 × $0.05 = $120,000 · storage 480,000 GB-months × $0.10 = $48,000. Total 8,880,000 billable units, $288,000 usage revenue. Demo data.</p></div><div class="card perf reveal"><h3>Meters register</h3><p class="mut">Billable meters this month: API calls 6,000,000 units, AI credits 2,400,000, storage 480,000 GB-months = 8,880,000 billable units. Demo data.</p>
+<div class="tools"><input id="meters-q" placeholder="Search register…" aria-label="Search meters">
+<select id="meters-f" aria-label="Filter meters"><option value="">All statuses</option><option>Active</option><option>Paused</option><option>Retired</option></select>
+<button class="btn ghost sm" data-sort="meters">Sort by value</button>
+<button class="btn ghost sm" data-csv="meters">Export CSV</button></div>
+<div id="meters-table"></div>
+<div class="addrow"><input id="meters-newid" placeholder="New ID e.g. METERS-900">
+<input id="meters-newname" placeholder="Name / note"><input id="meters-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="meters">Add row</button></div>
+<p class="msg" id="meters-msg" role="status"></p></div>
+<div class="card perf reveal" style="margin-top:16px"><h3>Send a usage event (demo)</h3>
+ <p class="mut" style="line-height:1.6">Events need an idempotency key and a non-negative quantity. A negative usage event is refused; the same event ID twice is refused as a duplicate.</p>
+ <div class="labrow" style="margin-top:12px">
+  <input id="evtId" placeholder="Event ID e.g. EVT-9001" value="EVT-9001">
+  <input id="evtQty" placeholder="Quantity (units)" inputmode="numeric" value="250">
+  <button class="btn sm" id="evtBtn">Ingest event</button></div>
+ <p class="msg" id="evtMsg" role="status"></p></div></section>
+<section class="screen" id="scr-events" aria-label="Event Explorer"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Event explorer</h2><p>10,000,000 events this month: accepted 9,500,000 (95.0%), duplicates rejected 300,000 (3.0%), invalid/late 200,000 (2.0%). Explore batches, filter by outcome, export CSV. Demo data.</p></div><div class="card perf reveal"><h3>Event ingestion register</h3><p class="mut">10,000,000 events/mo: accepted 9,500,000 (95.0%), duplicates rejected 300,000 (3.0%), invalid/late 200,000 (2.0%). Demo data.</p>
+<div class="tools"><input id="events-q" placeholder="Search register…" aria-label="Search events">
+<select id="events-f" aria-label="Filter events"><option value="">All statuses</option><option>Accepted</option><option>Duplicate</option><option>Invalid</option><option>Quarantined</option></select>
+<button class="btn ghost sm" data-sort="events">Sort by value</button>
+<button class="btn ghost sm" data-csv="events">Export CSV</button></div>
+<div id="events-table"></div>
+<div class="addrow"><input id="events-newid" placeholder="New ID e.g. EVENTS-900">
+<input id="events-newname" placeholder="Name / note"><input id="events-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="events">Add row</button></div>
+<p class="msg" id="events-msg" role="status"></p></div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card kpi tilt reveal"><div class="lab">Accepted</div><div class="val">9,500,000</div><div class="sub">95.0% of 10,000,000 events — these become billable units.</div></div><div class="card kpi tilt reveal"><div class="lab">Duplicates rejected</div><div class="val">300,000</div><div class="sub">3.0% — idempotency keys stop double-billing.</div></div><div class="card kpi tilt reveal"><div class="lab">Invalid / late</div><div class="val">200,000</div><div class="sub">2.0% — quarantined, never invoiced.</div></div>
+</div></section>
+<section class="screen" id="scr-plans" aria-label="Plans & Tier Builder"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Pricing plans & tier builder</h2><p>Design the price before you sell it: flat base, included units, graduated tiers, overage rate. Graduated example: first 10,000 free, next 40,000 @ $0.02, above @ $0.012 — 100,000 units = $800 + $600 = $1,400. Demo data.</p></div><div class="card perf reveal"><h3>Pricing plans register</h3><p class="mut">Hybrid is the best seller: 300 of 600 customers (50%). Base subscriptions $360,000/mo = 50% of $720,000 revenue. Demo data.</p>
+<div class="tools"><input id="plans-q" placeholder="Search register…" aria-label="Search plans">
+<select id="plans-f" aria-label="Filter plans"><option value="">All statuses</option><option>Live</option><option>Draft</option><option>Retired</option></select>
+<button class="btn ghost sm" data-sort="plans">Sort by value</button>
+<button class="btn ghost sm" data-csv="plans">Export CSV</button></div>
+<div id="plans-table"></div>
+<div class="addrow"><input id="plans-newid" placeholder="New ID e.g. PLANS-900">
+<input id="plans-newname" placeholder="Name / note"><input id="plans-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="plans">Add row</button></div>
+<p class="msg" id="plans-msg" role="status"></p></div>
+<div class="card perf reveal" style="margin-top:16px"><h3>Tier builder (demo)</h3>
+ <p class="mut" style="line-height:1.6">Preview any volume against the graduated tiers above. Invalid or negative volumes are refused.</p>
+ <div class="labrow" style="margin-top:12px"><input id="tierUnits" placeholder="Units e.g. 100000" inputmode="numeric" value="100000">
+ <button class="btn sm" id="tierBtn">Price it</button></div>
+ <p class="msg" id="tierMsg" role="status"></p>
+ <div class="ticks" aria-hidden="true" style="margin-top:8px"></div>
+ <p class="mut mono" style="font-size:13px">0–10,000 free · 10,001–50,000 @ $0.02 · 50,001+ @ $0.012</p></div></section>
+<section class="screen" id="scr-subscriptions" aria-label="Subscriptions"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Subscriptions</h2><p>600 subscriptions: Hybrid 300, Usage-only 180, Subscription + overage 120. Base subscriptions bring $360,000/mo (50% of revenue); usage and overage bring the other $360,000. Demo data.</p></div><div class="card perf reveal"><h3>Subscriptions register</h3><p class="mut">600 active subscriptions across 3 plan shapes. Base subscriptions $360,000/mo, usage $288,000, overage $72,000. Demo data.</p>
+<div class="tools"><input id="subscriptions-q" placeholder="Search register…" aria-label="Search subscriptions">
+<select id="subscriptions-f" aria-label="Filter subscriptions"><option value="">All statuses</option><option>Active</option><option>Trial</option><option>Paused</option><option>Cancelled</option></select>
+<button class="btn ghost sm" data-sort="subscriptions">Sort by value</button>
+<button class="btn ghost sm" data-csv="subscriptions">Export CSV</button></div>
+<div id="subscriptions-table"></div>
+<div class="addrow"><input id="subscriptions-newid" placeholder="New ID e.g. SUBSCRIPTIONS-900">
+<input id="subscriptions-newname" placeholder="Name / note"><input id="subscriptions-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="subscriptions">Add row</button></div>
+<p class="msg" id="subscriptions-msg" role="status"></p></div></section>
+<section class="screen" id="scr-alerts" aria-label="Alerts & Caps"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Usage alerts & caps</h2><p>Nobody likes a surprise bill. Alerts at 50%, 80% and 100% of cap, hard caps that pause overage, and anomaly flags. A cap below current usage is refused on the customer screen. Demo data.</p></div><div class="card perf reveal"><h3>Usage alerts & caps register</h3><p class="mut">Caps protect customers from bill shock; alerts fire at 50%, 80% and 100% of cap (demo thresholds). Demo data.</p>
+<div class="tools"><input id="alerts-q" placeholder="Search register…" aria-label="Search alerts">
+<select id="alerts-f" aria-label="Filter alerts"><option value="">All statuses</option><option>Watch</option><option>Firing</option><option>Cleared</option></select>
+<button class="btn ghost sm" data-sort="alerts">Sort by value</button>
+<button class="btn ghost sm" data-csv="alerts">Export CSV</button></div>
+<div id="alerts-table"></div>
+<div class="addrow"><input id="alerts-newid" placeholder="New ID e.g. ALERTS-900">
+<input id="alerts-newname" placeholder="Name / note"><input id="alerts-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="alerts">Add row</button></div>
+<p class="msg" id="alerts-msg" role="status"></p></div>
+<div class="card perf reveal" style="margin-top:16px"><h3>Alert ladder (demo thresholds)</h3>
+<div class="barrow"><span>50% of cap — gentle nudge</span><div class="bar"><i style="width:50%"></i></div><b class="mono">email + in-app</b></div><div class="barrow"><span>80% of cap — budget warning</span><div class="bar"><i style="width:80%"></i></div><b class="mono">email + webhook</b></div><div class="barrow"><span>100% of cap — overage or pause</span><div class="bar"><i style="width:100%"></i></div><b class="mono">webhook + banner</b></div>
+<p class="mut" style="margin-top:10px">Nodi Analytics sits at 80% of its API cap this month — alert ALR-2281 is firing.</p></div></section>
+<section class="screen" id="scr-credits" aria-label="Credits & Wallets"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Prepaid credits & wallets</h2><p>Credits sold $180,000 · consumed $144,000 (80.0%) · remaining $36,000 (20.0%) · expiring soon $7,200. At a $4,800/day burn the remaining pool lasts 7.5 days. Demo data.</p></div><div class="card perf reveal"><h3>Prepaid credits & wallets register</h3><p class="mut">Credits sold $180,000, consumed $144,000 (80.0%), remaining $36,000 (20.0%), expiring soon $7,200. Demo data.</p>
+<div class="tools"><input id="credits-q" placeholder="Search register…" aria-label="Search credits">
+<select id="credits-f" aria-label="Filter credits"><option value="">All statuses</option><option>Active</option><option>Low</option><option>Expiring soon</option><option>Expired</option></select>
+<button class="btn ghost sm" data-sort="credits">Sort by value</button>
+<button class="btn ghost sm" data-csv="credits">Export CSV</button></div>
+<div id="credits-table"></div>
+<div class="addrow"><input id="credits-newid" placeholder="New ID e.g. CREDITS-900">
+<input id="credits-newname" placeholder="Name / note"><input id="credits-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="credits">Add row</button></div>
+<p class="msg" id="credits-msg" role="status"></p></div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card kpi tilt reveal"><div class="lab">Sold</div><div class="val">$180,000</div><div class="sub">Prepaid credit packs this period (demo).</div></div><div class="card kpi tilt reveal"><div class="lab">Consumed</div><div class="val">$144,000</div><div class="sub">80.0% of sold credits already burned by usage.</div></div><div class="card kpi tilt reveal"><div class="lab">Remaining</div><div class="val">$36,000</div><div class="sub">20.0% left · $7,200 expiring soon · 7.5 days at $4,800/day.</div></div>
+</div></section>
+<section class="screen" id="scr-invoices" aria-label="Invoices"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Invoices</h2><p>600 invoices totalling $720,000, average $1,200. Paid 540 (90.0%) $648,000 · pending 36 (6.0%) $43,200 · failed/dunning 24 (4.0%) $28,800. Demo data.</p></div><div class="card perf reveal"><h3>Invoices register</h3><p class="mut">600 invoices, $720,000 total, average invoice $1,200. Paid 540 (90.0%) $648,000 · pending 36 (6.0%) $43,200 · failed/dunning 24 (4.0%) $28,800. Demo data.</p>
+<div class="tools"><input id="invoices-q" placeholder="Search register…" aria-label="Search invoices">
+<select id="invoices-f" aria-label="Filter invoices"><option value="">All statuses</option><option>Paid</option><option>Pending</option><option>Failed</option><option>Void</option></select>
+<button class="btn ghost sm" data-sort="invoices">Sort by value</button>
+<button class="btn ghost sm" data-csv="invoices">Export CSV</button></div>
+<div id="invoices-table"></div>
+<div class="addrow"><input id="invoices-newid" placeholder="New ID e.g. INVOICES-900">
+<input id="invoices-newname" placeholder="Name / note"><input id="invoices-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="invoices">Add row</button></div>
+<p class="msg" id="invoices-msg" role="status"></p></div>
+<div class="card perf reveal" style="margin-top:16px"><h3>Collection funnel</h3>
+<div class="barrow"><span>Invoiced</span><div class="bar"><i style="width:100%"></i></div><b class="mono">600 · $720,000</b></div><div class="barrow"><span>Paid</span><div class="bar"><i style="width:90%"></i></div><b class="mono">540 · $648,000 · 90.0%</b></div><div class="barrow"><span>Pending</span><div class="bar"><i style="width:6%"></i></div><b class="mono">36 · $43,200 · 6.0%</b></div><div class="barrow"><span>Failed / dunning</span><div class="bar"><i style="width:4%"></i></div><b class="mono">24 · $28,800 · 4.0%</b></div></div></section>
+<section class="screen" id="scr-invoice" aria-label="Invoice Detail"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Invoice detail — INV-2281</h2><p>Perforated-edge invoice paper, every line priced openly. Voiding a paid invoice is refused — refunds and credit notes are the honest path. Demo data.</p></div>
+<div class="grid g2">
+ <div class="invoice-paper reveal"><h3>MAPON ≋ · Invoice INV-2281</h3>
+  <p class="mut">Nodi Analytics (demo, Dhaka) · Hybrid plan · <span class="tag cool">Paid</span></p>
+  <div class="ticks" aria-hidden="true" style="margin:12px 0"></div>
+  <table><tr><th>LINE</th><th>MATHS</th><th style="text-align:right">AMOUNT</th></tr>
+  <tr><td>Base subscription</td><td class="mono">flat</td><td class="mono" style="text-align:right">$199</td></tr>
+  <tr><td>API calls</td><td class="mono">40,000 × $0.02</td><td class="mono" style="text-align:right">$800</td></tr>
+  <tr><td>AI credits</td><td class="mono">12,000 × $0.05</td><td class="mono" style="text-align:right">$600</td></tr>
+  <tr><td>Storage</td><td class="mono">2,000 × $0.10</td><td class="mono" style="text-align:right">$200</td></tr>
+  <tr><td><b>Total due</b></td><td class="mono">paid in full (demo)</td><td class="mono" style="text-align:right"><b>$1,799</b></td></tr></table></div>
+ <div class="card perf reveal"><h3>Invoice actions (demo guards)</h3>
+  <p class="mut" style="line-height:1.6">INV-2281 is paid. MAPON refuses to void a paid invoice — issue a credit note instead so the audit trail stays clean.</p>
+  <button class="btn sm" id="voidBtn" style="margin-top:14px">Void INV-2281</button>
+  <button class="btn sm ghost" id="creditNoteBtn" style="margin-top:14px">Issue credit note</button>
+  <p class="msg" id="voidMsg" role="status"></p>
+  <p class="mut" style="margin-top:8px">Average invoice across all 600 customers is $1,200; Nodi at $1,799 sits above average on AI-credit volume.</p></div>
+</div></section>
+<section class="screen" id="scr-dunning" aria-label="Payments & Dunning"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Payments & dunning</h2><p>24 failed invoices worth $28,800 (4.0% of $720,000). Gentle retries, bKash/Nagad reminder rails (demo), grace periods — demo recovery at 75% returns $21,600. Demo data.</p></div><div class="card perf reveal"><h3>Payments & dunning register</h3><p class="mut">Failed/dunning: 24 invoices (4.0%) worth $28,800. Demo recovery at 75% = $21,600. Demo data.</p>
+<div class="tools"><input id="dunning-q" placeholder="Search register…" aria-label="Search dunning">
+<select id="dunning-f" aria-label="Filter dunning"><option value="">All statuses</option><option>Reminded</option><option>Retrying</option><option>Grace</option><option>Recovered</option><option>Written off</option></select>
+<button class="btn ghost sm" data-sort="dunning">Sort by value</button>
+<button class="btn ghost sm" data-csv="dunning">Export CSV</button></div>
+<div id="dunning-table"></div>
+<div class="addrow"><input id="dunning-newid" placeholder="New ID e.g. DUNNING-900">
+<input id="dunning-newname" placeholder="Name / note"><input id="dunning-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="dunning">Add row</button></div>
+<p class="msg" id="dunning-msg" role="status"></p></div>
+<div class="card perf reveal" style="margin-top:16px"><h3>Dunning ladder (demo)</h3>
+ <ul class="ticklist">
+  <li>Day 0 — payment fails, friendly email + in-app banner</li>
+  <li>Day 3 — retry + bKash/Nagad reminder (demo rails)</li>
+  <li>Day 7 — grace period, usage continues, caps tighten</li>
+  <li>Day 14 — pause new usage, keep data readable</li>
+  <li>Recovery maths: $28,800 × 75% = $21,600 expected back (demo)</li>
+ </ul></div></section>
+<section class="screen" id="scr-analytics" aria-label="Analytics & Simulator"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Revenue analytics & pricing simulator</h2><p>Revenue $720,000/mo: base $360,000 (50%), usage $288,000 (40%), overage $72,000 (10%). Collection rate $648,000 / $720,000 = 90.0%. Simulate a price change before you ship it. Demo data.</p></div>
+<div class="grid g2">
+ <div class="card perf reveal"><h3>Revenue by stream</h3>
+ <div class="barrow"><span>Base subscriptions</span><div class="bar"><i style="width:100%"></i></div><b class="mono">$360,000 · 50%</b></div><div class="barrow"><span>Usage charges</span><div class="bar"><i style="width:80%"></i></div><b class="mono">$288,000 · 40%</b></div><div class="barrow"><span>Overage</span><div class="bar"><i style="width:20%"></i></div><b class="mono">$72,000 · 10%</b></div>
+  <p class="mut" style="margin-top:10px">Usage check: 6,000,000 × $0.02 + 2,400,000 × $0.05 + 480,000 × $0.10 = $288,000.</p></div>
+ <div class="card perf reveal"><h3>Pricing simulator (demo)</h3>
+  <p class="mut" style="line-height:1.6">Flat $999 vs Hybrid $199 + $0.02/unit — where do they break even? Try any unit volume; invalid input is refused.</p>
+  <div class="labrow" style="margin-top:12px"><input id="simUnits" placeholder="Units e.g. 40000" inputmode="numeric" value="40000">
+  <button class="btn sm" id="simBtn">Simulate</button></div>
+  <p class="msg" id="simMsg" role="status"></p>
+  <p class="mut mono" style="font-size:13px">Break-even: ($999 − $199) ÷ $0.02 = 40,000 units</p></div>
+</div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card kpi tilt reveal"><div class="lab">Collection rate</div><div class="val">90.0%</div><div class="sub">$648,000 collected of $720,000 invoiced.</div></div><div class="card kpi tilt reveal"><div class="lab">Billable units</div><div class="val">8,880,000</div><div class="sub">6,000,000 API + 2,400,000 AI + 480,000 storage.</div></div><div class="card kpi tilt reveal"><div class="lab">Credit runway</div><div class="val">7.5 days</div><div class="sub">$36,000 remaining ÷ $4,800/day burn.</div></div>
+</div></section>
+<section class="screen" id="scr-backfill" aria-label="Backfill & Corrections"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Backfill & corrections</h2><p>Late events happen. Backfill up to 90 days with an audit note; beyond 90 days is refused so closed books stay closed. Corrections create adjustment lines, never silent edits. Demo data.</p></div>
+<div class="card perf reveal"><h3>Backfill request (demo)</h3>
+ <p class="mut" style="line-height:1.6">Enter how many days back the missing events belong. 90 days or less is accepted for review; more is refused.</p>
+ <div class="labrow" style="margin-top:12px"><input id="bfDays" placeholder="Days back e.g. 30" inputmode="numeric" value="30">
+ <button class="btn sm" id="bfBtn">Request backfill</button></div>
+ <p class="msg" id="bfMsg" role="status"></p>
+ <ul class="ticklist" style="margin-top:8px">
+  <li>200,000 invalid/late events (2.0%) sit in quarantine for review</li>
+  <li>Accepted backfills re-price affected invoices as adjustment lines</li>
+  <li>Every correction lands in the audit trail on the integrations screen</li>
+ </ul></div></section>
+<section class="screen" id="scr-coupons" aria-label="Discounts & Coupons"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Discounts & coupons</h2><p>Coupon codes with caps, expiry and one-per-customer rules. Duplicate coupon IDs are refused in the register; bad or double coupons are refused at checkout. Demo data.</p></div><div class="card perf reveal"><h3>Discounts & coupons register</h3><p class="mut">Demo coupon MAPON10 takes 10% off the kit price on the pricing screen. Duplicate coupon IDs are refused. Demo data.</p>
+<div class="tools"><input id="coupons-q" placeholder="Search register…" aria-label="Search coupons">
+<select id="coupons-f" aria-label="Filter coupons"><option value="">All statuses</option><option>Live</option><option>Paused</option><option>Draft</option><option>Expired</option></select>
+<button class="btn ghost sm" data-sort="coupons">Sort by value</button>
+<button class="btn ghost sm" data-csv="coupons">Export CSV</button></div>
+<div id="coupons-table"></div>
+<div class="addrow"><input id="coupons-newid" placeholder="New ID e.g. COUPONS-900">
+<input id="coupons-newname" placeholder="Name / note"><input id="coupons-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="coupons">Add row</button></div>
+<p class="msg" id="coupons-msg" role="status"></p></div></section>
+<section class="screen" id="scr-tax" aria-label="Taxes & Multi-Currency"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Taxes & multi-currency</h2><p>Invoice in USD, show BDT at the demo rate 124, keep tax lines explicit. Kit price reference: $87 = ৳10,788 at rate 124. Demo data — always confirm local tax rules before production.</p></div>
+<div class="grid g3">
+<div class="card kpi tilt reveal"><div class="lab">Demo rate</div><div class="val">124</div><div class="sub">1 USD = ৳124 (demo). $87 kit = ৳10,788.</div></div><div class="card kpi tilt reveal"><div class="lab">Hero invoice in BDT</div><div class="val">৳223,076</div><div class="sub">$1,799 × 124 = ৳223,076 (demo conversion).</div></div><div class="card kpi tilt reveal"><div class="lab">Average invoice</div><div class="val">৳148,800</div><div class="sub">$1,200 × 124 = ৳148,800 (demo conversion).</div></div>
+</div>
+<div class="card perf reveal" style="margin-top:16px"><h3>Converter (demo rate 124)</h3>
+ <div class="labrow" style="margin-top:6px"><input id="fxUsd" placeholder="USD amount e.g. 1799" inputmode="numeric" value="1799">
+ <button class="btn sm" id="fxBtn">Convert to BDT</button></div>
+ <p class="msg" id="fxMsg" role="status"></p>
+ <p class="mut">VAT/tax lines are shown as separate invoice lines in this kit; rates are placeholders for your jurisdiction.</p></div></section>
+<section class="screen" id="scr-integrations" aria-label="Integrations, Keys & Webhooks"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Integrations, API keys & webhooks</h2><p>Ingestion keys, invoice/alert webhooks and a full audit trail. Keys are masked in the UI; rotate on a schedule. 9,500,000 accepted events flowed through the live key this month (demo).</p></div><div class="card perf reveal"><h3>Integrations & API keys register</h3><p class="mut">API keys, webhooks and audit trail in one place. Keys shown masked; rotate before production (demo). Demo data.</p>
+<div class="tools"><input id="integrations-q" placeholder="Search register…" aria-label="Search integrations">
+<select id="integrations-f" aria-label="Filter integrations"><option value="">All statuses</option><option>Active</option><option>Rotate soon</option><option>Revoked</option></select>
+<button class="btn ghost sm" data-sort="integrations">Sort by value</button>
+<button class="btn ghost sm" data-csv="integrations">Export CSV</button></div>
+<div id="integrations-table"></div>
+<div class="addrow"><input id="integrations-newid" placeholder="New ID e.g. INTEGRATIONS-900">
+<input id="integrations-newname" placeholder="Name / note"><input id="integrations-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="integrations">Add row</button></div>
+<p class="msg" id="integrations-msg" role="status"></p></div>
+<div class="card perf reveal" style="margin-top:16px"><h3>Audit trail (demo)</h3>
+ <table><tr><th>WHEN</th><th>EVENT</th><th>WHO</th></tr>
+ <tr><td class="mono">Today 09:12</td><td>invoice.paid webhook delivered — INV-2281 $1,799</td><td>system</td></tr>
+ <tr><td class="mono">Today 08:40</td><td>usage.alert fired — ALR-2281 at 80% of cap</td><td>system</td></tr>
+ <tr><td class="mono">Yesterday</td><td>300,000 duplicate events rejected by idempotency keys</td><td>ingestion</td></tr>
+ <tr><td class="mono">Yesterday</td><td>Credit grant guard checked against $36,000 pool</td><td>billing admin (demo)</td></tr></table></div></section>
+<section class="screen" id="scr-notifications" aria-label="Notifications EN/বাংলা"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Notifications EN/বাংলা</h2><p>Usage alerts, invoice reminders and dunning nudges in English and Bangla, so Dhaka customers read billing mail in their own language. Demo copy.</p></div>
+<div class="grid g2">
+ <div class="letter reveal"><h3>Usage alert — English (demo)</h3>
+  <p>Assalamu alaikum, Nodi Analytics team — you have used 80% of your API cap this month. Current invoice estimate: $1,799 (base $199 + usage $1,600). No action needed; we will warn again at 100%.</p></div>
+ <div class="letter reveal"><h3>ব্যবহার সতর্কতা — বাংলা (ডেমো)</h3>
+  <p>আসসালামু আলাইকুম, নদী অ্যানালিটিক্স টিম — এই মাসে আপনার API ক্যাপের ৮০% ব্যবহার হয়েছে। বর্তমান আনুমানিক বিল $1,799 (বেস $199 + ব্যবহার $1,600)। এখন কিছু করতে হবে না; ১০০% হলে আবার জানাব।</p></div>
+ <div class="letter reveal"><h3>Invoice paid — English (demo)</h3>
+  <p>Thank you — invoice INV-2281 for $1,799 is paid in full. You are one of 540 customers (90.0%) already settled this month.</p></div>
+ <div class="letter reveal"><h3>বিল পরিশোধ — বাংলা (ডেমো)</h3>
+  <p>ধন্যবাদ — INV-2281 নম্বর বিলের $1,799 সম্পূর্ণ পরিশোধ হয়েছে। এই মাসে ইতিমধ্যে পরিশোধ করা 540 জন গ্রাহকের (90.0%) একজন আপনি।</p></div>
+</div></section>
+<section class="screen" id="scr-labs" aria-label="Mapon Labs"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Mapon Labs — open maths</h2><p>Seven worked calculations with every formula shown. Change the inputs and recalculate; invalid inputs (negative, zero divisors, impossible rates) are refused. Demo figures.</p></div><div class="labgrid"><div class="card perf lab reveal"><h3>1 · Graduated tiers</h3><p class="mut">First 10,000 free, next 40,000 @ $0.02, above @ $0.012.</p>
+<div class="formula">100,000 units → 40,000 × $0.02 + 50,000 × $0.012 = $800 + $600 = $1,400</div>
+<div class="labrow"><input id="labUnits" value="100000" aria-label="Units" placeholder="Units"><button class="btn sm" data-lab="0">Calculate</button></div>
+<p class="msg" id="labMsg0" role="status"></p></div><div class="card perf lab reveal"><h3>2 · Flat vs usage break-even</h3><p class="mut">Flat $999 vs Hybrid $199 + $0.02/unit.</p>
+<div class="formula">($999 − $199) ÷ $0.02 = 40,000 units break-even</div>
+<div class="labrow"><input id="labFlat" value="999" aria-label="Flat $" placeholder="Flat $"><input id="labBase" value="199" aria-label="Base $" placeholder="Base $"><input id="labRate" value="0.02" aria-label="Rate $/unit" placeholder="Rate $/unit"><button class="btn sm" data-lab="1">Calculate</button></div>
+<p class="msg" id="labMsg1" role="status"></p></div><div class="card perf lab reveal"><h3>3 · Credit runway</h3><p class="mut">How long the remaining credit pool lasts.</p>
+<div class="formula">$36,000 ÷ $4,800/day = 7.5 days</div>
+<div class="labrow"><input id="labPool" value="36000" aria-label="Pool $" placeholder="Pool $"><input id="labBurn" value="4800" aria-label="Burn $/day" placeholder="Burn $/day"><button class="btn sm" data-lab="2">Calculate</button></div>
+<p class="msg" id="labMsg2" role="status"></p></div><div class="card perf lab reveal"><h3>4 · Event acceptance rate</h3><p class="mut">Accepted share of all ingested events.</p>
+<div class="formula">9,500,000 ÷ 10,000,000 = 95.0%</div>
+<div class="labrow"><input id="labAcc" value="9500000" aria-label="Accepted" placeholder="Accepted"><input id="labTot" value="10000000" aria-label="Total events" placeholder="Total events"><button class="btn sm" data-lab="3">Calculate</button></div>
+<p class="msg" id="labMsg3" role="status"></p></div><div class="card perf lab reveal"><h3>5 · Collection rate</h3><p class="mut">Collected share of invoiced revenue.</p>
+<div class="formula">$648,000 ÷ $720,000 = 90.0%</div>
+<div class="labrow"><input id="labCol" value="648000" aria-label="Collected $" placeholder="Collected $"><input id="labInv" value="720000" aria-label="Invoiced $" placeholder="Invoiced $"><button class="btn sm" data-lab="4">Calculate</button></div>
+<p class="msg" id="labMsg4" role="status"></p></div><div class="card perf lab reveal"><h3>6 · Dunning recovery</h3><p class="mut">Expected recovery from failed invoices.</p>
+<div class="formula">$28,800 × 75% = $21,600</div>
+<div class="labrow"><input id="labFail" value="28800" aria-label="Failed $" placeholder="Failed $"><input id="labRec" value="75" aria-label="Recovery %" placeholder="Recovery %"><button class="btn sm" data-lab="5">Calculate</button></div>
+<p class="msg" id="labMsg5" role="status"></p></div><div class="card perf lab reveal"><h3>7 · Usage revenue check</h3><p class="mut">All three meters, priced openly.</p>
+<div class="formula">6,000,000×$0.02 + 2,400,000×$0.05 + 480,000×$0.10 = $120,000 + $120,000 + $48,000 = $288,000</div>
+<div class="labrow"><input id="labApi" value="6000000" aria-label="API units" placeholder="API units"><input id="labAi" value="2400000" aria-label="AI credits" placeholder="AI credits"><input id="labSto" value="480000" aria-label="Storage GB-mo" placeholder="Storage GB-mo"><button class="btn sm" data-lab="6">Calculate</button></div>
+<p class="msg" id="labMsg6" role="status"></p></div></div></section>
+<section class="screen" id="scr-letters" aria-label="Letters & Help EN/বাংলা"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Letters & help EN/বাংলা</h2><p>Ready-to-send billing letters in English and Bangla, plus a searchable help desk with an honest empty state. Demo copy quoting demo figures.</p></div>
+<div class="grid g2">
+ <div class="letter reveal"><h3>Welcome letter — English (demo)</h3>
+  <p>Assalamu alaikum and welcome to MAPON. Your Hybrid plan starts at $199/month with 10,000 API calls included; after that you pay $0.02 per call, $0.05 per AI credit and $0.10 per GB-month of storage. Meter every unit, bill every taka — no surprise invoices.</p></div>
+ <div class="letter reveal"><h3>স্বাগতম চিঠি — বাংলা (ডেমো)</h3>
+  <p>আসসালামু আলাইকুম, MAPON-এ স্বাগতম। আপনার Hybrid প্ল্যান মাসে $199 থেকে শুরু, সঙ্গে 10,000 API কল ফ্রি; এরপর প্রতি কলে $0.02, প্রতি AI ক্রেডিটে $0.05 এবং প্রতি GB-মাস স্টোরেজে $0.10। প্রতিটি ইউনিট মাপুন, প্রতিটি টাকা বিল করুন — কোনো অপ্রত্যাশিত বিল নয়।</p></div>
+</div>
+<div class="card perf reveal" style="margin-top:16px"><h3>Help &amp; FAQ</h3>
+ <input id="faqQ" placeholder="Search help… e.g. duplicate, cap, credits" aria-label="Search help">
+ <div id="faqOut" style="margin-top:8px"></div></div></section>
+<section class="screen" id="scr-phone" aria-label="Phone App"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Phone app</h2><p>The customer-facing companion: usage, invoices, alerts and wallet in a pocket shell with working tabs. Demo data.</p></div>
+<div class="phone reveal"><div class="notch"></div>
+ <p class="mut" style="font-size:12.5px;font-weight:700">MAPON · Nodi Analytics (demo)</p>
+ <h3 style="font-size:26px;margin:4px 0 12px" id="phoneTitle">Usage</h3>
+ <div id="phoneBody"></div>
+ <div class="phoneTabs">
+  <button class="phoneTab on" data-ptab="usage">Usage</button>
+  <button class="phoneTab" data-ptab="invoices">Invoices</button>
+  <button class="phoneTab" data-ptab="alerts">Alerts</button>
+  <button class="phoneTab" data-ptab="wallet">Wallet</button>
+ </div>
+ <p class="msg" id="phoneMsg" role="status"></p></div></section>
+<section class="screen" id="scr-pricing" aria-label="Kit Pricing & Checkout"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Kit pricing & demo checkout</h2><p>MAPON itself: $87 list, Launch Offer −20% = $69.60, demo coupon MAPON10 → $62.64. Agency/Business licence includes full source code. Figma file in preparation for this kit (honest status). The buyer customization guide is included with delivery.</p></div>
+<div class="grid g3">
+ <div class="card pricecard perf reveal"><div class="lab mono mut">PERSONAL</div>
+  <div class="amt">$69.60</div><p class="mut"><span class="strike">$87</span> · Launch Offer −20%</p>
+  <ul class="ticklist" style="text-align:left;margin-top:12px"><li>24 screens, dark + light</li><li>EN/Bangla toggle</li><li>Buyer customization guide included with delivery</li></ul></div>
+ <div class="card pricecard perf reveal"><div class="lab mono mut">AGENCY / BUSINESS</div>
+  <div class="amt">$69.60</div><p class="mut"><span class="strike">$87</span> · Launch Offer −20%</p>
+  <ul class="ticklist" style="text-align:left;margin-top:12px"><li>Agency/Business licence includes full source code</li><li>Use in client projects</li><li>CUSTOMIZE block for fast rebrand</li></ul></div>
+ <div class="card pricecard perf reveal"><div class="lab mono mut">FIGMA</div>
+  <div class="amt" style="font-size:30px;padding:9px 0">In preparation</div>
+  <p class="mut">Figma file in preparation for this kit — HTML is the deliverable today, stated honestly.</p>
+  <ul class="ticklist" style="text-align:left;margin-top:12px"><li>No fake reviews — reviews wall below is honestly empty</li><li>Demo checkout, no real payment</li></ul></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+ <div class="card perf reveal"><h3>Demo checkout</h3>
+  <p class="mut" style="line-height:1.6">Cart: MAPON kit × 1 — <b>$87</b> → Launch Offer −20% = <b>$69.60</b> → MAPON10 = <b>$62.64</b>. At demo rate 124: $87 = ৳10,788 · $69.60 = ৳8,630. Rails (demo only): bKash · Nagad · card.</p>
+  <div class="labrow" style="margin-top:12px"><input id="coCode" placeholder="Coupon code e.g. MAPON10"><button class="btn sm ghost" id="coApply">Apply coupon</button></div>
+  <div class="labrow" style="margin-top:10px"><input id="coEmail" placeholder="Email for delivery (demo)"></div>
+  <div class="labrow" style="margin-top:10px"><input id="coMobile" placeholder="BD mobile e.g. 01712345678"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+   <button class="btn" id="coPayBtn">Pay $69.60 (demo)</button>
+   <button class="btn ghost sm" id="coClear">Clear cart</button></div>
+  <p class="msg" id="coMsg" role="status"></p></div>
+ <div class="card perf reveal"><h3>Reviews</h3>
+  <p class="mut" style="line-height:1.7">Honest empty state: no reviews yet for MAPON. We do not publish fake reviews — this wall fills only with real buyer words after real sales.</p>
+  <div class="ticks" aria-hidden="true" style="margin:14px 0"></div>
+  <p class="mut">What buyers get today: 24-screen HTML kit, CUSTOMIZE markers, buyer customization guide included with delivery, Agency/Business source code. Figma in preparation.</p></div>
+</div></section>
+<section class="screen" id="scr-settings" aria-label="Settings"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Settings</h2><p>Theme, language, currency and the signature mascot — all persisted on this device. The crystal mascot is removable: turn it off here, or delete its marked code block.</p></div>
+<div class="card perf reveal"><h3>Preferences</h3>
+ <label class="switch"><input type="checkbox" id="mascotToggle" checked> Show signature crystal mascot (removable)</label>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+  <button class="btn ghost sm" id="setTheme">Toggle dark / light</button>
+  <button class="btn ghost sm" id="setLang">EN / বাংলা</button>
+  <button class="btn ghost sm" id="setCur">USD / BDT (demo rate 124)</button></div>
+ <p class="msg" id="setMsg" role="status"></p>
+ <p class="mut" style="line-height:1.7">Rebranding: open the file and edit the CUSTOMIZE block at the very top — brand name, logo text, fonts, demo prices and light/dark colours live there. The buyer customization guide included with delivery walks through it step by step.</p></div></section>
+<section class="screen" id="scr-signin" aria-label="Demo Sign-In"><div class="scrhead"><div class="ticks big" aria-hidden="true"></div><h2>Demo sign-in</h2><p>A demo gate for the kit preview. The demo one-time code is 228228 — a wrong demo one-time code is refused. No real account, no real data.</p></div>
+<div class="card perf reveal" style="max-width:520px"><h3>Sign in (demo)</h3>
+ <p class="mut" style="line-height:1.6">Enter the demo one-time code <b class="mono">228228</b> to open the overview.</p>
+ <div class="labrow" style="margin-top:12px"><input id="otp" placeholder="6-digit demo code" inputmode="numeric">
+ <button class="btn sm" id="otpBtn">Sign in</button></div>
+ <p class="msg" id="otpMsg" role="status"></p></div></section>
+
+</main>
+<div class="buybar"><div><div class="p" id="buyPrice">$69.60 <span class="strike" style="font-size:14px">$87</span></div>
+<div class="s">Launch Offer −20% · demo rate 124</div></div>
+<button class="btn sm" data-go="pricing">Get MAPON</button></div>
+<nav class="phonenav" aria-label="Phone navigation">
+ <button data-go="overview" class="pnav on">◎ Home</button>
+ <button data-go="meters" class="pnav">≋ Meters</button>
+ <button data-go="invoices" class="pnav">▭ Invoices</button>
+ <button data-go="labs" class="pnav">ƒx Labs</button>
+ <button data-go="pricing" class="pnav">◆ Pricing</button>
+</nav>
+<!-- ===== FORGE SIGNATURE MASCOT START — removable: hide in Settings or delete this whole block ===== -->
+<div id="mascot" aria-hidden="true" style="position:fixed;right:16px;bottom:96px;z-index:64;width:52px;height:64px;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(23,32,58,.35))">
+ <svg viewBox="0 0 52 64" width="52" height="64"><defs><linearGradient id="crys" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0" stop-color="#bfe3ff"/><stop offset=".55" stop-color="#6f9bff"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+ <polygon points="26,2 46,22 38,58 14,58 6,22" fill="url(#crys)" opacity=".92" stroke="#17203a" stroke-width="2"/>
+ <polygon points="26,2 34,22 26,58 18,22" fill="#ffffff" opacity=".35"/>
+ <circle cx="20" cy="30" r="2.6" fill="#17203a"/><circle cx="32" cy="30" r="2.6" fill="#17203a"/>
+ <path d="M20 40 Q26 45 32 40" stroke="#17203a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+</div>
+<!-- ===== FORGE SIGNATURE MASCOT END ===== -->
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function msg(id,text,good){var e=$(id);if(!e)return;e.textContent=text;e.className='msg '+(good?'good':'bad');}
+function fmt(n){return n.toLocaleString('en-US');}
+function money(n){return '$'+fmt(Math.round(n*100)/100);}
+
+/* navigation */
+function show(id){
+  $$('.screen').forEach(function(s){s.classList.toggle('on',s.id==='scr-'+id);});
+  $$('#dock button').forEach(function(b){b.classList.toggle('on',b.dataset.go===id);});
+  $$('.pnav').forEach(function(b){b.classList.toggle('on',b.dataset.go===id);});
+  $('dir').classList.remove('open');
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+  reveal();
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-go]'):null;
+  if(b)show(b.dataset.go);
+});
+$('dirBtn').addEventListener('click',function(){$('dir').classList.add('open');});
+$('dirClose').addEventListener('click',function(){$('dir').classList.remove('open');});
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dir').classList.toggle('open');}
+  if(e.key==='Escape')$('dir').classList.remove('open');
+});
+
+/* reveal + tilt + sparkle */
+function reveal(){
+  $$('.reveal').forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight+80)el.classList.add('in');
+  });
+}
+window.addEventListener('scroll',reveal,{passive:true});
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced){
+  $$('.tilt').forEach(function(el){
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*12)+'deg) translateZ(6px)';
+    });
+    el.addEventListener('pointerleave',function(){el.style.transform='';});
+  });
+  var lastSpark=0;
+  document.addEventListener('pointermove',function(e){
+    var now=Date.now(); if(now-lastSpark<140)return; lastSpark=now;
+    var s=document.createElement('span');s.className='spark';
+    s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+    document.body.appendChild(s);setTimeout(function(){s.remove();},720);
+  });
+}
+
+/* registers */
+var REG={"customers": {"rows": [["CUS-2281", "Nodi Analytics (demo, Dhaka) \u2014 Hybrid plan", "Hybrid", 1799], ["CUS-2282", "Shagor DevTools (demo, Chattogram) \u2014 Usage-only", "Usage-only", 640], ["CUS-2283", "Padma AI Labs (demo, Dhaka) \u2014 Hybrid plan", "Hybrid", 2400], ["CUS-2284", "Jamuna Cloud (demo, Sylhet) \u2014 Subscription + overage", "Sub + overage", 980], ["CUS-2285", "Meghna API Co (demo, Khulna) \u2014 Usage-only", "Usage-only", 415]], "statuses": ["Hybrid", "Usage-only", "Sub + overage", "Paused"]}, "meters": {"rows": [["MTR-API", "API calls \u2014 $0.02 per unit \u00b7 6,000,000 units", "Active", 120000], ["MTR-AI", "AI credits \u2014 $0.05 per credit \u00b7 2,400,000 credits", "Active", 120000], ["MTR-STO", "Storage \u2014 $0.10 per GB-month \u00b7 480,000 GB-months", "Active", 48000], ["MTR-SEAT", "Seats (base plan meter, demo)", "Active", 360000], ["MTR-OLD", "Legacy bandwidth meter (demo, retiring)", "Paused", 0]], "statuses": ["Active", "Paused", "Retired"]}, "events": {"rows": [["EVT-BATCH-01", "API call events \u2014 accepted stream", "Accepted", 6000000], ["EVT-BATCH-02", "AI credit events \u2014 accepted stream", "Accepted", 2400000], ["EVT-BATCH-03", "Storage snapshots \u2014 accepted stream", "Accepted", 480000], ["EVT-BATCH-04", "Duplicate events rejected (idempotency key seen)", "Duplicate", 300000], ["EVT-BATCH-05", "Invalid / late events quarantined", "Invalid", 200000]], "statuses": ["Accepted", "Duplicate", "Invalid", "Quarantined"]}, "plans": {"rows": [["PLAN-HYBRID", "Hybrid \u2014 base $199/mo + metered usage", "Live", 300], ["PLAN-USAGE", "Usage-only \u2014 $0 base, pay per unit", "Live", 180], ["PLAN-SUBOVER", "Subscription + overage \u2014 base + overage rate", "Live", 120], ["PLAN-TRIAL", "Trial sandbox plan (demo)", "Draft", 0], ["PLAN-LEGACY", "Legacy flat plan (demo, retiring)", "Retired", 0]], "statuses": ["Live", "Draft", "Retired"]}, "subscriptions": {"rows": [["SUB-2281", "Nodi Analytics \u2014 Hybrid $199 base", "Active", 199], ["SUB-2282", "Shagor DevTools \u2014 Usage-only $0 base", "Active", 0], ["SUB-2283", "Padma AI Labs \u2014 Hybrid $199 base", "Active", 199], ["SUB-2284", "Jamuna Cloud \u2014 Subscription + overage", "Active", 299], ["SUB-2285", "Meghna API Co \u2014 Usage-only $0 base", "Trial", 0]], "statuses": ["Active", "Trial", "Paused", "Cancelled"]}, "alerts": {"rows": [["ALR-2281", "Nodi Analytics \u2014 API usage at 80% of cap", "Firing", 80], ["ALR-2282", "Padma AI Labs \u2014 AI credits at 50% of cap", "Watch", 50], ["ALR-2283", "Jamuna Cloud \u2014 spend cap reached, overage on", "Firing", 100], ["ALR-2284", "Shagor DevTools \u2014 storage alert cleared", "Cleared", 35], ["ALR-2285", "Meghna API Co \u2014 daily anomaly alert (demo)", "Watch", 62]], "statuses": ["Watch", "Firing", "Cleared"]}, "credits": {"rows": [["WLT-2281", "Nodi Analytics wallet \u2014 prepaid credits", "Active", 4200], ["WLT-2282", "Padma AI Labs wallet \u2014 prepaid credits", "Active", 9800], ["WLT-2283", "Jamuna Cloud wallet \u2014 expiring soon slice", "Expiring soon", 7200], ["WLT-2284", "Shagor DevTools wallet \u2014 prepaid credits", "Active", 2600], ["WLT-2285", "Meghna API Co wallet \u2014 low balance", "Low", 450]], "statuses": ["Active", "Low", "Expiring soon", "Expired"]}, "invoices": {"rows": [["INV-2281", "Nodi Analytics (demo, Dhaka) \u2014 Hybrid month", "Paid", 1799], ["INV-2282", "Shagor DevTools \u2014 usage-only month", "Paid", 640], ["INV-2283", "Padma AI Labs \u2014 Hybrid month", "Pending", 2400], ["INV-2284", "Jamuna Cloud \u2014 subscription + overage", "Failed", 980], ["INV-2285", "Meghna API Co \u2014 usage-only month", "Paid", 415]], "statuses": ["Paid", "Pending", "Failed", "Void"]}, "dunning": {"rows": [["DUN-2281", "Jamuna Cloud \u2014 card retry day 3 (demo rail)", "Retrying", 980], ["DUN-2282", "Rupsha SaaS (demo) \u2014 bKash reminder sent", "Reminded", 1200], ["DUN-2283", "Titas API (demo) \u2014 Nagad reminder sent", "Reminded", 760], ["DUN-2284", "Karnafuli AI (demo) \u2014 grace period", "Grace", 1500], ["DUN-2285", "Surma DevTools (demo) \u2014 recovered", "Recovered", 890]], "statuses": ["Reminded", "Retrying", "Grace", "Recovered", "Written off"]}, "coupons": {"rows": [["MAPON10", "Kit demo coupon \u2014 10% off after Launch Offer", "Live", 10], ["WELCOME5", "Welcome credit coupon (demo) \u2014 5%", "Live", 5], ["AGENCY15", "Agency partner coupon (demo) \u2014 15%", "Paused", 15], ["OLD2025", "Expired campaign coupon (demo)", "Expired", 20], ["STUDENT", "Student sandbox coupon (demo)", "Draft", 25]], "statuses": ["Live", "Paused", "Draft", "Expired"]}, "integrations": {"rows": [["KEY-LIVE-01", "Production ingestion key \u00b7\u00b7\u00b7\u00b72281 (masked demo)", "Active", 9500000], ["KEY-TEST-01", "Sandbox test key \u00b7\u00b7\u00b7\u00b72282 (masked demo)", "Active", 12000], ["WHK-INV", "Webhook \u2014 invoice.paid (demo endpoint)", "Active", 540], ["WHK-ALR", "Webhook \u2014 usage.alert (demo endpoint)", "Active", 96], ["KEY-OLD-01", "Old key pending rotation (demo)", "Rotate soon", 0]], "statuses": ["Active", "Rotate soon", "Revoked"]}};
+var state={};
+Object.keys(REG).forEach(function(k){state[k]=REG[k].rows.map(function(r){return r.slice();});});
+function render(k){
+  var q=($(k+'-q').value||'').toLowerCase(), f=$(k+'-f').value;
+  var rows=state[k].filter(function(r){
+    return (!f||r[2]===f)&&(!q||(r[0]+' '+r[1]+' '+r[2]).toLowerCase().indexOf(q)>-1);
+  });
+  var box=$(k+'-table');
+  if(!rows.length){box.innerHTML='<p class="mut" style="padding:14px 2px">Honest empty state — no rows match. Clear the search or filter to see the register again.</p>';return;}
+  var html='<table><tr><th>ID</th><th>DETAIL</th><th>STATUS</th><th style="text-align:right">VALUE</th><th></th></tr>';
+  rows.forEach(function(r){
+    html+='<tr><td class="mono"><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td><span class="tag">'+r[2]+'</span></td>'+
+      '<td class="mono" style="text-align:right">'+fmt(r[3])+'</td>'+
+      '<td><button class="btn ghost sm" data-advance="'+k+':'+r[0]+'">Advance</button></td></tr>';
+  });
+  box.innerHTML=html+'</table>';
+}
+Object.keys(REG).forEach(function(k){
+  render(k);
+  $(k+'-q').addEventListener('input',function(){render(k);});
+  $(k+'-f').addEventListener('change',function(){render(k);});
+});
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.sort){var k=t.dataset.sort;
+    state[k].sort(function(a,b){return b[3]-a[3];});render(k);
+    msg(k+'-msg','Sorted by value, highest first.',true);}
+  if(t.dataset&&t.dataset.csv){var k2=t.dataset.csv;
+    var csv='id,detail,status,value\n'+state[k2].map(function(r){return r.join(',');}).join('\n');
+    try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+      a.download='mapon-'+k2+'.csv';a.click();}catch(err){}
+    msg(k2+'-msg','CSV exported — '+state[k2].length+' rows (demo).',true);}
+  if(t.dataset&&t.dataset.add){var k3=t.dataset.add;
+    var id=$(k3+'-newid').value.trim(),name=$(k3+'-newname').value.trim(),amt=parseFloat($(k3+'-newamt').value);
+    if(!id||!name||isNaN(amt)){msg(k3+'-msg','Refused — ID, name and a numeric value are all required.',false);return;}
+    if(state[k3].some(function(r){return r[0].toLowerCase()===id.toLowerCase();})){
+      msg(k3+'-msg','Refused — duplicate ID '+id+' already exists in this register.',false);return;}
+    state[k3].push([id,name,REG[k3].statuses[0],amt]);render(k3);
+    msg(k3+'-msg','Added '+id+' to the register (demo).',true);}
+  if(t.dataset&&t.dataset.advance){var parts=t.dataset.advance.split(':'),k4=parts[0],rid=parts[1];
+    var row=state[k4].filter(function(r){return r[0]===rid;})[0];
+    if(row){var sts=REG[k4].statuses,i=sts.indexOf(row[2]);
+      row[2]=sts[(i+1)%sts.length];render(k4);
+      msg(k4+'-msg',rid+' advanced to '+row[2]+' (demo).',true);}}
+});
+
+/* guards */
+var seenEvents={};
+$('evtBtn').addEventListener('click',function(){
+  var id=$('evtId').value.trim(),qty=parseFloat($('evtQty').value);
+  if(!id||isNaN(qty)){msg('evtMsg','Refused — event ID and quantity are required.',false);return;}
+  if(qty<0){msg('evtMsg','Refused — negative usage event cannot be billed. Quantity must be 0 or more.',false);return;}
+  if(seenEvents[id]){msg('evtMsg','Refused — duplicate event ID '+id+'; idempotency key already seen.',false);return;}
+  seenEvents[id]=true;
+  msg('evtMsg','Accepted — event '+id+' metered '+fmt(qty)+' units (demo). Acceptance stays 9,500,000 of 10,000,000 = 95.0%.',true);
+});
+$('capBtn').addEventListener('click',function(){
+  var cap=parseFloat($('capAmt').value);
+  if(isNaN(cap)||cap<=0){msg('capMsg','Refused — enter a positive cap amount.',false);return;}
+  if(cap<1799){msg('capMsg','Refused — cap below current usage: Nodi Analytics already used $1,799 this month.',false);return;}
+  msg('capMsg','Cap set to '+money(cap)+' for Nodi Analytics (demo). Alerts at 50%, 80%, 100%.',true);
+});
+$('grantBtn').addEventListener('click',function(){
+  var g=parseFloat($('grantAmt').value);
+  if(isNaN(g)||g<=0){msg('grantMsg','Refused — enter a positive grant amount.',false);return;}
+  if(g>36000){msg('grantMsg','Refused — credit grant over the $36,000 remaining pool (demo guard).',false);return;}
+  msg('grantMsg','Granted '+money(g)+' credits (demo). Pool remaining after grant: '+money(36000-g)+'.',true);
+});
+$('tierBtn').addEventListener('click',function(){
+  var u=parseFloat($('tierUnits').value);
+  if(isNaN(u)||u<0){msg('tierMsg','Refused — units must be 0 or more.',false);return;}
+  var price=graduated(u);
+  msg('tierMsg',fmt(u)+' units → '+money(price)+' on graduated tiers (first 10,000 free).',true);
+});
+function graduated(u){
+  var mid=Math.max(0,Math.min(u,50000)-10000), top=Math.max(0,u-50000);
+  return mid*0.02+top*0.012;
+}
+$('voidBtn').addEventListener('click',function(){
+  msg('voidMsg','Refused — invoice void of paid invoice INV-2281 is not allowed. Issue a credit note instead.',false);
+});
+$('creditNoteBtn').addEventListener('click',function(){
+  msg('voidMsg','Credit note drafted against INV-2281 (demo) — audit trail kept clean.',true);
+});
+$('bfBtn').addEventListener('click',function(){
+  var d=parseFloat($('bfDays').value);
+  if(isNaN(d)||d<0){msg('bfMsg','Refused — enter days back as 0 or more.',false);return;}
+  if(d>90){msg('bfMsg','Refused — backfill beyond 90 days is not allowed; closed books stay closed.',false);return;}
+  msg('bfMsg','Backfill request accepted for review — '+fmt(d)+' days back, inside the 90-day window (demo).',true);
+});
+$('simBtn').addEventListener('click',function(){
+  var u=parseFloat($('simUnits').value);
+  if(isNaN(u)||u<0){msg('simMsg','Refused — units must be 0 or more.',false);return;}
+  var flat=999, hybrid=199+u*0.02;
+  msg('simMsg',fmt(u)+' units → flat $999 vs hybrid '+money(hybrid)+'. Break-even at 40,000 units.',true);
+});
+$('fxBtn').addEventListener('click',function(){
+  var v=parseFloat($('fxUsd').value);
+  if(isNaN(v)||v<0){msg('fxMsg','Refused — enter a USD amount of 0 or more.',false);return;}
+  msg('fxMsg',money(v)+' × 124 = ৳'+fmt(Math.round(v*124))+' at demo rate 124.',true);
+});
+
+/* labs */
+function num(id){return parseFloat($(id).value);}
+function labBad(i,why){msg('labMsg'+i,'Refused — invalid input: '+why,false);}
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-lab]'):null; if(!b)return;
+  var i=parseInt(b.dataset.lab,10);
+  if(i===0){var u=num('labUnits');if(isNaN(u)||u<0)return labBad(i,'units must be 0 or more.');
+    msg('labMsg0',fmt(u)+' units → '+money(graduated(u))+' (100,000 units = $800 + $600 = $1,400).',true);}
+  if(i===1){var f=num('labFlat'),ba=num('labBase'),r=num('labRate');
+    if(isNaN(f)||isNaN(ba)||isNaN(r)||r<=0||f<=ba)return labBad(i,'rate must be above 0 and flat above base.');
+    msg('labMsg1','Break-even = ('+money(f)+' − '+money(ba)+') ÷ $'+r+' = '+fmt(Math.round((f-ba)/r))+' units.',true);}
+  if(i===2){var p=num('labPool'),burn=num('labBurn');
+    if(isNaN(p)||isNaN(burn)||burn<=0||p<0)return labBad(i,'burn must be above 0, pool 0 or more.');
+    msg('labMsg2',money(p)+' ÷ '+money(burn)+'/day = '+(Math.round(p/burn*10)/10)+' days of runway.',true);}
+  if(i===3){var a=num('labAcc'),t=num('labTot');
+    if(isNaN(a)||isNaN(t)||t<=0||a<0||a>t)return labBad(i,'accepted cannot exceed total.');
+    msg('labMsg3',fmt(a)+' ÷ '+fmt(t)+' = '+(Math.round(a/t*1000)/10)+'% accepted.',true);}
+  if(i===4){var c=num('labCol'),inv=num('labInv');
+    if(isNaN(c)||isNaN(inv)||inv<=0||c<0||c>inv)return labBad(i,'collected cannot exceed invoiced.');
+    msg('labMsg4',money(c)+' ÷ '+money(inv)+' = '+(Math.round(c/inv*1000)/10)+'% collected.',true);}
+  if(i===5){var fa=num('labFail'),rec=num('labRec');
+    if(isNaN(fa)||isNaN(rec)||fa<0||rec<0||rec>100)return labBad(i,'recovery must be 0–100%.');
+    msg('labMsg5',money(fa)+' × '+rec+'% = '+money(fa*rec/100)+' expected recovery.',true);}
+  if(i===6){var api=num('labApi'),ai=num('labAi'),sto=num('labSto');
+    if(isNaN(api)||isNaN(ai)||isNaN(sto)||api<0||ai<0||sto<0)return labBad(i,'units must be 0 or more.');
+    msg('labMsg6',fmt(api)+'×$0.02 + '+fmt(ai)+'×$0.05 + '+fmt(sto)+'×$0.10 = '+money(api*0.02+ai*0.05+sto*0.10)+' usage revenue.',true);}
+});
+
+/* phone tabs */
+var PHONE={
+ usage:['Usage','<p class="mut" style="line-height:1.7">API 50,000 calls (10,000 included) · AI credits 12,000 · storage 2,000 GB-months.<br><b class="mono">Estimate $1,799</b> · 80% of API cap.</p>','Usage estimate $1,799 — 80% of API cap (demo).'],
+ invoices:['Invoices','<p class="mut" style="line-height:1.7">INV-2281 · <b class="mono">$1,799</b> · Paid.<br>540 of 600 invoices paid (90.0%) this month.</p>','Invoices: 540 paid, 90.0% collection (demo).'],
+ alerts:['Alerts','<p class="mut" style="line-height:1.7">ALR-2281 firing — API usage at 80% of cap. Next warning at 100%.</p>','Alert ALR-2281 firing at 80% of cap (demo).'],
+ wallet:['Wallet','<p class="mut" style="line-height:1.7">Prepaid balance <b class="mono">$4,200</b> (demo) inside the $36,000 remaining pool. $7,200 expiring soon across wallets.</p>','Wallet $4,200 · pool remaining $36,000 (demo).']
+};
+$$('.phoneTab').forEach(function(b){b.addEventListener('click',function(){
+  $$('.phoneTab').forEach(function(x){x.classList.toggle('on',x===b);});
+  var p=PHONE[b.dataset.ptab];
+  $('phoneTitle').textContent=p[0];$('phoneBody').innerHTML=p[1];
+  msg('phoneMsg',p[2],true);
+});});
+$('phoneBody').innerHTML=PHONE.usage[1];
+
+/* faq */
+var FAQ=[
+ ['duplicate','Duplicate events are rejected by idempotency keys — 300,000 duplicates (3.0%) never reached an invoice this month.'],
+ ['cap','Caps warn at 50%, 80% and 100%. A cap below current usage is refused so alerts stay honest.'],
+ ['credits','Prepaid credits: sold $180,000, consumed $144,000 (80.0%), remaining $36,000, expiring soon $7,200.'],
+ ['backfill','Backfill is allowed up to 90 days back with an audit note; beyond 90 days is refused.'],
+ ['invoice','600 invoices, average $1,200, paid 540 (90.0%). Paid invoices cannot be voided — use a credit note.'],
+ ['coupon','MAPON10 takes 10% off after the Launch Offer on the pricing screen: $87 → $69.60 → $62.64.'],
+ ['figma','Figma file in preparation for this kit — HTML deliverable today, stated honestly.']
+];
+function renderFaq(q){
+  q=(q||'').toLowerCase();
+  var hits=FAQ.filter(function(f){return !q||(f[0]+' '+f[1]).toLowerCase().indexOf(q)>-1;});
+  $('faqOut').innerHTML=hits.length
+    ? hits.map(function(f){return '<div class="faqitem"><b>'+f[0]+'</b><span class="mut">'+f[1]+'</span></div>';}).join('')
+    : '<p class="mut" style="padding:12px 2px">Honest empty state — no help article matches. Try “duplicate”, “cap” or “credits”.</p>';
+}
+renderFaq('');
+$('faqQ').addEventListener('input',function(){renderFaq(this.value);});
+
+/* checkout */
+var cart={items:1,coupon:false,paid:false};
+$('coApply').addEventListener('click',function(){
+  var code=$('coCode').value.trim().toUpperCase();
+  if(cart.coupon){msg('coMsg','Refused — double coupon: MAPON10 is already applied ($62.64).',false);return;}
+  if(code!=='MAPON10'){msg('coMsg','Refused — bad coupon code. Try the demo code MAPON10.',false);return;}
+  cart.coupon=true;
+  msg('coMsg','MAPON10 applied — $69.60 → $62.64 (demo).',true);
+});
+$('coClear').addEventListener('click',function(){
+  cart.items=0;cart.coupon=false;cart.paid=false;
+  msg('coMsg','Cart cleared — empty cart. Reload the pricing screen demo to add MAPON again.',true);
+});
+$('coPayBtn').addEventListener('click',function(){
+  if(cart.items===0){msg('coMsg','Refused — empty cart: nothing to pay for.',false);return;}
+  if(cart.paid){msg('coMsg','Refused — double-pay: this demo order is already paid.',false);return;}
+  var email=$('coEmail').value.trim(),mob=$('coMobile').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg('coMsg','Refused — invalid email address for delivery.',false);return;}
+  if(!/^01[3-9]\d{8}$/.test(mob)){msg('coMsg','Refused — invalid BD mobile. Use an 11-digit number starting 01.',false);return;}
+  cart.paid=true;
+  msg('coMsg','Demo order complete — '+(cart.coupon?'$62.64':'$69.60')+' via bKash/Nagad/card demo rail. No real payment was taken.',true);
+});
+
+/* sign-in */
+$('otpBtn').addEventListener('click',function(){
+  if($('otp').value.trim()==='228228'){msg('otpMsg','Signed in (demo) — opening overview…',true);show('overview');}
+  else msg('otpMsg','Refused — wrong demo one-time code. Hint: 228228.',false);
+});
+
+/* preferences */
+function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('mapon-theme',t);}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');}
+$('themeBtn').addEventListener('click',toggleTheme);
+$('setTheme').addEventListener('click',function(){toggleTheme();msg('setMsg','Theme: '+document.documentElement.dataset.theme+' (persisted).',true);});
+function applyLang(l){
+  $$('[data-en]').forEach(function(el){el.textContent=(l==='bn')?el.dataset.bn:el.dataset.en;});
+  try{localStorage.setItem('mapon-lang',l);}catch(e){}
+}
+function toggleLang(){
+  var cur='en';try{cur=localStorage.getItem('mapon-lang')||'en';}catch(e){}
+  applyLang(cur==='bn'?'en':'bn');
+}
+$('langBtn').addEventListener('click',toggleLang);
+$('setLang').addEventListener('click',function(){toggleLang();msg('setMsg','Language toggled EN/বাংলা (persisted).',true);});
+function applyCur(c){
+  $('buyPrice').innerHTML=(c==='BDT')
+    ? '৳8,630 <span class="strike" style="font-size:14px">৳10,788</span>'
+    : '$69.60 <span class="strike" style="font-size:14px">$87</span>';
+  try{localStorage.setItem('mapon-currency',c);}catch(e){}
+}
+function toggleCur(){
+  var cur='USD';try{cur=localStorage.getItem('mapon-currency')||'USD';}catch(e){}
+  applyCur(cur==='BDT'?'USD':'BDT');
+}
+$('curBtn').addEventListener('click',toggleCur);
+$('setCur').addEventListener('click',function(){toggleCur();msg('setMsg','Currency toggled at demo rate 124 (persisted).',true);});
+$('mascotToggle').addEventListener('change',function(){
+  var on=this.checked;
+  $('mascot').style.display=on?'':'none';
+  try{localStorage.setItem('forge-signature-mascot',on?'on':'off');}catch(e){}
+  msg('setMsg',on?'Mascot shown.':'Mascot hidden (persisted). Delete its marked block to remove forever.',true);
+});
+try{
+  var th=localStorage.getItem('mapon-theme'); if(th)document.documentElement.dataset.theme=th;
+  var lg=localStorage.getItem('mapon-lang'); if(lg==='bn')applyLang('bn');
+  var cu=localStorage.getItem('mapon-currency'); if(cu==='BDT')applyCur('BDT');
+  if(localStorage.getItem('forge-signature-mascot')==='off'){$('mascot').style.display='none';$('mascotToggle').checked=false;}
+}catch(e){}
+
+show('overview');
+reveal();
+})();
+</script>
+</body>
+</html>

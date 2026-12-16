@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROTHOM — SaaS Onboarding, Product Tours &amp; Activation OS UI Kit</title>
+<meta name="description" content="PROTHOM SaaS onboarding, product tours and activation dashboard UI kit (demo). First value, faster.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: PROTHOM (প্রথম)   Logo text: PROTHOM ①   Tagline: First value, faster.
+  Fonts: Fraunces (display) + Hind Siliguri (UI + Bangla) + IBM Plex Mono (numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code PROTHOM10 −10% = $62.64, BDT demo rate 124
+  Demo figures: 24,000 signups/mo · activated 10,800 (45%) · trial-to-paid 3,600 (15%)
+                median time-to-value 38 min (was 96, −60.4%) · NPS 52 · hero workspace health 86/100
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#fff7ea; --panel:#fffdf8; --panel2:#e6f4ec; --ink:#12211f; --mut:#54655f;
+  --teal:#0b3b39; --teal2:#0e7c6b; --mint:#7fe3c0; --peach:#ff9e6d; --sun:#ffc94d;
+  --bad:#b3261e; --line:#12211f; --glass:rgba(255,253,248,.78); --shadow:0 10px 28px rgba(11,59,57,.16);
+  --font-d:'Fraunces',serif; --font-b:'Hind Siliguri',sans-serif; --font-m:'IBM Plex Mono',monospace;
+}
+[data-theme="dark"]{
+  --bg:#0a1f1d; --panel:#12302c; --panel2:#173d37; --ink:#f2fbf6; --mut:#a9c4ba;
+  --teal:#7fe3c0; --teal2:#2dd4a7; --mint:#14532d; --peach:#ffb08a; --sun:#ffd97a;
+  --bad:#ff9d94; --line:#2a5a52; --glass:rgba(18,48,44,.82); --shadow:0 10px 28px rgba(0,0,0,.45);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);line-height:1.55}
+h1,h2,h3{font-family:var(--font-d);line-height:1.12;margin:.2em 0}
+.mono{font-family:var(--font-m)} .mut{color:var(--mut)} .msg{min-height:1.4em;font-weight:600}
+.trailbar{position:sticky;top:0;z-index:40;background:var(--teal);color:#fff7ea;padding:.45rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-family:var(--font-m);font-size:.82rem}
+[data-theme="dark"] .trailbar{background:#071614;color:#7fe3c0}
+.trailbar b{letter-spacing:.08em}.trailbar .sp{flex:1}
+.trailbar button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:999px;padding:.18rem .7rem;cursor:pointer;font:inherit}
+.layout{display:grid;grid-template-columns:250px 1fr;max-width:1440px;margin:0 auto}
+.rail{padding:1rem .7rem;border-right:2px dashed var(--teal2);position:sticky;top:44px;height:calc(100vh - 44px);overflow:auto}
+.logo{font-family:var(--font-d);font-size:1.7rem;font-weight:800;color:var(--teal)}
+.logo small{display:block;font-family:var(--font-b);font-size:.78rem;color:var(--mut);font-weight:600}
+.tab{display:flex;gap:.55rem;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:.42rem .55rem;border-radius:999px;cursor:pointer;font:inherit;font-weight:600}
+.tab .stone-n{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--panel2);border:2px solid var(--teal2);display:grid;place-items:center;font-size:.72rem;font-family:var(--font-m)}
+.tab:hover{background:var(--panel2)} .tab.on{background:var(--teal);color:#fff7ea}
+.tab.on .stone-n{background:var(--sun);color:#12211f;border-color:#12211f}
+main{padding:1.2rem 1.4rem 7rem;min-width:0}
+.screen{display:none}.screen.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scrhead h2{font-size:2rem}.pathline{height:8px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--teal2) 0 26px,var(--sun) 26px 52px,var(--peach) 52px 78px);margin-bottom:.6rem}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:1.2rem;align-items:center;margin:1rem 0}
+.hero h1{font-size:clamp(2.4rem,5vw,4.2rem)} .hero h1 em{color:var(--teal2);font-style:normal}
+.hero h1 .peach{color:#e56b2d}
+.eyebrow{font-family:var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--teal2);font-weight:700;font-size:.8rem}
+.path3d{perspective:900px}
+.pathcard{position:relative;background:linear-gradient(150deg,var(--panel),var(--panel2));border:2px solid var(--line);border-radius:28px;padding:1.2rem;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .25s ease;min-height:340px;overflow:hidden}
+.steps{position:absolute;inset:0}
+.stepstone{position:absolute;width:64px;height:64px;border-radius:50% 46% 54% 48%;display:grid;place-items:center;font-family:var(--font-m);font-weight:700;border:2px solid var(--line);transform:translateZ(38px);animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-10px}}
+.chip{position:absolute;background:var(--glass);backdrop-filter:blur(6px);border:2px solid var(--line);border-radius:16px;padding:.45rem .7rem;font-weight:700;transform:translateZ(64px);box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1rem 0}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:1rem 1.1rem;box-shadow:var(--shadow)}
+.kpi .lab{color:var(--mut);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-family:var(--font-d);font-size:2rem;font-weight:800;color:var(--teal)}
+.kpi .sub{color:var(--mut)}
+.tilt{transition:transform .2s ease}.tilt:hover{transform:translateY(-4px) rotate(-.4deg)}
+.barrow{display:grid;grid-template-columns:190px 1fr 130px;gap:.7rem;align-items:center;margin:.45rem 0}
+.bar{height:16px;background:var(--panel2);border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--mint));border-radius:99px;transition:width .8s ease}
+.tools,.addrow{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+input,select,textarea{background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:.5rem .7rem;font:inherit}
+.btn{background:var(--teal);color:#fff7ea;border:2px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}
+[data-theme="dark"] .btn{color:#071614}
+.btn.ghost{background:transparent;color:var(--ink)} .btn.sm{padding:.3rem .8rem;font-size:.9rem}
+.btn.peach{background:var(--peach);color:#12211f}
+table{width:100%;border-collapse:collapse}th,td{padding:.5rem .45rem;border-bottom:1px dashed var(--mut);text-align:left;vertical-align:top}
+.pill{display:inline-block;padding:.08rem .6rem;border-radius:999px;background:var(--panel2);border:1.5px solid var(--teal2);font-weight:700;font-size:.82rem}
+.reveal{animation:rise .5s ease both}
+.phone{max-width:340px;margin:0 auto;border:3px solid var(--line);border-radius:38px;padding:1rem;background:var(--panel);box-shadow:var(--shadow)}
+.phonetabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:1rem}
+.phonetabs button{border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;padding:.45rem .1rem;font:inherit;font-weight:700;cursor:pointer}
+.phonetabs button.on{background:var(--teal);color:#fff7ea}
+.phonenav{display:none}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--glass);backdrop-filter:blur(8px);border-top:2px solid var(--line);padding:.55rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700}
+.palette{position:fixed;inset:0;background:rgba(10,31,29,.55);z-index:80;display:none;place-items:start center;padding-top:10vh}
+.palette.open{display:grid}.palette .box{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:1rem;width:min(560px,92vw);max-height:70vh;overflow:auto}
+.palette button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:.5rem;border-radius:12px;font:inherit;cursor:pointer}
+.palette button:hover{background:var(--panel2)}
+.spark{position:fixed;pointer-events:none;z-index:90;font-size:14px;animation:spark 0.9s ease-out forwards}
+@keyframes spark{to{transform:translateY(-42px) rotate(40deg);opacity:0}}
+.mascot{position:fixed;right:16px;bottom:76px;z-index:46;width:58px;height:58px;border-radius:50% 46% 54% 48%;background:linear-gradient(145deg,var(--mint),var(--sun));border:2px solid var(--line);display:grid;place-items:center;font-size:26px;box-shadow:var(--shadow)}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.rail{display:none}.hero{grid-template-columns:1fr}
+ .barrow{grid-template-columns:120px 1fr 96px}
+ .phonenav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:52px;z-index:44;background:var(--panel);border-top:2px solid var(--line)}
+ .phonenav button{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;padding:.55rem .1rem;cursor:pointer}
+ main{padding-bottom:11rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/prothom-saas-onboarding-activation-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="PROTHOM — SaaS Onboarding, Product Tours &amp; Activation OS">
+<meta property="og:description" content="PROTHOM SaaS onboarding, product tours and activation dashboard UI kit (demo). First value, faster.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/prothom-saas-onboarding-activation-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p232.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "PROTHOM — SaaS Onboarding, Product Tours & Activation OS", "description": "PROTHOM SaaS onboarding, product tours and activation dashboard UI kit (demo). First value, faster.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p232.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/prothom-saas-onboarding-activation-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+
+<div class="trailbar"><b>PROTHOM ①</b><span>24,000 signups → 10,800 activated (45%) → 3,600 paid (15%)</span>
+<span class="sp"></span><span>Ctrl+K screens</span>
+<button id="top-theme" aria-label="Toggle theme">◐ theme</button></div>
+<div class="layout">
+<nav class="rail" aria-label="Screens"><div class="logo">PROTHOM ①<small>First value, faster. · প্রথম</small></div><button class="tab" data-goto="overview"><span class="stone-n">1</span>① Overview</button><button class="tab" data-goto="funnel"><span class="stone-n">2</span>▽ Activation Funnel</button><button class="tab" data-goto="checklists"><span class="stone-n">3</span>☑ Checklists</button><button class="tab" data-goto="tours"><span class="stone-n">4</span>➤ Product Tours</button><button class="tab" data-goto="hotspots"><span class="stone-n">5</span>◎ Tooltips & Hotspots</button><button class="tab" data-goto="announce"><span class="stone-n">6</span>✦ Announcements</button><button class="tab" data-goto="segments"><span class="stone-n">7</span>◈ Segments & Cohorts</button><button class="tab" data-goto="workspace"><span class="stone-n">8</span>⌂ Hero Workspace</button><button class="tab" data-goto="milestones"><span class="stone-n">9</span>★ Aha Milestones</button><button class="tab" data-goto="experiments"><span class="stone-n">10</span>ƒx A/B Experiments</button><button class="tab" data-goto="surveys"><span class="stone-n">11</span>♥ Surveys & NPS</button><button class="tab" data-goto="help"><span class="stone-n">12</span>? Help Centre</button><button class="tab" data-goto="nudges"><span class="stone-n">13</span>✉ Email & In-App Nudges</button><button class="tab" data-goto="integrations"><span class="stone-n">14</span>⌁ Integrations & API</button><button class="tab" data-goto="retention"><span class="stone-n">15</span>◑ Retention Curves</button><button class="tab" data-goto="templates"><span class="stone-n">16</span>▦ Template Gallery</button><button class="tab" data-goto="localize"><span class="stone-n">17</span>অ EN / বাংলা Localisation</button><button class="tab" data-goto="labs"><span class="stone-n">18</span>ƒ Prothom Labs</button><button class="tab" data-goto="notifications"><span class="stone-n">19</span>✉ Notifications EN/বাংলা</button><button class="tab" data-goto="letters"><span class="stone-n">20</span>? Letters & Help EN/বাংলা</button><button class="tab" data-goto="phone"><span class="stone-n">21</span>▯ Phone App</button><button class="tab" data-goto="pricing"><span class="stone-n">22</span>◆ Kit Pricing & Checkout</button><button class="tab" data-goto="settings"><span class="stone-n">23</span>⚙ Settings</button><button class="tab" data-goto="signin"><span class="stone-n">24</span>➜ Demo Sign-In</button></nav>
+<main><section class="screen" id="scr-overview">
+<div class="hero"><div>
+<div class="eyebrow">SaaS onboarding · product tours · activation (demo)</div>
+<h1>First value, <em>faster.</em><br><span class="peach">প্রথম সাফল্য, তাড়াতাড়ি।</span></h1>
+<p>PROTHOM is the onboarding front-end for SaaS teams: checklists, product tours, tooltips, announcements, surveys and nudges that turn trial signups into activated customers. Demo data throughout — original fictional brand, people and figures, no real company names, no fake reviews.</p>
+<p><button class="btn" data-goto="funnel">See the funnel →</button> <button class="btn ghost" data-goto="pricing">Kit pricing</button></p>
+<p class="mut">আসসালামু আলাইকুম — demo workspace: Padma Logistics (demo), health 86/100, aha in 24 minutes.</p>
+</div>
+<div class="path3d"><div class="pathcard" id="path3d" aria-label="3D stepping-stone activation path">
+<div class="steps">
+<div class="stepstone" style="left:6%;top:62%;background:var(--mint)">1</div>
+<div class="stepstone" style="left:24%;top:44%;background:var(--sun);animation-delay:.4s">2</div>
+<div class="stepstone" style="left:43%;top:56%;background:var(--peach);animation-delay:.8s">3</div>
+<div class="stepstone" style="left:62%;top:34%;background:var(--mint);animation-delay:1.2s">4</div>
+<div class="stepstone" style="left:80%;top:16%;background:var(--sun);animation-delay:1.6s">★</div>
+</div>
+<div class="chip" style="left:5%;top:6%">24,000 signups/mo</div>
+<div class="chip" style="right:5%;top:52%">Activated 10,800 · 45%</div>
+<div class="chip" style="left:8%;bottom:6%">Time-to-value 38 min</div>
+<div class="chip" style="right:6%;bottom:6%">NPS 52</div>
+</div></div></div>
+<div class="grid">
+<div class="card kpi tilt reveal"><div class="lab">Trial signups</div><div class="val">24,000</div><div class="sub">per month (demo)</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Activated (aha)</div><div class="val">10,800</div><div class="sub">45% of signups</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Trial → paid</div><div class="val">3,600</div><div class="sub">15% of signups · 33.3% of activated</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Time-to-value</div><div class="val">38 min</div><div class="sub">median, was 96 min (−60.4%)</div></div>
+</div>
+<div class="card stone reveal"><h3>Activation path — where users land</h3>
+<div class="barrow"><span>Signed up</span><div class="bar"><i style="width:100%"></i></div><b class="mono">24,000 · 100%</b></div>
+<div class="barrow"><span>Email verified</span><div class="bar"><i style="width:80%"></i></div><b class="mono">19,200 · 80%</b></div>
+<div class="barrow"><span>Workspace created</span><div class="bar"><i style="width:70%"></i></div><b class="mono">16,800 · 70%</b></div>
+<div class="barrow"><span>First project</span><div class="bar"><i style="width:55%"></i></div><b class="mono">13,200 · 55%</b></div>
+<div class="barrow"><span>Activated (aha)</span><div class="bar"><i style="width:45%"></i></div><b class="mono">10,800 · 45%</b></div>
+<div class="barrow"><span>Trial → paid</span><div class="bar"><i style="width:15%"></i></div><b class="mono">3,600 · 15%</b></div>
+<p class="mut">New MRR from conversions: 3,600 × $49/mo average = $176,400/mo ($2,116,800 ARR run-rate, demo maths).</p></div>
+</section><section class="screen" id="scr-funnel"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Activation funnel</h2><p>Every step counted honestly — no vanity metrics. Demo data.</p></div>
+<div class="grid"><div class="card kpi tilt reveal"><div class="lab">Signups</div><div class="val">24,000</div><div class="sub">100% baseline</div></div><div class="card kpi tilt reveal"><div class="lab">Activated</div><div class="val">10,800</div><div class="sub">45%</div></div><div class="card kpi tilt reveal"><div class="lab">Paid</div><div class="val">3,600</div><div class="sub">15%</div></div><div class="card kpi tilt reveal"><div class="lab">Checklist completion</div><div class="val">68%</div><div class="sub">of starters</div></div></div>
+<div class="card stone reveal"><h3>Signup channels</h3>
+<div class="barrow"><span>Organic</span><div class="bar"><i style="width:40%"></i></div><b class="mono">9,600 · 40%</b></div><div class="barrow"><span>Paid</span><div class="bar"><i style="width:25%"></i></div><b class="mono">6,000 · 25%</b></div><div class="barrow"><span>Referral</span><div class="bar"><i style="width:20%"></i></div><b class="mono">4,800 · 20%</b></div><div class="barrow"><span>Partner</span><div class="bar"><i style="width:15%"></i></div><b class="mono">3,600 · 15%</b></div>
+<h3>Try the funnel simulator</h3>
+<p class="mut">Enter signups and an activation rate. Rates above 100% are refused — a funnel cannot activate more people than signed up.</p>
+<div class="tools"><input id="sim-signups" placeholder="Signups e.g. 24000" inputmode="numeric">
+<input id="sim-rate" placeholder="Activation % e.g. 45" inputmode="numeric">
+<button class="btn sm" id="sim-go">Simulate</button></div>
+<p class="msg" id="sim-msg" role="status"></p></div></section><section class="screen" id="scr-checklists"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Checklists</h2><p>24,000 trial signups a month; checklist completion 68% and activated users 10,800 (45%). Duplicate checklist IDs are refused. Demo data.</p></div><div class="card stone reveal"><h3>Onboarding checklists register</h3><p class="mut">24,000 trial signups a month; checklist completion 68% and activated users 10,800 (45%). Duplicate checklist IDs are refused. Demo data.</p>
+<div class="tools"><input id="checklists-q" placeholder="Search register…" aria-label="Search checklists">
+<select id="checklists-f" aria-label="Filter checklists"><option value="">All statuses</option><option>Live</option><option>Draft</option><option>Paused</option></select>
+<button class="btn ghost sm" data-sort="checklists">Sort by value</button>
+<button class="btn ghost sm" data-csv="checklists">Export CSV</button></div>
+<div id="checklists-table"></div>
+<div class="addrow"><input id="checklists-newid" placeholder="New ID e.g. CHECKLISTS-900">
+<input id="checklists-newname" placeholder="Name / note"><input id="checklists-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="checklists">Add row</button></div>
+<p class="msg" id="checklists-msg" role="status"></p></div></section><section class="screen" id="scr-tours"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Product Tours</h2><p>Guided tours shown in-product; tour completion lifts activation from 39% to 45% in the demo experiment. Duplicate tour IDs are refused. Demo data.</p></div><div class="card stone reveal"><h3>Product tours register</h3><p class="mut">Guided tours shown in-product; tour completion lifts activation from 39% to 45% in the demo experiment. Duplicate tour IDs are refused. Demo data.</p>
+<div class="tools"><input id="tours-q" placeholder="Search register…" aria-label="Search tours">
+<select id="tours-f" aria-label="Filter tours"><option value="">All statuses</option><option>Live</option><option>Paused</option><option>Draft</option></select>
+<button class="btn ghost sm" data-sort="tours">Sort by value</button>
+<button class="btn ghost sm" data-csv="tours">Export CSV</button></div>
+<div id="tours-table"></div>
+<div class="addrow"><input id="tours-newid" placeholder="New ID e.g. TOURS-900">
+<input id="tours-newname" placeholder="Name / note"><input id="tours-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="tours">Add row</button></div>
+<p class="msg" id="tours-msg" role="status"></p></div></section><section class="screen" id="scr-hotspots"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Tooltips & Hotspots</h2><p>Contextual hotspots explain one feature at the moment of need, never a wall of popups. Duplicate hotspot IDs are refused. Demo data.</p></div><div class="card stone reveal"><h3>Tooltips & hotspots register</h3><p class="mut">Contextual hotspots explain one feature at the moment of need, never a wall of popups. Duplicate hotspot IDs are refused. Demo data.</p>
+<div class="tools"><input id="hotspots-q" placeholder="Search register…" aria-label="Search hotspots">
+<select id="hotspots-f" aria-label="Filter hotspots"><option value="">All statuses</option><option>Live</option><option>Paused</option><option>Draft</option></select>
+<button class="btn ghost sm" data-sort="hotspots">Sort by value</button>
+<button class="btn ghost sm" data-csv="hotspots">Export CSV</button></div>
+<div id="hotspots-table"></div>
+<div class="addrow"><input id="hotspots-newid" placeholder="New ID e.g. HOTSPOTS-900">
+<input id="hotspots-newname" placeholder="Name / note"><input id="hotspots-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="hotspots">Add row</button></div>
+<p class="msg" id="hotspots-msg" role="status"></p></div></section><section class="screen" id="scr-announce"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Announcements</h2><p>In-app announcements for launches and maintenance, targeted by segment so users only see what matters. Duplicate announcement IDs are refused. Demo data.</p></div><div class="card stone reveal"><h3>Announcements register</h3><p class="mut">In-app announcements for launches and maintenance, targeted by segment so users only see what matters. Duplicate announcement IDs are refused. Demo data.</p>
+<div class="tools"><input id="announce-q" placeholder="Search register…" aria-label="Search announce">
+<select id="announce-f" aria-label="Filter announce"><option value="">All statuses</option><option>Live</option><option>Scheduled</option><option>Ended</option></select>
+<button class="btn ghost sm" data-sort="announce">Sort by value</button>
+<button class="btn ghost sm" data-csv="announce">Export CSV</button></div>
+<div id="announce-table"></div>
+<div class="addrow"><input id="announce-newid" placeholder="New ID e.g. ANNOUNCE-900">
+<input id="announce-newname" placeholder="Name / note"><input id="announce-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="announce">Add row</button></div>
+<p class="msg" id="announce-msg" role="status"></p></div></section><section class="screen" id="scr-segments"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Segments & cohorts</h2><p>Same product, different first steps — SMB, mid-market and enterprise onboard differently. Demo data.</p></div>
+<div class="grid"><div class="card kpi tilt reveal"><div class="lab">SMB signups</div><div class="val">12,000</div><div class="sub">50% · activated 5,040 (42%)</div></div><div class="card kpi tilt reveal"><div class="lab">Mid-market</div><div class="val">7,200</div><div class="sub">30% · activated 3,456 (48%)</div></div><div class="card kpi tilt reveal"><div class="lab">Enterprise</div><div class="val">4,800</div><div class="sub">20% · activated 2,304 (48%)</div></div><div class="card kpi tilt reveal"><div class="lab">Total activated</div><div class="val">10,800</div><div class="sub">5,040 + 3,456 + 2,304</div></div></div>
+<div class="card stone reveal"><h3>Activation by segment</h3>
+<div class="barrow"><span>SMB</span><div class="bar"><i style="width:42%"></i></div><b class="mono">5,040 · 42%</b></div><div class="barrow"><span>Mid-market</span><div class="bar"><i style="width:48%"></i></div><b class="mono">3,456 · 48%</b></div><div class="barrow"><span>Enterprise</span><div class="bar"><i style="width:48%"></i></div><b class="mono">2,304 · 48%</b></div>
+<p class="mut">Bangladesh cohort (demo): Bangla checklist + Bangla nudges; bKash/Nagad appear only as demo checkout rails in this kit.</p></div></section><section class="screen" id="scr-workspace"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Hero workspace — Padma Logistics (demo)</h2><p>One workspace, end to end: checklist 8/10, aha in 24 minutes, health 86/100, trial day 9 of 14, 48 seats.</p></div>
+<div class="grid"><div class="card kpi tilt reveal"><div class="lab">Health score</div><div class="val">86/100</div><div class="sub">demo</div></div><div class="card kpi tilt reveal"><div class="lab">Checklist</div><div class="val">8/10</div><div class="sub">80% done</div></div><div class="card kpi tilt reveal"><div class="lab">Time to aha</div><div class="val">24 min</div><div class="sub">vs 38 min median</div></div><div class="card kpi tilt reveal"><div class="lab">Trial</div><div class="val">Day 9/14</div><div class="sub">48 seats</div></div></div>
+<div class="card stone reveal"><h3>Checklist progress</h3>
+<div class="barrow"><span>Workspace setup</span><div class="bar"><i style="width:100%"></i></div><b class="mono">done</b></div><div class="barrow"><span>Invite team</span><div class="bar"><i style="width:80%"></i></div><b class="mono">38/48 seats</b></div><div class="barrow"><span>Import data</span><div class="bar"><i style="width:100%"></i></div><b class="mono">done</b></div><div class="barrow"><span>First report shared ★</span><div class="bar"><i style="width:100%"></i></div><b class="mono">aha reached</b></div>
+<p class="mut">Next best step (demo): connect billing before day 14 so the trial converts without a gap.</p>
+<button class="btn sm" data-goto="nudges">Send day-9 nudge</button></div></section><section class="screen" id="scr-milestones"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Aha Milestones</h2><p>10,800 of 24,000 signups reach the aha moment (45%); median time-to-value 38 minutes, down from 96. Duplicate milestone IDs are refused. Demo data.</p></div><div class="card stone reveal"><h3>Aha milestones register</h3><p class="mut">10,800 of 24,000 signups reach the aha moment (45%); median time-to-value 38 minutes, down from 96. Duplicate milestone IDs are refused. Demo data.</p>
+<div class="tools"><input id="milestones-q" placeholder="Search register…" aria-label="Search milestones">
+<select id="milestones-f" aria-label="Filter milestones"><option value="">All statuses</option><option>Live</option><option>Draft</option><option>Paused</option></select>
+<button class="btn ghost sm" data-sort="milestones">Sort by value</button>
+<button class="btn ghost sm" data-csv="milestones">Export CSV</button></div>
+<div id="milestones-table"></div>
+<div class="addrow"><input id="milestones-newid" placeholder="New ID e.g. MILESTONES-900">
+<input id="milestones-newname" placeholder="Name / note"><input id="milestones-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="milestones">Add row</button></div>
+<p class="msg" id="milestones-msg" role="status"></p></div></section><section class="screen" id="scr-experiments"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>A/B Experiments</h2><p>Checklist v2 vs control on 12,000 + 12,000 signups: activation 45% vs 39% (+6 points, +15.4% relative). Duplicate experiment IDs are refused. Demo data.</p></div><div class="card stone reveal"><h3>A/B experiments register</h3><p class="mut">Checklist v2 vs control on 12,000 + 12,000 signups: activation 45% vs 39% (+6 points, +15.4% relative). Duplicate experiment IDs are refused. Demo data.</p>
+<div class="tools"><input id="experiments-q" placeholder="Search register…" aria-label="Search experiments">
+<select id="experiments-f" aria-label="Filter experiments"><option value="">All statuses</option><option>Winner</option><option>Running</option><option>Draft</option></select>
+<button class="btn ghost sm" data-sort="experiments">Sort by value</button>
+<button class="btn ghost sm" data-csv="experiments">Export CSV</button></div>
+<div id="experiments-table"></div>
+<div class="addrow"><input id="experiments-newid" placeholder="New ID e.g. EXPERIMENTS-900">
+<input id="experiments-newname" placeholder="Name / note"><input id="experiments-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="experiments">Add row</button></div>
+<p class="msg" id="experiments-msg" role="status"></p></div></section><section class="screen" id="scr-surveys"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Surveys & NPS</h2><p>6,000 responses from 24,000 signups (25%): promoters 3,720 (62%), passives 1,680 (28%), detractors 600 (10%), NPS 52. Duplicate survey IDs are refused. Demo data.</p></div><div class="card stone reveal"><h3>Surveys & NPS register</h3><p class="mut">6,000 responses from 24,000 signups (25%): promoters 3,720 (62%), passives 1,680 (28%), detractors 600 (10%), NPS 52. Duplicate survey IDs are refused. Demo data.</p>
+<div class="tools"><input id="surveys-q" placeholder="Search register…" aria-label="Search surveys">
+<select id="surveys-f" aria-label="Filter surveys"><option value="">All statuses</option><option>Live</option><option>Paused</option><option>Draft</option></select>
+<button class="btn ghost sm" data-sort="surveys">Sort by value</button>
+<button class="btn ghost sm" data-csv="surveys">Export CSV</button></div>
+<div id="surveys-table"></div>
+<div class="addrow"><input id="surveys-newid" placeholder="New ID e.g. SURVEYS-900">
+<input id="surveys-newname" placeholder="Name / note"><input id="surveys-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="surveys">Add row</button></div>
+<p class="msg" id="surveys-msg" role="status"></p></div></section><section class="screen" id="scr-help"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Help Centre</h2><p>48,000 help views a month; self-serve answers deflect an estimated 30% of onboarding tickets (demo estimate, labelled). Duplicate article IDs are refused. Demo data.</p></div><div class="card stone reveal"><h3>Help centre register</h3><p class="mut">48,000 help views a month; self-serve answers deflect an estimated 30% of onboarding tickets (demo estimate, labelled). Duplicate article IDs are refused. Demo data.</p>
+<div class="tools"><input id="help-q" placeholder="Search register…" aria-label="Search help">
+<select id="help-f" aria-label="Filter help"><option value="">All statuses</option><option>Live</option><option>Draft</option><option>Paused</option></select>
+<button class="btn ghost sm" data-sort="help">Sort by value</button>
+<button class="btn ghost sm" data-csv="help">Export CSV</button></div>
+<div id="help-table"></div>
+<div class="addrow"><input id="help-newid" placeholder="New ID e.g. HELP-900">
+<input id="help-newname" placeholder="Name / note"><input id="help-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="help">Add row</button></div>
+<p class="msg" id="help-msg" role="status"></p></div></section><section class="screen" id="scr-nudges"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Email & In-App Nudges</h2><p>Day-1, day-3 and day-7 nudges rescue stalled trials; every nudge has an honest opt-out. Duplicate nudge IDs are refused. Demo data.</p></div><div class="card stone reveal"><h3>Email & in-app nudges register</h3><p class="mut">Day-1, day-3 and day-7 nudges rescue stalled trials; every nudge has an honest opt-out. Duplicate nudge IDs are refused. Demo data.</p>
+<div class="tools"><input id="nudges-q" placeholder="Search register…" aria-label="Search nudges">
+<select id="nudges-f" aria-label="Filter nudges"><option value="">All statuses</option><option>Live</option><option>Paused</option><option>Draft</option></select>
+<button class="btn ghost sm" data-sort="nudges">Sort by value</button>
+<button class="btn ghost sm" data-csv="nudges">Export CSV</button></div>
+<div id="nudges-table"></div>
+<div class="addrow"><input id="nudges-newid" placeholder="New ID e.g. NUDGES-900">
+<input id="nudges-newname" placeholder="Name / note"><input id="nudges-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="nudges">Add row</button></div>
+<p class="msg" id="nudges-msg" role="status"></p></div></section><section class="screen" id="scr-integrations"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Integrations & API</h2><p>Product analytics, CRM and warehouse feeds keep activation data honest and in sync. Duplicate integration IDs are refused. Demo data.</p></div><div class="card stone reveal"><h3>Integrations register</h3><p class="mut">Product analytics, CRM and warehouse feeds keep activation data honest and in sync. Duplicate integration IDs are refused. Demo data.</p>
+<div class="tools"><input id="integrations-q" placeholder="Search register…" aria-label="Search integrations">
+<select id="integrations-f" aria-label="Filter integrations"><option value="">All statuses</option><option>Connected</option><option>Needs key</option><option>Paused</option></select>
+<button class="btn ghost sm" data-sort="integrations">Sort by value</button>
+<button class="btn ghost sm" data-csv="integrations">Export CSV</button></div>
+<div id="integrations-table"></div>
+<div class="addrow"><input id="integrations-newid" placeholder="New ID e.g. INTEGRATIONS-900">
+<input id="integrations-newname" placeholder="Name / note"><input id="integrations-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="integrations">Add row</button></div>
+<p class="msg" id="integrations-msg" role="status"></p></div></section><section class="screen" id="scr-retention"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Retention curves</h2><p>Activated users stay: week-4 retention 61% for activated vs 18% for non-activated (demo cohort).</p></div>
+<div class="card stone reveal"><h3>Weekly retention (demo cohort)</h3>
+<div class="barrow"><span>Activated · week 1</span><div class="bar"><i style="width:88%"></i></div><b class="mono">88%</b></div><div class="barrow"><span>Activated · week 2</span><div class="bar"><i style="width:74%"></i></div><b class="mono">74%</b></div><div class="barrow"><span>Activated · week 4</span><div class="bar"><i style="width:61%"></i></div><b class="mono">61%</b></div>
+<div class="barrow"><span>Not activated · week 1</span><div class="bar"><i style="width:42%"></i></div><b class="mono">42%</b></div><div class="barrow"><span>Not activated · week 2</span><div class="bar"><i style="width:27%"></i></div><b class="mono">27%</b></div><div class="barrow"><span>Not activated · week 4</span><div class="bar"><i style="width:18%"></i></div><b class="mono">18%</b></div>
+<p class="mut">That gap is why the first 38 minutes matter more than any later campaign.</p></div></section><section class="screen" id="scr-templates"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Template gallery</h2><p>Start from a proven onboarding pattern, then rebrand with the CUSTOMIZE block. Demo templates.</p></div>
+<div class="grid">
+<div class="card tilt reveal"><h3>① SaaS starter</h3><p class="mut">Checklist + tour + day-1/3/7 nudges.</p><button class="btn sm" data-goto="checklists">Preview</button></div>
+<div class="card tilt reveal"><h3>★ Aha-first</h3><p class="mut">One milestone, everything points at it.</p><button class="btn sm" data-goto="milestones">Preview</button></div>
+<div class="card tilt reveal"><h3>অ Bangla starter</h3><p class="mut">EN/বাংলা checklist, tours and letters.</p><button class="btn sm" data-goto="localize">Preview</button></div>
+<div class="card tilt reveal"><h3>⌂ Enterprise</h3><p class="mut">SSO, security review, admin tour.</p><button class="btn sm" data-goto="segments">Preview</button></div>
+</div></section><section class="screen" id="scr-localize"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>EN / বাংলা localisation</h2><p>Onboarding in the language your users think in. Demo copy.</p></div>
+<div class="grid">
+<div class="card reveal"><h3>Welcome (EN)</h3><p>Welcome aboard — finish your checklist and reach your first report in about 38 minutes.</p></div>
+<div class="card reveal"><h3>স্বাগতম (বাংলা)</h3><p>স্বাগতম — চেকলিস্ট শেষ করুন, প্রায় ৩৮ মিনিটে প্রথম রিপোর্টে পৌঁছে যান।</p></div>
+<div class="card reveal"><h3>Day-3 nudge (বাংলা)</h3><p>আপনার টিমকে আমন্ত্রণ জানান — একসাথে কাজ করলেই অ্যাক্টিভেশন বাড়ে।</p></div>
+</div></section><section class="screen" id="scr-labs"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Prothom Labs</h2><p>Open maths — every number below can be checked from the demo figures.</p></div>
+<div class="grid">
+<div class="card tilt reveal"><h3>Activation rate</h3><p class="mono">10,800 ÷ 24,000 = 45%</p></div>
+<div class="card tilt reveal"><h3>Trial → paid</h3><p class="mono">3,600 ÷ 24,000 = 15%<br>3,600 ÷ 10,800 = 33.3% of activated</p></div>
+<div class="card tilt reveal"><h3>Time-to-value gain</h3><p class="mono">(96 − 38) ÷ 96 = 60.4% faster</p></div>
+<div class="card tilt reveal"><h3>NPS</h3><p class="mono">62% promoters − 10% detractors = NPS 52<br>(3,720 / 1,680 / 600 of 6,000)</p></div>
+<div class="card tilt reveal"><h3>Experiment lift</h3><p class="mono">45% vs 39% = +6 points<br>(45 − 39) ÷ 39 = +15.4% relative</p></div>
+<div class="card tilt reveal"><h3>New MRR</h3><p class="mono">3,600 × $49 = $176,400/mo<br>× 12 = $2,116,800 ARR run-rate</p></div>
+<div class="card tilt reveal"><h3>Segment check</h3><p class="mono">5,040 + 3,456 + 2,304 = 10,800 ✓</p></div>
+</div>
+<div class="card stone reveal"><h3>Activation forecast lab</h3>
+<p class="mut">If activation rises from 45% to your target, how many extra activated users a month? Targets at or below 45%, or above 100%, are refused.</p>
+<div class="tools"><input id="lab-target" placeholder="Target % e.g. 52" inputmode="numeric">
+<button class="btn sm" id="lab-go">Forecast</button></div>
+<p class="msg" id="lab-msg" role="status"></p></div></section><section class="screen" id="scr-notifications"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Notifications EN/বাংলা</h2><p>What users actually receive — short, honest, easy to opt out of.</p></div>
+<div class="grid">
+<div class="card reveal"><h3>Day 1 (EN)</h3><p>Your checklist is 68% done on average — two steps left to your first report.</p></div>
+<div class="card reveal"><h3>Day 3 (বাংলা)</h3><p>টিমকে আমন্ত্রণ জানিয়েছেন তো? ৪০% ব্যবহারকারী এই ধাপে অ্যাক্টিভেট হয়।</p></div>
+<div class="card reveal"><h3>Day 7 (EN)</h3><p>Trial ends in 7 days. Activated workspaces convert at 33.3% — yours is close.</p></div>
+</div></section><section class="screen" id="scr-letters"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Letters & Help EN/বাংলা</h2><p>Owner letters and help, quoting the same demo figures as the dashboard.</p></div>
+<div class="card stone reveal"><h3>Weekly activation letter (demo)</h3>
+<p>আসসালামু আলাইকুম, this week 24,000 trial signups became 10,800 activated workspaces (45%) and 3,600 paid conversions (15%). Median time-to-value held at 38 minutes. NPS 52 from 6,000 responses.</p>
+<p class="mut">Buyer note: the buyer customization guide included with delivery explains the CUSTOMIZE block at the top of this file — brand, colours, fonts, logo and demo prices in one place.</p></div></section><section class="screen" id="scr-phone"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Phone app</h2><p>The same checklist in your pocket — tabs work, one tap completes the next step (demo).</p></div>
+<div class="phone"><h3>PROTHOM ①</h3><p class="mut">Padma Logistics (demo) · health 86/100</p>
+<div id="phone-body"><p><b>Checklist 8/10</b> — next: connect billing.</p>
+<div class="bar"><i style="width:80%"></i></div>
+<p class="mono">Activated 45% · TTV 38 min · NPS 52</p></div>
+<button class="btn sm" id="phone-step">Complete next step ✓</button>
+<p class="msg" id="phone-msg" role="status"></p>
+<div class="phonetabs">
+<button class="on" data-phone="Home">Home</button><button data-phone="Steps">Steps</button>
+<button data-phone="Tours">Tours</button><button data-phone="More">More</button></div></div></section><section class="screen" id="scr-pricing"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Kit pricing & demo checkout</h2><p>Honest pricing: Launch Offer −20% in the shop. Demo checkout only — No real payment is taken here.</p></div>
+<div class="grid">
+<div class="card tilt reveal"><h3>Starter licence</h3><p class="mono">$87 → $69.60 Launch Offer −20%</p><p class="mut">Single product use. Figma file in preparation for this kit.</p></div>
+<div class="card tilt reveal"><h3>Agency/Business licence</h3><p class="mono">$87 → $69.60 Launch Offer −20%</p><p class="mut">Agency/Business licence includes full source code. Buyer customization guide included with delivery.</p></div>
+</div>
+<div class="card stone reveal"><h3>Demo checkout</h3>
+<p class="mut">Kit $87 · Launch Offer −20% = $69.60 · demo code PROTHOM10 −10% = $62.64 · BDT demo rate 124 ($87 = ৳10,788, $69.60 = ৳8,630). bKash / Nagad / card are demo rails only.</p>
+<div class="tools"><input id="co-email" placeholder="Email" type="email">
+<input id="co-mobile" placeholder="BD mobile 01XXXXXXXXX">
+<input id="co-code" placeholder="Demo code (try PROTHOM10)">
+<select id="co-rail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+<div class="tools"><button class="btn ghost sm" id="co-apply">Apply code</button>
+<button class="btn sm" id="co-pay">Pay demo $69.60</button>
+<button class="btn ghost sm" id="co-clear">Clear cart</button></div>
+<p class="msg" id="co-msg" role="status"></p></div></section><section class="screen" id="scr-settings"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Settings</h2><p>Theme, language, currency and the signature mascot — all persisted on this device.</p></div>
+<div class="card stone reveal">
+<div class="tools"><button class="btn sm" id="set-theme">Toggle dark / light</button>
+<button class="btn ghost sm" id="set-lang">EN / বাংলা</button>
+<button class="btn ghost sm" id="set-cur">USD / BDT (rate 124)</button>
+<button class="btn ghost sm" id="set-mascot">Show / hide mascot</button></div>
+<p class="msg" id="set-msg" role="status"></p>
+<p class="mut">The removable signature mascot can be hidden here, or removed entirely by deleting its one marked code block (forge-signature-mascot) without breaking the design.</p></div></section><section class="screen" id="scr-signin"><div class="scrhead"><div class="pathline" aria-hidden="true"></div><h2>Demo sign-in</h2><p>Demo only — the one-time code is 232232. No real account, no real email is sent.</p></div>
+<div class="card stone reveal">
+<div class="tools"><input id="si-email" placeholder="Email" type="email">
+<input id="si-code" placeholder="One-time code" inputmode="numeric">
+<button class="btn sm" id="si-go">Sign in (demo)</button></div>
+<p class="msg" id="si-msg" role="status"></p></div></section>
+<footer class="mut"><p>PROTHOM UI kit (demo) — original fictional brand and figures. Figma file in preparation for this kit. Agency/Business licence includes full source code. Buyer customization guide included with delivery. No fake reviews.</p></footer>
+</main></div>
+<nav class="phonenav" aria-label="Phone">
+<button data-goto="overview">Home</button><button data-goto="funnel">Funnel</button>
+<button data-goto="checklists">Steps</button><button data-goto="phone">App</button>
+<button data-goto="pricing">Buy</button></nav>
+<div class="buybar" id="buybar"><span>PROTHOM kit $87 → <b>$69.60</b> Launch Offer −20%</span>
+<button class="btn sm peach" data-goto="pricing">Demo checkout</button></div>
+<div class="palette" id="palette" role="dialog" aria-label="Screen directory"><div class="box">
+<h3>24-screen directory</h3><input id="pal-q" placeholder="Search screens…" style="width:100%">
+<div id="pal-list"></div></div></div>
+<!-- ===== FORGE SIGNATURE MASCOT START (forge-signature-mascot) — delete this block to remove ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature mascot — hide in Settings">◆</div>
+<!-- ===== MASCOT END ===== -->
+
+<script>
+const REG = {"checklists": [["CHK-23201", "Workspace setup (demo) \u2014 8 steps, hero checklist 8/10 tasks done", "Live", 68], ["CHK-23202", "Invite your team (demo) \u2014 teammate invite step", "Live", 40], ["CHK-23203", "Import first data (demo) \u2014 CSV + API paths", "Live", 55], ["CHK-23204", "Bangla starter checklist (demo) \u2014 EN/\u09ac\u09be\u0982\u09b2\u09be", "Live", 62], ["CHK-23205", "Enterprise security checklist (demo) \u2014 SSO + audit", "Draft", 20]], "tours": [["TUR-23201", "First-project tour (demo) \u2014 5 steps, hero tour", "Live", 72], ["TUR-23202", "Dashboard tour (demo) \u2014 4 steps", "Live", 64], ["TUR-23203", "Billing tour (demo) \u2014 plans + seats", "Paused", 48], ["TUR-23204", "Mobile tour (demo) \u2014 phone bottom nav", "Live", 58], ["TUR-23205", "Admin tour (demo) \u2014 roles + permissions", "Draft", 30]], "hotspots": [["HOT-23201", "Create-project hotspot (demo) \u2014 pulsing beacon", "Live", 81], ["HOT-23202", "Invite hotspot (demo) \u2014 seats explained", "Live", 66], ["HOT-23203", "Export hotspot (demo) \u2014 CSV hint", "Live", 59], ["HOT-23204", "Shortcut hotspot (demo) \u2014 Ctrl+K hint", "Paused", 44], ["HOT-23205", "Bangla tooltip set (demo) \u2014 localised hints", "Live", 70]], "announce": [["ANN-23201", "New checklist v2 (demo) \u2014 all segments", "Live", 24000], ["ANN-23202", "Bangla onboarding live (demo) \u2014 BD segment", "Live", 4800], ["ANN-23203", "Maintenance window (demo) \u2014 Sunday 02:00", "Scheduled", 12000], ["ANN-23204", "Enterprise SSO (demo) \u2014 enterprise only", "Live", 4800], ["ANN-23205", "Mobile app launch (demo) \u2014 SMB segment", "Scheduled", 12000]], "milestones": [["MIL-23201", "First project created (demo) \u2014 13,200 users (55%)", "Live", 13200], ["MIL-23202", "Teammate invited (demo) \u2014 9,600 users (40%)", "Live", 9600], ["MIL-23203", "Aha: first report shared (demo) \u2014 10,800 (45%)", "Live", 10800], ["MIL-23204", "Workspace created (demo) \u2014 16,800 users (70%)", "Live", 16800], ["MIL-23205", "Email verified (demo) \u2014 19,200 users (80%)", "Live", 19200]], "experiments": [["EXP-23201", "Checklist v2 vs control (demo) \u2014 45% vs 39%", "Winner", 45], ["EXP-23202", "Tour-first vs checklist-first (demo)", "Running", 41], ["EXP-23203", "Bangla welcome copy (demo) \u2014 BD cohort", "Running", 47], ["EXP-23204", "Nudge day-2 vs day-3 (demo)", "Draft", 0], ["EXP-23205", "Shorter signup form (demo) \u2014 3 fields", "Winner", 52]], "surveys": [["SUR-23201", "Post-activation NPS (demo) \u2014 NPS 52", "Live", 52], ["SUR-23202", "Onboarding effort score (demo) \u2014 CES survey", "Live", 71], ["SUR-23203", "Exit survey: why not activated (demo)", "Live", 600], ["SUR-23204", "Feature-request poll (demo)", "Paused", 2400], ["SUR-23205", "Bangla satisfaction survey (demo)", "Live", 4800]], "nudges": [["NUD-23201", "Day-1: finish your checklist (demo)", "Live", 68], ["NUD-23202", "Day-3: invite a teammate (demo)", "Live", 40], ["NUD-23203", "Day-7: trial ending soon (demo)", "Live", 15], ["NUD-23204", "Bangla day-1 nudge (demo) \u2014 EN/\u09ac\u09be\u0982\u09b2\u09be", "Live", 62], ["NUD-23205", "Win-back after churn (demo)", "Paused", 9]], "help": [["HLP-23201", "Create your first project (demo)", "Live", 12000], ["HLP-23202", "Invite teammates & seats (demo)", "Live", 9600], ["HLP-23203", "Import data from CSV (demo)", "Live", 7200], ["HLP-23204", "Billing & trial questions (demo)", "Live", 6000], ["HLP-23205", "\u09ac\u09be\u0982\u09b2\u09be \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af: \u09b6\u09c1\u09b0\u09c1 \u0995\u09b0\u09c1\u09a8 (demo)", "Live", 4800]], "integrations": [["INT-23201", "Product analytics feed (demo) \u2014 events hourly", "Connected", 60], ["INT-23202", "CRM sync (demo) \u2014 activated flag nightly", "Connected", 24], ["INT-23203", "Warehouse export (demo) \u2014 funnel tables", "Connected", 24], ["INT-23204", "Support desk (demo) \u2014 health score in ticket", "Connected", 15], ["INT-23205", "Billing system (demo) \u2014 trial-to-paid flag", "Needs key", 24]]};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function goto(id){$$('.screen').forEach(x=>x.classList.toggle('on',x.id==='scr-'+id));
+ $$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.goto===id));
+ window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)goto(g.dataset.goto);});
+// registers: search/filter/sort/add-duplicate-refusal/advance/CSV/honest-empty
+function renderReg(key){
+ const q=($('#'+key+'-q').value||'').toLowerCase(), f=$('#'+key+'-f').value;
+ const rows=REG[key].filter(r=>(!f||r[2]===f)&&(r.join(' ').toLowerCase().includes(q)));
+ const box=$('#'+key+'-table');
+ if(!rows.length){box.innerHTML='<p class="mut">Honest empty state — no rows match. Nothing is hidden; clear the search to see all rows.</p>';return;}
+ box.innerHTML='<table><tr><th>ID</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr>'+
+  rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="pill">${r[2]}</span></td><td class="mono">${r[3]}</td><td><button class="btn ghost sm" data-adv="${key}:${r[0]}">Advance</button></td></tr>`).join('')+'</table>';
+}
+Object.keys(REG).forEach(key=>{
+ renderReg(key);
+ $('#'+key+'-q').addEventListener('input',()=>renderReg(key));
+ $('#'+key+'-f').addEventListener('change',()=>renderReg(key));
+});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-sort]'); if(s){const k=s.dataset.sort;REG[k].sort((a,b)=>b[3]-a[3]);renderReg(k);$('#'+k+'-msg').textContent='Sorted by value, highest first.';}
+ const c=e.target.closest('[data-csv]'); if(c){const k=c.dataset.csv;
+   const csv='id,name,status,value\n'+REG[k].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');
+   const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=k+'.csv';a.click();
+   $('#'+k+'-msg').textContent='CSV exported ('+REG[k].length+' rows).';}
+ const ad=e.target.closest('[data-adv]'); if(ad){const [k,id]=ad.dataset.adv.split(':');
+   const row=REG[k].find(r=>r[0]===id); if(row){row[2]='Advanced';renderReg(k);$('#'+k+'-msg').textContent=id+' advanced.';}}
+ const a=e.target.closest('[data-add]'); if(a){const k=a.dataset.add;
+   const id=$('#'+k+'-newid').value.trim(), name=$('#'+k+'-newname').value.trim(), amt=$('#'+k+'-newamt').value.trim();
+   const msg=$('#'+k+'-msg');
+   if(!id||!name||amt===''||isNaN(+amt)){msg.textContent='Refused: ID, name and a numeric value are all required.';return;}
+   if(REG[k].some(r=>r[0].toLowerCase()===id.toLowerCase())){msg.textContent='Refused: duplicate ID '+id+' already exists in this register.';return;}
+   REG[k].push([id,name,'New',+amt]);renderReg(k);msg.textContent='Added '+id+'.';}
+});
+// funnel simulator
+$('#sim-go').addEventListener('click',()=>{
+ const n=+$('#sim-signups').value, r=+$('#sim-rate').value, m=$('#sim-msg');
+ if(!n||n<=0){m.textContent='Refused: enter a positive signup count.';return;}
+ if(isNaN(r)||r<0||r>100){m.textContent='Refused: activation rate must be 0–100% — it cannot exceed 100% of signups.';return;}
+ m.textContent=Math.round(n*r/100).toLocaleString()+' activated of '+n.toLocaleString()+' signups at '+r+'% (demo maths).';});
+// labs forecast
+$('#lab-go').addEventListener('click',()=>{
+ const t=+$('#lab-target').value, m=$('#lab-msg');
+ if(isNaN(t)||t<=45||t>100){m.textContent='Refused: target must be above the current 45% and at most 100%.';return;}
+ const extra=Math.round(24000*(t-45)/100);
+ m.textContent='At '+t+'%: '+Math.round(24000*t/100).toLocaleString()+' activated/mo, +'+extra.toLocaleString()+' extra vs today (demo maths).';});
+// phone
+let phoneDone=8;
+$('#phone-step').addEventListener('click',()=>{
+ if(phoneDone>=10){$('#phone-msg').textContent='Checklist already 10/10 — nothing left to complete.';return;}
+ phoneDone++;$('#phone-msg').textContent='Step completed — checklist '+phoneDone+'/10 (demo).';
+ $('#phone-body').querySelector('b').textContent='Checklist '+phoneDone+'/10';});
+$$('[data-phone]').forEach(b=>b.addEventListener('click',()=>{
+ $$('[data-phone]').forEach(x=>x.classList.toggle('on',x===b));
+ $('#phone-msg').textContent=b.dataset.phone+' tab (demo) — checklist '+phoneDone+'/10, health 86/100.';}));
+// checkout
+let cart=true, codeApplied=false, paid=false;
+$('#co-apply').addEventListener('click',()=>{
+ const code=$('#co-code').value.trim().toUpperCase(), m=$('#co-msg');
+ if(codeApplied){m.textContent='Refused: double coupon — PROTHOM10 is already applied.';return;}
+ if(code!=='PROTHOM10'){m.textContent='Refused: bad coupon code. Try the demo code PROTHOM10.';return;}
+ codeApplied=true;m.textContent='PROTHOM10 applied: $69.60 → $62.64 (demo).';$('#co-pay').textContent='Pay demo $62.64';});
+$('#co-clear').addEventListener('click',()=>{cart=false;$('#co-msg').textContent='Cart cleared.';});
+$('#co-pay').addEventListener('click',()=>{
+ const m=$('#co-msg');
+ if(paid){m.textContent='Refused: double-pay — this demo order is already paid.';return;}
+ if(!cart){m.textContent='Refused: empty cart — add the kit before paying.';return;}
+ const email=$('#co-email').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='Refused: invalid email address.';return;}
+ const mob=$('#co-mobile').value.trim();
+ if(mob&&!/^01[3-9]\d{8}$/.test(mob)){m.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX.';return;}
+ paid=true;m.textContent='Demo order complete: '+(codeApplied?'$62.64':'$69.60')+' via '+$('#co-rail').value+'. No real payment was taken.';});
+// sign-in
+$('#si-go').addEventListener('click',()=>{
+ const m=$('#si-msg'), email=$('#si-email').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='Refused: invalid email address.';return;}
+ if($('#si-code').value.trim()!=='232232'){m.textContent='Refused: wrong demo one-time code. Hint: 232232.';return;}
+ m.textContent='Signed in (demo) as '+email+'. Welcome to PROTHOM.';});
+// settings persistence
+function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('prothom-theme',t)}catch(e){}}
+try{const t=localStorage.getItem('prothom-theme');if(t)applyTheme(t);
+ if(localStorage.getItem('prothom-mascot')==='off')$('#mascot').style.display='none';}catch(e){}
+$('#set-theme').addEventListener('click',()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(n);$('#set-msg').textContent='Theme: '+n+' (saved).';});
+$('#top-theme').addEventListener('click',()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(n);});
+$('#set-lang').addEventListener('click',()=>{try{const cur=localStorage.getItem('prothom-lang')==='bn'?'en':'bn';localStorage.setItem('prothom-lang',cur);$('#set-msg').textContent='Language: '+(cur==='bn'?'বাংলা':'EN')+' (saved).';}catch(e){}});
+$('#set-cur').addEventListener('click',()=>{try{const cur=localStorage.getItem('prothom-currency')==='BDT'?'USD':'BDT';localStorage.setItem('prothom-currency',cur);$('#set-msg').textContent='Currency: '+cur+' at demo rate 124 (saved). $87 = ৳10,788.';}catch(e){}});
+$('#set-mascot').addEventListener('click',()=>{const el=$('#mascot');const off=el.style.display!=='none';el.style.display=off?'none':'grid';
+ try{localStorage.setItem('prothom-mascot',off?'off':'on')}catch(e){}
+ $('#set-msg').textContent=off?'Mascot hidden (saved).':'Mascot shown (saved).';});
+// Ctrl+K palette
+const pal=$('#palette');
+function openPal(){pal.classList.add('open');$('#pal-q').value='';renderPal('');$('#pal-q').focus();}
+function renderPal(q){$('#pal-list').innerHTML=$$('.tab').filter(t=>t.textContent.toLowerCase().includes(q.toLowerCase()))
+ .map(t=>`<button data-pal="${t.dataset.goto}">${t.textContent.trim()}</button>`).join('')||'<p class="mut">Honest empty state — no screen matches.</p>';}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal();}
+ if(e.key==='Escape')pal.classList.remove('open');});
+$('#pal-q').addEventListener('input',e=>renderPal(e.target.value));
+pal.addEventListener('click',e=>{const b=e.target.closest('[data-pal]');if(b){goto(b.dataset.pal);pal.classList.remove('open');}
+ if(e.target===pal)pal.classList.remove('open');});
+// 3D pointer tilt + cursor sparkle (reduced-motion respected)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const card=$('#path3d');
+if(card&&!reduced){card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+ card.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg)`;});
+ card.addEventListener('pointerleave',()=>card.style.transform='');}
+let lastSpark=0;
+document.addEventListener('pointermove',e=>{if(reduced)return;const now=Date.now();if(now-lastSpark<240)return;lastSpark=now;
+ const s=document.createElement('div');s.className='spark';s.textContent='✦';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+ s.style.color='#0e7c6b';document.body.appendChild(s);setTimeout(()=>s.remove(),900);});
+goto('overview');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPOHAR — Gift Card &amp; Stored-Value OS UI Kit</title>
+<meta name="description" content="UPOHAR gift card dashboard UI kit: e-gift issuance, corporate bulk, redemption, balance, liability and breakage, expiry reminders, fraud controls (demo). Give joy, keep the customer.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: UPOHAR (উপহার)   Logo text: UPOHAR 🎁   Tagline: Give joy. Keep the customer.
+  Fonts: Fraunces (display) + Outfit (UI) + Hind Siliguri (Bangla) + DM Mono (codes/numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code UPOHAR10 −10% = $62.64, BDT demo rate 124
+  Demo figures: 240,000 cards issued · $12,000,000 issued value · average $50
+                redeemed $9,600,000 (80%) · outstanding liability $1,800,000 (15%) · breakage $600,000 (5%)
+                overspend +$12.50 per redemption = $2,400,000 extra basket revenue
+                hero gift: Farhana → Nusrat (demo) $50 Eid e-gift, $62.50 basket
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Outfit:wght@400;600;800&family=Hind+Siliguri:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#fdf6ec; --panel:#fffdf7; --panel2:#f3e7cf; --ink:#23203a; --mut:#71654f;
+  --emerald:#0b6e4f; --gold:#b8860b; --coral:#e4573d; --violet:#6c3ce9;
+  --bad:#b3261e; --line:#e0cfa5; --glass:rgba(255,253,247,.88); --shadow:0 16px 36px rgba(35,32,58,.16);
+  --font-d:'Fraunces',serif; --font-b:'Outfit','Hind Siliguri',sans-serif; --font-m:'DM Mono',monospace;
+}
+[data-theme="dark"]{
+  --bg:#0c1f18; --panel:#143327; --panel2:#1c4634; --ink:#fdf6ec; --mut:#cbbd97;
+  --emerald:#3ecf9a; --gold:#e3b93e; --coral:#ff8a75; --violet:#b79aff;
+  --bad:#ff9d94; --line:#2a5a44; --glass:rgba(20,51,39,.9); --shadow:0 16px 36px rgba(0,0,0,.5);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);line-height:1.55;
+ background-image:radial-gradient(circle at 1px 1px,var(--line) 1.4px,transparent 0);background-size:26px 26px}
+h1,h2,h3{font-family:var(--font-d);line-height:1.1;margin:.2em 0;font-weight:900}
+.mono{font-family:var(--font-m)} .mut{color:var(--mut)} .msg{min-height:1.4em;font-weight:700}
+.topbar{position:sticky;top:0;z-index:40;background:var(--emerald);color:#fdf6ec;padding:.55rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-family:var(--font-m);font-size:.84rem;border-bottom:5px solid var(--gold)}
+[data-theme="dark"] .topbar{background:#08251b;color:#e3b93e}
+.topbar b{letter-spacing:.18em;font-family:var(--font-d);font-size:1.15rem}.topbar .sp{flex:1}
+.topbar button{background:transparent;border:2px solid currentColor;color:inherit;border-radius:999px;padding:.15rem .75rem;cursor:pointer;font:inherit}
+.giftnav{display:flex;gap:.5rem;overflow-x:auto;padding:1rem 1rem .35rem;max-width:1280px;margin:0 auto;scrollbar-width:thin}
+.tab{flex:0 0 auto;position:relative;background:var(--panel);border:2px solid var(--line);color:var(--ink);padding:.6rem .95rem .5rem;border-radius:12px;cursor:pointer;font:inherit;font-weight:700;overflow:hidden}
+.tab:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(45deg,var(--coral) 0 10px,var(--gold) 10px 20px,var(--emerald) 20px 30px)}
+.tab:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tab.on{background:linear-gradient(135deg,var(--emerald),var(--violet));color:#fff;border-color:var(--gold)}
+main{padding:.6rem 1.2rem 7.5rem;max-width:1280px;margin:0 auto;min-width:0}
+.screen{display:none}.screen.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scrhead h2{font-size:2.15rem}.ribbonmark{color:var(--coral);font-family:var(--font-m);font-weight:500;letter-spacing:.12em}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:1.4rem;align-items:center;margin:1rem 0}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem)}
+.hero h1 em{color:var(--coral);font-style:normal}.hero h1 .em{color:var(--emerald)}
+.eyebrow{font-family:var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500;font-size:.8rem}
+.cardstack{perspective:1100px;display:grid;place-items:center;position:relative;min-height:470px}
+.gcard{width:320px;max-width:92vw;border-radius:20px;padding:1.2rem;color:#fdf6ec;position:relative;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .25s ease;overflow:hidden}
+.gcard.main{background:linear-gradient(135deg,var(--emerald),#084c36 55%,var(--violet));z-index:3}
+.gcard.back1{position:absolute;background:linear-gradient(135deg,var(--coral),var(--gold));transform:rotate(-9deg) translate(-34px,26px);z-index:1}
+.gcard.back2{position:absolute;background:linear-gradient(135deg,var(--violet),var(--coral));transform:rotate(8deg) translate(36px,34px);z-index:2}
+.gcard:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:34px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(227,185,62,.85),rgba(227,185,62,.45))}
+.gcard .grow{position:relative;display:flex;justify-content:space-between;gap:.5rem;border-bottom:1.5px dashed rgba(253,246,236,.6);padding:.42rem 0;font-weight:700}
+.gcard h3{position:relative;margin:.1rem 0}.gcard .amt{position:relative;font-family:var(--font-d);font-size:2.6rem;font-weight:900}
+.chip{position:absolute;background:var(--glass);backdrop-filter:blur(6px);border:2px solid var(--gold);border-radius:999px;padding:.45rem .8rem;font-weight:800;box-shadow:var(--shadow);animation:floaty 4s ease-in-out infinite;z-index:4;font-family:var(--font-m);font-size:.86rem;color:var(--ink)}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-10px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.1rem;margin:1rem 0}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:1rem 1.1rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card.gift:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(45deg,var(--coral) 0 12px,var(--gold) 12px 24px,var(--emerald) 24px 36px)}
+.card.gift{padding-top:1.25rem}
+.kpi .lab{color:var(--mut);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;font-family:var(--font-m)}
+.kpi .val{font-family:var(--font-d);font-weight:900;font-size:2rem;color:var(--emerald)}
+.kpi .sub{color:var(--mut)}
+.tilt{transition:transform .2s ease}.tilt:hover{transform:translateY(-5px) rotate(-.4deg)}
+.barrow{display:grid;grid-template-columns:215px 1fr 195px;gap:.7rem;align-items:center;margin:.45rem 0}
+.bar{height:17px;background:var(--panel2);border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--gold),var(--coral));border-radius:99px;transition:width .8s ease}
+.tools,.addrow{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+input,select,textarea{background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:.5rem .7rem;font:inherit}
+.btn{background:linear-gradient(135deg,var(--emerald),var(--violet));color:#fff;border:2px solid var(--gold);border-radius:999px;padding:.55rem 1.15rem;font:inherit;font-weight:800;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--ink)} .btn.sm{padding:.3rem .85rem;font-size:.9rem}
+.btn.coral{background:linear-gradient(135deg,var(--coral),var(--gold));color:#23203a}
+table{width:100%;border-collapse:collapse}th,td{padding:.5rem .45rem;border-bottom:1.5px dashed var(--mut);text-align:left;vertical-align:top}
+.pill{display:inline-block;padding:.05rem .6rem;border-radius:999px;background:var(--panel2);border:1.5px solid var(--gold);font-weight:700;font-size:.82rem}
+.reveal{animation:rise .5s ease both}
+.phone{max-width:340px;margin:0 auto;border:3px solid var(--gold);border-radius:38px;padding:1.3rem 1rem;background:var(--panel);box-shadow:var(--shadow)}
+.phonetabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:1rem}
+.phonetabs button{border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:.45rem .1rem;font:inherit;font-weight:700;cursor:pointer}
+.phonetabs button.on{background:var(--emerald);color:#fff}
+.phonenav{display:none}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--glass);backdrop-filter:blur(8px);border-top:3px solid var(--gold);padding:.55rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:800}
+.palette{position:fixed;inset:0;background:rgba(35,32,58,.55);z-index:80;display:none;place-items:start center;padding-top:10vh}
+.palette.open{display:grid}.palette .box{background:var(--panel);border:2.5px solid var(--gold);border-radius:20px;padding:1.1rem;width:min(560px,92vw);max-height:70vh;overflow:auto;box-shadow:var(--shadow)}
+.palette button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:.5rem;border-radius:10px;font:inherit;cursor:pointer}
+.palette button:hover{background:var(--panel2)}
+.spark{position:fixed;pointer-events:none;z-index:90;font-size:14px;color:var(--gold);animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translateY(-42px) rotate(40deg);opacity:0}}
+.mascot{position:fixed;right:16px;bottom:76px;z-index:46;width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,var(--gold),var(--coral));border:2.5px solid var(--line);display:grid;place-items:center;font-size:26px;box-shadow:var(--shadow)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}
+ .barrow{grid-template-columns:118px 1fr 118px}
+ .phonenav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:54px;z-index:44;background:var(--panel);border-top:2.5px solid var(--gold)}
+ .phonenav button{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;padding:.55rem .1rem;cursor:pointer}
+ main{padding-bottom:11.5rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/upohar-gift-card-stored-value-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="UPOHAR — Gift Card &amp; Stored-Value OS">
+<meta property="og:description" content="UPOHAR gift card dashboard UI kit: e-gift issuance, corporate bulk, redemption, balance, liability and breakage, expiry reminders, fraud controls (demo). Give joy, keep the customer.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/upohar-gift-card-stored-value-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p235.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "UPOHAR — Gift Card & Stored-Value OS", "description": "UPOHAR gift card dashboard UI kit: e-gift issuance, corporate bulk, redemption, balance, liability and breakage, expiry reminders, fraud controls (demo). Give joy, keep the customer.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p235.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/upohar-gift-card-stored-value-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+<div class="topbar"><b>UPOHAR 🎁</b><span>gift cards · stored value · corporate rewards (demo)</span><span class="sp"></span><button id="btn-lang">EN</button><button id="btn-currency">USD</button><button id="btn-theme">◐ Theme</button></div><nav class="giftnav" aria-label="Screens"><button class="tab on" data-goto="overview">🎁 Overview</button><button class="tab" data-goto="cards">▤ Cards Register</button><button class="tab" data-goto="detail">✎ Card Detail</button><button class="tab" data-goto="designs">◇ Designs & Denominations</button><button class="tab" data-goto="delivery">✉ E-Gift Delivery</button><button class="tab" data-goto="scheduling">🗓 Scheduled Gifting</button><button class="tab" data-goto="corporate">🏢 Corporate Bulk</button><button class="tab" data-goto="redemption">⇄ Redemption</button><button class="tab" data-goto="balance">◈ Balance & Partial Spend</button><button class="tab" data-goto="reload">↻ Reload & Top-Up</button><button class="tab" data-goto="liability">⚖ Liability & Breakage</button><button class="tab" data-goto="expiry">⏳ Expiry & Reminders</button><button class="tab" data-goto="fraud">🛡 Fraud & Code Security</button><button class="tab" data-goto="campaigns">✿ Occasions & Campaigns</button><button class="tab" data-goto="recipients">♥ Recipients</button><button class="tab" data-goto="stores">◎ Stores & Channels</button><button class="tab" data-goto="analytics">▥ Analytics</button><button class="tab" data-goto="labs">∑ Upohar Labs</button><button class="tab" data-goto="phone">▯ Wallet Phone App</button><button class="tab" data-goto="letters">অ EN / বাংলা Letters</button><button class="tab" data-goto="integrations">⬡ API & Integrations</button><button class="tab" data-goto="support">☎ Lost Card & Support</button><button class="tab" data-goto="pricing">◆ Kit Pricing & Checkout</button><button class="tab" data-goto="settings">⚙ Settings, Help & Sign-In</button></nav><main><section class="screen on" id="scr-overview">
+<div class="hero"><div>
+<div class="eyebrow">Gift cards · stored value · corporate rewards (demo)</div>
+<h1>Give <em>joy.</em><br><span class="em">Keep the customer.</span><br>উপহার মানেই নতুন ক্রেতা।</h1>
+<p>UPOHAR is the gift-card operating front-end for a retailer or e-commerce brand: e-gift issuance and scheduled delivery, corporate bulk rewards, redemption with partial spend and balance, reload, liability and breakage accounting, expiry reminders and code-security fraud controls. Demo data throughout — original fictional brand, people and figures, no real retailer names, no fake reviews.</p>
+<p><button class="btn" data-goto="detail">Buy a demo gift card →</button> <button class="btn ghost" data-goto="pricing">Kit pricing</button></p>
+<p class="mut">Hero gift: Farhana (demo) sends her sister Nusrat a $50 Eid e-gift; Nusrat spends it on a $62.50 basket and pays the extra $12.50 herself — a new customer, acquired by a gift.</p>
+</div>
+<div class="cardstack">
+<div class="chip" style="left:2%;top:4%">240,000 cards issued</div>
+<div class="chip" style="right:2%;top:34%;animation-delay:.6s">Redeemed $9,600,000</div>
+<div class="chip" style="left:2%;bottom:8%;animation-delay:1.1s">Overspend +$2,400,000</div>
+<div class="chip" style="right:2%;bottom:4%;animation-delay:1.6s">Breakage 5%</div>
+<div class="gcard back1" aria-hidden="true"><h3>UPOHAR 🎁</h3><div class="amt">$25</div><p class="mono">Birthday · demo</p></div>
+<div class="gcard back2" aria-hidden="true"><h3>UPOHAR 🎁</h3><div class="amt">$100</div><p class="mono">Corporate · demo</p></div>
+<div class="gcard main" id="gcard3d" aria-label="3D gift card stack">
+<div class="mono" style="position:relative;font-size:.78rem">UPOHAR E-GIFT · UPO-23501 (demo)</div>
+<h3>For Nusrat, with love — Farhana</h3><div class="amt">$50</div>
+<div class="grow"><span>Issued value</span><b class="mono">$12,000,000</b></div>
+<div class="grow"><span>Redeemed (80%)</span><b class="mono">$9,600,000</b></div>
+<div class="grow"><span>Outstanding liability</span><b class="mono">$1,800,000</b></div>
+<div class="grow"><span>Breakage (5%)</span><b class="mono">$600,000</b></div>
+<p class="mono" style="position:relative;font-size:.82rem">240,000 cards · average $50 (demo)</p>
+</div></div></div>
+<div class="grid">
+<div class="card gift kpi tilt reveal"><div class="lab">Cards issued</div><div class="val">240,000</div><div class="sub">$12,000,000 · average $50</div></div>
+<div class="card gift kpi tilt reveal"><div class="lab">Redeemed</div><div class="val">$9,600,000</div><div class="sub">192,000 cards · 80%</div></div>
+<div class="card gift kpi tilt reveal"><div class="lab">Extra basket revenue</div><div class="val">$2,400,000</div><div class="sub">+$12.50 overspend per redemption</div></div>
+<div class="card gift kpi tilt reveal"><div class="lab">New customers</div><div class="val">76,800</div><div class="sub">40% of redeemers are new</div></div>
+</div>
+<div class="card gift reveal"><h3>Where the $12,000,000 goes</h3>
+<div class="barrow"><span>Redeemed in store</span><div class="bar"><i style="width:80%"></i></div><b class="mono">$9,600,000 · 80%</b></div>
+<div class="barrow"><span>Outstanding liability</span><div class="bar"><i style="width:15%"></i></div><b class="mono">$1,800,000 · 15%</b></div>
+<div class="barrow"><span>Breakage recognised</span><div class="bar"><i style="width:5%"></i></div><b class="mono">$600,000 · 5%</b></div>
+<p class="mut">$9,600,000 + $1,800,000 + $600,000 = $12,000,000 — every gift dollar is accounted for (demo model).</p></div>
+</section><section class="screen" id="scr-cards"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Cards Register</h2><p>240,000 cards issued worth $12,000,000 (average $50). Denominations: $25 × 96,000 (40%), $50 × 96,000 (40%), $100 × 48,000 (20%). Duplicate card IDs are refused. Demo data.</p></div><div class="card gift reveal"><h3>Cards register</h3><p class="mut">240,000 cards issued worth $12,000,000 (average $50). Denominations: $25 × 96,000 (40%), $50 × 96,000 (40%), $100 × 48,000 (20%). Duplicate card IDs are refused. Demo data.</p>
+<div class="tools"><input id="cards-q" placeholder="Search register…" aria-label="Search cards">
+<select id="cards-f" aria-label="Filter cards"><option value="">All statuses</option><option>Issued</option><option>Active</option><option>Partial</option><option>Redeemed</option><option>Frozen</option></select>
+<button class="btn ghost sm" data-sort="cards">Sort by value</button>
+<button class="btn ghost sm" data-csv="cards">Export CSV</button></div>
+<div id="cards-table"></div>
+<div class="addrow"><input id="cards-newid" placeholder="New ID e.g. CARDS-900">
+<input id="cards-newname" placeholder="Name / note"><input id="cards-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="cards">Add row</button></div>
+<p class="msg" id="cards-msg" role="status"></p></div></section><section class="screen" id="scr-detail"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Card detail</h2><p>UPO-23501: Farhana → Nusrat (demo), $50 Eid e-gift, redeemed on a $62.50 basket. Buy a demo gift card below — denominations and limits are enforced.</p></div>
+<div class="grid">
+<div class="card gift reveal"><h3>UPO-23501 — $50 Eid e-gift (demo)</h3>
+<p>From Farhana to Nusrat (demo) · scheduled Eid-morning delivery · code shown masked ••••23501.<br>
+<span class="pill">Redeemed</span> <span class="pill">Basket $62.50</span> <span class="pill">Balance $0</span><br>
+<span class="mut">Nusrat paid the extra $12.50 by bKash (demo rail) — the classic gift-card overspend.</span></p>
+<p class="msg" id="buy-msg" role="status"></p></div>
+<div class="card gift reveal"><h3>Buy a gift card (demo)</h3>
+<div class="tools"><select id="buy-denom"><option value="25">$25</option><option value="50" selected>$50</option><option value="100">$100</option></select>
+<input id="buy-qty" placeholder="Quantity" value="1" inputmode="numeric">
+<input id="buy-to" placeholder="Recipient name">
+<button class="btn sm" id="buy-go">Buy e-gift</button></div>
+<p class="mut">Rules: 1–20 cards per consumer order (bulk goes through Corporate), recipient name required. No real card is issued and no real payment is taken.</p></div>
+</div></section><section class="screen" id="scr-designs"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Designs & denominations</h2><p>$25, $50 and $100 carry the programme: 96,000 + 96,000 + 48,000 = 240,000 cards, $2,400,000 + $4,800,000 + $4,800,000 = $12,000,000.</p></div>
+<div class="grid"><div class="card gift kpi tilt reveal"><div class="lab">$25 cards</div><div class="val">96,000</div><div class="sub">40% · $2,400,000</div></div><div class="card gift kpi tilt reveal"><div class="lab">$50 cards</div><div class="val">96,000</div><div class="sub">40% · $4,800,000</div></div><div class="card gift kpi tilt reveal"><div class="lab">$100 cards</div><div class="val">48,000</div><div class="sub">20% · $4,800,000</div></div><div class="card gift kpi tilt reveal"><div class="lab">Card designs</div><div class="val">24</div><div class="sub">Eid, birthday, corporate, thank-you</div></div></div>
+<div class="card gift reveal"><h3>Denomination mix</h3>
+<div class="barrow"><span>$25 — thank-you & birthday</span><div class="bar"><i style="width:40%"></i></div><b class="mono">96,000 cards</b></div>
+<div class="barrow"><span>$50 — Eid & family</span><div class="bar"><i style="width:40%"></i></div><b class="mono">96,000 cards</b></div>
+<div class="barrow"><span>$100 — corporate & premium</span><div class="bar"><i style="width:20%"></i></div><b class="mono">48,000 cards</b></div>
+<p class="mut">Average stays exactly $50 — the denomination ladder is balanced, not accidental (demo).</p></div></section><section class="screen" id="scr-delivery"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>E-gift delivery</h2><p>Email 144,000 (60%), messaging 72,000 (30%), in-store hand-over 24,000 (10%). Instant or scheduled, with the sender’s message and Bangla card art.</p></div>
+<div class="grid"><div class="card gift kpi tilt reveal"><div class="lab">Email delivery</div><div class="val">144,000</div><div class="sub">60% · instant</div></div><div class="card gift kpi tilt reveal"><div class="lab">Messaging delivery</div><div class="val">72,000</div><div class="sub">30% · link + code</div></div><div class="card gift kpi tilt reveal"><div class="lab">In-store</div><div class="val">24,000</div><div class="sub">10% · physical card</div></div><div class="card gift kpi tilt reveal"><div class="lab">Delivery success</div><div class="val">99%</div><div class="sub">237,600 of 240,000 first try</div></div></div>
+<div class="card gift reveal"><h3>Resend a gift (demo)</h3>
+<div class="tools"><input id="dl-code" placeholder="Card ID e.g. UPO-23502" value="UPO-23502">
+<button class="btn sm" id="dl-go">Resend delivery</button></div>
+<p class="msg" id="dl-msg" role="status"></p>
+<p class="mut">Resending a redeemed or frozen card is refused — the code trail stays clean.</p></div></section><section class="screen" id="scr-scheduling"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Scheduled gifting</h2><p>Buy today, deliver on Eid morning or a birthday: 60,000 scheduled gifts a year (25% of 240,000) arrive exactly on the day, never early, never forgotten.</p></div>
+<div class="grid"><div class="card gift kpi tilt reveal"><div class="lab">Scheduled gifts</div><div class="val">60,000</div><div class="sub">25% of all cards</div></div><div class="card gift kpi tilt reveal"><div class="lab">Eid morning</div><div class="val">36,000</div><div class="sub">peak scheduled day</div></div><div class="card gift kpi tilt reveal"><div class="lab">Birthdays</div><div class="val">18,000</div><div class="sub">reminder 3 days before</div></div><div class="card gift kpi tilt reveal"><div class="lab">On-time</div><div class="val">100%</div><div class="sub">demo: 60,000 of 60,000</div></div></div>
+<div class="card gift reveal"><h3>Schedule a gift (demo)</h3>
+<div class="tools"><input id="sc-days" placeholder="Deliver in how many days?" value="7" inputmode="numeric">
+<button class="btn sm" id="sc-go">Schedule delivery</button></div>
+<p class="msg" id="sc-msg" role="status"></p>
+<p class="mut">Scheduling in the past, or more than 365 days ahead, is refused.</p></div></section><section class="screen" id="scr-corporate"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Corporate Bulk</h2><p>72,000 corporate cards (30% of 240,000) worth $3,600,000 — employee rewards, customer incentives, channel prizes. Duplicate order IDs are refused. Demo data.</p></div><div class="card gift reveal"><h3>Corporate bulk register</h3><p class="mut">72,000 corporate cards (30% of 240,000) worth $3,600,000 — employee rewards, customer incentives, channel prizes. Duplicate order IDs are refused. Demo data.</p>
+<div class="tools"><input id="corporate-q" placeholder="Search register…" aria-label="Search corporate">
+<select id="corporate-f" aria-label="Filter corporate"><option value="">All statuses</option><option>Pending</option><option>Sending</option><option>Delivered</option></select>
+<button class="btn ghost sm" data-sort="corporate">Sort by value</button>
+<button class="btn ghost sm" data-csv="corporate">Export CSV</button></div>
+<div id="corporate-table"></div>
+<div class="addrow"><input id="corporate-newid" placeholder="New ID e.g. CORPORATE-900">
+<input id="corporate-newname" placeholder="Name / note"><input id="corporate-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="corporate">Add row</button></div>
+<p class="msg" id="corporate-msg" role="status"></p></div></section><section class="screen" id="scr-redemption"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Redemption</h2><p>192,000 cards redeemed (80%) worth $9,600,000. Redeemers spend $12.50 beyond the card on average — $2,400,000 of extra basket revenue. Duplicate redemption IDs are refused. Demo data.</p></div><div class="card gift reveal"><h3>Redemption register</h3><p class="mut">192,000 cards redeemed (80%) worth $9,600,000. Redeemers spend $12.50 beyond the card on average — $2,400,000 of extra basket revenue. Duplicate redemption IDs are refused. Demo data.</p>
+<div class="tools"><input id="redemption-q" placeholder="Search register…" aria-label="Search redemption">
+<select id="redemption-f" aria-label="Filter redemption"><option value="">All statuses</option><option>Complete</option><option>Partial</option><option>Declined</option></select>
+<button class="btn ghost sm" data-sort="redemption">Sort by value</button>
+<button class="btn ghost sm" data-csv="redemption">Export CSV</button></div>
+<div id="redemption-table"></div>
+<div class="addrow"><input id="redemption-newid" placeholder="New ID e.g. REDEMPTION-900">
+<input id="redemption-newname" placeholder="Name / note"><input id="redemption-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="redemption">Add row</button></div>
+<p class="msg" id="redemption-msg" role="status"></p></div></section><section class="screen" id="scr-balance"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Balance & partial spend</h2><p>A $100 card on a $62.50 basket leaves $37.50 — balance never evaporates, and two cards can combine at checkout ($50 + $25 = $75 applied).</p></div>
+<div class="grid">
+<div class="card gift reveal"><h3>Balance checker (demo)</h3>
+<div class="tools"><input id="bal-code" placeholder="Card code" value="UPO-23503">
+<button class="btn sm" id="bal-go">Check balance</button></div>
+<p class="msg" id="bal-msg" role="status"></p>
+<p class="mut">Demo balances: UPO-23501 $0 (redeemed), UPO-23502 $25, UPO-23503 $37.50, UPO-23505 frozen. Unknown codes are refused, and repeated guessing locks the checker.</p></div>
+<div class="card gift reveal"><h3>Redemption simulator — open maths</h3>
+<div class="tools"><input id="sim-bal" placeholder="Card balance $" value="50" inputmode="numeric">
+<input id="sim-basket" placeholder="Basket total $" value="62.50" inputmode="numeric">
+<button class="btn sm" id="sim-go">Simulate redemption</button></div>
+<p class="msg" id="sim-msg" role="status"></p></div>
+</div></section><section class="screen" id="scr-reload"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Reload & top-up</h2><p>24,000 reloads × $25 average = $600,000 of repeat stored value — a reloaded card is a customer who came back on purpose.</p></div>
+<div class="grid"><div class="card gift kpi tilt reveal"><div class="lab">Reloads</div><div class="val">24,000</div><div class="sub">10% of cards reload</div></div><div class="card gift kpi tilt reveal"><div class="lab">Reload value</div><div class="val">$600,000</div><div class="sub">24,000 × $25</div></div><div class="card gift kpi tilt reveal"><div class="lab">Max balance</div><div class="val">$500</div><div class="sub">per card, demo limit</div></div><div class="card gift kpi tilt reveal"><div class="lab">Reload bonus</div><div class="val">+$2</div><div class="sub">on $50 reloads, demo promo</div></div></div>
+<div class="card gift reveal"><h3>Reload a card (demo)</h3>
+<div class="tools"><input id="rl-amt" placeholder="Reload amount $" value="25" inputmode="numeric">
+<button class="btn sm" id="rl-go">Reload UPO-23502 ($25 balance)</button></div>
+<p class="msg" id="rl-msg" role="status"></p>
+<p class="mut">Reloads that push the balance above $500, or at/below $0, are refused.</p></div></section><section class="screen" id="scr-liability"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Liability & breakage</h2><p>Unredeemed gift value is a liability, not revenue: $1,800,000 outstanding (15%), $600,000 breakage recognised (5%) only when redemption becomes remote.</p></div>
+<div class="card gift reveal"><h3>Stored-value ledger</h3>
+<div class="barrow"><span>Issued (cash in)</span><div class="bar"><i style="width:100%"></i></div><b class="mono">$12,000,000 · 240,000 cards</b></div>
+<div class="barrow"><span>Redeemed (revenue earned)</span><div class="bar"><i style="width:80%"></i></div><b class="mono">$9,600,000 · 192,000 cards</b></div>
+<div class="barrow"><span>Outstanding liability</span><div class="bar"><i style="width:15%"></i></div><b class="mono">$1,800,000 · still owed to holders</b></div>
+<div class="barrow"><span>Breakage recognised</span><div class="bar"><i style="width:5%"></i></div><b class="mono">$600,000 · remote-redemption estimate</b></div>
+<p class="mut">Honest accounting: breakage is estimated from 24 months of redemption history and disclosed — never booked on day one.</p></div></section><section class="screen" id="scr-expiry"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Expiry & reminders</h2><p>12-month validity in this demo, with reminders at 60, 30 and 7 days: 36,000 reminded holders redeem $1,440,000 that would otherwise drift to breakage.</p></div>
+<div class="grid"><div class="card gift kpi tilt reveal"><div class="lab">Validity</div><div class="val">12 months</div><div class="sub">demo policy, stated at purchase</div></div><div class="card gift kpi tilt reveal"><div class="lab">Reminders sent</div><div class="val">108,000</div><div class="sub">60/30/7-day nudges</div></div><div class="card gift kpi tilt reveal"><div class="lab">Saved by reminders</div><div class="val">$1,440,000</div><div class="sub">36,000 holders × $40 average</div></div><div class="card gift kpi tilt reveal"><div class="lab">Expired unredeemed</div><div class="val">5%</div><div class="sub">$600,000 breakage</div></div></div>
+<div class="card gift reveal"><h3>Reminder ladder</h3>
+<div class="barrow"><span>60 days left</span><div class="bar"><i style="width:50%"></i></div><b class="mono">gentle nudge, balance shown</b></div>
+<div class="barrow"><span>30 days left</span><div class="bar"><i style="width:70%"></i></div><b class="mono">gift ideas at balance level</b></div>
+<div class="barrow"><span>7 days left</span><div class="bar"><i style="width:90%"></i></div><b class="mono">final call + reload offer</b></div>
+<p class="mut">Reminders protect the customer’s money first — breakage profit that depends on silence is not the model here.</p></div></section><section class="screen" id="scr-fraud"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Fraud & Code Security</h2><p>2,400 cards flagged (1% of 240,000); 1,800 blocked after evidence review, saving $90,000 (1,800 × $50); 600 cleared as honest buyers. Duplicate case IDs are refused. Demo data.</p></div><div class="card gift reveal"><h3>Fraud & code security register</h3><p class="mut">2,400 cards flagged (1% of 240,000); 1,800 blocked after evidence review, saving $90,000 (1,800 × $50); 600 cleared as honest buyers. Duplicate case IDs are refused. Demo data.</p>
+<div class="tools"><input id="fraud-q" placeholder="Search register…" aria-label="Search fraud">
+<select id="fraud-f" aria-label="Filter fraud"><option value="">All statuses</option><option>Blocked</option><option>Review</option><option>Cleared</option><option>Reissued</option></select>
+<button class="btn ghost sm" data-sort="fraud">Sort by value</button>
+<button class="btn ghost sm" data-csv="fraud">Export CSV</button></div>
+<div id="fraud-table"></div>
+<div class="addrow"><input id="fraud-newid" placeholder="New ID e.g. FRAUD-900">
+<input id="fraud-newname" placeholder="Name / note"><input id="fraud-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="fraud">Add row</button></div>
+<p class="msg" id="fraud-msg" role="status"></p></div></section><section class="screen" id="scr-campaigns"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Occasions & Campaigns</h2><p>Eid/festival 72,000 cards (30%), corporate reward 72,000 (30%), birthday 60,000 (25%), thank-you/other 36,000 (15%) — 240,000 in total. Duplicate campaign IDs are refused. Demo data.</p></div><div class="card gift reveal"><h3>Occasions & campaigns register</h3><p class="mut">Eid/festival 72,000 cards (30%), corporate reward 72,000 (30%), birthday 60,000 (25%), thank-you/other 36,000 (15%) — 240,000 in total. Duplicate campaign IDs are refused. Demo data.</p>
+<div class="tools"><input id="campaigns-q" placeholder="Search register…" aria-label="Search campaigns">
+<select id="campaigns-f" aria-label="Filter campaigns"><option value="">All statuses</option><option>Live</option><option>Draft</option><option>Ended</option></select>
+<button class="btn ghost sm" data-sort="campaigns">Sort by value</button>
+<button class="btn ghost sm" data-csv="campaigns">Export CSV</button></div>
+<div id="campaigns-table"></div>
+<div class="addrow"><input id="campaigns-newid" placeholder="New ID e.g. CAMPAIGNS-900">
+<input id="campaigns-newname" placeholder="Name / note"><input id="campaigns-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="campaigns">Add row</button></div>
+<p class="msg" id="campaigns-msg" role="status"></p></div></section><section class="screen" id="scr-recipients"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Recipients</h2><p>192,000 redeemers, 76,800 of them brand-new customers (40%) — every gift card is a referral the sender paid for.</p></div>
+<div class="grid"><div class="card gift kpi tilt reveal"><div class="lab">Redeemers</div><div class="val">192,000</div><div class="sub">80% of cards</div></div><div class="card gift kpi tilt reveal"><div class="lab">New customers</div><div class="val">76,800</div><div class="sub">40% of redeemers</div></div><div class="card gift kpi tilt reveal"><div class="lab">Repeat purchase</div><div class="val">48,000</div><div class="sub">25% buy again in 90 days</div></div><div class="card gift kpi tilt reveal"><div class="lab">Avg first basket</div><div class="val">$62.50</div><div class="sub">$50 card + $12.50 overspend</div></div></div>
+<div class="card gift reveal"><h3>Recipient journey</h3>
+<div class="barrow"><span>Gift received</span><div class="bar"><i style="width:100%"></i></div><b class="mono">240,000 recipients</b></div>
+<div class="barrow"><span>Card redeemed</span><div class="bar"><i style="width:80%"></i></div><b class="mono">192,000 · 80%</b></div>
+<div class="barrow"><span>New to the brand</span><div class="bar"><i style="width:40%"></i></div><b class="mono">76,800 · 40% of redeemers</b></div>
+<div class="barrow"><span>Bought again (90 days)</span><div class="bar"><i style="width:25%"></i></div><b class="mono">48,000 · 25% of redeemers</b></div>
+<p class="mut">The sender chooses the customer; the card does the acquiring. No fake reviews, no bought followers.</p></div></section><section class="screen" id="scr-stores"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Stores & Channels</h2><p>Consumer e-gift 144,000 cards (60%, $7,200,000), corporate bulk 72,000 (30%, $3,600,000), in-store physical 24,000 (10%, $1,200,000). Duplicate channel IDs are refused. Demo data.</p></div><div class="card gift reveal"><h3>Stores & channels register</h3><p class="mut">Consumer e-gift 144,000 cards (60%, $7,200,000), corporate bulk 72,000 (30%, $3,600,000), in-store physical 24,000 (10%, $1,200,000). Duplicate channel IDs are refused. Demo data.</p>
+<div class="tools"><input id="stores-q" placeholder="Search register…" aria-label="Search stores">
+<select id="stores-f" aria-label="Filter stores"><option value="">All statuses</option><option>Active</option><option>Pilot</option><option>Review</option></select>
+<button class="btn ghost sm" data-sort="stores">Sort by value</button>
+<button class="btn ghost sm" data-csv="stores">Export CSV</button></div>
+<div id="stores-table"></div>
+<div class="addrow"><input id="stores-newid" placeholder="New ID e.g. STORES-900">
+<input id="stores-newname" placeholder="Name / note"><input id="stores-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="stores">Add row</button></div>
+<p class="msg" id="stores-msg" role="status"></p></div></section><section class="screen" id="scr-analytics"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Analytics</h2><p>The gift-card P&amp;L: $12,000,000 issued, $9,600,000 redeemed, $2,400,000 overspend, $600,000 breakage, 76,800 new customers.</p></div>
+<div class="grid"><div class="card gift kpi tilt reveal"><div class="lab">Redemption rate</div><div class="val">80%</div><div class="sub">192,000 of 240,000</div></div><div class="card gift kpi tilt reveal"><div class="lab">Overspend</div><div class="val">+$12.50</div><div class="sub">per redemption, average</div></div><div class="card gift kpi tilt reveal"><div class="lab">Breakage</div><div class="val">5%</div><div class="sub">$600,000 recognised</div></div><div class="card gift kpi tilt reveal"><div class="lab">Fraud blocked</div><div class="val">$90,000</div><div class="sub">1,800 cards stopped</div></div></div>
+<div class="card gift reveal"><h3>Seasonality</h3>
+<div class="barrow"><span>Eid / festival peak</span><div class="bar"><i style="width:30%"></i></div><b class="mono">72,000 cards · 30%</b></div>
+<div class="barrow"><span>Corporate reward cycles</span><div class="bar"><i style="width:30%"></i></div><b class="mono">72,000 cards · 30%</b></div>
+<div class="barrow"><span>Birthdays (all year)</span><div class="bar"><i style="width:25%"></i></div><b class="mono">60,000 cards · 25%</b></div>
+<div class="barrow"><span>Thank-you / other</span><div class="bar"><i style="width:15%"></i></div><b class="mono">36,000 cards · 15%</b></div>
+<p class="mut">Two peaks, one steady birthday baseline — staffing and card-art calendars follow this curve.</p></div></section><section class="screen" id="scr-labs"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Upohar Labs</h2><p>Open maths for stored-value economics. Every number can be checked with a pocket calculator.</p></div>
+<div class="card gift reveal"><h3>Lab 1 · Issued value</h3>
+<p class="mono">96,000 × $25 + 96,000 × $50 + 48,000 × $100 = $2,400,000 + $4,800,000 + $4,800,000 = $12,000,000 · average $50</p>
+<h3>Lab 2 · Redemption &amp; liability</h3>
+<p class="mono">Redeemed $9,600,000 (80%) + outstanding $1,800,000 (15%) + breakage $600,000 (5%) = $12,000,000</p>
+<h3>Lab 3 · Overspend</h3>
+<p class="mono">192,000 redemptions × $12.50 extra = $2,400,000 additional basket revenue</p>
+<h3>Lab 4 · Corporate bulk</h3>
+<p class="mono">500 cards × $50 = $25,000 − 5% volume discount ($1,250) = $23,750 invoiced</p>
+<h3>Lab 5 · New-customer value</h3>
+<p class="mono">76,800 new customers × $62.50 first basket = $4,800,000 first-basket revenue</p>
+<h3>Lab 6 · Reminder rescue</h3>
+<p class="mono">36,000 reminded holders × $40 average balance = $1,440,000 redeemed instead of expiring</p>
+<h3>Lab 7 · Try it — your breakage</h3>
+<div class="tools"><input id="lab-issued" placeholder="Issued value $" value="12000000" inputmode="numeric">
+<input id="lab-redeemed" placeholder="Redeemed value $" value="9600000" inputmode="numeric">
+<button class="btn sm" id="lab-go">Compute outstanding</button></div>
+<p class="msg" id="lab-msg" role="status"></p>
+<p class="mut">Redeemed above issued is refused — stored value cannot be spent twice.</p></div></section><section class="screen" id="scr-phone"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Wallet phone app</h2><p>The recipient side: cards in a wallet, balance at a glance, tap-to-redeem code. Nusrat’s $50 Eid gift, on her phone.</p></div>
+<div class="phone reveal"><h3>UPOHAR 🎁 <span class="mut" style="font-size:.85rem">Nusrat (demo)</span></h3>
+<div id="phone-body"><p><b>UPO-23501</b> — $50 Eid gift from Farhana<br><span class="pill">Redeemed</span></p>
+<p class="mut">Basket $62.50 · you paid $12.50 · balance $0. Thank-you note sent to Farhana.</p></div>
+<p class="msg" id="phone-msg" role="status"></p>
+<button class="btn sm" id="phone-add">Add a card to wallet</button>
+<div class="phonetabs">
+<button class="on" data-ptab="Wallet">Wallet</button><button data-ptab="Send">Send</button>
+<button data-ptab="Balance">Balance</button><button data-ptab="More">More</button></div></div>
+<p class="mut" style="text-align:center">Adding the same card twice is refused — one card, one wallet entry.</p></section><section class="screen" id="scr-letters"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>EN / বাংলা letters</h2><p>Gift messages quoting the same demo figures in both languages — the amount never changes between translations.</p></div>
+<div class="grid">
+<div class="card gift reveal"><h3>English — gift delivered (demo)</h3>
+<p>Dear Nusrat, Farhana sent you a $50 UPOHAR gift card for Eid (UPO-23501). It is valid for 12 months, spends partially with balance kept, and combines with other cards at checkout. Your basket came to $62.50, so $12.50 was paid by bKash — balance now $0. Eid Mubarak!</p></div>
+<div class="card gift reveal"><h3>বাংলা — উপহার পৌঁছেছে (ডেমো)</h3>
+<p>প্রিয় নুসরাত, ফারহানা ঈদ উপলক্ষে আপনাকে $50 UPOHAR গিফট কার্ড পাঠিয়েছেন (UPO-23501)। এটি ১২ মাস বৈধ, আংশিক খরচে ব্যালেন্স থেকে যায়, আর অন্য কার্ডের সঙ্গে মিলিয়ে ব্যবহার করা যায়। আপনার কেনাকাটা $62.50 হওয়ায় $12.50 বিকাশে দেওয়া হয়েছে — ব্যালেন্স এখন $0। ঈদ মোবারক!</p></div>
+</div></section><section class="screen" id="scr-integrations"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>API & integrations</h2><p>Corporate bulk by API or CSV, redemption at online checkout and in-store till, balance sync in real time — one stored-value ledger everywhere.</p></div>
+<div class="grid"><div class="card gift kpi tilt reveal"><div class="lab">Bulk API orders</div><div class="val">72,000</div><div class="sub">corporate cards via API/CSV</div></div><div class="card gift kpi tilt reveal"><div class="lab">Checkout redemption</div><div class="val">144,000</div><div class="sub">online e-gift channel</div></div><div class="card gift kpi tilt reveal"><div class="lab">Till redemption</div><div class="val">24,000</div><div class="sub">240 stores, physical cards</div></div><div class="card gift kpi tilt reveal"><div class="lab">Balance sync</div><div class="val">Real time</div><div class="sub">no double-spend window</div></div></div>
+<div class="card gift reveal"><h3>Bulk quote builder (demo)</h3>
+<div class="tools"><input id="bq-qty" placeholder="Cards" value="500" inputmode="numeric">
+<select id="bq-denom"><option value="25">$25</option><option value="50" selected>$50</option><option value="100">$100</option></select>
+<button class="btn sm" id="bq-go">Build bulk quote</button></div>
+<p class="msg" id="bq-msg" role="status"></p>
+<p class="mut">Volume discount: 100+ cards 3%, 500+ cards 5%, 1,000+ cards 8% (demo tiers). Below 10 cards is a consumer order, refused here.</p></div></section><section class="screen" id="scr-support"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Lost card & support</h2><p>A lost card with proof of purchase is frozen and reissued — UPO-23505 was frozen before a taka was drained. Balance help without code-guessing games.</p></div>
+<div class="card gift reveal"><h3>Freeze a lost card (demo)</h3>
+<div class="tools"><input id="fz-code" placeholder="Card ID" value="UPO-23502">
+<input id="fz-proof" placeholder="Order / receipt ID">
+<button class="btn sm" id="fz-go">Freeze &amp; reissue</button></div>
+<p class="msg" id="fz-msg" role="status"></p>
+<p class="mut">Freezing needs proof of purchase; freezing an already-redeemed card is refused with the reason shown.</p></div></section><section class="screen" id="scr-pricing"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Kit pricing & checkout</h2><p>UPOHAR kit $87, Launch Offer −20% = $69.60, demo code UPOHAR10 takes it to $62.64. Agency/Business licence includes full source code. Figma file in preparation for this kit.</p></div>
+<div class="grid">
+<div class="card gift reveal"><h3>Kit licence (demo checkout)</h3>
+<p class="mono" id="price-line">$87 → Launch Offer −20% → $69.60</p>
+<p class="mut">24 screens · dark + light · CUSTOMIZE block at the top of the file · buyer customization guide included with delivery · Agency/Business includes full source code.</p>
+<div class="tools"><input id="ck-email" placeholder="Email for delivery">
+<input id="ck-mobile" placeholder="BD mobile 01XXXXXXXXX">
+<input id="ck-coupon" placeholder="Coupon (try UPOHAR10)">
+<button class="btn ghost sm" id="ck-apply">Apply coupon</button></div>
+<div class="tools"><select id="ck-rail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select>
+<button class="btn coral" id="ck-pay">Pay demo checkout</button></div>
+<p class="msg" id="ck-msg" role="status"></p>
+<p class="mut">No real payment is taken. Bad coupon, double coupon, invalid email, invalid BD mobile and double-pay are all refused.</p></div>
+<div class="card gift reveal"><h3>Gift programme quote (demo)</h3>
+<p class="mut">For brands running UPOHAR as a service: $249/mo platform + $0.40 per card issued. At 240,000 cards/yr (20,000/mo) that is $8,000 + $249 = $8,249/mo.</p>
+<div class="tools"><input id="q-vol" placeholder="Cards per month" value="20000" inputmode="numeric">
+<input id="q-code" placeholder="Quote code (try GIFT10)">
+<button class="btn sm" id="q-go">Build quote</button></div>
+<p class="msg" id="q-msg" role="status"></p></div>
+</div></section><section class="screen" id="scr-settings"><div class="scrhead"><div class="ribbonmark" aria-hidden="true">🎀 UPOHAR</div><h2>Settings, help & sign-in</h2><p>Theme, mascot, currency and language persist on this device. Demo sign-in code is shown honestly — this is a UI kit, not a real account.</p></div>
+<div class="grid">
+<div class="card gift reveal"><h3>Display settings</h3>
+<p><button class="btn ghost sm" id="set-theme">Toggle dark / light</button>
+<button class="btn ghost sm" id="set-mascot">Hide / show mascot</button></p>
+<p class="mut">The signature mascot can also be removed by deleting its one marked code block — the design does not break.</p>
+<h3>Help</h3><p class="mut">Press Ctrl+K for the 24-screen directory. Every figure is demo data; replace brand, colours, fonts and prices in the CUSTOMIZE block at the top of the file. Buyer customization guide included with delivery.</p></div>
+<div class="card gift reveal"><h3>Demo sign-in</h3>
+<div class="tools"><input id="si-email" placeholder="Email">
+<button class="btn ghost sm" id="si-send">Send demo code</button></div>
+<div class="tools"><input id="si-code" placeholder="One-time code">
+<button class="btn sm" id="si-go">Sign in (demo)</button></div>
+<p class="msg" id="si-msg" role="status"></p>
+<p class="mut">Demo code appears after “Send demo code”. A wrong demo one-time code is refused.</p></div>
+</div></section>
+</main>
+<nav class="phonenav" aria-label="Phone navigation">
+<button data-goto="overview">🎁 Home</button><button data-goto="cards">Cards</button>
+<button data-goto="redemption">Redeem</button><button data-goto="phone">Wallet</button><button data-goto="pricing">Buy</button>
+</nav>
+<div class="buybar"><span>UPOHAR kit <span class="mono" id="buy-price">$87 → $69.60</span> Launch Offer −20%</span>
+<button class="btn sm coral" data-goto="pricing">Get the kit</button></div>
+<div class="palette" id="palette" role="dialog" aria-label="Screen directory"><div class="box">
+<input id="pal-q" placeholder="Jump to a screen… (24 screens)" style="width:100%">
+<div id="pal-list"></div></div></div>
+<!-- ===== FORGE SIGNATURE MASCOT START: delete this block to remove the mascot ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature mascot" aria-hidden="true">🎁</div>
+<!-- ===== FORGE SIGNATURE MASCOT END ===== -->
+<script>
+const REG = {"cards": [["UPO-23501", "Farhana \u2192 Nusrat (demo) $50 Eid e-gift, redeemed on a $62.50 basket", "Redeemed", 50], ["UPO-23502", "$25 birthday e-gift (demo) \u2014 delivered by messaging", "Active", 25], ["UPO-23503", "$100 corporate reward card (demo) \u2014 partially spent, $37.50 left", "Partial", 100], ["UPO-23504", "$50 in-store physical card (demo) \u2014 not yet activated at till", "Issued", 50], ["UPO-23505", "$25 card (demo) \u2014 frozen after lost-card report", "Frozen", 25]], "corporate": [["COR-23501", "Tech firm Eid bonus (demo) \u2014 500 \u00d7 $50 = $25,000, 5% volume discount", "Delivered", 25000], ["COR-23502", "Bank customer incentive (demo) \u2014 1,000 \u00d7 $25", "Delivered", 25000], ["COR-23503", "Telecom recharge reward (demo) \u2014 2,000 \u00d7 $25", "Sending", 50000], ["COR-23504", "Agency client gifts (demo) \u2014 200 \u00d7 $100", "Delivered", 20000], ["COR-23505", "Retail staff incentive (demo) \u2014 invoice pending", "Pending", 10000]], "redemption": [["RED-23501", "Nusrat (demo) $50 card on $62.50 basket \u2014 $12.50 extra paid", "Complete", 62.5], ["RED-23502", "$100 card, $62.50 basket (demo) \u2014 $37.50 balance remains", "Partial", 62.5], ["RED-23503", "$25 card fully spent (demo) \u2014 new customer acquired", "Complete", 25], ["RED-23504", "Two cards combined at checkout (demo) \u2014 $75 applied", "Complete", 75], ["RED-23505", "Redemption declined (demo) \u2014 frozen card presented", "Declined", 50]], "campaigns": [["CAM-23501", "Eid gifting (demo) \u2014 scheduled delivery, Bangla card art", "Live", 72000], ["CAM-23502", "Corporate rewards (demo) \u2014 bulk API delivery", "Live", 72000], ["CAM-23503", "Birthday club (demo) \u2014 reminder 3 days before", "Live", 60000], ["CAM-23504", "Thank-you notes (demo) \u2014 $25 default denomination", "Live", 36000], ["CAM-23505", "New Year corporate (demo) \u2014 art in review", "Draft", 12000]], "stores": [["CHN-23501", "Online store e-gift (demo) \u2014 instant email delivery", "Active", 144000], ["CHN-23502", "Corporate bulk portal (demo) \u2014 API + CSV upload", "Active", 72000], ["CHN-23503", "Physical cards at till (demo) \u2014 240 stores", "Active", 24000], ["CHN-23504", "Messaging-app gifting (demo) \u2014 pilot", "Pilot", 12000], ["CHN-23505", "Marketplace resale watch (demo) \u2014 fraud monitoring", "Review", 2400]], "fraud": [["FRD-23501", "Code-guessing burst (demo) \u2014 rate limit + lockout worked", "Blocked", 50], ["FRD-23502", "Stolen-card resale listing (demo) \u2014 cards frozen", "Blocked", 500], ["FRD-23503", "Bulk order, mismatched payment (demo) \u2014 held for review", "Review", 2500], ["FRD-23504", "Honest buyer, many birthday cards (demo) \u2014 cleared", "Cleared", 250], ["FRD-23505", "Drained balance report (demo) \u2014 reissued to owner", "Reissued", 100]]};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Number(n).toLocaleString('en-US');
+function goto(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.goto===id));
+ $('#palette').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]'); if(g) goto(g.dataset.goto);});
+/* registers */
+const regState={};
+function renderReg(k){const q=($('#'+k+'-q').value||'').toLowerCase(), f=$('#'+k+'-f').value;
+ let rows=REG[k].filter(r=>(!f||r[2]===f)&&(!q||(r[0]+' '+r[1]).toLowerCase().includes(q)));
+ if(regState[k]==='sort') rows=[...rows].sort((a,b)=>b[3]-a[3]);
+ $('#'+k+'-table').innerHTML = rows.length ?
+  '<table><tr><th>ID</th><th>Detail</th><th>Status</th><th>Value</th><th></th></tr>'+
+  rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="pill">${r[2]}</span></td><td class="mono">${fmt(r[3])}</td><td><button class="btn ghost sm" data-adv="${k}:${r[0]}">Advance</button></td></tr>`).join('')+'</table>'
+  : '<p class="mut">Honest empty state — no rows match. Clear the search or filter.</p>';}
+Object.keys(REG).forEach(k=>{renderReg(k);
+ $('#'+k+'-q').addEventListener('input',()=>renderReg(k));
+ $('#'+k+'-f').addEventListener('change',()=>renderReg(k));});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-sort]'); if(s){regState[s.dataset.sort]='sort';renderReg(s.dataset.sort);}
+ const c=e.target.closest('[data-csv]'); if(c){const k=c.dataset.csv;
+   const csv='id,detail,status,value\n'+REG[k].map(r=>r.join(',')).join('\n');
+   const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+   a.download=k+'-register.csv';a.click();$('#'+k+'-msg').textContent='CSV exported — '+REG[k].length+' rows (demo).';}
+ const ad=e.target.closest('[data-add]'); if(ad){const k=ad.dataset.add;
+   const id=$('#'+k+'-newid').value.trim(), nm=$('#'+k+'-newname').value.trim(), amt=Number($('#'+k+'-newamt').value);
+   if(!id||!nm||!(amt>=0)){$('#'+k+'-msg').textContent='Refused: ID, name and a value of 0 or more are required.';return;}
+   if(REG[k].some(r=>r[0]===id)){$('#'+k+'-msg').textContent='Refused: duplicate ID '+id+' already exists.';return;}
+   REG[k].push([id,nm+' (demo)',[...$('#'+k+'-f').options][1].value,amt]);renderReg(k);
+   $('#'+k+'-msg').textContent='Added '+id+' (demo).';}
+ const av=e.target.closest('[data-adv]'); if(av){const [k,id]=av.dataset.adv.split(':');
+   const opts=[...$('#'+k+'-f').options].map(o=>o.value).filter(Boolean);
+   const row=REG[k].find(r=>r[0]===id); row[2]=opts[(opts.indexOf(row[2])+1)%opts.length]; renderReg(k);
+   $('#'+k+'-msg').textContent=id+' advanced to '+row[2]+' (demo).';}
+});
+/* buy gift card */
+$('#buy-go').addEventListener('click',()=>{const d=Number($('#buy-denom').value),q=Number($('#buy-qty').value),
+ to=$('#buy-to').value.trim(),m=$('#buy-msg');
+ if(!to){m.textContent='Refused: recipient name is required — a gift needs a person.';return;}
+ if(!(q>=1)||q>20){m.textContent='Refused: consumer orders are 1–20 cards; larger orders go through Corporate Bulk.';return;}
+ m.textContent='E-gift bought (demo): '+q+' × $'+d+' = $'+fmt(d*q)+' for '+to+', delivered instantly by email. No real payment taken.';});
+/* resend delivery */
+$('#dl-go').addEventListener('click',()=>{const code=$('#dl-code').value.trim().toUpperCase(),m=$('#dl-msg');
+ if(code==='UPO-23501'){m.textContent='Refused: UPO-23501 is already redeemed — nothing to resend.';return;}
+ if(code==='UPO-23505'){m.textContent='Refused: UPO-23505 is frozen after a lost-card report.';return;}
+ if(!/^UPO-\d+$/.test(code)){m.textContent='Refused: unknown card ID format — use UPO-#####.';return;}
+ m.textContent='Delivery resent for '+code+' (demo) — same code, fresh email and message.';});
+/* scheduling */
+$('#sc-go').addEventListener('click',()=>{const d=Number($('#sc-days').value),m=$('#sc-msg');
+ if(!(d>=1)||d>365){m.textContent='Refused: schedule 1–365 days ahead — not the past, not next year-plus.';return;}
+ m.textContent='Gift scheduled (demo): delivery in '+d+' day'+(d===1?'':'s')+', on the morning of the occasion.';});
+/* balance checker with guessing lockout */
+const balances={'UPO-23501':0,'UPO-23502':25,'UPO-23503':37.50,'UPO-23504':50};
+let balTries=0;
+$('#bal-go').addEventListener('click',()=>{const code=$('#bal-code').value.trim().toUpperCase(),m=$('#bal-msg');
+ if(balTries>=5){m.textContent='Refused: balance checker locked after repeated unknown codes — code-guessing protection (demo).';return;}
+ if(code==='UPO-23505'){m.textContent='UPO-23505 is frozen after a lost-card report — balance protected, reissue via Support.';return;}
+ if(!(code in balances)){balTries++;m.textContent='Refused: unknown card code ('+balTries+' of 5 attempts before lockout).';return;}
+ m.textContent=code+' balance: $'+balances[code].toFixed(2)+' (demo).';});
+/* redemption simulator */
+$('#sim-go').addEventListener('click',()=>{const b=Number($('#sim-bal').value),t=Number($('#sim-basket').value),m=$('#sim-msg');
+ if(!(b>=0)||!(t>0)){m.textContent='Refused: balance must be 0 or more and basket above $0.';return;}
+ if(t<=b)m.textContent='Card covers it: $'+t.toFixed(2)+' basket, $'+(b-t).toFixed(2)+' balance remains (demo).';
+ else m.textContent='Card applies $'+b.toFixed(2)+'; customer pays $'+(t-b).toFixed(2)+' extra — the overspend that makes gift cards profitable (demo).';});
+/* reload */
+let rlBalance=25;
+$('#rl-go').addEventListener('click',()=>{const a=Number($('#rl-amt').value),m=$('#rl-msg');
+ if(!(a>0)){m.textContent='Refused: reload amount must be above $0.';return;}
+ if(rlBalance+a>500){m.textContent='Refused: balance would exceed the $500 per-card demo limit (now $'+rlBalance+').';return;}
+ rlBalance+=a;m.textContent='Reloaded (demo): UPO-23502 balance is now $'+rlBalance+'.';});
+/* labs */
+$('#lab-go').addEventListener('click',()=>{const i=Number($('#lab-issued').value),r=Number($('#lab-redeemed').value),m=$('#lab-msg');
+ if(!(i>0)||r<0||r>i){m.textContent='Refused: redeemed cannot exceed issued — stored value cannot be spent twice.';return;}
+ const out=i-r;m.textContent='Outstanding $'+fmt(out)+' ('+(out/i*100).toFixed(1)+'% of issued) — split between live liability and eventual breakage (demo maths).';});
+/* bulk quote */
+$('#bq-go').addEventListener('click',()=>{const q=Number($('#bq-qty').value),d=Number($('#bq-denom').value),m=$('#bq-msg');
+ if(!(q>=10)){m.textContent='Refused: bulk starts at 10 cards — smaller orders are consumer e-gifts.';return;}
+ const disc=q>=1000?8:q>=500?5:q>=100?3:0, gross=q*d, net=gross*(1-disc/100);
+ m.textContent='Bulk quote (demo): '+fmt(q)+' × $'+d+' = $'+fmt(gross)+(disc?' − '+disc+'% volume discount = $'+fmt(net):' (no volume discount under 100 cards)')+' invoiced.';});
+/* freeze lost card */
+$('#fz-go').addEventListener('click',()=>{const code=$('#fz-code').value.trim().toUpperCase(),
+ proof=$('#fz-proof').value.trim(),m=$('#fz-msg');
+ if(!proof){m.textContent='Refused: proof of purchase (order/receipt ID) is required before freezing.';return;}
+ if(code==='UPO-23501'){m.textContent='Refused: UPO-23501 is already redeemed — nothing left to freeze.';return;}
+ if(!/^UPO-\d+$/.test(code)){m.textContent='Refused: unknown card ID format — use UPO-#####.';return;}
+ m.textContent=code+' frozen and reissued to the owner with a fresh code (demo). Old code is dead.';});
+/* phone wallet */
+let walletAdded=false;
+$('#phone-add').addEventListener('click',()=>{const m=$('#phone-msg');
+ if(walletAdded){m.textContent='Refused: this card is already in the wallet — one card, one entry (demo).';return;}
+ walletAdded=true;m.textContent='Card added to wallet (demo): balance and expiry reminders now on this phone.';});
+$$('[data-ptab]').forEach(b=>b.addEventListener('click',()=>{
+ $$('[data-ptab]').forEach(x=>x.classList.toggle('on',x===b));
+ const t=b.dataset.ptab;
+ $('#phone-body').innerHTML = t==='Wallet' ? '<p><b>UPO-23501</b> — $50 Eid gift from Farhana<br><span class="pill">Redeemed</span></p><p class="mut">Basket $62.50 · you paid $12.50 · balance $0.</p>'
+  : t==='Send' ? '<p><b>Send a gift</b> — $25 / $50 / $100<br><span class="pill">Instant or scheduled</span></p><p class="mut">Eid, birthday and thank-you card art in EN and বাংলা (demo).</p>'
+  : t==='Balance' ? '<p><b>Balance</b> — $0 on UPO-23501<br><span class="pill">12-month validity</span></p><p class="mut">Reminders at 60, 30 and 7 days before expiry (demo).</p>'
+  : '<p><b>More</b> — reload, lost card, help<br><span class="pill">Reload bonus +$2</span></p><p class="mut">Freeze and reissue a lost card with proof of purchase (demo).</p>';}));
+/* checkout */
+let couponApplied=false, paid=false;
+$('#ck-apply').addEventListener('click',()=>{const code=$('#ck-coupon').value.trim().toUpperCase(),m=$('#ck-msg');
+ if(couponApplied){m.textContent='Refused: double coupon — UPOHAR10 is already applied.';return;}
+ if(code!=='UPOHAR10'){m.textContent='Refused: bad coupon “'+code+'”. Try UPOHAR10 (demo).';return;}
+ couponApplied=true;$('#price-line').textContent='$87 → Launch Offer −20% → $69.60 → UPOHAR10 −10% → $62.64';
+ m.textContent='UPOHAR10 applied: $69.60 → $62.64 (demo).';});
+$('#ck-pay').addEventListener('click',()=>{const em=$('#ck-email').value.trim(),mob=$('#ck-mobile').value.trim(),m=$('#ck-msg');
+ if(paid){m.textContent='Refused: double-pay — this demo checkout is already complete.';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Refused: invalid email — delivery needs a real inbox format.';return;}
+ if(!/^01[3-9]\d{8}$/.test(mob)){m.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX (11 digits).';return;}
+ paid=true;m.textContent='Demo checkout complete via '+$('#ck-rail').value+' — '+(couponApplied?'$62.64':'$69.60')+'. No real payment taken; in the live shop, delivery follows payment verification.';});
+/* programme quote */
+$('#q-go').addEventListener('click',()=>{const v=Number($('#q-vol').value),code=$('#q-code').value.trim().toUpperCase(),m=$('#q-msg');
+ if(!(v>0)){m.textContent='Refused: cards per month must be above 0.';return;}
+ if(code&&code!=='GIFT10'){m.textContent='Refused: bad quote code “'+code+'”.';return;}
+ let total=249+v*0.4; const before=total; if(code==='GIFT10')total*=0.9;
+ m.textContent='Quote: $249 platform + '+fmt(v)+' × $0.40 = $'+before.toFixed(2)+'/mo'+(code==='GIFT10'?' → GIFT10 −10% → $'+total.toFixed(2)+'/mo':'')+' (demo).';});
+/* sign-in */
+$('#si-send').addEventListener('click',()=>{const em=$('#si-email').value.trim(),m=$('#si-msg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Refused: invalid email.';return;}
+ m.textContent='Demo code sent to '+em+' — for this kit demo the code is 235235.';});
+$('#si-go').addEventListener('click',()=>{const m=$('#si-msg');
+ if($('#si-code').value.trim()!=='235235'){m.textContent='Refused: wrong demo one-time code.';return;}
+ m.textContent='Signed in (demo) — welcome to UPOHAR gift-card operations.';});
+/* theme / currency / language / mascot — persisted */
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('upohar-theme',t);}
+setTheme(localStorage.getItem('upohar-theme')||'light');
+$('#btn-theme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+$('#set-theme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+let currency=localStorage.getItem('upohar-currency')||'USD';
+function paintCurrency(){$('#buy-price').textContent = currency==='BDT' ? '৳10,788 → ৳8,630 (rate 124)' : '$87 → $69.60';
+ $('#btn-currency').textContent=currency; localStorage.setItem('upohar-currency',currency);}
+paintCurrency();
+$('#btn-currency').addEventListener('click',()=>{currency=currency==='USD'?'BDT':'USD';paintCurrency();});
+let lang=localStorage.getItem('upohar-lang')||'EN';
+function paintLang(){$('#btn-lang').textContent=lang;localStorage.setItem('upohar-lang',lang);}
+paintLang();
+$('#btn-lang').addEventListener('click',()=>{lang=lang==='EN'?'বাংলা':'EN';paintLang();
+ if(lang==='বাংলা')goto('letters');});
+function paintMascot(){const off=localStorage.getItem('upohar-mascot')==='off';
+ $('#mascot').style.display=off?'none':'grid';}
+paintMascot();
+$('#set-mascot').addEventListener('click',()=>{
+ localStorage.setItem('upohar-mascot',localStorage.getItem('upohar-mascot')==='off'?'on':'off');paintMascot();});
+/* palette Ctrl+K */
+const pal=$('#palette');
+function paintPal(q){$('#pal-list').innerHTML=$$('.tab').filter(t=>t.textContent.toLowerCase().includes(q.toLowerCase()))
+ .map(t=>`<button data-goto="${t.dataset.goto}">${t.textContent}</button>`).join('')||'<p class="mut">No screen matches.</p>';}
+paintPal('');
+$('#pal-q').addEventListener('input',e=>paintPal(e.target.value));
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.toggle('open');$('#pal-q').focus();}
+ if(e.key==='Escape')pal.classList.remove('open');});
+pal.addEventListener('click',e=>{if(e.target===pal)pal.classList.remove('open');});
+/* 3D gift-card tilt + cursor sparkle */
+const gcard=$('#gcard3d');
+if(gcard&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+ gcard.parentElement.addEventListener('pointermove',e=>{const r=gcard.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  gcard.style.transform=`rotateY(${x*20}deg) rotateX(${-y*14}deg)`;});
+ gcard.parentElement.addEventListener('pointerleave',()=>gcard.style.transform='');
+ let last=0;document.addEventListener('pointermove',e=>{const now=Date.now();if(now-last<160)return;last=now;
+  const s=document.createElement('div');s.className='spark';s.textContent='✦';
+  s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+  setTimeout(()=>s.remove(),900);});
+}
+</script>
+</body>
+</html>

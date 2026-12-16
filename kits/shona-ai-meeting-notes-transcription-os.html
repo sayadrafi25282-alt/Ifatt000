@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHONA — AI Meeting Notes & Transcription OS</title>
+<meta name="description" content="24-screen AI meeting notes dashboard kit: consent-first recording, EN/Bangla transcription, summaries, decisions, action items, clips and search for remote teams and agencies. Demo data.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;700;800&family=Hind+Siliguri:wght@500;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Brand: SHONA · Logo text: SHONA · Demo prices: kit $87, Launch Offer −20% $69.60, code SHONA10 $62.64, plan $15/seat/month -->
+<!-- ===== CUSTOMIZE END ===== -->
+<style>
+/* ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here =====
+   Brand: SHONA — AI Meeting Notes & Transcription OS
+   Logo text: SHONA   Demo kit price: $87 (Launch Offer −20% = $69.60, demo code SHONA10 = $62.64)
+   Plan demo price: $15/seat/month   Fonts: Space Grotesk (display) + Inter (body) + Hind Siliguri (Bangla) + IBM Plex Mono (timestamps/numbers) */
+:root{--bg:#f6f3ea;--panel:#fffdf7;--panel2:#e9f4f6;--ink:#0b1026;--mut:#5a6076;--cyan:#18b7d6;--lime:#b7e33c;--amber:#f2a93b;--line:#d8d2c2;--rail:#0b1026;--shadow:0 18px 44px rgba(11,16,38,.16)}
+[data-theme="dark"]{--bg:#0b1026;--panel:#121a3a;--panel2:#1a2450;--ink:#f6f3ea;--mut:#aab3d0;--cyan:#3fd2ef;--lime:#c9f45e;--amber:#ffbe55;--line:#2a3560;--rail:#070b1d;--shadow:0 18px 44px rgba(0,0,0,.5)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Hind Siliguri",sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",Inter,"Hind Siliguri",sans-serif;margin:.2em 0}
+.mut{color:var(--mut);line-height:1.55}.mono{font-family:"IBM Plex Mono",monospace}
+.topbar{position:sticky;top:0;z-index:40;display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:3px solid var(--cyan);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-size:26px;font-weight:700;letter-spacing:1px}
+.logowave{display:inline-flex;align-items:center;gap:3px;background:var(--ink);border-radius:12px;padding:8px 10px}
+.logowave i{width:4px;border-radius:2px;background:var(--cyan);display:block}
+.logowave i:nth-child(2){background:var(--lime)}.logowave i:nth-child(4){background:var(--amber)}
+.topbar .sp{flex:1}.btn{background:var(--cyan);color:#06222b;border:0;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.07)}.btn.ghost{background:var(--panel2);color:var(--ink);border:2px solid var(--line)}
+.btn.lime{background:var(--lime)}.btn.amber{background:var(--amber)}
+.layout{display:grid;grid-template-columns:258px 1fr;gap:18px;max-width:1380px;margin:0 auto;padding:18px}
+.rail{background:var(--rail);color:#f6f3ea;border-radius:20px;padding:14px 12px;height:fit-content;position:sticky;top:74px;box-shadow:var(--shadow)}
+.rail h3{padding:2px 8px;color:var(--cyan)}
+.railwave{display:flex;align-items:center;gap:3px;padding:4px 8px 10px}
+.railwave i{width:4px;border-radius:2px;background:var(--cyan);display:block;animation:eq 1.6s ease-in-out infinite}
+.railwave i:nth-child(3n){background:var(--lime)}.railwave i:nth-child(4n){background:var(--amber);animation-delay:.3s}
+@keyframes eq{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.15)}}
+.tab{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#f6f3ea;padding:8px 10px;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.tab .dot{width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:#1a2450;color:var(--cyan);display:grid;place-items:center;border:1px solid #2a3560;font-size:13px}
+.tab:hover{background:#1a2450}.tab.on{background:var(--cyan);color:#06222b}.tab.on .dot{background:#0b1026;color:var(--lime)}
+.screen{display:none}.screen.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.02}
+.hero h1 em{color:var(--cyan);font-style:normal}.hero h1 .lime{background:var(--lime);color:#0b1026;padding:0 10px;border-radius:10px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chip{background:var(--panel);border:2px solid var(--line);border-top:5px solid var(--cyan);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+.chip:nth-child(2n){border-top-color:var(--lime)}.chip:nth-child(3n){border-top-color:var(--amber)}
+.chip b{display:block;font-size:20px;font-family:"IBM Plex Mono"}.chip span{color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.orbwrap{perspective:900px}.orb{transform-style:preserve-3d;transition:transform .25s ease;position:relative;min-height:400px;background:radial-gradient(circle at 50% 42%,#1a2450,#0b1026 68%);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.waveorb{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) translateZ(50px);display:flex;align-items:center;gap:5px}
+.waveorb i{width:7px;border-radius:4px;background:linear-gradient(180deg,var(--lime),var(--cyan));display:block;animation:eq 1.8s ease-in-out infinite}
+.waveorb i:nth-child(3n){background:linear-gradient(180deg,var(--amber),var(--cyan));animation-delay:.25s}
+.float-chip{position:absolute;background:rgba(246,243,234,.92);color:#0b1026;border-radius:12px;padding:10px 14px;box-shadow:var(--shadow);font-weight:700;transform:translateZ(80px)}
+.float-chip b{font-family:"IBM Plex Mono";display:block;font-size:18px}
+.float-chip span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#5a6076}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);transition:transform .2s ease}
+.wave-card{border-left:6px solid var(--cyan)}
+.reveal{opacity:0;transform:translateY(14px);transition:.5s}.reveal.vis{opacity:1;transform:none}
+.tline{display:grid;grid-template-columns:64px 110px 1fr;gap:12px;padding:12px 14px;border:2px solid var(--line);border-left:6px solid var(--lime);border-radius:12px;background:var(--panel);margin:10px 0;align-items:start}
+.tline .ts{font-family:"IBM Plex Mono";font-weight:700;color:var(--cyan)}
+.tline .who{font-weight:800}.tline p{margin:0;color:var(--mut);line-height:1.5}
+.bar{margin:12px 0}.bar label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:10px}
+.track{height:16px;background:var(--panel2);border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:repeating-linear-gradient(90deg,var(--cyan) 0 8px,var(--lime) 8px 12px);transition:width .8s ease}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+input,select,textarea{padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-family:inherit;min-width:0}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pill{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:700;font-size:12px;white-space:nowrap}
+.msg{font-weight:700;min-height:1.4em}.msg.err{color:#d92d20}.msg.ok{color:#4c7a00}
+[data-theme="dark"] .msg.ok{color:var(--lime)}
+.phone{width:min(340px,100%);margin:0 auto;background:var(--panel);border:3px solid var(--ink);border-radius:38px;padding:16px;box-shadow:var(--shadow)}
+.phone .scr{min-height:300px}.phonenav{display:flex;gap:6px;margin-top:12px}
+.phonenav button{flex:1;padding:9px 2px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
+.phonenav button.on{background:var(--cyan);color:#06222b}
+.buybar{display:none}
+.modal{position:fixed;inset:0;background:rgba(11,16,38,.6);z-index:60;display:none;place-items:start center;padding:8vh 14px}
+.modal.on{display:grid}.modalbox{background:var(--panel);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:76vh;overflow:auto;padding:18px}
+.diritem{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:none;color:var(--ink);border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.diritem:hover{background:var(--panel2)}
+.mascot{position:fixed;right:16px;bottom:16px;z-index:50;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#bfeaf5 45%,#18b7d6);border:3px solid #fff;box-shadow:var(--shadow);display:grid;place-items:center;font-size:22px;cursor:pointer}
+.spark{position:fixed;pointer-events:none;z-index:70;color:var(--amber);animation:sp .7s ease forwards}
+@keyframes sp{to{transform:translateY(-34px) rotate(40deg);opacity:0}}
+footer{padding:28px 18px;color:var(--mut);text-align:center}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:12px}.rail{position:static;display:flex;overflow-x:auto;gap:4px;align-items:center}.rail h3,.railwave{display:none}.tab{width:auto;white-space:nowrap}.tab span.lbl{display:none}.hero{grid-template-columns:1fr}.tline{grid-template-columns:56px 1fr}.tline .who{display:none}
+.buybar{display:flex;position:sticky;bottom:0;z-index:45;gap:10px;align-items:center;background:var(--panel);border-top:3px solid var(--cyan);padding:10px 14px}.buybar b{font-family:"IBM Plex Mono"}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style><link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/shona-ai-meeting-notes-transcription-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="SHONA — AI Meeting Notes &amp; Transcription OS">
+<meta property="og:description" content="24-screen AI meeting notes dashboard kit: consent-first recording, EN/Bangla transcription, summaries, decisions, action items, clips and search for remote teams and agencies. Demo data.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/shona-ai-meeting-notes-transcription-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p238.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "SHONA — AI Meeting Notes & Transcription OS", "description": "24-screen AI meeting notes dashboard kit: consent-first recording, EN/Bangla transcription, summaries, decisions, action items, clips and search for remote teams and agencies. Demo data.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p238.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/shona-ai-meeting-notes-transcription-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head><body>
+<header class="topbar"><div class="logo"><span class="logowave"><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:16px"></i><i style="height:8px"></i></span><span>SHONA</span></div><div class="sp"></div>
+<button class="btn ghost" id="dir-btn">Ctrl+K Directory</button>
+<button class="btn ghost" id="lang-btn">EN / বাংলা</button>
+<button class="btn ghost" id="cur-btn">USD $ · rate 124</button>
+<button class="btn ghost" id="theme-btn">🌙 Dark</button>
+<button class="btn lime" data-goto="pricing">Buy kit — $87</button></header>
+<div class="layout"><nav class="rail" aria-label="Screens"><h3>▥ Soundwave</h3><div class="railwave" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:34px"></i><i style="height:24px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:30px"></i><i style="height:38px"></i><i style="height:28px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:32px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:24px"></i><i style="height:36px"></i><i style="height:26px"></i><i style="height:15px"></i><i style="height:21px"></i></div>
+<button class="tab on" data-goto="overview"><span class="dot">▥</span><span class="lbl">Overview</span></button><button class="tab" data-goto="meetings"><span class="dot">▤</span><span class="lbl">Meetings Register</span></button><button class="tab" data-goto="live"><span class="dot">●</span><span class="lbl">Live Recording</span></button><button class="tab" data-goto="transcript"><span class="dot">☰</span><span class="lbl">Transcript Detail</span></button><button class="tab" data-goto="summary"><span class="dot">✦</span><span class="lbl">Summary & Decisions</span></button><button class="tab" data-goto="actions"><span class="dot">✓</span><span class="lbl">Action Items</span></button><button class="tab" data-goto="speakers"><span class="dot">◎</span><span class="lbl">Speakers & Teams</span></button><button class="tab" data-goto="templates"><span class="dot">▦</span><span class="lbl">Templates</span></button><button class="tab" data-goto="calendar"><span class="dot">▦</span><span class="lbl">Calendar & Bot Join</span></button><button class="tab" data-goto="search"><span class="dot">⌕</span><span class="lbl">Search Archive</span></button><button class="tab" data-goto="clips"><span class="dot">✂</span><span class="lbl">Clips & Highlights</span></button><button class="tab" data-goto="languages"><span class="dot">অ</span><span class="lbl">Languages EN / বাংলা</span></button><button class="tab" data-goto="consent"><span class="dot">🛡</span><span class="lbl">Consent & Privacy</span></button><button class="tab" data-goto="sharing"><span class="dot">➤</span><span class="lbl">Sharing & Permissions</span></button><button class="tab" data-goto="integrations"><span class="dot">⬡</span><span class="lbl">Integrations & API</span></button><button class="tab" data-goto="analytics"><span class="dot">▥</span><span class="lbl">Analytics</span></button><button class="tab" data-goto="labs"><span class="dot">∑</span><span class="lbl">Shona Labs</span></button><button class="tab" data-goto="phone"><span class="dot">▯</span><span class="lbl">Phone App</span></button><button class="tab" data-goto="letters"><span class="dot">✉</span><span class="lbl">EN / বাংলা Letters</span></button><button class="tab" data-goto="quote"><span class="dot">◆</span><span class="lbl">Quote Builder</span></button><button class="tab" data-goto="workspaces"><span class="dot">◇</span><span class="lbl">Workspaces</span></button><button class="tab" data-goto="billing"><span class="dot">৳</span><span class="lbl">Billing & Seats</span></button><button class="tab" data-goto="pricing"><span class="dot">✦</span><span class="lbl">Kit Pricing & Checkout</span></button><button class="tab" data-goto="settings"><span class="dot">⚙</span><span class="lbl">Settings, Help & Sign-In</span></button>
+</nav><main>
+<section class="screen on" id="scr-overview"><div class="hero"><div>
+<p class="pill">AI meeting notes OS · demo data</p>
+<h1>Every meeting.<br><em>Remembered</em><br><span class="lime">for you.</span></h1>
+<p class="mut" data-en="SHONA is a 24-screen AI meeting notes and transcription dashboard for remote/hybrid teams, agencies, sales teams and freelancers — including Bangladesh EN/Bangla meetings with foreign clients. Record with consent, transcribe, summarise decisions, assign action items." data-bn="SHONA হলো remote/hybrid team, agency, sales team আর freelancer-দের জন্য 24-screen AI meeting notes dashboard — বিদেশি client-এর সঙ্গে EN/Bangla meeting সহ।">SHONA is a 24-screen AI meeting notes and transcription dashboard for remote/hybrid teams, agencies, sales teams and freelancers — including Bangladesh EN/Bangla meetings with foreign clients. Record with consent, transcribe, summarise decisions, assign action items.</p>
+<div class="chips">
+<div class="chip"><span>Meetings / mo</span><b data-count="48000">48,000</b></div>
+<div class="chip"><span>Transcribed</span><b>95%</b></div>
+<div class="chip"><span>Action items</span><b data-count="144000">144,000</b></div>
+<div class="chip"><span>Hours saved / mo</span><b data-count="16000">16,000</b></div>
+<div class="chip"><span>Meeting-hours</span><b>36,000</b></div>
+<div class="chip"><span>Summaries shared</span><b>80%</b></div></div>
+<p><button class="btn lime" data-goto="live">Start live recording</button> <button class="btn ghost" data-goto="pricing">Kit pricing — $87</button></p>
+<p class="mut">Launch Offer −20% in shop · demo code SHONA10 · Figma file in preparation for this kit · no fake reviews · Demo data, original fictional brand and figures.</p></div>
+<div class="orbwrap"><div class="orb" id="orb"><div class="waveorb"><i style="height:28px"></i><i style="height:52px"></i><i style="height:84px"></i><i style="height:120px"></i><i style="height:160px"></i><i style="height:196px"></i><i style="height:150px"></i><i style="height:104px"></i><i style="height:66px"></i><i style="height:38px"></i><i style="height:58px"></i><i style="height:92px"></i><i style="height:132px"></i><i style="height:172px"></i><i style="height:140px"></i><i style="height:96px"></i><i style="height:60px"></i><i style="height:34px"></i><i style="height:50px"></i><i style="height:80px"></i><i style="height:116px"></i><i style="height:88px"></i><i style="height:54px"></i><i style="height:30px"></i></div>
+<div class="float-chip" style="left:18px;top:18px"><span>Transcribed</span><b>45,600 · 95%</b></div>
+<div class="float-chip" style="right:18px;top:64px"><span>Actions done</span><b>108,000 · 75%</b></div>
+<div class="float-chip" style="left:18px;bottom:22px"><span>Client Kickoff (demo)</span><b>12 decisions</b></div>
+<div class="float-chip" style="right:18px;bottom:70px"><span>Accuracy demo</span><b>96%</b></div>
+</div></div></div>
+<div class="grid"><div class="card wave-card reveal"><h3>Language mix (demo)</h3>
+<div class="bar"><label><span>English</span><span class="mono">28,800 · 60%</span></label><div class="track"><div class="fill" style="width:60%"></div></div></div><div class="bar"><label><span>Bangla</span><span class="mono">14,400 · 30%</span></label><div class="track"><div class="fill" style="width:30%"></div></div></div><div class="bar"><label><span>Mixed EN+Bangla</span><span class="mono">4,800 · 10%</span></label><div class="track"><div class="fill" style="width:10%"></div></div></div>
+<p class="mut">48,000 meetings, average 45 min = 36,000 meeting-hours. No-consent/failed 2,400 (5%) — nothing stored.</p></div>
+<div class="card wave-card reveal"><h3>From talk to done</h3>
+<div class="bar"><label><span>Transcribed</span><span class="mono">45,600 · 95%</span></label><div class="track"><div class="fill" style="width:95%"></div></div></div><div class="bar"><label><span>Summaries shared</span><span class="mono">38,400 · 80%</span></label><div class="track"><div class="fill" style="width:80%"></div></div></div><div class="bar"><label><span>Actions completed</span><span class="mono">108,000 · 75%</span></label><div class="track"><div class="fill" style="width:75%"></div></div></div>
+<p class="mut">144,000 action items = 3 per meeting. Manual-note time saved 20 min/meeting = 16,000 hours/month.</p></div>
+<div class="card wave-card reveal"><h3>Hero meeting (demo)</h3><p class="mut">Client Kickoff (demo) — <b class="mono">60 min · 6 speakers</b></p>
+<div class="bar"><label><span>Decisions → actions</span><span class="mono">12 decisions · 18 actions</span></label><div class="track"><div class="fill" style="width:100%"></div></div></div>
+<p class="mut">Transcript accuracy demo 96%. 6,000 seats × 8 meetings/seat = 48,000; plan $15/seat/month = $90,000 MRR demo.</p></div></div></section><section class="screen" id="scr-meetings"><h2>Meetings Register</h2><div class="card wave-card reveal"><h3>Meetings register</h3><p class="mut">48,000 meetings a month, average 45 min = 36,000 meeting-hours. Transcribed 45,600 (95%); no-consent/failed 2,400 (5%). Duplicate meeting IDs are refused. Demo data.</p>
+<div class="tools"><input id="meetings-q" placeholder="Search…" aria-label="Search Meetings register"><select id="meetings-f" aria-label="Filter"><option value="">All statuses</option><option>Scheduled</option><option>Recording</option><option>Transcribed</option><option>Shared</option><option>Consent pending</option><option>Refused</option></select><button class="btn ghost" data-sort="meetings">Sort by value</button><button class="btn ghost" data-csv="meetings">Export CSV</button></div>
+<div id="meetings-table" class="tablewrap"></div>
+<div class="tools"><input id="meetings-newid" placeholder="New ID e.g. MTG-23899"><input id="meetings-newname" placeholder="Name / note"><input id="meetings-newamt" type="number" placeholder="Value"><button class="btn" data-add="meetings">Add row</button></div>
+<p id="meetings-msg" class="msg" role="status"></p></div><div class="tline reveal"><span class="ts">00:00</span><span class="who">Host (demo)</span><p>Client Kickoff (demo) starts — consent confirmed for all 6 speakers, recording on.</p></div><div class="tline reveal"><span class="ts">12:40</span><span class="who">Client (demo)</span><p>“Launch date locked. Please note the decision.” — 12 decisions captured in this meeting.</p></div><div class="grid"></div></section><section class="screen" id="scr-live"><h2>Live Recording</h2><div class="card wave-card reveal"><h3>Client Kickoff (demo) — live room</h3>
+<div class="railwave" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:34px"></i><i style="height:24px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:30px"></i><i style="height:38px"></i><i style="height:28px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:32px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:24px"></i><i style="height:36px"></i><i style="height:26px"></i><i style="height:15px"></i><i style="height:21px"></i></div>
+<p class="mut">Consent first: recording without consent is refused and nothing is stored. No-consent/failed meetings are 2,400 of 48,000 (5%).</p>
+<div class="tools"><input id="lv-title" value="Client Kickoff (demo)" size="30"><label><input type="checkbox" id="lv-consent"> All speakers consent to recording</label>
+<button class="btn lime" id="lv-go">Start recording</button><button class="btn ghost" id="lv-stop">Stop & summarise</button></div>
+<p id="lv-out" class="msg" role="status"></p></div>
+<div class="tline reveal"><span class="ts">00:00</span><span class="who">Bot (demo)</span><p>“This meeting is being transcribed with consent. Say stop any time.”</p></div>
+<div class="tline reveal"><span class="ts">00:45</span><span class="who">Host (demo)</span><p>Agenda: decisions first, then owners. 12 decisions expected today (demo).</p></div></section><section class="screen" id="scr-transcript"><h2>Transcript Detail</h2><div class="card wave-card reveal"><h3>Transcripts register</h3><p class="mut">45,600 transcribed of 48,000 meetings (95%). Hero Client Kickoff (demo) transcript accuracy demo 96%, 60 min, 6 speakers. Duplicate transcript IDs are refused. Demo data.</p>
+<div class="tools"><input id="transcript-q" placeholder="Search…" aria-label="Search Transcripts register"><select id="transcript-f" aria-label="Filter"><option value="">All statuses</option><option>Queued</option><option>Redacting</option><option>Review</option><option>Ready</option><option>Refused</option></select><button class="btn ghost" data-sort="transcript">Sort by value</button><button class="btn ghost" data-csv="transcript">Export CSV</button></div>
+<div id="transcript-table" class="tablewrap"></div>
+<div class="tools"><input id="transcript-newid" placeholder="New ID e.g. TRN-23899"><input id="transcript-newname" placeholder="Name / note"><input id="transcript-newamt" type="number" placeholder="Value"><button class="btn" data-add="transcript">Add row</button></div>
+<p id="transcript-msg" class="msg" role="status"></p></div><div class="tline reveal"><span class="ts">00:00</span><span class="who">Host (demo)</span><p>আসসালামু আলাইকুম, welcome everyone — Client Kickoff (demo), 60 minutes, 6 speakers.</p></div><div class="tline reveal"><span class="ts">12:40</span><span class="who">Client (demo)</span><p>Decision: launch date locked, budget approved.</p></div><div class="tline reveal"><span class="ts">31:10</span><span class="who">Finance (demo)</span><p>বাজেট অনুমোদিত — action owner assigned, due Friday.</p></div><div class="tline reveal"><span class="ts">58:20</span><span class="who">Host (demo)</span><p>18 action items read back. Summary shared to all 6 speakers.</p></div><div class="grid"></div></section><section class="screen" id="scr-summary"><h2>Summary & Decisions</h2><div class="grid"><div class="card wave-card reveal"><h3>Client Kickoff summary (demo)</h3><p class="mut">60 min, 6 speakers, 12 decisions, 18 action items. Decisions: launch date locked, budget approved, weekly demo cadence, owner per workstream.</p></div><div class="card wave-card reveal"><h3>Summaries shared</h3><p class="mut">38,400 summaries shared a month = 80% of 48,000 meetings. The other 20% stay private to attendees.</p></div><div class="card wave-card reveal"><h3>Decisions, not walls of text</h3><p class="mut">Every summary leads with decisions, then action items with owners, then discussion notes linked to transcript timestamps.</p></div></div></section><section class="screen" id="scr-actions"><h2>Action Items</h2><div class="card wave-card reveal"><h3>Action items register</h3><p class="mut">144,000 action items a month (3 per meeting × 48,000), completed 108,000 (75%). Action items without an owner are refused. Duplicate IDs are refused. Demo data.</p>
+<div class="tools"><input id="actions-q" placeholder="Search…" aria-label="Search Action items register"><select id="actions-f" aria-label="Filter"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Done</option><option>Overdue</option></select><button class="btn ghost" data-sort="actions">Sort by value</button><button class="btn ghost" data-csv="actions">Export CSV</button></div>
+<div id="actions-table" class="tablewrap"></div>
+<div class="tools"><input id="actions-newid" placeholder="New ID e.g. ACT-23899"><input id="actions-newname" placeholder="Name / note"><input id="actions-newamt" type="number" placeholder="Value"><button class="btn" data-add="actions">Add row</button></div>
+<p id="actions-msg" class="msg" role="status"></p></div><div class="card wave-card reveal"><h3>Add action item (guarded)</h3>
+<div class="tools"><input id="ai-title" value="Send follow-up notes (demo)" size="30"><input id="ai-owner" placeholder="Owner (required)"><button class="btn lime" id="ai-go">Assign action</button></div>
+<p class="mut">144,000 action items a month, 108,000 completed (75%). No owner, no action item.</p><p id="ai-out" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-speakers"><h2>Speakers & Teams</h2><div class="grid"><div class="card wave-card reveal"><h3>Speaker labels</h3><p class="mut">6 speakers in the hero kickoff (demo), each line timestamped and labelled. Rename a speaker once and every transcript updates.</p></div><div class="card wave-card reveal"><h3>Teams</h3><p class="mut">6,000 seats across sales, product, support and agency client teams — 8 meetings per seat a month (48,000 ÷ 6,000).</p></div><div class="card wave-card reveal"><h3>Talk-time balance</h3><p class="mut">Analytics flags meetings where one voice takes over 70% — coaching, not surveillance; consent-gated.</p></div></div></section><section class="screen" id="scr-templates"><h2>Templates</h2><div class="card wave-card reveal"><h3>Templates register</h3><p class="mut">Summary templates for kickoff, standup, sales call, hiring and retro — decisions and owners pulled into the same shape every time. Duplicate template IDs are refused. Demo data.</p>
+<div class="tools"><input id="templates-q" placeholder="Search…" aria-label="Search Templates register"><select id="templates-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>Live</option><option>Archived</option></select><button class="btn ghost" data-sort="templates">Sort by value</button><button class="btn ghost" data-csv="templates">Export CSV</button></div>
+<div id="templates-table" class="tablewrap"></div>
+<div class="tools"><input id="templates-newid" placeholder="New ID e.g. TPL-23899"><input id="templates-newname" placeholder="Name / note"><input id="templates-newamt" type="number" placeholder="Value"><button class="btn" data-add="templates">Add row</button></div>
+<p id="templates-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-calendar"><h2>Calendar & Bot Join</h2><div class="card wave-card reveal"><h3>Schedule a meeting (guarded)</h3>
+<p class="mut">The note-taker bot joins invited meetings only. Duplicate meetings are refused. 48,000 meetings a month, 8 per seat across 6,000 seats.</p>
+<div class="tools"><input id="cal-id" value="MTG-23899"><input id="cal-title" value="Client Kickoff (demo)" size="28"><input id="cal-email" placeholder="Invite email"><button class="btn lime" id="cal-go">Schedule + invite bot</button></div>
+<p id="cal-out" class="msg" role="status"></p></div>
+<div class="grid"><div class="card wave-card reveal"><h3>Auto-join rules</h3><p class="mut">Bot joins external client calls and team standups; hiring panels need explicit consent first.</p></div>
+<div class="card wave-card reveal"><h3>Reminders</h3><p class="mut">Summary lands in the calendar event minutes after the call — 38,400 shared a month (80%).</p></div></div></section><section class="screen" id="scr-search"><h2>Search Archive</h2><div class="card wave-card reveal"><h3>Search 45,600 transcripts (demo)</h3>
+<div class="tools"><input id="se-q" placeholder="Search words, e.g. budget" size="30"><button class="btn lime" id="se-go">Search archive</button></div>
+<p class="mut">Empty transcript search is refused — type a word first.</p>
+<div id="se-out" class="msg" role="status"></div></div></section><section class="screen" id="scr-clips"><h2>Clips & Highlights</h2><div class="card wave-card reveal"><h3>Clips & highlights register</h3><p class="mut">Short clips cut from transcript timestamps — a clip whose end is before its start is refused. Summaries shared 38,400 (80% of meetings). Duplicate clip IDs are refused. Demo data.</p>
+<div class="tools"><input id="clips-q" placeholder="Search…" aria-label="Search Clips & highlights register"><select id="clips-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>Ready</option><option>Shared</option><option>Archived</option></select><button class="btn ghost" data-sort="clips">Sort by value</button><button class="btn ghost" data-csv="clips">Export CSV</button></div>
+<div id="clips-table" class="tablewrap"></div>
+<div class="tools"><input id="clips-newid" placeholder="New ID e.g. CLP-23899"><input id="clips-newname" placeholder="Name / note"><input id="clips-newamt" type="number" placeholder="Value"><button class="btn" data-add="clips">Add row</button></div>
+<p id="clips-msg" class="msg" role="status"></p></div><div class="card wave-card reveal"><h3>Cut a clip (guarded)</h3>
+<div class="tools"><label>Start (sec) <input id="cl-start" type="number" value="760"></label><label>End (sec) <input id="cl-end" type="number" value="805"></label><button class="btn lime" id="cl-go">Cut clip</button></div>
+<p class="mut">Kickoff decision clip 12:40–13:25 = 45 seconds (demo).</p><p id="cl-out" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-languages"><h2>Languages EN / বাংলা</h2><div class="grid"><div class="card wave-card reveal"><h3>English — 28,800 (60%)</h3><p class="mut">Client calls with foreign buyers, sales demos and standups transcribed in EN.</p></div><div class="card wave-card reveal"><h3>Bangla — 14,400 (30%)</h3><p class="mut">Internal team meetings in Bangla, summary headings in Bangla, action owners still searchable in EN.</p></div><div class="card wave-card reveal"><h3>Mixed EN+Bangla — 4,800 (10%)</h3><p class="mut">Code-switching meetings keep both scripts line by line instead of forcing one language.</p></div></div></section><section class="screen" id="scr-consent"><h2>Consent & Privacy</h2><div class="grid"><div class="card wave-card reveal"><h3>Consent first</h3><p class="mut">Recording without consent is refused — the bot announces itself and waits. No-consent/failed meetings: 2,400 (5%), nothing stored.</p></div><div class="card wave-card reveal"><h3>Redaction</h3><p class="mut">Names, numbers and prices can be redacted before sharing; redacted lines keep their timestamp.</p></div><div class="card wave-card reveal"><h3>Retention</h3><p class="mut">Transcripts auto-delete on the workspace schedule; exports are logged per seat.</p></div></div></section><section class="screen" id="scr-sharing"><h2>Sharing & Permissions</h2><div class="grid"><div class="card wave-card reveal"><h3>Permissions</h3><p class="mut">Owner, editor, viewer and guest-link roles per meeting. Guests see the summary, not the raw transcript, unless allowed.</p></div><div class="card wave-card reveal"><h3>Shared summaries</h3><p class="mut">38,400 of 48,000 summaries shared (80%). Invalid invite emails are refused before anything sends.</p></div><div class="card wave-card reveal"><h3>Client-safe links</h3><p class="mut">Agency teams share a branded summary page with the buyer customization guide style applied.</p></div></div><div class="card wave-card reveal"><h3>Invite to a summary (guarded)</h3>
+<div class="tools"><input id="sh-email" placeholder="teammate@example.com"><select id="sh-role"><option>Viewer</option><option>Editor</option><option>Guest link</option></select><button class="btn lime" id="sh-go">Send invite</button></div>
+<p id="sh-out" class="msg" role="status"></p></div></section><section class="screen" id="scr-integrations"><h2>Integrations & API</h2><div class="card wave-card reveal"><h3>Integrations register</h3><p class="mut">Generic calendar, CRM, storage and webhook rails — no real vendor names. 6,000 seats, 8 meetings per seat a month. Duplicate integration IDs are refused. Demo data.</p>
+<div class="tools"><input id="integrations-q" placeholder="Search…" aria-label="Search Integrations register"><select id="integrations-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>Live</option><option>Paused</option><option>Archived</option></select><button class="btn ghost" data-sort="integrations">Sort by value</button><button class="btn ghost" data-csv="integrations">Export CSV</button></div>
+<div id="integrations-table" class="tablewrap"></div>
+<div class="tools"><input id="integrations-newid" placeholder="New ID e.g. INT-23899"><input id="integrations-newname" placeholder="Name / note"><input id="integrations-newamt" type="number" placeholder="Value"><button class="btn" data-add="integrations">Add row</button></div>
+<p id="integrations-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-analytics"><h2>Analytics</h2><div class="card wave-card reveal"><h3>Period switch (demo)</h3>
+<div class="tools"><button class="btn ghost" data-period="month">Month</button><button class="btn ghost" data-period="week">Week</button><button class="btn ghost" data-period="day">Day</button></div>
+<p id="an-out" class="msg mono" role="status">Month: 48,000 meetings · 45,600 transcribed (95%) · 144,000 actions · 16,000 hours saved</p>
+<div class="bar"><label><span>English</span><span class="mono">28,800 · 60%</span></label><div class="track"><div class="fill" style="width:60%"></div></div></div><div class="bar"><label><span>Bangla</span><span class="mono">14,400 · 30%</span></label><div class="track"><div class="fill" style="width:30%"></div></div></div><div class="bar"><label><span>Mixed EN+Bangla</span><span class="mono">4,800 · 10%</span></label><div class="track"><div class="fill" style="width:10%"></div></div></div></div>
+<div class="grid"><div class="card wave-card reveal"><h3>Throughput</h3><p class="mut">48,000 meetings · 36,000 meeting-hours · 45,600 transcribed (95%) · 144,000 action items · 108,000 completed (75%).</p></div><div class="card wave-card reveal"><h3>Time saved</h3><p class="mut">Manual-note time saved 20 min per meeting × 48,000 = 960,000 minutes = 16,000 hours a month.</p></div><div class="card wave-card reveal"><h3>Seat maths</h3><p class="mut">6,000 seats × 8 meetings = 48,000 meetings; $15/seat/month = $90,000 MRR demo.</p></div></div></section><section class="screen" id="scr-labs"><h2>Shona Labs</h2><p class="mut">7 labs with open maths. Impossible inputs (numerator above denominator, zero or negative) are refused.</p><div class="grid"><div class="card wave-card reveal"><h3>Transcription rate</h3><p class="mut">transcribed ÷ meetings — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab0-a" type="number" value="45600"><span>÷</span><input id="lab0-b" type="number" value="48000"><button class="btn ghost" data-lab="0" data-unit="%">Calculate</button></div>
+<p id="lab0-out" class="msg mono" role="status"></p></div><div class="card wave-card reveal"><h3>Language mix — English share</h3><p class="mut">EN meetings ÷ all meetings (Bangla 30%, mixed 10%) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab1-a" type="number" value="28800"><span>÷</span><input id="lab1-b" type="number" value="48000"><button class="btn ghost" data-lab="1" data-unit="%">Calculate</button></div>
+<p id="lab1-out" class="msg mono" role="status"></p></div><div class="card wave-card reveal"><h3>Action completion</h3><p class="mut">completed ÷ action items — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab2-a" type="number" value="108000"><span>÷</span><input id="lab2-b" type="number" value="144000"><button class="btn ghost" data-lab="2" data-unit="%">Calculate</button></div>
+<p id="lab2-out" class="msg mono" role="status"></p></div><div class="card wave-card reveal"><h3>Summary share</h3><p class="mut">summaries shared ÷ meetings — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab3-a" type="number" value="38400"><span>÷</span><input id="lab3-b" type="number" value="48000"><button class="btn ghost" data-lab="3" data-unit="%">Calculate</button></div>
+<p id="lab3-out" class="msg mono" role="status"></p></div><div class="card wave-card reveal"><h3>Hours saved</h3><p class="mut">minutes saved ÷ 60 (48,000 × 20 min = 960,000 min) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab4-a" type="number" value="960000"><span>÷</span><input id="lab4-b" type="number" value="60"><button class="btn ghost" data-lab="4" data-unit="hrs">Calculate</button></div>
+<p id="lab4-out" class="msg mono" role="status"></p></div><div class="card wave-card reveal"><h3>Meetings per seat</h3><p class="mut">meetings ÷ seats — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab5-a" type="number" value="48000"><span>÷</span><input id="lab5-b" type="number" value="6000"><button class="btn ghost" data-lab="5" data-unit="plain">Calculate</button></div>
+<p id="lab5-out" class="msg mono" role="status"></p></div><div class="card wave-card reveal"><h3>MRR demo</h3><p class="mut">seats × $15/seat/month — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab6-a" type="number" value="6000"><span>×</span><input id="lab6-b" type="number" value="15"><button class="btn ghost" data-lab="6" data-unit="x">Calculate</button></div>
+<p id="lab6-out" class="msg mono" role="status"></p></div></div></section><section class="screen" id="scr-phone"><h2>Phone App</h2><div class="phone reveal"><h3>SHONA (demo)</h3><div class="scr" id="phone-scr">
+<p><span class="pill">Today</span> Client Kickoff (demo) 60 min — summary ready, 12 decisions.</p>
+<p class="mut">18 action items · 6 speakers · accuracy demo 96%</p>
+<button class="btn lime" id="phone-done">Mark top action done</button><p id="phone-out" class="msg" role="status"></p></div>
+<div class="phonenav"><button data-ptab="Today" class="on">Today</button><button data-ptab="Meetings">Meetings</button><button data-ptab="Actions">Actions</button><button data-ptab="More">More</button></div></div>
+<p class="mut" style="text-align:center">Working tabs: Today / Meetings / Actions / More.</p></section><section class="screen" id="scr-letters"><h2>EN / বাংলা Letters</h2><div class="grid">
+<div class="card wave-card reveal"><h3>English (demo)</h3><p class="mut">Hello team — Client Kickoff (demo) summary is ready: 60 minutes, 6 speakers, 12 decisions, 18 action items with owners. This month SHONA transcribed 45,600 of 48,000 meetings (95%) and saved 16,000 hours of manual notes.</p></div>
+<div class="card wave-card reveal"><h3>বাংলা (demo)</h3><p class="mut">আসসালামু আলাইকুম টিম — Client Kickoff (demo) সারাংশ তৈরি: ৬০ মিনিট, ৬ জন বক্তা, ১২টি সিদ্ধান্ত, ১৮টি action item মালিকসহ। এই মাসে SHONA 48,000 মিটিংয়ের 45,600টি transcribe করেছে (95%) এবং 16,000 ঘণ্টা manual note-এর সময় বাঁচিয়েছে।</p></div>
+<div class="card wave-card reveal"><h3>Same figures, both languages</h3><p class="mut">48,000 meetings · 36,000 meeting-hours · EN 28,800 (60%), Bangla 14,400 (30%), mixed 4,800 (10%) · 144,000 actions, 108,000 done (75%) · 38,400 summaries shared (80%).</p></div></div></section><section class="screen" id="scr-quote"><h2>Quote Builder</h2><div class="card wave-card reveal"><h3>Team plan quote (demo)</h3>
+<p class="mut">$15 per seat per month. 100 seats = $1,500/mo. Demo code SHONA10 takes 10% off = $1,350. Workspace seat limit 6,000 (6,000 × $15 = $90,000 MRR demo).</p>
+<div class="tools"><label>Seats <input id="qt-seats" type="number" value="100"></label><input id="qt-code" placeholder="Demo code (SHONA10)"><button class="btn lime" id="qt-go">Build quote</button></div>
+<p id="qt-out" class="msg mono" role="status"></p></div></section><section class="screen" id="scr-workspaces"><h2>Workspaces</h2><div class="grid"><div class="card wave-card reveal"><h3>Client workspaces</h3><p class="mut">Agencies keep one workspace per client — transcripts, templates and permissions never leak across.</p></div><div class="card wave-card reveal"><h3>Seat limit guard</h3><p class="mut">Workspace seat limit 6,000 in this demo. Requests above the limit are refused with the maths shown.</p></div><div class="card wave-card reveal"><h3>Roles</h3><p class="mut">Admin, member and guest seats; only admins change consent and retention rules.</p></div></div><div class="card wave-card reveal"><h3>Seat check (guarded)</h3>
+<div class="tools"><label>Total seats requested <input id="seat-workspaces-n" type="number" value="6100"></label><button class="btn lime" id="seat-workspaces-go">Check seats</button></div>
+<p class="mut">Demo workspace limit 6,000 seats at $15/seat/month = $90,000 MRR demo. Over-seat-limit requests are refused.</p>
+<p id="seat-workspaces-out" class="msg" role="status"></p></div></section><section class="screen" id="scr-billing"><h2>Billing & Seats</h2><div class="grid"><div class="card wave-card reveal"><h3>Plan (demo)</h3><p class="mut">$15 per seat per month × 6,000 seats = $90,000 MRR demo. 100 seats = $1,500/mo; demo code SHONA10 = $1,350.</p></div><div class="card wave-card reveal"><h3>Seats</h3><p class="mut">8 meetings per seat a month. Over-seat-limit requests are refused, never silently billed.</p></div><div class="card wave-card reveal"><h3>Demo rails</h3><p class="mut">bKash/Nagad shown as demo checkout rails only. No real payment is taken in this kit.</p></div></div><div class="card wave-card reveal"><h3>Seat check (guarded)</h3>
+<div class="tools"><label>Total seats requested <input id="seat-billing-n" type="number" value="6100"></label><button class="btn lime" id="seat-billing-go">Check seats</button></div>
+<p class="mut">Demo workspace limit 6,000 seats at $15/seat/month = $90,000 MRR demo. Over-seat-limit requests are refused.</p>
+<p id="seat-billing-out" class="msg" role="status"></p></div></section><section class="screen" id="scr-pricing"><h2>Kit Pricing & Checkout</h2><div class="grid">
+<div class="card wave-card reveal"><h3>SHONA kit — <span class="mono" data-price>$87</span></h3>
+<p class="mut">Launch Offer −20% in shop: $87 → <b class="mono">$69.60</b>. Demo code SHONA10 → <b class="mono">$62.64</b>. At demo rate 124: $87 = ৳10,788, $69.60 = ৳8,630.</p>
+<p class="mut">24 screens, HTML kit. Agency/Business licence includes full source code. Figma file in preparation for this kit. Buyer customization guide included with delivery. No fake reviews.</p></div>
+<div class="card wave-card reveal"><h3>Demo checkout</h3>
+<div class="tools"><input id="ck-email" placeholder="you@example.com"><input id="ck-phone" placeholder="BD mobile 01XXXXXXXXX"><input id="ck-code" placeholder="Demo code SHONA10"></div>
+<div class="tools"><select id="ck-pay"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select>
+<button class="btn ghost" id="ck-apply">Apply code</button><button class="btn lime" id="ck-pay-btn">Pay $69.60 (demo)</button></div>
+<p id="ck-out" class="msg" role="status"></p><p class="mut">No real payment is taken. bKash/Nagad/card are demo rails only.</p></div></div></section><section class="screen" id="scr-settings"><h2>Settings, Help & Sign-In</h2><div class="grid">
+<div class="card wave-card reveal"><h3>Workspace settings</h3>
+<p class="mut">Consent announcement on, redaction on, retention 12 months (demo). Recording without consent is always refused.</p>
+<label><input type="checkbox" id="mascot-toggle" checked> Show signature mascot</label>
+<p class="mut">Or delete the one marked FORGE SIGNATURE MASCOT code block — nothing else breaks.</p></div>
+<div class="card wave-card reveal"><h3>Demo sign-in</h3>
+<div class="tools"><input id="si-email" placeholder="you@example.com"><input id="si-code" placeholder="One-time code (demo: 238238)"><button class="btn" id="si-go">Sign in (demo)</button></div>
+<p id="si-out" class="msg" role="status"></p></div>
+<div class="card wave-card reveal"><h3>Help</h3><p class="mut">Ctrl+K opens the 24-screen directory. Dark/light, USD/BDT (rate 124) and EN/Bangla toggles persist. CUSTOMIZE block at the top of the file gathers brand, logo, fonts, prices and colours — buyer customization guide included with delivery.</p></div></div></section>
+</main></div>
+<div class="buybar"><span>SHONA kit</span><b>$87 → $69.60</b><span class="mut">Launch Offer −20%</span><div class="sp" style="flex:1"></div><button class="btn lime" data-goto="pricing">Buy (demo)</button></div>
+<footer>SHONA — original fictional brand, people and figures. Demo data labelled demo. No fake reviews. Figma file in preparation for this kit. Agency/Business licence includes full source code. Buyer customization guide included with delivery.</footer>
+<div class="modal" id="dir" role="dialog" aria-label="Screen directory"><div class="modalbox">
+<h3>24-screen directory</h3><div class="tools"><input id="dir-q" placeholder="Search screens…" style="flex:1"><button class="btn ghost" id="dir-close">Close</button></div>
+<button class="diritem" data-goto="overview">▥ Overview</button><button class="diritem" data-goto="meetings">▤ Meetings Register</button><button class="diritem" data-goto="live">● Live Recording</button><button class="diritem" data-goto="transcript">☰ Transcript Detail</button><button class="diritem" data-goto="summary">✦ Summary & Decisions</button><button class="diritem" data-goto="actions">✓ Action Items</button><button class="diritem" data-goto="speakers">◎ Speakers & Teams</button><button class="diritem" data-goto="templates">▦ Templates</button><button class="diritem" data-goto="calendar">▦ Calendar & Bot Join</button><button class="diritem" data-goto="search">⌕ Search Archive</button><button class="diritem" data-goto="clips">✂ Clips & Highlights</button><button class="diritem" data-goto="languages">অ Languages EN / বাংলা</button><button class="diritem" data-goto="consent">🛡 Consent & Privacy</button><button class="diritem" data-goto="sharing">➤ Sharing & Permissions</button><button class="diritem" data-goto="integrations">⬡ Integrations & API</button><button class="diritem" data-goto="analytics">▥ Analytics</button><button class="diritem" data-goto="labs">∑ Shona Labs</button><button class="diritem" data-goto="phone">▯ Phone App</button><button class="diritem" data-goto="letters">✉ EN / বাংলা Letters</button><button class="diritem" data-goto="quote">◆ Quote Builder</button><button class="diritem" data-goto="workspaces">◇ Workspaces</button><button class="diritem" data-goto="billing">৳ Billing & Seats</button><button class="diritem" data-goto="pricing">✦ Kit Pricing & Checkout</button><button class="diritem" data-goto="settings">⚙ Settings, Help & Sign-In</button>
+</div></div>
+<!-- ===== FORGE SIGNATURE MASCOT START — removable: hide in Settings or delete this whole block ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature mascot (removable)">◆</div>
+<!-- ===== FORGE SIGNATURE MASCOT END ===== -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function goto(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.goto===id));
+ $('#dir').classList.remove('on');window.scrollTo({top:0,behavior:'smooth'});reveal();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)goto(g.dataset.goto);});
+function reveal(){$$('.reveal').forEach(el=>el.classList.add('vis'));}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.08});
+ $$('.reveal').forEach(el=>io.observe(el));}else reveal();setTimeout(reveal,600);
+// animated counters
+$$('[data-count]').forEach(el=>{const target=+el.dataset.count;let n=0;const step=Math.max(1,Math.round(target/40));
+ const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t);}el.textContent=n.toLocaleString();},24);});
+// toggles
+function setTheme(t){document.documentElement.dataset.theme=t;store.set('shona-theme',t);$('#theme-btn').textContent=t==='dark'?'☀ Light':'🌙 Dark';}
+setTheme(store.get('shona-theme')||'light');
+$('#theme-btn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+let cur=store.get('shona-currency')||'USD';
+function setCur(c){cur=c;store.set('shona-currency',c);$('#cur-btn').textContent=c==='USD'?'USD $ · rate 124':'BDT ৳ · rate 124';
+ $$('[data-price]').forEach(el=>el.textContent=c==='USD'?'$87':'৳10,788');}
+setCur(cur);$('#cur-btn').onclick=()=>setCur(cur==='USD'?'BDT':'USD');
+let lang=store.get('shona-lang')||'en';
+function setLang(l){lang=l;store.set('shona-lang',l);$('#lang-btn').textContent=l==='en'?'EN / বাংলা':'বাংলা / EN';
+ $$('[data-en]').forEach(el=>el.textContent=l==='en'?el.dataset.en:el.dataset.bn);}
+setLang(lang);$('#lang-btn').onclick=()=>setLang(lang==='en'?'bn':'en');
+// directory Ctrl+K
+$('#dir-btn').onclick=()=>{$('#dir').classList.add('on');$('#dir-q').focus();};
+$('#dir-close').onclick=()=>$('#dir').classList.remove('on');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#dir').classList.add('on');$('#dir-q').focus();}
+ if(e.key==='Escape')$('#dir').classList.remove('on');});
+$('#dir-q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
+ $$('.diritem').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none');});
+// pointer 3D tilt orb + card tilt/light + sparkle
+const orb=$('#orb');
+if(orb&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ orb.parentElement.addEventListener('pointermove',e=>{const r=orb.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  orb.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;});
+ orb.parentElement.addEventListener('pointerleave',()=>orb.style.transform='');}
+$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ c.style.transform=`perspective(700px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-2px)`;
+ c.style.boxShadow=`${-x*18}px ${14-y*10}px 40px rgba(24,183,214,.28)`;});
+ c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.boxShadow='';});});
+document.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const s=document.createElement('span');s.className='spark';s.textContent='✦';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),750);});
+// registers
+const REG={"meetings": [["MTG-23801", "Client Kickoff (demo) \u2014 60 min, 6 speakers, 12 decisions, 18 action items", "Transcribed", 60], ["MTG-23802", "Weekly Sales Standup (demo) \u2014 EN, summary shared", "Shared", 45], ["MTG-23803", "Design Review (demo) \u2014 Bangla + EN mixed, clips cut", "Transcribed", 45], ["MTG-23804", "Hiring Panel (demo) \u2014 consent pending, bot held", "Consent pending", 30], ["MTG-23805", "Vendor Call (demo) \u2014 no consent, recording refused", "Refused", 0]], "transcript": [["TRN-23801", "Client Kickoff transcript (demo) \u2014 EN/Bangla, 96% accuracy demo", "Ready", 60], ["TRN-23802", "Sales Standup transcript (demo) \u2014 speaker labels on", "Ready", 45], ["TRN-23803", "Design Review transcript (demo) \u2014 mixed EN+Bangla", "Review", 45], ["TRN-23804", "Support Sync transcript (demo) \u2014 redaction queued", "Redacting", 30], ["TRN-23805", "Failed capture (demo) \u2014 no consent, nothing stored", "Refused", 0]], "actions": [["ACT-23801", "Send revised proposal (demo) \u2014 owner: Team Lead, due Friday", "Open", 18], ["ACT-23802", "Share kickoff summary (demo) \u2014 owner: Project Manager", "Done", 12], ["ACT-23803", "Book follow-up demo (demo) \u2014 owner: Sales Rep", "Open", 6], ["ACT-23804", "Approve budget note (demo) \u2014 owner: Finance Lead", "In progress", 4], ["ACT-23805", "Archive transcript (demo) \u2014 owner: Ops", "Done", 2]], "templates": [["TPL-23801", "Client Kickoff template (demo) \u2014 decisions, risks, 18 actions", "Live", 4800], ["TPL-23802", "Weekly Standup template (demo) \u2014 blockers first", "Live", 9600], ["TPL-23803", "Sales Call template (demo) \u2014 objections + next step", "Live", 7200], ["TPL-23804", "Hiring Panel template (demo) \u2014 consent note built in", "Draft", 0], ["TPL-23805", "Retro template (demo) \u2014 EN/Bangla headings", "Live", 2400]], "clips": [["CLP-23801", "Kickoff decision clip (demo) \u2014 12:40\u201313:25, shared to team", "Shared", 45], ["CLP-23802", "Budget approval clip (demo) \u2014 31:10\u201331:55", "Ready", 45], ["CLP-23803", "Bangla client quote clip (demo) \u2014 08:05\u201308:40", "Ready", 35], ["CLP-23804", "Objection handling clip (demo) \u2014 sales training", "Draft", 60], ["CLP-23805", "Old highlight (demo) \u2014 archived after quarter", "Archived", 30]], "integrations": [["INT-23801", "Calendar sync (demo) \u2014 bot joins invited meetings", "Live", 48000], ["INT-23802", "CRM note push (demo) \u2014 summary + actions to deal", "Live", 38400], ["INT-23803", "Storage export (demo) \u2014 transcript + summary files", "Live", 45600], ["INT-23804", "Webhook: summary.ready (demo) \u2014 signed payload", "Live", 38400], ["INT-23805", "API keys (demo) \u2014 workspace scoped, rotatable", "Draft", 0]]};
+function renderReg(k){const q=($('#'+k+'-q').value||'').toLowerCase(),f=$('#'+k+'-f').value;
+ const rows=REG[k].filter(r=>(!f||r[2]===f)&&(r[0]+' '+r[1]).toLowerCase().includes(q));
+ $('#'+k+'-table').innerHTML=rows.length?'<table><tr><th>ID</th><th>Detail</th><th>Status</th><th>Value</th><th></th></tr>'+
+  rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="pill">${r[2]}</span></td><td class="mono">${r[3].toLocaleString()}</td><td><button class="btn ghost" data-adv="${k}:${r[0]}">Advance</button></td></tr>`).join('')+'</table>'
+  :'<p class="mut">Honest empty state — no rows match. Nothing is hidden; clear the search or filter.</p>';}
+Object.keys(REG).forEach(k=>{renderReg(k);
+ $('#'+k+'-q').addEventListener('input',()=>renderReg(k));
+ $('#'+k+'-f').addEventListener('change',()=>renderReg(k));});
+document.addEventListener('click',e=>{
+ const adv=e.target.closest('[data-adv]'),add=e.target.closest('[data-add]'),
+ sort=e.target.closest('[data-sort]'),csv=e.target.closest('[data-csv]');
+ if(adv){const[k,id]=adv.dataset.adv.split(':');const r=REG[k].find(x=>x[0]===id);
+  const flow=['Scheduled','Recording','Transcribed','Shared','Queued','Redacting','Review','Ready','Open','In progress','Done','Draft','Live'];
+  const i=flow.indexOf(r[2]);if(i>=0&&i<flow.length-1)r[2]=flow[i+1];
+  $('#'+k+'-msg').textContent=id+' advanced to '+r[2]+' (demo).';$('#'+k+'-msg').className='msg ok';renderReg(k);}
+ if(add){const k=add.dataset.add,id=$('#'+k+'-newid').value.trim(),name=$('#'+k+'-newname').value.trim(),amt=parseFloat($('#'+k+'-newamt').value);
+  const m=$('#'+k+'-msg');
+  if(!id||!name||isNaN(amt)){m.textContent='Refused: empty field — ID, name and value are all required.';m.className='msg err';return;}
+  if(REG[k].some(r=>r[0]===id)){m.textContent='Refused: duplicate ID '+id+' already exists.';m.className='msg err';return;}
+  REG[k].push([id,name+' (demo)','Draft',amt]);m.textContent='Added '+id+' (demo).';m.className='msg ok';renderReg(k);}
+ if(sort){const k=sort.dataset.sort;REG[k].sort((a,b)=>b[3]-a[3]);renderReg(k);
+  $('#'+k+'-msg').textContent='Sorted by value, highest first.';$('#'+k+'-msg').className='msg ok';}
+ if(csv){const k=csv.dataset.csv;const txt='id,detail,status,value\n'+REG[k].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=k+'-demo.csv';a.click();}catch(err){}
+  $('#'+k+'-msg').textContent='Export CSV ready: '+REG[k].length+' rows (demo).';$('#'+k+'-msg').className='msg ok';}});
+// live recording consent guard
+let recording=false;
+$('#lv-go').onclick=()=>{const out=$('#lv-out');
+ if(!$('#lv-title').value.trim()){out.textContent='Refused: empty meeting title.';out.className='msg err';return;}
+ if(!$('#lv-consent').checked){out.textContent='Refused: recording without consent — nothing is stored.';out.className='msg err';return;}
+ if(recording){out.textContent='Refused: duplicate recording — already recording this meeting.';out.className='msg err';return;}
+ recording=true;out.textContent='Recording (demo) — consent confirmed, live transcript running, accuracy demo 96%.';out.className='msg ok';};
+$('#lv-stop').onclick=()=>{const out=$('#lv-out');
+ if(!recording){out.textContent='Refused: nothing is recording yet.';out.className='msg err';return;}
+ recording=false;out.textContent='Stopped (demo) — summary ready: 12 decisions, 18 action items, shared to 6 speakers.';out.className='msg ok';};
+// calendar duplicate meeting + invalid email
+const seenMeetings=new Set(['MTG-23801']);
+$('#cal-go').onclick=()=>{const out=$('#cal-out'),id=$('#cal-id').value.trim();
+ if(!id||!$('#cal-title').value.trim()){out.textContent='Refused: empty field — meeting ID and title required.';out.className='msg err';return;}
+ if(seenMeetings.has(id)){out.textContent='Refused: duplicate meeting '+id+' already exists.';out.className='msg err';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#cal-email').value.trim())){out.textContent='Refused: invalid email for the invite.';out.className='msg err';return;}
+ seenMeetings.add(id);out.textContent='Meeting '+id+' scheduled (demo) — bot will join and ask consent first.';out.className='msg ok';};
+// search archive
+$('#se-go').onclick=()=>{const out=$('#se-out'),q=$('#se-q').value.trim().toLowerCase();
+ if(!q){out.textContent='Refused: empty transcript search — type a word first.';out.className='msg err';return;}
+ const hits=[['31:10','Client Kickoff (demo)','বাজেট অনুমোদিত — budget approved, owner assigned.'],
+             ['12:40','Client Kickoff (demo)','Decision: launch date locked, budget approved.'],
+             ['08:05','Design Review (demo)','Budget for the Bangla summary template confirmed.']]
+  .filter(h=>h.join(' ').toLowerCase().includes(q));
+ out.innerHTML=hits.length?hits.map(h=>`<div class="tline"><span class="ts">${h[0]}</span><span class="who">${h[1]}</span><p>${h[2]}</p></div>`).join('')
+  :'<p class="mut">Honest empty state — no transcript lines match “'+q+'” (demo).</p>';
+ out.className='msg ok';};
+// action owner guard
+$('#ai-go').onclick=()=>{const out=$('#ai-out');
+ if(!$('#ai-title').value.trim()){out.textContent='Refused: empty action title.';out.className='msg err';return;}
+ if(!$('#ai-owner').value.trim()){out.textContent='Refused: action item without owner — assign someone first.';out.className='msg err';return;}
+ out.textContent='Action assigned to '+$('#ai-owner').value.trim()+' (demo) — joins 144,000 monthly action items.';out.className='msg ok';};
+// clip guard
+$('#cl-go').onclick=()=>{const out=$('#cl-out'),a=parseFloat($('#cl-start').value),b=parseFloat($('#cl-end').value);
+ if(isNaN(a)||isNaN(b)||a<0){out.textContent='Refused: clip times must be non-negative seconds.';out.className='msg err';return;}
+ if(b<=a){out.textContent='Refused: clip end before start — end must be after start.';out.className='msg err';return;}
+ out.textContent='Clip cut (demo) — '+(b-a)+' seconds, ready to share.';out.className='msg ok';};
+// sharing invite
+$('#sh-go').onclick=()=>{const out=$('#sh-out');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#sh-email').value.trim())){out.textContent='Refused: invalid email — invite not sent.';out.className='msg err';return;}
+ out.textContent='Invite sent (demo) as '+$('#sh-role').value+' — summary only, raw transcript stays private.';out.className='msg ok';};
+// seat limit (workspaces + billing share ids per screen render; guard both)
+document.addEventListener('click',e=>{if(!/^seat-(workspaces|billing)-go$/.test(e.target.id))return;
+ const scr=e.target.closest('.screen'),out=scr.querySelector('.msg'),n=parseInt(scr.querySelector('input[type=number]').value)||0;
+ if(n<1){out.textContent='Refused: seats must be at least 1.';out.className='msg err';return;}
+ if(n>6000){out.textContent='Refused: over-seat-limit — demo workspace limit is 6,000 seats, you asked for '+n.toLocaleString()+'.';out.className='msg err';return;}
+ out.textContent=n.toLocaleString()+' seats fit (demo) — $'+(n*15).toLocaleString()+'/month at $15/seat.';out.className='msg ok';});
+// labs
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(!b)return;
+ const i=b.dataset.lab,a=parseFloat($('#lab'+i+'-a').value),c=parseFloat($('#lab'+i+'-b').value),out=$('#lab'+i+'-out');
+ if(isNaN(a)||isNaN(c)||a<0||c<=0){out.textContent='Refused: labs need non-negative numbers and a positive divisor.';out.className='msg err mono';return;}
+ if(b.dataset.unit==='%'&&a>c){out.textContent='Refused: numerator above denominator is impossible here.';out.className='msg err mono';return;}
+ const v=b.dataset.unit==='x'?a*c:a/c;
+ out.textContent='= '+(b.dataset.unit==='%'?(v*100).toFixed(2)+'%':b.dataset.unit==='x'?'$'+v.toLocaleString()+'/month':b.dataset.unit==='hrs'?v.toLocaleString()+' hours':v.toLocaleString()+' meetings/seat');
+ out.className='msg ok mono';});
+// analytics period
+document.addEventListener('click',e=>{const b=e.target.closest('[data-period]');if(!b)return;
+ const map={month:'Month: 48,000 meetings · 45,600 transcribed (95%) · 144,000 actions · 16,000 hours saved',
+ week:'Week: 12,000 meetings · 11,400 transcribed (95%) · 36,000 actions · 4,000 hours saved',
+ day:'Day: 1,600 meetings · 1,520 transcribed (95%) · 4,800 actions · 20 min saved per meeting'};
+ $('#an-out').textContent=map[b.dataset.period];});
+// phone
+let phoneDone=false;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ptab]');if(!t)return;
+ $$('[data-ptab]').forEach(x=>x.classList.toggle('on',x===t));
+ const scr=$('#phone-scr'),name=t.dataset.ptab;
+ if(name==='Today')scr.innerHTML='<p><span class="pill">Today</span> Client Kickoff (demo) 60 min — summary ready, 12 decisions.</p><p class="mut">18 action items · 6 speakers · accuracy demo 96%</p><button class="btn lime" id="phone-done">Mark top action done</button><p id="phone-out" class="msg" role="status"></p>';
+ else if(name==='Meetings')scr.innerHTML='<p class="mut">48,000 meetings/month (demo). Next: Weekly Sales Standup — bot joins with consent.</p>';
+ else if(name==='Actions')scr.innerHTML='<p class="mut">'+(phoneDone?'Top action done ✓ — 108,000 of 144,000 completed (75%).':'144,000 action items · 108,000 completed (75%) · 3 per meeting.')+'</p>';
+ else scr.innerHTML='<p class="mut">EN 60% · Bangla 30% · mixed 10% · consent-first recording · summaries shared 80%.</p>';
+ bindPhone();});
+function bindPhone(){const b=$('#phone-done');if(!b)return;b.onclick=()=>{const out=$('#phone-out');
+ if(phoneDone){out.textContent='Refused: already done — no double-complete (demo).';out.className='msg err';return;}
+ phoneDone=true;out.textContent='Action done (demo) — owner notified, summary updated.';out.className='msg ok';};}
+bindPhone();
+// quote
+$('#qt-go').onclick=()=>{const out=$('#qt-out'),n=parseInt($('#qt-seats').value)||0,code=$('#qt-code').value.trim().toUpperCase();
+ if(n<1){out.textContent='Refused: seats must be at least 1.';out.className='msg err mono';return;}
+ if(n>6000){out.textContent='Refused: over-seat-limit — demo workspace limit is 6,000 seats.';out.className='msg err mono';return;}
+ if(code&&code!=='SHONA10'){out.textContent='Refused: bad quote code.';out.className='msg err mono';return;}
+ let total=n*15;const base=total;if(code==='SHONA10')total*=0.9;
+ out.textContent=`Quote: ${n.toLocaleString()} seats × $15 = $${base.toLocaleString()}${code?' → SHONA10 −10% = $'+total.toLocaleString():''} / month (demo)`;
+ out.className='msg ok mono';};
+// checkout
+let ckApplied=false,ckPaid=false;
+$('#ck-apply').onclick=()=>{const out=$('#ck-out'),code=$('#ck-code').value.trim().toUpperCase();
+ if(ckApplied){out.textContent='Refused: double coupon — SHONA10 already applied.';out.className='msg err';return;}
+ if(code!=='SHONA10'){out.textContent='Refused: bad coupon code.';out.className='msg err';return;}
+ ckApplied=true;$('#ck-pay-btn').textContent='Pay $62.64 (demo)';
+ out.textContent='SHONA10 applied: $87 → $69.60 Launch Offer −20% → $62.64 (demo).';out.className='msg ok';};
+$('#ck-pay-btn').onclick=()=>{const out=$('#ck-out');
+ if(ckPaid){out.textContent='Refused: double-pay — this demo order is already paid.';out.className='msg err';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#ck-email').value.trim())){out.textContent='Refused: invalid email.';out.className='msg err';return;}
+ if(!/^01[3-9]\d{8}$/.test($('#ck-phone').value.trim())){out.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX.';out.className='msg err';return;}
+ ckPaid=true;out.textContent='Demo checkout complete — '+(ckApplied?'$62.64':'$69.60')+' via '+$('#ck-pay').value+'. No real payment taken. Buyer customization guide included with delivery.';
+ out.className='msg ok';};
+// sign-in + mascot
+$('#si-go').onclick=()=>{const out=$('#si-out');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#si-email').value.trim())){out.textContent='Refused: invalid email.';out.className='msg err';return;}
+ if($('#si-code').value.trim()!=='238238'){out.textContent='Refused: wrong demo one-time code.';out.className='msg err';return;}
+ out.textContent='Signed in (demo). Welcome to SHONA.';out.className='msg ok';};
+const mt=$('#mascot-toggle');
+if(mt)mt.onchange=()=>{$('#mascot').style.display=mt.checked?'grid':'none';};
+</script></body></html>

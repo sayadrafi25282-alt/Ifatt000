@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MISTRI — Field Service &amp; Home Repair Dispatch OS UI Kit</title>
+<meta name="description" content="MISTRI field service and home repair dispatch dashboard UI kit (demo). Right mistri. Right door. Right on time.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: MISTRI   Logo text: MISTRI ⚒   Tagline: Right mistri. Right door. Right on time.
+  Fonts: Archivo (display) + Manrope (UI) + Hind Siliguri (Bangla) + JetBrains Mono (numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code MISTRI10 −10% = $62.64
+  Demo figures: 12,000 bookings/mo · 10,800 completed (90.0%) · 120 technicians · $702,000/mo revenue
+                2,400 plan subscribers × $20 = $48,000/mo · hero JOB-2241 quote $80 · warranty 90 days
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#fff7e8; --panel:#fffdf6; --panel2:#ffeecf; --ink:#1d2422; --mut:#5c665f;
+  --teal:#073b3a; --teal2:#0b5a57; --orange:#ff6b1a; --yellow:#ffc531; --mint:#0e9f7a; --mintbg:#d8f5ec;
+  --bad:#c22727; --badbg:#ffe3e3; --line:#1d2422; --glass:rgba(255,253,246,.94);
+  --shadow:6px 6px 0 var(--ink); --radius:22px;
+  --font:'Manrope','Hind Siliguri',system-ui,sans-serif;
+  --disp:'Archivo','Hind Siliguri',sans-serif; --mono:'JetBrains Mono',monospace;
+  /* demo prices: kit $87 → $69.60 Launch −20% → $62.64 with MISTRI10 */
+}
+[data-theme="dark"]{
+  --bg:#06201f; --panel:#0a2e2c; --panel2:#0f3d3a; --ink:#fdf3dc; --mut:#b9c9bd;
+  --teal:#ffc531; --teal2:#2ec4a6; --orange:#ff8a3d; --yellow:#ffc531; --mint:#2ec4a6; --mintbg:#0c2e28;
+  --bad:#ff8a8a; --badbg:#3d1220; --line:#fdf3dc; --glass:rgba(6,32,31,.94);
+  --shadow:6px 6px 0 rgba(0,0,0,.55);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .3s,color .3s;font-size:15px;
+ background-image:radial-gradient(circle,var(--panel2) 1.6px,transparent 1.7px);background-size:26px 26px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 13px;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--yellow);outline-offset:1px}
+.mono{font-family:var(--mono)} .mut{color:var(--mut)} .orange{color:var(--orange)} .mint{color:var(--mint)} .teal{color:var(--teal)}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.01em}
+.hazard{height:14px;border-radius:8px;border:2px solid var(--line);
+ background:repeating-linear-gradient(45deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+[data-theme="dark"] .hazard{background:repeating-linear-gradient(45deg,var(--yellow) 0 14px,#06201f 14px 28px)}
+/* left toolbelt rail */
+.toolbelt{position:fixed;left:0;top:0;bottom:0;width:236px;z-index:70;background:var(--teal);color:#fff7e8;
+ border-right:2px solid var(--line);display:flex;flex-direction:column;padding:0 12px 16px;overflow-y:auto;scrollbar-width:thin}
+[data-theme="dark"] .toolbelt{background:#041817;color:#fdf3dc}
+.toolbelt .hazard{margin:0 -12px 14px;border:0;border-radius:0;height:16px;flex:none}
+.logo{font-family:var(--disp);font-weight:900;font-size:30px;letter-spacing:.03em;color:#fff7e8;white-space:nowrap}
+.logo i{font-style:normal;color:var(--orange)}
+.toolbelt .tag{font-size:12.5px;opacity:.85;margin:2px 0 14px;line-height:1.45}
+.toolbelt .grp{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--yellow);margin:14px 6px 5px;font-weight:700}
+.toolbelt button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;padding:8px 11px;border-radius:13px;
+ font-size:13.5px;font-weight:700;color:#e9f2e4;border:2px solid transparent;white-space:nowrap}
+.toolbelt button:hover{background:rgba(255,247,232,.12)}
+.toolbelt button.on{background:var(--orange);color:#fff;border-color:var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+.toolbelt .railfoot{margin-top:auto;padding-top:14px;font-size:12px;opacity:.85}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(14px);border-bottom:2px solid var(--line);margin-left:236px}
+.toprow{display:flex;align-items:center;gap:10px;max-width:1120px;margin:0 auto;padding:10px 18px}
+.toprow .crumb{font-weight:800;font-family:var(--disp)}
+.cmd{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cmd .searchbox{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;background:var(--panel);padding:7px 13px;font-size:13px;color:var(--mut);box-shadow:3px 3px 0 var(--line)}
+kbd{font-family:var(--mono);font-size:11px;border:1.5px solid var(--line);border-radius:6px;padding:1px 5px;background:var(--panel2);color:var(--ink)}
+.iconbtn{min-width:38px;height:38px;padding:0 11px;border:2px solid var(--line);border-radius:999px;background:var(--panel);font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:3px 3px 0 var(--line)}
+.wrap{max-width:1120px;margin:0 auto 0 236px;padding:0 22px 110px;position:relative;z-index:1}
+.screen{display:none;padding-top:28px}
+.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shead{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:16px}
+.shead h2{font-size:clamp(27px,4vw,40px);font-weight:800}
+.shead p{color:var(--mut);max-width:700px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:18px;position:relative;
+ box-shadow:var(--shadow);transition:transform .25s}
+.card:hover{transform:translate(-2px,-2px)}
+.card h3{font-size:16.5px;margin-bottom:6px}
+.kpi .lab{font-size:12px;color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-family:var(--disp);font-size:29px;font-weight:800;margin:4px 0}
+.kpi .sub{font-size:13px;color:var(--mut)}
+.bar{height:12px;background:var(--panel2);border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--orange) 0 10px,var(--yellow) 10px 20px);transition:width .8s ease}
+.barrow{display:grid;grid-template-columns:180px 1fr 150px;gap:10px;align-items:center;margin:9px 0;font-size:13.5px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 17px;background:var(--teal);color:#fff7e8;font-weight:800;font-size:14px;
+ border:2px solid var(--line);border-radius:999px;box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+[data-theme="dark"] .btn{color:#06201f}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.orangeb{background:var(--orange);color:#fff}
+.btn.yellowb{background:var(--yellow);color:#1d2422}
+.btn.ghost{background:var(--panel);color:var(--ink)}
+.btn.sm{padding:6px 13px;font-size:12.5px;box-shadow:3px 3px 0 var(--line)}
+.chip{display:inline-block;padding:3px 11px;background:var(--panel2);border:1.5px solid var(--line);border-radius:999px;font-size:12px;font-weight:800}
+.chip.ok{background:var(--mintbg);color:var(--mint)} .chip.bad{background:var(--badbg);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1.5px dashed var(--mut);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.tools{display:grid;grid-template-columns:2fr 1fr auto auto;gap:8px;margin-bottom:12px}
+.addrow{display:grid;grid-template-columns:1fr 2fr 1fr auto;gap:8px;margin-top:12px}
+.msg{min-height:22px;font-size:13.5px;font-weight:800;margin-top:10px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.02;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero h1 .hl{background:var(--yellow);color:#1d2422;padding:0 10px;border:2px solid var(--line);border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* 3D dispatch route board centrepiece */
+.boardWrap{perspective:1000px;position:relative;padding:14px 4px}
+.board{background:var(--teal);color:#fff7e8;border:2px solid var(--line);border-radius:26px;box-shadow:10px 10px 0 var(--line);
+ padding:20px;transform-style:preserve-3d;transition:transform .25s ease;position:relative;overflow:hidden}
+[data-theme="dark"] .board{background:#0a2e2c;color:#fdf3dc}
+.board h3{color:var(--yellow);font-size:15px;letter-spacing:.04em}
+.jobcard{background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:11px 14px;margin-top:11px;
+ display:flex;justify-content:space-between;gap:10px;align-items:center;box-shadow:4px 4px 0 rgba(0,0,0,.35);transform:translateZ(28px)}
+.jobcard b{font-family:var(--disp)}
+.pin{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);
+ background:var(--orange);color:#fff;border:2px solid var(--line);font-size:14px;flex:none}
+.pin span{transform:rotate(45deg)}
+.route{border-top:3px dotted var(--yellow);margin:14px 6px 2px;position:relative}
+.floatChip{position:absolute;padding:7px 13px;background:var(--glass);border:2px solid var(--line);border-radius:999px;
+ font-weight:800;font-size:12.5px;box-shadow:4px 4px 0 var(--line);animation:floaty 4s ease-in-out infinite;z-index:3}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+.phone{width:min(300px,86vw);margin:0 auto;background:var(--teal);padding:12px;border:2px solid var(--line);border-radius:34px;box-shadow:var(--shadow)}
+.phoneScr{background:var(--panel);border-radius:24px;padding:16px;min-height:430px;display:flex;flex-direction:column;gap:10px}
+.phoneTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
+.phoneTab{padding:9px 4px;font-size:12px;font-weight:800;background:var(--panel2);color:var(--mut);border:2px solid var(--line);border-radius:12px}
+.phoneTab.on{background:var(--orange);color:#fff}
+.dir{position:fixed;inset:0;z-index:90;background:rgba(7,59,58,.72);display:none;place-items:start center;padding:70px 16px}
+.dir.on{display:grid}
+.dirBox{background:var(--panel);max-width:760px;width:100%;padding:20px;max-height:76vh;overflow:auto;border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.dirGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
+.dirGrid button{text-align:left;padding:11px 13px;border:2px solid var(--line);border-radius:14px;background:var(--panel2);font-weight:700;font-size:13.5px}
+.buybar{position:fixed;right:18px;bottom:18px;z-index:65;background:var(--glass);border:2px solid var(--line);border-radius:999px;
+ padding:9px 10px 9px 18px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.spark{position:fixed;width:8px;height:8px;background:var(--yellow);border:1.5px solid var(--line);border-radius:50%;pointer-events:none;z-index:99}
+.letter{white-space:pre-wrap;font-size:14px;line-height:1.65}
+.check{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-size:14px}
+.check input{width:auto;margin-top:3px}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cal div{border:2px solid var(--line);border-radius:14px;padding:9px;background:var(--panel2);font-size:12.5px;font-weight:700}
+.cal div.hot{background:var(--yellow);color:#1d2422}
+footer{max-width:1120px;margin:0 auto 0 236px;padding:26px 22px 110px;color:var(--mut);font-size:13px;position:relative;z-index:1}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr}.cmd .searchbox span{display:none}.topbar .crumb{display:none}
+ .tools,.addrow{grid-template-columns:1fr 1fr}.barrow{grid-template-columns:110px 1fr 100px}
+ .wrap,footer{margin-left:0}.topbar{margin-left:0}
+ .toolbelt{top:auto;left:0;right:0;bottom:0;width:100vw;height:64px;flex-direction:row;align-items:center;
+  padding:6px 8px;overflow-x:auto;overflow-y:hidden;border-right:0;border-top:2px solid var(--line)}
+ .toolbelt .hazard,.toolbelt .logo,.toolbelt .tag,.toolbelt .grp,.toolbelt .railfoot{display:none}
+ .toolbelt button{width:auto;flex:none;padding:8px 11px}
+ .buybar{bottom:76px;right:10px;left:10px;justify-content:space-between}
+ table{font-size:12.5px} th:nth-child(3),td:nth-child(3){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}.floatChip{animation:none}
+}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/mistri-field-service-home-repair-dispatch-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="MISTRI — Field Service &amp; Home Repair Dispatch OS">
+<meta property="og:description" content="MISTRI field service and home repair dispatch dashboard UI kit (demo). Right mistri. Right door. Right on time.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/mistri-field-service-home-repair-dispatch-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p224.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "MISTRI — Field Service & Home Repair Dispatch OS", "description": "MISTRI field service and home repair dispatch dashboard UI kit (demo). Right mistri. Right door. Right on time.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p224.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/mistri-field-service-home-repair-dispatch-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+
+<nav class="toolbelt" id="dock" aria-label="Screens">
+<div class="hazard"></div>
+<div class="logo">MISTRI <i>⚒</i></div>
+<div class="tag" data-i18n="tag">Right mistri. Right door. Right on time. · demo data</div>
+<div class="grp">DISPATCH DESK</div><button data-go="overview" class="on"><span>⌂</span>Overview</button><button data-go="dispatch" class=""><span>⚒</span>Dispatch Board</button><button data-go="job" class=""><span>📍</span>Job Detail</button><div class="grp">BOOK & PLAN</div><button data-go="booking" class=""><span>✎</span>Booking & Quote</button><button data-go="schedule" class=""><span>▦</span>Schedule Calendar</button><button data-go="technicians" class=""><span>⚙</span>Technicians</button><button data-go="zones" class=""><span>➤</span>Zones & Routes</button><button data-go="services" class=""><span>☰</span>Services & Price Book</button><div class="grp">MONEY & PARTS</div><button data-go="estimates" class=""><span>▤</span>Estimates</button><button data-go="invoices" class=""><span>৳</span>Invoices & Payments</button><button data-go="plans" class=""><span>↻</span>Maintenance Plans</button><button data-go="parts" class=""><span>▣</span>Parts Inventory</button><div class="grp">CUSTOMERS</div><button data-go="customers" class=""><span>◉</span>Customers</button><button data-go="reviews" class=""><span>★</span>Reviews & Ratings</button><button data-go="warranty" class=""><span>⛨</span>Warranty & Rework</button><button data-go="notifications" class=""><span>✉</span>Notifications</button><div class="grp">INSIGHT</div><button data-go="reports" class=""><span>◔</span>Reports</button><button data-go="labs" class=""><span>ƒx</span>Labs</button><div class="grp">KIT & ACCOUNT</div><button data-go="phone" class=""><span>▯</span>Technician Phone App</button><button data-go="letters" class=""><span>✉</span>Letters EN/বাংলা</button><button data-go="pricing" class=""><span>৳</span>Pricing & Checkout</button><button data-go="settings" class=""><span>⚙</span>Settings</button><button data-go="help" class=""><span>?</span>Help & FAQ</button><button data-go="signin" class=""><span>➜</span>Demo Sign-In</button>
+<div class="railfoot">120 technicians · 480 jobs today<br>432 assigned · 48 unassigned</div>
+</nav>
+<header class="topbar"><div class="toprow">
+ <div class="crumb">⚒ Dispatch desk — today 480 jobs</div>
+ <div class="cmd">
+  <button class="searchbox" id="dirBtn"><span>All 24 screens</span><kbd>Ctrl+K</kbd></button>
+  <button class="iconbtn" id="langBtn" aria-label="Language">বাংলা</button>
+  <button class="iconbtn" id="curBtn" aria-label="Currency">৳ BDT</button>
+  <button class="iconbtn" id="themeBtn" aria-label="Theme">◐ Dark</button>
+ </div></div></header>
+<div class="dir" id="dir"><div class="dirBox"><h3>24-screen directory</h3>
+<p class="mut">Jump anywhere. Press Ctrl+K to open, Esc to close.</p>
+<div class="dirGrid" id="dirGrid"><button data-go="overview">⌂ Overview</button><button data-go="dispatch">⚒ Dispatch Board</button><button data-go="job">📍 Job Detail</button><button data-go="booking">✎ Booking & Quote</button><button data-go="schedule">▦ Schedule Calendar</button><button data-go="technicians">⚙ Technicians</button><button data-go="zones">➤ Zones & Routes</button><button data-go="services">☰ Services & Price Book</button><button data-go="estimates">▤ Estimates</button><button data-go="invoices">৳ Invoices & Payments</button><button data-go="plans">↻ Maintenance Plans</button><button data-go="parts">▣ Parts Inventory</button><button data-go="customers">◉ Customers</button><button data-go="reviews">★ Reviews & Ratings</button><button data-go="warranty">⛨ Warranty & Rework</button><button data-go="notifications">✉ Notifications</button><button data-go="reports">◔ Reports</button><button data-go="labs">ƒx Labs</button><button data-go="phone">▯ Technician Phone App</button><button data-go="letters">✉ Letters EN/বাংলা</button><button data-go="pricing">৳ Pricing & Checkout</button><button data-go="settings">⚙ Settings</button><button data-go="help">? Help & FAQ</button><button data-go="signin">➜ Demo Sign-In</button></div></div></div>
+<main class="wrap">
+<section class="screen on" id="scr-overview">
+<div class="hero"><div>
+<div class="eyebrow">Field service · home repair dispatch · demo</div>
+<h1>Right mistri.<br>Right door.<br><span class="hl">Right on time.</span></h1>
+<p class="mut" style="margin:16px 0;max-width:560px">MISTRI dispatches AC, plumbing, electrical, cleaning and appliance-repair jobs to the right technician, in the right zone, inside a promised slot — for home-service companies, field-service startups and agencies, including Bangladesh. All figures are original demo data.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn orangeb" data-go="dispatch">Open dispatch board — 480 today</button>
+<button class="btn ghost" data-go="job">Hero job JOB-2241</button>
+<button class="btn ghost" data-go="pricing">Get this kit — $87</button></div>
+<p class="mut" style="margin-top:12px;font-size:13px">12,000 bookings/mo · 10,800 completed (90.0%) · on-time arrival 95.0% · first-time fix 90.0%</p>
+</div>
+<div class="boardWrap"><div class="board tilt" id="routeBoard">
+<h3>⚒ TODAY'S ROUTE BOARD — <span data-count="480">480</span> JOBS</h3>
+<div class="jobcard"><span class="pin"><span>⚒</span></span><span><b>JOB-2241</b> AC deep service<br><span class="mut">Dhaka · 90-min slot · $80 quote</span></span><span class="chip ok">Assigned</span></div>
+<div class="route"></div>
+<div class="jobcard"><span class="pin"><span>📍</span></span><span><b>432 assigned</b> of 480 today<br><span class="mut">90.0% assigned · 48 still unassigned</span></span><span class="chip">90.0%</span></div>
+<div class="route"></div>
+<div class="jobcard"><span class="pin"><span>★</span></span><span><b>10,260 on-time</b> arrivals<br><span class="mut">95.0% of 10,800 completed jobs</span></span><span class="chip ok">95.0%</span></div>
+</div>
+<div class="floatChip" style="top:-2px;left:0">🔧 120 technicians</div>
+<div class="floatChip" style="bottom:30px;right:-2px;animation-delay:1.2s">$702,000/mo revenue</div>
+<div class="floatChip" style="bottom:-6px;left:10%;animation-delay:2s">★ 6,912 five-star reviews</div>
+</div></div>
+<div class="grid g4" style="margin-top:26px">
+<div class="card kpi tilt reveal"><div class="lab">Bookings / month</div><div class="val">12,000</div><div class="sub">480 per day × 25 days</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Completed</div><div class="val">10,800</div><div class="sub">90.0% of bookings</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Revenue / month</div><div class="val">$702,000</div><div class="sub">10,800 × $65 avg ticket</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Plan revenue</div><div class="val">$48,000</div><div class="sub">2,400 subscribers × $20/mo</div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card reveal"><h3>Where 12,000 bookings went</h3>
+<div class="barrow"><span>Completed</span><div class="bar"><i style="width:90%"></i></div><b class="mono">10,800 · 90.0%</b></div>
+<div class="barrow"><span>Cancelled</span><div class="bar"><i style="width:6%"></i></div><b class="mono">720 · 6.0%</b></div>
+<div class="barrow"><span>Rescheduled / no-show</span><div class="bar"><i style="width:4%"></i></div><b class="mono">480 · 4.0%</b></div>
+<p class="mut">10,800 + 720 + 480 = 12,000. On-time arrival 10,260 of 10,800 = 95.0%; first-time fix 9,720 = 90.0%; warranty callbacks 540 = 5.0%.</p></div>
+<div class="card reveal"><h3>Service mix of 12,000 bookings</h3>
+<div class="barrow"><span>AC service & repair</span><div class="bar"><i style="width:100%"></i></div><b class="mono">3,600 · 30%</b></div>
+<div class="barrow"><span>Plumbing</span><div class="bar"><i style="width:67%"></i></div><b class="mono">2,400 · 20%</b></div>
+<div class="barrow"><span>Electrical</span><div class="bar"><i style="width:67%"></i></div><b class="mono">2,400 · 20%</b></div>
+<div class="barrow"><span>Cleaning</span><div class="bar"><i style="width:50%"></i></div><b class="mono">1,800 · 15%</b></div>
+<div class="barrow"><span>Appliance repair</span><div class="bar"><i style="width:33%"></i></div><b class="mono">1,200 · 10%</b></div>
+<div class="barrow"><span>Painting</span><div class="bar"><i style="width:17%"></i></div><b class="mono">600 · 5%</b></div>
+<p class="mut">3,600 + 2,400 + 2,400 + 1,800 + 1,200 + 600 = 12,000 bookings.</p>
+<button class="btn sm yellowb" data-go="reports">See full reports</button></div>
+</div></section><section class="screen" id="scr-dispatch"><div class="shead"><div><div class="eyebrow">Dispatch desk</div><h2>Dispatch board</h2><p>480 jobs today, 432 assigned (90.0%), 48 unassigned. Assign by zone, skill and slot — double-assigning a job is refused.</p></div></div>
+<div class="card reveal"><h3>Dispatch jobs register</h3><p class="mut">Today: 480 jobs (12,000 / 25 days), 432 assigned (90.0%), 48 unassigned. Hero JOB-2241 is already assigned — assigning it again is refused. Demo data.</p>
+<div class="tools"><input id="dispatch-q" placeholder="Search register…" aria-label="Search dispatch">
+<select id="dispatch-f" aria-label="Filter dispatch"><option value="">All statuses</option><option>Unassigned</option><option>Assigned</option><option>En route</option><option>On site</option><option>Completed</option><option>Cancelled</option></select>
+<button class="btn ghost sm" data-sort="dispatch">Sort by value</button>
+<button class="btn ghost sm" data-csv="dispatch">Export CSV</button></div>
+<div id="dispatch-table"></div>
+<div class="addrow"><input id="dispatch-newid" placeholder="New ID e.g. DISPATCH-900">
+<input id="dispatch-newname" placeholder="Name / note"><input id="dispatch-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="dispatch">Add row</button></div>
+<p class="msg" id="dispatch-msg" role="status"></p></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card reveal"><h3>Assign hero job JOB-2241</h3>
+<p class="mut">JOB-2241 is already assigned to Rafiqul Islam (TEC-01) for a 90-minute slot. Trying to assign it again must be refused.</p>
+<button class="btn sm orangeb" id="assignBtn" style="margin-top:10px">Assign JOB-2241 again</button>
+<p class="msg" id="assignMsg" role="status"></p></div>
+<div class="card reveal"><h3>Assign an off-duty technician</h3>
+<p class="mut">Mamunur Rashid (TEC-04) is off duty today. The board refuses off-duty assignments instead of silently overloading people.</p>
+<button class="btn sm ghost" id="offDutyBtn" style="margin-top:10px">Assign TEC-04 (off duty)</button>
+<p class="msg" id="offDutyMsg" role="status"></p></div>
+</div></section><section class="screen" id="scr-job"><div class="shead"><div><div class="eyebrow">Hero job</div><h2>Job JOB-2241 — AC deep service</h2><p>Dhaka demo customer Nasrin Akter. Itemised $80 quote, 90-minute slot, technician assigned, 90-day warranty.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>JOB-2241 · Nasrin Akter · Dhaka</h3>
+<table><tr><th>Item</th><th>Detail</th><th>Amount</th></tr>
+<tr><td>Labour — AC deep service</td><td>90-min slot</td><td class="mono">$45</td></tr>
+<tr><td>Refrigerant gas top-up</td><td>checked on site</td><td class="mono">$25</td></tr>
+<tr><td>Filter cartridge</td><td>PRT-01 from van stock</td><td class="mono">$10</td></tr>
+<tr><td><b>Quote total</b></td><td></td><td class="mono"><b>$80</b></td></tr></table>
+<p class="mut" style="margin-top:10px">$45 + $25 + $10 = $80. Assigned to Rafiqul Islam (TEC-01, AC specialist, Dhaka North). Warranty: 90 days on this job.</p>
+<div class="hazard" style="margin:12px 0"></div>
+<p class="mut">Status flow: Booked → Assigned → En route → On site → Completed → Invoiced (INV-9001, paid).</p></div>
+<div class="card reveal"><h3>Why this dispatch works</h3>
+<div class="barrow"><span>Skill match — AC specialist</span><div class="bar"><i style="width:100%"></i></div><b class="mono">TEC-01</b></div>
+<div class="barrow"><span>Zone match — Dhaka North</span><div class="bar"><i style="width:100%"></i></div><b class="mono">same zone</b></div>
+<div class="barrow"><span>Slot promise — 90 minutes</span><div class="bar"><i style="width:90%"></i></div><b class="mono">on-time 95.0% book</b></div>
+<div class="barrow"><span>First-time fix chance</span><div class="bar"><i style="width:90%"></i></div><b class="mono">9,720 of 10,800 = 90.0%</b></div>
+<p class="mut">Across the book: 10,260 on-time arrivals (95.0%), 9,720 first-time fixes (90.0%) and only 540 warranty callbacks (5.0%) on 10,800 completed jobs.</p>
+<button class="btn sm" data-go="warranty">See warranty & rework</button></div>
+</div></section><section class="screen" id="scr-booking"><div class="shead"><div><div class="eyebrow">Book & plan</div><h2>Booking & quote</h2><p>480 slots a day (120 technicians × 4 jobs). Booking beyond capacity is refused, and quote discounts are capped at 20%.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>Book into today's board</h3>
+<p class="mut">Today already holds 480 jobs — the full daily capacity of 120 × 4. Enter a job count for the day to test the capacity guard.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="bookJobs" value="481" inputmode="numeric" aria-label="Jobs today">
+<button class="btn sm orangeb" id="bookBtn">Check slot</button></div>
+<p class="msg" id="bookMsg" role="status"></p></div>
+<div class="card reveal"><h3>Quote discount guard</h3>
+<p class="mut">Hero quote is $80 ($45 labour + $25 gas + $10 filter). Discounts up to 20% are allowed; over the cap is refused.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="quoteDisc" value="10" inputmode="numeric" aria-label="Discount percent">
+<button class="btn sm" id="quoteBtn">Apply discount %</button></div>
+<p class="msg" id="quoteMsg" role="status"></p></div>
+</div>
+<div class="card reveal" style="margin-top:16px"><h3>Booking channels this month (demo)</h3>
+<div class="barrow"><span>App / web booking</span><div class="bar"><i style="width:60%"></i></div><b class="mono">7,200 of 12,000</b></div>
+<div class="barrow"><span>Phone booking</span><div class="bar"><i style="width:25%"></i></div><b class="mono">3,000 of 12,000</b></div>
+<div class="barrow"><span>Plan-member auto-visit</span><div class="bar"><i style="width:15%"></i></div><b class="mono">1,800 of 12,000</b></div>
+<p class="mut">7,200 + 3,000 + 1,800 = 12,000 bookings. Plan members book from their 2,400 subscriptions ($48,000/mo).</p></div></section><section class="screen" id="scr-schedule"><div class="shead"><div><div class="eyebrow">Book & plan</div><h2>Schedule calendar</h2><p>25 working days × 480 jobs = 12,000 bookings a month. Every day runs at 90.0% assigned by morning dispatch.</p></div></div>
+<div class="card reveal"><h3>25-day month — 480 jobs a day</h3><div class="cal"><div class="hot">Day 1<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 2<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 3<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 4<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 5<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 6<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 7<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="hot">Day 8<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 9<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 10<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 11<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 12<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 13<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 14<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="hot">Day 15<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 16<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 17<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 18<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 19<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 20<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 21<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="hot">Day 22<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 23<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 24<br>480 jobs<br><span class="mut">432 assigned</span></div><div class="">Day 25<br>480 jobs<br><span class="mut">432 assigned</span></div></div>
+<p class="mut" style="margin-top:12px">Capacity check: 120 technicians × 4 jobs/day × 25 days = 12,000 slots. Completed 10,800 = 90.0% utilization; 90 completed jobs per technician per month (3.6/day).</p></div></section><section class="screen" id="scr-technicians"><div class="shead"><div><div class="eyebrow">People</div><h2>Technicians</h2><p>120 technicians, 12,000 monthly slots, 90.0% utilization. Off-duty technicians cannot be assigned.</p></div></div><div class="card reveal"><h3>Technicians register</h3><p class="mut">120 technicians × 4 jobs/day × 25 days = 12,000 slots; 10,800 completed = 90.0% utilization, 90 jobs per technician per month (3.6/day). Demo data.</p>
+<div class="tools"><input id="technicians-q" placeholder="Search register…" aria-label="Search technicians">
+<select id="technicians-f" aria-label="Filter technicians"><option value="">All statuses</option><option>On duty</option><option>On job</option><option>Off duty</option><option>Training</option></select>
+<button class="btn ghost sm" data-sort="technicians">Sort by value</button>
+<button class="btn ghost sm" data-csv="technicians">Export CSV</button></div>
+<div id="technicians-table"></div>
+<div class="addrow"><input id="technicians-newid" placeholder="New ID e.g. TECHNICIANS-900">
+<input id="technicians-newname" placeholder="Name / note"><input id="technicians-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="technicians">Add row</button></div>
+<p class="msg" id="technicians-msg" role="status"></p></div></section><section class="screen" id="scr-zones"><div class="shead"><div><div class="eyebrow">Book & plan</div><h2>Zones & routes</h2><p>Dotted routes, tight zones: technicians work one zone a day so the 90-minute slot promise holds at 95.0% on-time.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>Jobs today by zone — 480 total</h3>
+<div class="barrow"><span>Dhaka North</span><div class="bar"><i style="width:100%"></i></div><b class="mono">144 jobs · 30%</b></div>
+<div class="barrow"><span>Dhaka South</span><div class="bar"><i style="width:83%"></i></div><b class="mono">120 jobs · 25%</b></div>
+<div class="barrow"><span>Chattogram</span><div class="bar"><i style="width:58%"></i></div><b class="mono">96 jobs · 20%</b></div>
+<div class="barrow"><span>Sylhet</span><div class="bar"><i style="width:42%"></i></div><b class="mono">72 jobs · 15%</b></div>
+<div class="barrow"><span>Khulna</span><div class="bar"><i style="width:33%"></i></div><b class="mono">48 jobs · 10%</b></div>
+<p class="mut">144 + 120 + 96 + 72 + 48 = 480 jobs today. 432 assigned (90.0%), 48 unassigned waiting for zone cover.</p></div>
+<div class="card reveal"><h3>Route discipline</h3>
+<p class="mut">📍 Pin-drop address on every job · dotted route order per van · 4 jobs per technician per day, sequenced by slot. That is how 10,260 of 10,800 arrivals land on time (95.0%) and first-time fix stays at 9,720 (90.0%).</p>
+<button class="btn sm yellowb" data-go="phone" style="margin-top:10px">See technician phone route</button></div>
+</div></section><section class="screen" id="scr-services"><div class="shead"><div><div class="eyebrow">Book & plan</div><h2>Services & price book</h2><p>Fixed price book, quoted before work starts. Average completed ticket is $65 across 10,800 jobs = $702,000/mo.</p></div></div>
+<div class="card reveal"><h3>Price book (demo)</h3>
+<table><tr><th>Service</th><th>Share of 12,000</th><th>From</th><th>Warranty</th></tr>
+<tr><td>AC deep service</td><td>3,600 · 30%</td><td class="mono">$45 labour</td><td>90 days</td></tr>
+<tr><td>Plumbing repair</td><td>2,400 · 20%</td><td class="mono">$35 visit</td><td>30 days</td></tr>
+<tr><td>Electrical check</td><td>2,400 · 20%</td><td class="mono">$40 visit</td><td>30 days</td></tr>
+<tr><td>Home deep cleaning</td><td>1,800 · 15%</td><td class="mono">$65 session</td><td>7-day re-do</td></tr>
+<tr><td>Appliance repair</td><td>1,200 · 10%</td><td class="mono">$50 visit</td><td>180 days parts</td></tr>
+<tr><td>Painting</td><td>600 · 5%</td><td class="mono">$120 room</td><td>1 year finish</td></tr></table>
+<p class="mut" style="margin-top:10px">Hero JOB-2241: $45 labour + $25 gas top-up + $10 filter = $80, above the $65 average ticket because parts are included.</p></div></section><section class="screen" id="scr-estimates"><div class="shead"><div><div class="eyebrow">Money & parts</div><h2>Estimates</h2><p>Itemised quotes before work starts; discount cap 20% enforced on the booking screen.</p></div></div><div class="card reveal"><h3>Estimates register</h3><p class="mut">Quotes are itemised before work starts. Discounts are capped at 20% — anything over the cap is refused. Demo data.</p>
+<div class="tools"><input id="estimates-q" placeholder="Search register…" aria-label="Search estimates">
+<select id="estimates-f" aria-label="Filter estimates"><option value="">All statuses</option><option>Draft</option><option>Sent</option><option>Approved</option><option>Declined</option></select>
+<button class="btn ghost sm" data-sort="estimates">Sort by value</button>
+<button class="btn ghost sm" data-csv="estimates">Export CSV</button></div>
+<div id="estimates-table"></div>
+<div class="addrow"><input id="estimates-newid" placeholder="New ID e.g. ESTIMATES-900">
+<input id="estimates-newname" placeholder="Name / note"><input id="estimates-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="estimates">Add row</button></div>
+<p class="msg" id="estimates-msg" role="status"></p></div></section><section class="screen" id="scr-invoices"><div class="shead"><div><div class="eyebrow">Money & parts</div><h2>Invoices & payments</h2><p>$702,000/mo from 10,800 completed jobs at a $65 average ticket. bKash, Nagad and card shown as demo rails.</p></div></div>
+<div class="card reveal"><h3>Invoices & payments register</h3><p class="mut">10,800 completed jobs × $65 average ticket = $702,000 revenue this month. An invoice can be paid once — double-pay is refused. Demo data.</p>
+<div class="tools"><input id="invoices-q" placeholder="Search register…" aria-label="Search invoices">
+<select id="invoices-f" aria-label="Filter invoices"><option value="">All statuses</option><option>Due</option><option>Paid</option><option>Overdue</option><option>Refunded</option></select>
+<button class="btn ghost sm" data-sort="invoices">Sort by value</button>
+<button class="btn ghost sm" data-csv="invoices">Export CSV</button></div>
+<div id="invoices-table"></div>
+<div class="addrow"><input id="invoices-newid" placeholder="New ID e.g. INVOICES-900">
+<input id="invoices-newname" placeholder="Name / note"><input id="invoices-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="invoices">Add row</button></div>
+<p class="msg" id="invoices-msg" role="status"></p></div>
+<div class="card reveal" style="margin-top:16px"><h3>Pay invoice INV-9002 — $55</h3>
+<p class="mut">Plumbing leak repair, Nagad (demo). Pay it once; a second payment on the same invoice is refused as double-pay.</p>
+<button class="btn sm orangeb" id="invPayBtn" style="margin-top:10px">Pay INV-9002 (demo)</button>
+<p class="msg" id="invPayMsg" role="status"></p></div></section><section class="screen" id="scr-plans"><div class="shead"><div><div class="eyebrow">Money & parts</div><h2>Maintenance plans</h2><p>2,400 subscribers × $20/mo = $48,000/mo recurring revenue beside $702,000 of job revenue.</p></div></div><div class="card reveal"><h3>Maintenance plans register</h3><p class="mut">2,400 subscribers × $20/mo = $48,000/mo recurring plan revenue, on top of $702,000 job revenue. Demo data.</p>
+<div class="tools"><input id="plans-q" placeholder="Search register…" aria-label="Search plans">
+<select id="plans-f" aria-label="Filter plans"><option value="">All statuses</option><option>Active</option><option>Paused</option><option>Renewal due</option><option>Cancelled</option></select>
+<button class="btn ghost sm" data-sort="plans">Sort by value</button>
+<button class="btn ghost sm" data-csv="plans">Export CSV</button></div>
+<div id="plans-table"></div>
+<div class="addrow"><input id="plans-newid" placeholder="New ID e.g. PLANS-900">
+<input id="plans-newname" placeholder="Name / note"><input id="plans-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="plans">Add row</button></div>
+<p class="msg" id="plans-msg" role="status"></p></div></section><section class="screen" id="scr-parts"><div class="shead"><div><div class="eyebrow">Money & parts</div><h2>Parts inventory</h2><p>Van stock counted per technician. Issuing beyond stock is refused — shelves never go negative.</p></div></div>
+<div class="card reveal"><h3>Parts inventory register</h3><p class="mut">Van stock is counted per technician. Issuing more parts than stock holds is refused — no negative shelves. Demo data.</p>
+<div class="tools"><input id="parts-q" placeholder="Search register…" aria-label="Search parts">
+<select id="parts-f" aria-label="Filter parts"><option value="">All statuses</option><option>In stock</option><option>Low stock</option><option>Out of stock</option><option>On order</option></select>
+<button class="btn ghost sm" data-sort="parts">Sort by value</button>
+<button class="btn ghost sm" data-csv="parts">Export CSV</button></div>
+<div id="parts-table"></div>
+<div class="addrow"><input id="parts-newid" placeholder="New ID e.g. PARTS-900">
+<input id="parts-newname" placeholder="Name / note"><input id="parts-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="parts">Add row</button></div>
+<p class="msg" id="parts-msg" role="status"></p></div>
+<div class="card reveal" style="margin-top:16px"><h3>Issue AC filters (PRT-01)</h3>
+<p class="mut">Van stock holds <b id="partsStock">12</b> filter cartridges. Hero JOB-2241 used 1 filter at $10. Try issuing more than stock.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="issueQty" value="5" inputmode="numeric" aria-label="Quantity to issue">
+<button class="btn sm" id="issueBtn">Issue parts</button></div>
+<p class="msg" id="issueMsg" role="status"></p></div></section><section class="screen" id="scr-customers"><div class="shead"><div><div class="eyebrow">Customers</div><h2>Customers</h2><p>Repeat homes, plan members and honest review counts — 8,640 reviews, no fake reviews.</p></div></div><div class="card reveal"><h3>Customers register</h3><p class="mut">8,640 reviews received = 80.0% of 10,800 completed jobs; 6,912 are 5-star (80.0% of reviews). Demo data, no fake reviews.</p>
+<div class="tools"><input id="customers-q" placeholder="Search register…" aria-label="Search customers">
+<select id="customers-f" aria-label="Filter customers"><option value="">All statuses</option><option>New</option><option>Active</option><option>Plan member</option><option>Dormant</option></select>
+<button class="btn ghost sm" data-sort="customers">Sort by value</button>
+<button class="btn ghost sm" data-csv="customers">Export CSV</button></div>
+<div id="customers-table"></div>
+<div class="addrow"><input id="customers-newid" placeholder="New ID e.g. CUSTOMERS-900">
+<input id="customers-newname" placeholder="Name / note"><input id="customers-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="customers">Add row</button></div>
+<p class="msg" id="customers-msg" role="status"></p></div></section><section class="screen" id="scr-reviews"><div class="shead"><div><div class="eyebrow">Customers</div><h2>Reviews & ratings</h2><p>8,640 reviews = 80.0% of 10,800 completed jobs. 6,912 are 5-star = 80.0% of reviews. Real counts only, demo-labelled.</p></div></div>
+<div class="grid g3">
+<div class="card kpi tilt reveal"><div class="lab">Reviews received</div><div class="val">8,640</div><div class="sub">80.0% of completed jobs</div></div>
+<div class="card kpi tilt reveal"><div class="lab">5-star reviews</div><div class="val">6,912</div><div class="sub">80.0% of reviews</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Warranty callbacks</div><div class="val">540</div><div class="sub">5.0% of completed jobs</div></div>
+</div>
+<div class="card reveal" style="margin-top:16px"><h3>Review funnel, open maths</h3>
+<div class="barrow"><span>Completed jobs</span><div class="bar"><i style="width:100%"></i></div><b class="mono">10,800</b></div>
+<div class="barrow"><span>Reviews received</span><div class="bar"><i style="width:80%"></i></div><b class="mono">8,640 · 80.0%</b></div>
+<div class="barrow"><span>5-star reviews</span><div class="bar"><i style="width:64%"></i></div><b class="mono">6,912 · 80.0% of reviews</b></div>
+<p class="mut">6,912 / 8,640 = 80.0% five-star. The other 1,728 reviews (20.0%) are 1–4 star and shown, not hidden. No fake reviews anywhere in this kit.</p></div></section><section class="screen" id="scr-warranty"><div class="shead"><div><div class="eyebrow">Customers</div><h2>Warranty & rework</h2><p>540 callbacks = 5.0% of 10,800 completed jobs. JOB-2241 is covered for 90 days; expired claims are refused.</p></div></div>
+<div class="card reveal"><h3>Warranty & rework register</h3><p class="mut">540 warranty callbacks = 5.0% of 10,800 completed jobs. Hero JOB-2241 carries a 90-day warranty; expired claims are refused. Demo data.</p>
+<div class="tools"><input id="warranty-q" placeholder="Search register…" aria-label="Search warranty">
+<select id="warranty-f" aria-label="Filter warranty"><option value="">All statuses</option><option>Covered</option><option>Claim open</option><option>Resolved</option><option>Expired</option></select>
+<button class="btn ghost sm" data-sort="warranty">Sort by value</button>
+<button class="btn ghost sm" data-csv="warranty">Export CSV</button></div>
+<div id="warranty-table"></div>
+<div class="addrow"><input id="warranty-newid" placeholder="New ID e.g. WARRANTY-900">
+<input id="warranty-newname" placeholder="Name / note"><input id="warranty-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="warranty">Add row</button></div>
+<p class="msg" id="warranty-msg" role="status"></p></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card reveal"><h3>Claim on JOB-2241 (90-day warranty)</h3>
+<p class="mut">Inside the 90-day window, a rework visit is free. Claim once here.</p>
+<button class="btn sm" id="claimBtn" style="margin-top:10px">Open warranty claim</button>
+<p class="msg" id="claimMsg" role="status"></p></div>
+<div class="card reveal"><h3>Claim on WAR-704 (expired)</h3>
+<p class="mut">That warranty has ended. The system refuses expired warranty claims instead of promising free work.</p>
+<button class="btn sm ghost" id="expiredClaimBtn" style="margin-top:10px">Try expired claim</button>
+<p class="msg" id="expiredClaimMsg" role="status"></p></div>
+</div></section><section class="screen" id="scr-notifications"><div class="shead"><div><div class="eyebrow">Customers</div><h2>Notifications</h2><p>Slot reminders and technician-on-the-way messages. Invalid BD mobile numbers are refused before sending.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>Send slot reminder (demo)</h3>
+<p class="mut">“Your mistri arrives in the 90-minute slot. JOB-2241, AC deep service, $80 quote.” Enter a BD mobile to test validation.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="notifyMobile" value="12345" aria-label="BD mobile">
+<button class="btn sm orangeb" id="notifyBtn">Send reminder</button></div>
+<p class="msg" id="notifyMsg" role="status"></p></div>
+<div class="card reveal"><h3>Message volume (demo)</h3>
+<div class="barrow"><span>Slot reminders</span><div class="bar"><i style="width:100%"></i></div><b class="mono">12,000 · one per booking</b></div>
+<div class="barrow"><span>On-the-way alerts</span><div class="bar"><i style="width:90%"></i></div><b class="mono">10,800 · one per completed route</b></div>
+<div class="barrow"><span>Review requests</span><div class="bar"><i style="width:80%"></i></div><b class="mono">9,600 sent · 8,640 reviews back</b></div>
+<p class="mut">8,640 reviews from 9,600 requests, and 6,912 of them 5-star (80.0%).</p></div>
+</div></section><section class="screen" id="scr-reports"><div class="shead"><div><div class="eyebrow">Insight</div><h2>Reports</h2><p>The whole month on one page — every number below ties to the same 12,000 bookings.</p></div></div>
+<div class="grid g4">
+<div class="card kpi tilt reveal"><div class="lab">Completion rate</div><div class="val">90.0%</div><div class="sub">10,800 of 12,000</div></div>
+<div class="card kpi tilt reveal"><div class="lab">On-time arrival</div><div class="val">95.0%</div><div class="sub">10,260 of 10,800</div></div>
+<div class="card kpi tilt reveal"><div class="lab">First-time fix</div><div class="val">90.0%</div><div class="sub">9,720 of 10,800</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Utilization</div><div class="val">90.0%</div><div class="sub">10,800 of 12,000 slots</div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card reveal"><h3>Revenue lines</h3>
+<div class="barrow"><span>Job revenue</span><div class="bar"><i style="width:100%"></i></div><b class="mono">$702,000 · 10,800 × $65</b></div>
+<div class="barrow"><span>Maintenance plans</span><div class="bar"><i style="width:7%"></i></div><b class="mono">$48,000 · 2,400 × $20</b></div>
+<p class="mut">Combined demo revenue: $702,000 + $48,000 = $750,000/mo. Capacity: 120 × 4 × 25 = 12,000 slots; 90 jobs per technician per month (3.6/day).</p></div>
+<div class="card reveal"><h3>Quality lines</h3>
+<div class="barrow"><span>Cancelled</span><div class="bar"><i style="width:6%"></i></div><b class="mono">720 · 6.0% of bookings</b></div>
+<div class="barrow"><span>Rescheduled / no-show</span><div class="bar"><i style="width:4%"></i></div><b class="mono">480 · 4.0% of bookings</b></div>
+<div class="barrow"><span>Warranty callbacks</span><div class="bar"><i style="width:5%"></i></div><b class="mono">540 · 5.0% of completed</b></div>
+<div class="barrow"><span>5-star share</span><div class="bar"><i style="width:80%"></i></div><b class="mono">6,912 of 8,640 reviews</b></div>
+<p class="mut">Today: 480 jobs, 432 assigned (90.0%), 48 unassigned.</p></div>
+</div></section><section class="screen" id="scr-labs"><div class="shead"><div><div class="eyebrow">Insight</div><h2>Labs — open maths</h2><p>Every formula shown, every input editable, invalid inputs refused.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>1 · Completion rate</h3>
+<div class="addrow" style="grid-template-columns:1fr 1fr"><input id="labCompleted" value="10800" aria-label="Completed"><input id="labBookings" value="12000" aria-label="Bookings"></div>
+<button class="btn sm" data-lab="0" style="margin-top:10px">Calculate</button><p class="msg" id="labMsg0"></p>
+<p class="mut">10,800 / 12,000 = 90.0%</p></div>
+<div class="card reveal"><h3>2 · Job revenue</h3>
+<div class="addrow" style="grid-template-columns:1fr 1fr"><input id="labJobs" value="10800" aria-label="Completed jobs"><input id="labTicket" value="65" aria-label="Average ticket"></div>
+<button class="btn sm" data-lab="1" style="margin-top:10px">Calculate</button><p class="msg" id="labMsg1"></p>
+<p class="mut">10,800 × $65 = $702,000</p></div>
+<div class="card reveal"><h3>3 · Technician utilization</h3>
+<div class="addrow" style="grid-template-columns:1fr 1fr"><input id="labDone" value="10800" aria-label="Completed"><input id="labSlots" value="12000" aria-label="Slots"></div>
+<button class="btn sm" data-lab="2" style="margin-top:10px">Calculate</button><p class="msg" id="labMsg2"></p>
+<p class="mut">10,800 / 12,000 slots = 90.0% (120 × 4 × 25 = 12,000)</p></div>
+<div class="card reveal"><h3>4 · Plan revenue</h3>
+<div class="addrow" style="grid-template-columns:1fr 1fr"><input id="labSubs" value="2400" aria-label="Subscribers"><input id="labPlanPrice" value="20" aria-label="Plan price"></div>
+<button class="btn sm" data-lab="3" style="margin-top:10px">Calculate</button><p class="msg" id="labMsg3"></p>
+<p class="mut">2,400 × $20 = $48,000/mo</p></div>
+</div></section><section class="screen" id="scr-phone"><div class="shead"><div><div class="eyebrow">Mobile</div><h2>Technician phone app</h2><p>Jobs, dotted route, pay and more — the mistri's whole day in one pocket screen.</p></div></div>
+<div class="grid g2"><div class="card reveal"><h3>Built for the road</h3>
+<p class="mut">4 jobs a day per technician, 90 a month. The phone shows the next door, the dotted route order, parts to carry and pay per completed job — the same numbers as the dispatch desk: 10,800 completed, 95.0% on-time.</p>
+<div class="card kpi tilt reveal"><div class="lab">Jobs per technician</div><div class="val">90</div><div class="sub">per month · 3.6/day</div></div>
+<p class="msg" id="phoneMsg" role="status"></p></div>
+<div class="phone"><div class="phoneScr">
+<div class="mut" style="font-size:12px">MISTRI technician · demo</div>
+<h3 id="phoneTitle">Jobs</h3><div id="phoneBody"></div>
+<div class="phoneTabs">
+<button class="phoneTab on" data-ptab="Jobs">Jobs</button>
+<button class="phoneTab" data-ptab="Route">Route</button>
+<button class="phoneTab" data-ptab="Pay">Pay</button>
+<button class="phoneTab" data-ptab="More">More</button></div>
+</div></div></div></section><section class="screen" id="scr-letters"><div class="shead"><div><div class="eyebrow">Templates</div><h2>Letters — English & বাংলা</h2><p>Ready-to-send customer letters quoting the demo figures honestly.</p></div></div>
+<div class="grid g2">
+<div class="card reveal"><h3>English — booking confirmation</h3>
+<p class="letter">Dear Nasrin Akter,
+
+Your AC deep service (JOB-2241) is booked in a 90-minute slot. Your mistri is Rafiqul Islam, AC specialist for Dhaka North.
+
+Quote, itemised before work starts: labour $45 + gas top-up $25 + filter $10 = $80. This job carries a 90-day warranty.
+
+This month we complete 10,800 of 12,000 bookings (90.0%) and arrive on time for 10,260 jobs (95.0%).
+
+— MISTRI dispatch desk (demo)</p></div>
+<div class="card reveal"><h3>বাংলা — বুকিং নিশ্চিতকরণ</h3>
+<p class="letter">আসসালামু আলাইকুম নাসরিন আক্তার,
+
+আপনার এসি ডিপ সার্ভিস (JOB-2241) ৯০ মিনিটের স্লটে বুক করা হয়েছে। আপনার মিস্ত্রি রফিকুল ইসলাম, ঢাকা উত্তরের এসি বিশেষজ্ঞ।
+
+কাজ শুরুর আগেই খরচের হিসাব: মজুরি $45 + গ্যাস টপ-আপ $25 + ফিল্টার $10 = মোট $80। এই কাজে ৯০ দিনের ওয়ারেন্টি থাকছে।
+
+এই মাসে আমরা 12,000 বুকিংয়ের মধ্যে 10,800টি কাজ সম্পন্ন করি (90.0%) এবং 10,260টি কাজে ঠিক সময়ে পৌঁছাই (95.0%)।
+
+ধন্যবাদান্তে,
+MISTRI ডিসপ্যাচ ডেস্ক (ডেমো)</p></div>
+</div></section><section class="screen" id="scr-pricing"><div class="shead"><div><div class="eyebrow">Pricing</div><h2>Kit pricing & demo checkout</h2><p>One kit, honest maths. Launch Offer −20% applied in the shop; demo code MISTRI10 takes a further 10% here.</p></div></div>
+<div class="grid g3">
+<div class="card reveal"><h3>Standard licence</h3><div class="val" style="font-family:var(--disp);font-size:30px;font-weight:800">$87</div>
+<p class="mut">24 screens, dark + light, EN/Bangla, USD/BDT. Launch Offer −20% = $69.60.</p></div>
+<div class="card reveal"><h3>Agency / Business licence</h3><div class="val" style="font-family:var(--disp);font-size:30px;font-weight:800">$87</div>
+<p class="mut">Agency/Business licence includes full source code. Figma file in preparation for this kit — HTML is complete today.</p></div>
+<div class="card reveal"><h3>What ships with delivery</h3>
+<p class="mut">The kit HTML with a CUSTOMIZE block at the top, plus the buyer customization guide included with delivery so you can rebrand in minutes.</p></div>
+</div>
+<div class="card reveal" style="margin-top:16px"><h3>Demo checkout</h3>
+<p class="mut" id="coSummary">MISTRI kit $87 → Launch Offer −20% = $69.60. Demo code MISTRI10 → $62.64. Demo rate 124 BDT/USD: $87 = ৳10,788, $69.60 = ৳8,630.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="coCode" placeholder="Demo code (try MISTRI10)" aria-label="Demo code">
+<button class="btn sm ghost" id="coApply">Apply code</button></div>
+<div class="addrow" style="grid-template-columns:1fr 1fr 1fr">
+<input id="coEmail" placeholder="Email" aria-label="Email">
+<input id="coMobile" placeholder="BD mobile 01XXXXXXXXX" aria-label="BD mobile">
+<select id="coMethod" aria-label="Payment method"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+<button class="btn orangeb" id="coPayBtn">Pay demo checkout</button>
+<button class="btn ghost" id="coClear">Clear cart</button></div>
+<p class="msg" id="coMsg" role="status"></p>
+<p class="mut">Demo only — no real payment is taken. bKash / Nagad / card shown as demo rails.</p></div></section><section class="screen" id="scr-settings"><div class="shead"><div><div class="eyebrow">Settings</div><h2>Settings</h2><p>Theme, language, currency and the signature mascot — all persisted on this device.</p></div></div>
+<div class="card reveal"><h3>Preferences</h3>
+<label class="check"><input type="checkbox" id="mascotToggle" checked> Show signature crystal mascot (or delete its marked MASCOT code block — the design works without it)</label>
+<p class="mut">Use the top bar for dark/light, EN/বাংলা and USD/BDT (demo rate 124). Choices persist via localStorage keys mistri-theme, mistri-lang, mistri-currency, mistri-mascot.</p>
+<button class="btn sm ghost" data-go="signin">Go to demo sign-in</button>
+<button class="btn sm ghost" data-go="help">Open help & FAQ</button></div></section><section class="screen" id="scr-help"><div class="shead"><div><div class="eyebrow">Help</div><h2>Help & FAQ</h2><p>Search the answers. No fake reviews, no invented ratings — demo data labelled demo.</p></div></div>
+<div class="card reveal"><input id="faqQ" placeholder="Search FAQ — try: warranty, figma, source" aria-label="Search FAQ">
+<div id="faqOut" style="margin-top:12px"></div></div></section><section class="screen" id="scr-signin"><div class="shead"><div><div class="eyebrow">Account</div><h2>Demo sign-in</h2><p>Demo one-time code is 246810. A wrong code is refused — try it.</p></div></div>
+<div class="card reveal" style="max-width:520px"><h3>Sign in to MISTRI (demo)</h3>
+<input id="otp" placeholder="6-digit demo code" inputmode="numeric" aria-label="Demo one-time code">
+<button class="btn orangeb" id="otpBtn" style="margin-top:12px">Verify & sign in</button>
+<p class="msg" id="otpMsg" role="status"></p>
+<p class="mut">Demo account: Rafiqul Islam, dispatch lead, Dhaka. No real account, no real payment.</p></div></section>
+</main>
+<footer>MISTRI — Field Service &amp; Home Repair Dispatch OS · UI/UX FORGE kit p224 · Original fictional brand, people and figures; demo data labelled demo. No fake reviews. Figma file in preparation for this kit. Agency/Business licence includes full source code. Buyer customization guide included with delivery.</footer>
+<div class="buybar"><span><b id="buyPrice">$69.60</b> <span class="mut">Launch −20%</span></span>
+<button class="btn sm orangeb" data-go="pricing">Get MISTRI</button></div>
+<!-- ===== MASCOT START: signature crystal — delete this whole block to remove ===== -->
+<div id="mascot" title="Blouver S signature crystal" style="position:fixed;right:16px;bottom:86px;z-index:65;width:44px;height:44px;cursor:pointer;
+ background:linear-gradient(150deg,#bfe9ff,#6ea8ff 55%,#073b3a);clip-path:polygon(50% 0,100% 38%,78% 100%,22% 100%,0 38%);
+ box-shadow:var(--shadow);transition:transform .3s"></div>
+<!-- ===== MASCOT END ===== -->
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+ set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* navigation */
+function go(key){
+ document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id==='scr-'+key)});
+ document.querySelectorAll('#dock button').forEach(function(b){b.classList.toggle('on',b.dataset.go===key)});
+ $('dir').classList.remove('on');
+ try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}
+ reveal();
+}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+$('dirBtn').addEventListener('click',function(){$('dir').classList.add('on')});
+$('dir').addEventListener('click',function(e){if(e.target===$('dir'))$('dir').classList.remove('on')});
+document.addEventListener('keydown',function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dir').classList.toggle('on')}
+ if(e.key==='Escape')$('dir').classList.remove('on');
+});
+/* reveal + counters */
+function reveal(){
+ var els=document.querySelectorAll('.screen.on .reveal');
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+  els.forEach(function(el){io.observe(el)});
+ } else els.forEach(function(el){el.classList.add('in')});
+}
+document.querySelectorAll('[data-count]').forEach(function(el){
+ var target=+el.dataset.count,start=null;
+ function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/1200);
+  el.textContent=Math.round(target*p).toLocaleString('en-US');
+  if(p<1&&window.requestAnimationFrame)requestAnimationFrame(step);else el.textContent=target.toLocaleString('en-US');}
+ if(window.requestAnimationFrame)requestAnimationFrame(step);else el.textContent=target.toLocaleString('en-US');
+});
+/* tilt + sparkle */
+document.querySelectorAll('.tilt').forEach(function(el){
+ el.addEventListener('pointermove',function(e){
+  var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*12)+'deg) translateZ(6px)';
+ });
+ el.addEventListener('pointerleave',function(){el.style.transform=''});
+});
+var lastSpark=0;
+document.addEventListener('pointermove',function(e){
+ var now=Date.now();if(now-lastSpark<90)return;lastSpark=now;
+ var s=document.createElement('div');s.className='spark';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+ setTimeout(function(){s.remove()},420);
+ var m=$('mascot');if(m&&m.style.display!=='none')m.style.transform='translateY('+(e.clientY%2?-4:0)+'px) rotate('+(e.clientX%2?6:-6)+'deg)';
+});
+/* registers */
+var REG={"dispatch": {"rows": [["JOB-2241", "AC deep service \u00b7 Dhaka \u00b7 90-min slot", "Assigned", 80], ["JOB-2242", "Plumbing leak repair \u00b7 Chattogram", "En route", 55], ["JOB-2243", "Electrical wiring check \u00b7 Sylhet", "Unassigned", 40], ["JOB-2244", "Home deep cleaning \u00b7 Dhaka", "Completed", 65], ["JOB-2245", "Fridge compressor repair \u00b7 Khulna", "On site", 95]], "statuses": ["Unassigned", "Assigned", "En route", "On site", "Completed", "Cancelled"]}, "technicians": {"rows": [["TEC-01", "Rafiqul Islam \u2014 AC specialist \u00b7 Dhaka North", "On duty", 90], ["TEC-02", "Shakib Hasan \u2014 plumber \u00b7 Dhaka South", "On duty", 88], ["TEC-03", "Priya Das \u2014 electrician \u00b7 Chattogram", "On job", 92], ["TEC-04", "Mamunur Rashid \u2014 appliance \u00b7 Sylhet", "Off duty", 0], ["TEC-05", "Anika Chowdhury \u2014 cleaning lead \u00b7 Dhaka", "On duty", 86]], "statuses": ["On duty", "On job", "Off duty", "Training"]}, "estimates": {"rows": [["EST-301", "AC deep service quote \u00b7 JOB-2241", "Approved", 80], ["EST-302", "Bathroom plumbing refit", "Sent", 240], ["EST-303", "Full-home electrical safety check", "Sent", 120], ["EST-304", "Kitchen deep clean + degrease", "Approved", 95], ["EST-305", "Washing machine motor replacement", "Declined", 150]], "statuses": ["Draft", "Sent", "Approved", "Declined"]}, "invoices": {"rows": [["INV-9001", "JOB-2241 AC deep service \u00b7 bKash (demo)", "Paid", 80], ["INV-9002", "Plumbing leak repair \u00b7 Nagad (demo)", "Due", 55], ["INV-9003", "Electrical wiring check \u00b7 card (demo)", "Due", 40], ["INV-9004", "Home deep cleaning \u00b7 bKash (demo)", "Paid", 65], ["INV-9005", "Fridge compressor repair \u00b7 card (demo)", "Overdue", 95]], "statuses": ["Due", "Paid", "Overdue", "Refunded"]}, "plans": {"rows": [["PLN-101", "AC Care annual \u00b7 4 services/yr", "Active", 20], ["PLN-102", "Home Shield monthly \u00b7 plumbing + electrical", "Active", 20], ["PLN-103", "Clean Home fortnightly", "Paused", 20], ["PLN-104", "Appliance Guard annual", "Active", 20], ["PLN-105", "AC Care annual \u00b7 renewal due", "Renewal due", 20]], "statuses": ["Active", "Paused", "Renewal due", "Cancelled"]}, "parts": {"rows": [["PRT-01", "AC filter cartridge \u00b7 van stock", "In stock", 12], ["PRT-02", "Refrigerant gas canister", "In stock", 8], ["PRT-03", "Copper pipe 1/2 inch \u00b7 metres", "Low stock", 4], ["PRT-04", "Circuit breaker 32A", "In stock", 20], ["PRT-05", "Washing machine belt", "Out of stock", 0]], "statuses": ["In stock", "Low stock", "Out of stock", "On order"]}, "customers": {"rows": [["CUS-501", "Nasrin Akter \u00b7 Dhaka \u00b7 AC Care plan", "Active", 14], ["CUS-502", "Debashish Roy \u00b7 Chattogram", "Active", 6], ["CUS-503", "Farida Yasmin \u00b7 Sylhet \u00b7 Home Shield", "Active", 11], ["CUS-504", "Kamal Hossain \u00b7 Khulna", "New", 1], ["CUS-505", "Sharmin Sultana \u00b7 Dhaka", "Active", 9]], "statuses": ["New", "Active", "Plan member", "Dormant"]}, "warranty": {"rows": [["WAR-701", "JOB-2241 AC deep service \u00b7 90 days", "Covered", 90], ["WAR-702", "Plumbing joint re-seal \u00b7 30 days", "Claim open", 30], ["WAR-703", "Fridge compressor \u00b7 180 days", "Covered", 180], ["WAR-704", "Old wiring job \u00b7 warranty ended", "Expired", 0], ["WAR-705", "Cleaning re-do guarantee \u00b7 7 days", "Covered", 7]], "statuses": ["Covered", "Claim open", "Resolved", "Expired"]}};
+Object.keys(REG).forEach(function(key){
+ var data=REG[key].rows.map(function(r){return{id:r[0],name:r[1],status:r[2],value:r[3]}});
+ var statuses=REG[key].statuses;
+ function render(){
+  var q=($(key+'-q').value||'').toLowerCase(),f=$(key+'-f').value;
+  var rows=data.filter(function(r){return(!f||r.status===f)&&(!q||(r.id+' '+r.name+' '+r.status).toLowerCase().indexOf(q)>-1)});
+  if(!rows.length){$(key+'-table').innerHTML='<p class="mut">Honest empty state — no rows match. Clear the search or filter.</p>';return}
+  var html='<table><tr><th>ID</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr>';
+  rows.forEach(function(r){
+   var cls=(r.status==='Completed'||r.status==='Paid'||r.status==='Active'||r.status==='In stock'||r.status==='Assigned'||r.status==='Approved'||r.status==='Covered'||r.status==='On duty'||r.status==='Resolved')?'ok':
+           (r.status==='Cancelled'||r.status==='Overdue'||r.status==='Expired'||r.status==='Out of stock'||r.status==='Unassigned'||r.status==='Declined')?'bad':'';
+   html+='<tr><td class="mono">'+r.id+'</td><td>'+r.name+'</td><td><span class="chip '+cls+'">'+r.status+'</span></td><td class="mono">'+r.value+'</td>'+
+   '<td><button class="btn ghost sm" data-advance="'+key+':'+r.id+'">Advance</button></td></tr>';
+  });
+  $(key+'-table').innerHTML=html+'</table>';
+  $(key+'-table').querySelectorAll('[data-advance]').forEach(function(b){
+   b.addEventListener('click',function(){
+    var id=b.dataset.advance.split(':')[1];
+    var row=data.filter(function(r){return r.id===id})[0];
+    var i=statuses.indexOf(row.status);row.status=statuses[(i+1)%statuses.length];
+    $(key+'-msg').textContent=id+' advanced to '+row.status+'.';render();
+   });
+  });
+ }
+ $(key+'-q').addEventListener('input',render);
+ $(key+'-f').addEventListener('change',render);
+ document.querySelector('[data-sort="'+key+'"]').addEventListener('click',function(){
+  data.sort(function(a,b){return b.value-a.value});
+  $(key+'-msg').textContent='Sorted by value, highest first.';render();
+ });
+ document.querySelector('[data-csv="'+key+'"]').addEventListener('click',function(){
+  var csv='id,name,status,value\n'+data.map(function(r){return[r.id,'"'+r.name.replace(/"/g,'""')+'"',r.status,r.value].join(',')}).join('\n');
+  try{
+   var a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+   a.download='mistri-'+key+'.csv';a.click();
+  }catch(e){}
+  $(key+'-msg').textContent='CSV exported — '+data.length+' rows.';
+ });
+ document.querySelector('[data-add="'+key+'"]').addEventListener('click',function(){
+  var id=$(key+'-newid').value.trim(),name=$(key+'-newname').value.trim(),amt=$(key+'-newamt').value.trim();
+  if(!id||!name||!amt){$(key+'-msg').textContent='Refused — empty field. ID, name and value are all required.';return}
+  if(data.some(function(r){return r.id.toLowerCase()===id.toLowerCase()})){
+   $(key+'-msg').textContent='Refused — duplicate ID '+id+' already exists in this register.';return}
+  var v=parseFloat(amt);if(isNaN(v)||v<0){$(key+'-msg').textContent='Refused — value must be a number, 0 or more.';return}
+  data.unshift({id:id,name:name,status:statuses[0],value:v});
+  $(key+'-msg').textContent='Added '+id+' as '+statuses[0]+'.';render();
+ });
+ render();
+});
+/* dispatch refusals */
+$('assignBtn').addEventListener('click',function(){
+ $('assignMsg').textContent='Refused — double-assign. JOB-2241 is already assigned to Rafiqul Islam (TEC-01) for its 90-minute slot.';
+});
+$('offDutyBtn').addEventListener('click',function(){
+ $('offDutyMsg').textContent='Refused — off-duty technician. TEC-04 Mamunur Rashid is off duty today; pick from the 432-job assigned board instead.';
+});
+/* booking capacity + quote cap */
+$('bookBtn').addEventListener('click',function(){
+ var v=parseFloat($('bookJobs').value);
+ if(isNaN(v)||v<0){$('bookMsg').textContent='Refused — enter a valid job count for the day.';return}
+ if(v>480){$('bookMsg').textContent='Refused — booking slot over capacity. Daily capacity is 480 jobs (120 technicians × 4); '+v+' does not fit.';return}
+ $('bookMsg').textContent='Slot available — '+v+' of 480 daily jobs booked, '+(480-v)+' slots left today.';
+});
+$('quoteBtn').addEventListener('click',function(){
+ var v=parseFloat($('quoteDisc').value);
+ if(isNaN(v)||v<0){$('quoteMsg').textContent='Refused — enter a valid discount percent.';return}
+ if(v>20){$('quoteMsg').textContent='Refused — quote discount over cap. Maximum discount is 20%; you entered '+v+'%.';return}
+ $('quoteMsg').textContent='Discount applied — $80 quote at '+v+'% off = $'+(80*(1-v/100)).toFixed(2)+'.';
+});
+/* invoice double-pay */
+var invPaid=false;
+$('invPayBtn').addEventListener('click',function(){
+ if(invPaid){$('invPayMsg').textContent='Refused — double-pay. INV-9002 is already paid; invoices settle exactly once.';return}
+ invPaid=true;
+ $('invPayMsg').textContent='INV-9002 paid $55 via Nagad (demo). No real payment taken.';
+});
+/* parts stock guard */
+var stock=12;
+$('issueBtn').addEventListener('click',function(){
+ var v=parseFloat($('issueQty').value);
+ if(isNaN(v)||v<=0){$('issueMsg').textContent='Refused — enter a quantity of 1 or more.';return}
+ if(v>stock){$('issueMsg').textContent='Refused — issue parts beyond stock. Van stock holds '+stock+' filters; you asked for '+v+'.';return}
+ stock-=v;$('partsStock').textContent=stock;
+ $('issueMsg').textContent='Issued '+v+' filter(s) — '+stock+' left in van stock.';
+});
+/* warranty claims */
+var claimDone=false;
+$('claimBtn').addEventListener('click',function(){
+ if(claimDone){$('claimMsg').textContent='Refused — double warranty claim. JOB-2241 already has an open rework visit.';return}
+ claimDone=true;
+ $('claimMsg').textContent='Warranty claim opened for JOB-2241 — inside the 90-day warranty, rework visit is free.';
+});
+$('expiredClaimBtn').addEventListener('click',function(){
+ $('expiredClaimMsg').textContent='Refused — expired warranty claim. WAR-704 cover has ended; book a new paid job instead.';
+});
+/* notifications mobile validation */
+$('notifyBtn').addEventListener('click',function(){
+ var mob=$('notifyMobile').value.trim();
+ if(!/^01[3-9]\d{8}$/.test(mob)){$('notifyMsg').textContent='Refused — invalid BD mobile. Use 01 followed by 9 digits.';return}
+ $('notifyMsg').textContent='Reminder sent (demo) to '+mob+' — JOB-2241, 90-minute slot, $80 quote.';
+});
+/* labs */
+function num(id){return parseFloat($(id).value)}
+function money(v){return '$'+Math.round(v).toLocaleString('en-US')}
+var labs=[
+ function(){var a=num('labCompleted'),b=num('labBookings');
+  if(isNaN(a)||isNaN(b)||b<=0||a<0||a>b)return null;
+  return 'Completion rate = '+a.toLocaleString('en-US')+' / '+b.toLocaleString('en-US')+' = '+(a/b*100).toFixed(1)+'%';},
+ function(){var j=num('labJobs'),t=num('labTicket');
+  if(isNaN(j)||isNaN(t)||j<0||t<0)return null;
+  return 'Job revenue = '+j.toLocaleString('en-US')+' × $'+t+' = '+money(j*t);},
+ function(){var a=num('labDone'),s=num('labSlots');
+  if(isNaN(a)||isNaN(s)||s<=0||a<0||a>s)return null;
+  return 'Utilization = '+a.toLocaleString('en-US')+' / '+s.toLocaleString('en-US')+' slots = '+(a/s*100).toFixed(1)+'%';},
+ function(){var s=num('labSubs'),p=num('labPlanPrice');
+  if(isNaN(s)||isNaN(p)||s<0||p<0)return null;
+  return 'Plan revenue = '+s.toLocaleString('en-US')+' × $'+p+' = '+money(s*p)+'/mo';}
+];
+document.querySelectorAll('[data-lab]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var i=+b.dataset.lab,r=labs[i]();
+  $('labMsg'+i).textContent=r||'Refused — invalid inputs. Check the numbers (counts cannot exceed their totals).';
+ });
+});
+/* phone tabs */
+var phoneData={
+ 'Jobs':'<div class="card"><h3>4 jobs today</h3><p class="mut">JOB-2241 AC deep service · 90-min slot · $80</p></div>',
+ 'Route':'<div class="card"><h3>Dhaka North route</h3><p class="mut">📍 144 zone jobs today · dotted route order set</p></div>',
+ 'Pay':'<div class="card"><h3>90 jobs this month</h3><p class="mut">3.6 jobs/day · $65 average ticket book</p></div>',
+ 'More':'<div class="card"><h3>95.0% on-time</h3><p class="mut">10,260 of 10,800 arrivals · 90-day warranty jobs flagged</p></div>'
+};
+function phone(tab){
+ $('phoneTitle').textContent=tab;$('phoneBody').innerHTML=phoneData[tab];
+ document.querySelectorAll('.phoneTab').forEach(function(b){b.classList.toggle('on',b.dataset.ptab===tab)});
+ $('phoneMsg').textContent=tab+' — 10,260 of 10,800 arrivals on time (95.0%).';
+}
+document.querySelectorAll('.phoneTab').forEach(function(b){b.addEventListener('click',function(){phone(b.dataset.ptab)})});
+phone('Jobs');
+/* checkout */
+var cart=true,coupon=false,paid=false;
+$('coApply').addEventListener('click',function(){
+ if(!cart){$('coMsg').textContent='Refused — empty cart. Add the kit before applying a code.';return}
+ if(coupon){$('coMsg').textContent='Refused — double coupon. MISTRI10 is already applied: $62.64.';return}
+ if($('coCode').value.trim().toUpperCase()!=='MISTRI10'){
+  $('coMsg').textContent='Refused — bad coupon. Try the demo code MISTRI10.';return}
+ coupon=true;
+ $('coMsg').textContent='MISTRI10 applied — $87 → $69.60 Launch Offer −20% → $62.64.';
+});
+$('coClear').addEventListener('click',function(){
+ cart=false;coupon=false;paid=false;
+ $('coMsg').textContent='Cart cleared — empty cart. Reload the demo to buy again.';
+});
+$('coPayBtn').addEventListener('click',function(){
+ if(!cart){$('coMsg').textContent='Refused — empty cart. Nothing to pay for.';return}
+ if(paid){$('coMsg').textContent='Refused — double-pay. This demo order is already paid.';return}
+ var email=$('coEmail').value.trim(),mob=$('coMobile').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('coMsg').textContent='Refused — invalid email address.';return}
+ if(!/^01[3-9]\d{8}$/.test(mob)){$('coMsg').textContent='Refused — invalid BD mobile. Use 01 followed by 9 digits.';return}
+ paid=true;
+ $('coMsg').textContent='Demo order paid via '+$('coMethod').value+' — '+(coupon?'$62.64':'$69.60')+'. No real payment taken. Buyer customization guide included with delivery.';
+});
+/* faq */
+var FAQ=[
+ ['What warranty does a job carry?','Hero JOB-2241 carries a 90-day warranty. Across the book, 540 warranty callbacks = 5.0% of 10,800 completed jobs; expired warranty claims are refused.'],
+ ['How many jobs complete each month?','10,800 of 12,000 bookings complete (90.0%), with 720 cancelled (6.0%) and 480 rescheduled or no-show (4.0%).'],
+ ['Is a Figma file included?','Figma file in preparation for this kit. The HTML kit is complete today; listing copy says so honestly.'],
+ ['Does the licence include source code?','Agency/Business licence includes full source code. Standard licence is for one end product.'],
+ ['How do I rebrand it?','Edit the CUSTOMIZE block at the top of the file — brand, colours, fonts, logo and demo prices in one place. The buyer customization guide included with delivery walks through it.'],
+ ['Which payment rails are shown?','bKash, Nagad and card as demo rails in the checkout. No real payment is taken in this preview.'],
+ ['Are the figures real?','No — original fictional demo data, labelled demo. No fake reviews, no real company names.']
+];
+function faq(){
+ var q=($('faqQ').value||'').toLowerCase();
+ var hits=FAQ.filter(function(f){return!q||(f[0]+' '+f[1]).toLowerCase().indexOf(q)>-1});
+ $('faqOut').innerHTML=hits.length
+  ?hits.map(function(f){return '<p style="margin:10px 0"><b>'+f[0]+'</b><br><span class="mut">'+f[1]+'</span></p>'}).join('')
+  :'<p class="mut">Honest empty state — no FAQ matches that search.</p>';
+}
+$('faqQ').addEventListener('input',faq);faq();
+/* otp */
+$('otpBtn').addEventListener('click',function(){
+ if($('otp').value.trim()==='246810')$('otpMsg').textContent='Signed in (demo) — welcome back, Rafiqul Islam.';
+ else $('otpMsg').textContent='Refused — wrong demo one-time code. The demo code is 246810.';
+});
+/* prefs: theme / lang / currency / mascot */
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set('mistri-theme',t);
+ $('themeBtn').textContent=t==='dark'?'◐ Light':'◐ Dark';}
+applyTheme(store.get('mistri-theme')||'light');
+$('themeBtn').addEventListener('click',function(){
+ applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');});
+var I18N={en:{tag:'Right mistri. Right door. Right on time. · demo data'},
+ bn:{tag:'ঠিক মিস্ত্রি। ঠিক দরজা। ঠিক সময়ে। · ডেমো ডেটা'}};
+function applyLang(l){store.set('mistri-lang',l);
+ document.querySelector('[data-i18n="tag"]').textContent=I18N[l].tag;
+ $('langBtn').textContent=l==='bn'?'EN':'বাংলা';}
+applyLang(store.get('mistri-lang')||'en');
+$('langBtn').addEventListener('click',function(){
+ applyLang(store.get('mistri-lang')==='bn'?'en':'bn');});
+function applyCur(c){store.set('mistri-currency',c);
+ $('buyPrice').textContent=c==='BDT'?'৳8,630':'$69.60';
+ $('curBtn').textContent=c==='BDT'?'$ USD':'৳ BDT';}
+applyCur(store.get('mistri-currency')||'USD');
+$('curBtn').addEventListener('click',function(){
+ applyCur(store.get('mistri-currency')==='BDT'?'USD':'BDT');});
+function applyMascot(on){var m=$('mascot');if(m)m.style.display=on?'':'none';
+ store.set('mistri-mascot',on?'on':'off');$('mascotToggle').checked=on;}
+applyMascot(store.get('mistri-mascot')!=='off');
+$('mascotToggle').addEventListener('change',function(){applyMascot(this.checked)});
+reveal();
+})();
+</script>
+</body>
+</html>

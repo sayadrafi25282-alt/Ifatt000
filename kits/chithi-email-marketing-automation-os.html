@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHITHI — Email Marketing &amp; Automation OS UI Kit</title>
+<meta name="description" content="CHITHI email marketing dashboard UI kit: campaigns, audience segments, automations, A/B testing, deliverability, revenue attribution (demo). Every email, delivered like a letter.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: CHITHI (চিঠি)   Logo text: CHITHI ✉   Tagline: Every email. Delivered like a letter.
+  Fonts: Space Grotesk (display) + Inter (UI) + Hind Siliguri (Bangla) + IBM Plex Mono (codes/numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code CHITHI10 −10% = $62.64, BDT demo rate 124
+  Demo figures: 120,000 subscribers · 960,000 sends/mo (8 × 120,000) · delivered 940,800 (98.0%)
+                opens 376,320 (40.0% of delivered) · clicks 47,040 (5.0% of delivered, 12.5% click-to-open)
+                attributed revenue $240,000/mo · $0.25 per email · 4,800 orders · AOV $50
+                hero campaign Eid Sale (demo): sent 120,000, revenue $60,000, opens 54,000, clicks 9,600
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#fbfaf6; --panel:#ffffff; --panel2:#eef1f8; --ink:#16233f; --mut:#5c6a84;
+  --red:#c8102e; --blue:#1d4e9e; --sky:#5b8dd9; --gold:#b8860b;
+  --bad:#b3261e; --line:#c9d3e6; --glass:rgba(255,255,255,.9); --shadow:0 16px 36px rgba(22,35,63,.16);
+  --font-d:'Space Grotesk',sans-serif; --font-b:'Inter','Hind Siliguri',sans-serif; --font-m:'IBM Plex Mono',monospace;
+}
+[data-theme="dark"]{
+  --bg:#0d1526; --panel:#16233f; --panel2:#1f3157; --ink:#f2f4fa; --mut:#a9b8d4;
+  --red:#ff6b81; --blue:#7aa7e8; --sky:#a8c6f2; --gold:#e3b93e;
+  --bad:#ff9d94; --line:#2e4470; --glass:rgba(22,35,63,.92); --shadow:0 16px 36px rgba(0,0,0,.5);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);line-height:1.55;
+ background-image:linear-gradient(var(--panel2) 1px,transparent 1px);background-size:100% 34px}
+h1,h2,h3{font-family:var(--font-d);line-height:1.12;margin:.2em 0;font-weight:700}
+.mono{font-family:var(--font-m)} .mut{color:var(--mut)} .msg{min-height:1.4em;font-weight:700}
+.airmail{height:14px;background:repeating-linear-gradient(45deg,var(--red) 0 18px,#fff 18px 36px,var(--blue) 36px 54px,#fff 54px 72px)}
+.topbar{position:sticky;top:0;z-index:40;background:var(--panel);color:var(--ink);padding:.55rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-family:var(--font-m);font-size:.84rem;border-bottom:2px dashed var(--line)}
+.topbar b{letter-spacing:.22em;font-family:var(--font-d);font-size:1.2rem;color:var(--blue)}.topbar .sp{flex:1}
+.topbar button{background:transparent;border:2px solid var(--blue);color:var(--blue);border-radius:6px;padding:.15rem .75rem;cursor:pointer;font:inherit}
+.layout{display:grid;grid-template-columns:232px 1fr;max-width:1440px;margin:0 auto;align-items:start}
+.stamprail{position:sticky;top:52px;display:flex;flex-direction:column;gap:.45rem;padding:1rem .7rem;max-height:calc(100vh - 52px);overflow-y:auto;scrollbar-width:thin}
+.tab{flex:0 0 auto;text-align:left;background:var(--panel);border:2px dashed var(--line);color:var(--ink);padding:.5rem .7rem;border-radius:4px;cursor:pointer;font:inherit;font-weight:600;font-size:.92rem}
+.tab:hover{border-color:var(--red);transform:translateX(3px)}
+.tab.on{background:var(--blue);color:#fff;border:2px solid var(--red)}
+main{padding:.6rem 1.4rem 7.5rem;min-width:0}
+.screen{display:none}.screen.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scrhead h2{font-size:2.15rem}.postmark{color:var(--red);font-family:var(--font-m);font-weight:600;letter-spacing:.18em}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:1.4rem;align-items:center;margin:1rem 0}
+.hero h1{font-size:clamp(2.5rem,5.2vw,4.2rem)}
+.hero h1 em{color:var(--red);font-style:normal}.hero h1 .em{color:var(--blue)}
+.eyebrow{font-family:var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;font-size:.8rem}
+.envstack{perspective:1100px;display:grid;place-items:center;position:relative;min-height:470px}
+.env{width:340px;max-width:92vw;border-radius:10px;padding:1.2rem;background:var(--panel);color:var(--ink);position:relative;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .25s ease;border:2px dashed var(--line)}
+.env.main{z-index:3}.env.back1{position:absolute;transform:rotate(-8deg) translate(-30px,26px);z-index:1;background:var(--panel2)}
+.env.back2{position:absolute;transform:rotate(7deg) translate(34px,34px);z-index:2;background:var(--panel2)}
+.env:before{content:"";position:absolute;left:0;right:0;top:0;height:12px;border-radius:10px 10px 0 0;
+ background:repeating-linear-gradient(45deg,var(--red) 0 16px,#fff 16px 32px,var(--blue) 32px 48px,#fff 48px 64px)}
+.env .stampbox{position:absolute;top:22px;right:14px;width:58px;height:70px;border:2px dashed var(--red);display:grid;place-items:center;font-size:26px;background:var(--panel2)}
+.env .grow{position:relative;display:flex;justify-content:space-between;gap:.5rem;border-bottom:1.5px dashed var(--mut);padding:.42rem 0;font-weight:700}
+.env h3{position:relative;margin:.4rem 0 .1rem}.env .amt{position:relative;font-family:var(--font-d);font-size:2.5rem;font-weight:700;color:var(--blue)}
+.chip{position:absolute;background:var(--glass);backdrop-filter:blur(6px);border:2px dashed var(--blue);border-radius:6px;padding:.45rem .8rem;font-weight:800;box-shadow:var(--shadow);animation:floaty 4s ease-in-out infinite;z-index:4;font-family:var(--font-m);font-size:.86rem;color:var(--ink)}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-10px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.1rem;margin:1rem 0}
+.card{background:var(--panel);border:2px dashed var(--line);border-radius:8px;padding:1rem 1.1rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card.stamp:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;
+ background:repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px)}
+.card.stamp{padding-top:1.3rem}
+.kpi .lab{color:var(--mut);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;font-family:var(--font-m)}
+.kpi .val{font-family:var(--font-d);font-weight:700;font-size:2rem;color:var(--blue)}
+.kpi .sub{color:var(--mut)}
+.tilt{transition:transform .2s ease}.tilt:hover{transform:translateY(-5px) rotate(-.4deg)}
+.barrow{display:grid;grid-template-columns:215px 1fr 210px;gap:.7rem;align-items:center;margin:.45rem 0}
+.bar{height:17px;background:var(--panel2);border:2px dashed var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--red) 0 12px,var(--blue) 12px 24px);transition:width .8s ease}
+.tools,.addrow{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+input,select,textarea{background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:.5rem .7rem;font:inherit}
+.btn{background:var(--blue);color:#fff;border:2px solid var(--red);border-radius:6px;padding:.55rem 1.15rem;font:inherit;font-weight:800;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--ink)} .btn.sm{padding:.3rem .85rem;font-size:.9rem}
+.btn.red{background:var(--red);border-color:var(--blue)}
+table{width:100%;border-collapse:collapse}th,td{padding:.5rem .45rem;border-bottom:1.5px dashed var(--mut);text-align:left;vertical-align:top}
+.pill{display:inline-block;padding:.05rem .6rem;border-radius:4px;background:var(--panel2);border:1.5px dashed var(--blue);font-weight:700;font-size:.82rem}
+.reveal{animation:rise .5s ease both}
+.phone{max-width:340px;margin:0 auto;border:3px dashed var(--blue);border-radius:34px;padding:1.3rem 1rem;background:var(--panel);box-shadow:var(--shadow)}
+.phonetabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:1rem}
+.phonetabs button{border:2px dashed var(--line);background:var(--panel2);color:var(--ink);border-radius:6px;padding:.45rem .1rem;font:inherit;font-weight:700;cursor:pointer}
+.phonetabs button.on{background:var(--blue);color:#fff}
+.phonenav{display:none}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--glass);backdrop-filter:blur(8px);border-top:3px dashed var(--red);padding:.55rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:800}
+.palette{position:fixed;inset:0;background:rgba(22,35,63,.55);z-index:80;display:none;place-items:start center;padding-top:10vh}
+.palette.open{display:grid}.palette .box{background:var(--panel);border:2.5px dashed var(--red);border-radius:10px;padding:1.1rem;width:min(560px,92vw);max-height:70vh;overflow:auto;box-shadow:var(--shadow)}
+.palette button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:.5rem;border-radius:6px;font:inherit;cursor:pointer}
+.palette button:hover{background:var(--panel2)}
+.spark{position:fixed;pointer-events:none;z-index:90;font-size:14px;color:var(--red);animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translateY(-42px) rotate(40deg);opacity:0}}
+.mascot{position:fixed;right:16px;bottom:76px;z-index:46;width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,var(--sky),var(--blue));border:2.5px dashed var(--red);display:grid;place-items:center;font-size:26px;box-shadow:var(--shadow)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}
+ .layout{grid-template-columns:1fr}
+ .stamprail{position:static;flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;padding:.7rem}
+ .tab{white-space:nowrap}
+ .barrow{grid-template-columns:118px 1fr 118px}
+ .phonenav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:54px;z-index:44;background:var(--panel);border-top:2.5px dashed var(--red)}
+ .phonenav button{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;padding:.55rem .1rem;cursor:pointer}
+ main{padding-bottom:11.5rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/chithi-email-marketing-automation-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="CHITHI — Email Marketing &amp; Automation OS">
+<meta property="og:description" content="CHITHI email marketing dashboard UI kit: campaigns, audience segments, automations, A/B testing, deliverability, revenue attribution (demo). Every email, delivered like a letter.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/chithi-email-marketing-automation-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p236.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "CHITHI — Email Marketing & Automation OS", "description": "CHITHI email marketing dashboard UI kit: campaigns, audience segments, automations, A/B testing, deliverability, revenue attribution (demo). Every email, delivered like a letter.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p236.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/chithi-email-marketing-automation-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+<div class="airmail" aria-hidden="true"></div><div class="topbar"><b>CHITHI ✉</b><span>email marketing · automations · revenue attribution (demo)</span><span class="sp"></span><button id="btn-lang">EN</button><button id="btn-currency">USD</button><button id="btn-theme">◐ Theme</button></div><div class="layout"><nav class="stamprail" aria-label="Screens"><button class="tab on" data-goto="overview">✉ Overview</button><button class="tab" data-goto="campaigns">▤ Campaigns Register</button><button class="tab" data-goto="builder">✎ Campaign Builder</button><button class="tab" data-goto="audience">♥ Audience & Subscribers</button><button class="tab" data-goto="segments">◇ Segments</button><button class="tab" data-goto="automations">↻ Automations & Flows</button><button class="tab" data-goto="abtest">⚖ A/B Testing</button><button class="tab" data-goto="templates">▦ Templates</button><button class="tab" data-goto="deliverability">🛡 Deliverability</button><button class="tab" data-goto="analytics">▥ Analytics</button><button class="tab" data-goto="revenue">$ Revenue Attribution</button><button class="tab" data-goto="growth">↗ List Growth & Forms</button><button class="tab" data-goto="suppression">⊘ Suppression & Unsubscribes</button><button class="tab" data-goto="domains">◎ Sending Domains</button><button class="tab" data-goto="calendar">🗓 Sending Calendar</button><button class="tab" data-goto="integrations">⬡ Integrations & API</button><button class="tab" data-goto="labs">∑ Chithi Labs</button><button class="tab" data-goto="phone">▯ Subscriber Phone App</button><button class="tab" data-goto="letters">অ EN / বাংলা Letters</button><button class="tab" data-goto="quote">◆ Quote Builder</button><button class="tab" data-goto="team">⚑ Team & Approvals</button><button class="tab" data-goto="support">☎ Support</button><button class="tab" data-goto="pricing">✦ Kit Pricing & Checkout</button><button class="tab" data-goto="settings">⚙ Settings, Help & Sign-In</button></nav><main><section class="screen on" id="scr-overview">
+<div class="hero"><div>
+<div class="eyebrow">Email marketing · automations · revenue attribution (demo)</div>
+<h1>Every email.<br><em>Delivered like</em><br><span class="em">a letter.</span><br>চিঠি পৌঁছাক প্রতিটি ইনবক্সে।</h1>
+<p>CHITHI is the email marketing operating front-end for an e-commerce brand, SaaS startup, creator or agency: campaigns and a guarded builder, audience segments, revenue-earning automations, A/B testing, deliverability checks, suppression hygiene and honest revenue attribution. Demo data throughout — original fictional brand, people and figures, no real email-service vendor names, no fake reviews.</p>
+<p><button class="btn" data-goto="builder">Build a demo campaign →</button> <button class="btn ghost" data-goto="pricing">Kit pricing</button></p>
+<p class="mut">Hero campaign: Eid Sale (demo) — sent to 120,000 subscribers, opened by 54,000 (45% of sent), clicked by 9,600 (8% of sent), revenue $60,000 — a quarter of the month from one letter.</p>
+</div>
+<div class="envstack">
+<div class="chip" style="left:2%;top:4%">120,000 subscribers</div>
+<div class="chip" style="right:2%;top:34%;animation-delay:.6s">Opens 40.0% of delivered</div>
+<div class="chip" style="left:2%;bottom:8%;animation-delay:1.1s">Revenue $240,000/mo</div>
+<div class="chip" style="right:2%;bottom:4%;animation-delay:1.6s">$0.25 per email</div>
+<div class="env back1" aria-hidden="true"><h3>CHITHI ✉</h3><div class="amt">48,000</div><p class="mono">Engaged segment · demo</p></div>
+<div class="env back2" aria-hidden="true"><h3>CHITHI ✉</h3><div class="amt">$96,000</div><p class="mono">Abandoned-cart flow · demo</p></div>
+<div class="env main" id="env3d" aria-label="3D envelope stack">
+<div class="stampbox" aria-hidden="true">✉</div>
+<div class="mono" style="position:relative;font-size:.78rem">CHITHI AIRMAIL · CAM-23601 (demo)</div>
+<h3>Eid Sale letter — to 120,000 subscribers</h3><div class="amt">$60,000</div>
+<div class="grow"><span>Sent</span><b class="mono">120,000</b></div>
+<div class="grow"><span>Opens (45% of sent)</span><b class="mono">54,000</b></div>
+<div class="grow"><span>Clicks (8% of sent)</span><b class="mono">9,600</b></div>
+<div class="grow"><span>Monthly revenue</span><b class="mono">$240,000</b></div>
+<p class="mono" style="position:relative;font-size:.82rem">960,000 sends/mo · 940,800 delivered (98.0%) (demo)</p>
+</div></div></div>
+<div class="grid">
+<div class="card stamp kpi tilt reveal"><div class="lab">Subscribers</div><div class="val">120,000</div><div class="sub">net +3,600/mo after churn</div></div>
+<div class="card stamp kpi tilt reveal"><div class="lab">Delivered</div><div class="val">940,800</div><div class="sub">98.0% of 960,000 sends</div></div>
+<div class="card stamp kpi tilt reveal"><div class="lab">Attributed revenue</div><div class="val">$240,000</div><div class="sub">per month · $0.25 per email</div></div>
+<div class="card stamp kpi tilt reveal"><div class="lab">Orders</div><div class="val">4,800</div><div class="sub">AOV $50 · 4,800 × $50 = $240,000</div></div>
+</div>
+<div class="card stamp reveal"><h3>Where the month goes (demo)</h3>
+<div class="barrow"><span>Delivered</span><div class="bar"><i style="width:98%"></i></div><b class="mono">940,800 · 98.0% of sends</b></div>
+<div class="barrow"><span>Opened</span><div class="bar"><i style="width:40%"></i></div><b class="mono">376,320 · 40.0% of delivered</b></div>
+<div class="barrow"><span>Clicked</span><div class="bar"><i style="width:5%"></i></div><b class="mono">47,040 · 5.0% of delivered</b></div>
+<div class="barrow"><span>Bounced</span><div class="bar"><i style="width:2%"></i></div><b class="mono">19,200 · 2.0% of sends</b></div>
+<p class="mut">Click-to-open is 12.5% (47,040 ÷ 376,320). Unsubscribes 960 (0.1% of sends), spam complaints 192 (0.02%) — hygiene numbers shown, never hidden.</p></div>
+</section><section class="screen" id="scr-campaigns"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Campaigns Register</h2><p>8 campaigns a month × 120,000 subscribers = 960,000 sends; 940,800 delivered (98.0%), 376,320 opens (40.0% of delivered), 47,040 clicks (5.0% of delivered). Duplicate campaign IDs are refused. Demo data.</p></div><div class="card stamp reveal"><h3>Campaigns register</h3><p class="mut">8 campaigns a month × 120,000 subscribers = 960,000 sends; 940,800 delivered (98.0%), 376,320 opens (40.0% of delivered), 47,040 clicks (5.0% of delivered). Duplicate campaign IDs are refused. Demo data.</p>
+<div class="tools"><input id="campaigns-q" placeholder="Search register…" aria-label="Search campaigns">
+<select id="campaigns-f" aria-label="Filter campaigns"><option value="">All statuses</option><option>Draft</option><option>Scheduled</option><option>Sending</option><option>Sent</option></select>
+<button class="btn ghost sm" data-sort="campaigns">Sort by value</button>
+<button class="btn ghost sm" data-csv="campaigns">Export CSV</button></div>
+<div id="campaigns-table"></div>
+<div class="addrow"><input id="campaigns-newid" placeholder="New ID e.g. CAMPAIGNS-900">
+<input id="campaigns-newname" placeholder="Name / note"><input id="campaigns-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="campaigns">Add row</button></div>
+<p class="msg" id="campaigns-msg" role="status"></p></div></section><section class="screen" id="scr-builder"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Campaign builder</h2><p>Subject, preheader, segment and schedule — with guardrails: spam-risk subjects, a missing unsubscribe footer, mailing a suppressed segment and over-quota sends are all refused before anything leaves.</p></div>
+<div class="grid">
+<div class="card stamp reveal"><h3>Compose (demo)</h3>
+<div class="tools"><input id="cb-subject" placeholder="Subject line" value="Eid Sale: up to 40% off, ends Friday" style="flex:1"></div>
+<div class="tools"><input id="cb-preheader" placeholder="Preheader" value="Free delivery in Dhaka on orders over ৳1,500 (demo)" style="flex:1"></div>
+<div class="tools"><select id="cb-segment">
+<option value="engaged">Engaged — 48,000</option><option value="vip">VIP buyers — 24,000</option>
+<option value="all">All subscribers — 120,000</option><option value="suppressed">Suppressed — never mail</option></select>
+<input id="cb-sends" placeholder="Sends" value="48000" inputmode="numeric">
+<label><input type="checkbox" id="cb-unsub" checked> Unsubscribe footer</label></div>
+<button class="btn sm" id="cb-go">Send campaign (demo)</button>
+<p class="msg" id="cb-msg" role="status"></p>
+<p class="mut">Monthly quota 1,200,000 sends (demo plan), 960,000 used, 240,000 remaining. Empty subject, spam words like “FREE MONEY!!!”, no unsubscribe footer, suppressed segment or sends above the remaining quota are refused.</p></div>
+<div class="card stamp reveal"><h3>Letter preview (demo)</h3>
+<p><b>Eid Sale: up to 40% off, ends Friday</b><br><span class="mut">Free delivery in Dhaka on orders over ৳1,500 (demo)</span></p>
+<p>Assalamu alaikum — your Eid letter is here. EN and Bangla blocks side by side, one clear button, honest prices, and a one-click unsubscribe in the footer of every letter.</p>
+<p><span class="pill">EN / বাংলা</span> <span class="pill">Dark-mode safe</span> <span class="pill">Unsubscribe footer</span></p></div>
+</div></section><section class="screen" id="scr-audience"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Audience & Subscribers</h2><p>120,000 subscribers: VIP buyers 24,000 (20%), engaged 48,000 (40%), new 24,000 (20%), at-risk 24,000 (20%). Growth +6,000/mo, churned/cleaned 2,400, net +3,600. Duplicate subscriber IDs are refused. Demo data.</p></div><div class="card stamp reveal"><h3>Audience register</h3><p class="mut">120,000 subscribers: VIP buyers 24,000 (20%), engaged 48,000 (40%), new 24,000 (20%), at-risk 24,000 (20%). Growth +6,000/mo, churned/cleaned 2,400, net +3,600. Duplicate subscriber IDs are refused. Demo data.</p>
+<div class="tools"><input id="audience-q" placeholder="Search register…" aria-label="Search audience">
+<select id="audience-f" aria-label="Filter audience"><option value="">All statuses</option><option>VIP</option><option>Engaged</option><option>New</option><option>At-risk</option><option>Suppressed</option></select>
+<button class="btn ghost sm" data-sort="audience">Sort by value</button>
+<button class="btn ghost sm" data-csv="audience">Export CSV</button></div>
+<div id="audience-table"></div>
+<div class="addrow"><input id="audience-newid" placeholder="New ID e.g. AUDIENCE-900">
+<input id="audience-newname" placeholder="Name / note"><input id="audience-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="audience">Add row</button></div>
+<p class="msg" id="audience-msg" role="status"></p></div></section><section class="screen" id="scr-segments"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Segments</h2><p>Four honest segments that add up: VIP buyers 24,000 (20%) + engaged 48,000 (40%) + new 24,000 (20%) + at-risk 24,000 (20%) = 120,000 subscribers.</p></div>
+<div class="grid"><div class="card stamp kpi tilt reveal"><div class="lab">VIP buyers</div><div class="val">24,000</div><div class="sub">20% · bought 3+ times</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Engaged</div><div class="val">48,000</div><div class="sub">40% · opened in 30 days</div></div><div class="card stamp kpi tilt reveal"><div class="lab">New</div><div class="val">24,000</div><div class="sub">20% · joined in 60 days</div></div><div class="card stamp kpi tilt reveal"><div class="lab">At-risk</div><div class="val">24,000</div><div class="sub">20% · silent 90 days</div></div></div>
+<div class="card stamp reveal"><h3>Segment rules (demo)</h3>
+<div class="barrow"><span>VIP buyers</span><div class="bar"><i style="width:20%"></i></div><b class="mono">24,000 · 20%</b></div>
+<div class="barrow"><span>Engaged</span><div class="bar"><i style="width:40%"></i></div><b class="mono">48,000 · 40%</b></div>
+<div class="barrow"><span>New</span><div class="bar"><i style="width:20%"></i></div><b class="mono">24,000 · 20%</b></div>
+<div class="barrow"><span>At-risk</span><div class="bar"><i style="width:20%"></i></div><b class="mono">24,000 · 20%</b></div>
+<p class="mut">At-risk subscribers get the win-back flow, then a sunset policy — mailing people who never open hurts deliverability for everyone else.</p></div></section><section class="screen" id="scr-automations"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Automations & Flows</h2><p>Flows earn the whole $240,000/month: abandoned cart $96,000 (40%), welcome $72,000 (30%), post-purchase $48,000 (20%), win-back $24,000 (10%). Duplicate flow IDs are refused. Demo data.</p></div><div class="card stamp reveal"><h3>Automations register</h3><p class="mut">Flows earn the whole $240,000/month: abandoned cart $96,000 (40%), welcome $72,000 (30%), post-purchase $48,000 (20%), win-back $24,000 (10%). Duplicate flow IDs are refused. Demo data.</p>
+<div class="tools"><input id="automations-q" placeholder="Search register…" aria-label="Search automations">
+<select id="automations-f" aria-label="Filter automations"><option value="">All statuses</option><option>Draft</option><option>Live</option><option>Paused</option></select>
+<button class="btn ghost sm" data-sort="automations">Sort by value</button>
+<button class="btn ghost sm" data-csv="automations">Export CSV</button></div>
+<div id="automations-table"></div>
+<div class="addrow"><input id="automations-newid" placeholder="New ID e.g. AUTOMATIONS-900">
+<input id="automations-newname" placeholder="Name / note"><input id="automations-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="automations">Add row</button></div>
+<p class="msg" id="automations-msg" role="status"></p></div></section><section class="screen" id="scr-abtest"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>A/B testing</h2><p>Subject-line test on the flash-sale campaign: A opens at 38%, B at 44% — B wins by 6 points and goes to the remaining audience.</p></div>
+<div class="grid">
+<div class="card stamp reveal"><h3>Subject A (demo)</h3><p>“Flash sale ends tonight”</p>
+<p class="mono">Open rate 38% · sample 12,000</p></div>
+<div class="card stamp reveal"><h3>Subject B — winner (demo)</h3><p>“48 hours: your size is still in stock”</p>
+<p class="mono">Open rate 44% · sample 12,000 · +6 points vs A</p></div>
+</div>
+<div class="card stamp reveal"><h3>Run a test (demo)</h3>
+<div class="tools"><input id="ab-sample" placeholder="Sample per variant" value="12000" inputmode="numeric">
+<input id="ab-a" placeholder="A open %" value="38" inputmode="numeric">
+<input id="ab-b" placeholder="B open %" value="44" inputmode="numeric">
+<button class="btn sm" id="ab-go">Decide winner</button></div>
+<p class="msg" id="ab-msg" role="status"></p>
+<p class="mut">Samples under 1,000 per variant are refused — tiny samples crown false winners. Rates outside 0–100% are refused too.</p></div></section><section class="screen" id="scr-templates"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Templates</h2><p>Reusable letter designs with EN and Bangla blocks, dark-mode-safe colours and a visible unsubscribe footer in every template. Duplicate template IDs are refused. Demo data.</p></div><div class="card stamp reveal"><h3>Templates register</h3><p class="mut">Reusable letter designs with EN and Bangla blocks, dark-mode-safe colours and a visible unsubscribe footer in every template. Duplicate template IDs are refused. Demo data.</p>
+<div class="tools"><input id="templates-q" placeholder="Search register…" aria-label="Search templates">
+<select id="templates-f" aria-label="Filter templates"><option value="">All statuses</option><option>Draft</option><option>Live</option><option>Archived</option></select>
+<button class="btn ghost sm" data-sort="templates">Sort by value</button>
+<button class="btn ghost sm" data-csv="templates">Export CSV</button></div>
+<div id="templates-table"></div>
+<div class="addrow"><input id="templates-newid" placeholder="New ID e.g. TEMPLATES-900">
+<input id="templates-newname" placeholder="Name / note"><input id="templates-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="templates">Add row</button></div>
+<p class="msg" id="templates-msg" role="status"></p></div></section><section class="screen" id="scr-deliverability"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Deliverability</h2><p>Inbox placement 96% (demo) because the boring work is done: SPF, DKIM and DMARC pass, bounces cleaned, complaints investigated, suppressed never mailed.</p></div>
+<div class="grid"><div class="card stamp kpi tilt reveal"><div class="lab">Inbox placement</div><div class="val">96%</div><div class="sub">demo placement test</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Delivered</div><div class="val">98.0%</div><div class="sub">940,800 of 960,000</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Bounce rate</div><div class="val">2.0%</div><div class="sub">19,200 = 7,200 hard + 12,000 soft</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Complaint rate</div><div class="val">0.02%</div><div class="sub">192 of 960,000 sends</div></div></div>
+<div class="card stamp reveal"><h3>Domain authentication checks (demo)</h3>
+<div class="barrow"><span>SPF alignment</span><div class="bar"><i style="width:100%"></i></div><b class="mono">pass · mail.example-brand.com</b></div>
+<div class="barrow"><span>DKIM signature</span><div class="bar"><i style="width:100%"></i></div><b class="mono">pass · 2048-bit key</b></div>
+<div class="barrow"><span>DMARC policy</span><div class="bar"><i style="width:100%"></i></div><b class="mono">pass · quarantine, reports on</b></div>
+<div class="barrow"><span>Inbox placement</span><div class="bar"><i style="width:96%"></i></div><b class="mono">96% inbox · 4% bulk (demo)</b></div>
+<p class="mut">Hard bounces (7,200) are removed immediately; soft bounces (12,000) retry, then clean. A 0.02% complaint rate stays under the 0.1% danger line.</p></div></section><section class="screen" id="scr-analytics"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Analytics</h2><p>One funnel, stated bases: 960,000 sends → 940,800 delivered (98.0%) → 376,320 opens (40.0% of delivered) → 47,040 clicks (5.0% of delivered, 12.5% click-to-open).</p></div>
+<div class="tools"><button class="btn ghost sm" data-period="month">This month</button>
+<button class="btn ghost sm" data-period="campaign">Eid Sale campaign</button>
+<button class="btn ghost sm" data-period="week">This week</button></div>
+<p class="msg" id="an-msg" role="status">This month (demo): 960,000 sends, 940,800 delivered, 376,320 opens, 47,040 clicks, $240,000 attributed revenue.</p>
+<div class="card stamp reveal"><h3>Engagement funnel (demo)</h3>
+<div class="barrow"><span>Sent</span><div class="bar"><i style="width:100%"></i></div><b class="mono">960,000 · 8 campaigns × 120,000</b></div>
+<div class="barrow"><span>Delivered</span><div class="bar"><i style="width:98%"></i></div><b class="mono">940,800 · 98.0%</b></div>
+<div class="barrow"><span>Opened</span><div class="bar"><i style="width:40%"></i></div><b class="mono">376,320 · 40.0% of delivered</b></div>
+<div class="barrow"><span>Clicked</span><div class="bar"><i style="width:5%"></i></div><b class="mono">47,040 · 5.0% of delivered</b></div>
+<p class="mut">Apple-style privacy opens are labelled as machine opens in the full product; this demo keeps one honest basis per rate and says which.</p></div></section><section class="screen" id="scr-revenue"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Revenue attribution</h2><p>$240,000 a month attributed to email: 4,800 orders × $50 AOV, $0.25 of revenue per email sent (960,000 sends). Last-click attribution, stated plainly.</p></div>
+<div class="grid"><div class="card stamp kpi tilt reveal"><div class="lab">Attributed revenue</div><div class="val">$240,000</div><div class="sub">per month (demo)</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Revenue per email</div><div class="val">$0.25</div><div class="sub">$240,000 ÷ 960,000</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Orders</div><div class="val">4,800</div><div class="sub">from email clicks</div></div><div class="card stamp kpi tilt reveal"><div class="lab">AOV</div><div class="val">$50</div><div class="sub">4,800 × $50 = $240,000</div></div></div>
+<div class="card stamp reveal"><h3>Revenue by flow (demo)</h3>
+<div class="barrow"><span>Abandoned cart</span><div class="bar"><i style="width:40%"></i></div><b class="mono">$96,000 · 40%</b></div>
+<div class="barrow"><span>Welcome series</span><div class="bar"><i style="width:30%"></i></div><b class="mono">$72,000 · 30%</b></div>
+<div class="barrow"><span>Post-purchase</span><div class="bar"><i style="width:20%"></i></div><b class="mono">$48,000 · 20%</b></div>
+<div class="barrow"><span>Win-back</span><div class="bar"><i style="width:10%"></i></div><b class="mono">$24,000 · 10%</b></div>
+<p class="mut">$96,000 + $72,000 + $48,000 + $24,000 = $240,000 — flows and campaigns share one attribution window so revenue is never counted twice.</p></div></section><section class="screen" id="scr-growth"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>List growth & forms</h2><p>+6,000 new subscribers a month (5.0% of 120,000), 2,400 churned or cleaned, net +3,600. Double opt-in forms in EN and Bangla.</p></div>
+<div class="grid">
+<div class="card stamp reveal"><h3>Growth maths (demo)</h3>
+<p class="mono">New +6,000 (5.0%) − churned/cleaned 2,400 = net +3,600/mo<br>120,000 → 123,600 next month at this pace</p>
+<p class="mut">Forms: footer, checkout checkbox (unticked by default), Bangla landing page, in-store QR. No bought lists, ever.</p></div>
+<div class="card stamp reveal"><h3>Subscribe form (demo)</h3>
+<div class="tools"><input id="gr-email" placeholder="Email address">
+<button class="btn sm" id="gr-go">Subscribe (demo)</button></div>
+<p class="msg" id="gr-msg" role="status"></p>
+<p class="mut">Invalid email formats and double subscribes are refused; a confirmation letter (double opt-in) is required before the first campaign.</p></div>
+</div></section><section class="screen" id="scr-suppression"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Suppression & Unsubscribes</h2><p>960 unsubscribes (0.1% of 960,000 sends), 192 spam complaints (0.02%), 19,200 bounces (2.0% = 7,200 hard + 12,000 soft). Suppressed addresses are never mailed again. Duplicate suppression IDs are refused. Demo data.</p></div><div class="card stamp reveal"><h3>Suppression register</h3><p class="mut">960 unsubscribes (0.1% of 960,000 sends), 192 spam complaints (0.02%), 19,200 bounces (2.0% = 7,200 hard + 12,000 soft). Suppressed addresses are never mailed again. Duplicate suppression IDs are refused. Demo data.</p>
+<div class="tools"><input id="suppression-q" placeholder="Search register…" aria-label="Search suppression">
+<select id="suppression-f" aria-label="Filter suppression"><option value="">All statuses</option><option>Unsubscribed</option><option>Complaint</option><option>Hard bounce</option><option>Soft bounce</option><option>Blocked</option></select>
+<button class="btn ghost sm" data-sort="suppression">Sort by value</button>
+<button class="btn ghost sm" data-csv="suppression">Export CSV</button></div>
+<div id="suppression-table"></div>
+<div class="addrow"><input id="suppression-newid" placeholder="New ID e.g. SUPPRESSION-900">
+<input id="suppression-newname" placeholder="Name / note"><input id="suppression-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="suppression">Add row</button></div>
+<p class="msg" id="suppression-msg" role="status"></p></div></section><section class="screen" id="scr-domains"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Sending Domains</h2><p>Authenticated sending: SPF, DKIM and DMARC checks pass on the demo domain, inbox placement 96% (demo). Sending from an unverified domain is refused. Duplicate domain IDs are refused. Demo data.</p></div><div class="card stamp reveal"><h3>Sending domains register</h3><p class="mut">Authenticated sending: SPF, DKIM and DMARC checks pass on the demo domain, inbox placement 96% (demo). Sending from an unverified domain is refused. Duplicate domain IDs are refused. Demo data.</p>
+<div class="tools"><input id="domains-q" placeholder="Search register…" aria-label="Search domains">
+<select id="domains-f" aria-label="Filter domains"><option value="">All statuses</option><option>Unverified</option><option>Warming</option><option>Verified</option></select>
+<button class="btn ghost sm" data-sort="domains">Sort by value</button>
+<button class="btn ghost sm" data-csv="domains">Export CSV</button></div>
+<div id="domains-table"></div>
+<div class="addrow"><input id="domains-newid" placeholder="New ID e.g. DOMAINS-900">
+<input id="domains-newname" placeholder="Name / note"><input id="domains-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="domains">Add row</button></div>
+<p class="msg" id="domains-msg" role="status"></p></div></section><section class="screen" id="scr-calendar"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Sending calendar</h2><p>8 campaigns a month on a calm rhythm — two a week, flows running underneath, Eid and year-end peaks planned a quarter ahead.</p></div>
+<div class="grid"><div class="card stamp kpi tilt reveal"><div class="lab">Campaigns / month</div><div class="val">8</div><div class="sub">8 × 120,000 = 960,000 sends</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Send quota used</div><div class="val">80%</div><div class="sub">960,000 of 1,200,000</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Quota remaining</div><div class="val">240,000</div><div class="sub">sends this month</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Peak campaign</div><div class="val">Eid Sale</div><div class="sub">$60,000 revenue (demo)</div></div></div>
+<div class="card stamp reveal"><h3>Monthly rhythm (demo)</h3>
+<div class="barrow"><span>Week 1 — new arrivals + newsletter</span><div class="bar"><i style="width:25%"></i></div><b class="mono">2 campaigns · 240,000 sends</b></div>
+<div class="barrow"><span>Week 2 — flash sale + story letter</span><div class="bar"><i style="width:25%"></i></div><b class="mono">2 campaigns · 240,000 sends</b></div>
+<div class="barrow"><span>Week 3 — Bangla edition + VIP early access</span><div class="bar"><i style="width:25%"></i></div><b class="mono">2 campaigns · 240,000 sends</b></div>
+<div class="barrow"><span>Week 4 — lookbook + month-end offer</span><div class="bar"><i style="width:25%"></i></div><b class="mono">2 campaigns · 240,000 sends</b></div>
+<p class="mut">Frequency cap: no subscriber receives more than 3 campaign letters a week, flows included.</p></div></section><section class="screen" id="scr-integrations"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Integrations & API</h2><p>Store, checkout and CRM events feed the flows: cart abandoned, order placed, review left. Webhooks for opens, clicks, bounces and unsubscribes — suppression syncs everywhere.</p></div>
+<div class="grid"><div class="card stamp kpi tilt reveal"><div class="lab">Events / month</div><div class="val">960,000</div><div class="sub">sends tracked end to end</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Flow triggers</div><div class="val">4</div><div class="sub">cart, welcome, post-purchase, win-back</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Webhook types</div><div class="val">6</div><div class="sub">open, click, bounce, complaint, unsubscribe, order</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Suppression sync</div><div class="val">Instant</div><div class="sub">unsubscribe honoured everywhere</div></div></div>
+<div class="card stamp reveal"><h3>API key (demo)</h3>
+<p class="mono">chithi_demo_key_••••236 — shown masked, rotate any time.</p>
+<div class="tools"><button class="btn sm" id="api-go">Send test event (demo)</button></div>
+<p class="msg" id="api-msg" role="status"></p>
+<p class="mut">Test events never mail a real person; they land in the demo event log only.</p></div></section><section class="screen" id="scr-labs"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Chithi Labs</h2><p>Open maths for email economics. Every number can be checked with a pocket calculator.</p></div>
+<div class="card stamp reveal"><h3>Lab 1 · Delivery</h3>
+<p class="mono">960,000 sends − 19,200 bounces (7,200 hard + 12,000 soft) = 940,800 delivered = 98.0%</p>
+<h3>Lab 2 · Engagement</h3>
+<p class="mono">Opens 376,320 ÷ 940,800 delivered = 40.0% · clicks 47,040 ÷ 940,800 = 5.0% · click-to-open 47,040 ÷ 376,320 = 12.5%</p>
+<h3>Lab 3 · Revenue per email</h3>
+<p class="mono">$240,000 ÷ 960,000 sends = $0.25 per email · 4,800 orders × $50 AOV = $240,000</p>
+<h3>Lab 4 · List growth</h3>
+<p class="mono">+6,000 new (5.0% of 120,000) − 2,400 churned/cleaned = net +3,600/mo</p>
+<h3>Lab 5 · Hero campaign share</h3>
+<p class="mono">Eid Sale $60,000 ÷ $240,000 monthly = 25% · opens 54,000 ÷ 120,000 sent = 45% · clicks 9,600 ÷ 120,000 = 8%</p>
+<h3>Lab 6 · Quote maths</h3>
+<p class="mono">50,000 contacts × $0.004 = $200 + $99 base = $299 · CHITHI10 −10% = $269.10 · 120,000-contact plan $499/mo on annual billing (monthly quote $579)</p>
+<h3>Lab 7 · Try it — your funnel</h3>
+<div class="tools"><input id="lab-delivered" placeholder="Delivered" value="940800" inputmode="numeric">
+<input id="lab-opens" placeholder="Opens" value="376320" inputmode="numeric">
+<button class="btn sm" id="lab-go">Compute open rate</button></div>
+<p class="msg" id="lab-msg" role="status"></p>
+<p class="mut">Opens above delivered are refused — a letter cannot be opened more times than it arrived (unique opens basis).</p></div></section><section class="screen" id="scr-phone"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Subscriber phone app</h2><p>The reader side: inbox of brand letters, preferences in EN/Bangla, pause instead of unsubscribe. One tap to leave, honoured instantly.</p></div>
+<div class="phone reveal"><h3>CHITHI ✉ <span class="mut" style="font-size:.85rem">Reader (demo)</span></h3>
+<div id="phone-body"><p><b>Eid Sale letter</b> — up to 40% off<br><span class="pill">Opened</span></p>
+<p class="mut">Sent to 120,000 subscribers · you are in the engaged segment (48,000). Revenue $60,000 (demo).</p></div>
+<p class="msg" id="phone-msg" role="status"></p>
+<button class="btn sm" id="phone-add">Subscribe to Bangla edition</button>
+<div class="phonetabs">
+<button class="on" data-ptab="Inbox">Inbox</button><button data-ptab="Offers">Offers</button>
+<button data-ptab="Prefs">Prefs</button><button data-ptab="More">More</button></div></div>
+<p class="mut" style="text-align:center">Subscribing twice is refused — one address, one subscription.</p></section><section class="screen" id="scr-letters"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>EN / বাংলা letters</h2><p>Campaign letters quoting the same demo figures in both languages — the numbers never change between translations.</p></div>
+<div class="grid">
+<div class="card stamp reveal"><h3>English — Eid Sale letter (demo)</h3>
+<p>Assalamu alaikum, your Eid Sale letter is here: up to 40% off until Friday, free delivery in Dhaka on orders over ৳1,500. This letter went to 120,000 subscribers; 54,000 opened it (45% of sent) and 9,600 clicked through (8% of sent), bringing $60,000 of the month’s $240,000 email revenue. Unsubscribe any time — one click, honoured instantly.</p></div>
+<div class="card stamp reveal"><h3>বাংলা — ঈদ সেল চিঠি (ডেমো)</h3>
+<p>আসসালামু আলাইকুম, আপনার ঈদ সেল চিঠি এসেছে: শুক্রবার পর্যন্ত 40% পর্যন্ত ছাড়, ৳1,500-এর বেশি অর্ডারে ঢাকায় ফ্রি ডেলিভারি। এই চিঠি 120,000 সাবস্ক্রাইবারের কাছে গেছে; 54,000 জন খুলেছেন (পাঠানো চিঠির 45%) আর 9,600 জন ক্লিক করেছেন (8%), যা মাসের $240,000 ইমেইল আয়ের মধ্যে $60,000 এনেছে। যেকোনো সময় আনসাবস্ক্রাইব করুন — এক ক্লিকেই কার্যকর। ঈদ মোবারক!</p></div>
+</div></section><section class="screen" id="scr-quote"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Quote builder</h2><p>Per-contact pricing with open maths: $99 base + $0.004 per contact. 50,000 contacts = $200 + $99 = $299/mo; demo code CHITHI10 takes it to $269.10.</p></div>
+<div class="card stamp reveal"><h3>Build a quote (demo)</h3>
+<div class="tools"><input id="q-contacts" placeholder="Contacts" value="50000" inputmode="numeric">
+<input id="q-code" placeholder="Quote code (try CHITHI10)">
+<button class="btn sm" id="q-go">Build quote</button></div>
+<p class="msg" id="q-msg" role="status"></p>
+<p class="mut">120,000 contacts quote $579/mo monthly, or $499/mo on annual billing (demo plan). Contacts at or below zero and bad codes are refused; bKash/Nagad/card are demo payment rails only.</p></div></section><section class="screen" id="scr-team"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Team & approvals</h2><p>Nothing sends without a second pair of eyes: writer drafts, approver checks subject, segment and suppression before the send button unlocks.</p></div>
+<div class="grid"><div class="card stamp kpi tilt reveal"><div class="lab">Roles</div><div class="val">4</div><div class="sub">writer, designer, approver, analyst</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Approval required</div><div class="val">100%</div><div class="sub">every campaign, demo policy</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Campaigns / month</div><div class="val">8</div><div class="sub">all approved before send</div></div><div class="card stamp kpi tilt reveal"><div class="lab">Suppression check</div><div class="val">Automatic</div><div class="sub">suppressed segment cannot be picked</div></div></div>
+<div class="card stamp reveal"><h3>Approval queue (demo)</h3>
+<div class="barrow"><span>Year-end lookbook — awaiting approver</span><div class="bar"><i style="width:60%"></i></div><b class="mono">draft CAM-23605</b></div>
+<div class="barrow"><span>Birthday club flow — segment missing</span><div class="bar"><i style="width:30%"></i></div><b class="mono">draft FLW-23605</b></div>
+<div class="barrow"><span>Eid Sale — approved and sent</span><div class="bar"><i style="width:100%"></i></div><b class="mono">CAM-23601 · $60,000</b></div>
+<p class="mut">Agencies run client workspaces with the same approval gate per client.</p></div></section><section class="screen" id="scr-support"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Support</h2><p>Deliverability help, list-cleaning guidance and Bangla/EN support hours — with honest answers about what email can and cannot do.</p></div>
+<div class="card stamp reveal"><h3>Ask support (demo)</h3>
+<div class="tools"><input id="sup-topic" placeholder="Topic e.g. bounce rate rising" style="flex:1">
+<button class="btn sm" id="sup-go">Open ticket (demo)</button></div>
+<p class="msg" id="sup-msg" role="status"></p>
+<p class="mut">Empty topics are refused. Demo tickets are not sent anywhere; in the live product, median first reply is under 4 working hours.</p></div></section><section class="screen" id="scr-pricing"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Kit pricing & checkout</h2><p>CHITHI kit $87, Launch Offer −20% = $69.60, demo code CHITHI10 takes it to $62.64. Agency/Business licence includes full source code. Figma file in preparation for this kit.</p></div>
+<div class="grid">
+<div class="card stamp reveal"><h3>Kit licence (demo checkout)</h3>
+<p class="mono" id="price-line">$87 → Launch Offer −20% → $69.60</p>
+<p class="mut">24 screens · dark + light · CUSTOMIZE block at the top of the file · buyer customization guide included with delivery · Agency/Business includes full source code.</p>
+<div class="tools"><input id="ck-email" placeholder="Email for delivery">
+<input id="ck-mobile" placeholder="BD mobile 01XXXXXXXXX">
+<input id="ck-coupon" placeholder="Coupon (try CHITHI10)">
+<button class="btn ghost sm" id="ck-apply">Apply coupon</button></div>
+<div class="tools"><select id="ck-rail"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select>
+<button class="btn red" id="ck-pay">Pay demo checkout</button></div>
+<p class="msg" id="ck-msg" role="status"></p>
+<p class="mut">No real payment is taken. Bad coupon, double coupon, invalid email, invalid BD mobile and double-pay are all refused.</p></div>
+<div class="card stamp reveal"><h3>Email plan (demo)</h3>
+<p class="mut">120,000-contact plan $499/mo on annual billing (monthly quote $579 = $99 + 120,000 × $0.004). Includes 1,200,000 sends/mo quota; this demo month used 960,000 (80%).</p>
+<p><button class="btn ghost sm" data-goto="quote">Open quote builder</button></p></div>
+</div></section><section class="screen" id="scr-settings"><div class="scrhead"><div class="postmark" aria-hidden="true">CHITHI ✉ POST</div><h2>Settings, help & sign-in</h2><p>Theme, mascot, currency and language persist on this device. Demo sign-in code is shown honestly — this is a UI kit, not a real account.</p></div>
+<div class="grid">
+<div class="card stamp reveal"><h3>Display settings</h3>
+<p><button class="btn ghost sm" id="set-theme">Toggle dark / light</button>
+<button class="btn ghost sm" id="set-mascot">Hide / show mascot</button></p>
+<p class="mut">The signature mascot can also be removed by deleting its one marked code block — the design does not break.</p>
+<h3>Help</h3><p class="mut">Press Ctrl+K for the 24-screen directory. Every figure is demo data; replace brand, colours, fonts and prices in the CUSTOMIZE block at the top of the file. Buyer customization guide included with delivery.</p></div>
+<div class="card stamp reveal"><h3>Demo sign-in</h3>
+<div class="tools"><input id="si-email" placeholder="Email">
+<button class="btn ghost sm" id="si-send">Send demo code</button></div>
+<div class="tools"><input id="si-code" placeholder="One-time code">
+<button class="btn sm" id="si-go">Sign in (demo)</button></div>
+<p class="msg" id="si-msg" role="status"></p>
+<p class="mut">Demo code appears after “Send demo code”. A wrong demo one-time code is refused.</p></div>
+</div></section>
+</main></div>
+<nav class="phonenav" aria-label="Phone navigation">
+<button data-goto="overview">✉ Home</button><button data-goto="campaigns">Campaigns</button>
+<button data-goto="automations">Flows</button><button data-goto="phone">Inbox</button><button data-goto="pricing">Buy</button>
+</nav>
+<div class="buybar"><span>CHITHI kit <span class="mono" id="buy-price">$87 → $69.60</span> Launch Offer −20%</span>
+<button class="btn sm red" data-goto="pricing">Get the kit</button></div>
+<div class="palette" id="palette" role="dialog" aria-label="Screen directory"><div class="box">
+<input id="pal-q" placeholder="Jump to a screen… (24 screens)" style="width:100%">
+<div id="pal-list"></div></div></div>
+<!-- ===== FORGE SIGNATURE MASCOT START: delete this block to remove the mascot ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature mascot" aria-hidden="true">✉</div>
+<!-- ===== FORGE SIGNATURE MASCOT END ===== -->
+<script>
+const REG = {"campaigns": [["CAM-23601", "Eid Sale (demo) — hero campaign, sent 120,000, revenue $60,000", "Sent", 60000], ["CAM-23602", "New arrivals weekly (demo) — engaged segment first", "Sent", 30000], ["CAM-23603", "Bangla newsletter edition (demo) — EN/Bangla toggle", "Sent", 18000], ["CAM-23604", "Flash sale 48 hours (demo) — A/B subject test", "Sending", 24000], ["CAM-23605", "Year-end lookbook (demo) — draft, approval pending", "Draft", 0]], "audience": [["SUB-23601", "VIP buyer (demo) — 12 orders, opens every Eid campaign", "VIP", 24000], ["SUB-23602", "Engaged reader (demo) — clicked 9 of last 10 campaigns", "Engaged", 48000], ["SUB-23603", "New subscriber (demo) — welcome flow step 2 of 4", "New", 24000], ["SUB-23604", "At-risk subscriber (demo) — no open in 90 days, win-back queued", "At-risk", 24000], ["SUB-23605", "Suppressed address (demo) — unsubscribed, never mailed again", "Suppressed", 960]], "automations": [["FLW-23601", "Abandoned cart (demo) — 3 emails over 48 hours", "Live", 96000], ["FLW-23602", "Welcome series (demo) — 4 emails, Bangla + EN versions", "Live", 72000], ["FLW-23603", "Post-purchase care (demo) — review ask at day 7", "Live", 48000], ["FLW-23604", "Win-back (demo) — 90-day silence trigger, sunset policy", "Live", 24000], ["FLW-23605", "Birthday club (demo) — draft, segment not attached", "Draft", 0]], "templates": [["TPL-23601", "Eid Sale letter (demo) — hero image, product grid, Bangla headline", "Live", 60000], ["TPL-23602", "Newsletter digest (demo) — three stories, one CTA", "Live", 18000], ["TPL-23603", "Cart reminder (demo) — product photo, price, one button", "Live", 96000], ["TPL-23604", "Welcome letter (demo) — founder note, 10% first-order code", "Live", 72000], ["TPL-23605", "Plain-text letter (demo) — deliverability-safe fallback", "Live", 12000]], "suppression": [["SUP-23601", "Unsubscribed (demo) — one-click footer link, honoured instantly", "Unsubscribed", 960], ["SUP-23602", "Spam complaint (demo) — removed and investigated", "Complaint", 192], ["SUP-23603", "Hard bounce (demo) — mailbox does not exist, cleaned", "Hard bounce", 7200], ["SUP-23604", "Soft bounce (demo) — mailbox full, retry then clean", "Soft bounce", 12000], ["SUP-23605", "Role address (demo) — postmaster-style inbox, blocked", "Blocked", 240]], "domains": [["DOM-23601", "mail.example-brand.com (demo) — SPF/DKIM/DMARC pass", "Verified", 96], ["DOM-23602", "news.example-brand.com (demo) — warm-up week 3 of 4", "Warming", 88], ["DOM-23603", "shop.example-brand.com (demo) — transactional stream", "Verified", 98], ["DOM-23604", "promo.example-brand.com (demo) — DKIM record missing", "Unverified", 0], ["DOM-23605", "bd.example-brand.com (demo) — Bangla campaigns stream", "Verified", 95]]};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Number(n).toLocaleString('en-US');
+function goto(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.goto===id));
+ $('#palette').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]'); if(g) goto(g.dataset.goto);});
+/* registers */
+const regState={};
+function renderReg(k){const q=($('#'+k+'-q').value||'').toLowerCase(), f=$('#'+k+'-f').value;
+ let rows=REG[k].filter(r=>(!f||r[2]===f)&&(!q||(r[0]+' '+r[1]).toLowerCase().includes(q)));
+ if(regState[k]==='sort') rows=[...rows].sort((a,b)=>b[3]-a[3]);
+ $('#'+k+'-table').innerHTML = rows.length ?
+  '<table><tr><th>ID</th><th>Detail</th><th>Status</th><th>Value</th><th></th></tr>'+
+  rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="pill">${r[2]}</span></td><td class="mono">${fmt(r[3])}</td><td><button class="btn ghost sm" data-adv="${k}:${r[0]}">Advance</button></td></tr>`).join('')+'</table>'
+  : '<p class="mut">Honest empty state — no rows match. Clear the search or filter.</p>';}
+Object.keys(REG).forEach(k=>{renderReg(k);
+ $('#'+k+'-q').addEventListener('input',()=>renderReg(k));
+ $('#'+k+'-f').addEventListener('change',()=>renderReg(k));});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-sort]'); if(s){regState[s.dataset.sort]='sort';renderReg(s.dataset.sort);}
+ const c=e.target.closest('[data-csv]'); if(c){const k=c.dataset.csv;
+   const csv='id,detail,status,value\n'+REG[k].map(r=>r.join(',')).join('\n');
+   const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+   a.download=k+'-register.csv';a.click();$('#'+k+'-msg').textContent='CSV exported — '+REG[k].length+' rows (demo).';}
+ const ad=e.target.closest('[data-add]'); if(ad){const k=ad.dataset.add;
+   const id=$('#'+k+'-newid').value.trim(), nm=$('#'+k+'-newname').value.trim(), amt=Number($('#'+k+'-newamt').value);
+   if(!id||!nm||!(amt>=0)){$('#'+k+'-msg').textContent='Refused: ID, name and a value of 0 or more are required.';return;}
+   if(REG[k].some(r=>r[0]===id)){$('#'+k+'-msg').textContent='Refused: duplicate ID '+id+' already exists.';return;}
+   REG[k].push([id,nm+' (demo)',[...$('#'+k+'-f').options][1].value,amt]);renderReg(k);
+   $('#'+k+'-msg').textContent='Added '+id+' (demo).';}
+ const av=e.target.closest('[data-adv]'); if(av){const [k,id]=av.dataset.adv.split(':');
+   const opts=[...$('#'+k+'-f').options].map(o=>o.value).filter(Boolean);
+   const row=REG[k].find(r=>r[0]===id); row[2]=opts[(opts.indexOf(row[2])+1)%opts.length]; renderReg(k);
+   $('#'+k+'-msg').textContent=id+' advanced to '+row[2]+' (demo).';}
+});
+/* campaign builder guardrails */
+$('#cb-go').addEventListener('click',()=>{const subj=$('#cb-subject').value.trim(),
+ seg=$('#cb-segment').value, sends=Number($('#cb-sends').value), m=$('#cb-msg');
+ if(!subj){m.textContent='Refused: empty subject line — a letter needs a subject.';return;}
+ if(/free money|guaranteed income|act now!!!|winner!!!/i.test(subj)||(subj.match(/!/g)||[]).length>=3){
+   m.textContent='Refused: spam-risk subject — hype words and shouting punctuation land letters in the bulk folder.';return;}
+ if(!$('#cb-unsub').checked){m.textContent='Refused: missing unsubscribe footer — every letter must carry a one-click way out.';return;}
+ if(seg==='suppressed'){m.textContent='Refused: suppressed segment can never be mailed — unsubscribes and complaints are final.';return;}
+ if(!(sends>0)){m.textContent='Refused: sends must be above 0.';return;}
+ if(sends>240000){m.textContent='Refused: over-quota send — 240,000 sends remain of the 1,200,000 monthly quota (960,000 used).';return;}
+ m.textContent='Campaign sent (demo): “'+subj+'” to '+fmt(sends)+' subscribers in the '+seg+' segment. Expected opens at 40.0% of delivered. No real email left this kit.';});
+/* A/B test */
+$('#ab-go').addEventListener('click',()=>{const n=Number($('#ab-sample').value),
+ a=Number($('#ab-a').value), b=Number($('#ab-b').value), m=$('#ab-msg');
+ if(!(n>=1000)){m.textContent='Refused: sample under 1,000 per variant crowns false winners.';return;}
+ if(!(a>=0&&a<=100)||!(b>=0&&b<=100)){m.textContent='Refused: open rates must be between 0% and 100%.';return;}
+ if(a===b){m.textContent='Tie at '+a+'% — keep testing, no winner declared (demo).';return;}
+ const w=b>a?'B':'A', hi=Math.max(a,b), lo=Math.min(a,b);
+ m.textContent='Winner: subject '+w+' at '+hi+'% opens vs '+lo+'% — +'+(hi-lo)+' points. Send '+w+' to the remaining audience (demo).';});
+/* analytics period switch */
+const periods={month:'This month (demo): 960,000 sends, 940,800 delivered, 376,320 opens, 47,040 clicks, $240,000 attributed revenue.',
+ campaign:'Eid Sale campaign (demo): 120,000 sent, 54,000 opens (45% of sent), 9,600 clicks (8% of sent), $60,000 revenue.',
+ week:'This week (demo): 240,000 sends (2 campaigns), 235,200 delivered (98.0%), 94,080 opens (40.0% of delivered), 11,760 clicks (5.0% of delivered), $60,000 attributed revenue.'};
+$$('[data-period]').forEach(b=>b.addEventListener('click',()=>{$('#an-msg').textContent=periods[b.dataset.period];}));
+/* subscribe form */
+let subscribed=false;
+$('#gr-go').addEventListener('click',()=>{const em=$('#gr-email').value.trim(), m=$('#gr-msg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Refused: invalid email — check the address format.';return;}
+ if(subscribed){m.textContent='Refused: double subscribe — this address is already on the list (demo).';return;}
+ subscribed=true;m.textContent='Almost there (demo): confirmation letter sent to '+em+' — double opt-in before the first campaign.';});
+/* API test event */
+$('#api-go').addEventListener('click',()=>{
+ $('#api-msg').textContent='Test event logged (demo): cart_abandoned → flow FLW-23601 would send email 1 of 3. No real person was mailed.';});
+/* labs */
+$('#lab-go').addEventListener('click',()=>{const d=Number($('#lab-delivered').value),o=Number($('#lab-opens').value),m=$('#lab-msg');
+ if(!(d>0)||o<0||o>d){m.textContent='Refused: opens cannot exceed delivered on a unique-opens basis.';return;}
+ m.textContent='Open rate '+(o/d*100).toFixed(1)+'% ('+fmt(o)+' of '+fmt(d)+' delivered) — demo maths.';});
+/* phone app */
+let phoneSub=false;
+$('#phone-add').addEventListener('click',()=>{const m=$('#phone-msg');
+ if(phoneSub){m.textContent='Refused: already subscribed to the Bangla edition — one address, one subscription (demo).';return;}
+ phoneSub=true;m.textContent='Subscribed to the Bangla edition (demo) — confirmation letter on its way.';});
+$$('[data-ptab]').forEach(b=>b.addEventListener('click',()=>{
+ $$('[data-ptab]').forEach(x=>x.classList.toggle('on',x===b));
+ const t=b.dataset.ptab;
+ $('#phone-body').innerHTML = t==='Inbox' ? '<p><b>Eid Sale letter</b> — up to 40% off<br><span class="pill">Opened</span></p><p class="mut">Sent to 120,000 subscribers · 54,000 opens (45% of sent) (demo).</p>'
+  : t==='Offers' ? '<p><b>Offers</b> — Eid Sale, flash sale, VIP early access<br><span class="pill">3 letters/week max</span></p><p class="mut">Frequency cap respected, flows included (demo).</p>'
+  : t==='Prefs' ? '<p><b>Preferences</b> — EN / বাংলা, weekly or monthly<br><span class="pill">Pause available</span></p><p class="mut">Pause for 30 days instead of unsubscribing (demo).</p>'
+  : '<p><b>More</b> — unsubscribe, data download, help<br><span class="pill">One-click leave</span></p><p class="mut">Unsubscribe honoured instantly, everywhere (demo).</p>';}));
+/* quote builder */
+$('#q-go').addEventListener('click',()=>{const c=Number($('#q-contacts').value),
+ code=$('#q-code').value.trim().toUpperCase(), m=$('#q-msg');
+ if(!(c>0)){m.textContent='Refused: contacts must be above 0.';return;}
+ if(code&&code!=='CHITHI10'){m.textContent='Refused: bad quote code “'+code+'”.';return;}
+ let total=99+c*0.004; const before=total; if(code==='CHITHI10')total*=0.9;
+ m.textContent='Quote: $99 base + '+fmt(c)+' × $0.004 = $'+before.toFixed(2)+'/mo'+(code==='CHITHI10'?' → CHITHI10 −10% → $'+total.toFixed(2)+'/mo':'')+' (demo).';});
+/* support */
+$('#sup-go').addEventListener('click',()=>{const t=$('#sup-topic').value.trim(), m=$('#sup-msg');
+ if(!t){m.textContent='Refused: empty topic — tell us what is wrong first.';return;}
+ m.textContent='Ticket opened (demo): “'+t+'” — deliverability team replies within 4 working hours.';});
+/* checkout */
+let couponApplied=false, paid=false;
+$('#ck-apply').addEventListener('click',()=>{const code=$('#ck-coupon').value.trim().toUpperCase(),m=$('#ck-msg');
+ if(couponApplied){m.textContent='Refused: double coupon — CHITHI10 is already applied.';return;}
+ if(code!=='CHITHI10'){m.textContent='Refused: bad coupon “'+code+'”. Try CHITHI10 (demo).';return;}
+ couponApplied=true;$('#price-line').textContent='$87 → Launch Offer −20% → $69.60 → CHITHI10 −10% → $62.64';
+ m.textContent='CHITHI10 applied: $69.60 → $62.64 (demo).';});
+$('#ck-pay').addEventListener('click',()=>{const em=$('#ck-email').value.trim(),mob=$('#ck-mobile').value.trim(),m=$('#ck-msg');
+ if(paid){m.textContent='Refused: double-pay — this demo checkout is already complete.';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Refused: invalid email — delivery needs a real inbox format.';return;}
+ if(!/^01[3-9]\d{8}$/.test(mob)){m.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX (11 digits).';return;}
+ paid=true;m.textContent='Demo checkout complete via '+$('#ck-rail').value+' — '+(couponApplied?'$62.64':'$69.60')+'. No real payment taken; in the live shop, delivery follows payment verification.';});
+/* sign-in */
+$('#si-send').addEventListener('click',()=>{const em=$('#si-email').value.trim(),m=$('#si-msg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Refused: invalid email.';return;}
+ m.textContent='Demo code sent to '+em+' — for this kit demo the code is 236236.';});
+$('#si-go').addEventListener('click',()=>{const m=$('#si-msg');
+ if($('#si-code').value.trim()!=='236236'){m.textContent='Refused: wrong demo one-time code.';return;}
+ m.textContent='Signed in (demo) — welcome to CHITHI email operations.';});
+/* theme / currency / language / mascot — persisted */
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('chithi-theme',t);}
+setTheme(localStorage.getItem('chithi-theme')||'light');
+$('#btn-theme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+$('#set-theme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+let currency=localStorage.getItem('chithi-currency')||'USD';
+function paintCurrency(){$('#buy-price').textContent = currency==='BDT' ? '৳10,788 → ৳8,630 (rate 124)' : '$87 → $69.60';
+ $('#btn-currency').textContent=currency; localStorage.setItem('chithi-currency',currency);}
+paintCurrency();
+$('#btn-currency').addEventListener('click',()=>{currency=currency==='USD'?'BDT':'USD';paintCurrency();});
+let lang=localStorage.getItem('chithi-lang')||'EN';
+function paintLang(){$('#btn-lang').textContent=lang;localStorage.setItem('chithi-lang',lang);}
+paintLang();
+$('#btn-lang').addEventListener('click',()=>{lang=lang==='EN'?'বাংলা':'EN';paintLang();
+ if(lang==='বাংলা')goto('letters');});
+function paintMascot(){const off=localStorage.getItem('chithi-mascot')==='off';
+ $('#mascot').style.display=off?'none':'grid';}
+paintMascot();
+$('#set-mascot').addEventListener('click',()=>{
+ localStorage.setItem('chithi-mascot',localStorage.getItem('chithi-mascot')==='off'?'on':'off');paintMascot();});
+/* palette Ctrl+K */
+const pal=$('#palette');
+function paintPal(q){$('#pal-list').innerHTML=$$('.tab').filter(t=>t.textContent.toLowerCase().includes(q.toLowerCase()))
+ .map(t=>`<button data-goto="${t.dataset.goto}">${t.textContent}</button>`).join('')||'<p class="mut">No screen matches.</p>';}
+paintPal('');
+$('#pal-q').addEventListener('input',e=>paintPal(e.target.value));
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.toggle('open');$('#pal-q').focus();}
+ if(e.key==='Escape')pal.classList.remove('open');});
+pal.addEventListener('click',e=>{if(e.target===pal)pal.classList.remove('open');});
+/* 3D envelope tilt + cursor sparkle */
+const env=$('#env3d');
+if(env&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+ env.parentElement.addEventListener('pointermove',e=>{const r=env.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  env.style.transform=`rotateY(${x*20}deg) rotateX(${-y*14}deg)`;});
+ env.parentElement.addEventListener('pointerleave',()=>env.style.transform='');
+ let last=0;document.addEventListener('pointermove',e=>{const now=Date.now();if(now-last<160)return;last=now;
+  const s=document.createElement('div');s.className='spark';s.textContent='✦';
+  s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+  setTimeout(()=>s.remove(),900);});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAMKHOJ — Competitor Price Intelligence &amp; Dynamic Pricing OS UI Kit</title>
+<meta name="description" content="DAMKHOJ competitor price intelligence and dynamic pricing dashboard UI kit (demo). See every price. Win the sale.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: DAMKHOJ (দামখোঁজ)   Logo text: DAMKHOJ ◎   Tagline: See every price. Win the sale.
+  Fonts: Sora (display) + Hind Siliguri (UI + Bangla) + Space Mono (numbers)
+  Demo prices: kit $87, Launch Offer −20% = $69.60, demo code DAMKHOJ10 −10% = $62.64, BDT demo rate 124
+  Demo figures: 12,000 SKUs · 60,000 rival listings · 720,000 checks/day · cheapest 4,800 (40%)
+                hero SKU-23101 own $84, lowest rival $78, gap $6, match−2% = $76.44, cost $52, margin 32.0%
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#f4f1ff; --panel:#fffdf7; --panel2:#ece5ff; --ink:#221240; --mut:#5d5470;
+  --violet:#5b21b6; --violet2:#7c3aed; --lime:#c6f16d; --lime2:#84cc16; --coral:#ff5c39;
+  --bad:#b3261e; --line:#221240; --glass:rgba(255,255,255,.72); --shadow:6px 6px 0 #221240;
+  --font-d:'Sora',sans-serif; --font-b:'Hind Siliguri',sans-serif; --font-m:'Space Mono',monospace;
+}
+[data-theme="dark"]{
+  --bg:#150a2e; --panel:#221240; --panel2:#2e1a57; --ink:#f4f1ff; --mut:#b8aede;
+  --violet:#a78bfa; --violet2:#c4b5fd; --lime:#c6f16d; --lime2:#a3e635; --coral:#ff7a5c;
+  --bad:#ff8a80; --line:#c6f16d; --glass:rgba(34,18,64,.72); --shadow:6px 6px 0 rgba(198,241,109,.55);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.55;
+ background-image:radial-gradient(circle at 85% -10%,color-mix(in srgb,var(--lime) 45%,transparent),transparent 42%),radial-gradient(circle at -10% 30%,color-mix(in srgb,var(--violet2) 22%,transparent),transparent 40%)}
+h1,h2,h3{font-family:var(--font-d);line-height:1.12;margin:.2em 0 .4em}
+.mono{font-family:var(--font-m)} .mut{color:var(--mut)} .msg{min-height:1.4em;font-weight:600}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ticker{background:var(--ink);color:var(--lime);overflow:hidden;white-space:nowrap;font-family:var(--font-m);font-size:.85rem;padding:.35rem 0}
+[data-theme="dark"] .ticker{background:#000}
+.ticker span{display:inline-block;padding-right:3rem;animation:tick 36s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.topbar{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:blur(12px);border-bottom:3px solid var(--line)}
+.topin{max-width:1240px;margin:auto;display:flex;gap:.6rem;align-items:center;padding:.6rem 1rem;flex-wrap:wrap}
+.logo{font-family:var(--font-d);font-weight:800;font-size:1.35rem;letter-spacing:.04em}
+.logo i{font-style:normal;color:var(--violet);background:var(--lime);border:2px solid var(--line);border-radius:50%;padding:.05em .32em}
+.topbar .sp{flex:1}
+.btn{background:var(--violet);color:#fff;border:2px solid var(--line);border-radius:999px;padding:.5rem 1.05rem;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .15s}
+.btn:hover{transform:translate(-1px,-1px)} .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.ghost{background:var(--panel);color:var(--ink)} .btn.lime{background:var(--lime);color:#221240}
+.btn.coral{background:var(--coral);color:#fff} .btn.sm{padding:.32rem .8rem;font-size:.9rem}
+.tabstrip{max-width:1240px;margin:auto;display:flex;gap:.45rem;overflow-x:auto;padding:.55rem 1rem .8rem;scrollbar-width:thin}
+.tab{flex:0 0 auto;background:var(--panel);border:2px solid var(--line);border-radius:12px 12px 12px 2px;padding:.42rem .85rem;font-weight:700;cursor:pointer;position:relative}
+.tab::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-4px;border:2px solid var(--line);border-radius:50%;background:var(--bg)}
+.tab{padding-left:1.35rem}
+.tab[aria-selected="true"]{background:var(--lime);color:#221240;box-shadow:3px 3px 0 var(--line)}
+main{max-width:1240px;margin:auto;padding:1.2rem 1rem 6rem}
+.screen{display:none} .screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.scrhead h2{font-size:clamp(1.7rem,4vw,2.5rem)} .scrhead p{color:var(--mut);max-width:70ch}
+.radarline{height:10px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--lime) 0 26px,var(--violet2) 26px 52px,var(--coral) 52px 78px);border:2px solid var(--line);margin-bottom:.8rem}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:1.2rem;align-items:center;margin:1rem 0}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);margin:.1em 0}
+.hero h1 .hl{background:var(--lime);color:#221240;padding:0 .18em;border:3px solid var(--line);border-radius:.35em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero h1 .cor{color:var(--coral)}
+.eyebrow{font-family:var(--font-m);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--violet);font-weight:700}
+.radarwrap{perspective:900px}
+.radar{position:relative;aspect-ratio:1;max-height:430px;margin:auto;border:3px solid var(--line);border-radius:50%;box-shadow:var(--shadow);
+ background:radial-gradient(circle,var(--panel) 0 18%,transparent 19%),repeating-radial-gradient(circle,transparent 0 52px,color-mix(in srgb,var(--violet2) 35%,transparent) 52px 54px),conic-gradient(from 20deg,var(--lime),transparent 22%,var(--panel2) 40%,transparent 60%,var(--panel2));transition:transform .25s ease;transform-style:preserve-3d}
+.radar .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,color-mix(in srgb,var(--lime2) 55%,transparent),transparent 18%);animation:sweep 7s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.blip{position:absolute;background:var(--panel);border:2px solid var(--line);border-radius:10px 10px 10px 2px;padding:.28rem .6rem;font-family:var(--font-m);font-size:.82rem;font-weight:700;box-shadow:3px 3px 0 var(--line);animation:floaty 4.5s ease-in-out infinite}
+.blip b{color:var(--coral)} .blip.good b{color:var(--lime2)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1rem 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0}
+.card{background:var(--panel);border:2.5px solid var(--line);border-radius:18px;padding:1.05rem 1.15rem;box-shadow:var(--shadow)}
+.card.tagcard{border-radius:18px 18px 18px 4px}
+.kpi .lab{font-family:var(--font-m);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.kpi .val{font-family:var(--font-d);font-weight:800;font-size:1.9rem}
+.kpi .sub{color:var(--mut);font-size:.92rem}
+.tilt{transition:transform .2s ease} .tilt:hover{transform:translateY(-3px) rotate(-.4deg)}
+.barrow{display:grid;grid-template-columns:150px 1fr 130px;gap:.7rem;align-items:center;margin:.45rem 0}
+.bar{height:16px;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:var(--panel2)}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--lime) 0 10px,var(--lime2) 10px 20px);border-radius:99px;transition:width .8s ease}
+.tools,.addrow{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+.tools input,.tools select,.addrow input,.field input,.field select{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:.45rem .7rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);padding:.5rem .45rem;text-align:left;vertical-align:top}
+th{font-family:var(--font-m);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.pill{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:.05rem .6rem;font-size:.82rem;font-weight:700;background:var(--panel2)}
+.pill.good{background:var(--lime);color:#221240}.pill.bad{background:var(--coral);color:#fff}.pill.warn{background:#ffd166;color:#221240}
+.field{display:grid;gap:.3rem;margin:.6rem 0}.field label{font-weight:700}
+.phone{max-width:330px;margin:auto;border:3px solid var(--line);border-radius:36px;padding:1rem;background:var(--panel);box-shadow:var(--shadow)}
+.phone .notch{width:110px;height:20px;background:var(--ink);border-radius:99px;margin:0 auto .8rem}
+.phonetabs{display:flex;justify-content:space-around;border-top:2px dashed var(--mut);padding-top:.6rem;margin-top:.8rem;font-size:.85rem;font-weight:700}
+.phonetabs button{background:none;border:0;cursor:pointer;font-weight:700;color:var(--mut)}
+.phonetabs button[aria-selected="true"]{color:var(--violet)}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--glass);backdrop-filter:blur(12px);border-top:3px solid var(--line);padding:.55rem 1rem;display:none;gap:.8rem;align-items:center;justify-content:space-between}
+.phonenav{position:fixed;left:0;right:0;bottom:0;z-index:44;display:none;background:var(--panel);border-top:3px solid var(--line);padding:.45rem .3rem calc(.45rem + env(safe-area-inset-bottom))}
+.phonenav div{display:flex;justify-content:space-around}
+.phonenav button{background:none;border:0;font-weight:700;font-size:.82rem;cursor:pointer;color:var(--mut)}
+.phonenav button[aria-selected="true"]{color:var(--violet)}
+.spark{position:fixed;pointer-events:none;z-index:60;font-size:14px;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) rotate(40deg);opacity:0}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+.palette{position:fixed;inset:0;z-index:70;background:rgba(20,8,45,.55);display:none;place-items:start center;padding-top:12vh}
+.palette.on{display:grid}
+.palette .box{background:var(--panel);border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow);width:min(560px,92vw);max-height:65vh;overflow:auto;padding:1rem}
+.palette button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1.5px dashed var(--mut);padding:.55rem .3rem;cursor:pointer;font-weight:600}
+.mascot{position:fixed;right:14px;bottom:86px;z-index:43;width:54px;height:54px;border:2.5px solid var(--line);border-radius:50% 50% 50% 8px;background:linear-gradient(145deg,var(--lime),var(--violet2));display:grid;place-items:center;font-size:24px;box-shadow:3px 3px 0 var(--line);animation:floaty 5s ease-in-out infinite}
+.pricebig{font-family:var(--font-d);font-weight:800;font-size:2.4rem}
+strike{color:var(--mut)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.phonenav{display:block}.buybar{display:flex;bottom:57px}main{padding-bottom:11rem}.barrow{grid-template-columns:105px 1fr 95px}.mascot{bottom:150px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/damkhoj-price-intelligence-dynamic-pricing-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="DAMKHOJ — Competitor Price Intelligence &amp; Dynamic Pricing OS">
+<meta property="og:description" content="DAMKHOJ competitor price intelligence and dynamic pricing dashboard UI kit (demo). See every price. Win the sale.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/damkhoj-price-intelligence-dynamic-pricing-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p231.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "DAMKHOJ — Competitor Price Intelligence & Dynamic Pricing OS", "description": "DAMKHOJ competitor price intelligence and dynamic pricing dashboard UI kit (demo). See every price. Win the sale.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p231.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/damkhoj-price-intelligence-dynamic-pricing-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><span>SKU-23101 own $84 · lowest rival $78 · gap $6 ◎ cheapest on 4,800 of 12,000 SKUs (40%) ◎ 720,000 price checks/day ◎ 60,000 rival listings ◎ margin 32% ◎ MAP violations 240 ◎ </span><span>SKU-23101 own $84 · lowest rival $78 · gap $6 ◎ cheapest on 4,800 of 12,000 SKUs (40%) ◎ 720,000 price checks/day ◎ 60,000 rival listings ◎ margin 32% ◎ MAP violations 240 ◎ </span></div>
+<header class="topbar"><div class="topin">
+<div class="logo"><i>◎</i> DAMKHOJ</div><span class="pill good">দামখোঁজ · price radar</span><span class="sp"></span>
+<button class="btn ghost sm" id="langBtn" aria-label="Toggle language EN Bangla">EN / বাংলা</button>
+<button class="btn ghost sm" id="curBtn" aria-label="Toggle currency USD BDT">$ USD</button>
+<button class="btn ghost sm" id="themeBtn" aria-label="Toggle dark light theme">◐ Theme</button>
+<button class="btn lime sm" data-goto="pricing">Get the kit — $87</button>
+</div><nav class="tabstrip" id="tabstrip" aria-label="Screens"></nav></header>
+<main id="main">
+<section class="screen" id="scr-overview" aria-label="overview">
+<div class="hero"><div>
+<div class="eyebrow">Competitor price intelligence · dynamic pricing · demo data</div>
+<h1>See every price.<br><span class="hl">Win the sale.</span></h1>
+<p data-bn="প্রতিদ্বন্দ্বীর দাম বদলালেই জানুন, মার্জিন না হারিয়ে দাম ঠিক করুন।">Know the moment a rival moves, reprice without giving away margin. DAMKHOJ watches <b>60,000 competitor listings</b> for your <b>12,000 SKUs</b> — <b>720,000 price checks a day</b> (60 checks per SKU per day) — and reprices inside floors you set.</p>
+<p><button class="btn" data-goto="sku">Hero SKU: $84 vs $78 →</button> <button class="btn ghost" data-goto="rules">Repricing rules</button></p>
+<p class="mut">Cheapest on <b>4,800 SKUs (40%)</b> · matched <b>3,600 (30%)</b> · beaten <b>3,600 (30%)</b>. Revenue influenced <b>$2,400,000/mo</b> at <b>32% gross margin = $768,000</b>. Press <b>Ctrl+K</b> for the 24-screen directory.</p>
+</div><div class="radarwrap"><div class="radar" id="radar3d" aria-label="Price radar: hero SKU own 84 dollars, lowest rival 78 dollars">
+<div class="sweep"></div>
+<span class="blip" style="left:8%;top:16%">YOU <b>$84</b></span>
+<span class="blip" style="right:6%;top:30%">Rival A <b>$78</b></span>
+<span class="blip good" style="left:14%;bottom:20%">Match−2% <b>$76.44</b></span>
+<span class="blip good" style="right:10%;bottom:12%">Margin <b>32.0%</b></span>
+<span class="blip" style="left:38%;top:44%">SKU-23101 ◎</span>
+</div></div></div>
+<div class="grid">
+<div class="card kpi tilt reveal"><div class="lab">Tracked SKUs</div><div class="val">12,000</div><div class="sub">against 60,000 rival listings (5 per SKU)</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Price checks / day</div><div class="val">720,000</div><div class="sub">60 checks per SKU per day</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Cheapest share</div><div class="val">40%</div><div class="sub">4,800 cheapest · 3,600 matched · 3,600 beaten</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Repricing actions</div><div class="val">9,600/mo</div><div class="sub">7,200 auto-approved (75%) · 2,400 manual</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Revenue influenced</div><div class="val">$2,400,000/mo</div><div class="sub">32% gross margin = $768,000</div></div>
+<div class="card kpi tilt reveal"><div class="lab">MAP violations</div><div class="val">240</div><div class="sub">of 60,000 listings (0.4%) · 96 resolved</div></div>
+</div>
+<div class="grid2"><div class="card reveal"><h3>Price position — 12,000 SKUs</h3>
+<div class="barrow"><span>Cheapest</span><div class="bar"><i style="width:40%"></i></div><b class="mono">4,800 · 40%</b></div><div class="barrow"><span>Matched</span><div class="bar"><i style="width:30%"></i></div><b class="mono">3,600 · 30%</b></div><div class="barrow"><span>Beaten</span><div class="bar"><i style="width:30%"></i></div><b class="mono">3,600 · 30%</b></div>
+<p class="mut">Average price index <b class="mono">98.4</b> (rivals = 100): you price 1.6% under the rival average overall, yet still lose on 3,600 SKUs — those are the repricing queue.</p></div>
+<div class="card reveal"><h3>Needs attention</h3>
+<p><span class="pill bad">Undercut</span> Hero SKU-23101: rival A at <b>$78</b>, you at <b>$84</b> — gap <b>$6</b>.</p>
+<p><span class="pill warn">MAP</span> Rival E at <b>$72</b>, below the <b>$75</b> MAP floor — evidence saved.</p>
+<p><span class="pill good">Raise window</span> All rivals out of stock on SKU-23104 — a +3% raise is queued.</p>
+<p><button class="btn sm" data-goto="alerts">Open alerts</button></p></div></div>
+</section>
+<section class="screen" id="scr-skus" aria-label="skus"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Tracked SKUs</h2><p>12,000 SKUs · 60,000 rival listings · 720,000 checks a day. Cheapest 4,800 (40%), matched 3,600 (30%), beaten 3,600 (30%).</p></div><div class="card tagcard reveal"><h3>Tracked SKUs register</h3><p class="mut">12,000 SKUs tracked against 60,000 competitor listings (5 rivals per SKU), 720,000 price checks a day. Duplicate SKU IDs are refused. Demo data.</p>
+<div class="tools"><input id="skus-q" placeholder="Search register…" aria-label="Search skus">
+<select id="skus-f" aria-label="Filter skus"><option value="">All statuses</option><option>Cheapest</option><option>Matched</option><option>Beaten</option></select>
+<button class="btn ghost sm" data-sort="skus">Sort by value</button>
+<button class="btn ghost sm" data-csv="skus">Export CSV</button></div>
+<div id="skus-table"></div>
+<div class="addrow"><input id="skus-newid" placeholder="New ID e.g. SKUS-900">
+<input id="skus-newname" placeholder="Name / note"><input id="skus-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="skus">Add row</button></div>
+<p class="msg" id="skus-msg" role="status"></p></div>
+<div class="card reveal"><h3>Catalogue by category — 12,000 SKUs</h3>
+<div class="barrow"><span>Fashion</span><div class="bar"><i style="width:30%"></i></div><b class="mono">3,600 · 30%</b></div><div class="barrow"><span>Electronics</span><div class="bar"><i style="width:25%"></i></div><b class="mono">3,000 · 25%</b></div><div class="barrow"><span>Home & living</span><div class="bar"><i style="width:20%"></i></div><b class="mono">2,400 · 20%</b></div><div class="barrow"><span>Beauty</span><div class="bar"><i style="width:15%"></i></div><b class="mono">1,800 · 15%</b></div><div class="barrow"><span>Grocery</span><div class="bar"><i style="width:10%"></i></div><b class="mono">1,200 · 10%</b></div></div></section>
+<section class="screen" id="scr-sku" aria-label="sku"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Hero SKU detail — SKU-23101</h2><p>Nimbus Runner Shoes (demo). Every number below is exact and consistent across the kit.</p></div>
+<div class="grid">
+<div class="card kpi tilt reveal"><div class="lab">Your price</div><div class="val">$84</div><div class="sub">cost $52 · margin $32 (38.1%)</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Lowest rival</div><div class="val">$78</div><div class="sub">Rival A (demo) · gap $6</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Gap</div><div class="val">7.7%</div><div class="sub">($84−$78)/$78 — you sit 7.7% above lowest</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Match −2% price</div><div class="val">$76.44</div><div class="sub">$78 × 0.98 · margin $24.44 = 32.0%</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Price floor</div><div class="val">$62</div><div class="sub">never reprice below — margin floor guard</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Checks today</div><div class="val">60</div><div class="sub">every 24 minutes, 24 hours</div></div>
+</div>
+<div class="grid2"><div class="card reveal"><h3>Rival ladder — SKU-23101</h3>
+<div class="barrow"><span>Rival E (MAP risk)</span><div class="bar"><i style="width:86%"></i></div><b class="mono">$72</b></div><div class="barrow"><span>Rival A (lowest valid)</span><div class="bar"><i style="width:93%"></i></div><b class="mono">$78</b></div><div class="barrow"><span>Rival B</span><div class="bar"><i style="width:96%"></i></div><b class="mono">$81</b></div><div class="barrow"><span>You</span><div class="bar"><i style="width:100%"></i></div><b class="mono">$84</b></div><div class="barrow"><span>Rival C</span><div class="bar"><i style="width:100%"></i></div><b class="mono">$86</b></div>
+<p class="mut">Rival D is out of stock. Rival E at $72 breaks the $75 MAP floor, so the rule matches the lowest <b>valid</b> rival: $78 → <b>$76.44</b>.</p></div>
+<div class="card reveal"><h3>Apply the hero rule</h3>
+<p>Rule RUL-23101: match lowest valid rival −2%, floor $62. Try a manual price — anything below the $62 floor is refused.</p>
+<div class="field"><label for="manualPrice">Manual price ($)</label><input id="manualPrice" inputmode="decimal" placeholder="e.g. 76.44"></div>
+<button class="btn" id="applyPrice">Apply price</button> <button class="btn lime" id="applyRule">Apply rule → $76.44</button>
+<p class="msg" id="priceMsg" role="status"></p></div></div></section>
+<section class="screen" id="scr-rivals" aria-label="rivals"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Competitors</h2><p>5 rival sellers per SKU on average · 60,000 listings · 6,000 rival listings out of stock (10%).</p></div><div class="card tagcard reveal"><h3>Competitors register</h3><p class="mut">60,000 competitor listings across 5 rival sellers per SKU on average. Duplicate rival IDs are refused. Demo data.</p>
+<div class="tools"><input id="rivals-q" placeholder="Search register…" aria-label="Search rivals">
+<select id="rivals-f" aria-label="Filter rivals"><option value="">All statuses</option><option>Active</option><option>Out of stock</option><option>MAP risk</option></select>
+<button class="btn ghost sm" data-sort="rivals">Sort by value</button>
+<button class="btn ghost sm" data-csv="rivals">Export CSV</button></div>
+<div id="rivals-table"></div>
+<div class="addrow"><input id="rivals-newid" placeholder="New ID e.g. RIVALS-900">
+<input id="rivals-newname" placeholder="Name / note"><input id="rivals-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="rivals">Add row</button></div>
+<p class="msg" id="rivals-msg" role="status"></p></div></section>
+<section class="screen" id="scr-matching" aria-label="matching"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Product matching</h2><p>Barcode + title + image matching. Matches under 85% confidence wait for a human — a wrong match reprices the wrong product.</p></div><div class="card tagcard reveal"><h3>Product matching queue</h3><p class="mut">AI + barcode matching pairs your SKU to rival listings; low-confidence matches wait for a human. Duplicate match IDs are refused. Demo data.</p>
+<div class="tools"><input id="matching-q" placeholder="Search register…" aria-label="Search matching">
+<select id="matching-f" aria-label="Filter matching"><option value="">All statuses</option><option>Auto-matched</option><option>Needs review</option><option>Rejected</option></select>
+<button class="btn ghost sm" data-sort="matching">Sort by value</button>
+<button class="btn ghost sm" data-csv="matching">Export CSV</button></div>
+<div id="matching-table"></div>
+<div class="addrow"><input id="matching-newid" placeholder="New ID e.g. MATCHING-900">
+<input id="matching-newname" placeholder="Name / note"><input id="matching-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="matching">Add row</button></div>
+<p class="msg" id="matching-msg" role="status"></p></div>
+<div class="card reveal"><h3>Match quality this month</h3><p>Auto-matched <b>54,000</b> of 60,000 listings (90%) · needs review <b>4,800</b> (8%) · rejected <b>1,200</b> (2%).</p></div></section>
+<section class="screen" id="scr-rules" aria-label="rules"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Repricing rules</h2><p>9,600 actions a month — 7,200 auto-approved (75%), 2,400 held for manual review. Floors always win over rules.</p></div><div class="card tagcard reveal"><h3>Repricing rules register</h3><p class="mut">9,600 repricing actions a month: 7,200 auto-approved (75%), 2,400 held for manual review. Duplicate rule IDs are refused. Demo data.</p>
+<div class="tools"><input id="rules-q" placeholder="Search register…" aria-label="Search rules">
+<select id="rules-f" aria-label="Filter rules"><option value="">All statuses</option><option>Live</option><option>Paused</option><option>Draft</option></select>
+<button class="btn ghost sm" data-sort="rules">Sort by value</button>
+<button class="btn ghost sm" data-csv="rules">Export CSV</button></div>
+<div id="rules-table"></div>
+<div class="addrow"><input id="rules-newid" placeholder="New ID e.g. RULES-900">
+<input id="rules-newname" placeholder="Name / note"><input id="rules-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="rules">Add row</button></div>
+<p class="msg" id="rules-msg" role="status"></p></div></section>
+<section class="screen" id="scr-simulator" aria-label="simulator"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Rule simulator</h2><p>Test a rule on the hero SKU before it goes live. Demo maths, exact numbers.</p></div>
+<div class="grid2"><div class="card reveal"><h3>Simulate match −X%</h3>
+<div class="field"><label for="simPct">Undercut percent (0–20)</label><input id="simPct" inputmode="decimal" value="2"></div>
+<div class="field"><label for="simFloor">Price floor ($)</label><input id="simFloor" inputmode="decimal" value="62"></div>
+<button class="btn" id="simRun">Run simulation</button><p class="msg" id="simMsg" role="status"></p></div>
+<div class="card reveal"><h3>Result</h3><p class="mono" id="simOut">Lowest valid rival $78 −2% = $76.44 · margin on $52 cost = $24.44 (32.0%) · floor $62 respected.</p>
+<p class="mut">A simulated price below your floor is refused, exactly like a live rule.</p></div></div></section>
+<section class="screen" id="scr-alerts" aria-label="alerts"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Price alerts</h2><p>18,000 alerts a month. Undercuts on hero SKUs alert within one check cycle (24 minutes).</p></div><div class="card tagcard reveal"><h3>Price alerts register</h3><p class="mut">18,000 alerts a month; a rival undercut on a hero SKU alerts within one check cycle. Duplicate alert IDs are refused. Demo data.</p>
+<div class="tools"><input id="alerts-q" placeholder="Search register…" aria-label="Search alerts">
+<select id="alerts-f" aria-label="Filter alerts"><option value="">All statuses</option><option>Open</option><option>Resolved</option><option>Snoozed</option></select>
+<button class="btn ghost sm" data-sort="alerts">Sort by value</button>
+<button class="btn ghost sm" data-csv="alerts">Export CSV</button></div>
+<div id="alerts-table"></div>
+<div class="addrow"><input id="alerts-newid" placeholder="New ID e.g. ALERTS-900">
+<input id="alerts-newname" placeholder="Name / note"><input id="alerts-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="alerts">Add row</button></div>
+<p class="msg" id="alerts-msg" role="status"></p></div></section>
+<section class="screen" id="scr-map" aria-label="map"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>MAP guard</h2><p>Minimum advertised price protection: 240 violations flagged (0.4% of 60,000 listings), 96 resolved (40%). Evidence screenshots are saved with timestamps.</p></div><div class="card tagcard reveal"><h3>MAP guard register</h3><p class="mut">240 MAP violations flagged this month across 60,000 listings (0.4%). Duplicate case IDs are refused. Demo data.</p>
+<div class="tools"><input id="map-q" placeholder="Search register…" aria-label="Search map">
+<select id="map-f" aria-label="Filter map"><option value="">All statuses</option><option>Evidence saved</option><option>Notice sent</option><option>Resolved</option></select>
+<button class="btn ghost sm" data-sort="map">Sort by value</button>
+<button class="btn ghost sm" data-csv="map">Export CSV</button></div>
+<div id="map-table"></div>
+<div class="addrow"><input id="map-newid" placeholder="New ID e.g. MAP-900">
+<input id="map-newname" placeholder="Name / note"><input id="map-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="map">Add row</button></div>
+<p class="msg" id="map-msg" role="status"></p></div></section>
+<section class="screen" id="scr-stock" aria-label="stock"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Stock signals</h2><p>When rivals sell out, you can raise. 6,000 of 60,000 rival listings (10%) are out of stock right now.</p></div>
+<div class="grid"><div class="card kpi tilt reveal"><div class="lab">Rival listings out of stock</div><div class="val">6,000</div><div class="sub">10% of 60,000 listings</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Raise windows open</div><div class="val">1,200</div><div class="sub">SKUs where every rival is out</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Average raise taken</div><div class="val">+3%</div><div class="sub">inside margin + demand guardrails</div></div></div>
+<div class="card reveal"><h3>Raise queue (demo)</h3>
+<div class="barrow"><span>SKU-23104 dinner set</span><div class="bar"><i style="width:76%"></i></div><b class="mono">$76 → $78.28 (+3%)</b></div><div class="barrow"><span>SKU-23102 panjabi</span><div class="bar"><i style="width:42%"></i></div><b class="mono">$42 → $43.26 (+3%)</b></div><div class="barrow"><span>SKU-23103 earbuds</span><div class="bar"><i style="width:59%"></i></div><b class="mono">$59 → $60.77 (+3%)</b></div>
+<p class="mut">Raises auto-revert when a rival restocks below you.</p></div></section>
+<section class="screen" id="scr-promo" aria-label="promo"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Promo calendar</h2><p>Rival sales tracked so a one-day flash price never drags your price down for a month.</p></div><div class="card tagcard reveal"><h3>Promo calendar register</h3><p class="mut">Rival promotions tracked so you never match a one-day flash price by accident. Duplicate promo IDs are refused. Demo data.</p>
+<div class="tools"><input id="promo-q" placeholder="Search register…" aria-label="Search promo">
+<select id="promo-f" aria-label="Filter promo"><option value="">All statuses</option><option>Live</option><option>Scheduled</option><option>Ended</option></select>
+<button class="btn ghost sm" data-sort="promo">Sort by value</button>
+<button class="btn ghost sm" data-csv="promo">Export CSV</button></div>
+<div id="promo-table"></div>
+<div class="addrow"><input id="promo-newid" placeholder="New ID e.g. PROMO-900">
+<input id="promo-newname" placeholder="Name / note"><input id="promo-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="promo">Add row</button></div>
+<p class="msg" id="promo-msg" role="status"></p></div></section>
+<section class="screen" id="scr-channels" aria-label="channels"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Channels</h2><p>Revenue influenced $2,400,000/mo across own store, marketplace, social shop and wholesale.</p></div><div class="card tagcard reveal"><h3>Channels register</h3><p class="mut">Revenue influenced $2,400,000 a month: own store $960,000 (40%), marketplace $840,000 (35%), social shop $360,000 (15%), wholesale $240,000 (10%). Duplicate channel IDs are refused. Demo data.</p>
+<div class="tools"><input id="channels-q" placeholder="Search register…" aria-label="Search channels">
+<select id="channels-f" aria-label="Filter channels"><option value="">All statuses</option><option>Live</option><option>Pilot</option><option>Paused</option></select>
+<button class="btn ghost sm" data-sort="channels">Sort by value</button>
+<button class="btn ghost sm" data-csv="channels">Export CSV</button></div>
+<div id="channels-table"></div>
+<div class="addrow"><input id="channels-newid" placeholder="New ID e.g. CHANNELS-900">
+<input id="channels-newname" placeholder="Name / note"><input id="channels-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="channels">Add row</button></div>
+<p class="msg" id="channels-msg" role="status"></p></div>
+<div class="card reveal"><h3>Channel mix — $2,400,000</h3>
+<div class="barrow"><span>Own store</span><div class="bar"><i style="width:40%"></i></div><b class="mono">$960,000 · 40%</b></div><div class="barrow"><span>Marketplace</span><div class="bar"><i style="width:35%"></i></div><b class="mono">$840,000 · 35%</b></div><div class="barrow"><span>Social shop</span><div class="bar"><i style="width:15%"></i></div><b class="mono">$360,000 · 15%</b></div><div class="barrow"><span>Wholesale</span><div class="bar"><i style="width:10%"></i></div><b class="mono">$240,000 · 10%</b></div></div></section>
+<section class="screen" id="scr-categories" aria-label="categories"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Categories</h2><p>Fashion reprices fastest; grocery checks hourly. 12,000 SKUs in total.</p></div>
+<div class="card reveal"><h3>SKUs by category</h3>
+<div class="barrow"><span>Fashion</span><div class="bar"><i style="width:30%"></i></div><b class="mono">3,600 · 30%</b></div><div class="barrow"><span>Electronics</span><div class="bar"><i style="width:25%"></i></div><b class="mono">3,000 · 25%</b></div><div class="barrow"><span>Home & living</span><div class="bar"><i style="width:20%"></i></div><b class="mono">2,400 · 20%</b></div><div class="barrow"><span>Beauty</span><div class="bar"><i style="width:15%"></i></div><b class="mono">1,800 · 15%</b></div><div class="barrow"><span>Grocery</span><div class="bar"><i style="width:10%"></i></div><b class="mono">1,200 · 10%</b></div>
+<p class="mut">3,600 + 3,000 + 2,400 + 1,800 + 1,200 = <b>12,000 SKUs</b>. Cheapest share is highest in grocery (52%) and lowest in fashion (31%) — demo figures.</p></div></section>
+<section class="screen" id="scr-elasticity" aria-label="elasticity"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Elasticity lab</h2><p>How volume answers price. Hero SKU demo: −5% price → +12% volume (elasticity -2.4).</p></div>
+<div class="grid2"><div class="card reveal"><h3>Hero SKU elasticity</h3>
+<p class="mono">Now: 100 units × $84 = $8,400/day<br>At −5%: 112 units × $79.80 = $8,937.60/day (+6.4%)<br>Margin at $79.80 on $52 cost = $27.80 (34.8%)</p>
+<p class="mut">Revenue rises because elasticity -2.4 means volume grows faster than price falls. Demo model — connect your own sales history in production.</p></div>
+<div class="card reveal"><h3>Try your own</h3>
+<div class="field"><label for="elPrice">Price change % (e.g. -5)</label><input id="elPrice" inputmode="decimal" value="-5"></div>
+<div class="field"><label for="elVol">Volume change % (e.g. 12)</label><input id="elVol" inputmode="decimal" value="12"></div>
+<button class="btn" id="elRun">Calculate</button><p class="msg" id="elMsg" role="status"></p>
+<p class="mono" id="elOut"></p></div></div></section>
+<section class="screen" id="scr-margin" aria-label="margin"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Margin guardrails</h2><p>Rules can never cross a floor. Hero SKU floor $62 on $52 cost keeps at least $10 (16.1%) margin.</p></div>
+<div class="grid"><div class="card kpi tilt reveal"><div class="lab">Hero floor</div><div class="val">$62</div><div class="sub">cost $52 · min margin $10 (16.1%)</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Match−2% margin</div><div class="val">32.0%</div><div class="sub">$76.44 price · $24.44 margin</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Actions blocked by floor</div><div class="val">480/mo</div><div class="sub">5% of 9,600 actions refused at floor</div></div></div>
+<div class="card reveal"><h3>Floor policy</h3><p>Every SKU carries a floor = cost + minimum margin. A rule, a manual price or a promo that crosses the floor is <b>refused with the shortfall shown</b> — try it on the Hero SKU screen.</p></div></section>
+<section class="screen" id="scr-reports" aria-label="reports"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Reports</h2><p>Owner-ready weekly position, margin, MAP and stock-out reports.</p></div><div class="card tagcard reveal"><h3>Reports register</h3><p class="mut">Weekly price-position report for owners: cheapest share, margin protected, actions taken. Duplicate report IDs are refused. Demo data.</p>
+<div class="tools"><input id="reports-q" placeholder="Search register…" aria-label="Search reports">
+<select id="reports-f" aria-label="Filter reports"><option value="">All statuses</option><option>Sent</option><option>Draft</option><option>Scheduled</option></select>
+<button class="btn ghost sm" data-sort="reports">Sort by value</button>
+<button class="btn ghost sm" data-csv="reports">Export CSV</button></div>
+<div id="reports-table"></div>
+<div class="addrow"><input id="reports-newid" placeholder="New ID e.g. REPORTS-900">
+<input id="reports-newname" placeholder="Name / note"><input id="reports-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="reports">Add row</button></div>
+<p class="msg" id="reports-msg" role="status"></p></div></section>
+<section class="screen" id="scr-integrations" aria-label="integrations"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Integrations & API</h2><p>Approved prices push back to your store and marketplace automatically; costs flow in nightly for floors.</p></div><div class="card tagcard reveal"><h3>Integrations register</h3><p class="mut">Store, marketplace and sheet feeds push approved prices back automatically. Duplicate integration IDs are refused. Demo data.</p>
+<div class="tools"><input id="integrations-q" placeholder="Search register…" aria-label="Search integrations">
+<select id="integrations-f" aria-label="Filter integrations"><option value="">All statuses</option><option>Connected</option><option>Needs key</option><option>Paused</option></select>
+<button class="btn ghost sm" data-sort="integrations">Sort by value</button>
+<button class="btn ghost sm" data-csv="integrations">Export CSV</button></div>
+<div id="integrations-table"></div>
+<div class="addrow"><input id="integrations-newid" placeholder="New ID e.g. INTEGRATIONS-900">
+<input id="integrations-newname" placeholder="Name / note"><input id="integrations-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="integrations">Add row</button></div>
+<p class="msg" id="integrations-msg" role="status"></p></div>
+<div class="card reveal"><h3>API sketch (demo)</h3><p class="mono">GET /v1/skus/SKU-23101/position → { own: 84, lowest_rival: 78, gap: 6, cheapest: false }<br>POST /v1/rules/RUL-23101/simulate → { price: 76.44, margin_pct: 32.0 }</p></div></section>
+<section class="screen" id="scr-notifications" aria-label="notifications"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Notifications EN/বাংলা</h2><p>Alerts in the language your team reads. Demo messages.</p></div>
+<div class="grid2"><div class="card reveal"><h3>English</h3>
+<p>🔔 Rival A cut Nimbus Runner Shoes to $78. You are at $84 (gap $6). Rule RUL-23101 will reprice to $76.44 at the next cycle unless you pause it.</p>
+<p>⚠ Rival E is at $72, below the $75 MAP floor. Evidence saved, notice drafted.</p></div>
+<div class="card reveal"><h3>বাংলা</h3>
+<p>🔔 প্রতিদ্বন্দ্বী A নিম্বাস রানার জুতার দাম $78 করেছে। আপনার দাম $84 (ব্যবধান $6)। পরের চক্রে নিয়ম অনুযায়ী দাম $76.44 হবে, থামাতে চাইলে পজ করুন।</p>
+<p>⚠ প্রতিদ্বন্দ্বী E-এর দাম $72, MAP ফ্লোর $75-এর নিচে। প্রমাণ সংরক্ষিত, নোটিশ তৈরি।</p></div></div></section>
+<section class="screen" id="scr-labs" aria-label="labs"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Damkhoj Labs</h2><p>Seven exact calculators behind the headline numbers.</p></div>
+<div class="grid" id="labGrid"></div>
+<div class="card reveal"><h3>Check the maths</h3><p class="mono">Gap: ($84−$78)/$78 = 7.7% · Match−2%: $78×0.98 = $76.44 · Margin: ($76.44−$52)/$76.44 = 32.0%<br>
+Cheapest share: 4,800/12,000 = 40% · Checks/SKU/day: 720,000/12,000 = 60 · Auto-approval: 7,200/9,600 = 75%<br>
+Elasticity revenue: 112 × $79.80 = $8,937.60 vs 100 × $84 = $8,400 (+6.4%)</p></div></section>
+<section class="screen" id="scr-letters" aria-label="letters"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Letters & Help EN/বাংলা</h2><p>MAP notice template and help, in both languages.</p></div>
+<div class="grid2"><div class="card reveal"><h3>MAP notice (demo template)</h3>
+<p>Assalamu alaikum / Hello — our monitoring recorded your listing of the demo serum at $72 on [date], below the agreed $75 minimum advertised price. Please correct the advertised price within 48 hours. Timestamped evidence is attached. — DAMKHOJ MAP Guard (demo)</p></div>
+<div class="card reveal"><h3>সাহায্য</h3>
+<p>আসসালামু আলাইকুম — দামখোঁজ কীভাবে কাজ করে: আপনার 12,000 SKU-র বিপরীতে 60,000 প্রতিদ্বন্দ্বী লিস্টিং প্রতিদিন 720,000 বার যাচাই হয়। নিয়ম অনুযায়ী দাম বদলায়, কিন্তু আপনার সেট করা ফ্লোরের নিচে কখনো নয়।</p>
+<p class="mut">Search help: <input id="helpQ" placeholder="e.g. floor, MAP, rule" aria-label="Search help"></p><p class="msg" id="helpMsg" role="status"></p></div></div></section>
+<section class="screen" id="scr-phone" aria-label="phone"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Phone app</h2><p>The owner view: position, alerts and one-tap approve on the move.</p></div>
+<div class="phone reveal"><div class="notch"></div>
+<div id="phoneBody">
+<h3>◎ DAMKHOJ</h3><p class="mut">আসসালামু আলাইকুম — আজকের অবস্থা</p>
+<p><span class="pill good">Cheapest 40%</span> <span class="pill warn">Beaten 3,600</span></p>
+<div class="card" style="box-shadow:none"><b>SKU-23101</b><br>you $84 · lowest rival $78 · gap $6<br><button class="btn lime sm" id="phoneApprove">Approve $76.44</button></div>
+<p class="msg" id="phoneMsg" role="status"></p>
+<p class="mono">720,000 checks today · 240 MAP flags</p>
+</div>
+<nav class="phonetabs" aria-label="Phone tabs">
+<button aria-selected="true" data-ptab="Radar">Radar</button><button aria-selected="false" data-ptab="Alerts">Alerts</button>
+<button aria-selected="false" data-ptab="Rules">Rules</button><button aria-selected="false" data-ptab="More">More</button></nav></div></section>
+<section class="screen" id="scr-pricing" aria-label="pricing"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Kit pricing & demo checkout</h2><p>One kit, honest licence terms. This is a UI kit demo — no real payment is taken here.</p></div>
+<div class="grid2"><div class="card reveal"><h3>DAMKHOJ UI Kit</h3>
+<p><strike>$87</strike> <span class="pricebig" id="kitPrice">$69.60</span> <span class="pill good">Launch Offer −20%</span></p>
+<p id="kitBdt" class="mono">≈ ৳8,630 at demo rate 124 ($87 = ৳10,788)</p>
+<ul><li>24 screens: overview radar, SKUs, hero SKU, rivals, matching, rules, simulator, alerts, MAP guard, stock, promo, channels, categories, elasticity, margin, reports, integrations, notifications, labs, letters, phone app, pricing, settings, sign-in</li>
+<li>Dark + light, EN/বাংলা, USD/BDT, Ctrl+K directory, phone bottom nav</li>
+<li>Agency/Business licence includes full source code</li>
+<li>Figma file in preparation for this kit — HTML/source is the delivery today</li>
+<li>Buyer customization guide included with delivery — rebrand from the CUSTOMIZE block at the top of the file</li>
+<li>No fake reviews. Demo brand, people and figures are fictional and labelled demo.</li></ul></div>
+<div class="card reveal"><h3>Demo checkout</h3>
+<div class="field"><label for="coEmail">Email</label><input id="coEmail" placeholder="you@shop.example"></div>
+<div class="field"><label for="coMobile">BD mobile (optional)</label><input id="coMobile" placeholder="01XXXXXXXXX"></div>
+<div class="field"><label for="coMethod">Demo payment method</label><select id="coMethod"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option><option>Bank transfer (demo)</option></select></div>
+<div class="field"><label for="coCoupon">Coupon</label><input id="coCoupon" placeholder="Try DAMKHOJ10"></div>
+<button class="btn ghost sm" id="coApply">Apply coupon</button>
+<p class="mono" id="coTotal">Total $69.60 (Launch Offer −20% on $87)</p>
+<button class="btn coral" id="coPay">Pay (demo)</button>
+<button class="btn ghost sm" id="coClear">Clear cart</button>
+<p class="msg" id="coMsg" role="status"></p>
+<p class="mut">No real payment happens in this demo. bKash/Nagad appear only as demo checkout rails.</p></div></div></section>
+<section class="screen" id="scr-settings" aria-label="settings"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Settings</h2><p>Theme, language, currency and the removable signature mascot — all persisted.</p></div>
+<div class="card reveal"><h3>Preferences</h3>
+<p><button class="btn ghost sm" id="setTheme">Toggle dark / light</button>
+<button class="btn ghost sm" id="setLang">EN / বাংলা</button>
+<button class="btn ghost sm" id="setCur">USD / BDT</button></p>
+<p><label><input type="checkbox" id="mascotToggle" checked> Show signature mascot (removable — or delete its marked code block)</label></p>
+<p class="msg" id="setMsg" role="status"></p>
+<p class="mut">Repricing safety: floor guard ON · MAP-valid rivals only ON · manual review above 5% cuts ON (demo settings).</p></div></section>
+<section class="screen" id="scr-signin" aria-label="signin"><div class="scrhead"><div class="radarline" aria-hidden="true"></div><h2>Demo sign-in</h2><p>Demo only — the code is shown here so anyone can preview. Never ship a shown code in production.</p></div>
+<div class="card reveal" style="max-width:520px"><h3>Sign in (demo)</h3>
+<div class="field"><label for="siEmail">Email</label><input id="siEmail" placeholder="you@shop.example"></div>
+<div class="field"><label for="siCode">One-time code (demo code: 231231)</label><input id="siCode" inputmode="numeric" placeholder="231231"></div>
+<button class="btn" id="siBtn">Sign in</button>
+<button class="btn ghost sm" id="siMagic">Email me a magic link (demo)</button>
+<p class="msg" id="siMsg" role="status"></p></div></section>
+
+</main>
+<div class="buybar"><span><b>DAMKHOJ kit</b> <strike>$87</strike> <b>$69.60</b> Launch −20%</span><button class="btn lime sm" data-goto="pricing">Get the kit</button></div>
+<nav class="phonenav" aria-label="Phone navigation"><div>
+<button data-goto="overview" aria-selected="true">◎ Radar</button><button data-goto="skus" aria-selected="false">SKUs</button>
+<button data-goto="alerts" aria-selected="false">Alerts</button><button data-goto="rules" aria-selected="false">Rules</button>
+<button data-goto="pricing" aria-selected="false">Kit $87</button></div></nav>
+<!-- ===== FORGE SIGNATURE MASCOT START: removable — delete this block or toggle in Settings ===== -->
+<div class="mascot" id="forgeMascot" title="Blouver S signature mascot (removable)" aria-hidden="true">◎</div>
+<!-- ===== FORGE SIGNATURE MASCOT END ===== -->
+<div class="palette" id="palette" role="dialog" aria-label="Screen directory"><div class="box">
+<h3>24-screen directory — Ctrl+K</h3><div id="paletteList"></div>
+<button class="btn ghost sm" id="paletteClose">Close (Esc)</button></div></div>
+<script>
+const SCREENS=[["overview", "Overview", "\u25ce"], ["skus", "Tracked SKUs", "\u25a6"], ["sku", "Hero SKU Detail", "\u2726"], ["rivals", "Competitors", "\u25c8"], ["matching", "Product Matching", "\u21c4"], ["rules", "Repricing Rules", "\u2699"], ["simulator", "Rule Simulator", "\u0192x"], ["alerts", "Price Alerts", "\u26a0"], ["map", "MAP Guard", "\u2696"], ["stock", "Stock Signals", "\u25a4"], ["promo", "Promo Calendar", "\u25a7"], ["channels", "Channels", "\u27a4"], ["categories", "Categories", "\u2630"], ["elasticity", "Elasticity Lab", "\u0192"], ["margin", "Margin Guardrails", "%"], ["reports", "Reports", "\u25d1"], ["integrations", "Integrations & API", "\u2301"], ["notifications", "Notifications EN/\u09ac\u09be\u0982\u09b2\u09be", "\u2709"], ["labs", "Damkhoj Labs", "\u0192x"], ["letters", "Letters & Help EN/\u09ac\u09be\u0982\u09b2\u09be", "?"], ["phone", "Phone App", "\u25af"], ["pricing", "Kit Pricing & Checkout", "\u25c6"], ["settings", "Settings", "\u2699"], ["signin", "Demo Sign-In", "\u279c"]];
+const REG={"skus": [["SKU-23101", "Nimbus Runner Shoes (demo) \u2014 hero SKU, own $84 vs lowest rival $78", "Beaten", 84], ["SKU-23102", "Padma Cotton Panjabi (demo) \u2014 cheapest of 6 sellers", "Cheapest", 42], ["SKU-23103", "Meghna Wireless Earbuds (demo) \u2014 matched lowest rival", "Matched", 59], ["SKU-23104", "Jamuna Ceramic Dinner Set (demo) \u2014 rival out of stock", "Cheapest", 76], ["SKU-23105", "Surma Skincare Serum (demo) \u2014 MAP risk flagged", "Beaten", 38]], "rivals": [["RIV-23101", "Rival seller A (demo, marketplace) \u2014 lowest on hero SKU at $78", "Active", 78], ["RIV-23102", "Rival seller B (demo, own store) \u2014 hero SKU $81", "Active", 81], ["RIV-23103", "Rival seller C (demo, social shop) \u2014 hero SKU $86", "Active", 86], ["RIV-23104", "Rival seller D (demo) \u2014 hero SKU out of stock", "Out of stock", 0], ["RIV-23105", "Rival seller E (demo) \u2014 below MAP floor, flagged", "MAP risk", 72]], "matching": [["MCH-23101", "SKU-23101 \u2194 Rival A listing \u2014 barcode + title match 98%", "Auto-matched", 98], ["MCH-23102", "SKU-23102 \u2194 Rival B listing \u2014 title match 91%", "Auto-matched", 91], ["MCH-23103", "SKU-23103 \u2194 Rival C listing \u2014 variant unclear, 74%", "Needs review", 74], ["MCH-23104", "SKU-23104 \u2194 Rival D listing \u2014 image match 88%", "Auto-matched", 88], ["MCH-23105", "SKU-23105 \u2194 Rival E listing \u2014 size mismatch suspected, 61%", "Needs review", 61]], "rules": [["RUL-23101", "Match lowest rival \u22122%, never below $62 floor (hero rule)", "Live", 2], ["RUL-23102", "Stay cheapest by $1 on fashion, margin floor 25%", "Live", 1], ["RUL-23103", "Raise 3% when all rivals out of stock", "Live", 3], ["RUL-23104", "Weekend promo \u22125% on electronics, ends Sunday", "Paused", 5], ["RUL-23105", "Match marketplace price on grocery, hourly checks", "Live", 0]], "alerts": [["ALT-23101", "Rival A cut hero SKU to $78 \u2014 you are $6 above lowest", "Open", 6], ["ALT-23102", "Rival E priced $72, below $75 MAP floor", "Open", 72], ["ALT-23103", "All rivals out of stock on SKU-23104 \u2014 raise window", "Open", 76], ["ALT-23104", "Rival B raised earbuds to $63 \u2014 you are cheapest", "Resolved", 59], ["ALT-23105", "Promo clash: two rivals start Eid sale Friday", "Open", 5]], "map": [["MAP-23101", "Rival E \u2014 serum $72 vs $75 MAP floor, evidence saved", "Evidence saved", 72], ["MAP-23102", "Rival A \u2014 earbuds $54 vs $55 MAP floor", "Notice sent", 54], ["MAP-23103", "Rival C \u2014 dinner set $69 vs $70 MAP floor", "Resolved", 69], ["MAP-23104", "Rival B \u2014 panjabi $39 vs $40 MAP floor", "Notice sent", 39], ["MAP-23105", "Rival D \u2014 runner shoes $74 vs $75 MAP floor", "Evidence saved", 74]], "promo": [["PRM-23101", "Rival A Eid flash sale \u2014 fashion \u221220%, 3 days", "Live", 20], ["PRM-23102", "Rival B payday electronics \u221212%, weekend", "Scheduled", 12], ["PRM-23103", "Your store: free-shipping weekend, no price cut", "Live", 0], ["PRM-23104", "Rival C bundle deal \u2014 buy 2 get 1 on beauty", "Live", 33], ["PRM-23105", "Marketplace mega sale \u2014 grocery \u221215%, 1 day", "Scheduled", 15]], "channels": [["CHN-23101", "Own store (demo) \u2014 40% of influenced revenue", "Live", 960000], ["CHN-23102", "Marketplace (demo) \u2014 35%, fastest repricing", "Live", 840000], ["CHN-23103", "Social shop (demo) \u2014 15%, Facebook/WhatsApp orders", "Live", 360000], ["CHN-23104", "Wholesale portal (demo) \u2014 10%, contract prices", "Live", 240000], ["CHN-23105", "Retail shelf tags (demo) \u2014 pilot, 12 stores", "Pilot", 12]], "reports": [["REP-23101", "Weekly position \u2014 cheapest on 4,800 of 12,000 SKUs (40%)", "Sent", 4800], ["REP-23102", "Margin report \u2014 32% gross margin on $2,400,000 = $768,000", "Sent", 768000], ["REP-23103", "MAP report \u2014 240 violations, 96 resolved (40%)", "Sent", 240], ["REP-23104", "Elasticity report \u2014 \u22125% price, +12% volume on hero SKU", "Draft", 12], ["REP-23105", "Stock-out report \u2014 6,000 rival listings out of stock (10%)", "Sent", 6000]], "integrations": [["INT-23101", "Own store feed (demo) \u2014 price push every 15 minutes", "Connected", 15], ["INT-23102", "Marketplace seller API (demo) \u2014 repricing push", "Connected", 5], ["INT-23103", "Social shop catalogue (demo) \u2014 nightly sync", "Connected", 24], ["INT-23104", "Google Sheet price list (demo) \u2014 hourly import", "Connected", 1], ["INT-23105", "ERP cost feed (demo) \u2014 margin floors nightly", "Needs key", 24]]};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* theme / lang / currency / mascot persistence */
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set('damkhoj-theme',t)}
+applyTheme(store.get('damkhoj-theme','light'));
+let lang=store.get('damkhoj-lang','en'), cur=store.get('damkhoj-currency','USD');
+function applyLang(){store.set('damkhoj-lang',lang);$('#langBtn').textContent=lang==='en'?'EN / বাংলা':'বাংলা / EN'}
+function applyCur(){store.set('damkhoj-currency',cur);$('#curBtn').textContent=cur==='USD'?'$ USD':'৳ BDT'}
+applyLang();applyCur();
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}
+$('#themeBtn').onclick=toggleTheme; const st=$('#setTheme'); if(st)st.onclick=()=>{toggleTheme();$('#setMsg').textContent='Theme saved.'};
+function toggleLang(){lang=lang==='en'?'bn':'en';applyLang()}
+$('#langBtn').onclick=toggleLang; const sl=$('#setLang'); if(sl)sl.onclick=()=>{toggleLang();$('#setMsg').textContent='Language saved: '+lang};
+function toggleCur(){cur=cur==='USD'?'BDT':'USD';applyCur()}
+$('#curBtn').onclick=toggleCur; const sc=$('#setCur'); if(sc)sc.onclick=()=>{toggleCur();$('#setMsg').textContent='Currency saved: '+cur+' (demo rate 124)'};
+const mascot=$('#forgeMascot'), mt=$('#mascotToggle');
+function applyMascot(on){mascot.style.display=on?'grid':'none';store.set('forge-signature-mascot',on?'on':'off');if(mt)mt.checked=on}
+applyMascot(store.get('forge-signature-mascot','on')!=='off');
+if(mt)mt.onchange=()=>{applyMascot(mt.checked);$('#setMsg').textContent=mt.checked?'Mascot shown.':'Mascot hidden — delete its marked block to remove it fully.'};
+/* reveal on scroll */
+const io=('IntersectionObserver'in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.08}):null;
+function observeReveals(){$$('.reveal:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
+observeReveals();
+/* navigation */
+const tabstrip=$('#tabstrip');
+SCREENS.forEach(([id,label,icon])=>{const b=document.createElement('button');b.className='tab';b.dataset.goto=id;b.setAttribute('aria-selected','false');b.textContent=icon+' '+label;tabstrip.appendChild(b)});
+function goto(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.goto===id?'true':'false'));
+ $$('.phonenav button').forEach(t=>t.setAttribute('aria-selected',t.dataset.goto===id?'true':'false'));
+ window.scrollTo({top:0,behavior:'smooth'});observeReveals()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)goto(g.dataset.goto)});
+goto('overview');
+/* Ctrl+K palette */
+const palette=$('#palette'), plist=$('#paletteList');
+SCREENS.forEach(([id,label,icon],i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+icon+' '+label;b.onclick=()=>{palette.classList.remove('on');goto(id)};plist.appendChild(b)});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette.classList.toggle('on')}
+ if(e.key==='Escape')palette.classList.remove('on')});
+$('#paletteClose').onclick=()=>palette.classList.remove('on');
+palette.addEventListener('click',e=>{if(e.target===palette)palette.classList.remove('on')});
+/* pointer 3D radar + sparkle */
+const radar=$('#radar3d'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(radar&&!reduced){radar.addEventListener('pointermove',e=>{const r=radar.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ radar.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg)`});
+ radar.addEventListener('pointerleave',()=>radar.style.transform='')}
+if(!reduced)document.addEventListener('pointerdown',e=>{const s=document.createElement('span');s.className='spark';s.textContent='◎';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),850)});
+/* registers: search/filter/sort/add-duplicate-refusal/CSV/honest-empty */
+const regState={};
+function pillCls(s){return /Cheapest|Live|Connected|Resolved|Auto|Sent|good/i.test(s)?'good':/Beaten|MAP|Open|Needs/i.test(s)?'bad':'warn'}
+function renderReg(key){const q=($('#'+key+'-q')?.value||'').toLowerCase(), f=$('#'+key+'-f')?.value||'';
+ let rows=REG[key].filter(r=>(!f||r[2]===f)&&(!q||(r[0]+' '+r[1]).toLowerCase().includes(q)));
+ if(regState[key]==='desc')rows=[...rows].sort((a,b)=>b[3]-a[3]);
+ const box=$('#'+key+'-table'); if(!box)return;
+ box.innerHTML=rows.length?'<table><thead><tr><th>ID</th><th>Name / note</th><th>Status</th><th>Value</th><th></th></tr></thead><tbody>'+
+  rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="pill ${pillCls(r[2])}">${r[2]}</span></td><td class="mono">${Number(r[3]).toLocaleString('en-US')}</td><td><button class="btn ghost sm" data-advance="${key}:${r[0]}">Advance</button></td></tr>`).join('')+'</tbody></table>'
+  :'<p class="mut">Honest empty state — no rows match. Clear the search or filter to see the register again.</p>'}
+Object.keys(REG).forEach(k=>{renderReg(k);
+ $('#'+k+'-q')?.addEventListener('input',()=>renderReg(k));
+ $('#'+k+'-f')?.addEventListener('change',()=>renderReg(k))});
+document.addEventListener('click',e=>{
+ const sort=e.target.closest('[data-sort]'), csv=e.target.closest('[data-csv]'),
+       add=e.target.closest('[data-add]'), adv=e.target.closest('[data-advance]');
+ if(sort){const k=sort.dataset.sort;regState[k]=regState[k]==='desc'?'asc':'desc';renderReg(k)}
+ if(csv){const k=csv.dataset.csv;const data='id,name,status,value\n'+REG[k].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=(URL.createObjectURL?URL.createObjectURL(new Blob([data],{type:'text/csv'})):'data:text/csv;charset=utf-8,'+encodeURIComponent(data));a.download='damkhoj-'+k+'.csv';a.click();
+  $('#'+k+'-msg').textContent='CSV exported ('+REG[k].length+' rows, demo data).'}
+ if(add){const k=add.dataset.add,id=$('#'+k+'-newid').value.trim(),name=$('#'+k+'-newname').value.trim(),amt=parseFloat($('#'+k+'-newamt').value);
+  const msg=$('#'+k+'-msg');
+  if(!id||!name||isNaN(amt)){msg.textContent='Refused: ID, name and a numeric value are all required (empty fields refused).';return}
+  if(REG[k].some(r=>r[0].toLowerCase()===id.toLowerCase())){msg.textContent='Refused: duplicate ID '+id+' already exists in this register.';return}
+  REG[k].push([id,name,'Live',amt]);renderReg(k);msg.textContent='Added '+id+' (demo).'}
+ if(adv){const [k,id]=adv.dataset.advance.split(':');const row=REG[k].find(r=>r[0]===id);
+  if(row){row[2]=/Open|Needs|Beaten|MAP/i.test(row[2])?'Resolved':'Live';renderReg(k);
+   $('#'+k+'-msg').textContent=id+' advanced to '+row[2]+' (demo).'}}
+});
+/* hero price + floor refusal */
+const FLOOR=62;
+$('#applyRule')?.addEventListener('click',()=>{$('#priceMsg').textContent='Rule applied: $84 → $76.44 (match lowest valid rival $78 −2%). Margin $24.44 = 32.0%. Demo — no live store changed.'});
+$('#applyPrice')?.addEventListener('click',()=>{const v=parseFloat($('#manualPrice').value),m=$('#priceMsg');
+ if(isNaN(v)||v<=0){m.textContent='Refused: enter a valid price above $0.';return}
+ if(v<FLOOR){m.textContent='Refused: $'+v.toFixed(2)+' is below the $62 floor — shortfall $'+(FLOOR-v).toFixed(2)+'. Margin guardrails win.';return}
+ m.textContent='Price set to $'+v.toFixed(2)+' (demo). Margin $'+(v-52).toFixed(2)+' = '+(((v-52)/v)*100).toFixed(1)+'%.'});
+/* simulator */
+$('#simRun')?.addEventListener('click',()=>{const pct=parseFloat($('#simPct').value),floor=parseFloat($('#simFloor').value),m=$('#simMsg');
+ if(isNaN(pct)||pct<0||pct>20){m.textContent='Refused: undercut percent must be 0–20.';return}
+ if(isNaN(floor)||floor<=0){m.textContent='Refused: floor must be above $0.';return}
+ const price=78*(1-pct/100);
+ if(price<floor){m.textContent='Refused: simulated $'+price.toFixed(2)+' crosses your $'+floor.toFixed(2)+' floor (shortfall $'+(floor-price).toFixed(2)+').';return}
+ m.textContent='Simulation OK (demo).';
+ $('#simOut').textContent='Lowest valid rival $78 −'+pct+'% = $'+price.toFixed(2)+' · margin on $52 cost = $'+(price-52).toFixed(2)+' ('+(((price-52)/price)*100).toFixed(1)+'%) · floor $'+floor.toFixed(2)+' respected.'});
+/* elasticity */
+$('#elRun')?.addEventListener('click',()=>{const p=parseFloat($('#elPrice').value),v=parseFloat($('#elVol').value),m=$('#elMsg');
+ if(isNaN(p)||isNaN(v)){m.textContent='Refused: both percents must be numbers.';return}
+ const price=84*(1+p/100),units=100*(1+v/100),rev=price*units;
+ m.textContent='Calculated (demo model).';
+ $('#elOut').textContent=units.toFixed(0)+' units × $'+price.toFixed(2)+' = $'+rev.toLocaleString('en-US',{minimumFractionDigits:2})+'/day vs $8,400 now ('+((rev/8400-1)*100).toFixed(1)+'%).'});
+/* labs */
+const LABS=[['Price gap','7.7%','($84−$78)/$78 — above lowest rival'],['Match −2% price','$76.44','$78 × 0.98'],
+['Margin at match price','32.0%','($76.44−$52)/$76.44'],['Cheapest share','40%','4,800 of 12,000 SKUs'],
+['Checks / SKU / day','60','720,000 ÷ 12,000'],['Auto-approval rate','75%','7,200 of 9,600 actions'],
+['Elasticity revenue','+6.4%','112 × $79.80 = $8,937.60 vs $8,400']];
+const lg=$('#labGrid'); if(lg)lg.innerHTML=LABS.map(l=>`<div class="card kpi tilt reveal in"><div class="lab">${l[0]}</div><div class="val">${l[1]}</div><div class="sub">${l[2]}</div></div>`).join('');
+/* phone */
+$('#phoneApprove')?.addEventListener('click',()=>{$('#phoneMsg').textContent='Approved $76.44 for SKU-23101 (demo). Margin 32.0% kept.'});
+$$('[data-ptab]').forEach(b=>b.onclick=()=>{$$('[data-ptab]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ $('#phoneMsg').textContent=b.dataset.ptab+' tab (demo) — cheapest 40%, beaten 3,600, 240 MAP flags.'});
+/* help search */
+$('#helpQ')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase(),m=$('#helpMsg');
+ m.textContent=!q?'':/floor/.test(q)?'Floor: the lowest price a rule may set — hero SKU floor $62, crossings are refused with the shortfall.'
+ :/map/.test(q)?'MAP guard: flags rivals below the minimum advertised price ($75 demo floor) and saves evidence.'
+ :/rule/.test(q)?'Rules: match/undercut/raise logic with floors; 7,200 of 9,600 monthly actions auto-approve.'
+ :'No help article matches yet — try floor, MAP or rule.'});
+/* checkout */
+let coupon=false, paid=false, cart=true;
+function coTotal(){const t=coupon?62.64:69.60;
+ $('#coTotal').textContent='Total $'+t.toFixed(2)+(coupon?' (Launch −20% then DAMKHOJ10 −10% on $87)':' (Launch Offer −20% on $87)')+' · ≈ ৳'+Math.round(t*124).toLocaleString('en-US')+' at demo rate 124'}
+coTotal();
+$('#coApply')?.addEventListener('click',()=>{const c=$('#coCoupon').value.trim().toUpperCase(),m=$('#coMsg');
+ if(coupon){m.textContent='Refused: double coupon — DAMKHOJ10 is already applied.';return}
+ if(c!=='DAMKHOJ10'){m.textContent='Refused: bad coupon code.';return}
+ coupon=true;coTotal();m.textContent='DAMKHOJ10 applied: $69.60 → $62.64.'});
+$('#coClear')?.addEventListener('click',()=>{cart=false;coupon=false;coTotal();$('#coMsg').textContent='Cart cleared (empty cart). Add the kit again from pricing to continue the demo.';cart=true});
+$('#coPay')?.addEventListener('click',()=>{const m=$('#coMsg'),email=$('#coEmail').value.trim(),mob=$('#coMobile').value.trim();
+ if(paid){m.textContent='Refused: double-pay — this demo order is already paid.';return}
+ if(!cart){m.textContent='Refused: empty cart.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='Refused: invalid email address.';return}
+ if(mob&&!/^01[3-9]\d{8}$/.test(mob)){m.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX.';return}
+ paid=true;m.textContent='Demo payment successful via '+$('#coMethod').value+' — $'+(coupon?'62.64':'69.60')+'. No real payment was taken. Buyer customization guide included with delivery.'});
+/* sign-in */
+$('#siBtn')?.addEventListener('click',()=>{const m=$('#siMsg'),email=$('#siEmail').value.trim(),code=$('#siCode').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='Refused: invalid email address.';return}
+ if(code!=='231231'){m.textContent='Refused: wrong demo one-time code.';return}
+ m.textContent='Signed in (demo). Welcome to DAMKHOJ — cheapest on 4,800 of 12,000 SKUs.'});
+$('#siMagic')?.addEventListener('click',()=>{const email=$('#siEmail').value.trim(),m=$('#siMsg');
+ m.textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'Magic link sent (demo) to '+email+'.':'Refused: invalid email address.'});
+</script>
+</body>
+</html>

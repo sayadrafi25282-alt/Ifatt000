@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIVEHAAT — Live Selling &amp; Livestream Commerce OS UI Kit</title>
+<meta name="description" content="LIVEHAAT live selling and livestream commerce dashboard UI kit (demo). Go live. Sell out.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<!--
+  Brand name: LIVEHAAT   Logo text: LIVEHAAT ●   Tagline: Go live. Sell out.
+  Fonts: Archivo Black (display) + Archivo (UI) + Hind Siliguri (Bangla) + Space Mono (numbers/ticker)
+  Demo prices: kit $83, Launch Offer −20% = $66.40, demo code LIVEHAAT10 −10% = $59.76
+  Demo figures: 40 sessions/mo · 480,000 viewers · 96,000 comments · 12,000 claims · 9,600 orders
+                AOV $25 · GMV $240,000/mo · hero LIVE-2261 $16,200 · panjabi $30, 480 of 600 sold
+  Colours live in the CSS CUSTOMIZE block below (:root light + dark). Edit there to rebrand.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: brand colors, fonts, logo, demo prices — edit here ===== */
+:root{
+  --bg:#fff6ec; --panel:#fffdf8; --panel2:#ffe9d6; --ink:#1a0f14; --mut:#6d5560;
+  --red:#e63329; --magenta:#c2187a; --amber:#ffb020; --teal:#0e7c7b;
+  --bad:#b4232a; --badbg:#ffe1e1; --line:#1a0f14; --glass:rgba(255,253,248,.94);
+  --shadow:0 16px 36px rgba(26,15,20,.16); --radius:24px;
+  --font:'Archivo','Hind Siliguri',system-ui,sans-serif;
+  --disp:'Archivo Black','Hind Siliguri',sans-serif; --mono:'Space Mono',monospace;
+  /* demo prices: kit $83 → $66.40 Launch −20% → $59.76 with LIVEHAAT10 */
+}
+[data-theme="dark"]{
+  --bg:#160a12; --panel:#241019; --panel2:#33182a; --ink:#fff1e6; --mut:#c9a7b8;
+  --red:#ff5546; --magenta:#ff4fa3; --amber:#ffb020; --teal:#2fd0c8;
+  --bad:#ff9a9a; --badbg:#3d1220; --line:#fff1e6; --glass:rgba(22,10,18,.94);
+  --shadow:0 16px 36px rgba(0,0,0,.55);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;transition:background .3s,color .3s;font-size:15px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--amber);outline-offset:1px}
+.mono{font-family:var(--mono)} .mut{color:var(--mut)} .red{color:var(--red)} .magenta{color:var(--magenta)} .teal{color:var(--teal)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;letter-spacing:.01em}
+/* slim left icon rail nav */
+.rail{position:fixed;left:0;top:0;bottom:0;width:82px;z-index:70;background:var(--ink);color:#fff6ec;
+ display:flex;flex-direction:column;align-items:center;padding:14px 6px 12px;overflow-y:auto;scrollbar-width:thin}
+[data-theme="dark"] .rail{background:#0d050b}
+.logo{font-family:var(--disp);font-size:13px;line-height:1.15;text-align:center;color:#fff6ec}
+.logo i{font-style:normal;color:var(--red)}
+.rail .tag{font-size:9.5px;opacity:.85;margin:6px 0 10px;text-align:center;line-height:1.4}
+.rail button{display:flex;flex-direction:column;gap:2px;align-items:center;width:100%;text-align:center;padding:7px 2px;border-radius:16px;
+ font-size:9px;font-weight:800;color:#ffe9d6;line-height:1.25}
+.rail button span{font-size:16px;line-height:1}
+.rail button:hover{background:rgba(255,176,32,.22)}
+.rail button.on{background:var(--red);color:#fff}
+.rail .railfoot{margin-top:auto;padding-top:12px;font-size:9.5px;opacity:.88;line-height:1.6;text-align:center}
+/* broadcast bar + ticker */
+.bcast{position:sticky;top:0;z-index:60;background:var(--ink);color:#fff6ec;margin-left:82px}
+[data-theme="dark"] .bcast{background:#0d050b}
+.bcastrow{display:flex;align-items:center;gap:12px;max-width:1160px;margin:0 auto;padding:9px 18px}
+.livedot{width:13px;height:13px;border-radius:50%;background:var(--red);flex:none;animation:pulse 1.1s ease-in-out infinite;box-shadow:0 0 0 0 rgba(230,51,41,.6)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,51,41,.55)}70%{box-shadow:0 0 0 11px rgba(230,51,41,0)}100%{box-shadow:0 0 0 0 rgba(230,51,41,0)}}
+.onair{font-family:var(--mono);font-weight:700;letter-spacing:.14em;color:var(--amber);white-space:nowrap}
+.tickerwrap{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker{display:inline-block;white-space:nowrap;font-family:var(--mono);font-size:12.5px;animation:tick 26s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cmd{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cmd .searchbox{display:flex;align-items:center;gap:8px;border:2px solid #fff6ec;border-radius:999px;background:transparent;padding:6px 14px;font-size:13px;color:#fff6ec}
+kbd{font-family:var(--mono);font-size:11px;border:1.5px solid currentColor;border-radius:5px;padding:1px 5px}
+.iconbtn{min-width:38px;height:38px;padding:0 11px;border:2px solid #fff6ec;border-radius:999px;background:transparent;color:#fff6ec;font-size:13px;font-weight:800;display:grid;place-items:center}
+.wrap{max-width:1160px;margin:0 auto 0 82px;padding:0 22px 110px;position:relative;z-index:1}
+.screen{display:none;padding-top:28px}
+.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shead{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:16px}
+.shead h2{font-size:clamp(25px,3.8vw,38px)}
+.shead p{color:var(--mut);max-width:720px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:19px;position:relative;
+ box-shadow:var(--shadow);transition:transform .25s}
+.card:hover{transform:translateY(-3px)}
+.card.ticket{border-style:dashed}
+.card h3{font-size:16px;margin-bottom:6px}
+.kpi .lab{font-size:12px;color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-family:var(--disp);font-size:28px;margin:4px 0}
+.kpi .sub{font-size:13px;color:var(--mut)}
+.bar{height:12px;background:var(--panel2);border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--amber) 14px 28px);transition:width .8s ease}
+.barrow{display:grid;grid-template-columns:180px 1fr 160px;gap:10px;align-items:center;margin:9px 0;font-size:13.5px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 19px;background:var(--red);color:#fff;font-weight:800;font-size:14px;
+ border:2px solid var(--line);border-radius:999px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(230,51,41,.30)}
+.btn:active{transform:translateY(1px)}
+.btn.amberb{background:var(--amber);color:#1a0f14}
+.btn.magentab{background:var(--magenta);color:#fff}
+.btn.tealb{background:var(--teal);color:#fff}
+.btn.ghost{background:var(--panel);color:var(--ink)}
+.btn.sm{padding:6px 14px;font-size:12.5px}
+.chip{display:inline-block;padding:3px 12px;background:var(--panel2);border:2px solid var(--line);border-radius:999px;font-size:12px;font-weight:800}
+.chip.ok{background:var(--amber);color:#1a0f14} .chip.bad{background:var(--badbg);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px dashed var(--mut);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.tools{display:grid;grid-template-columns:2fr 1fr auto auto;gap:8px;margin-bottom:12px}
+.addrow{display:grid;grid-template-columns:1fr 2fr 1fr auto;gap:8px;margin-top:12px}
+.msg{min-height:22px;font-size:13.5px;font-weight:800;margin-top:10px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,66px);line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero h1 .hl{background:var(--amber);color:#1a0f14;padding:0 14px;border:2px solid var(--line);border-radius:999px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* ON-AIR phone-frame 3D centrepiece */
+.stageWrap{perspective:1100px;position:relative;padding:16px 4px}
+.stage{position:relative;height:430px;transform-style:preserve-3d;transition:transform .25s ease}
+.onairPhone{position:absolute;left:50%;top:0;width:248px;height:420px;margin-left:-124px;background:var(--ink);
+ border:2px solid var(--line);border-radius:36px;padding:11px;transform:rotate(-3deg) translateZ(50px);
+ box-shadow:0 30px 55px rgba(26,15,20,.35)}
+.onairScr{height:100%;border-radius:27px;overflow:hidden;position:relative;color:#fff;
+ background:linear-gradient(165deg,#c2187a,#e63329 55%,#ffb020);padding:16px;display:flex;flex-direction:column}
+.onairScr .livepill{align-self:flex-start;background:var(--red);border:2px solid #fff;border-radius:999px;padding:3px 12px;
+ font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em}
+.onairScr .viewers{font-family:var(--mono);font-size:12px;margin-top:8px}
+.onairScr .hostface{width:86px;height:86px;border-radius:50%;background:rgba(255,246,236,.92);color:#1a0f14;
+ display:grid;place-items:center;font-family:var(--disp);font-size:26px;margin:26px auto 10px;border:3px dashed #1a0f14}
+.onairScr .pinprod{margin-top:auto;background:rgba(26,15,20,.88);border:2px dashed var(--amber);border-radius:18px;padding:11px 13px;font-size:13px}
+.bubble{position:absolute;background:var(--glass);border:2px solid var(--line);border-radius:18px 18px 18px 4px;
+ padding:8px 13px;font-size:12.5px;font-weight:700;box-shadow:var(--shadow);animation:floaty 4.2s ease-in-out infinite;z-index:3;max-width:190px}
+.floatChip{position:absolute;padding:7px 14px;background:var(--glass);border:2px solid var(--line);border-radius:999px;
+ font-weight:800;font-size:12.5px;box-shadow:var(--shadow);animation:floaty 4s ease-in-out infinite;z-index:3}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+.phone{width:min(300px,86vw);margin:0 auto;background:var(--ink);padding:12px;border:2px solid var(--line);border-radius:34px;box-shadow:var(--shadow)}
+.phoneScr{background:var(--panel);border-radius:24px;padding:16px;min-height:440px;display:flex;flex-direction:column;gap:10px}
+.phoneTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
+.phoneTab{padding:9px 4px;font-size:12px;font-weight:800;background:var(--panel2);color:var(--mut);border:2px solid var(--line);border-radius:999px}
+.phoneTab.on{background:var(--red);color:#fff}
+.dir{position:fixed;inset:0;z-index:90;background:rgba(26,15,20,.74);display:none;place-items:start center;padding:70px 16px}
+.dir.on{display:grid}
+.dirBox{background:var(--panel);max-width:760px;width:100%;padding:20px;max-height:76vh;overflow:auto;border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.dirGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
+.dirGrid button{text-align:left;padding:11px 14px;border:2px solid var(--line);border-radius:999px;background:var(--panel2);font-weight:700;font-size:13.5px}
+.buybar{position:fixed;right:18px;bottom:18px;z-index:65;background:var(--glass);border:2px solid var(--line);border-radius:999px;
+ padding:9px 10px 9px 18px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.spark{position:fixed;width:9px;height:9px;background:var(--amber);border:2px solid var(--line);border-radius:50%;pointer-events:none;z-index:99}
+.letter{white-space:pre-wrap;font-size:14px;line-height:1.65}
+.check{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-size:14px}
+.check input{width:auto;margin-top:3px}
+footer{max-width:1160px;margin:0 auto 0 82px;padding:26px 22px 110px;color:var(--mut);font-size:13px;position:relative;z-index:1}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr}.cmd .searchbox span{display:none}.tickerwrap{display:none}
+ .tools,.addrow{grid-template-columns:1fr 1fr}.barrow{grid-template-columns:110px 1fr 105px}
+ .wrap,footer{margin-left:0}.bcast{margin-left:0}
+ .rail{top:auto;left:0;right:0;bottom:0;width:100vw;height:66px;flex-direction:row;align-items:center;
+  padding:6px 8px;overflow-x:auto;overflow-y:hidden}
+ .rail .logo,.rail .tag,.rail .railfoot{display:none}
+ .rail button{width:auto;flex:none;padding:7px 11px}
+ .buybar{bottom:78px;right:10px;left:10px;justify-content:space-between}
+ table{font-size:12.5px} th:nth-child(3),td:nth-child(3){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}.floatChip,.bubble,.ticker,.livedot{animation:none}
+}
+</style>
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/livehaat-live-selling-livestream-commerce-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="LIVEHAAT — Live Selling &amp; Livestream Commerce OS">
+<meta property="og:description" content="LIVEHAAT live selling and livestream commerce dashboard UI kit (demo). Go live. Sell out.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/livehaat-live-selling-livestream-commerce-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p226.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "LIVEHAAT — Live Selling & Livestream Commerce OS", "description": "LIVEHAAT live selling and livestream commerce dashboard UI kit (demo). Go live. Sell out.", "category": "E-Commerce", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p226.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/livehaat-live-selling-livestream-commerce-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head>
+<body>
+
+<nav class="rail" id="dock" aria-label="Screens">
+<div class="logo">LIVE<i>●</i>HAAT</div>
+<div class="tag" data-i18n="tag">Go live. Sell out. · demo data</div>
+<button data-go="overview" class="on"><span>⌂</span>Overview</button><button data-go="sessions" class=""><span>◉</span>Sessions Register</button><button data-go="session" class=""><span>▣</span>Hero Session LIVE-2261</button><button data-go="studio" class=""><span>●</span>Live Studio / Control Room</button><button data-go="products" class=""><span>▤</span>Pinned Products</button><button data-go="inbox" class=""><span>✉</span>Comment-Order Inbox</button><button data-go="order" class=""><span>▭</span>Order Detail</button><button data-go="customers" class=""><span>◍</span>Customers</button><button data-go="hosts" class=""><span>♟</span>Hosts</button><button data-go="schedule" class=""><span>▦</span>Schedule</button><button data-go="replay" class=""><span>▶</span>Replay & Clips</button><button data-go="deals" class=""><span>%</span>Flash Deals & Coupons</button><button data-go="payments" class=""><span>৳</span>Payments COD/Prepaid</button><button data-go="courier" class=""><span>➤</span>Courier Handover</button><button data-go="returns" class=""><span>↩</span>Returns & Refunds</button><button data-go="stock" class=""><span>▥</span>Stock</button><button data-go="analytics" class=""><span>◑</span>Analytics</button><button data-go="labs" class=""><span>ƒx</span>Labs</button><button data-go="phone" class=""><span>▯</span>Viewer Phone App</button><button data-go="letters" class=""><span>✎</span>Letters EN/বাংলা</button><button data-go="pricing" class=""><span>◆</span>Pricing & Checkout</button><button data-go="settings" class=""><span>⚙</span>Settings</button><button data-go="help" class=""><span>?</span>Help & FAQ</button><button data-go="signin" class=""><span>➜</span>Demo Sign-In</button>
+<div class="railfoot">GMV $240,000/mo<br>9,600 orders<br>8 hosts</div>
+</nav>
+<header class="bcast"><div class="bcastrow">
+<span class="livedot" aria-hidden="true"></span><span class="onair">ON AIR</span>
+<div class="tickerwrap"><span class="ticker">LIVE-2261 Eid fashion drop (demo) · 18,000 viewers · 540 orders · $16,200 &nbsp;●&nbsp; 40 sessions/mo · 480,000 viewers · 9,600 orders · GMV $240,000 &nbsp;●&nbsp; panjabi $30 · 480 of 600 sold · 120 left &nbsp;●&nbsp; LIVE-2261 Eid fashion drop (demo) · 18,000 viewers · 540 orders · $16,200 &nbsp;●&nbsp; 40 sessions/mo · 480,000 viewers · 9,600 orders · GMV $240,000 &nbsp;●&nbsp; panjabi $30 · 480 of 600 sold · 120 left &nbsp;●&nbsp; </span></div>
+<div class="cmd">
+ <button class="searchbox" id="dirBtn"><span>All 24 screens</span><kbd>Ctrl+K</kbd></button>
+ <button class="iconbtn" id="langBtn" aria-label="Language">বাংলা</button>
+ <button class="iconbtn" id="curBtn" aria-label="Currency">৳ BDT</button>
+ <button class="iconbtn" id="themeBtn" aria-label="Theme">◐ Dark</button>
+</div></div></header>
+<div class="dir" id="dir"><div class="dirBox"><h3>24-screen directory</h3>
+<p class="mut">Jump anywhere. Press Ctrl+K to open, Esc to close.</p>
+<div class="dirGrid" id="dirGrid"><button data-go="overview">⌂ Overview</button><button data-go="sessions">◉ Sessions Register</button><button data-go="session">▣ Hero Session LIVE-2261</button><button data-go="studio">● Live Studio / Control Room</button><button data-go="products">▤ Pinned Products</button><button data-go="inbox">✉ Comment-Order Inbox</button><button data-go="order">▭ Order Detail</button><button data-go="customers">◍ Customers</button><button data-go="hosts">♟ Hosts</button><button data-go="schedule">▦ Schedule</button><button data-go="replay">▶ Replay & Clips</button><button data-go="deals">% Flash Deals & Coupons</button><button data-go="payments">৳ Payments COD/Prepaid</button><button data-go="courier">➤ Courier Handover</button><button data-go="returns">↩ Returns & Refunds</button><button data-go="stock">▥ Stock</button><button data-go="analytics">◑ Analytics</button><button data-go="labs">ƒx Labs</button><button data-go="phone">▯ Viewer Phone App</button><button data-go="letters">✎ Letters EN/বাংলা</button><button data-go="pricing">◆ Pricing & Checkout</button><button data-go="settings">⚙ Settings</button><button data-go="help">? Help & FAQ</button><button data-go="signin">➜ Demo Sign-In</button></div></div></div>
+<main class="wrap">
+<section class="screen on" id="scr-overview">
+<div class="hero"><div>
+<div class="eyebrow">Live selling · livestream commerce · demo</div>
+<h1>Go <em>live.</em><br><span class="hl">Sell out.</span></h1>
+<p class="mut" style="margin:16px 0;max-width:560px">LIVEHAAT turns social-live comments into confirmed, courier-ready orders for live sellers, DTC brands and agencies — pinned products, keyword claims, COD + prepaid demo rails, replay selling, no notebook, no missed comment. All figures are original demo data.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn" data-go="studio">Open live studio</button>
+<button class="btn ghost" data-go="session">Hero session LIVE-2261</button>
+<button class="btn amberb" data-go="pricing">Get this kit — $83</button></div>
+<p class="mut" style="margin-top:12px;font-size:13px">40 sessions/mo · 480,000 viewers · 96,000 comments · 12,000 claims · 9,600 orders · 2.0% viewer→order conversion</p>
+</div>
+<div class="stageWrap"><div class="stage tilt" id="stage">
+<div class="onairPhone"><div class="onairScr">
+<span class="livepill">● LIVE · LIVE-2261</span>
+<div class="viewers">18,000 watching · Eid fashion drop (demo)</div>
+<div class="hostface">RA</div>
+<div style="text-align:center;font-weight:800">Ruma Akter · host (demo)</div>
+<div class="pinprod"><b>📌 Jamdani-motif panjabi (demo) — $30</b><br>480 of 600 sold (80.0%) · 120 left<br>Comment “PANJABI” to claim</div>
+</div></div>
+<div class="bubble" style="top:6%;left:0">“PANJABI 1 ta chai!” · claim #12,000</div>
+<div class="bubble" style="top:38%;right:0;animation-delay:1.1s">“Order confirm holo?” ✓ confirmed</div>
+<div class="bubble" style="bottom:4%;left:2%;animation-delay:2s">540 orders · $16,200 this session</div>
+<div class="floatChip" style="top:-4px;right:4%">GMV $240,000 / month</div>
+<div class="floatChip" style="bottom:-8px;right:8%;animation-delay:1.4s">9,600 orders · AOV $25</div>
+</div></div></div>
+<div class="grid g4" style="margin-top:26px">
+<div class="card kpi tilt reveal"><div class="lab">GMV / month</div><div class="val">$240,000</div><div class="sub">9,600 orders × $25 AOV</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Viewers / month</div><div class="val">480,000</div><div class="sub">40 sessions × 12,000 avg</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Claim → confirmed</div><div class="val">80.0%</div><div class="sub">9,600 of 12,000 claims</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Delivered</div><div class="val">90.0%</div><div class="sub">8,640 of 9,600 orders</div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card ticket reveal"><h3>The live funnel (demo month)</h3>
+<div class="barrow"><span>Viewers</span><div class="bar"><i style="width:100%"></i></div><b class="mono">480,000</b></div>
+<div class="barrow"><span>Comments</span><div class="bar"><i style="width:20%"></i></div><b class="mono">96,000</b></div>
+<div class="barrow"><span>Keyword claims</span><div class="bar"><i style="width:8%"></i></div><b class="mono">12,000</b></div>
+<div class="barrow"><span>Confirmed orders</span><div class="bar"><i style="width:6%"></i></div><b class="mono">9,600 · 80.0% of claims</b></div>
+<p class="mut">480,000 viewers → 96,000 comments → 12,000 keyword claims → 9,600 confirmed orders. Viewer→order conversion 2.0% (9,600 / 480,000). 2,400 claims (20.0%) stay unconfirmed and are chased, never shipped.</p></div>
+<div class="card ticket reveal"><h3>Where the $240,000 GMV comes from</h3>
+<div class="barrow"><span>Live GMV</span><div class="bar"><i style="width:80%"></i></div><b class="mono">$192,000 · 80%</b></div>
+<div class="barrow"><span>Replay GMV</span><div class="bar"><i style="width:20%"></i></div><b class="mono">$48,000 · 20%</b></div>
+<div class="barrow"><span>COD orders</span><div class="bar"><i style="width:70%"></i></div><b class="mono">6,720 · $168,000</b></div>
+<div class="barrow"><span>Prepaid demo</span><div class="bar"><i style="width:30%"></i></div><b class="mono">2,880 · $72,000</b></div>
+<p class="mut">$192,000 live + $48,000 replay = $240,000. COD $168,000 + prepaid $72,000 = $240,000. Ad spend $12,000 = 5.0% of GMV, ROAS 20.0x.</p>
+<button class="btn sm magentab" data-go="analytics">See full analytics</button></div>
+</div></section><section class="screen" id="scr-sessions"><div class="shead"><div><div class="eyebrow">Broadcast desk</div><h2>Sessions register</h2><p>40 live sessions a month, avg 12,000 viewers = 480,000 viewers, 240 orders and $6,000 GMV per session.</p></div></div>
+<div class="card reveal"><h3>Live sessions register</h3><p class="mut">40 live sessions a month, avg 12,000 viewers = 480,000 viewers, 240 orders and $6,000 GMV per session. Demo data.</p>
+<div class="tools"><input id="sessions-q" placeholder="Search register…" aria-label="Search sessions">
+<select id="sessions-f" aria-label="Filter sessions"><option value="">All statuses</option><option>Scheduled</option><option>Live</option><option>Ended</option><option>Replay selling</option></select>
+<button class="btn ghost sm" data-sort="sessions">Sort by value</button>
+<button class="btn ghost sm" data-csv="sessions">Export CSV</button></div>
+<div id="sessions-table"></div>
+<div class="addrow"><input id="sessions-newid" placeholder="New ID e.g. SESSIONS-900">
+<input id="sessions-newname" placeholder="Name / note"><input id="sessions-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="sessions">Add row</button></div>
+<p class="msg" id="sessions-msg" role="status"></p></div></section><section class="screen" id="scr-session"><div class="shead"><div><div class="eyebrow">Hero session</div><h2>LIVE-2261 — Eid fashion drop (demo)</h2><p>Ruma Akter hosting. 18,000 viewers, 540 orders = 3.0% conversion, AOV $30, session GMV $16,200.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>LIVE-2261 · Eid fashion drop (demo)</h3>
+<table><tr><th>Metric</th><th>Detail</th><th>Value</th></tr>
+<tr><td>Viewers</td><td>peak live audience (demo)</td><td class="mono">18,000</td></tr>
+<tr><td>Orders</td><td>confirmed from keyword claims</td><td class="mono">540</td></tr>
+<tr><td>Conversion</td><td>540 / 18,000</td><td class="mono">3.0%</td></tr>
+<tr><td>AOV</td><td>average order value</td><td class="mono">$30</td></tr>
+<tr><td><b>Session GMV</b></td><td>540 × $30</td><td class="mono"><b>$16,200</b></td></tr></table>
+<p class="mut" style="margin-top:10px">A normal session does 240 orders / $6,000 (12,000 viewers, 2.0% conversion, $25 AOV). The hero drop beat it on every line — honestly labelled demo, not a promise.</p></div>
+<div class="card ticket reveal"><h3>Hero product — Jamdani-motif panjabi (demo)</h3>
+<div class="barrow"><span>Sold</span><div class="bar"><i style="width:80%"></i></div><b class="mono">480 of 600 · 80.0%</b></div>
+<div class="barrow"><span>Left</span><div class="bar"><i style="width:20%"></i></div><b class="mono">120 remaining · 20.0%</b></div>
+<div class="barrow"><span>Revenue</span><div class="bar"><i style="width:100%"></i></div><b class="mono">480 × $30 = $14,400</b></div>
+<p class="mut">Panjabi revenue $14,400 of the $16,200 session; the other $1,800 came from pinned add-ons. When the 120 left run out, claims are refused — overselling is blocked, never back-ordered silently.</p>
+<button class="btn sm" data-go="products">See pinned products</button></div>
+</div></section><section class="screen" id="scr-studio"><div class="shead"><div><div class="eyebrow">Control room</div><h2>Live studio</h2><p>Pin products, watch claims land, confirm orders — the host screen during a broadcast. A session with no pinned product cannot start.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>Start a session with nothing pinned</h3>
+<p class="mut">Viewers cannot claim what is not pinned. Starting LIVE-2262 with 0 pinned products must be refused.</p>
+<button class="btn sm magentab" id="startNoPinBtn" style="margin-top:10px">Start LIVE-2262 · 0 pinned</button>
+<p class="msg" id="startNoPinMsg" role="status"></p></div>
+<div class="card ticket reveal"><h3>Pin the panjabi, then go live</h3>
+<p class="mut">Pin Jamdani-motif panjabi (demo) $30 — 120 left — and start. Starting twice is refused; one session, one broadcast.</p>
+<button class="btn sm" id="startBtn" style="margin-top:10px">Pin panjabi &amp; start LIVE-2262</button>
+<p class="msg" id="startMsg" role="status"></p></div>
+</div>
+<div class="grid g4" style="margin-top:16px">
+<div class="card kpi tilt reveal"><div class="lab">Watching now</div><div class="val">18,000</div><div class="sub">LIVE-2261 peak (demo)</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Comments</div><div class="val">96,000</div><div class="sub">per month, all sessions</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Claims today</div><div class="val">12,000</div><div class="sub">keyword claims / month</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Confirmed</div><div class="val">9,600</div><div class="sub">80.0% of claims</div></div>
+</div></section><section class="screen" id="scr-products"><div class="shead"><div><div class="eyebrow">Broadcast desk</div><h2>Pinned products</h2><p>What viewers can claim right now. Hero panjabi $30: 480 of 600 sold (80.0%), 120 left.</p></div></div>
+<div class="card reveal"><h3>Pinned products register</h3><p class="mut">Hero: Jamdani-motif panjabi (demo) $30, stock 600, sold 480 (80.0%), 120 left. Claims beyond stock are refused. Demo data.</p>
+<div class="tools"><input id="products-q" placeholder="Search register…" aria-label="Search products">
+<select id="products-f" aria-label="Filter products"><option value="">All statuses</option><option>Pinned</option><option>Queued</option><option>Sold out</option><option>Paused</option></select>
+<button class="btn ghost sm" data-sort="products">Sort by value</button>
+<button class="btn ghost sm" data-csv="products">Export CSV</button></div>
+<div id="products-table"></div>
+<div class="addrow"><input id="products-newid" placeholder="New ID e.g. PRODUCTS-900">
+<input id="products-newname" placeholder="Name / note"><input id="products-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="products">Add row</button></div>
+<p class="msg" id="products-msg" role="status"></p></div>
+<div class="card ticket reveal" style="margin-top:16px"><h3>Claim panjabis against remaining stock</h3>
+<p class="mut">120 panjabis left. Enter a claim quantity — claiming beyond stock (oversell) is refused, so nobody pays for a product that does not exist.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="claimQty" value="150" inputmode="numeric" aria-label="Claim quantity">
+<button class="btn sm magentab" id="claimBtn">Claim from live (demo)</button></div>
+<p class="msg" id="claimMsg" role="status"></p></div></section><section class="screen" id="scr-inbox"><div class="shead"><div><div class="eyebrow">Orders</div><h2>Comment-order inbox</h2><p>12,000 keyword claims a month land here. Confirm with a valid BD mobile: 9,600 confirmed (80.0%), 2,400 unconfirmed (20.0%).</p></div></div>
+<div class="card reveal"><h3>Comment orders register</h3><p class="mut">96,000 comments → 12,000 keyword claims → 9,600 confirmed orders (80.0%); 2,400 unconfirmed (20.0%). AOV $25, GMV $240,000. Demo data.</p>
+<div class="tools"><input id="orders-q" placeholder="Search register…" aria-label="Search orders">
+<select id="orders-f" aria-label="Filter orders"><option value="">All statuses</option><option>Claimed</option><option>Unconfirmed</option><option>Confirmed</option><option>Delivered</option><option>Returned</option></select>
+<button class="btn ghost sm" data-sort="orders">Sort by value</button>
+<button class="btn ghost sm" data-csv="orders">Export CSV</button></div>
+<div id="orders-table"></div>
+<div class="addrow"><input id="orders-newid" placeholder="New ID e.g. ORDERS-900">
+<input id="orders-newname" placeholder="Name / note"><input id="orders-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="orders">Add row</button></div>
+<p class="msg" id="orders-msg" role="status"></p></div>
+<div class="card ticket reveal" style="margin-top:16px"><h3>Confirm claim ORD-2263 — Tanvir Ahmed, kurti ×2, $36 COD</h3>
+<p class="mut">A claim becomes an order only with a valid BD mobile (01 + 9 digits). Confirm once — confirming the same claim twice is refused.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="confirmMobile" value="12345" aria-label="Customer BD mobile">
+<button class="btn sm" id="confirmBtn">Confirm order (demo)</button></div>
+<p class="msg" id="confirmMsg" role="status"></p></div></section><section class="screen" id="scr-order"><div class="shead"><div><div class="eyebrow">Orders</div><h2>Order ORD-2261 — detail</h2><p>Arif Chowdhury, Jamdani-motif panjabi ×1, $30, COD. Claimed by keyword in LIVE-2261, confirmed by mobile.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>ORD-2261 · Arif Chowdhury · Dhaka</h3>
+<table><tr><th>Line</th><th>Detail</th><th>Amount</th></tr>
+<tr><td>Panjabi ×1</td><td>Jamdani-motif (demo), size L</td><td class="mono">$30</td></tr>
+<tr><td>Delivery</td><td>courier, COD (demo)</td><td class="mono">$0 promo</td></tr>
+<tr><td><b>Collect on delivery</b></td><td></td><td class="mono"><b>$30</b></td></tr></table>
+<p class="mut" style="margin-top:10px">Status flow: Claimed → Confirmed → Packed → Handed to courier → Delivered. COD is 6,720 of 9,600 orders (70%, $168,000); prepaid demo is 2,880 (30%, $72,000).</p></div>
+<div class="card ticket reveal"><h3>Why this order is safe to ship</h3>
+<div class="barrow"><span>Mobile verified</span><div class="bar"><i style="width:100%"></i></div><b class="mono">valid BD mobile on file</b></div>
+<div class="barrow"><span>Stock reserved</span><div class="bar"><i style="width:100%"></i></div><b class="mono">1 of 120 panjabis left</b></div>
+<div class="barrow"><span>Address complete</span><div class="bar"><i style="width:100%"></i></div><b class="mono">Dhaka, demo address</b></div>
+<p class="mut">Unconfirmed claims (2,400 a month, 20.0%) never reach this screen as shippable orders — that is how returns stay at 960 (10.0%) instead of exploding.</p>
+<button class="btn sm tealb" data-go="courier">See courier handover</button></div>
+</div></section><section class="screen" id="scr-customers"><div class="shead"><div><div class="eyebrow">Audience</div><h2>Customers</h2><p>8,000 customers, 2,400 repeat buyers (30.0%). Repeat buyers are the cheapest GMV a live seller has.</p></div></div>
+<div class="card reveal"><h3>Customers register</h3><p class="mut">8,000 customers, 2,400 repeat buyers (30.0%). 9,600 confirmed orders a month at $25 AOV. Demo data.</p>
+<div class="tools"><input id="customers-q" placeholder="Search register…" aria-label="Search customers">
+<select id="customers-f" aria-label="Filter customers"><option value="">All statuses</option><option>New buyer</option><option>Repeat buyer</option><option>VIP</option><option>Opted out</option></select>
+<button class="btn ghost sm" data-sort="customers">Sort by value</button>
+<button class="btn ghost sm" data-csv="customers">Export CSV</button></div>
+<div id="customers-table"></div>
+<div class="addrow"><input id="customers-newid" placeholder="New ID e.g. CUSTOMERS-900">
+<input id="customers-newname" placeholder="Name / note"><input id="customers-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="customers">Add row</button></div>
+<p class="msg" id="customers-msg" role="status"></p></div></section><section class="screen" id="scr-hosts"><div class="shead"><div><div class="eyebrow">Audience</div><h2>Hosts</h2><p>8 hosts, 40 sessions a month. Hero host Ruma Akter: 18,000 viewers, 540 orders, $16,200 in LIVE-2261.</p></div></div>
+<div class="card reveal"><h3>Hosts register</h3><p class="mut">8 hosts run 40 sessions a month (5 each on average). Hero host Ruma Akter sold $16,200 in LIVE-2261. Demo data.</p>
+<div class="tools"><input id="hosts-q" placeholder="Search register…" aria-label="Search hosts">
+<select id="hosts-f" aria-label="Filter hosts"><option value="">All statuses</option><option>Scheduled</option><option>On air</option><option>Resting</option><option>Training</option></select>
+<button class="btn ghost sm" data-sort="hosts">Sort by value</button>
+<button class="btn ghost sm" data-csv="hosts">Export CSV</button></div>
+<div id="hosts-table"></div>
+<div class="addrow"><input id="hosts-newid" placeholder="New ID e.g. HOSTS-900">
+<input id="hosts-newname" placeholder="Name / note"><input id="hosts-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="hosts">Add row</button></div>
+<p class="msg" id="hosts-msg" role="status"></p></div></section><section class="screen" id="scr-schedule"><div class="shead"><div><div class="eyebrow">Broadcast desk</div><h2>Schedule</h2><p>40 sessions a month across 8 hosts. One host, one broadcast at a time — clashes are refused before they embarrass anyone.</p></div></div>
+<div class="card reveal"><h3>Schedule register</h3><p class="mut">40 sessions a month across 8 hosts. The same host cannot run two sessions at the same time — clashes are refused. Demo data.</p>
+<div class="tools"><input id="schedule-q" placeholder="Search register…" aria-label="Search schedule">
+<select id="schedule-f" aria-label="Filter schedule"><option value="">All statuses</option><option>Tentative</option><option>Booked</option><option>Live</option><option>Done</option></select>
+<button class="btn ghost sm" data-sort="schedule">Sort by value</button>
+<button class="btn ghost sm" data-csv="schedule">Export CSV</button></div>
+<div id="schedule-table"></div>
+<div class="addrow"><input id="schedule-newid" placeholder="New ID e.g. SCHEDULE-900">
+<input id="schedule-newname" placeholder="Name / note"><input id="schedule-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="schedule">Add row</button></div>
+<p class="msg" id="schedule-msg" role="status"></p></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card ticket reveal"><h3>Book Ruma Akter twice at 8:00pm</h3>
+<p class="mut">Ruma already hosts the Eid fashion drop tonight 8:00pm. Booking her into a second 8:00pm session is a schedule clash and is refused.</p>
+<button class="btn sm magentab" id="clashBtn" style="margin-top:10px">Book Ruma · tonight 8:00pm again</button>
+<p class="msg" id="clashMsg" role="status"></p></div>
+<div class="card ticket reveal"><h3>Book a free slot instead</h3>
+<p class="mut">Priya Das is free Friday 7:00pm. A clean booking goes straight onto the schedule register.</p>
+<button class="btn sm tealb" id="bookOkBtn" style="margin-top:10px">Book Priya · Friday 7:00pm</button>
+<p class="msg" id="bookOkMsg" role="status"></p></div>
+</div></section><section class="screen" id="scr-replay"><div class="shead"><div><div class="eyebrow">Broadcast desk</div><h2>Replay & clips</h2><p>The live ends, the selling does not: replay GMV is $48,000 a month (20% of $240,000) from replays and short clips.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>Live vs replay GMV</h3>
+<div class="barrow"><span>Live GMV</span><div class="bar"><i style="width:80%"></i></div><b class="mono">$192,000 · 80%</b></div>
+<div class="barrow"><span>Replay GMV</span><div class="bar"><i style="width:20%"></i></div><b class="mono">$48,000 · 20%</b></div>
+<p class="mut">$192,000 + $48,000 = $240,000. Replay viewers claim with the same keyword flow, confirm by mobile, and land in the same inbox — no second system.</p></div>
+<div class="card ticket reveal"><h3>Clip the hero moment</h3>
+<p class="mut">Cut the panjabi reveal from LIVE-2261 (18,000 viewers, 540 orders) into a 45-second clip with the claim keyword burned in. Clipping twice reuses the same clip — no duplicates.</p>
+<button class="btn sm amberb" id="clipBtn" style="margin-top:10px">Clip panjabi reveal (demo)</button>
+<p class="msg" id="clipMsg" role="status"></p></div>
+</div></section><section class="screen" id="scr-deals"><div class="shead"><div><div class="eyebrow">Growth</div><h2>Flash deals & coupons</h2><p>Urgency with a floor: the hero panjabi lists at $30 and its flash floor is $24. Coupons never stack; expired codes are refused.</p></div></div>
+<div class="card reveal"><h3>Flash deals & coupons register</h3><p class="mut">Flash price floor on the hero panjabi is $24 (list $30). Coupons never stack; expired codes are refused. Demo data.</p>
+<div class="tools"><input id="deals-q" placeholder="Search register…" aria-label="Search deals">
+<select id="deals-f" aria-label="Filter deals"><option value="">All statuses</option><option>Live deal</option><option>Paused</option><option>Expired</option><option>Draft</option></select>
+<button class="btn ghost sm" data-sort="deals">Sort by value</button>
+<button class="btn ghost sm" data-csv="deals">Export CSV</button></div>
+<div id="deals-table"></div>
+<div class="addrow"><input id="deals-newid" placeholder="New ID e.g. DEALS-900">
+<input id="deals-newname" placeholder="Name / note"><input id="deals-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="deals">Add row</button></div>
+<p class="msg" id="deals-msg" role="status"></p></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card ticket reveal"><h3>Set a flash price for the panjabi</h3>
+<p class="mut">List $30, floor $24 (−20%). Enter a flash price — anything below the floor price is refused so a typo cannot give the stock away.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="flashPrice" value="19" inputmode="numeric" aria-label="Flash price">
+<button class="btn sm magentab" id="flashBtn">Set flash price (demo)</button></div>
+<p class="msg" id="flashMsg" role="status"></p></div>
+<div class="card ticket reveal"><h3>Apply a viewer coupon</h3>
+<p class="mut">HAAT20 works once per order. EXPIRED5 ended last month. Applying a second coupon on top is coupon stacking and is refused.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="dealCode" value="HAAT20" aria-label="Coupon code">
+<button class="btn sm" id="dealBtn">Apply coupon (demo)</button></div>
+<p class="msg" id="dealMsg" role="status"></p></div>
+</div></section><section class="screen" id="scr-payments"><div class="shead"><div><div class="eyebrow">Money</div><h2>Payments — COD & prepaid</h2><p>COD 6,720 orders (70%) = $168,000. Prepaid bKash/Nagad/card demo 2,880 orders (30%) = $72,000. Together $240,000 GMV.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>How 9,600 orders pay</h3>
+<div class="barrow"><span>COD</span><div class="bar"><i style="width:70%"></i></div><b class="mono">6,720 orders · $168,000</b></div>
+<div class="barrow"><span>Prepaid demo</span><div class="bar"><i style="width:30%"></i></div><b class="mono">2,880 orders · $72,000</b></div>
+<div class="barrow"><span>Delivered</span><div class="bar"><i style="width:90%"></i></div><b class="mono">8,640 · 90.0%</b></div>
+<div class="barrow"><span>Returned/refused</span><div class="bar"><i style="width:10%"></i></div><b class="mono">960 · 10.0%</b></div>
+<p class="mut">6,720 + 2,880 = 9,600 orders. $168,000 + $72,000 = $240,000. AOV is $25 both ways in this demo model.</p></div>
+<div class="card ticket reveal"><h3>Reconcile courier COD cash</h3>
+<p class="mut">Courier collected COD on delivered orders. Reconcile the demo batch once; reconciling the same batch twice is refused so cash is never double-counted.</p>
+<button class="btn sm tealb" id="reconBtn" style="margin-top:10px">Reconcile COD batch (demo)</button>
+<p class="msg" id="reconMsg" role="status"></p></div>
+</div></section><section class="screen" id="scr-courier"><div class="shead"><div><div class="eyebrow">Fulfilment</div><h2>Courier handover</h2><p>Only confirmed orders hand over. 8,640 delivered (90.0%), 960 returned/refused (10.0%) of 9,600.</p></div></div>
+<div class="card reveal"><h3>Courier handover register</h3><p class="mut">9,600 confirmed orders: 8,640 delivered (90.0%), 960 returned/refused (10.0%). Unconfirmed orders never hand over. Demo data.</p>
+<div class="tools"><input id="courier-q" placeholder="Search register…" aria-label="Search courier">
+<select id="courier-f" aria-label="Filter courier"><option value="">All statuses</option><option>Packed</option><option>Handed over</option><option>In transit</option><option>Delivered</option><option>Returned</option></select>
+<button class="btn ghost sm" data-sort="courier">Sort by value</button>
+<button class="btn ghost sm" data-csv="courier">Export CSV</button></div>
+<div id="courier-table"></div>
+<div class="addrow"><input id="courier-newid" placeholder="New ID e.g. COURIER-900">
+<input id="courier-newname" placeholder="Name / note"><input id="courier-newamt" placeholder="Value" inputmode="numeric">
+<button class="btn sm" data-add="courier">Add row</button></div>
+<p class="msg" id="courier-msg" role="status"></p></div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card ticket reveal"><h3>Hand over an unconfirmed order</h3>
+<p class="mut">ORD-2263 is still unconfirmed (no verified mobile yet). Handing it to the courier is refused — that is how fake orders become return costs.</p>
+<button class="btn sm magentab" id="handoverBadBtn" style="margin-top:10px">Hand over ORD-2263 (unconfirmed)</button>
+<p class="msg" id="handoverBadMsg" role="status"></p></div>
+<div class="card ticket reveal"><h3>Hand over a confirmed order</h3>
+<p class="mut">ORD-2261 is confirmed, packed, COD $30. Hand it over once; a second handover of the same parcel is refused.</p>
+<button class="btn sm" id="handoverBtn" style="margin-top:10px">Hand over ORD-2261 (demo)</button>
+<p class="msg" id="handoverMsg" role="status"></p></div>
+</div></section><section class="screen" id="scr-returns"><div class="shead"><div><div class="eyebrow">Fulfilment</div><h2>Returns & refunds</h2><p>960 of 9,600 orders come back (10.0%). A refund on a delivered COD order needs the return received first — no exceptions.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>Refund ORD-2264 before the return arrives</h3>
+<p class="mut">ORD-2264 was delivered COD $30 and the customer asked to return it, but the parcel has not come back yet. Refunding now is refused.</p>
+<button class="btn sm magentab" id="refundBtn" style="margin-top:10px">Refund $30 now (demo)</button>
+<p class="msg" id="refundMsg" role="status"></p></div>
+<div class="card ticket reveal"><h3>Mark the return received</h3>
+<p class="mut">Courier confirms the parcel is back and checked. Only then does the $30 refund unlock — and it can be paid exactly once.</p>
+<button class="btn sm tealb" id="returnBtn" style="margin-top:10px">Mark return received (demo)</button>
+<p class="msg" id="returnMsg" role="status"></p></div>
+</div>
+<div class="grid g4" style="margin-top:16px">
+<div class="card kpi tilt reveal"><div class="lab">Delivered</div><div class="val">8,640</div><div class="sub">90.0% of 9,600</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Returned/refused</div><div class="val">960</div><div class="sub">10.0% of 9,600</div></div>
+<div class="card kpi tilt reveal"><div class="lab">COD orders</div><div class="val">6,720</div><div class="sub">70% · $168,000</div></div>
+<div class="card kpi tilt reveal"><div class="lab">Prepaid demo</div><div class="val">2,880</div><div class="sub">30% · $72,000</div></div>
+</div></section><section class="screen" id="scr-stock"><div class="shead"><div><div class="eyebrow">Fulfilment</div><h2>Stock</h2><p>Live stock, reserved by confirmed claims. Hero panjabi: 600 stocked, 480 sold (80.0%), 120 left.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>Hero stock — Jamdani-motif panjabi (demo)</h3>
+<div class="barrow"><span>Sold</span><div class="bar"><i style="width:80%"></i></div><b class="mono">480 of 600 · 80.0%</b></div>
+<div class="barrow"><span>Left</span><div class="bar"><i style="width:20%"></i></div><b class="mono">120 remaining</b></div>
+<div class="barrow"><span>Saree sold</span><div class="bar"><i style="width:70%"></i></div><b class="mono">210 of 300</b></div>
+<div class="barrow"><span>Kurti sold</span><div class="bar"><i style="width:78%"></i></div><b class="mono">390 of 500</b></div>
+<p class="mut">Tote bag is sold out (500 of 500) and its pin shows “Sold out” automatically — viewers see the truth before they claim.</p></div>
+<div class="card ticket reveal"><h3>Restock the panjabi</h3>
+<p class="mut">Add units before tonight's session. Restocking zero or a negative number is refused; stock maths must stay honest.</p>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="restockQty" value="200" inputmode="numeric" aria-label="Restock quantity">
+<button class="btn sm amberb" id="restockBtn">Restock (demo)</button></div>
+<p class="msg" id="restockMsg" role="status"></p></div>
+</div></section><section class="screen" id="scr-analytics"><div class="shead"><div><div class="eyebrow">Insight</div><h2>Analytics</h2><p>One honest month: 480,000 viewers, 9,600 orders, $240,000 GMV, $12,000 ad spend, ROAS 20.0x.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>Funnel rates</h3>
+<div class="barrow"><span>Viewer → comment</span><div class="bar"><i style="width:20%"></i></div><b class="mono">96,000 / 480,000 = 20.0%</b></div>
+<div class="barrow"><span>Comment → claim</span><div class="bar"><i style="width:13%"></i></div><b class="mono">12,000 / 96,000 = 12.5%</b></div>
+<div class="barrow"><span>Claim → confirmed</span><div class="bar"><i style="width:80%"></i></div><b class="mono">9,600 / 12,000 = 80.0%</b></div>
+<div class="barrow"><span>Viewer → order</span><div class="bar"><i style="width:2%"></i></div><b class="mono">9,600 / 480,000 = 2.0%</b></div>
+<p class="mut">Hero session LIVE-2261 converted at 3.0% (540 / 18,000) against the 2.0% monthly average.</p></div>
+<div class="card ticket reveal"><h3>Money rates</h3>
+<div class="barrow"><span>Live GMV share</span><div class="bar"><i style="width:80%"></i></div><b class="mono">$192,000 · 80%</b></div>
+<div class="barrow"><span>Replay GMV share</span><div class="bar"><i style="width:20%"></i></div><b class="mono">$48,000 · 20%</b></div>
+<div class="barrow"><span>Ad spend / GMV</span><div class="bar"><i style="width:5%"></i></div><b class="mono">$12,000 · 5.0% · ROAS 20.0x</b></div>
+<div class="barrow"><span>Repeat buyers</span><div class="bar"><i style="width:30%"></i></div><b class="mono">2,400 of 8,000 · 30.0%</b></div>
+<p class="mut">Per session: 240 orders / $6,000 GMV. 40 sessions × $6,000 = $240,000. Every rate here is recomputed in Labs with open maths.</p>
+<button class="btn sm magentab" data-go="labs">Open labs</button></div>
+</div></section><section class="screen" id="scr-labs"><div class="shead"><div><div class="eyebrow">Insight</div><h2>Livehaat labs</h2><p>Five calculators with open maths. Invalid inputs are refused — parts cannot exceed their totals.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>1 · Viewer→order conversion</h3>
+<p class="mut">Orders / viewers × 100. Demo: 9,600 / 480,000 = 2.0%.</p>
+<div class="addrow" style="grid-template-columns:1fr 1fr auto"><input id="labOrders" value="9600" aria-label="Orders"><input id="labViewers" value="480000" aria-label="Viewers">
+<button class="btn sm" data-lab="0">Calculate</button></div><p class="msg" id="labMsg0" role="status"></p></div>
+<div class="card ticket reveal"><h3>2 · GMV per session</h3>
+<p class="mut">GMV / sessions. Demo: $240,000 / 40 = $6,000.</p>
+<div class="addrow" style="grid-template-columns:1fr 1fr auto"><input id="labGmv" value="240000" aria-label="GMV"><input id="labSessions" value="40" aria-label="Sessions">
+<button class="btn sm" data-lab="1">Calculate</button></div><p class="msg" id="labMsg1" role="status"></p></div>
+<div class="card ticket reveal"><h3>3 · Claim-confirm rate</h3>
+<p class="mut">Confirmed / claims × 100. Demo: 9,600 / 12,000 = 80.0%.</p>
+<div class="addrow" style="grid-template-columns:1fr 1fr auto"><input id="labConfirmed" value="9600" aria-label="Confirmed"><input id="labClaims" value="12000" aria-label="Claims">
+<button class="btn sm" data-lab="2">Calculate</button></div><p class="msg" id="labMsg2" role="status"></p></div>
+<div class="card ticket reveal"><h3>4 · ROAS</h3>
+<p class="mut">GMV / ad spend. Demo: $240,000 / $12,000 = 20.0x (ad spend 5.0% of GMV).</p>
+<div class="addrow" style="grid-template-columns:1fr 1fr auto"><input id="labRoasGmv" value="240000" aria-label="GMV for ROAS"><input id="labAdSpend" value="12000" aria-label="Ad spend">
+<button class="btn sm" data-lab="3">Calculate</button></div><p class="msg" id="labMsg3" role="status"></p></div>
+<div class="card ticket reveal"><h3>5 · Delivery rate</h3>
+<p class="mut">Delivered / confirmed orders × 100. Demo: 8,640 / 9,600 = 90.0%.</p>
+<div class="addrow" style="grid-template-columns:1fr 1fr auto"><input id="labDelivered" value="8640" aria-label="Delivered"><input id="labTotalOrders" value="9600" aria-label="Total orders">
+<button class="btn sm" data-lab="4">Calculate</button></div><p class="msg" id="labMsg4" role="status"></p></div>
+</div></section><section class="screen" id="scr-phone"><div class="shead"><div><div class="eyebrow">Viewer app</div><h2>Viewer phone app</h2><p>What the buyer sees: Live, Shop, Orders, More — working tabs with the same demo figures.</p></div></div>
+<div class="grid g2">
+<div class="phone"><div class="phoneScr">
+<div class="mut" style="font-size:12px">LIVEHAAT viewer · demo</div>
+<h3 id="phoneTitle" style="font-size:24px">Live</h3>
+<div id="phoneBody"></div>
+<div class="phoneTabs">
+<button class="phoneTab on" data-ptab="Live">Live</button>
+<button class="phoneTab" data-ptab="Shop">Shop</button>
+<button class="phoneTab" data-ptab="Orders">Orders</button>
+<button class="phoneTab" data-ptab="More">More</button>
+</div></div></div>
+<div class="card ticket reveal"><h3>Same numbers, buyer side</h3>
+<p class="mut">The viewer watches LIVE-2261 (18,000 watching), claims the $30 panjabi by keyword, confirms with a mobile number, then tracks COD delivery in Orders. 480 of 600 panjabis sold — the counter they see is the counter you see.</p>
+<p class="msg" id="phoneMsg" role="status"></p>
+<button class="btn sm" data-go="inbox">See the claim land in the inbox</button></div>
+</div></section><section class="screen" id="scr-letters"><div class="shead"><div><div class="eyebrow">Kit & account</div><h2>Letters EN / বাংলা</h2><p>Ready-to-send seller letters quoting the demo figures. Edit names and numbers before real use.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>EN — invite a brand to a live slot</h3>
+<p class="letter">Hello,
+
+Our live channel runs 40 sessions a month to about 480,000 viewers, and last month viewers placed 9,600 confirmed orders worth $240,000 GMV (demo figures). Our Eid fashion drop alone drew 18,000 viewers and 540 orders — $16,200 in one session.
+
+We would love to feature your products in an upcoming live slot: we pin the product, viewers claim by keyword, we confirm every order by mobile before shipping, COD or prepaid.
+
+Shall we book a 20-minute slot this week?
+
+— LIVEHAAT studio (demo)</p></div>
+<div class="card ticket reveal"><h3>বাংলা — ক্রেতাকে অর্ডার নিশ্চিতকরণ</h3>
+<p class="letter">আসসালামু আলাইকুম,
+
+লাইভে আপনার অর্ডারটি পেয়েছি — জামদানি-মোটিফ পাঞ্জাবি (ডেমো) ১টি, মূল্য $30, ক্যাশ অন ডেলিভারি। এই সেশনে ১৮,০০০ দর্শক দেখেছেন, ৫৪০টি অর্ডার নিশ্চিত হয়েছে।
+
+আপনার মোবাইল নম্বরটি ঠিক থাকলে অর্ডারটি কুরিয়ারে পাঠিয়ে দেব। ডেলিভারির সময় টাকা পরিশোধ করলেই হবে।
+
+ধন্যবাদ,
+LIVEHAAT স্টুডিও (ডেমো)</p></div>
+</div></section><section class="screen" id="scr-pricing"><div class="shead"><div><div class="eyebrow">Kit & account</div><h2>Kit pricing & demo checkout</h2><p>LIVEHAAT kit $83. Launch Offer −20% = $66.40. Demo code LIVEHAAT10 takes another −10% = $59.76. No real payment.</p></div></div>
+<div class="grid g2">
+<div class="card ticket reveal"><h3>LIVEHAAT — Live Selling &amp; Livestream Commerce OS</h3>
+<table><tr><th>Item</th><th>Detail</th><th>Price</th></tr>
+<tr><td>Kit list price</td><td>24 screens, HTML</td><td class="mono">$83</td></tr>
+<tr><td>Launch Offer −20%</td><td>in shop</td><td class="mono">$66.40</td></tr>
+<tr><td>Demo code LIVEHAAT10</td><td>−10% in this preview</td><td class="mono">$59.76</td></tr>
+<tr><td>BDT demo</td><td>rate 124 · $83 = ৳10,292</td><td class="mono">৳10,292</td></tr></table>
+<p class="mut" style="margin-top:10px">Agency/Business licence includes full source code. Figma file in preparation for this kit — the HTML kit is complete today, and listing copy says so honestly. Buyer customization guide included with delivery. No fake reviews.</p></div>
+<div class="card ticket reveal"><h3>Demo checkout</h3>
+<label class="mut">Email<input id="coEmail" value="arif@demo-home.example" style="margin:6px 0 10px"></label>
+<label class="mut">BD mobile<input id="coMobile" value="01712345678" style="margin:6px 0 10px"></label>
+<label class="mut">Payment rail (demo)<select id="coMethod" style="margin:6px 0 10px">
+<option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></label>
+<div class="addrow" style="grid-template-columns:1fr auto"><input id="coCode" placeholder="Demo code LIVEHAAT10" aria-label="Demo coupon code">
+<button class="btn sm amberb" id="coApply">Apply code</button></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+<button class="btn" id="coPayBtn">Pay (demo)</button>
+<button class="btn ghost" id="coClear">Clear cart</button></div>
+<p class="msg" id="coMsg" role="status"></p></div>
+</div></section><section class="screen" id="scr-settings"><div class="shead"><div><div class="eyebrow">Kit & account</div><h2>Settings</h2><p>Theme, language, currency and the signature mascot — all persisted on this device.</p></div></div>
+<div class="card ticket reveal" style="max-width:640px"><h3>Preferences</h3>
+<p class="mut">Use the broadcast bar for theme (dark/light), EN/বাংলা and USD/BDT (demo rate 124; $83 = ৳10,292, buy bar $66.40 = ৳8,234). Choices persist across reloads.</p>
+<label class="check"><input type="checkbox" id="mascotToggle" checked>
+<span><b>Signature crystal mascot</b> — small Blouver S mark at the corner. Turn it off here, or delete its marked code block (MASCOT START … MASCOT END) without breaking the design.</span></label>
+<label class="check"><input type="checkbox" id="claimAlerts" checked>
+<span>Claim alerts during live (demo) — ping when a keyword claim lands in the inbox.</span></label>
+<label class="check"><input type="checkbox" id="autoConfirm">
+<span>Auto-confirm claims (demo, off by default) — LIVEHAAT keeps mobile confirmation on: it is why 80.0% of claims become real orders.</span></label>
+<p class="msg" id="settingsMsg" role="status"></p></div></section><section class="screen" id="scr-help"><div class="shead"><div><div class="eyebrow">Kit & account</div><h2>Help & FAQ</h2><p>Search the FAQ. No match means an honest empty state, never invented answers.</p></div></div>
+<div class="card ticket reveal"><h3>Frequently asked</h3>
+<input id="faqQ" placeholder="Search FAQ… e.g. stock, coupon, Figma" aria-label="Search FAQ">
+<div id="faqOut" style="margin-top:12px"></div></div></section><section class="screen" id="scr-signin"><div class="shead"><div><div class="eyebrow">Account</div><h2>Demo sign-in</h2><p>Demo one-time code is 226226. A wrong code is refused — try it.</p></div></div>
+<div class="card ticket reveal" style="max-width:520px"><h3>Sign in to LIVEHAAT (demo)</h3>
+<input id="otp" placeholder="6-digit demo code" inputmode="numeric" aria-label="Demo one-time code">
+<button class="btn" id="otpBtn" style="margin-top:12px">Verify &amp; sign in</button>
+<p class="msg" id="otpMsg" role="status"></p>
+<p class="mut">Demo account: Ruma Akter, host of LIVE-2261. No real account, no real payment.</p></div></section>
+</main>
+<footer>LIVEHAAT — Live Selling &amp; Livestream Commerce OS · UI/UX FORGE kit p226 · Original fictional brand, people and figures; demo data labelled demo. No fake reviews. Figma file in preparation for this kit. Agency/Business licence includes full source code. Buyer customization guide included with delivery.</footer>
+<div class="buybar"><span><b id="buyPrice">$66.40</b> <span class="mut">Launch −20%</span></span>
+<button class="btn sm" data-go="pricing">Get LIVEHAAT</button></div>
+<!-- FORGE SIGNATURE MASCOT: remove this block to delete -->
+<!-- ===== MASCOT START: signature crystal — delete this whole block to remove ===== -->
+<div id="mascot" title="Blouver S signature crystal" style="position:fixed;left:96px;bottom:18px;z-index:65;width:44px;height:44px;cursor:pointer;
+ background:linear-gradient(150deg,#bfe9ff,#6ea8ff 55%,#c2187a);clip-path:polygon(50% 0,100% 38%,78% 100%,22% 100%,0 38%);
+ box-shadow:var(--shadow);transition:transform .3s"></div>
+<!-- ===== MASCOT END ===== -->
+<!-- /FORGE SIGNATURE MASCOT -->
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+ set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* navigation */
+function go(key){
+ document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id==='scr-'+key)});
+ document.querySelectorAll('#dock button').forEach(function(b){b.classList.toggle('on',b.dataset.go===key)});
+ $('dir').classList.remove('on');
+ try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}
+ reveal();
+}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+$('dirBtn').addEventListener('click',function(){$('dir').classList.add('on')});
+$('dir').addEventListener('click',function(e){if(e.target===$('dir'))$('dir').classList.remove('on')});
+document.addEventListener('keydown',function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('dir').classList.toggle('on')}
+ if(e.key==='Escape')$('dir').classList.remove('on');
+});
+/* reveal */
+function reveal(){
+ var els=document.querySelectorAll('.screen.on .reveal');
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+  els.forEach(function(el){io.observe(el)});
+ } else els.forEach(function(el){el.classList.add('in')});
+}
+/* tilt + sparkle */
+document.querySelectorAll('.tilt').forEach(function(el){
+ el.addEventListener('pointermove',function(e){
+  var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*12)+'deg) translateZ(6px)';
+ });
+ el.addEventListener('pointerleave',function(){el.style.transform=''});
+});
+var lastSpark=0;
+document.addEventListener('pointermove',function(e){
+ var now=Date.now();if(now-lastSpark<90)return;lastSpark=now;
+ var s=document.createElement('div');s.className='spark';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+ setTimeout(function(){s.remove()},420);
+ var m=$('mascot');if(m&&m.style.display!=='none')m.style.transform='translateY('+(e.clientY%2?-4:0)+'px) rotate('+(e.clientX%2?6:-6)+'deg)';
+});
+/* registers */
+var REG={"sessions": {"rows": [["LIVE-2261", "Eid fashion drop (demo) \u00b7 Ruma Akter \u00b7 18,000 viewers", "Live", 16200], ["LIVE-2260", "Kitchen gadget hour (demo) \u00b7 Shakil Ahmed \u00b7 11,400 viewers", "Ended", 5700], ["LIVE-2259", "Skincare restock (demo) \u00b7 Priya Das \u00b7 9,800 viewers", "Ended", 4900], ["LIVE-2262", "Saree showcase (demo) \u00b7 Ruma Akter \u00b7 tonight 8pm", "Scheduled", 0], ["LIVE-2263", "Sneaker drop (demo) \u00b7 Farhan Islam \u00b7 tomorrow 9pm", "Scheduled", 0]], "statuses": ["Scheduled", "Live", "Ended", "Replay selling"]}, "products": {"rows": [["SKU-PANJABI", "Jamdani-motif panjabi (demo) \u00b7 $30 \u00b7 sold 480 of 600", "Pinned", 14400], ["SKU-SAREE", "Handloom saree (demo) \u00b7 $42 \u00b7 sold 210 of 300", "Pinned", 8820], ["SKU-KURTI", "Cotton kurti (demo) \u00b7 $18 \u00b7 sold 390 of 500", "Pinned", 7020], ["SKU-SHOE", "Running shoe (demo) \u00b7 $35 \u00b7 sold 96 of 240", "Queued", 3360], ["SKU-BAG", "Tote bag (demo) \u00b7 $14 \u00b7 sold 500 of 500", "Sold out", 7000]], "statuses": ["Pinned", "Queued", "Sold out", "Paused"]}, "orders": {"rows": [["ORD-2261", "Arif Chowdhury \u00b7 panjabi \u00d71 \u00b7 COD \u00b7 keyword claim", "Confirmed", 30], ["ORD-2262", "Nusrat Jahan \u00b7 saree \u00d71 \u00b7 prepaid demo", "Confirmed", 42], ["ORD-2263", "Tanvir Ahmed \u00b7 kurti \u00d72 \u00b7 COD", "Unconfirmed", 36], ["ORD-2264", "Farhana Rahman \u00b7 panjabi \u00d71 \u00b7 COD", "Delivered", 30], ["ORD-2265", "Imran Hossain \u00b7 shoe \u00d71 \u00b7 prepaid demo", "Returned", 35]], "statuses": ["Claimed", "Unconfirmed", "Confirmed", "Delivered", "Returned"]}, "customers": {"rows": [["CUS-01", "Arif Chowdhury \u00b7 Dhaka \u00b7 6 orders", "Repeat buyer", 180], ["CUS-02", "Nusrat Jahan \u00b7 Chattogram \u00b7 4 orders", "Repeat buyer", 168], ["CUS-03", "Tanvir Ahmed \u00b7 Khulna \u00b7 1 order", "New buyer", 36], ["CUS-04", "Farhana Rahman \u00b7 Sylhet \u00b7 3 orders", "Repeat buyer", 90], ["CUS-05", "Imran Hossain \u00b7 Dhaka \u00b7 2 orders", "New buyer", 70]], "statuses": ["New buyer", "Repeat buyer", "VIP", "Opted out"]}, "hosts": {"rows": [["HOST-01", "Ruma Akter \u00b7 fashion \u00b7 6 sessions", "On air", 32400], ["HOST-02", "Shakil Ahmed \u00b7 gadgets \u00b7 5 sessions", "Scheduled", 28500], ["HOST-03", "Priya Das \u00b7 skincare \u00b7 5 sessions", "Scheduled", 24500], ["HOST-04", "Farhan Islam \u00b7 sneakers \u00b7 4 sessions", "Resting", 19600], ["HOST-05", "Mitu Rahman \u00b7 home goods \u00b7 5 sessions", "Scheduled", 22000]], "statuses": ["Scheduled", "On air", "Resting", "Training"]}, "schedule": {"rows": [["SCH-2261", "Ruma Akter \u00b7 Eid fashion drop \u00b7 tonight 8:00pm", "Booked", 16200], ["SCH-2262", "Shakil Ahmed \u00b7 gadget hour \u00b7 tonight 9:30pm", "Booked", 5700], ["SCH-2263", "Priya Das \u00b7 skincare restock \u00b7 tomorrow 7:00pm", "Booked", 4900], ["SCH-2264", "Farhan Islam \u00b7 sneaker drop \u00b7 tomorrow 9:00pm", "Tentative", 4200], ["SCH-2265", "Mitu Rahman \u00b7 home goods \u00b7 Friday 8:00pm", "Booked", 4400]], "statuses": ["Tentative", "Booked", "Live", "Done"]}, "deals": {"rows": [["DEAL-EID20", "Eid flash \u221220% \u00b7 panjabi $30 \u2192 $24 floor", "Live deal", 14400], ["DEAL-HAAT20", "HAAT20 viewer coupon \u221220% \u00b7 one per order", "Live deal", 9600], ["DEAL-REPLAY10", "Replay \u221210% \u00b7 replay GMV $48,000 (20%)", "Live deal", 4800], ["DEAL-EXPIRED5", "EXPIRED5 \u00b7 ended last month", "Expired", 0], ["DEAL-BUNDLE", "Bundle 2+ items \u00b7 free delivery demo", "Paused", 3600]], "statuses": ["Live deal", "Paused", "Expired", "Draft"]}, "courier": {"rows": [["CRR-2261", "ORD-2261 \u00b7 Dhaka \u00b7 COD $30", "Handed over", 30], ["CRR-2262", "ORD-2262 \u00b7 Chattogram \u00b7 prepaid demo $42", "In transit", 42], ["CRR-2264", "ORD-2264 \u00b7 Sylhet \u00b7 COD $30", "Delivered", 30], ["CRR-2265", "ORD-2265 \u00b7 Dhaka \u00b7 returned at door", "Returned", 35], ["CRR-2266", "ORD-2266 \u00b7 Rajshahi \u00b7 COD $25", "Packed", 25]], "statuses": ["Packed", "Handed over", "In transit", "Delivered", "Returned"]}};
+Object.keys(REG).forEach(function(key){
+ var data=REG[key].rows.map(function(r){return{id:r[0],name:r[1],status:r[2],value:r[3]}});
+ var statuses=REG[key].statuses;
+ function render(){
+  var q=($(key+'-q').value||'').toLowerCase(),f=$(key+'-f').value;
+  var rows=data.filter(function(r){return(!f||r.status===f)&&(!q||(r.id+' '+r.name+' '+r.status).toLowerCase().indexOf(q)>-1)});
+  if(!rows.length){$(key+'-table').innerHTML='<p class="mut">Honest empty state — no rows match. Clear the search or filter.</p>';return}
+  var html='<table><tr><th>ID</th><th>Name</th><th>Status</th><th>Value</th><th></th></tr>';
+  rows.forEach(function(r){
+   var cls=(r.status==='Confirmed'||r.status==='Delivered'||r.status==='Live'||r.status==='Live deal'||r.status==='Pinned'||r.status==='Booked'||r.status==='Repeat buyer'||r.status==='On air')?'ok':
+           (r.status==='Returned'||r.status==='Expired'||r.status==='Sold out'||r.status==='Unconfirmed'||r.status==='Opted out')?'bad':'';
+   html+='<tr><td class="mono">'+r.id+'</td><td>'+r.name+'</td><td><span class="chip '+cls+'">'+r.status+'</span></td><td class="mono">'+r.value+'</td>'+
+   '<td><button class="btn ghost sm" data-advance="'+key+':'+r.id+'">Advance</button></td></tr>';
+  });
+  $(key+'-table').innerHTML=html+'</table>';
+  $(key+'-table').querySelectorAll('[data-advance]').forEach(function(b){
+   b.addEventListener('click',function(){
+    var id=b.dataset.advance.split(':')[1];
+    var row=data.filter(function(r){return r.id===id})[0];
+    var i=statuses.indexOf(row.status);row.status=statuses[(i+1)%statuses.length];
+    $(key+'-msg').textContent=id+' advanced to '+row.status+'.';render();
+   });
+  });
+ }
+ $(key+'-q').addEventListener('input',render);
+ $(key+'-f').addEventListener('change',render);
+ document.querySelector('[data-sort="'+key+'"]').addEventListener('click',function(){
+  data.sort(function(a,b){return b.value-a.value});
+  $(key+'-msg').textContent='Sorted by value, highest first.';render();
+ });
+ document.querySelector('[data-csv="'+key+'"]').addEventListener('click',function(){
+  var csv='id,name,status,value\n'+data.map(function(r){return[r.id,'"'+r.name.replace(/"/g,'""')+'"',r.status,r.value].join(',')}).join('\n');
+  try{
+   var a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+   a.download='livehaat-'+key+'.csv';a.click();
+  }catch(e){}
+  $(key+'-msg').textContent='CSV exported — '+data.length+' rows.';
+ });
+ document.querySelector('[data-add="'+key+'"]').addEventListener('click',function(){
+  var id=$(key+'-newid').value.trim(),name=$(key+'-newname').value.trim(),amt=$(key+'-newamt').value.trim();
+  if(!id||!name||!amt){$(key+'-msg').textContent='Refused — empty field. ID, name and value are all required.';return}
+  if(data.some(function(r){return r.id.toLowerCase()===id.toLowerCase()})){
+   $(key+'-msg').textContent='Refused — duplicate ID '+id+' already exists in this register.';return}
+  var v=parseFloat(amt);if(isNaN(v)||v<0){$(key+'-msg').textContent='Refused — value must be a number, 0 or more.';return}
+  data.unshift({id:id,name:name,status:statuses[0],value:v});
+  $(key+'-msg').textContent='Added '+id+' as '+statuses[0]+'.';render();
+ });
+ render();
+});
+/* studio: start refusals */
+$('startNoPinBtn').addEventListener('click',function(){
+ $('startNoPinMsg').textContent='Refused — no pinned product. Pin at least one product before going live; viewers cannot claim an empty shelf.';
+});
+var liveStarted=false;
+$('startBtn').addEventListener('click',function(){
+ if(liveStarted){$('startMsg').textContent='Refused — LIVE-2262 is already on air. One session, one broadcast; end it before starting another.';return}
+ liveStarted=true;
+ $('startMsg').textContent='LIVE-2262 is ON AIR (demo) — panjabi pinned at $30, 120 left, keyword PANJABI open for claims.';
+});
+/* claim vs stock (oversell) */
+var panjabiLeft=120;
+$('claimBtn').addEventListener('click',function(){
+ var v=parseFloat($('claimQty').value);
+ if(isNaN(v)||v<=0||Math.floor(v)!==v){$('claimMsg').textContent='Refused — enter a whole claim quantity of 1 or more.';return}
+ if(v>panjabiLeft){$('claimMsg').textContent='Refused — oversell blocked. Only '+panjabiLeft+' panjabis left (480 of 600 sold); a claim of '+v+' exceeds stock.';return}
+ panjabiLeft-=v;
+ $('claimMsg').textContent='Claim accepted (demo) — '+v+' panjabi(s) reserved, '+panjabiLeft+' left. Confirm by mobile to make it an order.';
+});
+/* confirm claim: BD mobile + double-confirm */
+var claimConfirmed=false;
+$('confirmBtn').addEventListener('click',function(){
+ if(claimConfirmed){$('confirmMsg').textContent='Refused — double-confirm. ORD-2263 is already confirmed; a claim becomes an order exactly once.';return}
+ var mob=$('confirmMobile').value.trim();
+ if(!/^01[3-9]\d{8}$/.test(mob)){$('confirmMsg').textContent='Refused — invalid BD mobile. Use 01 followed by 9 digits to confirm ORD-2263.';return}
+ claimConfirmed=true;
+ $('confirmMsg').textContent='ORD-2263 confirmed (demo) — kurti ×2, $36 COD, mobile verified. Confirmed orders rise from 9,600 to 9,601 in this demo.';
+});
+/* schedule clash */
+$('clashBtn').addEventListener('click',function(){
+ $('clashMsg').textContent='Refused — schedule clash. Ruma Akter already hosts tonight 8:00pm (Eid fashion drop); the same host cannot run two sessions at once.';
+});
+var booked=false;
+$('bookOkBtn').addEventListener('click',function(){
+ if(booked){$('bookOkMsg').textContent='Refused — Priya Das is already booked Friday 7:00pm in this demo.';return}
+ booked=true;
+ $('bookOkMsg').textContent='Booked (demo) — Priya Das, Friday 7:00pm skincare live. Added to the schedule.';
+});
+/* replay clip */
+var clipped=false;
+$('clipBtn').addEventListener('click',function(){
+ if(clipped){$('clipMsg').textContent='Already clipped — reusing the same 45-second panjabi reveal clip, no duplicate made.';return}
+ clipped=true;
+ $('clipMsg').textContent='Clip ready (demo) — 45s panjabi reveal with claim keyword. Replay GMV is $48,000/mo (20% of $240,000).';
+});
+/* flash deal floor */
+$('flashBtn').addEventListener('click',function(){
+ var v=parseFloat($('flashPrice').value);
+ if(isNaN(v)||v<=0){$('flashMsg').textContent='Refused — enter a flash price above $0.';return}
+ if(v<24){$('flashMsg').textContent='Refused — below floor price. Panjabi list is $30 and the flash floor is $24; $'+v+' would give stock away.';return}
+ $('flashMsg').textContent='Flash price set (demo) — panjabi $'+v+' for this session, at or above the $24 floor.';
+});
+/* coupon stacking / expired */
+var dealCoupon=false;
+$('dealBtn').addEventListener('click',function(){
+ var code=$('dealCode').value.trim().toUpperCase();
+ if(code==='EXPIRED5'){$('dealMsg').textContent='Refused — expired coupon. EXPIRED5 ended last month and no longer applies.';return}
+ if(dealCoupon){$('dealMsg').textContent='Refused — coupon stacking. HAAT20 is already on this order; one coupon per order.';return}
+ if(code!=='HAAT20'){$('dealMsg').textContent='Refused — bad coupon. Try the demo viewer code HAAT20.';return}
+ dealCoupon=true;
+ $('dealMsg').textContent='HAAT20 applied (demo) — −20% on this order, one coupon only.';
+});
+/* COD reconcile double */
+var reconciled=false;
+$('reconBtn').addEventListener('click',function(){
+ if(reconciled){$('reconMsg').textContent='Refused — batch already reconciled. COD cash is counted exactly once.';return}
+ reconciled=true;
+ $('reconMsg').textContent='COD batch reconciled (demo) — delivered COD orders matched against courier cash. COD is $168,000/mo (70% of GMV).';
+});
+/* courier handover */
+$('handoverBadBtn').addEventListener('click',function(){
+ $('handoverBadMsg').textContent='Refused — unconfirmed order. ORD-2263 has no verified mobile yet; unconfirmed orders never hand over to the courier.';
+});
+var handedOver=false;
+$('handoverBtn').addEventListener('click',function(){
+ if(handedOver){$('handoverMsg').textContent='Refused — ORD-2261 already handed over. One parcel, one handover.';return}
+ handedOver=true;
+ $('handoverMsg').textContent='ORD-2261 handed to courier (demo) — COD $30 to collect on delivery.';
+});
+/* returns: refund needs return received */
+var returnReceived=false,refunded=false;
+$('refundBtn').addEventListener('click',function(){
+ if(refunded){$('refundMsg').textContent='Refused — double refund. ORD-2264 was already refunded $30; refunds settle exactly once.';return}
+ if(!returnReceived){$('refundMsg').textContent='Refused — refund before return received. ORD-2264 is delivered COD; the parcel must come back and be checked first.';return}
+ refunded=true;
+ $('refundMsg').textContent='Refund paid (demo) — $30 back to the customer for ORD-2264, return received and checked.';
+});
+$('returnBtn').addEventListener('click',function(){
+ if(returnReceived){$('returnMsg').textContent='Return already marked received for ORD-2264.';return}
+ returnReceived=true;
+ $('returnMsg').textContent='Return received (demo) — ORD-2264 parcel back and checked. The $30 refund is now unlocked.';
+});
+/* restock */
+$('restockBtn').addEventListener('click',function(){
+ var v=parseFloat($('restockQty').value);
+ if(isNaN(v)||v<=0||Math.floor(v)!==v){$('restockMsg').textContent='Refused — restock quantity must be a whole number of 1 or more.';return}
+ panjabiLeft+=v;
+ $('restockMsg').textContent='Restocked (demo) — +'+v+' panjabis, '+panjabiLeft+' now available to claim.';
+});
+/* labs */
+function num(id){return parseFloat($(id).value)}
+function money(v){return '$'+Math.round(v).toLocaleString('en-US')}
+var labs=[
+ function(){var a=num('labOrders'),b=num('labViewers');
+  if(isNaN(a)||isNaN(b)||b<=0||a<0||a>b)return null;
+  return 'Conversion = '+a.toLocaleString('en-US')+' / '+b.toLocaleString('en-US')+' = '+(a/b*100).toFixed(1)+'%';},
+ function(){var a=num('labGmv'),b=num('labSessions');
+  if(isNaN(a)||isNaN(b)||b<=0||a<0)return null;
+  return 'GMV per session = '+money(a)+' / '+b.toLocaleString('en-US')+' = '+money(a/b);},
+ function(){var a=num('labConfirmed'),b=num('labClaims');
+  if(isNaN(a)||isNaN(b)||b<=0||a<0||a>b)return null;
+  return 'Claim-confirm rate = '+a.toLocaleString('en-US')+' / '+b.toLocaleString('en-US')+' = '+(a/b*100).toFixed(1)+'%';},
+ function(){var a=num('labRoasGmv'),b=num('labAdSpend');
+  if(isNaN(a)||isNaN(b)||b<=0||a<0)return null;
+  return 'ROAS = '+money(a)+' / '+money(b)+' = '+(a/b).toFixed(1)+'x';},
+ function(){var a=num('labDelivered'),b=num('labTotalOrders');
+  if(isNaN(a)||isNaN(b)||b<=0||a<0||a>b)return null;
+  return 'Delivery rate = '+a.toLocaleString('en-US')+' / '+b.toLocaleString('en-US')+' = '+(a/b*100).toFixed(1)+'%';}
+];
+document.querySelectorAll('[data-lab]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var i=+b.dataset.lab,r=labs[i]();
+  $('labMsg'+i).textContent=r||'Refused — invalid inputs. Check the numbers (parts cannot exceed their totals).';
+ });
+});
+/* phone tabs */
+var phoneData={
+ 'Live':'<div class="card ticket"><h3>● LIVE-2261 · 18,000 watching</h3><p class="mut">Eid fashion drop (demo) · Ruma Akter · 540 orders · $16,200</p></div>',
+ 'Shop':'<div class="card ticket"><h3>Panjabi $30 · 120 left</h3><p class="mut">480 of 600 sold (80.0%) · comment PANJABI to claim</p></div>',
+ 'Orders':'<div class="card ticket"><h3>ORD-2261 · COD $30</h3><p class="mut">Confirmed · with courier · pay on delivery</p></div>',
+ 'More':'<div class="card ticket"><h3>9,600 orders this month</h3><p class="mut">8,640 delivered (90.0%) · AOV $25 · demo</p></div>'
+};
+function phone(tab){
+ $('phoneTitle').textContent=tab;$('phoneBody').innerHTML=phoneData[tab];
+ document.querySelectorAll('.phoneTab').forEach(function(b){b.classList.toggle('on',b.dataset.ptab===tab)});
+ $('phoneMsg').textContent=tab+' — 480 of 600 panjabis sold (80.0%), 120 left.';
+}
+document.querySelectorAll('.phoneTab').forEach(function(b){b.addEventListener('click',function(){phone(b.dataset.ptab)})});
+phone('Live');
+/* checkout */
+var cart=true,coupon=false,paid=false;
+$('coApply').addEventListener('click',function(){
+ if(!cart){$('coMsg').textContent='Refused — empty cart. Add the kit before applying a code.';return}
+ if(coupon){$('coMsg').textContent='Refused — double coupon. LIVEHAAT10 is already applied: $59.76.';return}
+ if($('coCode').value.trim().toUpperCase()!=='LIVEHAAT10'){
+  $('coMsg').textContent='Refused — bad coupon. Try the demo code LIVEHAAT10.';return}
+ coupon=true;
+ $('coMsg').textContent='LIVEHAAT10 applied — $83 → $66.40 Launch Offer −20% → $59.76.';
+});
+$('coClear').addEventListener('click',function(){
+ cart=false;coupon=false;paid=false;
+ $('coMsg').textContent='Cart cleared — empty cart. Reload the demo to buy again.';
+});
+$('coPayBtn').addEventListener('click',function(){
+ if(!cart){$('coMsg').textContent='Refused — empty cart. Nothing to pay for.';return}
+ if(paid){$('coMsg').textContent='Refused — double-pay. This demo order is already paid.';return}
+ var email=$('coEmail').value.trim(),mob=$('coMobile').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('coMsg').textContent='Refused — invalid email address.';return}
+ if(!/^01[3-9]\d{8}$/.test(mob)){$('coMsg').textContent='Refused — invalid BD mobile. Use 01 followed by 9 digits.';return}
+ paid=true;
+ $('coMsg').textContent='Demo order paid via '+$('coMethod').value+' — '+(coupon?'$59.76':'$66.40')+'. No real payment taken. Buyer customization guide included with delivery.';
+});
+/* faq */
+var FAQ=[
+ ['What happens when stock runs out?','Claims beyond stock are refused — oversell blocked. The hero panjabi has 120 left of 600 (480 sold, 80.0%); at zero the pin shows Sold out.'],
+ ['How do comment claims become orders?','12,000 keyword claims a month land in the inbox; confirming with a valid BD mobile makes an order. 9,600 confirm (80.0%), 2,400 stay unconfirmed (20.0%) and are never shipped.'],
+ ['Can coupons stack?','No — coupon stacking is refused, and expired codes like EXPIRED5 are refused too. Flash prices also respect a floor: panjabi floor is $24 on a $30 list.'],
+ ['COD or prepaid?','Both: COD is 6,720 orders (70%, $168,000) and prepaid bKash/Nagad/card demo is 2,880 (30%, $72,000) of the $240,000 monthly GMV.'],
+ ['When is a refund paid?','Only after the return is received and checked. Refunding a delivered COD order before the return arrives is refused. Returns run at 960 of 9,600 (10.0%).'],
+ ['Is a Figma file included?','Figma file in preparation for this kit. The HTML kit is complete today; listing copy says so honestly.'],
+ ['Does the licence include source code?','Agency/Business licence includes full source code. Standard licence is for one end product.'],
+ ['How do I rebrand it?','Edit the CUSTOMIZE block at the top of the file — brand, colours, fonts, logo and demo prices in one place. The buyer customization guide included with delivery walks through it.'],
+ ['Are the figures real?','No — original fictional demo data, labelled demo. No fake reviews, no real company names.']
+];
+function faq(){
+ var q=($('faqQ').value||'').toLowerCase();
+ var hits=FAQ.filter(function(f){return!q||(f[0]+' '+f[1]).toLowerCase().indexOf(q)>-1});
+ $('faqOut').innerHTML=hits.length
+  ?hits.map(function(f){return '<p style="margin:10px 0"><b>'+f[0]+'</b><br><span class="mut">'+f[1]+'</span></p>'}).join('')
+  :'<p class="mut">Honest empty state — no FAQ matches that search.</p>';
+}
+$('faqQ').addEventListener('input',faq);faq();
+/* otp */
+$('otpBtn').addEventListener('click',function(){
+ if($('otp').value.trim()==='226226')$('otpMsg').textContent='Signed in (demo) — welcome back, Ruma Akter.';
+ else $('otpMsg').textContent='Refused — wrong demo one-time code. The demo code is 226226.';
+});
+/* prefs: theme / lang / currency / mascot */
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set('livehaat-theme',t);
+ $('themeBtn').textContent=t==='dark'?'◐ Light':'◐ Dark';}
+applyTheme(store.get('livehaat-theme')||'light');
+$('themeBtn').addEventListener('click',function(){
+ applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');});
+var I18N={en:{tag:'Go live. Sell out. · demo data'},
+ bn:{tag:'লাইভে যান। সব বিক্রি করুন। · ডেমো ডেটা'}};
+function applyLang(l){store.set('livehaat-lang',l);
+ document.querySelector('[data-i18n="tag"]').textContent=I18N[l].tag;
+ $('langBtn').textContent=l==='bn'?'EN':'বাংলা';}
+applyLang(store.get('livehaat-lang')||'en');
+$('langBtn').addEventListener('click',function(){
+ applyLang(store.get('livehaat-lang')==='bn'?'en':'bn');});
+function applyCur(c){store.set('livehaat-currency',c);
+ $('buyPrice').textContent=c==='BDT'?'৳8,234':'$66.40';
+ $('curBtn').textContent=c==='BDT'?'$ USD':'৳ BDT';}
+applyCur(store.get('livehaat-currency')||'USD');
+$('curBtn').addEventListener('click',function(){
+ applyCur(store.get('livehaat-currency')==='BDT'?'USD':'BDT');});
+function applyMascot(on){var m=$('mascot');if(m)m.style.display=on?'':'none';
+ store.set('forge-signature-mascot',on?'on':'off');$('mascotToggle').checked=on;}
+applyMascot(store.get('forge-signature-mascot')!=='off');
+$('mascotToggle').addEventListener('change',function(){applyMascot(this.checked)});
+reveal();
+})();
+</script>
+</body>
+</html>

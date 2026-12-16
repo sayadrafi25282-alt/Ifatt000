@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DHAP — Project, Task &amp; Team Delivery OS | UI/UX FORGE</title>
+<meta name="description" content="DHAP project, task and team delivery UI kit: 24 screens — projects, kanban board with WIP limits, timeline, sprints, backlog, workload, time tracking, goals, risks, client portal, analytics. Demo data labelled demo.">
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/dhap-project-task-team-delivery-os.html">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here =====
+  Brand: DHAP — Project, Task & Team Delivery OS
+  Logo text: DHAP (stepped mark in .logo i)
+  Fonts: Sora (headings/body) + Hind Siliguri (Bangla) + JetBrains Mono (labels)
+  Colors: edit the CSS variables in the CUSTOMIZE block inside <style> below (light + dark)
+  Demo prices: kit $99 list, Launch -20% $79.20, coupon DHAP10 -> $71.28; demo SaaS plans $9/$15/$25 per user/mo
+  Buyer customization guide is included with every delivery.
+===== CUSTOMIZE END ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&family=Hind+Siliguri:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: colors — light + dark variables, edit here ===== */
+
+:root{--bg:#f4f1ff;--panel:#fffdf8;--panel2:#e9e2ff;--ink:#1d1433;--mut:#5d5478;--violet:#6d28d9;--amber:#d97706;--teal:#0d9488;--line:#d8cff5;--shadow:0 18px 40px rgba(60,30,140,.16)}
+body.dark{--bg:#140d2b;--panel:#1f1742;--panel2:#2a2060;--ink:#f2edff;--mut:#b7abdd;--violet:#a78bfa;--amber:#fbbf24;--teal:#2dd4bf;--line:#3d2f7a;--shadow:0 18px 40px rgba(0,0,0,.5)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,"Hind Siliguri",system-ui,sans-serif;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 300px at 85% -5%,rgba(109,40,217,.20),transparent 60%),radial-gradient(500px 260px at -10% 90%,rgba(217,119,6,.16),transparent 60%)}
+.rail{position:fixed;left:0;top:0;bottom:0;width:196px;padding:84px 12px 20px;overflow:auto;background:linear-gradient(180deg,var(--panel),transparent);border-right:1px solid var(--line);z-index:5}
+.rail button{display:block;width:100%;text-align:left;margin:0 0 6px;padding:9px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit;font-size:13px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);transition:transform .18s,background .18s}
+.rail button:hover{transform:translateX(4px)}.rail button.on{background:var(--violet);color:#fff}
+.rail small{font-family:"JetBrains Mono",monospace;opacity:.75;margin-right:6px}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:6;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toprow{max-width:1240px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 18px}
+.logo{font-weight:800;font-size:22px;letter-spacing:2px}.logo i{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;background:var(--violet);color:#fff;font-style:normal;clip-path:polygon(0 100%,0 55%,33% 55%,33% 28%,66% 28%,66% 0,100% 0,100% 100%)}
+.tag{flex:1;color:var(--mut);font-size:13px;margin:0}
+main{max-width:1040px;margin:0 auto;padding:96px 22px 110px 230px;position:relative}
+.screen{display:none;animation:rise .45s ease both}.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(44px,7vw,76px);line-height:.98;margin:8px 0}h1 em{color:var(--violet);font-style:normal}
+h2{font-size:clamp(28px,4vw,42px);margin:6px 0 10px}
+.eyebrow{font-family:"JetBrains Mono",monospace;letter-spacing:2px;color:var(--amber);font-size:12px}
+.lede{color:var(--mut);font-size:17px;line-height:1.65;max-width:72ch}
+.note{color:var(--mut);font-size:14px;line-height:1.6}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.herobtns{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.btn{background:var(--violet);color:#fff;border:0;padding:11px 18px;border-radius:12px;cursor:pointer;font:inherit;font-weight:700;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.big{padding:14px 22px;font-size:16px}.btn.small{padding:7px 12px;font-size:13px}
+.stepstage{position:relative;min-height:430px;perspective:900px}
+.slab{position:absolute;width:74%;padding:16px 18px;background:var(--panel);border:2px solid var(--line);box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .25s;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.slab small{display:block;font-family:"JetBrains Mono",monospace;color:var(--amber);letter-spacing:1.5px;font-size:11px}
+.slab strong{display:block;font-size:24px;margin:4px 0}.slab span{color:var(--mut);font-size:13px}
+.s1{left:0;bottom:0;border-color:var(--mut)}.s2{left:9%;bottom:104px;border-color:var(--amber)}
+.s3{left:18%;bottom:208px;border-color:var(--teal)}.s4{left:27%;bottom:312px;border-color:var(--violet)}
+.glasschip{position:absolute;padding:9px 14px;border-radius:999px;background:color-mix(in srgb,var(--panel) 72%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);font-weight:700;font-size:13px;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
+.gc1{top:0;left:0}.gc2{top:52px;right:0;animation-delay:.7s}.gc3{bottom:-8px;right:6%;animation-delay:1.3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.grid4,.grid3,.grid2{display:grid;gap:14px;margin:18px 0}.grid4{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(2,1fr)}
+.kpi,.card{background:var(--panel);border:1.5px solid var(--line);padding:18px;box-shadow:var(--shadow);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.kpi small{font-family:"JetBrains Mono",monospace;color:var(--amber);letter-spacing:1.5px}
+.kpi strong{display:block;font-size:30px;margin:6px 0}.kpi span{color:var(--mut);font-size:13px}
+.tilt{transition:transform .2s;transform-style:preserve-3d}
+.card{margin:16px 0}.tab{display:inline-block;background:var(--violet);color:#fff;padding:6px 14px;border-radius:999px;font-family:"JetBrains Mono",monospace;font-size:12px;margin-bottom:14px}
+.barrow{display:grid;grid-template-columns:190px 1fr 190px;gap:12px;align-items:center;margin:10px 0}
+.bar{height:16px;background:var(--panel2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--violet) 0 10px,var(--amber) 10px 20px);border-radius:9px;transition:width .8s ease}
+.tools,.formrow,.addform{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;align-items:center}
+input,select{padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--amber)}
+.msg{min-height:22px;font-weight:700}.msg.err{color:#dc2626}.msg.ok{color:var(--teal)}
+.empty{color:var(--mut);font-style:italic}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.col{background:var(--panel2);border:1.5px dashed var(--line);padding:14px;min-height:220px}
+.colhead{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--amber);margin-bottom:12px}
+.bcard{background:var(--panel);border:1.5px solid var(--line);border-left:6px solid var(--violet);padding:13px;margin-bottom:11px;box-shadow:var(--shadow)}
+.bcard b{display:block}.bcard span{display:block;color:var(--mut);font-size:13px;margin:5px 0 9px}.bcard.done{border-left-color:var(--teal);opacity:.85}
+.timeline{line-height:1.9;padding-left:20px}
+.phone{max-width:360px;margin:auto;background:var(--panel);border:3px solid var(--line);border-radius:36px;padding:22px;box-shadow:var(--shadow)}
+.phonehead{background:var(--violet);color:#fff;padding:12px;border-radius:18px;font-family:"JetBrains Mono",monospace;font-size:13px;text-align:center}
+.phonerow{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line)}
+.checkrow{display:flex;gap:8px;align-items:center}
+.dock{display:none}.buybar{display:none}
+#mascot{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
+#mascot .gem{width:26px;height:26px;background:linear-gradient(135deg,#a5f3fc,#6d28d9);clip-path:polygon(50% 0,100% 38%,78% 100%,22% 100%,0 38%);animation:float 3.5s ease-in-out infinite}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:9;transition:transform .3s;font-weight:700}
+#toast.show{transform:translate(-50%,0)}
+#palette{position:fixed;inset:0;background:rgba(10,5,30,.55);display:none;z-index:10}
+#palette.open{display:grid;place-items:start center;padding-top:12vh}
+.palbox{background:var(--panel);width:min(520px,92vw);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.palbox input{width:100%}.palbox button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px;color:var(--ink);cursor:pointer;font:inherit}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--amber);pointer-events:none;z-index:8;animation:spark .7s ease-out forwards}
+@keyframes spark{to{transform:translateY(-34px) scale(0);opacity:0}}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.rail{display:none}main{padding:92px 16px 150px}.hero{grid-template-columns:1fr}.grid4,.grid3{grid-template-columns:repeat(2,1fr)}.grid2,.board{grid-template-columns:1fr}.barrow{grid-template-columns:120px 1fr 130px}.tag{display:none}
+.dock{display:flex;position:fixed;left:10px;right:10px;bottom:64px;z-index:6;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:8px;gap:6px;box-shadow:var(--shadow)}
+.dock button{flex:1;border:0;background:var(--panel2);color:var(--ink);padding:11px 4px;border-radius:12px;font:inherit;font-weight:700}
+.buybar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:6;background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 14px;align-items:center;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ===== CUSTOMIZE END ===== */
+</style><meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="DHAP — Project, Task &amp; Team Delivery OS">
+<meta property="og:description" content="DHAP project, task and team delivery UI kit: 24 screens — projects, kanban board with WIP limits, timeline, sprints, backlog, workload, time tracking, goals, risks, client portal, analytics. Demo data labelled demo.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/dhap-project-task-team-delivery-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p258.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "DHAP — Project, Task & Team Delivery OS", "description": "DHAP project, task and team delivery UI kit: 24 screens — projects, kanban board with WIP limits, timeline, sprints, backlog, workload, time tracking, goals, risks, client portal, analytics. Demo data labelled demo.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p258.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/dhap-project-task-team-delivery-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head><body>
+<nav class="rail" aria-label="Screens"><button data-goto="overview"><small>D-01</small>Overview</button><button data-goto="projects"><small>D-02</small>Projects</button><button data-goto="board"><small>D-03</small>Kanban Board</button><button data-goto="timeline"><small>D-04</small>Timeline / Gantt</button><button data-goto="tasks"><small>D-05</small>Tasks</button><button data-goto="taskdetail"><small>D-06</small>Task Detail</button><button data-goto="sprints"><small>D-07</small>Sprints</button><button data-goto="backlog"><small>D-08</small>Backlog</button><button data-goto="workload"><small>D-09</small>Workload</button><button data-goto="time"><small>D-10</small>Time Tracking</button><button data-goto="calendar"><small>D-11</small>Calendar</button><button data-goto="docs"><small>D-12</small>Docs & Files</button><button data-goto="goals"><small>D-13</small>Goals / OKR</button><button data-goto="risks"><small>D-14</small>Risks & Issues</button><button data-goto="approvals"><small>D-15</small>Approvals</button><button data-goto="client"><small>D-16</small>Client Portal</button><button data-goto="analytics"><small>D-17</small>Analytics</button><button data-goto="labs"><small>D-18</small>Dhap Labs</button><button data-goto="templates"><small>D-19</small>Templates</button><button data-goto="team"><small>D-20</small>Team & Roles</button><button data-goto="app"><small>D-21</small>Phone App</button><button data-goto="letters"><small>D-22</small>Letters EN/বাংলা</button><button data-goto="pricing"><small>D-23</small>Kit Pricing</button><button data-goto="settings"><small>D-24</small>Settings & Help</button></nav>
+<header class="topbar"><div class="toprow"><span class="logo"><i></i>DHAP</span>
+<p class="tag" data-en="Project, Task &amp; Team Delivery OS · 24 screens · demo data" data-bn="প্রজেক্ট, টাস্ক ও টিম ডেলিভারি OS · ২৪ স্ক্রিন · ডেমো ডেটা">Project, Task &amp; Team Delivery OS · 24 screens · demo data</p>
+<button class="btn ghost" onclick="document.getElementById('palette').classList.add('open')">Ctrl+K screens</button>
+<button class="btn" data-goto="pricing">Get this kit — $79.20</button></div></header>
+<main><section class="screen on" id="scr-overview">
+<div class="hero"><div><p class="eyebrow">PROJECT, TASK &amp; TEAM DELIVERY OS (DEMO)</p>
+<h1>Every step.<br><em>On time.</em></h1>
+<p class="lede">Plan the project, board the tasks, watch the timeline, balance the workload and bill the hours — one stepped workspace for agencies, SaaS teams, e-commerce operations and freelancers incl. Bangladesh. Demo data labelled demo throughout; fictional brand, people and figures, no real vendor names.</p>
+<div class="herobtns"><button class="btn big" data-goto="board">Open the board</button><button class="btn ghost big" data-goto="pricing">Get this kit — $79.20</button></div>
+<p class="note">1,200 projects · 120,000 tasks · 84,000 done (70%). Every number in this kit adds up exactly.</p></div>
+<div class="stepstage" id="stepStage">
+<div class="slab s1"><small>STEP 1 · TO DO</small><strong>12,000 tasks</strong><span>10% of 120,000</span></div>
+<div class="slab s2"><small>STEP 2 · IN PROGRESS</small><strong>24,000 tasks</strong><span>20% · WIP limits on</span></div>
+<div class="slab s3"><small>STEP 3 · IN REVIEW</small><strong>Hero: Eid campaign</strong><span>240 tasks · 75% done</span></div>
+<div class="slab s4"><small>STEP 4 · DONE</small><strong>84,000 tasks</strong><span>70% delivered</span></div>
+<div class="glasschip gc1">1,200 projects</div><div class="glasschip gc2">70% tasks done</div><div class="glasschip gc3">6,000 overdue (5%)</div>
+</div></div>
+<div class="grid4"><div class="kpi tilt"><small>PROJECTS</small><strong>1,200</strong><span>840 active · 70%</span></div><div class="kpi tilt"><small>TASKS</small><strong>120,000</strong><span>100 per project avg</span></div><div class="kpi tilt"><small>DONE</small><strong>84,000</strong><span>70% of all tasks</span></div><div class="kpi tilt"><small>OVERDUE</small><strong>6,000</strong><span>5% · chased daily</span></div></div>
+<div class="card"><div class="tab">Projects — 1,200 total (demo)</div>
+<div class="barrow"><span>Active</span><div class="bar"><i style="width:70%"></i></div><b>70% · 840</b></div><div class="barrow"><span>On hold</span><div class="bar"><i style="width:15%"></i></div><b>15% · 180</b></div><div class="barrow"><span>Completed</span><div class="bar"><i style="width:15%"></i></div><b>15% · 180</b></div>
+<p class="note">840 + 180 + 180 = 1,200 projects. Tasks: 84,000 done (70%) + 24,000 in progress (20%) + 12,000 to do (10%) = 120,000.</p></div></section><section class="screen" id="scr-projects"><h2>Projects</h2><p class="lede">1,200 projects (demo): 840 active (70%), 180 on hold (15%), 180 completed (15%). Every project carries its board, timeline, budget and client view.</p><div class="card reg" data-reg="projects"><div class="tab">Projects register (demo)</div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search projects"><select class="f"><option>All</option><option>Active</option><option>On hold</option><option>Completed</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Project (demo)</th><th>Tasks</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="0" placeholder="Value" required><button class="btn" type="submit">Add record</button></form>
+ <p class="msg" role="status"></p></div>
+<div class="grid3"><div class="kpi tilt"><small>ACTIVE</small><strong>840</strong><span>70% of 1,200</span></div><div class="kpi tilt"><small>ON HOLD</small><strong>180</strong><span>15% · resumable</span></div><div class="kpi tilt"><small>COMPLETED</small><strong>180</strong><span>15% · archived with reports</span></div></div></section><section class="screen" id="scr-board"><h2>Kanban board — Eid campaign launch (demo)</h2><p class="lede">Hero project board: 240 tasks — 180 done (75%), 40 in progress, 20 to do. The In progress column has a WIP limit of 5 cards on this demo board (4 cards now): pull work, never push it.</p>
+<div class="board">
+<div class="col"><div class="colhead">To do · <span id="todoCount">2</span></div>
+<div class="bcard" id="bc1"><b>Publish campaign (demo)</b><span>8 pts · blocked by approval</span><button class="btn small move" data-card="bc1">Start →</button></div>
+<div class="bcard" id="bc2"><b>Prepare client report (demo)</b><span>2 pts</span><button class="btn small move" data-card="bc2">Start →</button></div></div>
+<div class="col"><div class="colhead">In progress · <span id="wipCount">4</span> / WIP 5</div>
+<div class="bcard"><b>Approve campaign creative (demo)</b><span>5 pts · Ayesha (demo)</span></div>
+<div class="bcard"><b>Write Bangla ad copy (demo)</b><span>5 pts</span></div>
+<div class="bcard"><b>Design landing banner (demo)</b><span>3 pts</span></div>
+<div class="bcard"><b>Set up tracking links (demo)</b><span>2 pts</span></div></div>
+<div class="col"><div class="colhead">Done · 180 of 240</div>
+<div class="bcard done"><b>Book courier slots (demo)</b><span>3 pts · done</span></div>
+<div class="bcard done"><b>Confirm media budget (demo)</b><span>2 pts · done</span></div></div>
+</div>
+<p class="note">Start both To do cards: the first fills the WIP limit, the second is refused until something finishes. That refusal is the point of a WIP limit.</p>
+<p class="msg" id="boardMsg" role="status"></p></section><section class="screen" id="scr-timeline"><h2>Timeline / Gantt — hero project (demo)</h2><p class="lede">Eid campaign launch (demo): 240 tasks, 180 done (75%), budget $48,000 with $36,000 spent (75% — exactly on pace). Dependencies draw themselves; a slipped predecessor moves every successor and warns the owners.</p>
+<div class="card"><div class="tab">Phases (demo)</div>
+<div class="barrow"><span>Discovery & brief</span><div class="bar"><i style="width:100%"></i></div><b>100% · done</b></div><div class="barrow"><span>Creative & copy</span><div class="bar"><i style="width:75%"></i></div><b>75% · 180 of 240 tasks</b></div><div class="barrow"><span>Media & launch</span><div class="bar"><i style="width:25%"></i></div><b>25% · starts after approval</b></div><div class="barrow"><span>Report & handover</span><div class="bar"><i style="width:0%"></i></div><b>0% · final phase</b></div>
+<p class="note">Budget pace: $36,000 spent of $48,000 = 75%, matching 180 of 240 tasks done (75%). Earned value, shown openly in Dhap Labs.</p></div>
+<div class="card"><div class="tab">Reschedule a milestone (demo)</div>
+<div class="formrow"><select id="msName" aria-label="Milestone"><option>Creative approval</option><option>Campaign publish</option><option>Client report</option></select>
+<input id="msDays" type="number" value="3" aria-label="Days to move"><button class="btn" id="msBtn">Move milestone</button></div>
+<p class="note">Demo guard: moving a milestone more than 14 days needs client approval first and is refused here; zero or negative moves are refused too.</p>
+<p class="msg" id="msMsg" role="status"></p></div></section><section class="screen" id="scr-tasks"><h2>Tasks</h2><p class="lede">120,000 tasks (demo): 84,000 done (70%), 24,000 in progress (20%), 12,000 to do (10%); 6,000 overdue (5%) are chased with Bangla/English reminders every morning.</p><div class="card reg" data-reg="tasks"><div class="tab">Tasks register (demo)</div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search tasks"><select class="f"><option>All</option><option>To do</option><option>In progress</option><option>Done</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Task (demo)</th><th>Story points</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="0" placeholder="Value" required><button class="btn" type="submit">Add record</button></form>
+ <p class="msg" role="status"></p></div>
+<div class="card"><div class="tab">Task states of 120,000 (demo)</div>
+<div class="barrow"><span>Done</span><div class="bar"><i style="width:70%"></i></div><b>70% · 84,000</b></div><div class="barrow"><span>In progress</span><div class="bar"><i style="width:20%"></i></div><b>20% · 24,000</b></div><div class="barrow"><span>To do</span><div class="bar"><i style="width:10%"></i></div><b>10% · 12,000</b></div>
+<p class="note">84,000 + 24,000 + 12,000 = 120,000 tasks. Overdue 6,000 is 5% of the total.</p></div></section><section class="screen" id="scr-taskdetail"><h2>Task detail — Publish campaign (demo)</h2><p class="lede">TSK-25802, 8 story points, owner Rahim (demo). It is blocked by TSK-25801 “Approve campaign creative” — Dhap refuses to complete a blocked task, so nobody publishes unapproved work by accident.</p>
+<div class="card"><div class="tab">Dependency chain (demo)</div>
+<ul class="timeline">
+<li><b>TSK-25801 · Approve campaign creative</b> — <span id="depState">in progress, not done</span></li>
+<li><b>TSK-25802 · Publish campaign</b> — blocked until approval is done</li>
+<li><b>TSK-25805 · Prepare client report</b> — starts after publish</li>
+</ul>
+<div class="formrow"><button class="btn ghost" id="depDoneBtn">Complete approval task</button>
+<button class="btn" id="taskDoneBtn">Complete publish task</button></div>
+<p class="note">Try completing the publish task first — it is refused with the blocking task named. Complete the approval, then publish succeeds once; a second completion is refused.</p>
+<p class="msg" id="taskMsg" role="status"></p></div></section><section class="screen" id="scr-sprints"><h2>Sprints</h2><p class="lede">Current sprint (demo): capacity 400 points, committed 360 (90%), done 270 (75% of committed), 90 points remaining over 6 working days — 15 points a day to finish on time.</p><div class="card reg" data-reg="sprints"><div class="tab">Sprints register (demo)</div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search sprints"><select class="f"><option>All</option><option>Planned</option><option>Active</option><option>Completed</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Sprint (demo)</th><th>Points done</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="0" placeholder="Value" required><button class="btn" type="submit">Add record</button></form>
+ <p class="msg" role="status"></p></div>
+<div class="grid3"><div class="kpi tilt"><small>CAPACITY</small><strong>400 pts</strong><span>current sprint, demo</span></div><div class="kpi tilt"><small>COMMITTED</small><strong>360 pts</strong><span>90% of capacity</span></div><div class="kpi tilt"><small>DONE</small><strong>270 pts</strong><span>75% of committed</span></div></div></section><section class="screen" id="scr-backlog"><h2>Backlog</h2><p class="lede">1,800 points of backlog (demo) at a velocity of 360 points per sprint = exactly 5 sprints of work. Groom it, estimate it, pull it into the sprint — but never past capacity.</p>
+<div class="card"><div class="tab">Pull a story into the current sprint (demo)</div>
+<div class="formrow"><input id="storyName" placeholder="Story title" value="Add Eid banner variant" aria-label="Story title">
+<input id="storyPts" type="number" value="8" aria-label="Story points"><button class="btn" id="storyBtn">Add to sprint</button></div>
+<p class="note">Sprint capacity 400, already committed 360, so 40 points remain. A story bigger than the remaining capacity, a duplicate title, or zero/negative points are refused. Existing demo story: “Approve campaign creative”.</p>
+<p class="msg" id="storyMsg" role="status"></p></div>
+<div class="grid3"><div class="kpi tilt"><small>BACKLOG</small><strong>1,800 pts</strong><span>demo</span></div><div class="kpi tilt"><small>VELOCITY</small><strong>360 pts</strong><span>per sprint avg</span></div><div class="kpi tilt"><small>FORECAST</small><strong>5 sprints</strong><span>1,800 / 360</span></div></div></section><section class="screen" id="scr-workload"><h2>Workload</h2><p class="lede">6,000 members (demo) at 160 hours a month = 960,000 hours of capacity; 768,000 allocated (80%), 192,000 free (20%). Nobody gets assigned past 100% — overload is refused, not hidden.</p>
+<div class="card"><div class="tab">Assign hours to Ayesha (demo)</div>
+<div class="formrow"><input id="assignHrs" type="number" value="16" aria-label="Hours to assign"><button class="btn" id="assignBtn">Assign hours</button></div>
+<p class="note">Ayesha (demo) is at 128 of 160 hours (80%), so 32 hours remain. Assigning more than 32, or zero/negative hours, is refused with the remaining capacity named.</p>
+<p class="msg" id="assignMsg" role="status"></p></div>
+<div class="card"><div class="tab">Capacity of 960,000 hours (demo)</div>
+<div class="barrow"><span>Allocated</span><div class="bar"><i style="width:80%"></i></div><b>80% · 768,000 hours</b></div><div class="barrow"><span>Free</span><div class="bar"><i style="width:20%"></i></div><b>20% · 192,000 hours</b></div>
+<p class="note">768,000 + 192,000 = 960,000 hours = 6,000 members x 160 hours.</p></div></section><section class="screen" id="scr-time"><h2>Time tracking</h2><p class="lede">480,000 hours tracked a month (demo): 360,000 billable (75%) and 120,000 non-billable (25%). At $25/hour the billable time is worth $9,000,000 a month — invoices write themselves from the timer.</p>
+<div class="card"><div class="tab">Log time today (demo)</div>
+<div class="formrow"><input id="logHrs" type="number" value="2" aria-label="Hours to log">
+<label class="checkrow"><input type="checkbox" id="logBillable" checked> Billable</label>
+<button class="btn" id="logBtn">Log time</button></div>
+<p class="note">You have already logged 6 hours today (demo). A day cannot exceed 24 hours, so logging more than 18 more — or zero/negative — is refused.</p>
+<p class="msg" id="logMsg" role="status"></p></div>
+<div class="grid3"><div class="kpi tilt"><small>TRACKED</small><strong>480,000 h</strong><span>per month, demo</span></div><div class="kpi tilt"><small>BILLABLE</small><strong>360,000 h</strong><span>75% · $9,000,000 at $25/h</span></div><div class="kpi tilt"><small>NON-BILLABLE</small><strong>120,000 h</strong><span>25%</span></div></div></section><section class="screen" id="scr-calendar"><h2>Calendar</h2><p class="lede">Deadlines, sprint ceremonies and client meetings on one calendar (demo), Asia/Dhaka time. Double-booking a person is refused before the invite ever sends.</p>
+<div class="card"><div class="tab">Book a meeting (demo)</div>
+<div class="formrow"><select id="calSlot" aria-label="Slot"><option>Monday 10:00 — team standup (booked)</option><option>Monday 11:00 — free</option><option>Tuesday 10:00 — free</option></select>
+<input id="calTitle" placeholder="Meeting title" value="Client check-in" aria-label="Meeting title">
+<button class="btn" id="calBtn">Book meeting</button></div>
+<p class="note">Monday 10:00 already holds the team standup (demo) — booking over it is refused. An empty title is refused too.</p>
+<p class="msg" id="calMsg" role="status"></p></div></section><section class="screen" id="scr-docs"><h2>Docs &amp; files</h2><p class="lede">Briefs, specs and deliverables live beside the tasks they belong to (demo) — versioned, searchable, and shared with clients only when you say so.</p>
+<div class="card"><div class="tab">Add a document (demo)</div>
+<div class="formrow"><input id="docTitle" placeholder="Document title" value="Eid campaign brief v2" aria-label="Document title">
+<button class="btn" id="docBtn">Add document</button></div>
+<p class="note">Existing demo documents: “Eid campaign brief”, “Brand guidelines”, “Media plan”. A duplicate title is refused so versions never fork silently.</p>
+<p class="msg" id="docMsg" role="status"></p></div></section><section class="screen" id="scr-goals"><h2>Goals / OKR</h2><p class="lede">240 goals (demo): 180 on track (75%), 36 at risk (15%), 24 off track (10%). Every goal rolls up from the projects and tasks beneath it — progress is computed, not typed.</p><div class="card reg" data-reg="goals"><div class="tab">Goals register (demo)</div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search goals"><select class="f"><option>All</option><option>On track</option><option>At risk</option><option>Off track</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Goal (demo)</th><th>Progress %</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="0" placeholder="Value" required><button class="btn" type="submit">Add record</button></form>
+ <p class="msg" role="status"></p></div>
+<div class="card"><div class="tab">240 goals by health (demo)</div>
+<div class="barrow"><span>On track</span><div class="bar"><i style="width:75%"></i></div><b>75% · 180</b></div><div class="barrow"><span>At risk</span><div class="bar"><i style="width:15%"></i></div><b>15% · 36</b></div><div class="barrow"><span>Off track</span><div class="bar"><i style="width:10%"></i></div><b>10% · 24</b></div>
+<p class="note">180 + 36 + 24 = 240 goals.</p></div></section><section class="screen" id="scr-risks"><h2>Risks &amp; issues</h2><p class="lede">600 risks logged (demo): 360 open, 180 mitigating, 60 closed. Each risk has an owner, an impact score and a mitigation task on the board — a risk without an owner cannot be saved.</p><div class="card reg" data-reg="risks"><div class="tab">Risks register (demo)</div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search risks"><select class="f"><option>All</option><option>Open</option><option>Mitigating</option><option>Closed</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Risk (demo)</th><th>Impact score</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="0" placeholder="Value" required><button class="btn" type="submit">Add record</button></form>
+ <p class="msg" role="status"></p></div>
+<div class="grid3"><div class="kpi tilt"><small>OPEN</small><strong>360</strong><span>of 600 risks</span></div><div class="kpi tilt"><small>MITIGATING</small><strong>180</strong><span>owner + task attached</span></div><div class="kpi tilt"><small>CLOSED</small><strong>60</strong><span>reviewed and archived</span></div></div></section><section class="screen" id="scr-approvals"><h2>Approvals</h2><p class="lede">9,600 approval requests a month (demo): 8,640 approved (90%), 960 rejected (10%). Maker-checker is enforced — nobody approves their own work.</p>
+<div class="card"><div class="tab">Approve a deliverable (demo)</div>
+<div class="formrow"><select id="apprRequester" aria-label="Requester"><option>Ayesha (demo)</option><option>Rahim (demo)</option></select>
+<select id="apprApprover" aria-label="Approver"><option>Rahim (demo)</option><option>Ayesha (demo)</option></select>
+<button class="btn" id="apprBtn">Approve</button></div>
+<p class="note">Pick the same person on both sides to see the self-approval refusal.</p>
+<p class="msg" id="apprMsg" role="status"></p></div></section><section class="screen" id="scr-client"><h2>Client portal</h2><p class="lede">Clients see progress, milestones and deliverables — never your internal board (demo). Hero project for the client: Eid campaign launch, 180 of 240 tasks done (75%), $36,000 of $48,000 budget used.</p>
+<div class="card"><div class="tab">Milestone: Creative approval (demo)</div>
+<div class="formrow"><input id="clientComment" placeholder="Client comment" value="Looks great, approved with thanks" aria-label="Client comment">
+<button class="btn" id="clientApproveBtn">Approve milestone</button></div>
+<p class="note">An empty comment is refused, and a milestone can be approved only once — a second approval is refused so billing milestones never double-fire.</p>
+<p class="msg" id="clientMsg" role="status"></p></div></section><section class="screen" id="scr-analytics"><h2>Analytics</h2><p class="lede">Delivery health for the whole workspace (demo). Switch the period — every figure scales exactly from the 120,000-task month (20 working days).</p>
+<div class="formrow"><button class="btn period" data-period="month">Month</button><button class="btn ghost period" data-period="week">Week</button><button class="btn ghost period" data-period="day">Day</button></div>
+<div class="grid4">
+<div class="kpi tilt"><small>TASKS DONE</small><strong id="anDone">84,000</strong><span id="anDoneSub">per month, demo</span></div>
+<div class="kpi tilt"><small>HOURS TRACKED</small><strong id="anHours">480,000</strong><span>all members</span></div>
+<div class="kpi tilt"><small>BILLABLE HOURS</small><strong id="anBill">360,000</strong><span>75% billable</span></div>
+<div class="kpi tilt"><small>OVERDUE</small><strong id="anOver">6,000</strong><span>5% of tasks</span></div>
+</div>
+<div class="card"><div class="tab">Delivery health (demo)</div>
+<div class="barrow"><span>Tasks done of 120,000</span><div class="bar"><i style="width:70%"></i></div><b>70% · 84,000</b></div><div class="barrow"><span>Billable share of hours</span><div class="bar"><i style="width:75%"></i></div><b>75% · 360,000 of 480,000</b></div>
+<p class="note">Capacity allocated 768,000 of 960,000 hours (80%). Goals on track 180 of 240 (75%).</p>
+<button class="btn ghost" id="repCsvBtn">Export delivery report CSV</button><p class="msg" id="repMsg" role="status"></p></div></section><section class="screen" id="scr-labs"><h2>Dhap Labs</h2><p class="lede">Seven calculators with open maths. Impossible inputs are refused, never silently fixed.</p>
+<div class="grid2">
+<div class="card"><div class="tab">Lab 1 · Completion %</div><div class="formrow"><input id="l1a" type="number" value="84000" aria-label="Tasks done"><input id="l1b" type="number" value="120000" aria-label="Total tasks"><button class="btn lab" data-lab="1">Calculate</button></div><p class="note">Done / total. Demo: 84,000 of 120,000 = 70% complete.</p><p class="msg" id="lab1Msg"></p></div>
+<div class="card"><div class="tab">Lab 2 · Sprint forecast</div><div class="formrow"><input id="l2a" type="number" value="1800" aria-label="Backlog points"><input id="l2b" type="number" value="360" aria-label="Velocity per sprint"><button class="btn lab" data-lab="2">Calculate</button></div><p class="note">Backlog / velocity. Demo: 1,800 points at 360 per sprint = 5 sprints.</p><p class="msg" id="lab2Msg"></p></div>
+<div class="card"><div class="tab">Lab 3 · Capacity utilisation</div><div class="formrow"><input id="l3a" type="number" value="768000" aria-label="Allocated hours"><input id="l3b" type="number" value="960000" aria-label="Capacity hours"><button class="btn lab" data-lab="3">Calculate</button></div><p class="note">Allocated / capacity. Demo: 768,000 of 960,000 hours = 80% utilised.</p><p class="msg" id="lab3Msg"></p></div>
+<div class="card"><div class="tab">Lab 4 · Billable value</div><div class="formrow"><input id="l4a" type="number" value="360000" aria-label="Billable hours"><input id="l4b" type="number" value="25" aria-label="Rate per hour"><button class="btn lab" data-lab="4">Calculate</button></div><p class="note">Hours x rate. Demo: 360,000 hours at $25 = $9,000,000 a month.</p><p class="msg" id="lab4Msg"></p></div>
+<div class="card"><div class="tab">Lab 5 · Overdue rate</div><div class="formrow"><input id="l5a" type="number" value="6000" aria-label="Overdue tasks"><input id="l5b" type="number" value="120000" aria-label="Total tasks"><button class="btn lab" data-lab="5">Calculate</button></div><p class="note">Overdue / total. Demo: 6,000 of 120,000 = 5% overdue.</p><p class="msg" id="lab5Msg"></p></div>
+<div class="card"><div class="tab">Lab 6 · Burndown pace</div><div class="formrow"><input id="l6a" type="number" value="90" aria-label="Points remaining"><input id="l6b" type="number" value="6" aria-label="Working days left"><button class="btn lab" data-lab="6">Calculate</button></div><p class="note">Remaining / days. Demo: 90 points over 6 days = 15 points a day.</p><p class="msg" id="lab6Msg"></p></div>
+<div class="card"><div class="tab">Lab 7 · Budget burn</div><div class="formrow"><input id="l7a" type="number" value="36000" aria-label="Budget spent"><input id="l7b" type="number" value="48000" aria-label="Total budget"><button class="btn lab" data-lab="7">Calculate</button></div><p class="note">Spent / budget. Demo hero project: $36,000 of $48,000 = 75% burned, matching 75% tasks done.</p><p class="msg" id="lab7Msg"></p></div>
+</div></section><section class="screen" id="scr-templates"><h2>Templates</h2><p class="lede">Start from a proven delivery shape instead of a blank board (demo): agency client delivery, product launch, sprint planning, marketing campaign, event planning — install, rename, assign.</p><div class="card reg" data-reg="templates"><div class="tab">Templates register (demo)</div>
+ <div class="tools"><input class="q" placeholder="Search…" aria-label="Search templates"><select class="f"><option>All</option><option>Featured</option><option>Published</option><option>Draft</option></select>
+ <button class="btn ghost sort">Sort by value ↓</button><button class="btn ghost csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Template (demo)</th><th>Installs</th><th>Status</th><th>Action</th></tr></thead><tbody class="tbody"></tbody></table></div>
+ <p class="empty" hidden>No matching records — honest empty state. Clear search or filter.</p>
+ <form class="addform"><input class="nid" placeholder="New ID" required><input class="nname" placeholder="Name (demo)" required><input class="nval" type="number" min="0" placeholder="Value" required><button class="btn" type="submit">Add record</button></form>
+ <p class="msg" role="status"></p></div></section><section class="screen" id="scr-team"><h2>Team &amp; roles</h2><p class="lede">6,000 members (demo): admins run the workspace, managers own projects, members own tasks, clients see only their portal. Maker-checker on approvals — the person who does the work is never the only person who can sign it off.</p>
+<div class="card"><div class="tab">Invite a member (demo)</div>
+<div class="formrow"><input id="inviteEmail" placeholder="teammate@example.com" value="new.member@example.com" aria-label="Invite email">
+<select id="inviteRole" aria-label="Role"><option>Member</option><option>Manager</option><option>Client</option></select>
+<button class="btn" id="inviteBtn">Send invite</button></div>
+<p class="note">Existing demo members include ayesha@example.com and rahim@example.com — inviting either again is refused as a duplicate. Invalid emails are refused too.</p>
+<p class="msg" id="inviteMsg" role="status"></p></div></section><section class="screen" id="scr-app"><h2>Phone app</h2><p class="lede">The pocket board: hero project progress, my tasks and the timer — EN/বাংলা, steps always visible.</p>
+<div class="phone"><div class="phonehead">DHAP · EID CAMPAIGN (DEMO)</div>
+<div class="phonerow"><span>Tasks done</span><b>180 / 240 · 75%</b></div>
+<div class="bar"><i style="width:75%"></i></div>
+<div class="phonerow"><span>My tasks today</span><b>3</b></div>
+<div class="phonerow"><span>Overdue in workspace</span><b>6,000 (5%)</b></div>
+<div class="formrow"><button class="btn" id="phoneTimerBtn">Start timer</button></div>
+<p class="msg" id="phoneMsg" role="status"></p></div></section><section class="screen" id="scr-letters"><h2>Letters EN / বাংলা</h2><p class="lede">Deadline reminder, approval request and overdue chase in English and Bangla — copy-ready for email, SMS or chat.</p>
+<div class="grid2">
+<div class="card"><div class="tab">Deadline reminder (EN)</div><p>Assalamu alaikum Ayesha (demo), “Approve campaign creative” is due tomorrow. The publish task is waiting on it — 180 of 240 hero-project tasks are already done (75%).</p></div>
+<div class="card"><div class="tab">ডেডলাইন রিমাইন্ডার (বাংলা)</div><p>আসসালামু আলাইকুম আয়েশা (ডেমো), “Approve campaign creative” কাজটির ডেডলাইন আগামীকাল। পাবলিশের কাজটি এর ওপর নির্ভর করছে — হিরো প্রজেক্টের ২৪০টি কাজের মধ্যে ১৮০টি শেষ (৭৫%)।</p></div>
+<div class="card"><div class="tab">Overdue chase (EN)</div><p>Hello Rahim (demo), 6,000 tasks are overdue across the workspace (5% of 120,000). Yours is one of them — please update its status or ask for help today.</p></div>
+<div class="card"><div class="tab">ওভারডিউ তাগাদা (বাংলা)</div><p>হ্যালো রহিম (ডেমো), পুরো ওয়ার্কস্পেসে ৬,০০০টি কাজ ওভারডিউ (১,২০,০০০-এর ৫%)। আপনার কাজটিও তার মধ্যে আছে — আজই স্ট্যাটাস আপডেট করুন বা সাহায্য চান।</p></div>
+</div></section><section class="screen" id="scr-pricing"><h2>Kit pricing</h2><p class="lede">DHAP Project, Task &amp; Team Delivery OS — 24 screens, HTML kit. Figma file in preparation for this kit — not bundled yet, listed honestly. Agency/Business licence includes source code. Buyer customization guide included with every delivery.</p>
+<div class="grid3"><div class="kpi tilt"><small>KIT PRICE</small><strong>$99</strong><span>list price</span></div><div class="kpi tilt"><small>LAUNCH −20%</small><strong>$79.20</strong><span>applied in shop</span></div><div class="kpi tilt"><small>WITH DHAP10</small><strong>$71.28</strong><span>demo coupon in this kit</span></div></div>
+<p class="note">Demo SaaS plans inside the kit (separate from kit price): Starter $9/user/mo, Growth $15/user/mo, Scale $25/user/mo. At the demo rate 124 BDT/USD, $99 = ৳12,276.</p>
+<div class="card"><div class="tab">Demo checkout</div>
+<div class="formrow"><input id="buyerName" placeholder="Your name" value="Demo Buyer" aria-label="Name">
+<input id="buyerEmail" placeholder="you@example.com" value="buyer@example.com" aria-label="Email">
+<input id="buyerMobile" placeholder="01XXXXXXXXX" value="01712345678" aria-label="BD mobile"></div>
+<div class="formrow"><input id="coupon" placeholder="Coupon (try DHAP10)" aria-label="Coupon">
+<button class="btn ghost" id="couponBtn">Apply coupon</button>
+<select id="payMethod" aria-label="Payment method"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select>
+<button class="btn" id="payBtn">Pay <span id="payAmount">$79.20</span></button></div>
+<p class="note">Demo checkout only — no real payment is taken in this preview. bKash/Nagad shown as demo rails.</p>
+<p class="msg" id="payMsg" role="status"></p></div></section><section class="screen" id="scr-settings"><h2>Settings &amp; help</h2><p class="lede">Theme, language, currency and the removable Blouver S signature mascot — all persisted on this device.</p>
+<div class="card"><div class="tab">Preferences</div>
+<div class="formrow"><button class="btn" id="themeBtn">Toggle dark / light</button>
+<button class="btn ghost" id="langBtn">EN / বাংলা</button>
+<button class="btn ghost" id="curBtn">USD / BDT</button>
+<label class="checkrow"><input type="checkbox" id="mascotToggle" checked> Signature mascot</label></div>
+<p class="note" id="prefNote">Dark+light both polished. Currency demo rate: 124 BDT per USD ($99 = ৳12,276).</p></div>
+<div class="card"><div class="tab">Demo sign-in</div>
+<div class="formrow"><input id="signinEmail" placeholder="you@example.com" value="demo@example.com" aria-label="Sign-in email">
+<input id="signinCode" placeholder="6-digit demo code" aria-label="Demo code">
+<button class="btn" id="signinBtn">Sign in</button></div>
+<p class="note">Demo code is 258258. A wrong code is refused; nothing leaves this page.</p>
+<p class="msg" id="signinMsg" role="status"></p></div>
+<div class="card"><div class="tab">Help search</div>
+<div class="formrow"><input id="helpQ" placeholder="Search help… (try WIP)" aria-label="Help search"></div>
+<ul class="timeline" id="helpList">
+<li><b>WIP limits</b> — cap In progress so work finishes instead of piling up.</li>
+<li><b>Dependencies</b> — a blocked task cannot complete until its predecessor is done.</li>
+<li><b>Sprint capacity</b> — stories are refused past the 400-point sprint capacity.</li>
+<li><b>Workload</b> — assignments past 100% of 160 hours are refused.</li>
+<li><b>Client portal</b> — milestones approve once, with a comment.</li>
+</ul>
+<p class="empty" id="helpEmpty" hidden>No help topics match — honest empty state.</p></div></section></main>
+<nav class="dock"><button data-goto="overview">Steps</button><button data-goto="board">Board</button><button data-goto="tasks">Tasks</button><button data-goto="workload">Workload</button></nav>
+<div class="buybar"><b>DHAP kit · $79.20 launch</b><button class="btn" data-goto="pricing">Get the kit</button></div>
+<!-- ===== FORGE SIGNATURE MASCOT START: removable Blouver S signature — delete this block to remove ===== -->
+<div id="mascot"><div class="gem"></div>Blouver S</div>
+<!-- ===== FORGE SIGNATURE MASCOT END ===== -->
+<div id="toast" role="status"></div>
+<div id="palette"><div class="palbox"><input id="palQ" placeholder="Jump to a screen… (24 screens)"><div id="palList"><button data-goto="overview">Overview</button><button data-goto="projects">Projects</button><button data-goto="board">Kanban Board</button><button data-goto="timeline">Timeline / Gantt</button><button data-goto="tasks">Tasks</button><button data-goto="taskdetail">Task Detail</button><button data-goto="sprints">Sprints</button><button data-goto="backlog">Backlog</button><button data-goto="workload">Workload</button><button data-goto="time">Time Tracking</button><button data-goto="calendar">Calendar</button><button data-goto="docs">Docs & Files</button><button data-goto="goals">Goals / OKR</button><button data-goto="risks">Risks & Issues</button><button data-goto="approvals">Approvals</button><button data-goto="client">Client Portal</button><button data-goto="analytics">Analytics</button><button data-goto="labs">Dhap Labs</button><button data-goto="templates">Templates</button><button data-goto="team">Team & Roles</button><button data-goto="app">Phone App</button><button data-goto="letters">Letters EN/বাংলা</button><button data-goto="pricing">Kit Pricing</button><button data-goto="settings">Settings & Help</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.goto===id));
+ $('#palette').classList.remove('open');window.scrollTo(0,0);reveal()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)show(g.dataset.goto)});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#palette').classList.add('open');$('#palQ').focus()}
+ if(e.key==='Escape')$('#palette').classList.remove('open')});
+$('#palQ').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
+ $$('#palList button').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none')});
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.08});
+ $$('.card,.kpi').forEach(el=>{el.classList.add('reveal');io.observe(el)})}
+/* registers */
+const REG={"projects": {"title": "Projects register (demo)", "cols": ["ID", "Project (demo)", "Tasks", "Status"], "rows": [["PRJ-25801", "Eid campaign launch (demo) \u00b7 hero project", 240, "Active"], ["PRJ-25802", "Mobile app redesign (demo)", 180, "Active"], ["PRJ-25803", "Warehouse rollout (demo)", 320, "On hold"], ["PRJ-25804", "Brand refresh (demo)", 96, "Completed"], ["PRJ-25805", "Client onboarding revamp (demo)", 140, "Active"]], "statuses": ["Active", "On hold", "Completed"], "advance": {"Active": "On hold", "On hold": "Active", "Completed": "Completed"}}, "tasks": {"title": "Tasks register (demo)", "cols": ["ID", "Task (demo)", "Story points", "Status"], "rows": [["TSK-25801", "Approve campaign creative (demo)", 5, "In progress"], ["TSK-25802", "Publish campaign (demo) \u00b7 blocked by TSK-25801", 8, "To do"], ["TSK-25803", "Book courier slots (demo)", 3, "Done"], ["TSK-25804", "Write Bangla ad copy (demo)", 5, "In progress"], ["TSK-25805", "Prepare client report (demo)", 2, "To do"]], "statuses": ["To do", "In progress", "Done"], "advance": {"To do": "In progress", "In progress": "Done", "Done": "Done"}}, "sprints": {"title": "Sprints register (demo)", "cols": ["ID", "Sprint (demo)", "Points done", "Status"], "rows": [["SPR-25801", "Sprint 24 \u00b7 Eid campaign (demo) \u00b7 current", 270, "Active"], ["SPR-25802", "Sprint 23 \u00b7 Checkout fixes (demo)", 360, "Completed"], ["SPR-25803", "Sprint 22 \u00b7 Search upgrade (demo)", 360, "Completed"], ["SPR-25804", "Sprint 25 \u00b7 Reporting (demo)", 0, "Planned"], ["SPR-25805", "Sprint 21 \u00b7 Onboarding (demo)", 342, "Completed"]], "statuses": ["Planned", "Active", "Completed"], "advance": {"Planned": "Active", "Active": "Completed", "Completed": "Completed"}}, "goals": {"title": "Goals register (demo)", "cols": ["ID", "Goal (demo)", "Progress %", "Status"], "rows": [["GOL-25801", "Ship Eid campaign on time (demo)", 75, "On track"], ["GOL-25802", "Cut overdue tasks to 3% (demo)", 60, "At risk"], ["GOL-25803", "Reach 90% billable utilisation (demo)", 83, "On track"], ["GOL-25804", "Launch client portal v2 (demo)", 40, "Off track"], ["GOL-25805", "Zero missed deadlines in Q3 (demo)", 92, "On track"]], "statuses": ["On track", "At risk", "Off track"], "advance": {"Off track": "At risk", "At risk": "On track", "On track": "On track"}}, "risks": {"title": "Risks register (demo)", "cols": ["ID", "Risk (demo)", "Impact score", "Status"], "rows": [["RSK-25801", "Creative approval slips past deadline (demo)", 8, "Open"], ["RSK-25802", "Courier capacity shortage at Eid (demo)", 7, "Mitigating"], ["RSK-25803", "Key designer on leave (demo)", 5, "Mitigating"], ["RSK-25804", "Budget overrun on media buy (demo)", 6, "Open"], ["RSK-25805", "Vendor API downtime (demo)", 4, "Closed"]], "statuses": ["Open", "Mitigating", "Closed"], "advance": {"Open": "Mitigating", "Mitigating": "Closed", "Closed": "Closed"}}, "templates": {"title": "Templates register (demo)", "cols": ["ID", "Template (demo)", "Installs", "Status"], "rows": [["TPL-25801", "Agency client delivery (demo)", 4200, "Featured"], ["TPL-25802", "Product launch (demo)", 3600, "Published"], ["TPL-25803", "Sprint planning (demo)", 3000, "Published"], ["TPL-25804", "Marketing campaign (demo)", 2400, "Published"], ["TPL-25805", "Event planning (demo)", 900, "Draft"]], "statuses": ["Featured", "Published", "Draft"], "advance": {"Draft": "Published", "Published": "Featured", "Featured": "Featured"}}};
+$$('.reg').forEach(box=>{const k=box.dataset.reg;let rows=REG[k].rows.map(r=>[...r]);
+ const tb=box.querySelector('.tbody'),q=box.querySelector('.q'),f=box.querySelector('.f'),msg=box.querySelector('.msg'),empty=box.querySelector('.empty');
+ function draw(){const query=q.value.toLowerCase(),st=f.value;
+  const view=rows.filter(r=>(st==='All'||r[3]===st)&&r.join(' ').toLowerCase().includes(query));
+  tb.innerHTML=view.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${fmt(r[2])}</td><td>${r[3]}</td><td><button class="btn small ghost adv" data-id="${r[0]}">Advance</button></td></tr>`).join('');
+  empty.hidden=view.length>0;
+  tb.querySelectorAll('.adv').forEach(b=>b.onclick=()=>{const row=rows.find(r=>r[0]===b.dataset.id);
+   const next=REG[k].advance[row[3]];row[3]=next;msg.className='msg ok';msg.textContent=row[0]+' moved to '+next+' (demo).';draw()})}
+ q.oninput=draw;f.onchange=draw;
+ box.querySelector('.sort').onclick=()=>{rows.sort((a,b)=>b[2]-a[2]);draw();msg.className='msg ok';msg.textContent='Sorted by value, highest first.'};
+ box.querySelector('.csv').onclick=()=>{const csv=[REG[k].cols.join(',')].concat(rows.map(r=>r.join(','))).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=k+'-demo.csv';a.click()}catch(err){}
+  msg.className='msg ok';msg.textContent='CSV exported ('+rows.length+' demo rows).'};
+ box.querySelector('.addform').onsubmit=e=>{e.preventDefault();
+  const id=box.querySelector('.nid').value.trim(),name=box.querySelector('.nname').value.trim(),val=+box.querySelector('.nval').value;
+  if(!id||!name){msg.className='msg err';msg.textContent='Refused: ID and name are required.';return}
+  if(rows.some(r=>r[0].toLowerCase()===id.toLowerCase())){msg.className='msg err';msg.textContent='Refused: duplicate ID '+id+' already exists.';return}
+  rows.push([id,name+' (demo)',val,REG[k].statuses[0]]);msg.className='msg ok';msg.textContent='Added '+id+' (demo).';draw()};
+ draw()});
+/* board WIP */
+let wip=4;const WIP_LIMIT=5;
+$$('.move').forEach(b=>b.onclick=()=>{const m=$('#boardMsg');
+ if(wip>=WIP_LIMIT){m.className='msg err';m.textContent='Refused: In progress is at its WIP limit of 5. Finish something before starting more.';return}
+ wip++;$('#wipCount').textContent=wip;const card=document.getElementById(b.dataset.card);
+ card.querySelector('span').textContent+=' · started';b.remove();
+ $('#todoCount').textContent=+$('#todoCount').textContent-1;
+ document.querySelectorAll('.col')[1].appendChild(card);
+ m.className='msg ok';m.textContent='Started. In progress now '+wip+' / WIP 5 (demo).'});
+/* timeline milestone */
+$('#msBtn').onclick=()=>{const d=+$('#msDays').value,m=$('#msMsg');
+ if(!(d>0)){m.className='msg err';m.textContent='Refused: move must be a positive number of days.';return}
+ if(d>14){m.className='msg err';m.textContent='Refused: moving more than 14 days needs client approval first.';return}
+ m.className='msg ok';m.textContent='Milestone “'+$('#msName').value+'” moved '+d+' day(s); successors and owners notified (demo).'};
+/* dependency */
+let depDone=false,taskDone=false;
+$('#depDoneBtn').onclick=()=>{const m=$('#taskMsg');
+ if(depDone){m.className='msg err';m.textContent='Refused: approval task is already done.';return}
+ depDone=true;$('#depState').textContent='done';m.className='msg ok';m.textContent='TSK-25801 approval done — publish task is now unblocked (demo).'};
+$('#taskDoneBtn').onclick=()=>{const m=$('#taskMsg');
+ if(taskDone){m.className='msg err';m.textContent='Refused: publish task is already completed.';return}
+ if(!depDone){m.className='msg err';m.textContent='Refused: TSK-25802 is blocked by TSK-25801 “Approve campaign creative”, which is not done yet.';return}
+ taskDone=true;m.className='msg ok';m.textContent='Campaign published (demo). Client report task is next.'};
+/* backlog */
+const storyTitles=['approve campaign creative'];let committed=360;
+$('#storyBtn').onclick=()=>{const name=$('#storyName').value.trim(),pts=+$('#storyPts').value,m=$('#storyMsg');
+ if(!name){m.className='msg err';m.textContent='Refused: story title is required.';return}
+ if(storyTitles.includes(name.toLowerCase())){m.className='msg err';m.textContent='Refused: duplicate story title.';return}
+ if(!(pts>0)){m.className='msg err';m.textContent='Refused: story points must be positive.';return}
+ if(committed+pts>400){m.className='msg err';m.textContent='Refused: sprint capacity is 400 points and '+committed+' are committed — only '+(400-committed)+' remain.';return}
+ committed+=pts;storyTitles.push(name.toLowerCase());
+ m.className='msg ok';m.textContent='Added “'+name+'” ('+pts+' pts). Sprint now '+committed+' / 400 points (demo).'};
+/* workload */
+let ayesha=128;
+$('#assignBtn').onclick=()=>{const h=+$('#assignHrs').value,m=$('#assignMsg');
+ if(!(h>0)){m.className='msg err';m.textContent='Refused: hours must be positive.';return}
+ if(ayesha+h>160){m.className='msg err';m.textContent='Refused: Ayesha (demo) is at '+ayesha+' of 160 hours — only '+(160-ayesha)+' remain. Overload is not assigned.';return}
+ ayesha+=h;m.className='msg ok';m.textContent='Assigned. Ayesha (demo) now '+ayesha+' / 160 hours ('+Math.round(ayesha/160*100)+'%).'};
+/* time */
+let todayLogged=6;
+$('#logBtn').onclick=()=>{const h=+$('#logHrs').value,m=$('#logMsg');
+ if(!(h>0)){m.className='msg err';m.textContent='Refused: logged hours must be positive.';return}
+ if(todayLogged+h>24){m.className='msg err';m.textContent='Refused: a day has 24 hours and you already logged '+todayLogged+' today (demo).';return}
+ todayLogged+=h;const bill=$('#logBillable').checked;
+ m.className='msg ok';m.textContent='Logged '+h+'h '+(bill?'billable ($'+fmt(h*25)+' at $25/h)':'non-billable')+'. Today: '+todayLogged+'h (demo).'};
+/* calendar */
+$('#calBtn').onclick=()=>{const slot=$('#calSlot').value,title=$('#calTitle').value.trim(),m=$('#calMsg');
+ if(!title){m.className='msg err';m.textContent='Refused: meeting title is required.';return}
+ if(slot.includes('booked')){m.className='msg err';m.textContent='Refused: Monday 10:00 already holds the team standup (demo) — double-booking blocked.';return}
+ m.className='msg ok';m.textContent='Booked “'+title+'” at '+slot.replace(' — free','')+' Asia/Dhaka (demo).'};
+/* docs */
+const docTitles=['eid campaign brief','brand guidelines','media plan'];
+$('#docBtn').onclick=()=>{const t=$('#docTitle').value.trim(),m=$('#docMsg');
+ if(!t){m.className='msg err';m.textContent='Refused: document title is required.';return}
+ if(docTitles.includes(t.toLowerCase())){m.className='msg err';m.textContent='Refused: duplicate document title — open the existing one and add a version.';return}
+ docTitles.push(t.toLowerCase());m.className='msg ok';m.textContent='Document “'+t+'” added beside the hero project (demo).'};
+/* approvals */
+$('#apprBtn').onclick=()=>{const r=$('#apprRequester').value,a=$('#apprApprover').value,m=$('#apprMsg');
+ if(r===a){m.className='msg err';m.textContent='Refused: maker-checker — nobody approves their own work.';return}
+ m.className='msg ok';m.textContent='Approved by '+a+' for '+r+' (demo). One of 8,640 approvals this month.'};
+/* client portal */
+let milestoneApproved=false;
+$('#clientApproveBtn').onclick=()=>{const c=$('#clientComment').value.trim(),m=$('#clientMsg');
+ if(milestoneApproved){m.className='msg err';m.textContent='Refused: this milestone is already approved — billing milestones never double-fire.';return}
+ if(!c){m.className='msg err';m.textContent='Refused: add a comment so the team knows what was approved.';return}
+ milestoneApproved=true;m.className='msg ok';m.textContent='Milestone approved with comment recorded (demo). Team notified.'};
+/* analytics periods */
+const PERIODS={month:[84000,480000,360000,6000,'per month, demo'],week:[21000,120000,90000,1500,'per week, demo'],day:[4200,24000,18000,300,'per working day, demo']};
+$$('.period').forEach(b=>b.onclick=()=>{const p=PERIODS[b.dataset.period];
+ $('#anDone').textContent=fmt(p[0]);$('#anHours').textContent=fmt(p[1]);$('#anBill').textContent=fmt(p[2]);$('#anOver').textContent=fmt(p[3]);$('#anDoneSub').textContent=p[4];
+ $$('.period').forEach(x=>x.classList.toggle('ghost',x!==b))});
+$('#repCsvBtn').onclick=()=>{try{const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['metric,value\ntasks_done,84000\ntasks_total,120000\noverdue,6000\nbillable_hours,360000'],{type:'text/csv'}));
+ a.download='dhap-delivery-report-demo.csv';a.click()}catch(e){}
+ $('#repMsg').className='msg ok';$('#repMsg').textContent='Delivery report CSV exported (demo).'};
+/* labs */
+$$('.lab').forEach(b=>b.onclick=()=>{const n=b.dataset.lab,a=+$('#l'+n+'a').value,c=+$('#l'+n+'b').value,m=$('#lab'+n+'Msg');
+ const bad=t=>{m.className='msg err';m.textContent='Refused: '+t};
+ const good=t=>{m.className='msg ok';m.textContent=t};
+ if(n==='1'){if(!(c>0))return bad('total tasks must be positive.');if(a<0||a>c)return bad('done cannot exceed total.');
+  good(fmt(a)+' of '+fmt(c)+' = '+(a/c*100).toFixed(1)+'% complete.')}
+ if(n==='2'){if(!(c>0))return bad('velocity must be positive.');if(a<0)return bad('backlog cannot be negative.');
+  good(fmt(a)+' points at '+fmt(c)+' per sprint = '+(a/c).toFixed(1)+' sprints.')}
+ if(n==='3'){if(!(c>0))return bad('capacity must be positive.');if(a<0||a>c)return bad('allocated cannot exceed capacity.');
+  good(fmt(a)+' of '+fmt(c)+' hours = '+(a/c*100).toFixed(1)+'% utilised, '+fmt(c-a)+' free.')}
+ if(n==='4'){if(a<0||c<0)return bad('hours and rate cannot be negative.');
+  good(fmt(a)+' billable hours at $'+c+'/h = $'+fmt(a*c)+' a month.')}
+ if(n==='5'){if(!(c>0))return bad('total tasks must be positive.');if(a<0||a>c)return bad('overdue cannot exceed total.');
+  good(fmt(a)+' overdue of '+fmt(c)+' = '+(a/c*100).toFixed(1)+'% overdue.')}
+ if(n==='6'){if(!(c>0))return bad('days left must be positive.');if(a<0)return bad('points remaining cannot be negative.');
+  good(fmt(a)+' points over '+c+' days = '+(a/c).toFixed(1)+' points a day to finish on time.')}
+ if(n==='7'){if(!(c>0))return bad('budget must be positive.');if(a<0||a>c)return bad('spent cannot exceed budget.');
+  good('$'+fmt(a)+' of $'+fmt(c)+' = '+(a/c*100).toFixed(1)+'% burned, $'+fmt(c-a)+' remaining.')}});
+/* team invite */
+const members=['ayesha@example.com','rahim@example.com'];
+$('#inviteBtn').onclick=()=>{const em=$('#inviteEmail').value.trim().toLowerCase(),m=$('#inviteMsg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.className='msg err';m.textContent='Refused: that email does not look valid.';return}
+ if(members.includes(em)){m.className='msg err';m.textContent='Refused: '+em+' is already a member (demo).';return}
+ members.push(em);m.className='msg ok';m.textContent='Invite sent to '+em+' as '+$('#inviteRole').value+' (demo).'};
+/* phone timer */
+let timerOn=false;
+$('#phoneTimerBtn').onclick=()=>{timerOn=!timerOn;$('#phoneTimerBtn').textContent=timerOn?'Stop timer':'Start timer';
+ $('#phoneMsg').className='msg ok';$('#phoneMsg').textContent=timerOn?'Timer running on “Approve campaign creative” (demo).':'Timer stopped and logged to the task (demo).'};
+/* checkout */
+let couponApplied=false,paid=false,amount=79.20;
+$('#couponBtn').onclick=()=>{const code=$('#coupon').value.trim().toUpperCase(),m=$('#payMsg');
+ if(couponApplied){m.className='msg err';m.textContent='Refused: a coupon is already applied.';return}
+ if(code!=='DHAP10'){m.className='msg err';m.textContent='Refused: that coupon is not valid in this demo.';return}
+ couponApplied=true;amount=71.28;$('#payAmount').textContent='$71.28';
+ m.className='msg ok';m.textContent='DHAP10 applied: $99 list → $79.20 Launch −20% → $71.28.'};
+$('#payBtn').onclick=()=>{const m=$('#payMsg'),name=$('#buyerName').value.trim(),em=$('#buyerEmail').value.trim(),mob=$('#buyerMobile').value.trim();
+ if(paid){m.className='msg err';m.textContent='Refused: this demo order is already paid.';return}
+ if(!name){m.className='msg err';m.textContent='Refused: your name is required.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.className='msg err';m.textContent='Refused: that email does not look valid.';return}
+ if(!/^01[3-9]\d{8}$/.test(mob)){m.className='msg err';m.textContent='Refused: enter a valid Bangladeshi mobile (01XXXXXXXXX).';return}
+ paid=true;m.className='msg ok';
+ m.textContent='Demo order confirmed for '+name+': $'+amount.toFixed(2)+' via '+$('#payMethod').value+'. Buyer customization guide included with delivery; Figma in preparation, listed honestly.';
+ toast('Demo order confirmed — $'+amount.toFixed(2))};
+/* settings */
+function store(k,v){try{localStorage.setItem('dhap-'+k,v)}catch(e){}}
+function read(k){try{return localStorage.getItem('dhap-'+k)}catch(e){return null}}
+if(read('theme')==='dark')document.body.classList.add('dark');
+$('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');
+ store('theme',document.body.classList.contains('dark')?'dark':'light');
+ toast(document.body.classList.contains('dark')?'Dark mode on':'Light mode on')};
+let lang=read('lang')||'en';
+function applyLang(){const t=$('.tag');t.textContent=lang==='bn'?t.dataset.bn:t.dataset.en}
+applyLang();
+$('#langBtn').onclick=()=>{lang=lang==='en'?'bn':'en';store('lang',lang);applyLang();toast(lang==='bn'?'বাংলা চালু':'English on')};
+let cur=read('cur')||'usd';
+$('#curBtn').onclick=()=>{cur=cur==='usd'?'bdt':'usd';store('cur',cur);
+ $('#prefNote').textContent=cur==='bdt'?'BDT view (demo rate 124): kit $99 = ৳12,276, Launch $79.20 = ৳9,821.':'USD view. Currency demo rate: 124 BDT per USD ($99 = ৳12,276).'};
+const mascot=$('#mascot'),mt=$('#mascotToggle');
+if(read('mascot')==='off'){mascot.style.display='none';mt.checked=false}
+mt.onchange=()=>{mascot.style.display=mt.checked?'':'none';store('mascot',mt.checked?'on':'off')};
+$('#signinBtn').onclick=()=>{const em=$('#signinEmail').value.trim(),code=$('#signinCode').value.trim(),m=$('#signinMsg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.className='msg err';m.textContent='Refused: that email does not look valid.';return}
+ if(code!=='258258'){m.className='msg err';m.textContent='Refused: wrong demo code. Hint: it is printed above.';return}
+ m.className='msg ok';m.textContent='Signed in as '+em+' (demo). Welcome to your stepped workspace.'};
+$('#helpQ').addEventListener('input',e=>{const q=e.target.value.toLowerCase();let any=false;
+ $$('#helpList li').forEach(li=>{const hit=li.textContent.toLowerCase().includes(q);li.style.display=hit?'':'none';if(hit)any=true});
+ $('#helpEmpty').hidden=any});
+/* 3D tilt + sparkle */
+const stage=$('#stepStage');
+if(stage){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ stage.querySelectorAll('.slab').forEach((s,i)=>{s.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg) translateZ(${i*16}px)`})});
+ stage.addEventListener('pointerleave',()=>stage.querySelectorAll('.slab').forEach(s=>s.style.transform=''))}
+$$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ el.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*8}deg) translateY(-3px)`});
+ el.addEventListener('pointerleave',()=>el.style.transform='')});
+let lastSpark=0;
+document.addEventListener('pointermove',e=>{const now=Date.now();if(now-lastSpark<90)return;lastSpark=now;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const s=document.createElement('div');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+ document.body.appendChild(s);setTimeout(()=>s.remove(),720)});
+reveal();
+</script>
+</body></html>

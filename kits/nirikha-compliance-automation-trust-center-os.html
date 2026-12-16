@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIRIKHA — Compliance Automation & Trust Center OS</title>
+<meta name="description" content="24-screen compliance automation dashboard kit: SOC 2 / ISO 27001 controls, automated evidence, policies, vendors, risks, audit room, trust center and questionnaire auto-answer for B2B SaaS teams. Demo data.">
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@500;700;800&family=Hind+Siliguri:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Brand: NIRIKHA · Logo text: NIRIKHA · Demo prices: kit $87, Launch Offer −20% $69.60, code NIRIKHA10 $62.64, SOC 2 readiness 92% -->
+<!-- ===== CUSTOMIZE END ===== -->
+<style>
+/* ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here =====
+   Brand: NIRIKHA — Compliance Automation & Trust Center OS
+   Logo text: NIRIKHA   Demo kit price: $87 (Launch Offer −20% = $69.60, demo code NIRIKHA10 = $62.64)
+   Demo readiness: SOC 2 92%   Fonts: Archivo (display) + Inter (body) + Hind Siliguri (Bangla) + JetBrains Mono (numbers) */
+:root{--bg:#eef3ee;--panel:#fbfdf9;--panel2:#e2ecdf;--ink:#10243e;--mut:#52657c;--navy:#10243e;--green:#0e9f6e;--amber:#f5a623;--red:#d64545;--line:#c3d4c6;--shadow:0 18px 44px rgba(16,36,62,.16)}
+[data-theme="dark"]{--bg:#0a1626;--panel:#10243e;--panel2:#18304f;--ink:#eef6ee;--mut:#a9bccd;--navy:#dbe9f5;--green:#2ee6a8;--amber:#ffb84d;--red:#ff7a7a;--line:#2a4a6b;--shadow:0 18px 44px rgba(0,0,0,.5)}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Inter,"Hind Siliguri",sans-serif;background:var(--bg);
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px}
+h1,h2,h3{font-family:Archivo,Inter,"Hind Siliguri",sans-serif;margin:.2em 0;letter-spacing:-.01em}
+.mut{color:var(--mut);line-height:1.55}.mono{font-family:"JetBrains Mono",monospace}
+.topbar{position:sticky;top:0;z-index:41;display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:4px solid var(--navy);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Archivo,sans-serif;font-size:27px;font-weight:800;letter-spacing:2px}
+.logoseal{width:38px;height:38px;border-radius:50%;border:3px dashed var(--green);display:grid;place-items:center;color:var(--green);font-size:19px;background:var(--panel2)}
+.topbar .sp{flex:1}.btn{background:var(--navy);color:#eef6ee;border:0;border-radius:8px;padding:9px 16px;font-weight:800;cursor:pointer;font-family:inherit}
+[data-theme="dark"] .btn{color:#0a1626;background:var(--green)}.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:2px solid var(--line)}
+.btn.green{background:var(--green);color:#06281a}.btn.amber{background:var(--amber);color:#3a2400}
+.tabstrip{position:sticky;top:63px;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:var(--navy);scrollbar-width:thin}
+.tab{flex:0 0 auto;display:flex;gap:8px;align-items:center;background:transparent;border:2px solid rgba(238,246,238,.35);color:#eef6ee;padding:7px 12px;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px}
+.tab .dot{font-family:"JetBrains Mono";font-size:11px;color:var(--amber)}
+.tab:hover{background:rgba(238,246,238,.14)}.tab.on{background:var(--green);color:#06281a;border-color:var(--green)}.tab.on .dot{color:#06281a}
+main{max-width:1320px;margin:0 auto;padding:20px 18px 8px}
+.screen{display:none}.screen.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.04;text-transform:uppercase}
+.hero h1 em{color:var(--green);font-style:normal}.hero h1 .amb{background:var(--amber);color:#10243e;padding:0 10px;border-radius:6px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chip{background:var(--panel);border:2px solid var(--navy);border-radius:6px;padding:10px 14px;box-shadow:5px 5px 0 var(--green)}
+.chip:nth-child(2n){box-shadow:5px 5px 0 var(--amber)}.chip:nth-child(3n){box-shadow:5px 5px 0 var(--red)}
+.chip b{display:block;font-size:20px;font-family:"JetBrains Mono"}.chip span{color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.sealwrap{perspective:900px}.sealbox{transform-style:preserve-3d;transition:transform .25s ease;position:relative;min-height:400px;background:radial-gradient(circle at 50% 46%,#18304f,#0a1626 74%);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:3px solid var(--navy)}
+.seal{position:absolute;left:50%;top:46%;width:252px;height:252px;margin:-126px 0 0 -126px;border-radius:50%;transform:translateZ(50px);
+background:conic-gradient(#0e9f6e 0 90%,#f5a623 90% 95%,#d64545 95% 100%);animation:spin 30s linear infinite;box-shadow:inset 0 0 0 14px rgba(238,246,238,.16)}
+.seal::after{content:"";position:absolute;inset:50px;border-radius:50%;background:#0a1626;border:3px dashed rgba(238,246,238,.6)}
+@keyframes spin{to{transform:translateZ(50px) rotate(360deg)}}
+.sealcore{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) translateZ(80px);text-align:center;color:#eef6ee;font-weight:800}
+.sealcore b{display:block;font-family:"JetBrains Mono";font-size:28px;color:#2ee6a8}
+.sealcore span{font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.float-chip{position:absolute;background:rgba(251,253,249,.96);color:#10243e;border:2px solid #10243e;border-radius:8px;padding:9px 13px;box-shadow:4px 4px 0 #0e9f6e;font-weight:700;transform:translateZ(90px)}
+.float-chip b{font-family:"JetBrains Mono";display:block;font-size:17px}
+.float-chip span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#52657c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:20px;box-shadow:var(--shadow);transition:transform .2s ease;position:relative}
+.stamp-card::before{content:"✓";position:absolute;top:12px;right:14px;width:28px;height:28px;border:2px dashed var(--green);border-radius:50%;display:grid;place-items:center;color:var(--green);font-weight:800;transform:rotate(-8deg)}
+.reveal{opacity:0;transform:translateY(14px);transition:.5s}.reveal.vis{opacity:1;transform:none}
+.dline{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 14px;border:2px solid var(--line);border-left:6px solid var(--green);border-radius:8px;background:var(--panel);margin:10px 0;align-items:start}
+.dline .dt{font-family:"JetBrains Mono";font-weight:700;color:var(--green);text-align:center;border:2px dashed var(--amber);border-radius:8px;padding:6px 2px}
+.dline p{margin:0;color:var(--mut);line-height:1.5}.dline b{color:var(--ink)}
+.bar{margin:12px 0}.bar label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:10px}
+.track{height:16px;background:var(--panel2);border:2px solid var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:repeating-linear-gradient(90deg,var(--green) 0 10px,var(--amber) 10px 14px);transition:width .8s ease}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+input,select,textarea{padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-family:inherit;min-width:0}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}
+.pill{background:var(--panel2);border:1px dashed var(--green);border-radius:999px;padding:2px 10px;font-weight:700;font-size:12px;white-space:nowrap}
+.msg{font-weight:700;min-height:1.4em}.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+.phone{width:min(340px,100%);margin:0 auto;background:var(--panel);border:3px solid var(--ink);border-radius:38px;padding:16px;box-shadow:var(--shadow)}
+.phone .scr{min-height:300px}.phonenav{display:flex;gap:6px;margin-top:12px}
+.phonenav button{flex:1;padding:9px 2px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
+.phonenav button.on{background:var(--green);color:#06281a}
+.buybar{display:none}
+.modal{position:fixed;inset:0;background:rgba(10,22,38,.62);z-index:60;display:none;place-items:start center;padding:8vh 14px}
+.modal.on{display:grid}.modalbox{background:var(--panel);color:var(--ink);border-radius:14px;max-width:560px;width:100%;max-height:76vh;overflow:auto;padding:18px}
+.diritem{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:none;color:var(--ink);border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.diritem:hover{background:var(--panel2)}
+.mascot{position:fixed;right:16px;bottom:16px;z-index:50;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#cdeeda 45%,#0e9f6e);border:3px solid #fff;box-shadow:var(--shadow);display:grid;place-items:center;font-size:22px;cursor:pointer}
+.spark{position:fixed;pointer-events:none;z-index:70;color:var(--green);animation:sp .7s ease forwards}
+@keyframes sp{to{transform:translateY(-34px) rotate(40deg);opacity:0}}
+footer{padding:28px 18px;color:var(--mut);text-align:center}
+@media(max-width:900px){main{padding:14px 12px}.tabstrip{top:104px}.hero{grid-template-columns:1fr}
+.buybar{display:flex;position:sticky;bottom:0;z-index:45;gap:10px;align-items:center;background:var(--panel);border-top:4px solid var(--green);padding:10px 14px}.buybar b{font-family:"JetBrains Mono"}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style><link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/nirikha-compliance-automation-trust-center-os.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product"><meta property="og:site_name" content="UI/UX FORGE">
+<meta property="og:title" content="NIRIKHA — Compliance Automation &amp; Trust Center OS">
+<meta property="og:description" content="24-screen compliance automation dashboard kit: SOC 2 / ISO 27001 controls, automated evidence, policies, vendors, risks, audit room, trust center and questionnaire auto-answer for B2B SaaS teams. Demo data.">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/nirikha-compliance-automation-trust-center-os.html">
+<meta property="og:image" content="https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p240.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "NIRIKHA — Compliance Automation & Trust Center OS", "description": "24-screen compliance automation dashboard kit: SOC 2 / ISO 27001 controls, automated evidence, policies, vendors, risks, audit room, trust center and questionnaire auto-answer for B2B SaaS teams. Demo data.", "category": "SaaS Dashboards", "image": "https://orsdjhqeaceukpqgzshk.supabase.co/storage/v1/object/public/covers/p240.jpg", "url": "https://blouvers-softwareusa.vercel.app/kits/nirikha-compliance-automation-trust-center-os.html", "brand": {"@type": "Brand", "name": "Blouver S Software"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "79.20", "availability": "https://schema.org/InStock", "url": "https://blouvers-softwareusa.vercel.app/"}}</script>
+</head><body>
+<header class="topbar"><div class="logo"><span class="logoseal">✓</span><span>NIRIKHA</span></div><div class="sp"></div>
+<button class="btn ghost" id="dir-btn">Ctrl+K Directory</button>
+<button class="btn ghost" id="lang-btn">EN / বাংলা</button>
+<button class="btn ghost" id="cur-btn">USD $ · rate 124</button>
+<button class="btn ghost" id="theme-btn">🌙 Dark</button>
+<button class="btn green" data-goto="pricing">Buy kit — $87</button></header>
+<nav class="tabstrip" aria-label="Screens">
+<button class="tab on" data-goto="overview"><span class="dot">01</span><span class="lbl">Overview</span></button><button class="tab" data-goto="frameworks"><span class="dot">02</span><span class="lbl">Frameworks Register</span></button><button class="tab" data-goto="controls"><span class="dot">03</span><span class="lbl">Controls Register</span></button><button class="tab" data-goto="controldetail"><span class="dot">04</span><span class="lbl">Control Detail & Evidence</span></button><button class="tab" data-goto="tests"><span class="dot">05</span><span class="lbl">Automated Tests</span></button><button class="tab" data-goto="integrations"><span class="dot">06</span><span class="lbl">Integrations</span></button><button class="tab" data-goto="policies"><span class="dot">07</span><span class="lbl">Policies Register</span></button><button class="tab" data-goto="people"><span class="dot">08</span><span class="lbl">People & Training</span></button><button class="tab" data-goto="access"><span class="dot">09</span><span class="lbl">Access Reviews</span></button><button class="tab" data-goto="vendors"><span class="dot">10</span><span class="lbl">Vendors Register</span></button><button class="tab" data-goto="risks"><span class="dot">11</span><span class="lbl">Risk Register</span></button><button class="tab" data-goto="exceptions"><span class="dot">12</span><span class="lbl">Exceptions & Incidents</span></button><button class="tab" data-goto="auditroom"><span class="dot">13</span><span class="lbl">Audit Room</span></button><button class="tab" data-goto="evidence"><span class="dot">14</span><span class="lbl">Evidence Requests</span></button><button class="tab" data-goto="trustcenter"><span class="dot">15</span><span class="lbl">Trust Center</span></button><button class="tab" data-goto="questionnaires"><span class="dot">16</span><span class="lbl">Questionnaires Register</span></button><button class="tab" data-goto="answers"><span class="dot">17</span><span class="lbl">Answer Library</span></button><button class="tab" data-goto="remediation"><span class="dot">18</span><span class="lbl">Remediation Tasks</span></button><button class="tab" data-goto="analytics"><span class="dot">19</span><span class="lbl">Analytics</span></button><button class="tab" data-goto="labs"><span class="dot">20</span><span class="lbl">Nirikha Labs</span></button><button class="tab" data-goto="phone"><span class="dot">21</span><span class="lbl">Phone App</span></button><button class="tab" data-goto="letters"><span class="dot">22</span><span class="lbl">EN / বাংলা Letters</span></button><button class="tab" data-goto="pricing"><span class="dot">23</span><span class="lbl">Kit Pricing & Demo Checkout</span></button><button class="tab" data-goto="settings"><span class="dot">24</span><span class="lbl">Settings, Help & Sign-In</span></button>
+</nav>
+<main>
+<section class="screen on" id="scr-overview"><div class="hero"><div>
+<p class="pill">Compliance automation OS · demo data</p>
+<h1>Audit-ready.<br><em>Every</em> <span class="amb">day.</span></h1>
+<p class="mut" data-en="NIRIKHA is a 24-screen compliance automation and trust center dashboard for B2B SaaS teams who must pass SOC 2 / ISO 27001 to win enterprise deals — plus agencies and freelancers, including Bangladesh. Controls, evidence, policies, vendors, risks, audit room and questionnaires in one seal." data-bn="NIRIKHA হলো B2B SaaS team-দের জন্য 24-screen compliance automation ও trust center dashboard — enterprise deal পেতে SOC 2 / ISO 27001 pass করতে হয় যাদের, বাংলাদেশের agency/freelancer সহ।">NIRIKHA is a 24-screen compliance automation and trust center dashboard for B2B SaaS teams who must pass SOC 2 / ISO 27001 to win enterprise deals — plus agencies and freelancers, including Bangladesh. Controls, evidence, policies, vendors, risks, audit room and questionnaires in one seal.</p>
+<div class="chips">
+<div class="chip"><span>Controls passing</span><b data-count="216">216</b></div>
+<div class="chip"><span>SOC 2 readiness</span><b>92%</b></div>
+<div class="chip"><span>Evidence auto</span><b>80%</b></div>
+<div class="chip"><span>Audit window</span><b>Day 60/90</b></div>
+<div class="chip"><span>Questionnaires auto</span><b>80%</b></div>
+<div class="chip"><span>Hours saved/mo</span><b>336</b></div></div>
+<p><button class="btn green" data-goto="auditroom">Open audit room</button> <button class="btn ghost" data-goto="pricing">Kit pricing — $87</button></p>
+<p class="mut">Launch Offer −20% in shop · demo code NIRIKHA10 · Figma file in preparation for this kit · no fake reviews · Demo data, original fictional brand, people and figures.</p></div>
+<div class="sealwrap"><div class="sealbox" id="sealbox"><div class="seal"></div>
+<div class="sealcore"><span>Controls passing</span><b>216/240</b><span>90% · demo</span></div>
+<div class="float-chip" style="left:18px;top:18px"><span>SOC 2</span><b>92%</b></div>
+<div class="float-chip" style="right:18px;top:64px"><span>Evidence auto</span><b>960/1,200</b></div>
+<div class="float-chip" style="left:18px;bottom:22px"><span>Failing</span><b>12 · 5%</b></div>
+<div class="float-chip" style="right:18px;bottom:70px"><span>Saved</span><b>336h/mo</b></div>
+</div></div></div>
+<div class="grid"><div class="card stamp-card reveal"><h3>Framework readiness</h3>
+<div class="bar"><label><span>SOC 2 Type II</span><span class="mono">92%</span></label><div class="track"><div class="fill" style="width:92%"></div></div></div><div class="bar"><label><span>ISO 27001</span><span class="mono">88%</span></label><div class="track"><div class="fill" style="width:88%"></div></div></div><div class="bar"><label><span>GDPR</span><span class="mono">85%</span></label><div class="track"><div class="fill" style="width:85%"></div></div></div><div class="bar"><label><span>HIPAA</span><span class="mono">80%</span></label><div class="track"><div class="fill" style="width:80%"></div></div></div>
+<p class="mut">One mapped control set, evidence collected once and reused across all 4 frameworks (demo).</p></div>
+<div class="card stamp-card reveal"><h3>Controls — 240 total</h3>
+<div class="bar"><label><span>Passing</span><span class="mono">216 · 90%</span></label><div class="track"><div class="fill" style="width:90%"></div></div></div><div class="bar"><label><span>Due soon</span><span class="mono">12 · 5%</span></label><div class="track"><div class="fill" style="width:5%"></div></div></div><div class="bar"><label><span>Failing</span><span class="mono">12 · 5%</span></label><div class="track"><div class="fill" style="width:5%"></div></div></div>
+<p class="mut">Evidence 1,200 items: auto-collected 960 (80%), manual 240 (20%). Integrations 48 (demo).</p></div>
+<div class="card stamp-card reveal"><h3>Hero workspace (demo)</h3><p class="mut">Arif Chowdhury (demo, Dhaka) — security lead. Audit window <b class="mono">day 60 of 90</b>, 30 days left, SOC 2 readiness 92%.</p>
+<div class="bar"><label><span>Audit window elapsed</span><span class="mono">60/90 days</span></label><div class="track"><div class="fill" style="width:67%"></div></div></div>
+<p class="mut">People 300 (270 trained, 90%) · vendors 60 (48 reviewed, 80%) · risks 40 (high 4) · policies 24 (21 approved).</p></div></div></section><section class="screen" id="scr-frameworks"><h2>Frameworks Register</h2><div class="card stamp-card reveal"><h3>Frameworks register</h3><p class="mut">4 frameworks mapped to one control set: SOC 2 readiness 92%, ISO 27001 88%, GDPR 85%, HIPAA 80%. Same evidence, reused — never collected four times. Duplicate framework IDs are refused. Demo data.</p>
+<div class="tools"><input id="frameworks-q" placeholder="Search…" aria-label="Search Frameworks register"><select id="frameworks-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>In progress</option><option>In audit</option><option>Certified</option><option>Archived</option></select><button class="btn ghost" data-sort="frameworks">Sort by value</button><button class="btn ghost" data-csv="frameworks">Export CSV</button></div>
+<div id="frameworks-table" class="tablewrap"></div>
+<div class="tools"><input id="frameworks-newid" placeholder="New ID e.g. FRM-24099"><input id="frameworks-newname" placeholder="Name / note"><input id="frameworks-newamt" type="number" placeholder="Value"><button class="btn" data-add="frameworks">Add row</button></div>
+<p id="frameworks-msg" class="msg" role="status"></p></div><div class="dline reveal"><span class="dt">92%</span><p><b>SOC 2 Type II (demo)</b><br>Readiness 92% · audit window day 60 of 90 · 216 of 240 controls passing.</p></div><div class="grid"></div></section><section class="screen" id="scr-controls"><h2>Controls Register</h2><div class="card stamp-card reveal"><h3>Controls register</h3><p class="mut">240 controls: passing 216 (90%), failing 12 (5%), due soon 12 (5%). A control cannot be marked passing without evidence attached. Duplicate control IDs are refused. Demo data.</p>
+<div class="tools"><input id="controls-q" placeholder="Search…" aria-label="Search Controls register"><select id="controls-f" aria-label="Filter"><option value="">All statuses</option><option>Passing</option><option>Failing</option><option>Due soon</option><option>Draft</option><option>Archived</option></select><button class="btn ghost" data-sort="controls">Sort by value</button><button class="btn ghost" data-csv="controls">Export CSV</button></div>
+<div id="controls-table" class="tablewrap"></div>
+<div class="tools"><input id="controls-newid" placeholder="New ID e.g. CTL-24099"><input id="controls-newname" placeholder="Name / note"><input id="controls-newamt" type="number" placeholder="Value"><button class="btn" data-add="controls">Add row</button></div>
+<p id="controls-msg" class="msg" role="status"></p></div><div class="card stamp-card reveal"><h3>Mark a control passing (guarded)</h3>
+<div class="tools"><input id="ct-id" value="CTL-24004"><label><input type="checkbox" id="ct-ev"> Evidence attached</label><button class="btn green" id="ct-go">Mark passing</button></div>
+<p class="mut">Marking passing without evidence attached is refused. 216 of 240 passing (90%) today.</p><p id="ct-out" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-controldetail"><h2>Control Detail — MFA for Admins (demo)</h2>
+<div class="grid"><div class="card stamp-card reveal"><h3>CTL-24001 · MFA enforced (demo)</h3>
+<p class="mut">Status <b class="mono">Passing</b> — evidence auto-collected daily from the identity integration. Maps to SOC 2, ISO 27001, GDPR and HIPAA from one control.</p>
+<div class="bar"><label><span>Evidence freshness</span><span class="mono">collected today (demo)</span></label><div class="track"><div class="fill" style="width:100%"></div></div></div>
+<p class="mut">240 controls: passing 216 (90%), failing 12 (5%), due soon 12 (5%).</p></div>
+<div class="card stamp-card reveal"><h3>Attach evidence (guarded)</h3>
+<div class="tools"><input id="cd-file" placeholder="evidence-file-name.pdf"><label>Size MB <input id="cd-size" type="number" value="4"></label><button class="btn green" id="cd-go">Attach & mark passing</button></div>
+<p class="mut">Empty file name, non-PDF/PNG/CSV files and files over 25 MB are refused. Stale evidence cannot mark a control passing.</p>
+<p id="cd-out" class="msg" role="status"></p></div></div>
+<div class="dline reveal"><span class="dt">Day 60</span><p><b>Audit window (demo)</b><br>60 of 90 days elapsed, 30 left — daily evidence already filed for this control.</p></div>
+<div class="dline reveal"><span class="dt">960</span><p><b>Auto-collected evidence</b><br>960 of 1,200 items (80%) arrive automatically; 240 are guided manual uploads.</p></div></section><section class="screen" id="scr-tests"><h2>Automated Tests</h2><div class="card stamp-card reveal"><h3>Run test suite (guarded)</h3>
+<div class="tools"><label>Controls to test <input id="ts-n" type="number" value="240"></label><button class="btn green" id="ts-go">Run tests</button></div>
+<p class="mut">240 controls → passing 216 (90%), failing 12 (5%), due soon 12 (5%). Testing more controls than exist is refused.</p>
+<p id="ts-out" class="msg" role="status"></p></div><div class="grid"><div class="card stamp-card reveal"><h3>Daily automated tests</h3><p class="mut">240 controls tested on schedule: passing 216 (90%), failing 12 (5%), due soon 12 (5%). A failing test opens a remediation task automatically.</p></div><div class="card stamp-card reveal"><h3>Evidence, not screenshots</h3><p class="mut">1,200 evidence items: auto-collected 960 (80%), manual 240 (20%). Every item is timestamped inside the 90-day audit window.</p></div><div class="card stamp-card reveal"><h3>One control, many frameworks</h3><p class="mut">SOC 2 92%, ISO 27001 88%, GDPR 85%, HIPAA 80% readiness from the same mapped control set — evidence is collected once and reused.</p></div></div></section><section class="screen" id="scr-integrations"><h2>Integrations</h2><div class="grid"><div class="card stamp-card reveal"><h3>48 integrations (demo)</h3><p class="mut">Cloud, identity, code, ticketing and HR systems feed evidence automatically — generic rails, no real vendor names in this kit.</p></div><div class="card stamp-card reveal"><h3>960 auto-collected items</h3><p class="mut">80% of 1,200 evidence items arrive without anyone taking a screenshot. The other 240 are guided manual uploads with owners and due dates.</p></div><div class="card stamp-card reveal"><h3>Stale-source alerts</h3><p class="mut">If a source stops reporting, its controls move to due soon before they fail — 12 controls are due soon right now (demo).</p></div></div></section><section class="screen" id="scr-policies"><h2>Policies Register</h2><div class="card stamp-card reveal"><h3>Policies register</h3><p class="mut">24 policies: approved 21 (87.5%), in review 3 (12.5%). Staff acknowledgement tracked per policy. Duplicate policy IDs are refused. Demo data.</p>
+<div class="tools"><input id="policies-q" placeholder="Search…" aria-label="Search Policies register"><select id="policies-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>In review</option><option>Approved</option><option>Archived</option></select><button class="btn ghost" data-sort="policies">Sort by value</button><button class="btn ghost" data-csv="policies">Export CSV</button></div>
+<div id="policies-table" class="tablewrap"></div>
+<div class="tools"><input id="policies-newid" placeholder="New ID e.g. POL-24099"><input id="policies-newname" placeholder="Name / note"><input id="policies-newamt" type="number" placeholder="Value"><button class="btn" data-add="policies">Add row</button></div>
+<p id="policies-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-people"><h2>People & Training</h2><div class="card stamp-card reveal"><h3>Send training reminders (guarded)</h3>
+<div class="tools"><input id="pp-email" placeholder="teammate@example.com"><input id="pp-phone" placeholder="BD mobile 01XXXXXXXXX"><button class="btn green" id="pp-go">Send EN/বাংলা reminder</button></div>
+<p class="mut">270 of 300 people trained (90%); 30 overdue. Invalid email or BD mobile is refused.</p>
+<p id="pp-out" class="msg" role="status"></p></div><div class="grid"><div class="card stamp-card reveal"><h3>300 people, 270 trained</h3><p class="mut">Security training complete 270 of 300 (90%); 30 overdue get EN/বাংলা reminders. New joiners are enrolled on day one (demo).</p></div><div class="card stamp-card reveal"><h3>Background checks & devices</h3><p class="mut">Joiner/mover/leaver checks tracked per person; device encryption and screen-lock evidence collected automatically (demo).</p></div><div class="card stamp-card reveal"><h3>Policy acknowledgement</h3><p class="mut">21 of 24 policies approved (87.5%); acknowledgement is tracked per person, per policy version.</p></div></div></section><section class="screen" id="scr-access"><h2>Access Reviews</h2><div class="card stamp-card reveal"><h3>Complete access review (guarded)</h3>
+<div class="tools"><label>Accounts reviewed <input id="ac-n" type="number" value="2160"></label><button class="btn green" id="ac-go">Sign off review</button></div>
+<p class="mut">2,160 of 2,400 accounts reviewed (90%). Signing off below 90% or above 2,400 accounts is refused.</p>
+<p id="ac-out" class="msg" role="status"></p></div><div class="grid"><div class="card stamp-card reveal"><h3>2,400 accounts under review</h3><p class="mut">Quarterly access review: 2,160 of 2,400 accounts reviewed (90%), 240 remaining. Dormant admin access is flagged first.</p></div><div class="card stamp-card reveal"><h3>Least privilege, proven</h3><p class="mut">Every approval or removal is logged with reviewer and date — the log itself becomes audit evidence.</p></div><div class="card stamp-card reveal"><h3>Leavers removed same day</h3><p class="mut">Offboarding checklist removes access across all 48 integrations; completion is evidence, not a promise (demo).</p></div></div></section><section class="screen" id="scr-vendors"><h2>Vendors Register</h2><div class="card stamp-card reveal"><h3>Vendors register</h3><p class="mut">60 vendors: reviewed 48 (80%), pending 12 (20%). High-risk vendors need a current security report before renewal. Duplicate vendor IDs are refused. Demo data.</p>
+<div class="tools"><input id="vendors-q" placeholder="Search…" aria-label="Search Vendors register"><select id="vendors-f" aria-label="Filter"><option value="">All statuses</option><option>Pending</option><option>Reviewed</option><option>Overdue</option><option>Archived</option></select><button class="btn ghost" data-sort="vendors">Sort by value</button><button class="btn ghost" data-csv="vendors">Export CSV</button></div>
+<div id="vendors-table" class="tablewrap"></div>
+<div class="tools"><input id="vendors-newid" placeholder="New ID e.g. VEN-24099"><input id="vendors-newname" placeholder="Name / note"><input id="vendors-newamt" type="number" placeholder="Value"><button class="btn" data-add="vendors">Add row</button></div>
+<p id="vendors-msg" class="msg" role="status"></p></div><div class="dline reveal"><span class="dt">80%</span><p><b>Vendor reviews</b><br>48 of 60 vendors reviewed (80%) — 12 pending lead the remediation queue.</p></div><div class="grid"></div></section><section class="screen" id="scr-risks"><h2>Risk Register</h2><div class="card stamp-card reveal"><h3>Risk register</h3><p class="mut">40 risks: high 4 (10%), medium 16 (40%), low 20 (50%). Every high risk needs an owner and a treatment date. Duplicate risk IDs are refused. Demo data.</p>
+<div class="tools"><input id="risks-q" placeholder="Search…" aria-label="Search Risk register"><select id="risks-f" aria-label="Filter"><option value="">All statuses</option><option>High</option><option>Medium</option><option>Low</option><option>Closed</option></select><button class="btn ghost" data-sort="risks">Sort by value</button><button class="btn ghost" data-csv="risks">Export CSV</button></div>
+<div id="risks-table" class="tablewrap"></div>
+<div class="tools"><input id="risks-newid" placeholder="New ID e.g. RSK-24099"><input id="risks-newname" placeholder="Name / note"><input id="risks-newamt" type="number" placeholder="Value"><button class="btn" data-add="risks">Add row</button></div>
+<p id="risks-msg" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-exceptions"><h2>Exceptions & Incidents</h2><div class="grid"><div class="card stamp-card reveal"><h3>Exceptions with expiry</h3><p class="mut">Every exception needs an owner, a reason and an expiry date — open-ended exceptions are refused.</p></div><div class="card stamp-card reveal"><h3>Incidents become evidence</h3><p class="mut">Incident timelines, response steps and post-incident actions are filed against the controls they affect (demo).</p></div><div class="card stamp-card reveal"><h3>12 failing controls</h3><p class="mut">Failing 12 of 240 (5%) — each one has a remediation task, an owner and a due date inside the audit window.</p></div></div></section><section class="screen" id="scr-auditroom"><h2>Audit Room</h2><div class="grid"><div class="card stamp-card reveal"><h3>Audit window day 60 of 90</h3><p class="mut">SOC 2 Type II observation window (demo): 60 days elapsed, 30 days left. Evidence is already filed — no end-of-window scramble.</p></div><div class="card stamp-card reveal"><h3>Auditor workspace</h3><p class="mut">Auditors see only the evidence in scope, read-only, with every view logged. Requests land in one queue with owners.</p></div><div class="card stamp-card reveal"><h3>Readiness 92%</h3><p class="mut">SOC 2 readiness 92% with 216 of 240 controls passing. The 12 failing and 12 due-soon controls are the whole remaining story.</p></div></div></section><section class="screen" id="scr-evidence"><h2>Evidence Requests</h2><div class="grid"><div class="card stamp-card reveal"><h3>1,200 evidence items</h3><p class="mut">Auto-collected 960 (80%), manual 240 (20%). Each item maps to controls across SOC 2, ISO 27001, GDPR and HIPAA.</p></div><div class="card stamp-card reveal"><h3>Requests with owners</h3><p class="mut">Auditor evidence requests are assigned, dated and tracked — overdue requests escalate before they block the audit.</p></div><div class="card stamp-card reveal"><h3>Freshness rules</h3><p class="mut">Evidence older than its freshness window is flagged stale and re-collected; stale evidence cannot mark a control passing.</p></div></div></section><section class="screen" id="scr-trustcenter"><h2>Trust Center</h2><div class="card stamp-card reveal"><h3>Request gated documents (guarded)</h3>
+<div class="tools"><input id="tc-email" placeholder="prospect@example.com"><label><input type="checkbox" id="tc-nda"> NDA accepted</label><button class="btn green" id="tc-go">Request access</button></div>
+<p class="mut">36 gated documents behind the NDA gate. Requesting without NDA acceptance or with an invalid email is refused. Requests 200/mo, approved 160 (80%).</p>
+<p id="tc-out" class="msg" role="status"></p></div><div class="grid"><div class="card stamp-card reveal"><h3>Trust center (demo)</h3><p class="mut">Prospects see live readiness — SOC 2 92%, ISO 27001 88% — and request gated documents under NDA instead of emailing questionnaires.</p></div><div class="card stamp-card reveal"><h3>200 requests/mo</h3><p class="mut">Trust requests 200/mo: approved 160 (80%), pending 40 (20%). 36 gated documents sit behind the NDA gate (demo).</p></div><div class="card stamp-card reveal"><h3>Questionnaires shrink</h3><p class="mut">120 questionnaires/mo, 96 auto-answered (80%) from the approved answer library — 336 hours/mo saved.</p></div></div></section><section class="screen" id="scr-questionnaires"><h2>Questionnaires Register</h2><div class="card stamp-card reveal"><h3>Questionnaires register</h3><p class="mut">120 security questionnaires/mo: auto-answered from the answer library 96 (80%), manual 24 (20%). Time saved 336 hours/mo. Duplicate questionnaire IDs are refused. Demo data.</p>
+<div class="tools"><input id="questionnaires-q" placeholder="Search…" aria-label="Search Questionnaires register"><select id="questionnaires-f" aria-label="Filter"><option value="">All statuses</option><option>Draft</option><option>Auto-answered</option><option>Manual</option><option>Approved</option><option>Expired</option></select><button class="btn ghost" data-sort="questionnaires">Sort by value</button><button class="btn ghost" data-csv="questionnaires">Export CSV</button></div>
+<div id="questionnaires-table" class="tablewrap"></div>
+<div class="tools"><input id="questionnaires-newid" placeholder="New ID e.g. QST-24099"><input id="questionnaires-newname" placeholder="Name / note"><input id="questionnaires-newamt" type="number" placeholder="Value"><button class="btn" data-add="questionnaires">Add row</button></div>
+<p id="questionnaires-msg" class="msg" role="status"></p></div><div class="card stamp-card reveal"><h3>Auto-answer run (guarded)</h3>
+<div class="tools"><label>Questionnaires <input id="qa-n" type="number" value="120"></label><button class="btn green" id="qa-go">Run auto-answer</button></div>
+<p class="mut">120/mo → auto-answered 96 (80%), manual 24. Saves 336 hours/mo.</p><p id="qa-out" class="msg" role="status"></p></div><div class="grid"></div></section><section class="screen" id="scr-answers"><h2>Answer Library</h2><div class="grid"><div class="card stamp-card reveal"><h3>Approved answer library</h3><p class="mut">Every answer is approved once, versioned, and reused: 96 of 120 questionnaires/mo auto-answered (80%).</p></div><div class="card stamp-card reveal"><h3>336 hours saved monthly</h3><p class="mut">Manual answer 4 hours vs auto-answer 0.5 hours: 96 × 3.5 hours = 336 hours/mo saved, worth $16,800/mo at $50/hour (demo maths).</p></div><div class="card stamp-card reveal"><h3>Stale answers blocked</h3><p class="mut">Answers tied to a control that starts failing are pulled from auto-answer until re-approved — honesty over speed.</p></div></div></section><section class="screen" id="scr-remediation"><h2>Remediation Tasks</h2><div class="card stamp-card reveal"><h3>Close a task (guarded)</h3>
+<div class="tools"><input id="rm-id" value="CTL-24004"><label><input type="checkbox" id="rm-ev"> Fresh passing evidence</label><button class="btn green" id="rm-go">Close task</button></div>
+<p class="mut">Closing without fresh passing evidence is refused. Double-close is refused. 12 failing controls lead the queue.</p>
+<p id="rm-out" class="msg" role="status"></p></div><div class="grid"><div class="card stamp-card reveal"><h3>Fix the 12, keep the 216</h3><p class="mut">12 failing controls (5%) each carry a task, owner and due date. Closing a task requires fresh passing evidence.</p></div><div class="card stamp-card reveal"><h3>Due-soon first</h3><p class="mut">12 due-soon controls (5%) are scheduled before they fail — training for 30 people and 12 vendor reviews lead the queue.</p></div><div class="card stamp-card reveal"><h3>Progress you can show</h3><p class="mut">216 passing (90%) today; every fix moves the same number the cover, trust center and auditor all see.</p></div></div></section><section class="screen" id="scr-analytics"><h2>Analytics</h2><div class="card stamp-card reveal"><h3>Period switch (demo)</h3>
+<div class="tools"><button class="btn ghost" data-period="month">Month</button><button class="btn ghost" data-period="quarter">Quarter</button><button class="btn ghost" data-period="year">Year</button></div>
+<p id="an-out" class="msg mono" role="status">Month: SOC 2 92% · 216/240 controls · 120 questionnaires · 336 hours saved</p>
+<div class="bar"><label><span>SOC 2 Type II</span><span class="mono">92%</span></label><div class="track"><div class="fill" style="width:92%"></div></div></div><div class="bar"><label><span>ISO 27001</span><span class="mono">88%</span></label><div class="track"><div class="fill" style="width:88%"></div></div></div><div class="bar"><label><span>GDPR</span><span class="mono">85%</span></label><div class="track"><div class="fill" style="width:85%"></div></div></div><div class="bar"><label><span>HIPAA</span><span class="mono">80%</span></label><div class="track"><div class="fill" style="width:80%"></div></div></div></div>
+<div class="grid"><div class="card stamp-card reveal"><h3>Daily automated tests</h3><p class="mut">240 controls tested on schedule: passing 216 (90%), failing 12 (5%), due soon 12 (5%). A failing test opens a remediation task automatically.</p></div><div class="card stamp-card reveal"><h3>Evidence, not screenshots</h3><p class="mut">1,200 evidence items: auto-collected 960 (80%), manual 240 (20%). Every item is timestamped inside the 90-day audit window.</p></div><div class="card stamp-card reveal"><h3>One control, many frameworks</h3><p class="mut">SOC 2 92%, ISO 27001 88%, GDPR 85%, HIPAA 80% readiness from the same mapped control set — evidence is collected once and reused.</p></div><div class="card stamp-card reveal"><h3>Approved answer library</h3><p class="mut">Every answer is approved once, versioned, and reused: 96 of 120 questionnaires/mo auto-answered (80%).</p></div><div class="card stamp-card reveal"><h3>336 hours saved monthly</h3><p class="mut">Manual answer 4 hours vs auto-answer 0.5 hours: 96 × 3.5 hours = 336 hours/mo saved, worth $16,800/mo at $50/hour (demo maths).</p></div><div class="card stamp-card reveal"><h3>Stale answers blocked</h3><p class="mut">Answers tied to a control that starts failing are pulled from auto-answer until re-approved — honesty over speed.</p></div></div></section><section class="screen" id="scr-labs"><h2>Nirikha Labs</h2><p class="mut">7 labs with open maths. Impossible inputs (numerator above denominator, zero or negative) are refused.</p><div class="grid"><div class="card stamp-card reveal"><h3>Control pass rate</h3><p class="mut">passing ÷ total controls (216 ÷ 240) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab0-a" type="number" value="216"><span>÷</span><input id="lab0-b" type="number" value="240"><button class="btn ghost" data-lab="0" data-unit="%">Calculate</button></div>
+<p id="lab0-out" class="msg mono" role="status"></p></div><div class="card stamp-card reveal"><h3>Evidence automation</h3><p class="mut">auto-collected ÷ evidence items (960 ÷ 1,200) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab1-a" type="number" value="960"><span>÷</span><input id="lab1-b" type="number" value="1200"><button class="btn ghost" data-lab="1" data-unit="%">Calculate</button></div>
+<p id="lab1-out" class="msg mono" role="status"></p></div><div class="card stamp-card reveal"><h3>Questionnaire auto-answer</h3><p class="mut">auto-answered ÷ questionnaires (96 ÷ 120) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab2-a" type="number" value="96"><span>÷</span><input id="lab2-b" type="number" value="120"><button class="btn ghost" data-lab="2" data-unit="%">Calculate</button></div>
+<p id="lab2-out" class="msg mono" role="status"></p></div><div class="card stamp-card reveal"><h3>Training completion</h3><p class="mut">trained ÷ people (270 ÷ 300) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab3-a" type="number" value="270"><span>÷</span><input id="lab3-b" type="number" value="300"><button class="btn ghost" data-lab="3" data-unit="%">Calculate</button></div>
+<p id="lab3-out" class="msg mono" role="status"></p></div><div class="card stamp-card reveal"><h3>Vendor review coverage</h3><p class="mut">reviewed ÷ vendors (48 ÷ 60) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab4-a" type="number" value="48"><span>÷</span><input id="lab4-b" type="number" value="60"><button class="btn ghost" data-lab="4" data-unit="%">Calculate</button></div>
+<p id="lab4-out" class="msg mono" role="status"></p></div><div class="card stamp-card reveal"><h3>Hours saved monthly</h3><p class="mut">auto-answered × 3.5 hours saved each (96 × 3.5) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab5-a" type="number" value="96"><span>×</span><input id="lab5-b" type="number" value="3.5"><button class="btn ghost" data-lab="5" data-unit="hours">Calculate</button></div>
+<p id="lab5-out" class="msg mono" role="status"></p></div><div class="card stamp-card reveal"><h3>Value of time saved</h3><p class="mut">hours saved × $50/hour (336 × $50) — open maths, edit the numbers.</p>
+<div class="tools"><input id="lab6-a" type="number" value="336"><span>×</span><input id="lab6-b" type="number" value="50"><button class="btn ghost" data-lab="6" data-unit="x">Calculate</button></div>
+<p id="lab6-out" class="msg mono" role="status"></p></div></div></section><section class="screen" id="scr-phone"><h2>Phone App</h2><div class="phone reveal"><h3>NIRIKHA (demo)</h3><div class="scr" id="phone-scr">
+<p><span class="pill">SOC 2 readiness</span> 92% — audit window day 60 of 90.</p>
+<p class="mut">216/240 controls passing · 12 failing · 12 due soon</p>
+<button class="btn green" id="phone-ack">Acknowledge failing controls</button><p id="phone-out" class="msg" role="status"></p></div>
+<div class="phonenav"><button data-ptab="Readiness" class="on">Readiness</button><button data-ptab="Controls">Controls</button><button data-ptab="Tasks">Tasks</button><button data-ptab="More">More</button></div></div>
+<p class="mut" style="text-align:center">Working tabs: Readiness / Controls / Tasks / More.</p></section><section class="screen" id="scr-letters"><h2>EN / বাংলা Letters</h2><div class="grid">
+<div class="card stamp-card reveal"><h3>English (demo)</h3><p class="mut">Hello Arif (demo) — SOC 2 readiness is 92% on day 60 of the 90-day audit window. 216 of 240 controls pass (90%); 12 failing and 12 due soon have owners and dates. Evidence: 960 of 1,200 items auto-collected (80%). Questionnaires: 96 of 120 auto-answered, saving 336 hours/mo.</p></div>
+<div class="card stamp-card reveal"><h3>বাংলা (demo)</h3><p class="mut">আসসালামু আলাইকুম আরিফ (demo) — 90 দিনের audit window-এর 60তম দিনে SOC 2 readiness 92%। 240টি control-এর 216টি passing (90%); 12টি failing আর 12টি due soon-এর owner ও date ঠিক আছে। Evidence: 1,200টির 960টি auto-collected (80%)। Questionnaire: 120টির 96টি auto-answered, মাসে 336 ঘণ্টা সাশ্রয়।</p></div>
+<div class="card stamp-card reveal"><h3>Same figures, both languages</h3><p class="mut">SOC 2 92% · ISO 27001 88% · GDPR 85% · HIPAA 80% · controls 216/240 · evidence 960/1,200 · people 270/300 · vendors 48/60 · risks 40 (high 4) · policies 21/24.</p></div></div></section><section class="screen" id="scr-pricing"><h2>Kit Pricing & Demo Checkout</h2><div class="grid">
+<div class="card stamp-card reveal"><h3>NIRIKHA kit — <span class="mono" data-price>$87</span></h3>
+<p class="mut">Launch Offer −20% in shop: $87 → <b class="mono">$69.60</b>. Demo code NIRIKHA10 → <b class="mono">$62.64</b>. At demo rate 124: $87 = ৳10,788, $69.60 = ৳8,630.</p>
+<p class="mut">24 screens, HTML kit. Agency/Business licence includes full source code. Figma file in preparation for this kit. Buyer customization guide included with delivery. No fake reviews.</p></div>
+<div class="card stamp-card reveal"><h3>Demo checkout</h3>
+<div class="tools"><label>Kit quantity <input id="ck-qty" type="number" value="1"></label><input id="ck-email" placeholder="you@example.com"><input id="ck-phone" placeholder="BD mobile 01XXXXXXXXX"><input id="ck-code" placeholder="Demo code NIRIKHA10"></div>
+<div class="tools"><select id="ck-pay"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select>
+<button class="btn ghost" id="ck-apply">Apply code</button><button class="btn green" id="ck-pay-btn">Pay $69.60 (demo)</button></div>
+<p id="ck-out" class="msg" role="status"></p><p class="mut">No real payment is taken. bKash/Nagad/card are demo rails only.</p></div></div></section><section class="screen" id="scr-settings"><h2>Settings, Help & Sign-In</h2><div class="grid">
+<div class="card stamp-card reveal"><h3>Workspace settings</h3>
+<p class="mut">Evidence-required rule, stale-evidence block and NDA gate — always on (demo). SOC 2 readiness 92%, controls 216/240 passing.</p>
+<label><input type="checkbox" id="mascot-toggle" checked> Show signature mascot</label>
+<p class="mut">Or delete the one marked FORGE SIGNATURE MASCOT code block — nothing else breaks.</p></div>
+<div class="card stamp-card reveal"><h3>Demo sign-in</h3>
+<div class="tools"><input id="si-email" placeholder="you@example.com"><input id="si-code" placeholder="One-time code (demo: 240240)"><button class="btn" id="si-go">Sign in (demo)</button></div>
+<p id="si-out" class="msg" role="status"></p></div>
+<div class="card stamp-card reveal"><h3>Help</h3><p class="mut">Ctrl+K opens the 24-screen directory. Dark/light, USD/BDT (rate 124) and EN/Bangla toggles persist. CUSTOMIZE block at the top of the file gathers brand, logo, fonts, prices and colours — buyer customization guide included with delivery.</p></div></div></section>
+</main>
+<div class="buybar"><span>NIRIKHA kit</span><b>$87 → $69.60</b><span class="mut">Launch Offer −20%</span><div class="sp" style="flex:1"></div><button class="btn green" data-goto="pricing">Buy (demo)</button></div>
+<footer>NIRIKHA — original fictional brand, people and figures. Demo data labelled demo. No fake reviews. Figma file in preparation for this kit. Agency/Business licence includes full source code. Buyer customization guide included with delivery.</footer>
+<div class="modal" id="dir" role="dialog" aria-label="Screen directory"><div class="modalbox">
+<h3>24-screen directory</h3><div class="tools"><input id="dir-q" placeholder="Search screens…" style="flex:1"><button class="btn ghost" id="dir-close">Close</button></div>
+<button class="diritem" data-goto="overview">01 Overview</button><button class="diritem" data-goto="frameworks">02 Frameworks Register</button><button class="diritem" data-goto="controls">03 Controls Register</button><button class="diritem" data-goto="controldetail">04 Control Detail & Evidence</button><button class="diritem" data-goto="tests">05 Automated Tests</button><button class="diritem" data-goto="integrations">06 Integrations</button><button class="diritem" data-goto="policies">07 Policies Register</button><button class="diritem" data-goto="people">08 People & Training</button><button class="diritem" data-goto="access">09 Access Reviews</button><button class="diritem" data-goto="vendors">10 Vendors Register</button><button class="diritem" data-goto="risks">11 Risk Register</button><button class="diritem" data-goto="exceptions">12 Exceptions & Incidents</button><button class="diritem" data-goto="auditroom">13 Audit Room</button><button class="diritem" data-goto="evidence">14 Evidence Requests</button><button class="diritem" data-goto="trustcenter">15 Trust Center</button><button class="diritem" data-goto="questionnaires">16 Questionnaires Register</button><button class="diritem" data-goto="answers">17 Answer Library</button><button class="diritem" data-goto="remediation">18 Remediation Tasks</button><button class="diritem" data-goto="analytics">19 Analytics</button><button class="diritem" data-goto="labs">20 Nirikha Labs</button><button class="diritem" data-goto="phone">21 Phone App</button><button class="diritem" data-goto="letters">22 EN / বাংলা Letters</button><button class="diritem" data-goto="pricing">23 Kit Pricing & Demo Checkout</button><button class="diritem" data-goto="settings">24 Settings, Help & Sign-In</button>
+</div></div>
+<!-- ===== FORGE SIGNATURE MASCOT START — removable: hide in Settings or delete this whole block ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature mascot (removable)">◆</div>
+<!-- ===== FORGE SIGNATURE MASCOT END ===== -->
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function goto(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.goto===id));
+ $('#dir').classList.remove('on');window.scrollTo({top:0,behavior:'smooth'});reveal();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)goto(g.dataset.goto);});
+function reveal(){$$('.reveal').forEach(el=>el.classList.add('vis'));}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.08});
+ $$('.reveal').forEach(el=>io.observe(el));}else reveal();setTimeout(reveal,600);
+$$('[data-count]').forEach(el=>{const target=+el.dataset.count;let n=0;const step=Math.max(1,Math.round(target/40));
+ const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t);}el.textContent=n.toLocaleString();},24);});
+function setTheme(t){document.documentElement.dataset.theme=t;store.set('nirikha-theme',t);$('#theme-btn').textContent=t==='dark'?'☀ Light':'🌙 Dark';}
+setTheme(store.get('nirikha-theme')||'light');
+$('#theme-btn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+let cur=store.get('nirikha-currency')||'USD';
+function setCur(c){cur=c;store.set('nirikha-currency',c);$('#cur-btn').textContent=c==='USD'?'USD $ · rate 124':'BDT ৳ · rate 124';
+ $$('[data-price]').forEach(el=>el.textContent=c==='USD'?'$87':'৳10,788');}
+setCur(cur);$('#cur-btn').onclick=()=>setCur(cur==='USD'?'BDT':'USD');
+let lang=store.get('nirikha-lang')||'en';
+function setLang(l){lang=l;store.set('nirikha-lang',l);$('#lang-btn').textContent=l==='en'?'EN / বাংলা':'বাংলা / EN';
+ $$('[data-en]').forEach(el=>el.textContent=l==='en'?el.dataset.en:el.dataset.bn);}
+setLang(lang);$('#lang-btn').onclick=()=>setLang(lang==='en'?'bn':'en');
+$('#dir-btn').onclick=()=>{$('#dir').classList.add('on');$('#dir-q').focus();};
+$('#dir-close').onclick=()=>$('#dir').classList.remove('on');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#dir').classList.add('on');$('#dir-q').focus();}
+ if(e.key==='Escape')$('#dir').classList.remove('on');});
+$('#dir-q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
+ $$('.diritem').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none');});
+const sb=$('#sealbox');
+if(sb&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ sb.parentElement.addEventListener('pointermove',e=>{const r=sb.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  sb.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;});
+ sb.parentElement.addEventListener('pointerleave',()=>sb.style.transform='');}
+$$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ c.style.transform=`perspective(700px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-2px)`;
+ c.style.boxShadow=`${-x*18}px ${14-y*10}px 40px rgba(16,36,62,.30)`;});
+ c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.boxShadow='';});});
+document.addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const s=document.createElement('span');s.className='spark';s.textContent='✦';
+ s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),750);});
+const REG={"frameworks": [["FRM-24001", "SOC 2 Type II (demo) \u2014 readiness 92%, audit window day 60 of 90", "In audit", 92], ["FRM-24002", "ISO 27001 (demo) \u2014 readiness 88%, Annex A mapped", "In progress", 88], ["FRM-24003", "GDPR (demo) \u2014 readiness 85%, records of processing", "In progress", 85], ["FRM-24004", "HIPAA (demo) \u2014 readiness 80%, safeguards mapped", "In progress", 80], ["FRM-24005", "PCI DSS (demo) \u2014 scoped, not started", "Draft", 0]], "controls": [["CTL-24001", "MFA enforced for all admins (demo) \u2014 evidence auto-collected daily", "Passing", 216], ["CTL-24002", "Encryption at rest (demo) \u2014 storage volumes checked hourly", "Passing", 216], ["CTL-24003", "Quarterly access review (demo) \u2014 2,160 of 2,400 accounts reviewed", "Due soon", 12], ["CTL-24004", "Vendor review overdue (demo) \u2014 12 of 60 vendors pending", "Failing", 12], ["CTL-24005", "Security training (demo) \u2014 270 of 300 people complete", "Due soon", 30]], "policies": [["POL-24001", "Information security policy (demo) \u2014 approved, 300 of 300 acknowledged", "Approved", 21], ["POL-24002", "Access control policy (demo) \u2014 approved", "Approved", 21], ["POL-24003", "Incident response policy (demo) \u2014 in review", "In review", 3], ["POL-24004", "Data retention policy (demo) \u2014 in review", "In review", 3], ["POL-24005", "Vendor management policy (demo) \u2014 draft update", "Draft", 0]], "vendors": [["VEN-24001", "Cloud hosting vendor (demo) \u2014 report current, reviewed", "Reviewed", 48], ["VEN-24002", "Payments vendor (demo) \u2014 reviewed, bKash/Nagad demo rails only in this kit", "Reviewed", 48], ["VEN-24003", "Analytics vendor (demo) \u2014 review pending", "Pending", 12], ["VEN-24004", "Support tooling vendor (demo) \u2014 review pending", "Pending", 12], ["VEN-24005", "Old survey vendor (demo) \u2014 offboarded, access removed", "Archived", 0]], "risks": [["RSK-24001", "Admin account takeover (demo) \u2014 MFA + access reviews as treatment", "High", 4], ["RSK-24002", "Vendor data breach (demo) \u2014 48 of 60 vendors reviewed", "Medium", 16], ["RSK-24003", "Training gaps (demo) \u2014 30 of 300 people overdue", "Medium", 16], ["RSK-24004", "Stale evidence (demo) \u2014 960 of 1,200 items auto-collected", "Low", 20], ["RSK-24005", "Legacy system exposure (demo) \u2014 treatment complete", "Closed", 0]], "questionnaires": [["QST-24001", "Enterprise prospect questionnaire (demo) \u2014 96 of 120 auto-answered", "Auto-answered", 96], ["QST-24002", "Bank customer review (demo) \u2014 manual review before send", "Manual", 24], ["QST-24003", "Trust center request (demo) \u2014 NDA gate, approved", "Approved", 160], ["QST-24004", "Expired questionnaire (demo) \u2014 answers refreshed from library", "Expired", 0], ["QST-24005", "New prospect intake (demo) \u2014 awaiting triage", "Draft", 0]]};
+function renderReg(k){const q=($('#'+k+'-q').value||'').toLowerCase(),f=$('#'+k+'-f').value;
+ const rows=REG[k].filter(r=>(!f||r[2]===f)&&(r[0]+' '+r[1]).toLowerCase().includes(q));
+ $('#'+k+'-table').innerHTML=rows.length?'<table><tr><th>ID</th><th>Detail</th><th>Status</th><th>Value</th><th></th></tr>'+
+  rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td><span class="pill">${r[2]}</span></td><td class="mono">${r[3].toLocaleString()}</td><td><button class="btn ghost" data-adv="${k}:${r[0]}">Advance</button></td></tr>`).join('')+'</table>'
+  :'<p class="mut">Honest empty state — no rows match. Nothing is hidden; clear the search or filter.</p>';}
+Object.keys(REG).forEach(k=>{renderReg(k);
+ $('#'+k+'-q').addEventListener('input',()=>renderReg(k));
+ $('#'+k+'-f').addEventListener('change',()=>renderReg(k));});
+document.addEventListener('click',e=>{
+ const adv=e.target.closest('[data-adv]'),add=e.target.closest('[data-add]'),
+ sort=e.target.closest('[data-sort]'),csv=e.target.closest('[data-csv]');
+ if(adv){const[k,id]=adv.dataset.adv.split(':');const r=REG[k].find(x=>x[0]===id);
+  const flow=['Draft','In progress','In audit','Certified','Failing','Due soon','Passing','In review','Approved','Pending','Reviewed','High','Medium','Low','Closed','Manual','Auto-answered'];
+  const i=flow.indexOf(r[2]);if(i>=0&&i<flow.length-1)r[2]=flow[i+1];
+  $('#'+k+'-msg').textContent=id+' advanced to '+r[2]+' (demo).';$('#'+k+'-msg').className='msg ok';renderReg(k);}
+ if(add){const k=add.dataset.add,id=$('#'+k+'-newid').value.trim(),name=$('#'+k+'-newname').value.trim(),amt=parseFloat($('#'+k+'-newamt').value);
+  const m=$('#'+k+'-msg');
+  if(!id||!name||isNaN(amt)){m.textContent='Refused: empty field — ID, name and value are all required.';m.className='msg err';return;}
+  if(REG[k].some(r=>r[0]===id)){m.textContent='Refused: duplicate ID '+id+' already exists.';m.className='msg err';return;}
+  REG[k].push([id,name+' (demo)','Draft',amt]);m.textContent='Added '+id+' (demo).';m.className='msg ok';renderReg(k);}
+ if(sort){const k=sort.dataset.sort;REG[k].sort((a,b)=>b[3]-a[3]);renderReg(k);
+  $('#'+k+'-msg').textContent='Sorted by value, highest first.';$('#'+k+'-msg').className='msg ok';}
+ if(csv){const k=csv.dataset.csv;const txt='id,detail,status,value\n'+REG[k].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=k+'-demo.csv';a.click();}catch(err){}
+  $('#'+k+'-msg').textContent='Export CSV ready: '+REG[k].length+' rows (demo).';$('#'+k+'-msg').className='msg ok';}});
+// controls guard
+let ctDone=false;
+$('#ct-go').onclick=()=>{const out=$('#ct-out');
+ if(!$('#ct-id').value.trim()){out.textContent='Refused: empty control ID.';out.className='msg err';return;}
+ if(ctDone){out.textContent='Refused: already marked passing — no double-mark.';out.className='msg err';return;}
+ if(!$('#ct-ev').checked){out.textContent='Refused: marking passing without evidence attached — attach evidence first.';out.className='msg err';return;}
+ ctDone=true;out.textContent=$('#ct-id').value.trim()+' marked passing with evidence (demo) — 217 of 240 now passing.';out.className='msg ok';};
+// questionnaire auto-answer
+$('#qa-go').onclick=()=>{const out=$('#qa-out'),n=parseInt($('#qa-n').value)||0;
+ if(n<1){out.textContent='Refused: questionnaires must be at least 1.';out.className='msg err';return;}
+ if(n>1200){out.textContent='Refused: questionnaires cannot exceed 1,200 in one run.';out.className='msg err';return;}
+ const auto=Math.round(n*0.8);out.textContent='Auto-answer run (demo): '+n.toLocaleString()+' questionnaires → auto-answered '+auto.toLocaleString()+' (80%), manual '+(n-auto).toLocaleString()+', saving '+Math.round(auto*3.5).toLocaleString()+' hours.';
+ out.className='msg ok';};
+// control detail evidence
+let cdDone=false;
+$('#cd-go').onclick=()=>{const out=$('#cd-out'),f=$('#cd-file').value.trim(),size=parseFloat($('#cd-size').value);
+ if(cdDone){out.textContent='Refused: evidence already attached — no double-attach.';out.className='msg err';return;}
+ if(!f){out.textContent='Refused: empty file name — attach evidence first.';out.className='msg err';return;}
+ if(!/\.(pdf|png|csv)$/i.test(f)){out.textContent='Refused: only PDF, PNG or CSV evidence files are accepted.';out.className='msg err';return;}
+ if(isNaN(size)||size<=0){out.textContent='Refused: evidence size must be above 0 MB.';out.className='msg err';return;}
+ if(size>25){out.textContent='Refused: evidence file over 25 MB — compress it first.';out.className='msg err';return;}
+ cdDone=true;out.textContent='Evidence attached (demo): '+f+' ('+size+' MB) — control marked passing with fresh evidence.';out.className='msg ok';};
+// tests run
+$('#ts-go').onclick=()=>{const out=$('#ts-out'),n=parseInt($('#ts-n').value)||0;
+ if(n<1){out.textContent='Refused: controls to test must be at least 1.';out.className='msg err';return;}
+ if(n>240){out.textContent='Refused: cannot test more controls than exist — 240 controls total.';out.className='msg err';return;}
+ const pass=Math.round(n*0.9);out.textContent='Test run (demo): '+n+' controls → passing '+pass+' (90%), failing/due-soon '+(n-pass)+'.';
+ out.className='msg ok';};
+// people reminders
+$('#pp-go').onclick=()=>{const out=$('#pp-out');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#pp-email').value.trim())){out.textContent='Refused: invalid email — reminder not sent.';out.className='msg err';return;}
+ if(!/^01[3-9]\d{8}$/.test($('#pp-phone').value.trim())){out.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX.';out.className='msg err';return;}
+ out.textContent='Training reminder sent EN/বাংলা (demo) — 30 of 300 people overdue.';out.className='msg ok';};
+// access review sign-off
+let acDone=false;
+$('#ac-go').onclick=()=>{const out=$('#ac-out'),n=parseInt($('#ac-n').value)||0;
+ if(acDone){out.textContent='Refused: access review already signed off — no double sign-off.';out.className='msg err';return;}
+ if(n>2400){out.textContent='Refused: accounts reviewed cannot exceed 2,400 total accounts.';out.className='msg err';return;}
+ if(n<2160){out.textContent='Refused: sign-off below 90% coverage — review at least 2,160 of 2,400 accounts first.';out.className='msg err';return;}
+ acDone=true;out.textContent='Access review signed off (demo): '+n.toLocaleString()+' of 2,400 accounts ('+Math.round(n/2400*100)+'%) reviewed, log filed as evidence.';
+ out.className='msg ok';};
+// trust center request
+let tcDone=false;
+$('#tc-go').onclick=()=>{const out=$('#tc-out');
+ if(tcDone){out.textContent='Refused: duplicate trust request — access already requested.';out.className='msg err';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#tc-email').value.trim())){out.textContent='Refused: invalid email — request not sent.';out.className='msg err';return;}
+ if(!$('#tc-nda').checked){out.textContent='Refused: gated documents need NDA acceptance first.';out.className='msg err';return;}
+ tcDone=true;out.textContent='Trust access requested (demo) — joins 200 requests/mo, 160 approved (80%).';out.className='msg ok';};
+// remediation close
+let rmDone=false;
+$('#rm-go').onclick=()=>{const out=$('#rm-out');
+ if(rmDone){out.textContent='Refused: task already closed — no double-close.';out.className='msg err';return;}
+ if(!$('#rm-id').value.trim()){out.textContent='Refused: empty control ID.';out.className='msg err';return;}
+ if(!$('#rm-ev').checked){out.textContent='Refused: closing without fresh passing evidence — attach evidence first.';out.className='msg err';return;}
+ rmDone=true;out.textContent='Task closed (demo) for '+$('#rm-id').value.trim()+' with fresh passing evidence.';out.className='msg ok';};
+// labs
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(!b)return;
+ const i=b.dataset.lab,a=parseFloat($('#lab'+i+'-a').value),c=parseFloat($('#lab'+i+'-b').value),out=$('#lab'+i+'-out');
+ if(isNaN(a)||isNaN(c)||a<0||c<=0){out.textContent='Refused: labs need non-negative numbers and a positive second number.';out.className='msg err mono';return;}
+ if(b.dataset.unit==='%'&&a>c){out.textContent='Refused: numerator above denominator is impossible here.';out.className='msg err mono';return;}
+ let txt;
+ if(b.dataset.unit==='%'){txt=(a/c*100).toFixed(2)+'%';}
+ else if(b.dataset.unit==='hours'){txt=Math.round(a*c).toLocaleString()+' hours/mo';}
+ else{txt='$'+Math.round(a*c).toLocaleString()+'/mo';}
+ out.textContent='= '+txt;out.className='msg ok mono';});
+// analytics period
+document.addEventListener('click',e=>{const b=e.target.closest('[data-period]');if(!b)return;
+ const map={month:'Month: SOC 2 92% · 216/240 controls · 120 questionnaires · 336 hours saved',
+ quarter:'Quarter: 360 questionnaires · 288 auto-answered · 1,008 hours saved · audit window 90 days',
+ year:'Year: 1,440 questionnaires · 1,152 auto-answered · 4,032 hours saved · $201,600 value at $50/hour'};
+ $('#an-out').textContent=map[b.dataset.period];});
+// phone
+let phoneAck=false;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ptab]');if(!t)return;
+ $$('[data-ptab]').forEach(x=>x.classList.toggle('on',x===t));
+ const scr=$('#phone-scr'),name=t.dataset.ptab;
+ if(name==='Readiness')scr.innerHTML='<p><span class="pill">SOC 2 readiness</span> 92% — audit window day 60 of 90.</p><p class="mut">216/240 controls passing · 12 failing · 12 due soon</p><button class="btn green" id="phone-ack">Acknowledge failing controls</button><p id="phone-out" class="msg" role="status"></p>';
+ else if(name==='Controls')scr.innerHTML='<p class="mut">240 controls (demo): passing 216 (90%) · failing 12 (5%) · due soon 12 (5%). Evidence 960/1,200 auto.</p>';
+ else if(name==='Tasks')scr.innerHTML='<p class="mut">'+(phoneAck?'Failing controls acknowledged ✓ — remediation queue owned.':'12 failing controls need owners — acknowledge to start remediation.')+'</p>';
+ else scr.innerHTML='<p class="mut">ISO 27001 88% · GDPR 85% · HIPAA 80% · questionnaires 96/120 auto-answered.</p>';
+ bindPhone();});
+function bindPhone(){const b=$('#phone-ack');if(!b)return;b.onclick=()=>{const out=$('#phone-out');
+ if(phoneAck){out.textContent='Refused: already acknowledged — no double-acknowledge (demo).';out.className='msg err';return;}
+ phoneAck=true;out.textContent='Acknowledged (demo) — 12 failing controls now owned in remediation.';out.className='msg ok';};}
+bindPhone();
+// checkout
+let ckApplied=false,ckPaid=false;
+$('#ck-apply').onclick=()=>{const out=$('#ck-out'),code=$('#ck-code').value.trim().toUpperCase();
+ if(ckApplied){out.textContent='Refused: double coupon — NIRIKHA10 already applied.';out.className='msg err';return;}
+ if(code!=='NIRIKHA10'){out.textContent='Refused: bad coupon code.';out.className='msg err';return;}
+ ckApplied=true;$('#ck-pay-btn').textContent='Pay $62.64 (demo)';
+ out.textContent='NIRIKHA10 applied: $87 → $69.60 Launch Offer −20% → $62.64 (demo).';out.className='msg ok';};
+$('#ck-pay-btn').onclick=()=>{const out=$('#ck-out');
+ if(ckPaid){out.textContent='Refused: double-pay — this demo order is already paid.';out.className='msg err';return;}
+ if((parseInt($('#ck-qty').value)||0)<1){out.textContent='Refused: empty cart — kit quantity must be at least 1.';out.className='msg err';return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#ck-email').value.trim())){out.textContent='Refused: invalid email.';out.className='msg err';return;}
+ if(!/^01[3-9]\d{8}$/.test($('#ck-phone').value.trim())){out.textContent='Refused: invalid BD mobile — use 01XXXXXXXXX.';out.className='msg err';return;}
+ ckPaid=true;out.textContent='Demo checkout complete — '+(ckApplied?'$62.64':'$69.60')+' via '+$('#ck-pay').value+'. No real payment taken. Buyer customization guide included with delivery.';
+ out.className='msg ok';};
+// sign-in + mascot
+$('#si-go').onclick=()=>{const out=$('#si-out');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#si-email').value.trim())){out.textContent='Refused: invalid email.';out.className='msg err';return;}
+ if($('#si-code').value.trim()!=='240240'){out.textContent='Refused: wrong demo one-time code.';out.className='msg err';return;}
+ out.textContent='Signed in (demo). Welcome to NIRIKHA.';out.className='msg ok';};
+const mt=$('#mascot-toggle');
+if(mt)mt.onchange=()=>{$('#mascot').style.display=mt.checked?'grid':'none';};
+</script></body></html>
