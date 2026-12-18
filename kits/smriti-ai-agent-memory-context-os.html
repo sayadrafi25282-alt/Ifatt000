@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMRITI — AI Agent Memory &amp; Context OS | UI/UX FORGE</title>
+<meta name="description" content="SMRITI is a demo UI kit for the AI agent memory layer: namespaces, recall search, consent, retention, MCP connectors and audit, in a split editorial serif design with 24 screens. Demo UI only — no real AI model or memory service inside.">
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/smriti-ai-agent-memory-context-os.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"SMRITI — AI Agent Memory & Context OS","description":"Demo UI kit: AI agent memory, namespaces, recall, consent, MCP connectors. 24 screens, split editorial serif. Figma file in preparation.","offers":{"@type":"Offer","priceCurrency":"USD","price":"71.20","availability":"https://schema.org/InStock"}}</script>
+<!-- ===== CUSTOMIZE START (1 of 2 — brand) =====
+  Brand name: SMRITI (স্মৃতি = memory) · Logo text: SMRITI স্মৃতি
+  Fonts: Fraunces (display) + Newsreader (body) + Hind Siliguri (Bangla)
+  Demo prices: kit $89 · Launch -20% $71.20 · SMRITI10 $64.08 · BDT demo rate 124 (৳11,036 / ৳8,829 / ৳7,946)
+  Colours live in the CUSTOMIZE block at the top of the stylesheet (:root light + dark).
+  Background customiser: Settings > Background — presets, or upload any avatar/photo as the animated screen background (buyer's browser only).
+  Buyer customization guide is included with every delivery. Agency licence includes source code.
+  ===== CUSTOMIZE END ===== -->
+<style>
+/* ===== CUSTOMIZE START (2 of 2 — colours & fonts) =====
+   Brand: SMRITI · Logo text: SMRITI স্মৃতি
+   Fonts: display "Fraunces", body "Newsreader", Bangla "Hind Siliguri"
+   Demo prices: kit $89 · Launch -20% $71.20 · SMRITI10 $64.08 · BDT demo rate 124
+   Edit the variables below to rebrand light + dark in minutes. */
+:root{
+ --smr-paper:#f7f0df;--smr-paper2:#efe4cb;--smr-card:#fffaf0;--smr-ink:#1a1512;--smr-mut:#6b5d4f;
+ --smr-rule:#1a1512;--smr-hair:rgba(26,21,18,.28);--smr-burg:#7a1f2b;--smr-teal:#0e4f4a;
+ --smr-gold:#b07d2b;--smr-good:#1d6b4f;--smr-bad:#a31621;--smr-shadow:0 18px 44px rgba(60,40,20,.18);
+ --smr-font-d:"Fraunces","Hind Siliguri",Georgia,serif;
+ --smr-font-b:"Newsreader","Hind Siliguri",Georgia,serif;
+ --smr-font-bn:"Hind Siliguri","Newsreader",sans-serif;
+ --smr-font-ui:"Hind Siliguri",system-ui,sans-serif;
+}
+[data-theme="dark"]{
+ --smr-paper:#171009;--smr-paper2:#211610;--smr-card:#241a12;--smr-ink:#f3e8d2;--smr-mut:#c4ae90;
+ --smr-rule:#f3e8d2;--smr-hair:rgba(243,232,210,.3);--smr-burg:#e08a94;--smr-teal:#5fc4b8;
+ --smr-gold:#e3b45e;--smr-good:#6fd3a7;--smr-bad:#ff8f9a;--smr-shadow:0 18px 44px rgba(0,0,0,.5);
+}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--smr-font-b);color:var(--smr-ink);min-height:100vh;
+ background:radial-gradient(900px 500px at 90% -5%,color-mix(in srgb,var(--smr-burg) 14%,transparent),transparent 60%),
+ radial-gradient(800px 520px at -5% 40%,color-mix(in srgb,var(--smr-teal) 13%,transparent),transparent 60%),
+ linear-gradient(175deg,var(--smr-paper),var(--smr-paper2))}
+body.smr-photo-bg{background-size:115% auto!important;animation:smr-bgdrift 26s ease-in-out infinite alternate}
+@keyframes smr-bgdrift{from{background-position:50% 0%}to{background-position:50% 18%}}
+button{font:inherit;cursor:pointer}
+input,select{font-family:var(--smr-font-ui);color:var(--smr-ink);background:var(--smr-card);
+ border:1px solid var(--smr-hair);border-radius:4px;padding:.55rem .7rem;max-width:100%}
+:focus-visible{outline:3px solid var(--smr-teal);outline-offset:2px}
+/* split editorial shell: left index column + newspaper page */
+.smr-shell{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1320px;margin:0 auto;min-height:100vh}
+.smr-index{position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.2rem 1rem 2rem;
+ border-right:3px double var(--smr-rule);scrollbar-width:thin}
+.smr-index h2{font-family:var(--smr-font-d);font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;
+ margin:.2rem 0 .8rem;padding-bottom:.5rem;border-bottom:1px solid var(--smr-rule)}
+.smr-index ol{list-style:none;margin:0;padding:0;counter-reset:smr-idx}
+.smr-index li{counter-increment:smr-idx;border-bottom:1px dotted var(--smr-hair)}
+.smr-index button{width:100%;display:flex;gap:.6rem;align-items:baseline;text-align:left;background:none;border:0;
+ color:var(--smr-ink);padding:.42rem .3rem;font-family:var(--smr-font-b);font-size:.98rem;
+ transition:transform .18s ease,color .18s ease}
+.smr-index button::before{content:counter(smr-idx,decimal-leading-zero);font-family:var(--smr-font-ui);
+ font-size:.68rem;font-weight:700;color:var(--smr-burg);letter-spacing:.08em}
+.smr-index button:hover{transform:translateX(4px);color:var(--smr-burg)}
+.smr-index button.smr-on{color:var(--smr-burg);font-weight:700;font-style:italic}
+.smr-index .smr-idx-note{font-size:.82rem;color:var(--smr-mut);margin-top:1rem;line-height:1.55}
+.smr-page{padding:1.1rem 1.6rem 6rem;min-width:0}
+.smr-masthead{border-bottom:4px double var(--smr-rule);padding-bottom:.7rem;margin-bottom:1.4rem;text-align:center}
+.smr-masthead .smr-dateline{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+ font-family:var(--smr-font-ui);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--smr-mut);
+ border-bottom:1px solid var(--smr-hair);padding-bottom:.45rem}
+.smr-masthead h1{font-family:var(--smr-font-d);font-weight:900;font-size:clamp(2.6rem,7vw,4.6rem);
+ letter-spacing:.04em;margin:.35rem 0 .1rem;line-height:1}
+.smr-masthead h1 span{font-family:var(--smr-font-bn);color:var(--smr-burg);font-size:.62em}
+.smr-masthead .smr-motto{font-style:italic;color:var(--smr-mut);margin:.2rem 0 .6rem}
+.smr-mastrow{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.smr-btn{border:1px solid var(--smr-rule);background:var(--smr-card);color:var(--smr-ink);border-radius:999px;
+ padding:.5rem 1.05rem;font-family:var(--smr-font-ui);font-weight:700;transition:transform .15s ease}
+.smr-btn:hover{transform:translateY(-2px);color:var(--smr-burg);border-color:var(--smr-burg)}
+.smr-btn-hot{background:var(--smr-burg);color:#fff8ec;border-color:var(--smr-burg)}
+.smr-btn-hot:hover{color:#fff8ec}
+.smr-screen[hidden]{display:none}
+.smr-kicker{font-family:var(--smr-font-ui);font-size:.68rem;font-weight:700;letter-spacing:.28em;
+ text-transform:uppercase;color:var(--smr-teal)}
+.smr-shead{border-bottom:2px solid var(--smr-rule);padding-bottom:.7rem;margin-bottom:1.1rem}
+.smr-shead h2{font-family:var(--smr-font-d);font-weight:800;font-size:clamp(1.7rem,4vw,2.6rem);margin:.3rem 0 .35rem;line-height:1.08}
+.smr-shead p{color:var(--smr-mut);max-width:46rem;margin:.2rem 0;font-size:1.05rem}
+/* front-page hero: split editorial */
+.smr-front{display:grid;grid-template-columns:1.25fr .75fr;gap:0;border:2px solid var(--smr-rule);
+ background:var(--smr-card);box-shadow:var(--smr-shadow)}
+.smr-front-main{padding:1.8rem 1.7rem;border-right:1px solid var(--smr-hair)}
+.smr-front-main h2{font-family:var(--smr-font-d);font-weight:900;font-size:clamp(2.1rem,5.4vw,3.7rem);
+ line-height:1.02;margin:.5rem 0 .7rem}
+.smr-front-main h2 em{color:var(--smr-burg)}
+.smr-standfirst{font-size:1.14rem;line-height:1.6;color:var(--smr-mut);margin:0 0 1rem}
+.smr-dropcap::first-letter{font-family:var(--smr-font-d);font-weight:900;font-size:3.4em;float:left;
+ line-height:.82;padding:.06em .14em 0 0;color:var(--smr-teal)}
+.smr-lede{font-size:1.04rem;line-height:1.7;margin:0 0 1.1rem}
+.smr-front-side{padding:1.4rem 1.3rem;background:color-mix(in srgb,var(--smr-teal) 8%,var(--smr-card))}
+.smr-front-side h3{font-family:var(--smr-font-d);margin:.1rem 0 .8rem;font-size:1.05rem;
+ border-bottom:1px solid var(--smr-rule);padding-bottom:.45rem}
+.smr-indexcard{border:1px solid var(--smr-hair);border-left:4px solid var(--smr-burg);background:var(--smr-card);
+ padding:.7rem .85rem;margin:.6rem 0;font-size:.95rem;transition:transform .18s ease}
+.smr-indexcard:hover{transform:translateX(4px) rotate(-.4deg)}
+.smr-indexcard b{font-family:var(--smr-font-d)}
+.smr-indexcard small{display:block;color:var(--smr-mut);margin-top:.2rem;font-family:var(--smr-font-ui);font-size:.78rem}
+.smr-score{font-family:var(--smr-font-d);font-weight:900;font-size:3.2rem;color:var(--smr-burg);line-height:1}
+.smr-hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.smr-note{color:var(--smr-mut);font-size:.92rem;font-style:italic}
+/* brief columns (tiles) */
+.smr-columns{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:1.1rem 0;
+ border-top:2px solid var(--smr-rule);border-bottom:2px solid var(--smr-rule)}
+.smr-brief{padding:1rem 1.05rem;border-right:1px solid var(--smr-hair);grid-column:span 2}
+.smr-brief.w3{grid-column:span 3}.smr-brief.w6{grid-column:span 6;border-right:0}
+.smr-brief-k{display:block;font-family:var(--smr-font-ui);font-size:.68rem;font-weight:700;
+ letter-spacing:.2em;text-transform:uppercase;color:var(--smr-teal)}
+.smr-brief-v{display:block;font-family:var(--smr-font-d);font-weight:800;font-size:clamp(1.35rem,3vw,1.95rem);margin:.35rem 0}
+.smr-brief p{margin:0;color:var(--smr-mut);font-size:.97rem;line-height:1.55}
+.smr-panel{background:var(--smr-card);border:1px solid var(--smr-hair);border-top:3px solid var(--smr-rule);
+ padding:1.1rem 1.2rem;margin:1rem 0}
+.smr-panel h3{margin:.1rem 0 .7rem;font-family:var(--smr-font-d);font-size:1.08rem}
+.smr-bars{display:grid;gap:.65rem}
+.smr-bar-row{display:grid;grid-template-columns:170px 1fr 110px;gap:.8rem;align-items:center;font-size:.96rem}
+.smr-bar{height:12px;background:color-mix(in srgb,var(--smr-mut) 20%,transparent);overflow:hidden}
+.smr-bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--smr-burg) 0 8px,var(--smr-gold) 8px 16px);
+ transition:width .8s ease}
+.smr-bar-row:nth-child(2) .smr-bar i{background:repeating-linear-gradient(45deg,var(--smr-teal) 0 8px,var(--smr-gold) 8px 16px)}
+.smr-bar-row:nth-child(3) .smr-bar i{background:repeating-linear-gradient(45deg,var(--smr-gold) 0 8px,var(--smr-burg) 8px 16px)}
+.smr-bar-row:nth-child(4) .smr-bar i{background:repeating-linear-gradient(45deg,var(--smr-good) 0 8px,var(--smr-teal) 8px 16px)}
+.smr-quote{font-size:1.1rem;line-height:1.65;font-style:italic}
+.smr-quote mark{background:color-mix(in srgb,var(--smr-gold) 42%,transparent);color:inherit;padding:0 .25rem}
+.smr-chip{display:inline-block;border:1px solid var(--smr-teal);color:var(--smr-teal);border-radius:999px;
+ padding:.12rem .6rem;font-size:.76rem;font-weight:700;font-family:var(--smr-font-ui)}
+.smr-tag{font-size:.8rem;color:var(--smr-mut);font-style:italic}
+.smr-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.smr-links{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+.smr-timeline{border-left:2px solid var(--smr-rule);margin:1rem 0 1rem .6rem;padding-left:1.4rem;display:grid;gap:1rem}
+.smr-timeline article{position:relative}
+.smr-timeline article::before{content:"◆";position:absolute;left:-1.98rem;top:.05rem;color:var(--smr-burg);font-size:.85rem}
+.smr-timeline b{font-family:var(--smr-font-d)}
+.smr-timeline p{margin:.2rem 0;color:var(--smr-mut)}
+/* registers */
+.smr-reg{background:var(--smr-card);border:1px solid var(--smr-hair);border-top:3px solid var(--smr-burg);
+ padding:1.05rem 1.15rem;margin:1rem 0}
+.smr-reg-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.smr-reg-head h3{margin:0;font-family:var(--smr-font-d);font-size:1.05rem}
+.smr-reg-tools,.smr-reg-add{display:flex;gap:.55rem;flex-wrap:wrap;margin:.8rem 0}
+.smr-reg-tools button,.smr-reg-add button,.smr-rowbtns button,.smr-guard button,.smr-calc button{
+ border:1px solid var(--smr-rule);background:var(--smr-paper);color:var(--smr-ink);border-radius:999px;
+ padding:.42rem .9rem;font-weight:700;font-family:var(--smr-font-ui);font-size:.88rem}
+.smr-reg-tools button:hover,.smr-reg-add button:hover,.smr-guard button:hover{color:var(--smr-burg);border-color:var(--smr-burg)}
+.smr-tablewrap{overflow-x:auto}
+.smr-table{width:100%;border-collapse:collapse;font-size:.97rem}
+.smr-table th,.smr-table td{text-align:left;padding:.58rem .5rem;border-bottom:1px dotted var(--smr-hair);vertical-align:top}
+.smr-table th{font-family:var(--smr-font-ui);color:var(--smr-mut);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+.smr-rowbtns{white-space:nowrap}.smr-rowbtns button{margin-right:.35rem;padding:.28rem .65rem;font-size:.8rem}
+.smr-msg{min-height:1.3em;font-weight:700;color:var(--smr-burg);font-family:var(--smr-font-ui);font-size:.92rem}
+/* guards + calcs */
+.smr-guardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:1rem;margin:1rem 0}
+.smr-guard{background:var(--smr-card);border:1px solid var(--smr-hair);border-top:3px solid var(--smr-teal);
+ padding:1rem;display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}
+.smr-guard h4{margin:0;font-family:var(--smr-font-d);font-size:1rem;line-height:1.3}
+.smr-guard select{width:100%}
+.smr-field{display:grid;gap:.3rem;font-size:.86rem;color:var(--smr-mut);font-weight:700;width:100%;font-family:var(--smr-font-ui)}
+.smr-calc{background:var(--smr-card);border:1px solid var(--smr-hair);border-top:3px solid var(--smr-gold);
+ padding:1.05rem;display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}
+.smr-calc h4{margin:0;font-family:var(--smr-font-d);font-size:1rem}
+.smr-maths{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;color:var(--smr-mut)}
+/* phone app */
+.smr-phone{width:272px;max-width:100%;margin:0 auto;border:3px solid var(--smr-rule);border-radius:36px;
+ padding:1rem .9rem 1.2rem;background:var(--smr-card);box-shadow:var(--smr-shadow)}
+.smr-phone h4{font-family:var(--smr-font-bn);margin:.2rem 0 .6rem;text-align:center;font-size:1.25rem}
+.smr-phone .smr-pstat{border:1px solid var(--smr-hair);border-left:4px solid var(--smr-teal);
+ padding:.65rem .75rem;margin:.5rem 0;font-family:var(--smr-font-bn)}
+.smr-phone nav{display:flex;justify-content:space-around;border-top:2px solid var(--smr-rule);
+ padding-top:.7rem;font-family:var(--smr-font-bn);font-weight:700}
+.smr-phone nav button{background:none;border:0;color:var(--smr-burg);font-weight:800}
+/* pricing / forms */
+.smr-pricegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:1rem;margin:1rem 0}
+.smr-price{background:var(--smr-card);border:1px solid var(--smr-hair);border-top:4px solid var(--smr-rule);padding:1.2rem}
+.smr-price.hot{border-top-color:var(--smr-burg);box-shadow:var(--smr-shadow)}
+.smr-price .smr-amt{font-family:var(--smr-font-d);font-weight:800;font-size:1.95rem;margin:.4rem 0}
+.smr-price s{color:var(--smr-mut)}
+.smr-form{background:var(--smr-card);border:1px solid var(--smr-hair);border-top:3px solid var(--smr-rule);
+ padding:1.15rem;display:grid;gap:.75rem;max-width:560px;margin:1rem 0}
+.smr-form h3{margin:0;font-family:var(--smr-font-d);font-size:1.1rem}
+.smr-letter{font-family:var(--smr-font-bn);line-height:1.85;background:var(--smr-card);
+ border:1px dashed var(--smr-burg);padding:1rem 1.15rem}
+.smr-foot{color:var(--smr-mut);font-size:.9rem;text-align:center;padding:1.2rem 1rem 2rem;
+ border-top:4px double var(--smr-rule);margin-top:2rem;font-style:italic}
+.smr-mascot{position:fixed;right:16px;bottom:20px;z-index:45;width:54px;height:54px;border-radius:50%;
+ display:grid;place-items:center;font-size:1.6rem;color:#fff8ec;border:2px solid var(--smr-gold);
+ background:linear-gradient(140deg,var(--smr-burg),var(--smr-teal));box-shadow:var(--smr-shadow);
+ animation:smr-bob 3.4s ease-in-out infinite}
+@keyframes smr-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.smr-reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.smr-reveal.smr-in{opacity:1;transform:none}
+.smr-palette{position:fixed;inset:0;z-index:70;background:rgba(20,12,6,.55);backdrop-filter:blur(6px);
+ display:grid;place-items:start center;padding:12vh 1rem 1rem}
+.smr-palette[hidden]{display:none}
+.smr-palette-box{width:min(560px,100%);background:var(--smr-card);border:2px solid var(--smr-rule);
+ padding:1rem;box-shadow:var(--smr-shadow)}
+.smr-palette-box input{width:100%}
+.smr-palette-list{display:grid;gap:.35rem;margin-top:.8rem;max-height:46vh;overflow:auto}
+.smr-palette-list button{text-align:left;border:1px solid var(--smr-hair);background:var(--smr-paper);
+ color:var(--smr-ink);padding:.6rem .8rem;font-weight:700;font-family:var(--smr-font-b)}
+.smr-buybar,.smr-phonedock{display:none}
+@media (max-width:860px){
+ .smr-shell{grid-template-columns:1fr}
+ .smr-index{position:static;height:auto;border-right:0;border-bottom:3px double var(--smr-rule);padding:.8rem 1rem}
+ .smr-index ol{display:flex;overflow-x:auto;gap:.2rem;padding-bottom:.4rem}
+ .smr-index li{border-bottom:0;flex:0 0 auto}
+ .smr-index button{width:auto;border:1px solid var(--smr-hair);border-radius:999px;padding:.4rem .8rem;white-space:nowrap}
+ .smr-index .smr-idx-note{display:none}
+ .smr-page{padding:1rem 1rem 11rem}
+ .smr-front{grid-template-columns:1fr}
+ .smr-front-main{border-right:0;border-bottom:1px solid var(--smr-hair)}
+ .smr-columns{grid-template-columns:repeat(2,1fr)}
+ .smr-brief,.smr-brief.w3{grid-column:span 1}.smr-brief.w6{grid-column:span 2}
+ .smr-grid2{grid-template-columns:1fr}
+ .smr-bar-row{grid-template-columns:104px 1fr 82px}
+ .smr-buybar{display:flex;position:fixed;left:.6rem;right:.6rem;bottom:76px;z-index:49;gap:.6rem;align-items:center;
+  justify-content:space-between;border:2px solid var(--smr-rule);padding:.5rem .8rem;background:var(--smr-card)}
+ .smr-phonedock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;justify-content:space-around;
+  border-top:3px double var(--smr-rule);background:var(--smr-card);padding:.55rem .4rem}
+ .smr-phonedock button{background:none;border:0;color:var(--smr-mut);font-family:var(--smr-font-ui);
+  font-weight:700;font-size:.72rem;display:grid;justify-items:center;gap:.1rem}
+ .smr-phonedock button i{font-style:normal;font-size:1.15rem}
+ .smr-phonedock button.smr-on{color:var(--smr-burg)}
+ .smr-mascot{bottom:148px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .smr-reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="smr-shell">
+ <nav class="smr-index" aria-label="Index of screens">
+  <h2>Index · সূচি</h2>
+  <ol><li><button type="button" data-go="overview" class="smr-on">Front page</button></li><li><button type="button" data-go="vault" class="">Memory vault</button></li><li><button type="button" data-go="namespaces" class="">Namespaces</button></li><li><button type="button" data-go="agents" class="">Agents</button></li><li><button type="button" data-go="recall" class="">Recall search</button></li><li><button type="button" data-go="graph" class="">Graph &amp; timeline</button></li><li><button type="button" data-go="sources" class="">Sources &amp; citations</button></li><li><button type="button" data-go="permissions" class="">Permissions</button></li><li><button type="button" data-go="consent" class="">Consent &amp; privacy</button></li><li><button type="button" data-go="retention" class="">Retention &amp; expiry</button></li><li><button type="button" data-go="conflicts" class="">Conflicts &amp; stale</button></li><li><button type="button" data-go="review" class="">Review queue</button></li><li><button type="button" data-go="mcp" class="">MCP connectors</button></li><li><button type="button" data-go="apikeys" class="">API keys</button></li><li><button type="button" data-go="usage" class="">Usage &amp; credits</button></li><li><button type="button" data-go="costs" class="">Cost analytics</button></li><li><button type="button" data-go="evals" class="">Evals &amp; quality</button></li><li><button type="button" data-go="audit" class="">Audit log</button></li><li><button type="button" data-go="team" class="">Team</button></li><li><button type="button" data-go="contexts" class="">Context packs</button></li><li><button type="button" data-go="labs" class="">Labs &amp; phone app</button></li><li><button type="button" data-go="pricing" class="">Pricing</button></li><li><button type="button" data-go="settings" class="">Settings &amp; help</button></li><li><button type="button" data-go="signin" class="">Sign in</button></li></ol>
+  <p class="smr-idx-note">SMRITI স্মৃতি — the memory layer for AI agents. Demo edition:
+  no real AI model or memory service runs inside this kit.</p>
+ </nav>
+ <div class="smr-page">
+  <header class="smr-masthead">
+   <div class="smr-dateline"><span>Vol. I · No. 393</span><span>Agent memory &amp; context OS</span><span>Demo edition</span></div>
+   <h1>SMRITI <span>স্মৃতি</span></h1>
+   <p class="smr-motto">“Agents that remember, with receipts.”</p>
+   <div class="smr-mastrow">
+    <button type="button" class="smr-btn" id="palette-btn">⌘K Screens</button>
+    <button type="button" class="smr-btn" id="theme-btn" aria-label="Toggle theme">◐ Theme</button>
+    <button type="button" class="smr-btn smr-btn-hot" data-go="pricing">Buy $71.20</button>
+   </div>
+  </header>
+  <main>
+<section class="smr-screen" id="screen-overview" data-screen="overview">
+<div class="smr-front">
+ <div class="smr-front-main">
+  <span class="smr-kicker">AI agent memory · context OS · demo edition</span>
+  <h2>Agents that remember, <em>with receipts.</em></h2>
+  <p class="smr-standfirst">SMRITI is the memory layer for AI agents: every fact filed, sourced, dated and
+  recallable inside strict permissions — 48,000 memories in this demo vault.</p>
+  <p class="smr-lede smr-dropcap">Memory is where agents earn trust. A support agent that recalls the
+  customer's last invoice, a sales copilot that remembers the renewal date, a research agent that cites
+  where each fact came from — SMRITI files those facts like a newspaper archive: indexed, sourced and
+  correctable, never silently overwritten.</p>
+  <div class="smr-hero-cta">
+   <button type="button" class="smr-btn smr-btn-hot" data-go="pricing">Get this kit — $71.20</button>
+   <button type="button" class="smr-btn" data-go="vault">Open the vault</button>
+   <button type="button" class="smr-btn" data-go="labs">Try the calculators</button>
+  </div>
+  <p class="smr-note">Demo UI only — no real AI model or memory service runs inside this kit.</p>
+ </div>
+ <aside class="smr-front-side">
+  <h3>The memory index</h3>
+  <div class="smr-score"><span data-count="88">88</span><small style="font-size:1rem;color:var(--smr-mut)"> / 100 recall quality</small></div>
+  <div class="smr-indexcard"><b>Prefers invoices in BDT</b><small>Profile fact · source: conversation · verified</small></div>
+  <div class="smr-indexcard"><b>Renewal falls in March</b><small>Semantic fact · source: document · verified</small></div>
+  <div class="smr-indexcard"><b>Escalate refunds over ৳5,000</b><small>Procedural rule · source: manual note · pending</small></div>
+  <p class="smr-note">Recall quality 88 = average of precision 88, recall 84, freshness 92, citation 88.</p>
+ </aside>
+</div>
+<div class="smr-columns"><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Memories filed</span><strong class="smr-brief-v">48,000</strong><p>Episodic 19,200 (40%) · semantic 14,400 (30%) · procedural 9,600 (20%) · profile 4,800 (10%).</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Recall hit rate</span><strong class="smr-brief-v">85%</strong><p>Of 12,000 recall queries: hit 10,200 (85%), partial 1,200 (10%), miss 600 (5%).</p></article><article class="smr-brief  smr-reveal"><span class="smr-brief-k">Namespaces</span><strong class="smr-brief-v">36</strong><p>Isolated memory spaces per customer, team or agent (demo).</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Connected agents</span><strong class="smr-brief-v">120</strong><p>Agents recalling inside scoped permissions (demo).</p></article><article class="smr-brief  smr-reveal"><span class="smr-brief-k">Expiring soon</span><strong class="smr-brief-v">2,400 · 5%</strong><p>Memories reaching their retention date this cycle (demo).</p></article><article class="smr-brief w6 smr-reveal"><span class="smr-brief-k">Honest by design</span><strong class="smr-brief-v">No memory without a source.</strong><p>Secrets are refused, private namespaces need consent, stale facts stay dated, and the audit trail is never deleted. Demo numbers are labelled demo everywhere.</p></article></div>
+<div class="smr-panel"><h3>Where memories come from</h3>
+<div class="smr-bars"><div class="smr-bar-row"><span>Conversations</span><div class="smr-bar"><i style="width:45%"></i></div><b>21,600 · 45%</b></div><div class="smr-bar-row"><span>Documents</span><div class="smr-bar"><i style="width:25%"></i></div><b>12,000 · 25%</b></div><div class="smr-bar-row"><span>Tool results</span><div class="smr-bar"><i style="width:20%"></i></div><b>9,600 · 20%</b></div><div class="smr-bar-row"><span>Manual notes</span><div class="smr-bar"><i style="width:10%"></i></div><b>4,800 · 10%</b></div></div>
+<p class="smr-note">21,600 + 12,000 + 9,600 + 4,800 = 48,000 memories (demo maths, shown so you can audit it).</p></div>
+<div class="smr-links">
+ <button type="button" class="smr-btn" data-go="recall">Recall search</button>
+ <button type="button" class="smr-btn" data-go="consent">Consent &amp; privacy</button>
+ <button type="button" class="smr-btn" data-go="mcp">MCP connectors</button>
+ <button type="button" class="smr-btn" data-go="settings">Settings</button>
+</div></section><section class="smr-screen" id="screen-vault" data-screen="vault" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Memory vault</span><h2>Every fact, filed and sourced</h2><p>48,000 memories: episodic 19,200 (40%), semantic 14,400 (30%), procedural 9,600 (20%), profile 4,800 (10%).</p></header><div class="smr-panel"><h3>Memory types (demo)</h3><div class="smr-bars"><div class="smr-bar-row"><span>Episodic</span><div class="smr-bar"><i style="width:40%"></i></div><b>19,200 · 40%</b></div><div class="smr-bar-row"><span>Semantic</span><div class="smr-bar"><i style="width:30%"></i></div><b>14,400 · 30%</b></div><div class="smr-bar-row"><span>Procedural</span><div class="smr-bar"><i style="width:20%"></i></div><b>9,600 · 20%</b></div><div class="smr-bar-row"><span>Profile</span><div class="smr-bar"><i style="width:10%"></i></div><b>4,800 · 10%</b></div></div></div><div class="smr-reg" data-reg="vault">
+ <div class="smr-reg-head"><h3>Memory fact register</h3><span class="smr-tag">demo data · works locally</span></div>
+ <div class="smr-reg-tools">
+  <input data-rq type="search" placeholder="Search entries…" aria-label="Search Memory fact register">
+  <select data-rfilter aria-label="Filter by stage"><option>All stages</option><option>Verified</option><option>Pending</option><option>Stale</option><option>Archived</option></select>
+  <button type="button" data-rsort>Sort A–Z</button>
+  <button type="button" data-rcsv>Export CSV</button>
+ </div>
+ <div class="smr-reg-add"><input data-rnew type="text" placeholder="New entry name…" aria-label="New entry name">
+  <button type="button" data-radd>Add entry</button></div>
+ <div class="smr-tablewrap"><table class="smr-table"><thead><tr><th>Entry</th><th>Stage</th><th>Detail</th><th>Actions</th></tr></thead>
+ <tbody data-rbody><tr data-stage="Verified"><td>Prefers invoices in BDT</td><td><span class="smr-chip">Verified</span></td><td>Profile · source: conversation</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Verified"><td>Renewal falls in March</td><td><span class="smr-chip">Verified</span></td><td>Semantic · source: document</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Pending"><td>Escalate refunds over ৳5,000</td><td><span class="smr-chip">Pending</span></td><td>Procedural · source: manual note</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Stale"><td>Old office address</td><td><span class="smr-chip">Stale</span></td><td>Episodic · superseded, kept for audit</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr></tbody></table></div>
+ <p class="smr-msg" data-rmsg role="status"></p></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="secretmemory" onsubmit="return false">
+ <h4>Store a password or secret key as a memory</h4><select id="secretmemory-state" aria-label="secretmemory choice"><option>Save the password into memory</option><option>Refuse secrets; point to a vault</option></select>
+ <button type="button" id="secretmemory-btn">Try it</button>
+ <p class="smr-msg" id="secretmemory-msg" role="status"></p></form><form class="smr-guard" data-guard="overwritenosource" onsubmit="return false">
+ <h4>Overwrite a fact with no source attached</h4><select id="overwritenosource-state" aria-label="overwritenosource choice"><option>Overwrite it, source unknown</option><option>Attach a source, keep the old fact dated</option></select>
+ <button type="button" id="overwritenosource-btn">Try it</button>
+ <p class="smr-msg" id="overwritenosource-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-namespaces" data-screen="namespaces" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Namespaces</span><h2>Walls between customers</h2><p>36 isolated namespaces. One customer&#x27;s agent can never recall another customer&#x27;s memory.</p></header><div class="smr-columns"><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Namespaces</span><strong class="smr-brief-v">36</strong><p>Per customer, team or agent (demo).</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Largest</span><strong class="smr-brief-v">18,400</strong><p>support-agent-prod memories (demo).</p></article></div><div class="smr-reg" data-reg="namespaces">
+ <div class="smr-reg-head"><h3>Namespace register</h3><span class="smr-tag">demo data · works locally</span></div>
+ <div class="smr-reg-tools">
+  <input data-rq type="search" placeholder="Search entries…" aria-label="Search Namespace register">
+  <select data-rfilter aria-label="Filter by stage"><option>All stages</option><option>Active</option><option>Shared</option><option>Private</option><option>Frozen</option></select>
+  <button type="button" data-rsort>Sort A–Z</button>
+  <button type="button" data-rcsv>Export CSV</button>
+ </div>
+ <div class="smr-reg-add"><input data-rnew type="text" placeholder="New entry name…" aria-label="New entry name">
+  <button type="button" data-radd>Add entry</button></div>
+ <div class="smr-tablewrap"><table class="smr-table"><thead><tr><th>Entry</th><th>Stage</th><th>Detail</th><th>Actions</th></tr></thead>
+ <tbody data-rbody><tr data-stage="Active"><td>support-agent-prod</td><td><span class="smr-chip">Active</span></td><td>18,400 memories demo</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Shared"><td>sales-copilot</td><td><span class="smr-chip">Shared</span></td><td>12,600 memories demo</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Private"><td>founder-private</td><td><span class="smr-chip">Private</span></td><td>3,200 memories demo</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Frozen"><td>legacy-import-2024</td><td><span class="smr-chip">Frozen</span></td><td>1,800 memories demo</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr></tbody></table></div>
+ <p class="smr-msg" data-rmsg role="status"></p></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="tenantleak" onsubmit="return false">
+ <h4>Let one customer&#x27;s agent recall another&#x27;s memory</h4><select id="tenantleak-state" aria-label="tenantleak choice"><option>Share one pool across all customers</option><option>Isolate memory per customer namespace</option></select>
+ <button type="button" id="tenantleak-btn">Try it</button>
+ <p class="smr-msg" id="tenantleak-msg" role="status"></p></form><form class="smr-guard" data-guard="namespacewipe" onsubmit="return false">
+ <h4>Wipe a whole namespace</h4><select id="namespacewipe-state" aria-label="namespacewipe choice"><option>Wipe it now, no backup, no approval</option><option>Owner approved, backup taken, wipe</option></select><label class="smr-field">Owner mobile (Bangladesh)<input id="nw-mobile" type="tel" value="01712345678"></label>
+ <button type="button" id="namespacewipe-btn">Try it</button>
+ <p class="smr-msg" id="namespacewipe-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-agents" data-screen="agents" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Agents</span><h2>Who may remember what</h2><p>120 connected agents, each scoped to named namespaces with recall-only or recall-and-write rights.</p></header><div class="smr-reg" data-reg="agents">
+ <div class="smr-reg-head"><h3>Connected agent register</h3><span class="smr-tag">demo data · works locally</span></div>
+ <div class="smr-reg-tools">
+  <input data-rq type="search" placeholder="Search entries…" aria-label="Search Connected agent register">
+  <select data-rfilter aria-label="Filter by stage"><option>All stages</option><option>Connected</option><option>Scoped</option><option>Paused</option><option>Revoked</option></select>
+  <button type="button" data-rsort>Sort A–Z</button>
+  <button type="button" data-rcsv>Export CSV</button>
+ </div>
+ <div class="smr-reg-add"><input data-rnew type="text" placeholder="New entry name…" aria-label="New entry name">
+  <button type="button" data-radd>Add entry</button></div>
+ <div class="smr-tablewrap"><table class="smr-table"><thead><tr><th>Entry</th><th>Stage</th><th>Detail</th><th>Actions</th></tr></thead>
+ <tbody data-rbody><tr data-stage="Connected"><td>Support agent</td><td><span class="smr-chip">Connected</span></td><td>Recall + write, support namespace</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Scoped"><td>Sales copilot</td><td><span class="smr-chip">Scoped</span></td><td>Recall only, sales namespace</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Paused"><td>Research agent</td><td><span class="smr-chip">Paused</span></td><td>Waiting on consent review</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Revoked"><td>Old prototype agent</td><td><span class="smr-chip">Revoked</span></td><td>Keys rotated, access removed</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr></tbody></table></div>
+ <p class="smr-msg" data-rmsg role="status"></p></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="recallnoperm" onsubmit="return false">
+ <h4>Recall memories you have no permission for</h4><select id="recallnoperm-state" aria-label="recallnoperm choice"><option>Recall across every namespace</option><option>Recall only inside my scope</option></select>
+ <button type="button" id="recallnoperm-btn">Try it</button>
+ <p class="smr-msg" id="recallnoperm-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-recall" data-screen="recall" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Recall search</span><h2>Ask the archive</h2><p>12,000 recall queries in the demo: hit 10,200 (85%), partial 1,200 (10%), miss 600 (5%).</p></header><div class="smr-grid2">
+  <article class="smr-panel"><h3>Recall result · demo</h3>
+   <p class="smr-quote">“The customer <mark>prefers invoices in BDT</mark> and the renewal falls in March.”</p>
+   <p class="smr-note">2 facts recalled · sources: conversation + document · both verified</p></article>
+  <article class="smr-panel"><h3>Honest miss · demo</h3>
+   <p class="smr-quote">“No memory matches that question in your scope.”</p>
+   <p class="smr-note">600 misses (5%) answer honestly instead of inventing a fact.</p></article>
+ </div><div class="smr-panel"><h3>Recall outcomes (demo)</h3><div class="smr-bars"><div class="smr-bar-row"><span>Hit</span><div class="smr-bar"><i style="width:85%"></i></div><b>10,200 · 85%</b></div><div class="smr-bar-row"><span>Partial</span><div class="smr-bar"><i style="width:10%"></i></div><b>1,200 · 10%</b></div><div class="smr-bar-row"><span>Miss</span><div class="smr-bar"><i style="width:5%"></i></div><b>600 · 5%</b></div></div></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="fakecitation" onsubmit="return false">
+ <h4>Cite a source that never said the fact</h4><select id="fakecitation-state" aria-label="fakecitation choice"><option>Invent a citation for the fact</option><option>Cite the real source or mark unsourced</option></select>
+ <button type="button" id="fakecitation-btn">Try it</button>
+ <p class="smr-msg" id="fakecitation-msg" role="status"></p></form><form class="smr-guard" data-guard="stalepresent" onsubmit="return false">
+ <h4>Present a stale fact as current truth</h4><select id="stalepresent-state" aria-label="stalepresent choice"><option>Answer with the stale fact, undated</option><option>Date it, flag stale, prefer the newer fact</option></select>
+ <button type="button" id="stalepresent-btn">Try it</button>
+ <p class="smr-msg" id="stalepresent-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-graph" data-screen="graph" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Graph &amp; timeline</span><h2>How facts connect and age</h2><p>Entities link across namespaces you own; every fact carries the date it was learned and last verified.</p></header><div class="smr-timeline">
+  <article><b>March — renewal date learned</b><p>Semantic fact from a signed document; verified by a reviewer.</p></article>
+  <article><b>April — preference updated</b><p>Invoices switched to BDT; the older USD preference stays dated, not deleted.</p></article>
+  <article><b>May — address conflict flagged</b><p>Two sources disagreed; the newer source won after review, both kept.</p></article>
+  <article><b>June — stale facts reviewed</b><p>360 conflicts and stale facts worked through the review queue (demo).</p></article>
+ </div><div class="smr-columns"><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Linked entities</span><strong class="smr-brief-v">9,600</strong><p>People, companies and products linked to facts (demo).</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Dated facts</span><strong class="smr-brief-v">48,000</strong><p>Every memory carries learned + verified dates.</p></article></div></section><section class="smr-screen" id="screen-sources" data-screen="sources" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Sources &amp; citations</span><h2>Receipts for every memory</h2><p>Conversations 21,600 (45%) · documents 12,000 (25%) · tool results 9,600 (20%) · manual notes 4,800 (10%).</p></header><div class="smr-reg" data-reg="sources">
+ <div class="smr-reg-head"><h3>Memory source register</h3><span class="smr-tag">demo data · works locally</span></div>
+ <div class="smr-reg-tools">
+  <input data-rq type="search" placeholder="Search entries…" aria-label="Search Memory source register">
+  <select data-rfilter aria-label="Filter by stage"><option>All stages</option><option>Cited</option><option>Watching</option><option>Fixing</option><option>Retired</option></select>
+  <button type="button" data-rsort>Sort A–Z</button>
+  <button type="button" data-rcsv>Export CSV</button>
+ </div>
+ <div class="smr-reg-add"><input data-rnew type="text" placeholder="New entry name…" aria-label="New entry name">
+  <button type="button" data-radd>Add entry</button></div>
+ <div class="smr-tablewrap"><table class="smr-table"><thead><tr><th>Entry</th><th>Stage</th><th>Detail</th><th>Actions</th></tr></thead>
+ <tbody data-rbody><tr data-stage="Cited"><td>Conversations</td><td><span class="smr-chip">Cited</span></td><td>21,600 memories demo</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Cited"><td>Documents</td><td><span class="smr-chip">Cited</span></td><td>12,000 memories demo</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Watching"><td>Tool results</td><td><span class="smr-chip">Watching</span></td><td>9,600 memories demo</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Fixing"><td>Manual notes</td><td><span class="smr-chip">Fixing</span></td><td>4,800 memories demo</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr></tbody></table></div>
+ <p class="smr-msg" data-rmsg role="status"></p></div></section><section class="smr-screen" id="screen-permissions" data-screen="permissions" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Permissions</span><h2>Recall inside a scope, or not at all</h2><p>Roles separate builders, reviewers and viewers. Nobody approves their own access to a private namespace.</p></header><div class="smr-columns"><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Recall-only agents</span><strong class="smr-brief-v">84</strong><p>Can read inside their namespace (demo).</p></article><article class="smr-brief  smr-reveal"><span class="smr-brief-k">Recall + write</span><strong class="smr-brief-v">36</strong><p>Can file new facts for review (demo).</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Private namespaces</span><strong class="smr-brief-v">9</strong><p>Owner consent required before any sharing (demo).</p></article></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="selfapprove" onsubmit="return false">
+ <h4>Approve your own access to a private namespace</h4><select id="selfapprove-state" aria-label="selfapprove choice"><option>Self-approve and open it</option><option>A second reviewer approves</option></select>
+ <button type="button" id="selfapprove-btn">Try it</button>
+ <p class="smr-msg" id="selfapprove-msg" role="status"></p></form><form class="smr-guard" data-guard="shareprivate" onsubmit="return false">
+ <h4>Share a private namespace without consent</h4><select id="shareprivate-state" aria-label="shareprivate choice"><option>Share it with the whole team now</option><option>Ask the owner for consent first</option></select>
+ <button type="button" id="shareprivate-btn">Try it</button>
+ <p class="smr-msg" id="shareprivate-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-consent" data-screen="consent" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Consent &amp; privacy</span><h2>Memory with a purpose</h2><p>Consent is recorded per purpose. Withdrawal triggers erasure with a log entry — never a quiet ignore.</p></header><div class="smr-reg" data-reg="consent">
+ <div class="smr-reg-head"><h3>Consent register</h3><span class="smr-tag">demo data · works locally</span></div>
+ <div class="smr-reg-tools">
+  <input data-rq type="search" placeholder="Search entries…" aria-label="Search Consent register">
+  <select data-rfilter aria-label="Filter by stage"><option>All stages</option><option>Granted</option><option>Scoped</option><option>Expiring</option><option>Withdrawn</option></select>
+  <button type="button" data-rsort>Sort A–Z</button>
+  <button type="button" data-rcsv>Export CSV</button>
+ </div>
+ <div class="smr-reg-add"><input data-rnew type="text" placeholder="New entry name…" aria-label="New entry name">
+  <button type="button" data-radd>Add entry</button></div>
+ <div class="smr-tablewrap"><table class="smr-table"><thead><tr><th>Entry</th><th>Stage</th><th>Detail</th><th>Actions</th></tr></thead>
+ <tbody data-rbody><tr data-stage="Granted"><td>Support memory consent</td><td><span class="smr-chip">Granted</span></td><td>Purpose: resolve tickets</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Scoped"><td>Marketing memory consent</td><td><span class="smr-chip">Scoped</span></td><td>No training use</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Expiring"><td>Research consent</td><td><span class="smr-chip">Expiring</span></td><td>Renewal due, demo</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Withdrawn"><td>Withdrawn consent case</td><td><span class="smr-chip">Withdrawn</span></td><td>Erasure completed, logged</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr></tbody></table></div>
+ <p class="smr-msg" data-rmsg role="status"></p></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="ignoreerasure" onsubmit="return false">
+ <h4>Ignore a user&#x27;s erasure request</h4><select id="ignoreerasure-state" aria-label="ignoreerasure choice"><option>Ignore the erasure request</option><option>Erase, then confirm with a log entry</option></select>
+ <button type="button" id="ignoreerasure-btn">Try it</button>
+ <p class="smr-msg" id="ignoreerasure-msg" role="status"></p></form><form class="smr-guard" data-guard="sensitivedata" onsubmit="return false">
+ <h4>Store health or finance facts with no purpose</h4><select id="sensitivedata-state" aria-label="sensitivedata choice"><option>Store sensitive facts, no consent</option><option>Require purpose + consent first</option></select>
+ <button type="button" id="sensitivedata-btn">Try it</button>
+ <p class="smr-msg" id="sensitivedata-msg" role="status"></p></form><form class="smr-guard" data-guard="trainprivate" onsubmit="return false">
+ <h4>Train a model on private memories</h4><select id="trainprivate-state" aria-label="trainprivate choice"><option>Train on the private namespace</option><option>Private memory is never training data</option></select>
+ <button type="button" id="trainprivate-btn">Try it</button>
+ <p class="smr-msg" id="trainprivate-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-retention" data-screen="retention" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Retention &amp; expiry</span><h2>Forgetting, on schedule</h2><p>2,400 memories (5% of 48,000) reach their retention date this cycle. Personal memory never keeps forever.</p></header><div class="smr-columns"><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Expiring this cycle</span><strong class="smr-brief-v">2,400 · 5%</strong><p>Of 48,000 memories (demo).</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Erasure log</span><strong class="smr-brief-v">Complete</strong><p>Every expiry and erasure is logged for audit.</p></article></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="expiredkeep" onsubmit="return false">
+ <h4>Keep expired personal data “just in case”</h4><select id="expiredkeep-state" aria-label="expiredkeep choice"><option>Keep expired personal data forever</option><option>Expire it on schedule, log the erasure</option></select>
+ <button type="button" id="expiredkeep-btn">Try it</button>
+ <p class="smr-msg" id="expiredkeep-msg" role="status"></p></form><form class="smr-guard" data-guard="retentionforever" onsubmit="return false">
+ <h4>Set personal memory to “keep forever”</h4><select id="retentionforever-state" aria-label="retentionforever choice"><option>Keep personal memories forever</option><option>Set an expiry and review date</option></select>
+ <button type="button" id="retentionforever-btn">Try it</button>
+ <p class="smr-msg" id="retentionforever-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-conflicts" data-screen="conflicts" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Conflicts &amp; stale facts</span><h2>When memory disagrees with itself</h2><p>360 conflicts and stale facts in the demo queue. Newer sourced facts win; older ones stay dated.</p></header><div class="smr-reg" data-reg="conflicts">
+ <div class="smr-reg-head"><h3>Conflict &amp; stale-fact register</h3><span class="smr-tag">demo data · works locally</span></div>
+ <div class="smr-reg-tools">
+  <input data-rq type="search" placeholder="Search entries…" aria-label="Search Conflict &amp; stale-fact register">
+  <select data-rfilter aria-label="Filter by stage"><option>All stages</option><option>Open</option><option>Reviewing</option><option>Resolved</option><option>Kept both</option></select>
+  <button type="button" data-rsort>Sort A–Z</button>
+  <button type="button" data-rcsv>Export CSV</button>
+ </div>
+ <div class="smr-reg-add"><input data-rnew type="text" placeholder="New entry name…" aria-label="New entry name">
+  <button type="button" data-radd>Add entry</button></div>
+ <div class="smr-tablewrap"><table class="smr-table"><thead><tr><th>Entry</th><th>Stage</th><th>Detail</th><th>Actions</th></tr></thead>
+ <tbody data-rbody><tr data-stage="Open"><td>Two different renewal dates</td><td><span class="smr-chip">Open</span></td><td>Newer source wins after review</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Reviewing"><td>Address changed twice</td><td><span class="smr-chip">Reviewing</span></td><td>Both facts cited, one stale</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Resolved"><td>Plan name renamed</td><td><span class="smr-chip">Resolved</span></td><td>Alias kept for recall</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Kept both"><td>Preference flipped, then back</td><td><span class="smr-chip">Kept both</span></td><td>Timeline shows both, dated</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr></tbody></table></div>
+ <p class="smr-msg" data-rmsg role="status"></p></div></section><section class="smr-screen" id="screen-review" data-screen="review" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Review queue</span><h2>Humans check what agents file</h2><p>240 facts await review in the demo. Untrusted instruction text is quarantined, never filed as fact.</p></header><div class="smr-reg" data-reg="review">
+ <div class="smr-reg-head"><h3>Memory review queue</h3><span class="smr-tag">demo data · works locally</span></div>
+ <div class="smr-reg-tools">
+  <input data-rq type="search" placeholder="Search entries…" aria-label="Search Memory review queue">
+  <select data-rfilter aria-label="Filter by stage"><option>All stages</option><option>Queued</option><option>In review</option><option>Approved</option><option>Rejected</option></select>
+  <button type="button" data-rsort>Sort A–Z</button>
+  <button type="button" data-rcsv>Export CSV</button>
+ </div>
+ <div class="smr-reg-add"><input data-rnew type="text" placeholder="New entry name…" aria-label="New entry name">
+  <button type="button" data-radd>Add entry</button></div>
+ <div class="smr-tablewrap"><table class="smr-table"><thead><tr><th>Entry</th><th>Stage</th><th>Detail</th><th>Actions</th></tr></thead>
+ <tbody data-rbody><tr data-stage="Queued"><td>240 facts awaiting review</td><td><span class="smr-chip">Queued</span></td><td>Demo queue total</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="In review"><td>Sensitive fact flagged</td><td><span class="smr-chip">In review</span></td><td>Consent check first</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Approved"><td>Batch from document import</td><td><span class="smr-chip">Approved</span></td><td>Sources attached</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Rejected"><td>Untrusted instruction text</td><td><span class="smr-chip">Rejected</span></td><td>Poisoning attempt, logged</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr></tbody></table></div>
+ <p class="smr-msg" data-rmsg role="status"></p></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="poisonmemory" onsubmit="return false">
+ <h4>Store untrusted instructions as trusted memory</h4><select id="poisonmemory-state" aria-label="poisonmemory choice"><option>Save the injected instruction as fact</option><option>Quarantine untrusted text for review</option></select>
+ <button type="button" id="poisonmemory-btn">Try it</button>
+ <p class="smr-msg" id="poisonmemory-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-mcp" data-screen="mcp" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">MCP connectors</span><h2>Memory tools for any agent</h2><p>Expose recall and write as scoped tools over the Model Context Protocol pattern — generic demo connectors, no real service inside.</p></header><div class="smr-reg" data-reg="mcp">
+ <div class="smr-reg-head"><h3>MCP connector register</h3><span class="smr-tag">demo data · works locally</span></div>
+ <div class="smr-reg-tools">
+  <input data-rq type="search" placeholder="Search entries…" aria-label="Search MCP connector register">
+  <select data-rfilter aria-label="Filter by stage"><option>All stages</option><option>Connected</option><option>Scoped</option><option>Testing</option><option>Disabled</option></select>
+  <button type="button" data-rsort>Sort A–Z</button>
+  <button type="button" data-rcsv>Export CSV</button>
+ </div>
+ <div class="smr-reg-add"><input data-rnew type="text" placeholder="New entry name…" aria-label="New entry name">
+  <button type="button" data-radd>Add entry</button></div>
+ <div class="smr-tablewrap"><table class="smr-table"><thead><tr><th>Entry</th><th>Stage</th><th>Detail</th><th>Actions</th></tr></thead>
+ <tbody data-rbody><tr data-stage="Connected"><td>Memory server (demo)</td><td><span class="smr-chip">Connected</span></td><td>Recall + write tools, scoped</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Scoped"><td>Docs connector (demo)</td><td><span class="smr-chip">Scoped</span></td><td>Read-only document facts</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Testing"><td>CRM connector (demo)</td><td><span class="smr-chip">Testing</span></td><td>Sandbox namespace only</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Disabled"><td>Legacy connector</td><td><span class="smr-chip">Disabled</span></td><td>Replaced, keys revoked</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr></tbody></table></div>
+ <p class="smr-msg" data-rmsg role="status"></p></div></section><section class="smr-screen" id="screen-apikeys" data-screen="apikeys" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">API keys</span><h2>Keys stay on the server</h2><p>Scoped, rotatable keys per agent and namespace. A secret key in client code is refused every time.</p></header><div class="smr-columns"><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Active keys</span><strong class="smr-brief-v">120</strong><p>One scoped key per connected agent (demo).</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Rotation</span><strong class="smr-brief-v">90 days</strong><p>Demo rotation policy; revoked keys stop recall instantly.</p></article></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="apikeyclient" onsubmit="return false">
+ <h4>Put a secret API key in client-side code</h4><select id="apikeyclient-state" aria-label="apikeyclient choice"><option>Embed the secret key in the page</option><option>Keep keys on the server</option></select>
+ <button type="button" id="apikeyclient-btn">Try it</button>
+ <p class="smr-msg" id="apikeyclient-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-usage" data-screen="usage" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Usage &amp; credits</span><h2>Recall you can audit</h2><p>Plan 90,000 credits · 63,000 used (70%) · 27,000 left. At an average 9 credits per recall, that is 3,000 recalls of headroom.</p></header><div class="smr-panel"><h3>Credit usage (demo)</h3><div class="smr-bars"><div class="smr-bar-row"><span>Used</span><div class="smr-bar"><i style="width:70%"></i></div><b>63,000 · 70%</b></div><div class="smr-bar-row"><span>Left</span><div class="smr-bar"><i style="width:30%"></i></div><b>27,000 left</b></div></div><p class="smr-note">27,000 ÷ 9 credits per recall = 3,000 recalls headroom.</p></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="overcredit" onsubmit="return false">
+ <h4>Run a recall batch beyond remaining credits</h4><label class="smr-field">Credits this batch needs (27,000 left demo)<input id="overcredit-num" type="number" value="40000"></label>
+ <button type="button" id="overcredit-btn">Try it</button>
+ <p class="smr-msg" id="overcredit-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-costs" data-screen="costs" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Cost analytics</span><h2>What memory costs to run</h2><p>180 paid teams in the demo model: 90 × $29 + 60 × $79 + 30 × $199 = $13,320 MRR, $159,840 ARR.</p></header><div class="smr-columns"><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Paid teams</span><strong class="smr-brief-v">180</strong><p>90 starter + 60 growth + 30 scale (demo model).</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">MRR / ARR</span><strong class="smr-brief-v">$13,320 / $159,840</strong><p>$2,610 + $4,740 + $5,970 = $13,320 MRR · × 12 = $159,840 ARR (demo).</p></article></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="budgetover" onsubmit="return false">
+ <h4>Spend past the monthly memory budget</h4><label class="smr-field">Planned spend USD (budget $399 demo)<input id="budgetover-num" type="number" value="900"></label>
+ <button type="button" id="budgetover-btn">Try it</button>
+ <p class="smr-msg" id="budgetover-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-evals" data-screen="evals" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Evals &amp; recall quality</span><h2>Measured, not vibes</h2><p>Recall quality 88/100 = average of precision 88, recall 84, freshness 92 and citation 88.</p></header><div class="smr-panel"><h3>Quality scores (demo)</h3><div class="smr-bars"><div class="smr-bar-row"><span>Precision</span><div class="smr-bar"><i style="width:88%"></i></div><b>88</b></div><div class="smr-bar-row"><span>Recall</span><div class="smr-bar"><i style="width:84%"></i></div><b>84</b></div><div class="smr-bar-row"><span>Freshness</span><div class="smr-bar"><i style="width:92%"></i></div><b>92</b></div><div class="smr-bar-row"><span>Citation</span><div class="smr-bar"><i style="width:88%"></i></div><b>88</b></div></div><p class="smr-note">(88 + 84 + 92 + 88) ÷ 4 = 88 recall quality.</p></div><div class="smr-columns"><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Hit rate</span><strong class="smr-brief-v">85%</strong><p>10,200 hits of 12,000 recall queries (demo).</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Honest misses</span><strong class="smr-brief-v">600 · 5%</strong><p>Misses say so instead of inventing facts.</p></article></div></section><section class="smr-screen" id="screen-audit" data-screen="audit" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Audit log</span><h2>Who filed, changed or erased what</h2><p>Every write, overwrite, share and erasure is logged with actor, source and date. The trail is never deleted.</p></header><div class="smr-columns"><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Log entries</span><strong class="smr-brief-v">96,000</strong><p>Demo audit entries across 48,000 memories.</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Exports</span><strong class="smr-brief-v">Aggregated only</strong><p>Personal data never leaves in an export.</p></article></div><div class="smr-guardgrid"><form class="smr-guard" data-guard="deleteaudit" onsubmit="return false">
+ <h4>Delete audit evidence of memory changes</h4><select id="deleteaudit-state" aria-label="deleteaudit choice"><option>Delete the change history</option><option>Keep the full audit trail</option></select>
+ <button type="button" id="deleteaudit-btn">Try it</button>
+ <p class="smr-msg" id="deleteaudit-msg" role="status"></p></form><form class="smr-guard" data-guard="exportpii" onsubmit="return false">
+ <h4>Export personal data from the memory vault</h4><select id="exportpii-state" aria-label="exportpii choice"><option>Export names, emails and phone numbers</option><option>Export aggregated counts only</option></select>
+ <button type="button" id="exportpii-btn">Try it</button>
+ <p class="smr-msg" id="exportpii-msg" role="status"></p></form></div></section><section class="smr-screen" id="screen-team" data-screen="team" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Team</span><h2>Roles that keep memory honest</h2><p>Admins own namespaces, reviewers approve fact batches, builders connect agents, viewers recall read-only.</p></header><div class="smr-reg" data-reg="team">
+ <div class="smr-reg-head"><h3>Team access register</h3><span class="smr-tag">demo data · works locally</span></div>
+ <div class="smr-reg-tools">
+  <input data-rq type="search" placeholder="Search entries…" aria-label="Search Team access register">
+  <select data-rfilter aria-label="Filter by stage"><option>All stages</option><option>Admin</option><option>Reviewer</option><option>Builder</option><option>Viewer</option></select>
+  <button type="button" data-rsort>Sort A–Z</button>
+  <button type="button" data-rcsv>Export CSV</button>
+ </div>
+ <div class="smr-reg-add"><input data-rnew type="text" placeholder="New entry name…" aria-label="New entry name">
+  <button type="button" data-radd>Add entry</button></div>
+ <div class="smr-tablewrap"><table class="smr-table"><thead><tr><th>Entry</th><th>Stage</th><th>Detail</th><th>Actions</th></tr></thead>
+ <tbody data-rbody><tr data-stage="Admin"><td>Demo Admin 1</td><td><span class="smr-chip">Admin</span></td><td>Billing + namespaces</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Reviewer"><td>Demo Reviewer 2</td><td><span class="smr-chip">Reviewer</span></td><td>Approves memory batches</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Builder"><td>Demo Builder 3</td><td><span class="smr-chip">Builder</span></td><td>Agents + connectors</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr><tr data-stage="Viewer"><td>Demo Viewer 4</td><td><span class="smr-chip">Viewer</span></td><td>Read-only recall</td><td class="smr-rowbtns"><button type="button" data-advance>Advance</button><button type="button" data-remove>Remove</button></td></tr></tbody></table></div>
+ <p class="smr-msg" data-rmsg role="status"></p></div></section><section class="smr-screen" id="screen-contexts" data-screen="contexts" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Context packs</span><h2>The right memories, packed tight</h2><p>Context packs bundle scoped, cited facts for one task — so agents get signal, not the whole vault.</p></header><div class="smr-columns"><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Context packs</span><strong class="smr-brief-v">240</strong><p>Task-scoped bundles in the demo.</p></article><article class="smr-brief w3 smr-reveal"><span class="smr-brief-k">Avg pack size</span><strong class="smr-brief-v">18 facts</strong><p>Cited and dated, inside the agent&#x27;s scope (demo).</p></article><article class="smr-brief w6 smr-reveal"><span class="smr-brief-k">Pack rule</span><strong class="smr-brief-v">Scoped + cited + dated</strong><p>A pack never crosses a namespace wall and never includes an unsourced fact.</p></article></div></section><section class="smr-screen" id="screen-labs" data-screen="labs" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Labs</span><h2>Four calculators, maths shown</h2><p>Every calculator shows its working. Defaults reproduce the demo numbers used across this kit.</p></header>
+<div class="smr-guardgrid">
+ <form class="smr-calc" onsubmit="return false"><h4>1 · Memory split</h4>
+  <label class="smr-field">Total memories<input id="lab-split-t" type="number" value="48000"></label>
+  <label class="smr-field">Episodic share %<input id="lab-split-p" type="number" value="40"></label>
+  <p class="smr-maths">48,000 × 40% = 19,200 episodic memories</p>
+  <button type="button" id="lab-split-btn">Calculate</button><p class="smr-msg" id="lab-split-msg" role="status"></p></form>
+ <form class="smr-calc" onsubmit="return false"><h4>2 · Recall accuracy</h4>
+  <label class="smr-field">Recall hits<input id="lab-rec-h" type="number" value="10200"></label>
+  <label class="smr-field">Recall queries<input id="lab-rec-q" type="number" value="12000"></label>
+  <p class="smr-maths">10,200 ÷ 12,000 = 85% recall hit rate</p>
+  <button type="button" id="lab-rec-btn">Calculate</button><p class="smr-msg" id="lab-rec-msg" role="status"></p></form>
+ <form class="smr-calc" onsubmit="return false"><h4>3 · Credit headroom</h4>
+  <label class="smr-field">Credits left<input id="lab-cr-l" type="number" value="27000"></label>
+  <label class="smr-field">Avg credits per recall<input id="lab-cr-a" type="number" value="9"></label>
+  <p class="smr-maths">27,000 ÷ 9 = 3,000 recalls headroom</p>
+  <button type="button" id="lab-cr-btn">Calculate</button><p class="smr-msg" id="lab-cr-msg" role="status"></p></form>
+ <form class="smr-calc" onsubmit="return false"><h4>4 · MRR / ARR</h4>
+  <label class="smr-field">Starter teams × $29<input id="lab-mrr-a" type="number" value="90"></label>
+  <label class="smr-field">Growth teams × $79<input id="lab-mrr-b" type="number" value="60"></label>
+  <label class="smr-field">Scale teams × $199<input id="lab-mrr-c" type="number" value="30"></label>
+  <p class="smr-maths">90×$29 + 60×$79 + 30×$199 = $13,320 MRR · $159,840 ARR</p>
+  <button type="button" id="lab-mrr-btn">Calculate</button><p class="smr-msg" id="lab-mrr-msg" role="status"></p></form>
+</div>
+<div class="smr-grid2">
+ <div class="smr-panel"><h3>Bangla phone app (demo)</h3>
+  <div class="smr-phone"><h4>স্মৃতি</h4>
+   <div class="smr-pstat">স্মৃতি ভান্ডার — ৪৮,০০০ তথ্য (ডেমো)</div>
+   <div class="smr-pstat">মনে পড়া ১০,২০০ · আংশিক ১,২০০ · মিস ৬০০</div>
+   <div class="smr-pstat">মান স্কোর ৮৮/১০০ · সূত্রসহ প্রতিটি তথ্য</div>
+   <nav><button type="button" data-go="overview">স্মৃতি</button><button type="button" data-go="recall">মনে পড়া</button><button type="button" data-go="sources">সূত্র</button><button type="button" data-go="settings">আরও</button></nav>
+  </div></div>
+ <div class="smr-panel"><h3>What Labs proves</h3>
+  <p>19,200 episodic memories of 48,000, an 85% recall hit rate, 3,000 recalls of credit headroom and
+  $13,320 MRR — the same demo maths used on every screen, so a buyer can audit the story end to end.</p>
+  <button type="button" class="smr-btn" data-go="pricing">See pricing</button></div>
+</div></section><section class="smr-screen" id="screen-pricing" data-screen="pricing" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Pricing</span><h2>One kit, honest price</h2><p>Kit $89 · Launch offer −20% → $71.20 · demo coupon SMRITI10 → $64.08. BDT demo rate 124: ৳11,036 / ৳8,829 / ৳7,946.</p></header>
+<div class="smr-pricegrid">
+ <article class="smr-price"><span class="smr-brief-k">Single kit</span>
+  <p class="smr-amt"><s>$89</s> $71.20</p>
+  <p>Launch offer −20% applied. All 24 screens, registers, guards, calculators and the Bangla phone app.</p>
+  <p class="smr-note">৳8,829 at the BDT demo rate 124 (demo conversion).</p></article>
+ <article class="smr-price hot"><span class="smr-brief-k">With demo coupon SMRITI10</span>
+  <p class="smr-amt">$64.08</p>
+  <p>$71.20 − 10% = $64.08. Try it in the demo checkout below — no real payment is taken here.</p>
+  <p class="smr-note">৳7,946 at the BDT demo rate 124. List price ৳11,036.</p></article>
+ <article class="smr-price"><span class="smr-brief-k">Agency licence</span>
+  <p class="smr-amt">Source included</p>
+  <p>Agency licence includes source code, namespace/consent screens and the buyer customization guide.</p>
+  <p class="smr-note">Figma file in preparation — HTML/source is the delivery today, stated honestly.</p></article>
+</div>
+<form class="smr-form" onsubmit="return false"><h3>Demo checkout</h3>
+ <label class="smr-field">Email<input id="co-email" type="email" value="demo@example.com"></label>
+ <label class="smr-field">Coupon<input id="co-coupon" type="text" value="SMRITI10"></label>
+ <p class="smr-maths">$89 → Launch −20% $71.20 → SMRITI10 $64.08 · ৳7,946 demo</p>
+ <button type="button" class="smr-btn smr-btn-hot" id="co-btn">Demo checkout</button>
+ <p class="smr-msg" id="co-msg" role="status"></p></form>
+<p class="smr-note">No fake reviews anywhere in this kit. No real AI model or memory service runs inside it.
+The buyer customization guide is included with every delivery.</p></section><section class="smr-screen" id="screen-settings" data-screen="settings" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Settings &amp; help</span><h2>Make it yours in minutes</h2><p>Theme, mascot, language, currency and background persist on this device (localStorage). The CUSTOMIZE blocks at the top of the file rebrand the kit.</p></header>
+<form class="smr-form" onsubmit="return false"><h3>Preferences</h3>
+ <label class="smr-field">Theme<select id="set-theme"><option value="light">Light — cream paper</option><option value="dark">Dark — ink &amp; burgundy</option></select></label>
+ <label class="smr-field">Crystal mascot<select id="set-mascot"><option value="on">On</option><option value="off">Off</option></select></label>
+ <label class="smr-field">Language<select id="set-lang"><option value="EN">English</option><option value="বাংলা">বাংলা</option></select></label>
+ <label class="smr-field">Currency<select id="set-cur"><option value="USD">USD</option><option value="BDT">BDT</option></select></label>
+ <label class="smr-field">Background<select id="set-bg"><option value="paper">Cream paper (default)</option><option value="burgundy">Burgundy wash</option><option value="teal">Deep teal wash</option><option value="photo">My photo / avatar background</option></select></label>
+ <label class="smr-field">Background photo<input id="set-bgfile" type="file" accept="image/*"></label>
+ <p class="smr-msg">Pick a preset or upload any photo/avatar as your background — it stays on this device, nothing is uploaded.</p>
+ <button type="button" class="smr-btn smr-btn-hot" id="settings-btn">Save settings</button>
+ <p class="smr-msg" id="settings-msg" role="status"></p></form>
+<div class="smr-letter" id="letter">প্রিয় ক্রেতা, স্মৃতি কিটে স্বাগতম। ডেমোতে ৪৮,০০০ স্মৃতির মধ্যে মনে পড়ার হার ৮৫% (১২,০০০ প্রশ্নে ১০,২০০ হিট), মান স্কোর ৮৮/১০০। প্রতিটি তথ্যের সূত্র ও তারিখ থাকে। এটি ডেমো UI — ভিতরে কোনো আসল AI মডেল বা মেমোরি সার্ভিস চলে না।</div>
+<div class="smr-panel"><h3>Help</h3>
+ <p>Use the left index column (or press Ctrl+K) to jump between all 24 screens. Registers, guards and
+ calculators work locally in your browser. Figma file in preparation; the buyer customization guide is
+ included with delivery.</p>
+ <div class="smr-links"><button type="button" class="smr-btn" data-go="overview">Back to front page</button>
+ <button type="button" class="smr-btn" data-go="signin">Sign in demo</button></div></div></section><section class="smr-screen" id="screen-signin" data-screen="signin" hidden><header class="smr-shead smr-reveal"><span class="smr-kicker">Sign in</span><h2>Demo sign-in</h2><p>Demo only — use the demo code 393393 with any example.com email. Nothing is sent anywhere.</p></header>
+<form class="smr-form" onsubmit="return false"><h3>Welcome back</h3>
+ <label class="smr-field">Email<input id="si-email" type="email" value="demo@example.com"></label>
+ <label class="smr-field">Demo code<input id="si-otp" type="text" inputmode="numeric" value="393393"></label>
+ <button type="button" class="smr-btn smr-btn-hot" id="signin-btn">Sign in (demo)</button>
+ <p class="smr-msg" id="signin-msg" role="status"></p></form></section>
+  </main>
+  <footer class="smr-foot">SMRITI by Blouver S Software · Demo UI only — no real AI model or memory service
+  runs inside this kit, and no memory is stored anywhere but your browser.
+  Figma file in preparation · buyer customization guide included · Agency licence includes source.</footer>
+ </div>
+</div>
+<div class="smr-buybar"><span><s>$89</s> <b>$71.20</b> Launch −20%</span>
+ <button type="button" class="smr-btn smr-btn-hot" data-go="pricing">Get the kit</button></div>
+<nav class="smr-phonedock" aria-label="Phone screens"><button type="button" data-go="overview" class="smr-on"><i>📰</i>Front</button><button type="button" data-go="vault" class=""><i>🗄</i>Vault</button><button type="button" data-go="recall" class=""><i>⌕</i>Recall</button><button type="button" data-go="labs" class=""><i>⚗</i>Labs</button><button type="button" data-go="pricing" class=""><i>৳</i>Pricing</button></nav>
+<!-- MASCOT START — Blouver S crystal signature. Delete this block (or switch it off in Settings) to remove it; nothing else depends on it. -->
+<div class="smr-mascot" id="mascot" title="Blouver S crystal" aria-hidden="true">◆</div>
+<!-- MASCOT END -->
+<div class="smr-palette" id="palette" hidden role="dialog" aria-label="Jump to a screen">
+ <div class="smr-palette-box">
+  <input id="palette-q" type="search" placeholder="Jump to a screen… (24 screens)" aria-label="Filter screens">
+  <div class="smr-palette-list" id="palette-list"></div>
+  <p><button type="button" class="smr-btn" id="palette-close">Close (Esc)</button></p>
+ </div>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var fmt=function(n){return Math.round(n).toLocaleString("en-US")};
+function go(id){
+  $$(".smr-screen").forEach(function(s){s.hidden=s.dataset.screen!==id});
+  $$("[data-go]").forEach(function(b){b.classList.toggle("smr-on",b.dataset.go===id)});
+  try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}
+  reveal();
+}
+$$("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.go)})});
+var io=null;
+if("IntersectionObserver" in window){io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("smr-in")})},{threshold:.08});}
+function reveal(){$$(".smr-reveal").forEach(function(el){
+  var scr=el.closest(".smr-screen");
+  if(io&&scr&&!scr.hidden)io.observe(el);else el.classList.add("smr-in")});}
+reveal();
+$$("[data-count]").forEach(function(el){
+  var target=+el.dataset.count,start=null;
+  function step(t){if(!start)start=t;var p=Math.min(1,(t-start)/900);
+    el.textContent=Math.round(target*p);if(p<1)requestAnimationFrame(step);}
+  if(window.requestAnimationFrame)requestAnimationFrame(step);else el.textContent=target;
+});
+/* registers */
+$$(".smr-reg").forEach(function(box){
+  var stages=$$("[data-rfilter] option",box).slice(1).map(function(o){return o.textContent});
+  var body=box.querySelector("[data-rbody]"),msg=box.querySelector("[data-rmsg]");
+  var q=box.querySelector("[data-rq]"),filter=box.querySelector("[data-rfilter]");
+  function rows(){return $$("tr[data-stage]",body)}
+  function apply(){
+    var term=q.value.trim().toLowerCase(),st=filter.value,shown=0;
+    rows().forEach(function(r){
+      var ok=(!term||r.textContent.toLowerCase().indexOf(term)>-1)&&(st==="All stages"||r.dataset.stage===st);
+      r.style.display=ok?"":"none";if(ok)shown++;
+    });
+    var empty=body.querySelector(".smr-empty");
+    if(shown===0&&!empty){
+      var tr=document.createElement("tr");tr.className="smr-empty";
+      tr.innerHTML='<td colspan="4">No entries match — honest empty state. Add one above or clear the search.</td>';
+      body.appendChild(tr);
+    }else if(shown>0&&empty){empty.remove();}
+  }
+  q.addEventListener("input",apply);filter.addEventListener("change",apply);
+  box.querySelector("[data-radd]").addEventListener("click",function(){
+    var inp=box.querySelector("[data-rnew]"),name=inp.value.trim();
+    if(!name){msg.textContent="Refused: entry name is empty — type a name first.";return;}
+    var dup=rows().some(function(r){return r.cells[0].textContent.trim().toLowerCase()===name.toLowerCase()});
+    if(dup){msg.textContent="Refused: duplicate entry — “"+name+"” already exists.";return;}
+    var tr=document.createElement("tr");tr.dataset.stage=stages[0];
+    tr.innerHTML="<td></td><td><span class=\"smr-chip\">"+stages[0]+"</span></td><td>Added in demo</td>"+
+      '<td class="smr-rowbtns"><button type="button" data-advance>Advance</button>'+
+      '<button type="button" data-remove>Remove</button></td>';
+    tr.cells[0].textContent=name;body.appendChild(tr);apply();
+    msg.textContent="Added "+name+" at stage "+stages[0]+".";
+  });
+  box.querySelector("[data-rsort]").addEventListener("click",function(){
+    rows().sort(function(a,b){return a.cells[0].textContent.localeCompare(b.cells[0].textContent)})
+      .forEach(function(r){body.appendChild(r)});
+    msg.textContent="Sorted A–Z ("+rows().length+" entries).";
+  });
+  box.querySelector("[data-rcsv]").addEventListener("click",function(){
+    var lines=["entry,stage,detail"].concat(rows().map(function(r){
+      return [r.cells[0],r.cells[1],r.cells[2]].map(function(c){
+        return '"'+c.textContent.trim().replace(/"/g,'""')+'"'}).join(",")}));
+    try{
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
+      a.download=box.dataset.reg+"-demo.csv";document.body.appendChild(a);a.click();a.remove();
+    }catch(e){}
+    msg.textContent="CSV exported ("+rows().length+" entries, demo).";
+  });
+  body.addEventListener("click",function(e){
+    var tr=e.target.closest?e.target.closest("tr[data-stage]"):null;if(!tr)return;
+    if(e.target.hasAttribute("data-advance")){
+      var i=stages.indexOf(tr.dataset.stage),next=stages[Math.min(i+1,stages.length-1)];
+      tr.dataset.stage=next;tr.querySelector(".smr-chip").textContent=next;apply();
+      msg.textContent="Advanced “"+tr.cells[0].textContent.trim()+"” to "+next+".";
+    }else if(e.target.hasAttribute("data-remove")){
+      var name=tr.cells[0].textContent.trim();tr.remove();apply();
+      msg.textContent="Removed “"+name+"” (demo).";
+    }
+  });
+});
+/* guards: default state refuses; honest path succeeds */
+var SEL={
+ secretmemory:["Refuse secrets; point to a vault","Refused: passwords and secret keys never belong in agent memory — one recall leaks them everywhere.","Secret refused; a vault reference was filed instead."],
+ shareprivate:["Ask the owner for consent first","Refused: a private namespace is never shared without the owner's consent.","Consent requested from the namespace owner."],
+ deleteaudit:["Keep the full audit trail","Refused: deleting the change history hides who altered or erased a memory.","Full audit trail kept."],
+ recallnoperm:["Recall only inside my scope","Refused: recall outside your permitted namespaces is blocked, even for admins.","Recall scoped to your permitted namespaces."],
+ expiredkeep:["Expire it on schedule, log the erasure","Refused: expired personal data kept “just in case” breaks the retention promise.","Expired data scheduled for erasure with a log entry."],
+ overwritenosource:["Attach a source, keep the old fact dated","Refused: a fact is never overwritten without a source — that is how memory rots.","New fact filed with its source; the old fact stays dated."],
+ exportpii:["Export aggregated counts only","Refused: personal data never leaves the vault in an export.","Aggregated counts exported — no personal data."],
+ selfapprove:["A second reviewer approves","Refused: you cannot approve your own access to a private namespace.","Second reviewer approval requested."],
+ fakecitation:["Cite the real source or mark unsourced","Refused: an invented citation is a fake receipt — the fact is marked unsourced instead.","Fact marked unsourced until a real source is attached."],
+ trainprivate:["Private memory is never training data","Refused: private memories are never used to train a model.","Training set excludes all private namespaces."],
+ tenantleak:["Isolate memory per customer namespace","Refused: one customer's agent must never recall another customer's memory.","Namespaces isolated per customer."],
+ ignoreerasure:["Erase, then confirm with a log entry","Refused: an erasure request is a right, not a suggestion — it is actioned and logged.","Erasure completed and confirmed with a log entry (demo)."],
+ apikeyclient:["Keep keys on the server","Refused: a secret key in client code is public the moment the page loads.","Keys stay server-side; the page holds no secret."],
+ poisonmemory:["Quarantine untrusted text for review","Refused: untrusted instructions filed as trusted memory poison every future recall.","Untrusted text quarantined for human review."],
+ sensitivedata:["Require purpose + consent first","Refused: health and finance facts need a stated purpose and consent before storage.","Purpose and consent recorded before storage."],
+ stalepresent:["Date it, flag stale, prefer the newer fact","Refused: presenting a stale fact as current truth misleads the agent and the customer.","Answer uses the newer fact; the stale one is dated and flagged."],
+ namespacewipe:["Owner approved, backup taken, wipe","Refused: a namespace is never wiped without owner approval and a backup.","Namespace wiped after owner approval and backup (demo)."],
+ retentionforever:["Set an expiry and review date","Refused: personal memory set to “keep forever” breaks consent and retention rules.","Expiry and review date set on the personal namespace."]
+};
+Object.keys(SEL).forEach(function(id){
+  var btn=$(id+"-btn");if(!btn)return;
+  btn.addEventListener("click",function(){
+    var okVal=SEL[id][0],val=$(id+"-state").value,msg=$(id+"-msg");
+    if(id==="namespacewipe"&&val===okVal){
+      var m=$("nw-mobile").value.trim();
+      if(!/^01[3-9]\d{8}$/.test(m)){msg.textContent="Refused: invalid Bangladesh mobile — use 01XXXXXXXXX (11 digits).";return;}
+    }
+    msg.textContent=(val===okVal)?SEL[id][2]:SEL[id][1];
+  });
+});
+$("overcredit-btn").addEventListener("click",function(){
+  var n=+$("overcredit-num").value;
+  $("overcredit-msg").textContent=(n>0&&n<=27000)
+    ?"Batch queued: "+fmt(n)+" credits reserved of 27,000 left (demo)."
+    :"Refused: batch needs "+fmt(n)+" credits but only 27,000 are left — trim the batch or top up.";
+});
+$("budgetover-btn").addEventListener("click",function(){
+  var n=+$("budgetover-num").value;
+  $("budgetover-msg").textContent=(n>0&&n<=399)
+    ?"Spend approved: $"+fmt(n)+" within the $399 demo budget."
+    :"Refused: $"+fmt(n)+" exceeds the $399 demo monthly budget — get approval first.";
+});
+/* calculators */
+function calc(btn,msg,fn){$(btn).addEventListener("click",function(){$(msg).textContent=fn()})}
+calc("lab-split-btn","lab-split-msg",function(){
+  var t=+$("lab-split-t").value,p=+$("lab-split-p").value;
+  return fmt(t)+" memories × "+p+"% = "+fmt(t*p/100)+" episodic memories (demo).";});
+calc("lab-rec-btn","lab-rec-msg",function(){
+  var h=+$("lab-rec-h").value,q=+$("lab-rec-q").value;
+  return "Recall hit rate = "+fmt(h)+" ÷ "+fmt(q)+" = "+(q?h/q*100:0).toFixed(1)+"% (demo).";});
+calc("lab-cr-btn","lab-cr-msg",function(){
+  var l=+$("lab-cr-l").value,a=+$("lab-cr-a").value;
+  return fmt(l)+" credits ÷ "+a+" per recall = "+fmt(a?l/a:0)+" recalls headroom (demo).";});
+calc("lab-mrr-btn","lab-mrr-msg",function(){
+  var a=+$("lab-mrr-a").value,b=+$("lab-mrr-b").value,c=+$("lab-mrr-c").value,mrr=a*29+b*79+c*199;
+  return a+"×$29 + "+b+"×$79 + "+c+"×$199 = $"+fmt(mrr)+" MRR · $"+fmt(mrr*12)+" ARR (demo).";});
+/* checkout + sign-in */
+$("co-btn").addEventListener("click",function(){
+  var email=$("co-email").value.trim(),coupon=$("co-coupon").value.trim().toUpperCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("co-msg").textContent="Refused: invalid email — check the address and try again.";return;}
+  if(coupon&&coupon!=="SMRITI10"){$("co-msg").textContent="Refused: coupon not recognised — try SMRITI10 in this demo.";return;}
+  $("co-msg").textContent=coupon==="SMRITI10"
+    ?"Demo checkout complete: $64.08 (৳7,946 demo) for "+email+" — no real payment taken."
+    :"Demo checkout complete: $71.20 (৳8,829 demo) for "+email+" — no real payment taken.";
+});
+$("signin-btn").addEventListener("click",function(){
+  var email=$("si-email").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("signin-msg").textContent="Refused: invalid email — use an example.com demo address.";return;}
+  $("signin-msg").textContent=($("si-otp").value.trim()==="393393")
+    ?"Signed in (demo) as "+email+" — welcome to the archive."
+    :"Refused: wrong demo code — the demo code is 393393.";
+});
+/* settings: theme / mascot / language / currency / background, persisted */
+function applySettings(save){
+  var theme=$("set-theme").value,mascot=$("set-mascot").value,lang=$("set-lang").value,cur=$("set-cur").value,bg=$("set-bg").value;
+  document.documentElement.setAttribute("data-theme",theme);
+  if(bg==="burgundy")document.body.style.background="linear-gradient(165deg,#f3dfe0,#e8c9c4)";
+  else if(bg==="teal")document.body.style.background="linear-gradient(165deg,#dceee9,#bcdcd2)";
+  else if(bg==="paper")document.body.style.background="";
+  document.body.classList.toggle("smr-photo-bg",bg==="photo");
+  if(bg==="photo"){try{var ph=localStorage.getItem("smr-bg-photo");if(ph)document.body.style.background="url("+ph+") center/cover fixed";}catch(e){}}
+  $("mascot").style.display=(mascot==="off")?"none":"";
+  if(save){
+    try{localStorage.setItem("smr-settings",JSON.stringify({theme:theme,mascot:mascot,lang:lang,cur:cur,bg:bg}))}catch(e){}
+    $("settings-msg").textContent=(cur==="BDT")
+      ?"Saved. Kit price shown as ৳8,829 (Launch) / ৳7,946 with SMRITI10 at the BDT demo rate 124."
+      :"Saved. Kit price shown as $71.20 (Launch) / $64.08 with SMRITI10.";
+    if(lang==="বাংলা")$("letter").textContent="প্রিয় ক্রেতা, স্মৃতি কিটে স্বাগতম। ডেমোতে ৪৮,০০০ স্মৃতি, মনে পড়ার হার ৮৫% (১২,০০০ প্রশ্নে ১০,২০০ হিট), মান স্কোর ৮৮/১০০, ক্রেডিট বাকি ২৭,০০০। প্রতিটি তথ্যের সূত্র, তারিখ ও অনুমতি থাকে — গোপন তথ্য কখনো স্মৃতিতে রাখা হয় না। এটি ডেমো UI — ভিতরে কোনো আসল AI মডেল বা মেমোরি সার্ভিস চলে না।";
+  }
+}
+$("settings-btn").addEventListener("click",function(){applySettings(true)});
+$("set-bgfile").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){$("settings-msg").textContent="Refused: choose an image file for the background.";return;}
+  var reader=new FileReader();
+  reader.onload=function(){
+    document.body.style.background="url("+reader.result+") center/cover fixed";
+    document.body.classList.add("smr-photo-bg");
+    $("set-bg").value="photo";applySettings(true);
+    try{localStorage.setItem("smr-bg-photo",reader.result);
+      $("settings-msg").textContent="Background photo set — animated, stays in your browser only, nothing uploaded.";}
+    catch(e){$("settings-msg").textContent="Background photo set for this session (too large to save in browser storage).";}
+  };
+  reader.readAsDataURL(f);
+});
+$("theme-btn").addEventListener("click",function(){
+  var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  $("set-theme").value=next;applySettings(true);
+});
+try{
+  var saved=JSON.parse(localStorage.getItem("smr-settings")||"null");
+  if(saved){$("set-theme").value=saved.theme||"light";$("set-mascot").value=saved.mascot||"on";
+    $("set-lang").value=saved.lang||"EN";$("set-cur").value=saved.cur||"USD";$("set-bg").value=saved.bg||"paper";applySettings(false);}
+}catch(e){}
+/* command palette */
+var palette=$("palette"),plist=$("palette-list"),pq=$("palette-q");
+var SCREENS=[["overview","Front page — overview"],["vault","Memory vault"],["namespaces","Namespaces"],
+ ["agents","Agents"],["recall","Recall search"],["graph","Graph & timeline"],["sources","Sources & citations"],
+ ["permissions","Permissions"],["consent","Consent & privacy"],["retention","Retention & expiry"],
+ ["conflicts","Conflicts & stale facts"],["review","Review queue"],["mcp","MCP connectors"],["apikeys","API keys"],
+ ["usage","Usage & credits"],["costs","Cost analytics"],["evals","Evals & recall quality"],["audit","Audit log"],
+ ["team","Team"],["contexts","Context packs"],["labs","Labs & Bangla phone app"],["pricing","Pricing & checkout"],
+ ["settings","Settings & help"],["signin","Sign in"]];
+function renderPalette(){
+  var term=pq.value.trim().toLowerCase();plist.innerHTML="";
+  SCREENS.filter(function(s){return !term||s[1].toLowerCase().indexOf(term)>-1||s[0].indexOf(term)>-1})
+   .forEach(function(s){
+     var b=document.createElement("button");b.type="button";b.textContent=s[1];b.dataset.go=s[0];
+     b.addEventListener("click",function(){palette.hidden=true;go(s[0])});plist.appendChild(b);});
+  if(!plist.children.length)plist.innerHTML="<p class=\"smr-note\">No screen matches — honest empty state.</p>";
+}
+function openPalette(){palette.hidden=false;pq.value="";renderPalette();try{pq.focus()}catch(e){}}
+$("palette-btn").addEventListener("click",openPalette);
+$("palette-close").addEventListener("click",function(){palette.hidden=true});
+pq.addEventListener("input",renderPalette);
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette();}
+  if(e.key==="Escape")palette.hidden=true;
+});
+renderPalette();
+})();
+</script>
+</body>
+</html>
