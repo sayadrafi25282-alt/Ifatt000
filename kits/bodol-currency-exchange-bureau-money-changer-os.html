@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<!-- ===== CUSTOMIZE START: brand name, colors, fonts, logo, prices — edit here =====
+Brand: BODOL (বদল) · Logo text: BODOL · Headline: Every note. Counted. Checked. Exchanged.
+Fonts: Fraunces (display) + Libre Franklin (UI) + Hind Siliguri (Bangla) + IBM Plex Mono (numbers)
+Kit price: $99 list, Launch -20% = $79.20, demo coupon BODOL10 = $71.28, BDT demo rate 124
+Board demo: USD buy 122 sell 124, EUR 132/135, GBP 155/159, SAR 32/34, AED 33/35 (BDT)
+Network demo: 24 branches (Dhaka 12 + Chattogram 6 + Sylhet 3 + Khulna 3), 96 counters, 180 staff
+Flow demo: 12,000 transactions/day x $250 = $3,000,000 volume; buy 7,200 (60%), sell 4,800 (40%)
+Mix demo: USD 40% + EUR 20% + GBP 15% + SAR 10% + AED 10% + others 5% = $3,000,000
+Revenue demo: spread 1.2% = $36,000/day + commission 12,000 x $1.50 = $18,000 = $54,000/day
+Vault demo: $2,400,000 equiv.; till floats 96 x $5,000 = $480,000; health 90/100
+===== CUSTOMIZE END ===== -->
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BODOL — Currency Exchange Bureau & Money Changer OS | UI/UX FORGE</title>
+<meta name="description" content="24-screen currency exchange bureau dashboard kit: rate board and margins, counter buy/sell, branch and vault cash, KYC and AML screening, order-and-collect, counterfeit checking and reconciliation.">
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/bodol-currency-exchange-bureau-money-changer-os.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"BODOL — Currency Exchange Bureau & Money Changer OS","offers":{"@type":"Offer","price":"79.20","priceCurrency":"USD"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Libre+Franklin:wght@400;600;800&family=Hind+Siliguri:wght@400;600&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE START: colors — light + dark variables ===== */
+:root{--bg:#faf3e3;--panel:#fffdf6;--ink:#1d2b1f;--mut:#5f6b57;--green:#14532d;--deep:#0b3d2e;--gold:#c49a2c;--stamp:#7f1d2d;--line:#e3d5b3;--chip:#f3e9cf}
+html[data-theme=dark]{--bg:#0a1f18;--panel:#10291f;--ink:#f2ead2;--mut:#b3bfa4;--green:#4ade80;--deep:#06231a;--gold:#e5c15c;--stamp:#fb9aab;--line:#274435;--chip:#173528}
+/* ===== CUSTOMIZE END ===== */
+*{box-sizing:border-box}body{margin:0;font-family:"Libre Franklin","Hind Siliguri",sans-serif;background:var(--bg);background-image:radial-gradient(circle at 1px 1px,rgba(196,154,44,.16) 1px,transparent 0);background-size:22px 22px;color:var(--ink)}
+button,input,select{font:inherit;border:1.5px solid var(--line);border-radius:999px;padding:.55rem 1rem;background:var(--chip);color:var(--ink)}
+button{cursor:pointer;font-weight:700}button:hover{border-color:var(--gold)}button.pri{background:var(--green);color:#fffdf6;border-color:var(--green)}
+html[data-theme=dark] button.pri{color:#0a1f18}
+label{display:block;margin:.6rem 0;font-weight:600}label input,label select{display:block;width:100%;margin-top:.3rem;border-radius:14px}
+.ticker{background:var(--deep);color:#e5c15c;font-family:"IBM Plex Mono",monospace;font-size:.8rem;padding:.42rem 0;overflow:hidden;white-space:nowrap}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 34s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+.topbar{position:sticky;top:0;z-index:30;display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;background:var(--panel);border-bottom:3px double var(--gold)}
+.logo{font-family:"Fraunces",serif;letter-spacing:.14em;font-size:1.55rem;font-weight:900;color:var(--green)}.logo b{color:var(--gold)}
+.layout{display:grid;grid-template-columns:272px 1fr;min-height:calc(100vh - 110px)}
+.rail{margin:1rem 0 1rem 1rem;padding:1.1rem .9rem;background:var(--deep);border-radius:26px;display:flex;flex-direction:column;gap:.3rem;position:sticky;top:84px;height:calc(100vh - 100px);overflow-y:auto;background-image:repeating-radial-gradient(circle at 0 0,transparent 0 14px,rgba(229,193,92,.09) 14px 15px)}
+.rail button{text-align:left;background:transparent;border-color:transparent;color:#d8e4cd;font-size:.82rem;border-radius:14px}
+.rail button i{font-family:"IBM Plex Mono",monospace;color:#e5c15c;font-style:normal;margin-right:.45rem;font-size:.7rem}
+.rail button.on{background:#e5c15c;color:#0b3d2e}.rail button.on i{color:#7f1d2d}
+main{padding:1.4rem;max-width:1180px;width:100%;margin:0 auto}
+.screenhead{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1rem}.screenhead span{font-family:"IBM Plex Mono",monospace;color:var(--stamp);font-weight:700;border:2px solid var(--stamp);border-radius:999px;padding:.12rem .6rem;transform:rotate(-2deg)}
+.screenhead h2{margin:0;font-size:1.9rem;font-family:"Fraunces",serif;font-weight:900}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:1.4rem;align-items:center;margin-bottom:1.2rem}
+.eyebrow{font-family:"IBM Plex Mono",monospace;color:var(--stamp);font-weight:700;letter-spacing:.05em;font-size:.78rem}
+h1{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(2.7rem,5.6vw,4.4rem);line-height:1.02;margin:.4rem 0}h1 em{color:var(--green);font-style:italic}
+.lede{color:var(--mut);font-size:1.05rem;line-height:1.55}.note{color:var(--mut);line-height:1.5}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0;align-items:center}
+.stage{position:relative;min-height:500px;border:3px double var(--gold);border-radius:30px;background:radial-gradient(circle at 50% 30%,rgba(229,193,92,.4),transparent 58%),linear-gradient(165deg,#14532d,#0b3d2e 70%);overflow:hidden;transform-style:preserve-3d;transition:transform .25s;color:#f2ead2}
+.fan{position:absolute;left:50%;top:34%;width:0;height:0}
+.bnote{position:absolute;width:252px;height:118px;left:-126px;top:-59px;border-radius:12px;padding:.7rem .9rem;color:#0b3d2e;box-shadow:0 22px 38px rgba(0,0,0,.42);background:repeating-radial-gradient(circle at 82% 50%,transparent 0 12px,rgba(20,83,45,.16) 12px 13px),linear-gradient(120deg,#f6ecd2,#e9d9ae)}
+.bnote b{font-family:"Fraunces",serif;font-size:2.6rem;display:block;line-height:1}
+.bnote span{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700}
+.n1{transform:rotate(-17deg) translateX(-44px)}.n2{transform:rotate(0deg) translateY(-16px);z-index:2}.n3{transform:rotate(17deg) translateX(44px)}
+.coin{position:absolute;left:50%;top:34%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;display:grid;place-items:center;font-family:"Fraunces",serif;font-size:2.7rem;font-weight:900;color:#0b3d2e;background:radial-gradient(circle at 34% 30%,#f7e08a,#c49a2c 68%,#8a6a14);border:4px dashed rgba(11,61,46,.5);z-index:3;animation:spin 9s ease-in-out infinite;box-shadow:0 18px 34px rgba(0,0,0,.45)}
+@keyframes spin{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}
+.orbit{position:absolute;left:50%;top:34%;width:340px;height:340px;margin:-170px 0 0 -170px;border:1.5px dashed rgba(229,193,92,.55);border-radius:50%;animation:orbit 26s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.orb{position:absolute;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(250,243,227,.94);color:#14532d;font-family:"Fraunces",serif;font-weight:900}
+.o1{left:50%;top:-20px;margin-left:-20px}.o2{right:-20px;top:50%;margin-top:-20px}.o3{left:50%;bottom:-20px;margin-left:-20px}.o4{left:-20px;top:50%;margin-top:-20px}
+.gauge{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);width:min(74%,320px)}
+.gauge svg{width:100%}
+.g-bg{fill:none;stroke:rgba(250,243,227,.25);stroke-width:16;stroke-linecap:round}
+.g-fill{fill:none;stroke:#e5c15c;stroke-width:16;stroke-linecap:round}
+.g-big{font-family:"Fraunces",serif;font-size:40px;font-weight:900;fill:#f2ead2;text-anchor:middle}
+.g-sub{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;fill:#e5c15c;text-anchor:middle}
+.chip{position:absolute;background:rgba(250,243,227,.93);backdrop-filter:blur(8px);border:1.5px dashed #c49a2c;border-radius:14px;padding:.45rem .75rem;font-size:.78rem;color:#1d2b1f;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.chip b{display:block;color:#14532d}
+.c1{left:14px;top:14px}.c2{right:14px;top:14px}.c3{left:14px;bottom:14px}.c4{right:14px;bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1rem 0}
+.kpi,.card{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:1rem;position:relative;box-shadow:0 8px 22px rgba(20,83,45,.08)}
+.kpi{border-top:8px solid var(--green)}.kpi:nth-child(2){border-top-color:var(--gold)}.kpi:nth-child(3){border-top-color:var(--stamp)}.kpi:nth-child(4){border-top-color:#2f7d4f}
+.kpi small{color:var(--mut);display:block}.kpi strong{font-size:1.5rem;display:block;margin:.25rem 0;font-family:"Fraunces",serif}.kpi span{color:var(--mut);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1rem 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.card h3{margin:.1rem 0 .6rem;font-family:"Fraunces",serif;font-size:1.22rem}.card p{color:var(--mut);line-height:1.5}.accent{color:var(--stamp)}.big{font-size:1.6rem;color:var(--green)}
+.bars{display:grid;gap:.7rem}.bar{display:grid;grid-template-columns:150px 1fr 160px;gap:.6rem;align-items:center;font-size:.88rem}
+.track{height:16px;background:var(--chip);border:1px solid var(--line);border-radius:999px;overflow:hidden}.track i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--green) 0 14px,var(--gold) 14px 18px)}
+.list{line-height:1.7;color:var(--mut);padding-left:1.1rem}.list b{color:var(--ink)}
+.msg{min-height:1.4em;font-weight:700;color:var(--stamp)}.empty{color:var(--stamp);font-weight:700}
+.tblwrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:.5rem;border-bottom:1px dashed var(--line);text-align:left}
+.phone{border:2px solid var(--gold);border-radius:42px;padding:1rem;text-align:center;background:var(--chip)}
+.phone strong{font-size:2.4rem;display:block;color:var(--green);font-family:"Fraunces",serif}
+.apptabs{display:flex;gap:.4rem;justify-content:center;margin:.7rem 0;flex-wrap:wrap}
+.palette{position:fixed;inset:0;background:rgba(6,35,26,.86);z-index:60;display:grid;place-items:start center;padding-top:8vh}
+.palette[hidden]{display:none}.palette-box{background:var(--panel);border:3px double var(--gold);border-radius:24px;padding:1rem;width:min(560px,92vw);max-height:70vh;overflow:auto}
+.palette-box button{display:block;width:100%;text-align:left;margin:.25rem 0;background:transparent}
+.dock{display:none}.buybar{display:none}
+.mascot{position:fixed;right:14px;bottom:14px;z-index:40;background:var(--chip);border:2px solid var(--gold);border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font-size:1.4rem;color:var(--green)}
+.spark{position:fixed;pointer-events:none;color:var(--gold);z-index:70;animation:spark .8s forwards}
+@keyframes spark{to{transform:translateY(-34px);opacity:0}}
+.reveal{animation:rise .5s both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.rail{display:none}.hero,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}
+.dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--panel);border-top:2px solid var(--gold);padding:.4rem;gap:.3rem}
+.dock button{flex:1;font-size:.72rem;padding:.5rem .2rem}.buybar{display:block;position:fixed;left:0;right:0;bottom:52px;z-index:49;background:var(--deep);color:#e5c15c;text-align:center;font-weight:800;padding:.55rem}
+main{padding-bottom:130px}.mascot{bottom:118px}.c1{bottom:64px;top:auto}.c2{display:none}.bnote{width:210px;left:-105px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="ticker" aria-hidden="true"><span>USD BUY ৳122 · SELL ৳124 &nbsp;◆&nbsp; EUR BUY ৳132 · SELL ৳135 &nbsp;◆&nbsp; GBP BUY ৳155 · SELL ৳159 &nbsp;◆&nbsp; SAR BUY ৳32 · SELL ৳34 &nbsp;◆&nbsp; AED BUY ৳33 · SELL ৳35 &nbsp;◆&nbsp; DEMO BOARD — FICTIONAL FIGURES &nbsp;◆&nbsp; 24 BRANCHES · 96 COUNTERS</span></div>
+<header class="topbar"><div class="logo">BOD<b>OL</b> বদল</div><div class="tools">
+<button id="palette-open">Ctrl+K · All 24 screens</button><button data-go="pricing" class="pri">Kit $79.20</button></div></header>
+<div class="layout"><nav class="rail" aria-label="Screens"><button data-go="overview"><i>BDL-01</i>Bureau Overview</button><button data-go="rateboard"><i>BDL-02</i>Rate Board & Margins</button><button data-go="counter"><i>BDL-03</i>Counter Buy / Sell</button><button data-go="branches"><i>BDL-04</i>Branches & Counters</button><button data-go="currencies"><i>BDL-05</i>Currencies & Denominations</button><button data-go="vault"><i>BDL-06</i>Vault & Till Cash</button><button data-go="kyc"><i>BDL-07</i>KYC & Customer ID</button><button data-go="aml"><i>BDL-08</i>AML Screening & Alerts</button><button data-go="orders"><i>BDL-09</i>Online Order & Collect</button><button data-go="ratelock"><i>BDL-10</i>Rate Lock & Reservations</button><button data-go="wholesale"><i>BDL-11</i>Wholesale & Bank Deals</button><button data-go="travelcards"><i>BDL-12</i>Travel Money Cards</button><button data-go="counterfeit"><i>BDL-13</i>Counterfeit & Note Checking</button><button data-go="queue"><i>BDL-14</i>Queue & Appointments</button><button data-go="staff"><i>BDL-15</i>Tellers & Shifts</button><button data-go="compliance"><i>BDL-16</i>Regulatory Reporting</button><button data-go="reconciliation"><i>BDL-17</i>End-of-Day Reconciliation</button><button data-go="ledger"><i>BDL-18</i>Margin & Commission Ledger</button><button data-go="limits"><i>BDL-19</i>Position Limits & Risk</button><button data-go="clients"><i>BDL-20</i>Corporate & Regular Clients</button><button data-go="analytics"><i>BDL-21</i>Analytics & Branch P&L</button><button data-go="labs"><i>BDL-22</i>Bodol Labs & Teller App</button><button data-go="pricing"><i>BDL-23</i>Kit Pricing & Checkout</button><button data-go="settings"><i>BDL-24</i>Settings, Help & Sign-In</button></nav>
+<main><section class="screen" id="screen-overview" ><div class="screenhead"><span>BDL-01</span><h2>Bureau Overview</h2></div>
+<div class="hero"><div class="hero-copy"><p class="eyebrow">BODOL · বদল · CURRENCY EXCHANGE BUREAU &amp; MONEY CHANGER OS · DEMO DATA</p>
+<h1>Every note.<br>Counted. Checked.<br><em>Exchanged.</em></h1>
+<p class="lede">Rate board and margins, counter buy/sell, branch and till cash, vault denominations, KYC and AML screening, online order-and-collect, rate locks, wholesale bank deals, counterfeit checking and end-of-day reconciliation — one OS for licensed money changers and bureau networks.</p>
+<div class="tools"><button class="pri" data-go="counter">Open counter</button><button data-go="rateboard">Rate board</button></div>
+<p class="note">Demo network: 24 branches, 96 counters, 12,000 transactions/day, $3,000,000 volume/day demo. Fictional brand, branches, customers and figures; demo rails only. No exchange-rate, profit or regulatory outcome is guaranteed.</p></div>
+<div class="stage" id="stage" aria-label="3D fanned banknotes and coin hero">
+<div class="fan" aria-hidden="true"><div class="bnote n1"><b>€</b><span>EUR · 132 / 135</span></div><div class="bnote n2"><b>$</b><span>USD · 122 / 124</span></div><div class="bnote n3"><b>£</b><span>GBP · 155 / 159</span></div></div>
+<div class="coin" aria-hidden="true">৳</div>
+<div class="orbit" aria-hidden="true"><span class="orb o1">$</span><span class="orb o2">€</span><span class="orb o3">£</span><span class="orb o4">﷼</span></div>
+<div class="gauge"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="g-bg" d="M20 105 A85 85 0 0 1 180 105"/><path class="g-fill" d="M20 105 A85 85 0 0 1 180 105" stroke-dasharray="240.3 26.7"/><text class="g-big" x="100" y="82">90</text><text class="g-sub" x="100" y="102">BUREAU HEALTH / 100 DEMO</text></svg></div>
+<div class="chip c1">Volume<b>$3,000,000/day demo</b></div>
+<div class="chip c2">Transactions<b>12,000/day · $250 avg</b></div>
+<div class="chip c3">Vault cash<b>$2,400,000 equiv. demo</b></div>
+<div class="chip c4">USD board<b>Buy ৳122 · Sell ৳124</b></div>
+</div></div>
+<div class="kpis"><div class="kpi tilt"><small>Branches</small><strong>24</strong><span>96 counters demo</span></div><div class="kpi tilt"><small>Transactions / day</small><strong>12,000</strong><span>500 per branch</span></div><div class="kpi tilt"><small>Volume / day</small><strong>$3,000,000</strong><span>$250 average ticket</span></div><div class="kpi tilt"><small>Bureau health</small><strong>90 / 100</strong><span>demo composite</span></div></div>
+<div class="grid2"><div class="card"><h3>Currency mix — exact (volume/day)</h3><div class="bars"><div class="bar"><span>USD demo</span><div class="track"><i style="width:40%"></i></div><b>$1,200,000 · 40%</b></div><div class="bar"><span>EUR demo</span><div class="track"><i style="width:20%"></i></div><b>$600,000 · 20%</b></div><div class="bar"><span>GBP demo</span><div class="track"><i style="width:15%"></i></div><b>$450,000 · 15%</b></div><div class="bar"><span>SAR demo</span><div class="track"><i style="width:10%"></i></div><b>$300,000 · 10%</b></div><div class="bar"><span>AED demo</span><div class="track"><i style="width:10%"></i></div><b>$300,000 · 10%</b></div><div class="bar"><span>Others demo</span><div class="track"><i style="width:5%"></i></div><b>$150,000 · 5%</b></div></div></div>
+<div class="card"><h3>Needs attention today</h3><ul class="list"><li><b>24 AML alerts</b> demo escalated of 240 raised (2% of transactions).</li><li><b>48 suspect notes</b> demo of 480,000 checked; 12 confirmed fake.</li><li><b>2 branches</b> demo need a recount before end-of-day sign-off.</li><li><b>3,000 order-and-collect</b> demo pickups (25% of transactions).</li></ul>
+<div class="tools"><button data-go="aml">AML alerts</button><button data-go="reconciliation">Reconciliation</button></div></div></div></section><section class="screen" id="screen-rateboard" hidden><div class="screenhead"><span>BDL-02</span><h2>Rate Board & Margins</h2></div><div class="kpis"><div class="kpi tilt"><small>Currencies traded</small><strong>18</strong><span>demo board</span></div><div class="kpi tilt"><small>USD buy / sell</small><strong>৳122 / ৳124</strong><span>spread ৳2 demo</span></div><div class="kpi tilt"><small>EUR buy / sell</small><strong>৳132 / ৳135</strong><span>spread ৳3 demo</span></div><div class="kpi tilt"><small>GBP buy / sell</small><strong>৳155 / ৳159</strong><span>spread ৳4 demo</span></div></div><div class="grid"><div class="card tilt"><h3>SAR board</h3><p>Buy ৳32, sell ৳34, spread ৳2 demo for remittance-belt branches.</p><b class="accent">SAR</b></div><div class="card tilt"><h3>AED board</h3><p>Buy ৳33, sell ৳35, spread ৳2 demo, Gulf travel demand.</p><b class="accent">AED</b></div><div class="card tilt"><h3>Margin guard</h3><p>Spreads capped by policy; every publish needs a checker.</p><b class="accent">Margin</b></div></div><div class="card"><h3>Rate publish guard (maker-checker)</h3><label>Currency <select id="rate-ccy"><option selected>USD demo</option><option>EUR demo</option><option>GBP demo</option><option>SAR demo</option><option>AED demo</option></select></label><label>Buy rate ৳ <input id="rate-buy" type="number" value="122"></label><label>Sell rate ৳ <input id="rate-sell" type="number" value="124"></label><label>Checker approval <select id="rate-checker"><option selected>Checker approved demo</option><option>— no checker approval —</option></select></label><div class="tools"><button id="rate-btn" class="pri">Publish rate (demo)</button></div><p class="msg" id="rate-msg" role="status"></p></div></section><section class="screen" id="screen-counter" hidden><div class="screenhead"><span>BDL-03</span><h2>Counter Buy / Sell</h2></div><div class="kpis"><div class="kpi tilt"><small>Buy transactions</small><strong>7,200/day</strong><span>60% · $1,800,000</span></div><div class="kpi tilt"><small>Sell transactions</small><strong>4,800/day</strong><span>40% · $1,200,000</span></div><div class="kpi tilt"><small>Average ticket</small><strong>$250</strong><span>demo</span></div><div class="kpi tilt"><small>Per counter</small><strong>125/day</strong><span>12,000 / 96</span></div></div><div class="card reg"><h3>Transactions register</h3>
+<div class="tools"><input id="q-transactions" placeholder="Search transactions…" aria-label="Search Transactions">
+<select id="f-transactions" aria-label="Filter Transactions"><option>All</option><option>Completed</option><option>ID check</option><option>Rate locked</option><option>Cancelled</option></select>
+<button data-sort="transactions">Sort A–Z</button><button data-csv="transactions">Export CSV</button></div>
+<div class="tblwrap"><table><thead><tr><th>ID</th><th>Customer (demo)</th><th>Pair</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="tb-transactions"></tbody></table></div>
+<p id="empty-transactions" class="empty" hidden>No rows match — honest empty state. Clear the search to see everything again.</p>
+<div class="tools"><input id="new-transactions" placeholder="New ID"><input id="newname-transactions" placeholder="New name">
+<button data-add="transactions" class="pri">Add row</button></div>
+<p class="msg" id="msg-transactions" role="status"></p></div><div class="card"><h3>Counter deal guard</h3><label>Deal ref (demo) <input id="deal-ref" type="text" value="BDL-34601"></label><label>Side <select id="deal-side"><option selected>Customer sells USD demo</option><option>Customer buys USD demo</option></select></label><label>Amount USD (counter limit 5,000 demo) <input id="deal-amount" type="number" value="500"></label><label>Photo ID <select id="deal-id"><option selected>ID verified demo</option><option>— no photo ID —</option></select></label><label>Notes counted twice <select id="deal-notes"><option selected>Counted twice demo</option><option>— counted once only —</option></select></label><div class="tools"><button id="deal-btn" class="pri">Complete deal (demo)</button></div><p class="msg" id="deal-msg" role="status"></p></div></section><section class="screen" id="screen-branches" hidden><div class="screenhead"><span>BDL-04</span><h2>Branches & Counters</h2></div><div class="kpis"><div class="kpi tilt"><small>Branches</small><strong>24</strong><span>demo network</span></div><div class="kpi tilt"><small>Dhaka</small><strong>12</strong><span>50% of 24</span></div><div class="kpi tilt"><small>Chattogram</small><strong>6</strong><span>25% of 24</span></div><div class="kpi tilt"><small>Sylhet + Khulna</small><strong>3 + 3</strong><span>12.5% each</span></div></div><div class="card reg"><h3>Branches register</h3>
+<div class="tools"><input id="q-branches" placeholder="Search branches…" aria-label="Search Branches">
+<select id="f-branches" aria-label="Filter Branches"><option>All</option><option>Open</option><option>Recount</option><option>Audit</option><option>Closed</option></select>
+<button data-sort="branches">Sort A–Z</button><button data-csv="branches">Export CSV</button></div>
+<div class="tblwrap"><table><thead><tr><th>ID</th><th>Branch (demo)</th><th>City</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="tb-branches"></tbody></table></div>
+<p id="empty-branches" class="empty" hidden>No rows match — honest empty state. Clear the search to see everything again.</p>
+<div class="tools"><input id="new-branches" placeholder="New ID"><input id="newname-branches" placeholder="New name">
+<button data-add="branches" class="pri">Add row</button></div>
+<p class="msg" id="msg-branches" role="status"></p></div><div class="card"><h3>New branch guard</h3><label>Branch (demo) <input id="branch-name" type="text" value="Bodol Uttara Demo"></label><label>Licence <select id="branch-licence"><option selected>Licence verified demo</option><option>— licence not verified —</option></select></label><label>Vault and dual control <select id="branch-vault"><option selected>Dual control ready demo</option><option>— dual control missing —</option></select></label><label>Counters (1–8 demo) <input id="branch-counters" type="number" value="4"></label><div class="tools"><button id="branch-btn" class="pri">Open branch (demo)</button></div><p class="msg" id="branch-msg" role="status"></p></div></section><section class="screen" id="screen-currencies" hidden><div class="screenhead"><span>BDL-05</span><h2>Currencies & Denominations</h2></div><div class="kpis"><div class="kpi tilt"><small>Currencies</small><strong>18</strong><span>demo board</span></div><div class="kpi tilt"><small>USD vault</small><strong>$960,000</strong><span>40% of vault</span></div><div class="kpi tilt"><small>EUR vault</small><strong>€ equiv. $480,000</strong><span>20% of vault</span></div><div class="kpi tilt"><small>USD notes</small><strong>23,000</strong><span>all denominations</span></div></div><div class="card reg"><h3>Currencies register</h3>
+<div class="tools"><input id="q-currencies" placeholder="Search currencies…" aria-label="Search Currencies">
+<select id="f-currencies" aria-label="Filter Currencies"><option>All</option><option>Trading</option><option>Low stock</option><option>Suspended</option><option>Watch</option></select>
+<button data-sort="currencies">Sort A–Z</button><button data-csv="currencies">Export CSV</button></div>
+<div class="tblwrap"><table><thead><tr><th>ID</th><th>Currency (demo)</th><th>Board</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="tb-currencies"></tbody></table></div>
+<p id="empty-currencies" class="empty" hidden>No rows match — honest empty state. Clear the search to see everything again.</p>
+<div class="tools"><input id="new-currencies" placeholder="New ID"><input id="newname-currencies" placeholder="New name">
+<button data-add="currencies" class="pri">Add row</button></div>
+<p class="msg" id="msg-currencies" role="status"></p></div><div class="card"><h3>Currency activation guard</h3><label>Currency code (demo) <input id="ccy-code" type="text" value="JPY"></label><label>Note source <select id="ccy-source"><option selected>Bank-sourced demo</option><option>— unverified source —</option></select></label><label>Checker machine profile <select id="ccy-checker"><option selected>Profile loaded demo</option><option>— no checker profile —</option></select></label><div class="tools"><button id="ccy-btn" class="pri">Activate currency (demo)</button></div><p class="msg" id="ccy-msg" role="status"></p></div></section><section class="screen" id="screen-vault" hidden><div class="screenhead"><span>BDL-06</span><h2>Vault & Till Cash</h2></div><div class="kpis"><div class="kpi tilt"><small>Vault cash</small><strong>$2,400,000</strong><span>equiv. demo</span></div><div class="kpi tilt"><small>Till floats</small><strong>$480,000</strong><span>96 × $5,000</span></div><div class="kpi tilt"><small>USD $100 notes</small><strong>6,000</strong><span>$600,000 demo</span></div><div class="kpi tilt"><small>USD $50 notes</small><strong>4,000</strong><span>$200,000 demo</span></div></div><div class="card"><h3>Vault transfer guard (dual control)</h3><label>From (demo) <input id="vault-from" type="text" value="Head vault demo"></label><label>Amount USD equiv. <input id="vault-amount" type="number" value="50000"></label><label>Second officer <select id="vault-officer"><option selected>Second officer present demo</option><option>— single officer only —</option></select></label><label>Sealed bag number <select id="vault-seal"><option selected>Seal recorded demo</option><option>— no seal recorded —</option></select></label><div class="tools"><button id="vault-btn" class="pri">Move vault cash (demo)</button></div><p class="msg" id="vault-msg" role="status"></p></div></section><section class="screen" id="screen-kyc" hidden><div class="screenhead"><span>BDL-07</span><h2>KYC & Customer ID</h2></div><div class="kpis"><div class="kpi tilt"><small>ID-verified</small><strong>9,600/day</strong><span>80% of 12,000</span></div><div class="kpi tilt"><small>Enhanced checks</small><strong>1,200/day</strong><span>10% demo</span></div><div class="kpi tilt"><small>Transactions</small><strong>12,000/day</strong><span>demo</span></div><div class="kpi tilt"><small>Branches</small><strong>24</strong><span>demo network</span></div></div><div class="card"><h3>KYC threshold guard</h3><label>Customer (demo) <input id="kyc-name" type="text" value="Demo Traveller"></label><label>Amount USD <input id="kyc-amount" type="number" value="1500"></label><label>Photo ID + address <select id="kyc-id"><option selected>ID and address verified demo</option><option>— ID only, no address —</option><option>— no ID —</option></select></label><label>Source of funds (over $1,000 demo) <select id="kyc-source"><option selected>Source declared demo</option><option>— source not declared —</option></select></label><div class="tools"><button id="kyc-btn" class="pri">Approve customer (demo)</button></div><p class="msg" id="kyc-msg" role="status"></p></div></section><section class="screen" id="screen-aml" hidden><div class="screenhead"><span>BDL-08</span><h2>AML Screening & Alerts</h2></div><div class="kpis"><div class="kpi tilt"><small>AML alerts</small><strong>240/day</strong><span>2% of transactions</span></div><div class="kpi tilt"><small>Cleared</small><strong>216/day</strong><span>90% of alerts</span></div><div class="kpi tilt"><small>Escalated</small><strong>24/day</strong><span>10% of alerts</span></div><div class="kpi tilt"><small>Screened</small><strong>12,000/day</strong><span>100% demo</span></div></div><div class="card reg"><h3>AML alerts register</h3>
+<div class="tools"><input id="q-alerts" placeholder="Search aml alerts…" aria-label="Search AML alerts">
+<select id="f-alerts" aria-label="Filter AML alerts"><option>All</option><option>New</option><option>Reviewing</option><option>Cleared</option><option>Escalated</option></select>
+<button data-sort="alerts">Sort A–Z</button><button data-csv="alerts">Export CSV</button></div>
+<div class="tblwrap"><table><thead><tr><th>ID</th><th>Alert (demo)</th><th>Risk</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="tb-alerts"></tbody></table></div>
+<p id="empty-alerts" class="empty" hidden>No rows match — honest empty state. Clear the search to see everything again.</p>
+<div class="tools"><input id="new-alerts" placeholder="New ID"><input id="newname-alerts" placeholder="New name">
+<button data-add="alerts" class="pri">Add row</button></div>
+<p class="msg" id="msg-alerts" role="status"></p></div><div class="card"><h3>Alert clearance guard</h3><label>Alert ref (demo) <input id="aml-ref" type="text" value="AML-34601"></label><label>Review note <select id="aml-note"><option selected>Note recorded demo</option><option>— no review note —</option></select></label><label>Compliance officer <select id="aml-officer"><option selected>Officer assigned demo</option><option>— unassigned —</option></select></label><label>Sanctions match <select id="aml-hit"><option selected>No match demo</option><option>— possible sanctions match —</option></select></label><div class="tools"><button id="aml-btn" class="pri">Clear alert (demo)</button></div><p class="msg" id="aml-msg" role="status"></p></div></section><section class="screen" id="screen-orders" hidden><div class="screenhead"><span>BDL-09</span><h2>Online Order & Collect</h2></div><div class="kpis"><div class="kpi tilt"><small>Order & collect</small><strong>3,000/day</strong><span>25% of transactions</span></div><div class="kpi tilt"><small>Walk-in counter</small><strong>9,000/day</strong><span>75% demo</span></div><div class="kpi tilt"><small>Average ticket</small><strong>$250</strong><span>demo</span></div><div class="kpi tilt"><small>Branches</small><strong>24</strong><span>pickup network</span></div></div><div class="card reg"><h3>Orders register</h3>
+<div class="tools"><input id="q-orders" placeholder="Search orders…" aria-label="Search Orders">
+<select id="f-orders" aria-label="Filter Orders"><option>All</option><option>Reserved</option><option>Ready</option><option>Collected</option><option>Expired</option></select>
+<button data-sort="orders">Sort A–Z</button><button data-csv="orders">Export CSV</button></div>
+<div class="tblwrap"><table><thead><tr><th>ID</th><th>Customer (demo)</th><th>Pickup</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="tb-orders"></tbody></table></div>
+<p id="empty-orders" class="empty" hidden>No rows match — honest empty state. Clear the search to see everything again.</p>
+<div class="tools"><input id="new-orders" placeholder="New ID"><input id="newname-orders" placeholder="New name">
+<button data-add="orders" class="pri">Add row</button></div>
+<p class="msg" id="msg-orders" role="status"></p></div><div class="card"><h3>Collection guard</h3><label>Order ref (demo) <input id="order-ref" type="text" value="ORD-34601"></label><label>Collector ID matches order <select id="order-id"><option selected>ID matches demo</option><option>— ID does not match —</option></select></label><label>Payment <select id="order-paid"><option selected>Paid demo</option><option>— unpaid —</option></select></label><div class="tools"><button id="order-btn" class="pri">Hand over cash (demo)</button></div><p class="msg" id="order-msg" role="status"></p></div></section><section class="screen" id="screen-ratelock" hidden><div class="screenhead"><span>BDL-10</span><h2>Rate Lock & Reservations</h2></div><div class="grid"><div class="card tilt"><h3>Lock window</h3><p>Rate held for a short demo window with a deposit.</p><b class="accent">Lock</b></div><div class="card tilt"><h3>Expiry honesty</h3><p>Expired locks re-quote at the live board, never silently.</p><b class="accent">Expiry</b></div><div class="card tilt"><h3>No speculation</h3><p>Locks are for travel cash, not trading bets, demo policy.</p><b class="accent">Policy</b></div></div><div class="card"><h3>Rate lock guard</h3><label>Currency <select id="lock-ccy"><option selected>USD demo</option><option>EUR demo</option><option>GBP demo</option></select></label><label>Amount (max 2,000 demo) <input id="lock-amount" type="number" value="1000"></label><label>Deposit <select id="lock-deposit"><option selected>Deposit taken demo</option><option>— no deposit —</option></select></label><label>Lock hours (max 48 demo) <input id="lock-hours" type="number" value="24"></label><div class="tools"><button id="lock-btn" class="pri">Lock rate (demo)</button></div><p class="msg" id="lock-msg" role="status"></p></div></section><section class="screen" id="screen-wholesale" hidden><div class="screenhead"><span>BDL-11</span><h2>Wholesale & Bank Deals</h2></div><div class="kpis"><div class="kpi tilt"><small>Wholesale volume</small><strong>$600,000/day</strong><span>20% of volume demo</span></div><div class="kpi tilt"><small>Bank deals</small><strong>12/day</strong><span>demo</span></div><div class="kpi tilt"><small>Average deal</small><strong>$50,000</strong><span>$600,000 / 12</span></div><div class="kpi tilt"><small>Vault cash</small><strong>$2,400,000</strong><span>equiv. demo</span></div></div><div class="card"><h3>Wholesale deal guard</h3><label>Counterparty bank (demo) <input id="ws-bank" type="text" value="Demo Bank Treasury"></label><label>Amount USD (limit 250,000 demo) <input id="ws-amount" type="number" value="50000"></label><label>Counterparty limit check <select id="ws-limit"><option selected>Within limit demo</option><option>— limit exceeded —</option></select></label><label>Settlement <select id="ws-settle"><option selected>Same-day value demo</option><option>— unsettled, no value date —</option></select></label><div class="tools"><button id="wholesale-btn" class="pri">Book wholesale deal (demo)</button></div><p class="msg" id="wholesale-msg" role="status"></p></div></section><section class="screen" id="screen-travelcards" hidden><div class="screenhead"><span>BDL-12</span><h2>Travel Money Cards</h2></div><div class="kpis"><div class="kpi tilt"><small>Cards loaded</small><strong>1,200/day</strong><span>10% of transactions</span></div><div class="kpi tilt"><small>Average load</small><strong>$500</strong><span>demo</span></div><div class="kpi tilt"><small>Load volume</small><strong>$600,000/day</strong><span>1,200 × $500</span></div><div class="kpi tilt"><small>Currencies</small><strong>18</strong><span>demo board</span></div></div><div class="card"><h3>Travel card load guard</h3><label>Card ref (demo) <input id="card-ref" type="text" value="CARD-34601"></label><label>Load USD (max 3,000 demo) <input id="card-amount" type="number" value="500"></label><label>Cardholder KYC <select id="card-kyc"><option selected>KYC complete demo</option><option>— KYC incomplete —</option></select></label><label>PIN set by holder <select id="card-pin"><option selected>PIN set demo</option><option>— PIN not set —</option></select></label><div class="tools"><button id="card-btn" class="pri">Load travel card (demo)</button></div><p class="msg" id="card-msg" role="status"></p></div></section><section class="screen" id="screen-counterfeit" hidden><div class="screenhead"><span>BDL-13</span><h2>Counterfeit & Note Checking</h2></div><div class="kpis"><div class="kpi tilt"><small>Notes checked</small><strong>480,000/day</strong><span>40 per transaction</span></div><div class="kpi tilt"><small>Suspect notes</small><strong>48/day</strong><span>0.01% demo</span></div><div class="kpi tilt"><small>Confirmed fake</small><strong>12/day</strong><span>demo</span></div><div class="kpi tilt"><small>Transactions</small><strong>12,000/day</strong><span>demo</span></div></div><div class="card"><h3>Suspect note guard</h3><label>Currency / denomination (demo) <input id="fake-ccy" type="text" value="USD 100 demo"></label><label>Checker machine result <select id="fake-machine"><option selected>Machine flagged demo</option><option>— machine not used —</option></select></label><label>Seizure procedure <select id="fake-procedure"><option selected>Receipt issued, note retained demo</option><option>— hand note back to customer —</option></select></label><label>Reported to compliance <select id="fake-report"><option selected>Reported demo</option><option>— not reported —</option></select></label><div class="tools"><button id="fake-btn" class="pri">Process suspect note (demo)</button></div><p class="msg" id="fake-msg" role="status"></p></div></section><section class="screen" id="screen-queue" hidden><div class="screenhead"><span>BDL-14</span><h2>Queue & Appointments</h2></div><div class="kpis"><div class="kpi tilt"><small>Customers / day</small><strong>12,000</strong><span>500 per branch</span></div><div class="kpi tilt"><small>Per counter</small><strong>125/day</strong><span>demo</span></div><div class="kpi tilt"><small>Average wait</small><strong>6 min</strong><span>demo</span></div><div class="kpi tilt"><small>Counters</small><strong>96</strong><span>24 × 4</span></div></div><div class="card"><h3>Appointment guard</h3><label>Branch (demo) <input id="queue-branch" type="text" value="Bodol Gulshan Demo"></label><label>Slot capacity <select id="queue-slot"><option selected>Slot available demo</option><option>— slot full —</option></select></label><label>BD mobile for token SMS <input id="queue-mobile" type="text" value="01712345678"></label><div class="tools"><button id="queue-btn" class="pri">Book appointment (demo)</button></div><p class="msg" id="queue-msg" role="status"></p></div></section><section class="screen" id="screen-staff" hidden><div class="screenhead"><span>BDL-15</span><h2>Tellers & Shifts</h2></div><div class="kpis"><div class="kpi tilt"><small>Tellers</small><strong>144</strong><span>6 per branch</span></div><div class="kpi tilt"><small>Supervisors</small><strong>24</strong><span>1 per branch</span></div><div class="kpi tilt"><small>Compliance officers</small><strong>12</strong><span>demo</span></div><div class="kpi tilt"><small>Total staff</small><strong>180</strong><span>144 + 24 + 12</span></div></div><div class="card"><h3>Shift staffing guard</h3><label>Branch (demo) <input id="shift-branch" type="text" value="Bodol Motijheel Demo"></label><label>Tellers on shift (min 3 demo) <input id="shift-tellers" type="number" value="6"></label><label>Supervisor <select id="shift-supervisor"><option selected>Supervisor present demo</option><option>— no supervisor —</option></select></label><label>Till handover counted <select id="shift-till"><option selected>Counted and signed demo</option><option>— handover not counted —</option></select></label><div class="tools"><button id="shift-btn" class="pri">Publish shift (demo)</button></div><p class="msg" id="shift-msg" role="status"></p></div></section><section class="screen" id="screen-compliance" hidden><div class="screenhead"><span>BDL-16</span><h2>Regulatory Reporting</h2></div><div class="grid"><div class="card tilt"><h3>Daily returns</h3><p>Buy/sell returns filed per branch, demo register.</p><b class="accent">Returns</b></div><div class="card tilt"><h3>Threshold reports</h3><p>Large transactions reported on schedule, demo.</p><b class="accent">Threshold</b></div><div class="card tilt"><h3>Licence calendar</h3><p>Renewals tracked before they lapse, demo.</p><b class="accent">Licence</b></div></div><div class="card"><h3>Regulatory report guard</h3><label>Branch (demo) <input id="report-branch" type="text" value="Bodol Gulshan Demo"></label><label>Period days (1–31 demo) <input id="report-days" type="number" value="1"></label><label>Reconciliation signed <select id="report-balanced"><option selected>Signed demo</option><option>— reconciliation unsigned —</option></select></label><label>Filing status <select id="report-late"><option selected>On time demo</option><option>— filing overdue —</option></select></label><div class="tools"><button id="report-btn" class="pri">File report (demo)</button></div><p class="msg" id="report-msg" role="status"></p></div></section><section class="screen" id="screen-reconciliation" hidden><div class="screenhead"><span>BDL-17</span><h2>End-of-Day Reconciliation</h2></div><div class="kpis"><div class="kpi tilt"><small>Branches balanced</small><strong>22 / 24</strong><span>first count demo</span></div><div class="kpi tilt"><small>Recounts</small><strong>2 branches</strong><span>demo</span></div><div class="kpi tilt"><small>Till floats</small><strong>$480,000</strong><span>96 × $5,000</span></div><div class="kpi tilt"><small>Vault cash</small><strong>$2,400,000</strong><span>equiv. demo</span></div></div><div class="card"><h3>End-of-day sign-off guard</h3><label>Branch (demo) <input id="recon-branch" type="text" value="Bodol Dhanmondi Demo"></label><label>Variance USD (tolerance 50 demo) <input id="recon-variance" type="number" value="10"></label><label>Counters counted <select id="recon-counters"><option selected>All 4 counters counted demo</option><option>— a counter uncounted —</option></select></label><label>Dual sign-off <select id="recon-dual"><option selected>Teller + supervisor signed demo</option><option>— single signature —</option></select></label><div class="tools"><button id="recon-btn" class="pri">Sign off day (demo)</button></div><p class="msg" id="recon-msg" role="status"></p></div></section><section class="screen" id="screen-ledger" hidden><div class="screenhead"><span>BDL-18</span><h2>Margin & Commission Ledger</h2></div><div class="kpis"><div class="kpi tilt"><small>Spread margin</small><strong>$36,000/day</strong><span>1.2% of volume</span></div><div class="kpi tilt"><small>Commission fees</small><strong>$18,000/day</strong><span>12,000 × $1.50</span></div><div class="kpi tilt"><small>Revenue</small><strong>$54,000/day</strong><span>demo</span></div><div class="kpi tilt"><small>Monthly revenue</small><strong>$1,620,000</strong><span>30 days demo</span></div></div><div class="card"><h3>Ledger posting guard</h3><label>Journal ref (demo) <input id="ledger-ref" type="text" value="JV-34601"></label><label>Debit USD <input id="ledger-debit" type="number" value="36000"></label><label>Credit USD <input id="ledger-credit" type="number" value="36000"></label><label>Period <select id="ledger-period"><option selected>Open period demo</option><option>— closed period —</option></select></label><div class="tools"><button id="ledger-btn" class="pri">Post journal (demo)</button></div><p class="msg" id="ledger-msg" role="status"></p></div></section><section class="screen" id="screen-limits" hidden><div class="screenhead"><span>BDL-19</span><h2>Position Limits & Risk</h2></div><div class="grid"><div class="card tilt"><h3>Currency position</h3><p>Net open position capped per currency, demo limits.</p><b class="accent">Position</b></div><div class="card tilt"><h3>Branch cash cap</h3><p>Overnight cash capped by vault grade, demo.</p><b class="accent">Cash cap</b></div><div class="card tilt"><h3>Rate shock drill</h3><p>Board re-priced in a drill before real shocks.</p><b class="accent">Drill</b></div></div><div class="card"><h3>Position limit guard</h3><label>Currency <select id="limit-ccy"><option selected>USD demo</option><option>EUR demo</option><option>GBP demo</option></select></label><label>Net position USD <input id="limit-position" type="number" value="400000"></label><label>Cap USD <input id="limit-cap" type="number" value="500000"></label><label>Hedge / wholesale cover <select id="limit-hedge"><option selected>Cover booked demo</option><option>— no cover —</option></select></label><div class="tools"><button id="limit-btn" class="pri">Approve position (demo)</button></div><p class="msg" id="limit-msg" role="status"></p></div></section><section class="screen" id="screen-clients" hidden><div class="screenhead"><span>BDL-20</span><h2>Corporate & Regular Clients</h2></div><div class="kpis"><div class="kpi tilt"><small>Corporate clients</small><strong>240</strong><span>demo book</span></div><div class="kpi tilt"><small>Regular travellers</small><strong>4,800</strong><span>demo book</span></div><div class="kpi tilt"><small>Order & collect</small><strong>3,000/day</strong><span>25% demo</span></div><div class="kpi tilt"><small>Branches</small><strong>24</strong><span>demo network</span></div></div><div class="card reg"><h3>Clients register</h3>
+<div class="tools"><input id="q-clients" placeholder="Search clients…" aria-label="Search Clients">
+<select id="f-clients" aria-label="Filter Clients"><option>All</option><option>Active</option><option>KYC review</option><option>Dormant</option><option>Blocked</option></select>
+<button data-sort="clients">Sort A–Z</button><button data-csv="clients">Export CSV</button></div>
+<div class="tblwrap"><table><thead><tr><th>ID</th><th>Client (demo)</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="tb-clients"></tbody></table></div>
+<p id="empty-clients" class="empty" hidden>No rows match — honest empty state. Clear the search to see everything again.</p>
+<div class="tools"><input id="new-clients" placeholder="New ID"><input id="newname-clients" placeholder="New name">
+<button data-add="clients" class="pri">Add row</button></div>
+<p class="msg" id="msg-clients" role="status"></p></div><div class="card"><h3>Corporate client guard</h3><label>Client (demo) <input id="client-name" type="text" value="Demo Garments Ltd"></label><label>KYB documents <select id="client-kyb"><option selected>KYB verified demo</option><option>— KYB incomplete —</option></select></label><label>Purpose of exchange <select id="client-purpose"><option selected>Purpose declared demo</option><option>— purpose not declared —</option></select></label><div class="tools"><button id="client-btn" class="pri">Onboard client (demo)</button></div><p class="msg" id="client-msg" role="status"></p></div></section><section class="screen" id="screen-analytics" hidden><div class="screenhead"><span>BDL-21</span><h2>Analytics & Branch P&L</h2></div><div class="kpis"><div class="kpi tilt"><small>Volume / month</small><strong>$90,000,000</strong><span>30 days demo</span></div><div class="kpi tilt"><small>Revenue / month</small><strong>$1,620,000</strong><span>demo</span></div><div class="kpi tilt"><small>Volume / branch / day</small><strong>$125,000</strong><span>$3,000,000 / 24</span></div><div class="kpi tilt"><small>Revenue / branch / day</small><strong>$2,250</strong><span>$54,000 / 24</span></div></div><div class="card"><h3>Analytics export guard</h3><label>Data scope <select id="export-scope"><option selected>Own branches only demo</option><option>— includes other bureaus —</option></select></label><label>Period days (1–92 demo) <input id="export-days" type="number" value="30"></label><label>Customer PII <select id="export-pii"><option selected>No PII in export demo</option><option>— include customer PII —</option></select></label><div class="tools"><button id="export-btn" class="pri">Export analytics (demo)</button></div><p class="msg" id="export-msg" role="status"></p></div></section><section class="screen" id="screen-labs" hidden><div class="screenhead"><span>BDL-22</span><h2>Bodol Labs & Teller App</h2></div><div class="grid2"><div class="card"><h3>Bodol Labs — 4 calculators</h3>
+<label>Branches <input id="lab-branches" type="number" value="24"></label>
+<label>Transactions / branch / day <input id="lab-tpb" type="number" value="500"></label>
+<label>Average ticket USD <input id="lab-ticket" type="number" value="250"></label>
+<label>Blended spread % <input id="lab-spread" type="number" value="1.2"></label>
+<label>Commission per transaction USD <input id="lab-fee" type="number" value="1.5"></label>
+<label>Days <input id="lab-days" type="number" value="30"></label>
+<div class="tools"><button id="labs-btn" class="pri">Run labs</button></div><p class="msg" id="labs-msg" role="status"></p>
+<p class="note">Transactions/day · volume/day · spread margin · commission · revenue/day and period revenue. Support: Bangla notices below.</p></div>
+<div class="card phoneapp"><h3>Teller phone app (demo)</h3><div class="phone"><b>BODOL বদল</b><span>আজকের রেট · Demo board</span><strong>৳124</strong>
+<div class="apptabs"><button data-app="Rates">Rates</button><button data-app="Counter">Counter</button><button data-app="Vault">Vault</button><button data-app="More">More</button></div>
+<p id="app-msg" class="msg">Rates: USD buy ৳122, sell ৳124 demo board.</p>
+<p class="note">রেট · কাউন্টার · ভল্ট · আরও — Bangla labels, demo data.</p></div></div></div><div class="card"><h3>Bangla notice guard (support)</h3><label>Notice text <input id="nt-text" type="text" value="প্রিয় গ্রাহক, আজকের ডলার রেট কেনা ১২২ টাকা, বিক্রি ১২৪ টাকা। (demo)"></label><label>BD mobile <input id="nt-mobile" type="text" value="01712345678"></label><div class="tools"><button id="nt-btn" class="pri">Send notice (demo)</button></div><p class="msg" id="nt-msg" role="status"></p></div></section><section class="screen" id="screen-pricing" hidden><div class="screenhead"><span>BDL-23</span><h2>Kit Pricing & Checkout</h2></div><div class="grid2"><div class="card"><h3>BODOL kit — demo checkout</h3>
+<p><s>$99</s> <b class="big">$79.20</b> Launch Offer −20% · ৳9,821 at demo rate 124 BDT/USD (list ৳12,276).</p>
+<p>Coupon <b>BODOL10</b> takes a further 10% in this demo checkout: $71.28 · ৳8,839.</p>
+<ul class="list"><li>HTML source included; Agency/Business licence includes source code.</li>
+<li>Figma file in preparation for this kit — not claimed complete.</li>
+<li>Buyer customization guide included with every delivery.</li>
+<li>Demo checkout only — bKash/Nagad/card are demo rails, no real payment.</li></ul>
+<div class="tools"><input id="coupon" placeholder="Coupon code"><button id="coupon-apply">Apply coupon</button></div>
+<label>Email <input id="pay-email" type="email" placeholder="you@company.com"></label>
+<label>Method <select id="pay-method"><option>bKash (demo)</option><option>Nagad (demo)</option><option>Card (demo)</option></select></label>
+<div class="tools"><button id="pay-now" class="pri">Demo checkout — $79.20</button></div>
+<p class="msg" id="pay-msg" role="status"></p></div>
+<div class="card"><h3>What buyers build with it</h3><ul class="list"><li>Licensed money changer / bureau branch network operations.</li><li>Airport, hotel and travel-money counters with order-and-collect.</li><li>Agency/freelancer build incl. Bangladesh teller app.</li></ul>
+<p class="note">SaaS demo plans for the fictional platform: Starter $199 · Growth $399 · Enterprise $799 per branch/mo; 12 + 8 + 4 = 24 branches = $8,776 MRR demo ($2,388 + $3,192 + $3,196), $105,312 ARR demo.</p></div></div></section><section class="screen" id="screen-settings" hidden><div class="screenhead"><span>BDL-24</span><h2>Settings, Help & Sign-In</h2></div><div class="grid2"><div class="card"><h3>Settings &amp; language</h3>
+<div class="tools"><button id="theme-toggle">Toggle dark / light</button><button id="mascot-toggle">Toggle signature mascot</button><button id="lang-toggle">EN / বাংলা</button></div>
+<p class="note" id="letter">Dear customer, today the demo board buys USD at ৳122 and sells at ৳124 across 24 branches; 12,000 transactions exchanged $3,000,000 with bureau health at 90/100. Please bring photo ID for larger amounts. — Bodol bureau team (demo letter)</p>
+<label>Help search <input id="help-q" placeholder="Search help…"></label>
+<ul class="list" id="help-list"><li>Bureau health — demo composite of rate accuracy, vault control, KYC, reconciliation and queue.</li><li>Spread — sell rate minus buy rate on the demo board.</li><li>Customization — edit the CUSTOMIZE blocks at the top of the file.</li><li>Figma status — Figma file in preparation for this kit.</li></ul>
+<p class="empty" id="help-empty" hidden>No help topic matches.</p></div>
+<div class="card"><h3>Demo sign-in</h3>
+<label>Demo OTP (346346) <input id="otp" inputmode="numeric" placeholder="6-digit code"></label>
+<div class="tools"><button id="otp-check" class="pri">Demo sign in</button></div><p class="msg" id="otp-msg" role="status"></p>
+<p class="note">Original fictional brand, branches, customers and figures only. Demo figures are labelled demo; no exchange-rate, profit or regulatory outcome is guaranteed.</p></div></div></section>
+<footer class="note">BODOL demo — fictional brand, branches, customers and figures. Demo rails only; no exchange-rate, profit or regulatory outcome is guaranteed. Figma file in preparation for this kit. Buyer customization guide included with every delivery.</footer></main></div>
+<div class="palette" id="palette" hidden><div class="palette-box"><h3>All 24 screens</h3><button data-go="overview">BDL-01 · Bureau Overview</button><button data-go="rateboard">BDL-02 · Rate Board & Margins</button><button data-go="counter">BDL-03 · Counter Buy / Sell</button><button data-go="branches">BDL-04 · Branches & Counters</button><button data-go="currencies">BDL-05 · Currencies & Denominations</button><button data-go="vault">BDL-06 · Vault & Till Cash</button><button data-go="kyc">BDL-07 · KYC & Customer ID</button><button data-go="aml">BDL-08 · AML Screening & Alerts</button><button data-go="orders">BDL-09 · Online Order & Collect</button><button data-go="ratelock">BDL-10 · Rate Lock & Reservations</button><button data-go="wholesale">BDL-11 · Wholesale & Bank Deals</button><button data-go="travelcards">BDL-12 · Travel Money Cards</button><button data-go="counterfeit">BDL-13 · Counterfeit & Note Checking</button><button data-go="queue">BDL-14 · Queue & Appointments</button><button data-go="staff">BDL-15 · Tellers & Shifts</button><button data-go="compliance">BDL-16 · Regulatory Reporting</button><button data-go="reconciliation">BDL-17 · End-of-Day Reconciliation</button><button data-go="ledger">BDL-18 · Margin & Commission Ledger</button><button data-go="limits">BDL-19 · Position Limits & Risk</button><button data-go="clients">BDL-20 · Corporate & Regular Clients</button><button data-go="analytics">BDL-21 · Analytics & Branch P&L</button><button data-go="labs">BDL-22 · Bodol Labs & Teller App</button><button data-go="pricing">BDL-23 · Kit Pricing & Checkout</button><button data-go="settings">BDL-24 · Settings, Help & Sign-In</button>
+<button id="palette-close">Close</button></div></div>
+<nav class="dock"><button data-go="overview">Overview</button><button data-go="rateboard">Rates</button><button data-go="counter">Counter</button><button data-go="pricing">Kit $79.20</button></nav>
+<div class="buybar">BODOL kit $79.20 · Launch −20%</div>
+<!-- ===== SIGNATURE MASCOT START: removable Blouver S crystal — delete this block or toggle in Settings ===== -->
+<div class="mascot" id="mascot" title="Blouver S signature mascot (removable)">◆</div>
+<!-- ===== SIGNATURE MASCOT END ===== -->
+<script>
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!=='screen-'+id);
+document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+const sc=$('screen-'+id);sc.classList.remove('reveal');void sc.offsetWidth;sc.classList.add('reveal');window.scrollTo(0,0);$('palette').hidden=true;}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('palette-open').onclick=()=>$('palette').hidden=false;$('palette-close').onclick=()=>$('palette').hidden=true;
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('palette').hidden=false;}
+if(e.key==='Escape')$('palette').hidden=true;});
+const REG={
+transactions:[["BDL-34601","Demo Traveller","USD/BDT demo","Completed"],["BDL-34602","Demo Student","GBP/BDT demo","ID check"],["BDL-34603","Demo Hajj Pilgrim","SAR/BDT demo","Rate locked"],["BDL-34604","Demo Importer","EUR/BDT demo","Completed"]],
+branches:[["BR-34601","Bodol Gulshan Demo","Dhaka demo","Open"],["BR-34602","Bodol Motijheel Demo","Dhaka demo","Open"],["BR-34603","Bodol Agrabad Demo","Chattogram demo","Recount"],["BR-34604","Bodol Zindabazar Demo","Sylhet demo","Audit"]],
+currencies:[["USD","US Dollar (demo)","122 / 124","Trading"],["EUR","Euro (demo)","132 / 135","Trading"],["GBP","Pound Sterling (demo)","155 / 159","Low stock"],["SAR","Saudi Riyal (demo)","32 / 34","Trading"]],
+alerts:[["AML-34601","Structuring pattern (demo)","High demo","New"],["AML-34602","Rapid repeat exchange (demo)","Medium demo","Reviewing"],["AML-34603","Name-screen near match (demo)","High demo","Escalated"],["AML-34604","Threshold transaction (demo)","Low demo","Cleared"]],
+orders:[["ORD-34601","Demo Traveller","Gulshan demo","Ready"],["ORD-34602","Demo Student","Dhanmondi demo","Reserved"],["ORD-34603","Demo Pilgrim","Motijheel demo","Collected"],["ORD-34604","Demo Seafarer","Agrabad demo","Expired"]],
+clients:[["CL-34601","Demo Garments Ltd","Corporate demo","Active"],["CL-34602","Demo Travels Ltd","Corporate demo","KYC review"],["CL-34603","Demo University","Institution demo","Active"],["CL-34604","Demo Shipping Ltd","Corporate demo","Dormant"]]};
+const NEXT={"Completed":"Completed","ID check":"Completed","Rate locked":"Completed","Cancelled":"Cancelled","Open":"Recount","Recount":"Open","Audit":"Open","Closed":"Open","Trading":"Low stock","Low stock":"Trading","Suspended":"Watch","Watch":"Trading","New":"Reviewing","Reviewing":"Cleared","Cleared":"Cleared","Escalated":"Reviewing","Reserved":"Ready","Ready":"Collected","Collected":"Collected","Expired":"Reserved","Active":"KYC review","KYC review":"Active","Dormant":"Active","Blocked":"Blocked"};
+function renderReg(key){const q=($('q-'+key).value||'').toLowerCase(),f=$('f-'+key).value;
+const rows=REG[key].filter(r=>(f==='All'||r[3]===f)&&r.join(' ').toLowerCase().includes(q));
+$('tb-'+key).innerHTML=rows.map(r=>'<tr>'+r.slice(0,3).map(c=>'<td>'+c+'</td>').join('')+'<td>'+r[3]+'</td><td><button data-advance="'+key+':'+r[0]+'">Advance</button></td></tr>').join('');
+$('empty-'+key).hidden=rows.length>0;
+document.querySelectorAll('[data-advance^="'+key+':"]').forEach(b=>b.onclick=()=>{const id=b.dataset.advance.split(':')[1];
+const row=REG[key].find(r=>r[0]===id);row[3]=NEXT[row[3]]||row[3];$('msg-'+key).textContent=id+' advanced to '+row[3]+'.';renderReg(key);});}
+Object.keys(REG).forEach(key=>{renderReg(key);
+$('q-'+key).addEventListener('input',()=>renderReg(key));$('f-'+key).addEventListener('change',()=>renderReg(key));
+document.querySelector('[data-sort="'+key+'"]').onclick=()=>{REG[key].sort((a,b)=>a[1].localeCompare(b[1]));renderReg(key);$('msg-'+key).textContent='Sorted A–Z.';};
+document.querySelector('[data-csv="'+key+'"]').onclick=()=>{const csv=REG[key].map(r=>r.join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=key+'.csv';a.click();
+$('msg-'+key).textContent='CSV exported ('+REG[key].length+' rows).';};
+document.querySelector('[data-add="'+key+'"]').onclick=()=>{const id=$('new-'+key).value.trim(),name=$('newname-'+key).value.trim();
+if(!id||!name){$('msg-'+key).textContent='Refused: ID and name are both required.';return;}
+if(REG[key].some(r=>r[0]===id)){$('msg-'+key).textContent='Refused: duplicate ID '+id+'.';return;}
+const st={transactions:'ID check',branches:'Audit',currencies:'Watch',alerts:'New',orders:'Reserved',clients:'KYC review'}[key];
+REG[key].push([id,name,'Demo',st]);$('msg-'+key).textContent='Added '+id+'.';renderReg(key);};});
+const seen=new Set();
+function on(id,fn){const b=$(id+'-btn');if(b)b.onclick=()=>fn($(id+'-msg'));}
+const num=id=>parseFloat($(id).value)||0;
+const bdMobile=v=>/^01[3-9]\d{8}$/.test(v.trim());
+on('rate',m=>{if(num('rate-sell')<=num('rate-buy')){m.textContent='Refused: sell rate must be above buy rate.';return;}
+if(num('rate-sell')-num('rate-buy')>6){m.textContent='Refused: spread ৳'+(num('rate-sell')-num('rate-buy'))+' exceeds the ৳6 demo cap.';return;}
+if($('rate-checker').value.includes('no checker')){m.textContent='Refused: maker-checker — a checker must approve the rate.';return;}
+m.textContent='Rate published (demo): '+$('rate-ccy').value+' buy ৳'+num('rate-buy')+', sell ৳'+num('rate-sell')+', spread ৳'+(num('rate-sell')-num('rate-buy'))+'.';});
+on('deal',m=>{if($('deal-id').value.includes('no photo ID')){m.textContent='Refused: photo ID is required at the counter.';return;}
+if($('deal-notes').value.includes('once only')){m.textContent='Refused: count the notes twice before completing.';return;}
+if(num('deal-amount')<1||num('deal-amount')>5000){m.textContent='Refused: counter limit is 5,000 USD (demo) — route larger deals to wholesale.';return;}
+const k='deal'+$('deal-ref').value.trim();
+if(seen.has(k)){m.textContent='Refused: duplicate deal ref '+$('deal-ref').value+'.';return;}
+seen.add(k);m.textContent='Deal completed (demo): '+$('deal-ref').value+', '+$('deal-side').value+', $'+num('deal-amount').toLocaleString('en-US')+', ID verified, notes counted twice.';});
+on('branch',m=>{if($('branch-licence').value.includes('not verified')){m.textContent='Refused: verify the branch licence first.';return;}
+if($('branch-vault').value.includes('missing')){m.textContent='Refused: vault dual control must be ready before opening.';return;}
+if(num('branch-counters')<1||num('branch-counters')>8){m.textContent='Refused: counters must be 1–8 (demo).';return;}
+const k='br'+$('branch-name').value.trim().toLowerCase();
+if(seen.has(k)){m.textContent='Refused: duplicate branch '+$('branch-name').value+'.';return;}
+seen.add(k);m.textContent='Branch opened (demo): '+$('branch-name').value+' with '+num('branch-counters')+' counters.';});
+on('ccy',m=>{if($('ccy-source').value.includes('unverified')){m.textContent='Refused: notes must come from a verified bank source.';return;}
+if($('ccy-checker').value.includes('no checker')){m.textContent='Refused: load the checker-machine profile first.';return;}
+const k='ccy'+$('ccy-code').value.trim().toUpperCase();
+if(seen.has(k)){m.textContent='Refused: duplicate currency '+$('ccy-code').value+'.';return;}
+seen.add(k);m.textContent='Currency activated (demo): '+$('ccy-code').value.toUpperCase()+', bank-sourced, checker profile loaded.';});
+on('vault',m=>{if($('vault-officer').value.includes('single officer')){m.textContent='Refused: dual control — a second officer must be present.';return;}
+if($('vault-seal').value.includes('no seal')){m.textContent='Refused: record the sealed bag number first.';return;}
+if(num('vault-amount')<1){m.textContent='Refused: transfer amount must be positive.';return;}
+m.textContent='Vault cash moved (demo): $'+num('vault-amount').toLocaleString('en-US')+' from '+$('vault-from').value+', dual control, seal recorded.';});
+on('kyc',m=>{if($('kyc-id').value.includes('no ID')){m.textContent='Refused: photo ID is required.';return;}
+if(num('kyc-amount')>1000&&$('kyc-source').value.includes('not declared')){m.textContent='Refused: source of funds must be declared over $1,000 (demo).';return;}
+if(num('kyc-amount')>1000&&$('kyc-id').value.includes('no address')){m.textContent='Refused: address proof is required over $1,000 (demo).';return;}
+m.textContent='Customer approved (demo): '+$('kyc-name').value+', $'+num('kyc-amount').toLocaleString('en-US')+', KYC complete.';});
+on('aml',m=>{if($('aml-hit').value.includes('possible sanctions')){m.textContent='Refused: possible sanctions match — escalate, never clear at the counter.';return;}
+if($('aml-note').value.includes('no review note')){m.textContent='Refused: record a review note before clearing.';return;}
+if($('aml-officer').value.includes('unassigned')){m.textContent='Refused: assign a compliance officer first.';return;}
+const k='aml'+$('aml-ref').value.trim();
+if(seen.has(k)){m.textContent='Refused: duplicate alert clearance '+$('aml-ref').value+'.';return;}
+seen.add(k);m.textContent='Alert cleared (demo): '+$('aml-ref').value+', note recorded, officer assigned.';});
+on('order',m=>{if($('order-id').value.includes('does not match')){m.textContent='Refused: collector ID must match the order.';return;}
+if($('order-paid').value.includes('unpaid')){m.textContent='Refused: order is unpaid — take payment first.';return;}
+const k='ord'+$('order-ref').value.trim();
+if(seen.has(k)){m.textContent='Refused: duplicate collection '+$('order-ref').value+' already handed over.';return;}
+seen.add(k);m.textContent='Cash handed over (demo): '+$('order-ref').value+', ID matched, paid.';});
+on('lock',m=>{if($('lock-deposit').value.includes('no deposit')){m.textContent='Refused: a deposit is required to lock a rate.';return;}
+if(num('lock-amount')<1||num('lock-amount')>2000){m.textContent='Refused: rate locks are capped at 2,000 (demo).';return;}
+if(num('lock-hours')<1||num('lock-hours')>48){m.textContent='Refused: lock window must be 1–48 hours (demo).';return;}
+m.textContent='Rate locked (demo): '+num('lock-amount').toLocaleString('en-US')+' '+$('lock-ccy').value+' for '+num('lock-hours')+'h, deposit taken.';});
+on('wholesale',m=>{if($('ws-limit').value.includes('exceeded')){m.textContent='Refused: counterparty limit exceeded.';return;}
+if($('ws-settle').value.includes('no value date')){m.textContent='Refused: set a settlement value date first.';return;}
+if(num('ws-amount')<1||num('ws-amount')>250000){m.textContent='Refused: wholesale limit is 250,000 USD per deal (demo).';return;}
+m.textContent='Wholesale deal booked (demo): $'+num('ws-amount').toLocaleString('en-US')+' with '+$('ws-bank').value+', same-day value.';});
+on('card',m=>{if($('card-kyc').value.includes('incomplete')){m.textContent='Refused: complete cardholder KYC first.';return;}
+if($('card-pin').value.includes('not set')){m.textContent='Refused: the holder must set a PIN before loading.';return;}
+if(num('card-amount')<1||num('card-amount')>3000){m.textContent='Refused: travel card load cap is 3,000 USD (demo).';return;}
+m.textContent='Travel card loaded (demo): '+$('card-ref').value+', $'+num('card-amount').toLocaleString('en-US')+', KYC complete.';});
+on('fake',m=>{if($('fake-machine').value.includes('not used')){m.textContent='Refused: run the note through the checker machine first.';return;}
+if($('fake-procedure').value.includes('hand note back')){m.textContent='Refused: suspect notes are retained with a receipt — never handed back (demo procedure).';return;}
+if($('fake-report').value.includes('not reported')){m.textContent='Refused: report the suspect note to compliance first.';return;}
+m.textContent='Suspect note processed (demo): '+$('fake-ccy').value+' retained, receipt issued, compliance reported.';});
+on('queue',m=>{if($('queue-slot').value.includes('slot full')){m.textContent='Refused: that slot is full — offer the next slot.';return;}
+if(!bdMobile($('queue-mobile').value)){m.textContent='Refused: enter a valid BD mobile (01XXXXXXXXX) for the token SMS.';return;}
+m.textContent='Appointment booked (demo) at '+$('queue-branch').value+'; token SMS to '+$('queue-mobile').value+'.';});
+on('shift',m=>{if(num('shift-tellers')<3){m.textContent='Refused: '+num('shift-tellers')+' tellers is below the 3-teller demo minimum.';return;}
+if($('shift-supervisor').value.includes('no supervisor')){m.textContent='Refused: a supervisor must be present.';return;}
+if($('shift-till').value.includes('not counted')){m.textContent='Refused: count and sign the till handover first.';return;}
+m.textContent='Shift published (demo): '+$('shift-branch').value+' with '+num('shift-tellers')+' tellers, supervisor present.';});
+on('report',m=>{if($('report-balanced').value.includes('unsigned')){m.textContent='Refused: sign the reconciliation before filing.';return;}
+if($('report-late').value.includes('overdue')){m.textContent='Refused: filing is overdue — escalate to compliance before submitting late.';return;}
+if(num('report-days')<1||num('report-days')>31){m.textContent='Refused: report period must be 1–31 days (demo).';return;}
+m.textContent='Report filed (demo) for '+$('report-branch').value+', '+num('report-days')+' day(s), reconciliation signed.';});
+on('recon',m=>{if(Math.abs(num('recon-variance'))>50){m.textContent='Refused: variance $'+num('recon-variance')+' exceeds the $50 demo tolerance — recount.';return;}
+if($('recon-counters').value.includes('uncounted')){m.textContent='Refused: every counter must be counted first.';return;}
+if($('recon-dual').value.includes('single signature')){m.textContent='Refused: dual sign-off — teller and supervisor both sign.';return;}
+m.textContent='Day signed off (demo): '+$('recon-branch').value+', variance $'+num('recon-variance')+' within tolerance, dual signed.';});
+on('ledger',m=>{if(num('ledger-debit')!==num('ledger-credit')){m.textContent='Refused: journal does not balance — debit $'+num('ledger-debit').toLocaleString('en-US')+' vs credit $'+num('ledger-credit').toLocaleString('en-US')+'.';return;}
+if($('ledger-period').value.includes('closed period')){m.textContent='Refused: closed periods cannot take new journals.';return;}
+const k='jv'+$('ledger-ref').value.trim();
+if(seen.has(k)){m.textContent='Refused: duplicate journal ref '+$('ledger-ref').value+'.';return;}
+seen.add(k);m.textContent='Journal posted (demo): '+$('ledger-ref').value+', balanced at $'+num('ledger-debit').toLocaleString('en-US')+'.';});
+on('limit',m=>{if(num('limit-position')>num('limit-cap')){m.textContent='Refused: position $'+num('limit-position').toLocaleString('en-US')+' exceeds the $'+num('limit-cap').toLocaleString('en-US')+' demo cap.';return;}
+if(num('limit-position')>num('limit-cap')*0.8&&$('limit-hedge').value.includes('no cover')){m.textContent='Refused: book wholesale cover above 80% of the cap (demo policy).';return;}
+m.textContent='Position approved (demo): '+$('limit-ccy').value+' $'+num('limit-position').toLocaleString('en-US')+' within the $'+num('limit-cap').toLocaleString('en-US')+' cap.';});
+on('client',m=>{if($('client-kyb').value.includes('incomplete')){m.textContent='Refused: complete KYB documents first.';return;}
+if($('client-purpose').value.includes('not declared')){m.textContent='Refused: declare the purpose of exchange first.';return;}
+const k='cl'+$('client-name').value.trim().toLowerCase();
+if(seen.has(k)){m.textContent='Refused: duplicate client '+$('client-name').value+'.';return;}
+seen.add(k);m.textContent='Client onboarded (demo): '+$('client-name').value+', KYB verified, purpose declared.';});
+on('export',m=>{if($('export-scope').value.includes('other bureaus')){m.textContent='Refused: exports cover own branches only.';return;}
+if($('export-pii').value.includes('include customer PII')){m.textContent='Refused: customer PII never leaves in an analytics export (demo policy).';return;}
+if(num('export-days')<1||num('export-days')>92){m.textContent='Refused: export period must be 1–92 days (demo).';return;}
+m.textContent='Analytics exported (demo): '+num('export-days')+' days, own branches, no PII.';});
+on('nt',m=>{const t=$('nt-text').value;
+if(!/[\u0980-\u09FF]/.test(t)){m.textContent='Refused: notice has no Bangla text.';return;}
+if(!bdMobile($('nt-mobile').value)){m.textContent='Refused: enter a valid BD mobile (01XXXXXXXXX).';return;}
+m.textContent='Notice sent (demo) to '+$('nt-mobile').value+': '+t;});
+$('labs-btn').onclick=()=>{const tx=num('lab-branches')*num('lab-tpb');
+const volume=tx*num('lab-ticket');
+const margin=Math.round(volume*num('lab-spread')/100);
+const fees=Math.round(tx*num('lab-fee'));
+const revenue=margin+fees;
+$('labs-msg').textContent='Transactions '+tx.toLocaleString('en-US')+'/day · volume $'+volume.toLocaleString('en-US')+'/day · spread margin $'+margin.toLocaleString('en-US')+' · commission $'+fees.toLocaleString('en-US')+' · revenue $'+revenue.toLocaleString('en-US')+'/day · period revenue $'+(revenue*num('lab-days')).toLocaleString('en-US')+' (demo).';};
+const APP={Rates:'Rates: USD buy ৳122, sell ৳124 demo board.',Counter:'Counter: 125 transactions per counter today demo.',Vault:'Vault: $2,400,000 equivalent demo, dual control.',More:'More: রিপোর্ট, সেটিংস, সাপোর্ট and help (demo).'};
+document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>$('app-msg').textContent=APP[b.dataset.app]);
+let coupon=false,paid=false;
+$('coupon-apply').onclick=()=>{const c=$('coupon').value.trim().toUpperCase(),m=$('pay-msg');
+if(coupon){m.textContent='Coupon already applied — $71.28 stands.';return;}
+if(c!=='BODOL10'){m.textContent='Coupon not valid for this demo checkout.';return;}
+coupon=true;m.textContent='BODOL10 applied: $79.20 → $71.28 (৳8,839 demo).';};
+$('pay-now').onclick=()=>{const m=$('pay-msg');
+if(paid){m.textContent='Already paid in this demo — no double charge.';return;}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('pay-email').value.trim())){m.textContent='Enter a valid email for the demo order.';return;}
+paid=true;m.textContent='Demo order confirmed: BODOL kit '+(coupon?'$71.28':'$79.20')+' via '+$('pay-method').value+'. Customization guide included with delivery.';};
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+document.documentElement.dataset.theme=store.get('bodol-theme','light');
+if(store.get('bodol-mascot','on')==='off')$('mascot').hidden=true;
+$('theme-toggle').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+document.documentElement.dataset.theme=t;store.set('bodol-theme',t);};
+$('mascot-toggle').onclick=()=>{$('mascot').hidden=!$('mascot').hidden;store.set('bodol-mascot',$('mascot').hidden?'off':'on');};
+let bn=false;$('lang-toggle').onclick=()=>{bn=!bn;
+$('letter').textContent=bn?'প্রিয় গ্রাহক, আজকের ডেমো বোর্ডে ২৪টি শাখায় ডলার কেনা ১২২ টাকা ও বিক্রি ১২৪ টাকা; ১২,০০০টি লেনদেনে ৩,০০০,০০০ ডলার বদল হয়েছে এবং ব্যুরো হেলথ ৯০/১০০। বড় অঙ্কের জন্য ছবিসহ আইডি আনুন। — বদল ব্যুরো টিম (ডেমো চিঠি)':'Dear customer, today the demo board buys USD at ৳122 and sells at ৳124 across 24 branches; 12,000 transactions exchanged $3,000,000 with bureau health at 90/100. Please bring photo ID for larger amounts. — Bodol bureau team (demo letter)';};
+$('help-q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();let any=false;
+document.querySelectorAll('#help-list li').forEach(li=>{const show=li.textContent.toLowerCase().includes(q);li.hidden=!show;if(show)any=true;});
+$('help-empty').hidden=any;});
+$('otp-check').onclick=()=>{$('otp-msg').textContent=$('otp').value.trim()==='346346'?'Demo sign-in successful — welcome to BODOL.':'Wrong demo OTP — try 346346.';};
+const stage=$('stage');
+if(stage&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+stage.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)';});
+stage.addEventListener('pointerleave',()=>stage.style.transform='');}
+document.querySelectorAll('.tilt').forEach(el=>el.addEventListener('pointermove',e=>{
+const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;
+el.style.transform='perspective(700px) rotateY('+(x*6)+'deg)';}));
+document.addEventListener('pointermove',e=>{if(Math.random()>.92){const s=document.createElement('span');
+s.className='spark';s.textContent='✦';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+document.body.appendChild(s);setTimeout(()=>s.remove(),820);}});
+go('overview');
+</script></body></html>
