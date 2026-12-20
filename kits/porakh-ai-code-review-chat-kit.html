@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PORAKH — AI Code-Review Chat UI Kit | UI/UX FORGE</title>
+<meta name="description" content="PORAKH is a premium AI code-review chat UI kit: review pull requests by chat with a diff-gutter shell, verdict panel and file tree. 32 working screens, web app + mobile app, dark and light.">
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/porakh-ai-code-review-chat-kit.html">
+<meta property="og:title" content="PORAKH — AI Code-Review Chat UI Kit">
+<meta property="og:description" content="Every pull request, reviewed like a senior. 32 working screens, Web + App.">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/porakh-ai-code-review-chat-kit.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"PORAKH — AI Code-Review Chat UI Kit","description":"Premium AI code-review chat UI kit with 32 working screens for web and mobile app.","brand":{"@type":"Brand","name":"Blouver S Software"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"87.20","availability":"https://schema.org/InStock","url":"https://blouvers-softwareusa.vercel.app/kits/porakh-ai-code-review-chat-kit.html"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- ============================================================
+  CUSTOMIZE: PORAKH kit — change brand name, colours and copy here.
+  --pk-green is the single accent. Fonts: Inter (UI), JetBrains Mono
+  (code), Newsreader (small editorial accent), Hind Siliguri (Bangla).
+  Buyer: connect your own AI model and Git provider APIs; demo
+  replies, reviews and checks are simulated locally in the browser.
+============================================================ -->
+<style>
+:root{--pk-paper:#FAFBF9;--pk-card:#FFFFFF;--pk-ink:#17201A;--pk-soft:#5C6B60;--pk-line:#E2E8E1;--pk-green:#1E9E66;--pk-green-deep:#146C45;--pk-mint:#E1F2E8;--pk-rose:#C14B4B;--pk-rose-soft:#FBE9E7;--pk-amber:#9A7414;--pk-amber-soft:#FBF0D2;--pk-sky-soft:#E4EEF5;--pk-radius:16px;--pk-bg-image:none}
+[data-theme="dark"]{--pk-paper:#101613;--pk-card:#171E1A;--pk-ink:#EAF2EC;--pk-soft:#9DB0A3;--pk-line:#2A352E;--pk-mint:#173527;--pk-rose-soft:#3A2222;--pk-amber-soft:#38300F;--pk-sky-soft:#1C2C38}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--pk-paper);color:var(--pk-ink);line-height:1.55;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background-image:var(--pk-bg-image);background-size:cover;background-position:center;opacity:.14;pointer-events:none;z-index:0}
+.pk-wrap{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:26px clamp(14px,3vw,42px) 64px}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;color:var(--pk-ink);background:var(--pk-card)}
+:focus-visible{outline:2px solid var(--pk-green);outline-offset:2px}
+.pk-mono{font-family:'JetBrains Mono',monospace}
+.pk-mast{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 30px;padding:8px 0 20px;border-bottom:1px solid var(--pk-line)}
+.pk-wordmark{font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.03em;line-height:.95}
+.pk-wordmark em{font-style:normal;color:var(--pk-green)}
+.pk-bangla{font-family:'Hind Siliguri',sans-serif;font-size:19px;color:var(--pk-soft)}
+.pk-headline{font-family:'Newsreader',serif;font-style:italic;font-size:clamp(19px,2.4vw,27px);max-width:480px;color:var(--pk-ink)}
+.pk-mast-side{margin-left:auto;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.pk-switch{display:flex;border:1px solid var(--pk-line);border-radius:999px;background:var(--pk-card);padding:4px}
+.pk-switch button{border:0;background:transparent;padding:8px 20px;border-radius:999px;font-weight:700;font-size:14px;color:var(--pk-soft)}
+.pk-switch button[aria-pressed="true"]{background:var(--pk-ink);color:var(--pk-paper)}
+.pk-ghostbtn{border:1px solid var(--pk-line);background:var(--pk-card);border-radius:999px;padding:8px 16px;font-weight:600;font-size:13px;color:var(--pk-ink)}
+.pk-branchbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px;background:var(--pk-card);border:1px solid var(--pk-line);border-radius:var(--pk-radius);padding:12px 18px;font-size:13.5px}
+.pk-branchbar .pk-mono{font-size:13px}
+.pk-add{color:var(--pk-green-deep);font-weight:700}
+[data-theme="dark"] .pk-add{color:#4CC38A}
+.pk-del{color:var(--pk-rose);font-weight:700}
+.pk-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--pk-line);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;background:var(--pk-mint)}
+.pk-pill.pk-warn{background:var(--pk-amber-soft)}
+.pk-pill.pk-bad{background:var(--pk-rose-soft)}
+.pk-shell{display:grid;grid-template-columns:252px minmax(0,1fr) 292px;gap:24px;margin-top:24px;align-items:start}
+.pk-rail{position:sticky;top:18px;display:flex;flex-direction:column;gap:18px;max-height:calc(100vh - 36px);overflow:auto;padding-right:2px}
+.pk-card{background:var(--pk-card);border:1px solid var(--pk-line);border-radius:20px;padding:20px}
+.pk-card h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pk-soft);margin-bottom:12px}
+.pk-file{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:7px 9px;font-size:12.5px;color:var(--pk-soft)}
+.pk-file .pk-fname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11.5px}
+.pk-file:hover{color:var(--pk-ink)}
+.pk-file[aria-current="true"]{background:var(--pk-mint);border-color:var(--pk-line);color:var(--pk-ink)}
+.pk-nav{display:flex;flex-direction:column;gap:2px}
+.pk-navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:7px 10px;font-size:13.5px;font-weight:600;color:var(--pk-soft)}
+.pk-navbtn .pk-num{font-family:'JetBrains Mono',monospace;font-size:10.5px;width:22px;height:22px;flex:0 0 auto;border:1px solid var(--pk-line);border-radius:7px;display:grid;place-items:center;background:var(--pk-paper)}
+.pk-navbtn:hover{color:var(--pk-ink)}
+.pk-navbtn[aria-current="true"]{background:var(--pk-card);border-color:var(--pk-line);color:var(--pk-ink)}
+.pk-navbtn[aria-current="true"] .pk-num{background:var(--pk-green);border-color:var(--pk-green);color:#fff}
+.pk-main{min-width:0}
+.pk-pane{display:none;background:var(--pk-card);border:1px solid var(--pk-line);border-radius:24px;padding:clamp(20px,3vw,34px)}
+.pk-pane.pk-open{display:block;animation:pk-rise .3s ease}
+@keyframes pk-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pk-pane h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
+.pk-sub{color:var(--pk-soft);margin:6px 0 20px;max-width:640px}
+.pk-verdict{position:sticky;top:18px}
+.pk-verdict h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pk-soft);margin-bottom:12px}
+.pk-check{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--pk-line);font-size:13.5px}
+.pk-check:last-of-type{border-bottom:0}
+.pk-btn{border:1px solid var(--pk-green);background:var(--pk-green);color:#fff;border-radius:12px;padding:10px 18px;font-weight:700;font-size:14px}
+.pk-btn.pk-alt{background:var(--pk-card);color:var(--pk-ink);border-color:var(--pk-line)}
+.pk-btn.pk-danger{background:var(--pk-rose-soft);color:var(--pk-rose);border-color:var(--pk-line)}
+.pk-btn:disabled{opacity:.5;cursor:not-allowed}
+.pk-mini{border:1px solid var(--pk-line);background:var(--pk-paper);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--pk-ink)}
+.pk-chip{border:1px solid var(--pk-line);background:var(--pk-paper);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--pk-ink)}
+.pk-chip[aria-pressed="true"]{background:var(--pk-mint);border-color:var(--pk-green)}
+.pk-msg-line{font-size:13.5px;margin-top:10px;min-height:20px}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.pk-tile{border:1px solid var(--pk-line);border-radius:var(--pk-radius);padding:18px;background:var(--pk-paper)}
+.pk-tile .pk-big{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.pk-tile .pk-lab{color:var(--pk-soft);font-size:13px}
+.pk-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--pk-line);font-size:14px;flex-wrap:wrap}
+.pk-row:last-child{border-bottom:0}
+.pk-row .pk-grow{flex:1;min-width:160px}
+.pk-row small{color:var(--pk-soft);display:block}
+.pk-input{border:1px solid var(--pk-line);border-radius:12px;padding:10px 14px;font-size:14px;width:100%}
+.pk-field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.pk-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end;margin:16px 0}
+.pk-bar{height:8px;border-radius:999px;background:var(--pk-mint);overflow:hidden}
+.pk-bar i{display:block;height:100%;background:var(--pk-green);border-radius:999px}
+.pk-chatlog{display:flex;flex-direction:column;gap:16px;margin-bottom:18px}
+.pk-msg{max-width:86%;border:1px solid var(--pk-line);border-radius:18px;padding:14px 18px;font-size:14.5px;background:var(--pk-paper)}
+.pk-msg.pk-user{align-self:flex-end;background:var(--pk-mint)}
+.pk-msg .pk-who{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pk-soft);margin-bottom:6px}
+.pk-code{background:#14201A;color:#D8F0E0;border-radius:14px;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:12.5px;overflow:auto;margin:10px 0;white-space:pre}
+.pk-cite{color:var(--pk-green-deep);font-weight:700;font-size:12px;vertical-align:super}
+[data-theme="dark"] .pk-cite{color:#4CC38A}
+.pk-suggest{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pk-composer{display:flex;gap:10px;flex-wrap:wrap}
+.pk-composer .pk-input{flex:1;min-width:220px}
+.pk-diff{border:1px solid var(--pk-line);border-radius:14px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.pk-dline{display:flex;gap:0;white-space:pre}
+.pk-dline .pk-gut{flex:0 0 76px;text-align:right;padding:3px 10px;color:var(--pk-soft);border-right:1px solid var(--pk-line);user-select:none}
+.pk-dline .pk-code-txt{padding:3px 14px;flex:1}
+.pk-dline.pk-plus{background:var(--pk-mint)}
+.pk-dline.pk-minus{background:var(--pk-rose-soft)}
+.pk-dline.pk-hunk{background:var(--pk-sky-soft);color:var(--pk-soft)}
+.pk-sev{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid var(--pk-line)}
+.pk-sev-blocking{background:var(--pk-rose-soft);color:var(--pk-rose)}
+.pk-sev-major{background:var(--pk-amber-soft);color:var(--pk-amber)}
+.pk-sev-minor{background:var(--pk-sky-soft)}
+.pk-sev-nit{background:var(--pk-paper);color:var(--pk-soft)}
+.pk-toggle{position:relative;width:46px;height:26px;flex:0 0 auto;border-radius:999px;border:1px solid var(--pk-line);background:var(--pk-paper)}
+.pk-toggle i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--pk-soft);transition:left .2s,background .2s}
+.pk-toggle[aria-checked="true"]{background:var(--pk-mint);border-color:var(--pk-green)}
+.pk-toggle[aria-checked="true"] i{left:22px;background:var(--pk-green)}
+.pk-modal{position:fixed;inset:0;background:rgba(20,32,26,.45);display:none;place-items:center;z-index:60;padding:18px}
+.pk-modal.pk-open{display:grid}
+.pk-modal-box{background:var(--pk-card);border:1px solid var(--pk-line);border-radius:22px;padding:28px;max-width:520px;width:100%;max-height:86vh;overflow:auto}
+.pk-palette-item{display:flex;width:100%;text-align:left;border:0;background:transparent;padding:11px 12px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--pk-ink)}
+.pk-palette-item:hover{background:var(--pk-mint)}
+.pk-presets{display:flex;gap:10px;flex-wrap:wrap}
+.pk-preset{width:64px;height:48px;border-radius:12px;border:1px solid var(--pk-line);font-size:11px;font-weight:700}
+.pk-appwrap{display:none;margin-top:24px}
+.pk-appwrap.pk-open{display:block}
+.pk-phone{max-width:400px;margin:0 auto;background:var(--pk-card);border:1px solid var(--pk-line);border-radius:38px;padding:22px 20px 16px}
+.pk-phone-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.pk-screen{display:none;min-height:480px}
+.pk-screen.pk-open{display:block;animation:pk-rise .3s ease}
+.pk-screen h3{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.pk-tabbar{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;border-top:1px solid var(--pk-line);padding-top:10px;margin-top:16px}
+.pk-tabkey{border:0;background:transparent;font-size:10px;font-weight:700;color:var(--pk-soft);padding:6px 0;border-radius:9px}
+.pk-tabkey[aria-current="true"]{color:var(--pk-green-deep);background:var(--pk-mint)}
+[data-theme="dark"] .pk-tabkey[aria-current="true"]{color:#4CC38A}
+.pk-mascot{position:fixed;right:18px;bottom:16px;z-index:40;width:44px;height:44px;opacity:.92}
+.pk-foot{margin-top:34px;color:var(--pk-soft);font-size:13px;border-top:1px solid var(--pk-line);padding-top:18px}
+@media(max-width:1120px){.pk-shell{grid-template-columns:220px minmax(0,1fr)}.pk-verdict{grid-column:1/-1;position:static}}
+@media(max-width:720px){.pk-shell{grid-template-columns:minmax(0,1fr)}.pk-rail{position:static;max-height:none}.pk-msg{max-width:100%}.pk-tabbar{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="pk-wrap">
+<header class="pk-mast">
+  <div>
+    <div class="pk-wordmark">PORAKH<em>.</em></div>
+    <div class="pk-bangla">পরখ — কোড রিভিউ, চ্যাটে</div>
+  </div>
+  <p class="pk-headline">Every pull request, reviewed like a senior.</p>
+  <div class="pk-mast-side">
+    <div class="pk-switch" role="group" aria-label="Web or App">
+      <button id="pkShowWeb" aria-pressed="true">Web</button>
+      <button id="pkShowApp" aria-pressed="false">App</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="pk-ghostbtn" id="pkPaletteBtn">⌘K / Ctrl+K</button>
+      <button class="pk-ghostbtn" id="pkThemeBtn">Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="pk-branchbar" aria-label="Current pull request">
+  <strong>PR #1284</strong>
+  <span class="pk-mono">main ← feat/checkout-retry</span>
+  <span id="pkBranchTotals" class="pk-mono"></span>
+  <span class="pk-pill" id="pkChecksPill">Checks: 5 passed · 1 warning</span>
+  <span class="pk-pill pk-warn" id="pkBlockingPill"></span>
+  <span style="margin-left:auto" class="pk-mono" id="pkModelPill"></span>
+</div>
+
+<div id="pkWebWrap">
+<div class="pk-shell">
+  <aside class="pk-rail">
+    <div class="pk-card">
+      <h2>Changed files · 7</h2>
+      <div id="pkFileTree"></div>
+      <div class="pk-mono" id="pkTreeTotals" style="font-size:12px;margin-top:10px;color:var(--pk-soft)"></div>
+    </div>
+    <nav class="pk-card" aria-label="Screens">
+      <h2>24 web screens</h2>
+      <div class="pk-nav" id="pkNav"></div>
+    </nav>
+  </aside>
+
+  <main class="pk-main" id="pkMain"></main>
+
+  <aside class="pk-card pk-verdict" aria-label="Verdict panel">
+    <h2>Verdict · PR #1284</h2>
+    <div id="pkVerdictChecks"></div>
+    <p class="pk-msg-line" id="pkVerdictState">No verdict yet. Porakh found 14 findings — 2 blocking.</p>
+    <label class="pk-field" style="margin:12px 0">Override reason (only if blocking findings stay open)
+      <input class="pk-input" id="pkOverrideReason" placeholder="e.g. Hotfix approved by on-call lead">
+    </label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="pk-btn" id="pkApproveBtn">Approve</button>
+      <button class="pk-btn pk-danger" id="pkRequestBtn">Request changes</button>
+    </div>
+    <p class="pk-msg-line" id="pkVerdictMsg"></p>
+  </aside>
+</div>
+</div>
+
+<div class="pk-appwrap" id="pkAppWrap">
+  <div class="pk-phone">
+    <div class="pk-phone-head"><strong>PORAKH<span style="color:var(--pk-green)">.</span></strong><span class="pk-pill">PR #1284</span></div>
+    <div id="pkAppScreens"></div>
+    <div class="pk-tabbar" id="pkTabbar"></div>
+  </div>
+</div>
+
+<footer class="pk-foot">
+  PORAKH is an original UI kit by Blouver S Software. Demo reviews, replies and checks are simulated locally in your browser — connect your own AI model and Git provider APIs to go live. Figma file in preparation; this kit ships as HTML/source first. No fake reviews, ever.
+</footer>
+</div>
+
+<div class="pk-modal" id="pkPalette" role="dialog" aria-label="Command palette">
+  <div class="pk-modal-box">
+    <h3 style="margin-bottom:12px">Jump to a screen</h3>
+    <input class="pk-input" id="pkPaletteInput" placeholder="Type to filter 24 screens…">
+    <div id="pkPaletteList" style="margin-top:12px"></div>
+    <button class="pk-btn pk-alt" id="pkPaletteClose" style="margin-top:14px">Close (Esc)</button>
+  </div>
+</div>
+
+<div class="pk-modal" id="pkCheckout" role="dialog" aria-label="Demo checkout">
+  <div class="pk-modal-box">
+    <h3>Demo checkout — PORAKH kit</h3>
+    <p class="pk-sub">This is a demo. No real payment is taken. Enter the demo code <strong class="pk-mono">451451</strong> to finish.</p>
+    <p style="font-size:20px;font-weight:800" id="pkCheckoutTotal">$87.20</p>
+    <label class="pk-field" style="margin:14px 0">Demo one-time code
+      <input class="pk-input" id="pkOtp" inputmode="numeric" placeholder="6-digit code">
+    </label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="pk-btn" id="pkPayBtn">Pay (demo)</button>
+      <button class="pk-btn pk-alt" id="pkCheckoutClose">Cancel</button>
+    </div>
+    <p class="pk-msg-line" id="pkOtpMsg"></p>
+  </div>
+</div>
+
+<!-- ============================================================
+  CUSTOMIZE / MASCOT BLOCK: removable crystal mascot.
+  Delete this block (or toggle it off in Settings) to remove it.
+============================================================ -->
+<svg class="pk-mascot" id="pkMascot" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,3 40,18 32,45 16,45 8,18" fill="#BFE8D2" stroke="#1E9E66" stroke-width="1.5"/><polygon points="24,3 32,45 16,45" fill="#E1F2E8"/><circle cx="20" cy="22" r="2.2" fill="#17201A"/><circle cx="29" cy="22" r="2.2" fill="#17201A"/><path d="M20 29 Q24.5 32 29 29" stroke="#17201A" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const money=n=>'$'+n.toFixed(2);
+const store={get(k,d){try{const v=localStorage.getItem('porakh-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('porakh-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- data ---------- */
+const FILES=[
+ {path:'src/checkout/retry.ts',add:142,del:38},
+ {path:'src/checkout/cart.ts',add:96,del:21},
+ {path:'src/api/orders.ts',add:64,del:12},
+ {path:'tests/retry.test.ts',add:118,del:6},
+ {path:'src/ui/CheckoutForm.tsx',add:87,del:44},
+ {path:'db/migrations/0042.sql',add:35,del:0},
+ {path:'README.md',add:12,del:3}];
+const TOTAL_ADD=FILES.reduce((a,f)=>a+f.add,0), TOTAL_DEL=FILES.reduce((a,f)=>a+f.del,0);
+let FINDINGS=[
+ {id:1,sev:'blocking',file:'src/checkout/retry.ts',line:88,title:'Retry can double-charge: no idempotency key',state:'open'},
+ {id:2,sev:'blocking',file:'src/api/orders.ts',line:41,title:'Order total trusted from client payload',state:'open'},
+ {id:3,sev:'major',file:'src/checkout/retry.ts',line:112,title:'Backoff has no jitter — thundering herd risk',state:'open'},
+ {id:4,sev:'major',file:'db/migrations/0042.sql',line:9,title:'Migration locks orders table on deploy',state:'open'},
+ {id:5,sev:'major',file:'src/ui/CheckoutForm.tsx',line:57,title:'Card field loses focus after validation error',state:'open'},
+ {id:6,sev:'minor',file:'src/checkout/cart.ts',line:23,title:'Magic number 3 for max attempts',state:'open'},
+ {id:7,sev:'minor',file:'src/checkout/cart.ts',line:64,title:'Unused import: formatPrice',state:'open'},
+ {id:8,sev:'minor',file:'tests/retry.test.ts',line:31,title:'Test name does not state expected behaviour',state:'open'},
+ {id:9,sev:'minor',file:'src/api/orders.ts',line:77,title:'Log line includes full request body',state:'open'},
+ {id:10,sev:'nit',file:'README.md',line:14,title:'Heading capitalisation inconsistent',state:'open'},
+ {id:11,sev:'nit',file:'src/checkout/retry.ts',line:12,title:'Comment repeats the function name',state:'open'},
+ {id:12,sev:'nit',file:'src/ui/CheckoutForm.tsx',line:90,title:'Button label could be a verb phrase',state:'open'},
+ {id:13,sev:'nit',file:'tests/retry.test.ts',line:52,title:'Blank line before closing brace',state:'open'},
+ {id:14,sev:'nit',file:'src/checkout/cart.ts',line:101,title:'Trailing comma style differs from file',state:'open'}];
+const PRS=[
+ {n:1284,title:'Checkout retry with backoff',author:'rina',add:554,del:124,risk:82,status:'needs review',age:3},
+ {n:1283,title:'Cart drawer empty state',author:'tanvir',add:210,del:58,risk:34,status:'approved',age:5.5},
+ {n:1281,title:'Order API pagination',author:'mei',add:389,del:141,risk:61,status:'needs review',age:7},
+ {n:1279,title:'Fix invoice PDF margins',author:'arif',add:44,del:39,risk:12,status:'changes requested',age:26},
+ {n:1277,title:'Search index rebuild job',author:'sara',add:612,del:203,risk:74,status:'needs review',age:1.5},
+ {n:1275,title:'Bangla locale strings',author:'rina',add:158,del:12,risk:9,status:'approved',age:30}];
+let QUEUE=[{n:1277,age:1.5},{n:1284,age:3},{n:1281,age:7},{n:1280,age:2},{n:1278,age:5.5},{n:1285,age:0.5}];
+const COVERAGE=[{mod:'checkout',covered:5210,total:5840},{mod:'api',covered:4930,total:5620},{mod:'ui',covered:4180,total:4970},{mod:'db',covered:2360,total:2890},{mod:'utils',covered:1740,total:1860}];
+const MODELS=[
+ {id:'porakh-deep',name:'Porakh Deep',note:'Deepest review, slowest',price:42},
+ {id:'porakh-fast',name:'Porakh Fast',note:'Balanced speed and depth',price:18},
+ {id:'porakh-lite',name:'Porakh Lite',note:'Style and nit checks only',price:6}];
+let RULES=store.get('rules',[
+ {name:'No secrets in diff',sev:'blocking',on:true},
+ {name:'Idempotency on payment retries',sev:'blocking',on:true},
+ {name:'Migration must be backward compatible',sev:'major',on:true},
+ {name:'New endpoint needs a test',sev:'major',on:true},
+ {name:'No console.log in production code',sev:'minor',on:false},
+ {name:'Public function needs a doc comment',sev:'nit',on:true}]);
+let HISTORY=[
+ {id:1,title:'Why can retry double-charge?',pinned:true},
+ {id:2,title:'Review PR #1281 pagination',pinned:false},
+ {id:3,title:'Explain migration 0042 lock risk',pinned:false},
+ {id:4,title:'Sponsor-safe summary of PR #1284',pinned:false}];
+let PROMPTS=[
+ {id:1,text:'Review this PR for payment-safety issues only.'},
+ {id:2,text:'List every place this diff trusts client input.'},
+ {id:3,text:'Suggest tests for the riskiest changed function.'}];
+let TEAM=[{email:'rina@yourteam.dev',role:'Reviewer'},{email:'tanvir@yourteam.dev',role:'Reviewer'},{email:'mei@yourteam.dev',role:'Admin'}];
+let REPOS=[{name:'yourteam/checkout-web',on:true},{name:'yourteam/orders-api',on:true},{name:'yourteam/mobile-app',on:false}];
+let SAVED=[{title:'PR #1279 — invoice PDF',verdict:'Changes requested'},{title:'PR #1275 — Bangla locale',verdict:'Approved'}];
+let AUDIT=[{t:'09:12',what:'Porakh reviewed PR #1284 — 14 findings'},{t:'08:47',what:'mei enabled rule “No secrets in diff”'},{t:'08:20',what:'API key porakh_live_…4f2 created'}];
+let NOTIFS=[{text:'PR #1284 has 2 blocking findings',read:false},{text:'Coverage gate passed at 87.0%',read:false},{text:'tanvir requested your review on PR #1283',read:false},{text:'Weekly review digest is ready',read:true}];
+let PERF=[{title:'Memoise cart totals in CheckoutForm',save:38,done:false},{title:'Batch order lookups (N+1 in orders.ts)',save:120,done:false},{title:'Lazy-load invoice PDF module',save:64,done:false},{title:'Cache price formatting per locale',save:12,done:false}];
+let LINT=[{rule:'no-unused-vars',count:9,fixable:9},{rule:'prefer-const',count:14,fixable:14},{rule:'eqeqeq',count:4,fixable:0},{rule:'no-console',count:6,fixable:6}];
+let SECURITY=[{cat:'Secrets in diff',count:0},{cat:'Injection risk',count:1},{cat:'Auth / permission gaps',count:2},{cat:'Unsafe deserialisation',count:0},{cat:'Dependency advisories',count:3}];
+let usageTopup=0, seats=3, couponUsed=false, priceNow=87.20, apiKey=null, attachName='', verdict='';
+const USAGE=[{label:'Porakh Deep reviews',n:1840},{label:'Porakh Fast reviews',n:2960},{label:'Porakh Lite checks',n:1200}];
+const QUOTA=8000;
+function audit(what){AUDIT.unshift({t:new Date().toTimeString().slice(0,5),what});renderAudit();}
+function sevCounts(){const c={blocking:0,major:0,minor:0,nit:0,open:0};FINDINGS.forEach(f=>{if(f.state==='open'){c[f.sev]++;c.open++}});return c}
+
+/* ---------- panes ---------- */
+const SCREENS=['Ask Porakh','Pull requests','PR diff viewer','Review queue','Findings','Rules & checks','Security scan','Performance hints','Test coverage','Style & lint','Saved reviews','History','Prompt library','AI models','Repositories','Team & reviewers','Analytics','Usage','Billing','API keys','Notifications','Audit log','Settings','Pricing / checkout'];
+const pane=(title,sub,body)=>'<section class="pk-pane"><h2>'+title+'</h2><p class="pk-sub">'+sub+'</p>'+body+'</section>';
+const PANES=[
+pane('Ask Porakh','Chat with the review. Porakh reads the diff, cites the exact lines, and suggests the fix. Demo replies are simulated locally.',
+ '<div class="pk-chatlog" id="pkChatLog"></div>'+
+ '<div class="pk-suggest" id="pkSuggest"></div>'+
+ '<p class="pk-msg-line" id="pkAttachState"></p>'+
+ '<div class="pk-composer"><input class="pk-input" id="pkChatInput" placeholder="Ask about PR #1284… e.g. Why can retry double-charge?">'+
+ '<button class="pk-btn" id="pkSendBtn">Send</button></div>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">'+
+ '<button class="pk-mini" id="pkAttachBtn">Attach diff file</button>'+
+ '<button class="pk-mini" id="pkVoiceBtn">Voice note</button>'+
+ '<button class="pk-mini" id="pkNewChatBtn">New chat</button>'+
+ '<label style="font-size:13px;font-weight:600">Model <select id="pkModel" class="pk-input" style="width:auto;padding:7px 10px"></select></label></div>'+
+ '<p class="pk-msg-line" id="pkChatMsg"></p>'),
+pane('Pull requests','Every open PR with diff size and Porakh risk score. Filter by status or search by title, author or number.',
+ '<div class="pk-form"><label class="pk-field">Search<input class="pk-input" id="pkPrSearch" placeholder="retry, rina, 1284…"></label>'+
+ '<label class="pk-field">Status<select class="pk-input" id="pkPrStatus"><option value="">All statuses</option><option>needs review</option><option>approved</option><option>changes requested</option></select></label></div>'+
+ '<div id="pkPrList"></div><p class="pk-msg-line" id="pkPrMsg"></p>'),
+pane('PR diff viewer','PR #1284 · main ← feat/checkout-retry. Pick a file in the left tree; green is added, rose is removed.',
+ '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px"><strong class="pk-mono" id="pkDiffFile"></strong><span id="pkDiffCounts" class="pk-mono"></span>'+
+ '<button class="pk-mini" id="pkDiffUnified" aria-pressed="true">Unified</button><button class="pk-mini" id="pkDiffSplit" aria-pressed="false">Split summary</button></div>'+
+ '<div class="pk-diff" id="pkDiffBody"></div>'+
+ '<div id="pkDiffComments" style="margin-top:16px"></div>'+
+ '<div class="pk-form"><label class="pk-field">Add a review comment<input class="pk-input" id="pkCommentInput" placeholder="Comment on this file…"></label>'+
+ '<button class="pk-btn" id="pkCommentBtn">Comment</button></div><p class="pk-msg-line" id="pkCommentMsg"></p>'),
+pane('Review queue','Oldest-risk first. Team SLA: first review within 4 hours. Claim the next PR to start.',
+ '<div class="pk-grid" id="pkQueueTiles"></div><div id="pkQueueList" style="margin-top:14px"></div>'+
+ '<button class="pk-btn" id="pkClaimBtn" style="margin-top:14px">Claim next PR</button><p class="pk-msg-line" id="pkQueueMsg"></p>'),
+pane('Findings','All 14 findings on PR #1284 by severity. Resolve or dismiss — the verdict panel updates instantly.',
+ '<div class="pk-grid" id="pkSevTiles"></div><div id="pkFindList" style="margin-top:10px"></div><p class="pk-msg-line" id="pkFindMsg"></p>'),
+pane('Rules & checks','Your team rules run on every PR. Toggles persist on this device; add your own rule below.',
+ '<div id="pkRuleList"></div>'+
+ '<div class="pk-form"><label class="pk-field">New rule<input class="pk-input" id="pkRuleName" placeholder="e.g. No raw SQL outside db/"></label>'+
+ '<label class="pk-field">Severity<select class="pk-input" id="pkRuleSev"><option>blocking</option><option>major</option><option>minor</option><option>nit</option></select></label>'+
+ '<button class="pk-btn" id="pkRuleAdd">Add rule</button></div><p class="pk-msg-line" id="pkRuleMsg"></p>'),
+pane('Security scan','Secrets, injection, auth gaps and dependency advisories across the changed files.',
+ '<div class="pk-grid" id="pkSecTiles"></div><div id="pkSecList" style="margin-top:10px"></div>'+
+ '<button class="pk-btn" id="pkRescanBtn" style="margin-top:14px">Re-run scan</button><p class="pk-msg-line" id="pkSecMsg"></p>'),
+pane('Performance hints','Estimated savings from the changed code paths. Apply a hint and watch the remaining total drop.',
+ '<div class="pk-grid"><div class="pk-tile"><div class="pk-big" id="pkPerfTotal"></div><div class="pk-lab">estimated saving still available</div></div>'+
+ '<div class="pk-tile"><div class="pk-big" id="pkPerfDone"></div><div class="pk-lab">already applied</div></div></div>'+
+ '<div id="pkPerfList" style="margin-top:10px"></div><p class="pk-msg-line" id="pkPerfMsg"></p>'),
+pane('Test coverage','Line coverage per module, summed exactly. Set a gate and Porakh tells you how many lines stand between you and it.',
+ '<div class="pk-grid"><div class="pk-tile"><div class="pk-big" id="pkCovPct"></div><div class="pk-lab" id="pkCovLines"></div></div>'+
+ '<div class="pk-tile"><div class="pk-big" id="pkCovGateState"></div><div class="pk-lab">coverage gate</div></div></div>'+
+ '<div id="pkCovList" style="margin-top:14px"></div>'+
+ '<div class="pk-form"><label class="pk-field">Gate target %<input class="pk-input" id="pkCovTarget" type="number" value="90" min="1" max="100"></label>'+
+ '<button class="pk-btn" id="pkCovCalc">How many lines to reach it?</button></div><p class="pk-msg-line" id="pkCovMsg"></p>'),
+pane('Style & lint','Lint violations in the changed files. Autofix clears the fixable rules; the rest need a human.',
+ '<div class="pk-grid"><div class="pk-tile"><div class="pk-big" id="pkLintTotal"></div><div class="pk-lab">violations open</div></div>'+
+ '<div class="pk-tile"><div class="pk-big" id="pkLintFixable"></div><div class="pk-lab">autofixable</div></div></div>'+
+ '<div id="pkLintList" style="margin-top:10px"></div>'+
+ '<button class="pk-btn" id="pkAutofixBtn" style="margin-top:14px">Run autofix</button><p class="pk-msg-line" id="pkLintMsg"></p>'),
+pane('Saved reviews','Verdicts you kept. Save the current PR verdict here from the panel on the right.',
+ '<div class="pk-form"><label class="pk-field">Search saved<input class="pk-input" id="pkSavedSearch" placeholder="invoice, Bangla…"></label></div>'+
+ '<div id="pkSavedList"></div><button class="pk-btn pk-alt" id="pkSaveVerdictBtn" style="margin-top:14px">Save current verdict</button><p class="pk-msg-line" id="pkSavedMsg"></p>'),
+pane('History','Past review chats. Search, pin the important ones, delete the rest.',
+ '<div class="pk-form"><label class="pk-field">Search history<input class="pk-input" id="pkHistSearch" placeholder="migration, sponsor…"></label>'+
+ '<button class="pk-btn" id="pkHistNew">New chat</button></div><div id="pkHistList"></div><p class="pk-msg-line" id="pkHistMsg"></p>'),
+pane('Prompt library','Reusable review prompts. Use one and it lands in the chat box, ready to send.',
+ '<div id="pkPromptList"></div>'+
+ '<div class="pk-form"><label class="pk-field">New prompt<input class="pk-input" id="pkPromptInput" placeholder="e.g. Check this diff for race conditions"></label>'+
+ '<button class="pk-btn" id="pkPromptAdd">Save prompt</button></div><p class="pk-msg-line" id="pkPromptMsg"></p>'),
+pane('AI models','Pick the reviewer brain. Your choice persists and shows in the branch bar. Prices are per 1,000 reviews in this demo.',
+ '<div class="pk-grid" id="pkModelGrid"></div>'+
+ '<div class="pk-form"><label class="pk-field">Reviews per month<input class="pk-input" id="pkModelReviews" type="number" value="2000" min="0"></label>'+
+ '<button class="pk-btn" id="pkModelCalc">Estimate monthly cost</button></div><p class="pk-msg-line" id="pkModelMsg"></p>'),
+pane('Repositories','Connect the repos Porakh should watch. Add one as owner/name.',
+ '<div id="pkRepoList"></div>'+
+ '<div class="pk-form"><label class="pk-field">Repository<input class="pk-input" id="pkRepoInput" placeholder="owner/name"></label>'+
+ '<button class="pk-btn" id="pkRepoAdd">Add repository</button></div><p class="pk-msg-line" id="pkRepoMsg"></p>'),
+pane('Team & reviewers','Who can review and approve. Seats here drive the Billing screen.',
+ '<div id="pkTeamList"></div>'+
+ '<div class="pk-form"><label class="pk-field">Invite by email<input class="pk-input" id="pkTeamEmail" placeholder="name@yourteam.dev"></label>'+
+ '<label class="pk-field">Role<select class="pk-input" id="pkTeamRole"><option>Reviewer</option><option>Admin</option><option>Viewer</option></select></label>'+
+ '<button class="pk-btn" id="pkTeamInvite">Send invite</button></div><p class="pk-msg-line" id="pkTeamMsg"></p>'),
+pane('Analytics','Review throughput and how often the team accepts Porakh suggestions.',
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button class="pk-chip" data-period="7" aria-pressed="true">Last 7 days</button><button class="pk-chip" data-period="30" aria-pressed="false">Last 30 days</button></div>'+
+ '<div class="pk-grid" id="pkAnalyticsTiles"></div><div id="pkAnalyticsBars" style="margin-top:16px"></div><p class="pk-msg-line" id="pkAnalyticsMsg"></p>'),
+pane('Usage','Reviews used this month, by model, against your plan quota.',
+ '<div class="pk-grid"><div class="pk-tile"><div class="pk-big" id="pkUsageTotal"></div><div class="pk-lab" id="pkUsageLab"></div></div>'+
+ '<div class="pk-tile"><div class="pk-big" id="pkUsagePct"></div><div class="pk-lab">of monthly quota</div></div></div>'+
+ '<div class="pk-bar" style="margin:16px 0"><i id="pkUsageBar"></i></div><div id="pkUsageList"></div>'+
+ '<button class="pk-btn" id="pkTopupBtn" style="margin-top:14px">Top up 1,000 reviews (demo)</button><p class="pk-msg-line" id="pkUsageMsg"></p>'),
+pane('Billing','Seats × plan price, monthly or yearly. Yearly saves exactly 20% — the maths is shown, not hidden.',
+ '<div class="pk-grid"><div class="pk-tile"><div class="pk-big" id="pkSeatCount"></div><div class="pk-lab">seats (syncs with Team)</div></div>'+
+ '<div class="pk-tile"><div class="pk-big" id="pkBillMonthly"></div><div class="pk-lab">per month, monthly billing</div></div>'+
+ '<div class="pk-tile"><div class="pk-big" id="pkBillYearly"></div><div class="pk-lab">per year, yearly billing</div></div></div>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="pk-mini" id="pkSeatMinus">− seat</button><button class="pk-mini" id="pkSeatPlus">+ seat</button>'+
+ '<button class="pk-chip" data-billing="monthly" aria-pressed="true">Monthly</button><button class="pk-chip" data-billing="yearly" aria-pressed="false">Yearly −20%</button></div>'+
+ '<p class="pk-msg-line" id="pkBillingMsg"></p>'),
+pane('API keys','Keys for the Porakh review API. Generate, copy, revoke — a revoked key stops working immediately.',
+ '<div class="pk-tile"><div class="pk-lab">Current key</div><div class="pk-mono" id="pkKeyOut" style="margin-top:6px;word-break:break-all">No key yet</div></div>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="pk-btn" id="pkKeyGen">Generate key</button>'+
+ '<button class="pk-btn pk-alt" id="pkKeyCopy">Copy</button><button class="pk-btn pk-danger" id="pkKeyRevoke">Revoke</button></div>'+
+ '<p class="pk-msg-line" id="pkKeyMsg"></p>'),
+pane('Notifications','What Porakh pings you about. Toggles persist on this device.',
+ '<div id="pkNotifList"></div>'+
+ '<div id="pkNotifPrefs" style="margin-top:8px"></div>'+
+ '<button class="pk-btn pk-alt" id="pkNotifReadAll" style="margin-top:14px">Mark all read</button><p class="pk-msg-line" id="pkNotifMsg"></p>'),
+pane('Audit log','Every verdict, rule change and key event, newest first. Filter by keyword.',
+ '<div class="pk-form"><label class="pk-field">Filter<input class="pk-input" id="pkAuditSearch" placeholder="key, rule, approved…"></label></div>'+
+ '<div id="pkAuditList"></div>'),
+pane('Settings','Background customiser, theme, mascot and language. Everything here persists on this device.',
+ '<h3 style="margin-bottom:10px">Background</h3><div class="pk-presets" id="pkBgPresets"></div>'+
+ '<div class="pk-form"><label class="pk-field">Your own photo / avatar<input class="pk-input" id="pkBgFile" type="file" accept="image/*"></label>'+
+ '<button class="pk-btn pk-alt" id="pkBgClear">Clear background</button></div><p class="pk-msg-line" id="pkBgMsg"></p>'+
+ '<div id="pkSettingsToggles"></div>'+
+ '<label class="pk-field" style="margin-top:14px;max-width:320px">Review language<select class="pk-input" id="pkLang"><option>English</option><option>English + বাংলা</option><option>বাংলা</option></select></label>'+
+ '<p class="pk-msg-line" id="pkLangMsg"></p>'),
+pane('Pricing / checkout','This kit, honestly priced. List $109, Launch −20% today. Demo checkout only — no real payment is taken here.',
+ '<div class="pk-grid"><div class="pk-tile"><div class="pk-lab">List price</div><div class="pk-big" style="text-decoration:line-through;color:var(--pk-soft)">$109.00</div></div>'+
+ '<div class="pk-tile"><div class="pk-lab">Launch −20%</div><div class="pk-big" id="pkPriceOut">$87.20</div></div>'+
+ '<div class="pk-tile"><div class="pk-lab">You save</div><div class="pk-big" id="pkPriceSave">$21.80</div></div></div>'+
+ '<p style="margin:16px 0">32 working screens (24 web + 8 app), dark + light, phone + PC. HTML/source delivery; Figma file in preparation. Connect your own AI and Git APIs.</p>'+
+ '<div class="pk-form"><label class="pk-field">Coupon<input class="pk-input" id="pkCoupon" placeholder="Try PORAKH10"></label>'+
+ '<button class="pk-btn pk-alt" id="pkCouponBtn">Apply coupon</button>'+
+ '<button class="pk-btn" id="pkBuyBtn">Buy this kit (demo)</button></div>'+
+ '<p class="pk-msg-line" id="pkCouponMsg"></p>')
+];
+$('#pkMain').innerHTML=PANES.join('');
+$('#pkNav').innerHTML=SCREENS.map((s,i)=>'<button class="pk-navbtn" data-screen="'+i+'" aria-current="'+(i===0)+'"><span class="pk-num">'+(i+1)+'</span>'+s+'</button>').join('');
+function showScreen(i){$$('.pk-pane').forEach((p,j)=>p.classList.toggle('pk-open',i===j));$$('.pk-navbtn').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));}
+$$('.pk-navbtn').forEach(b=>b.addEventListener('click',()=>showScreen(+b.dataset.screen)));
+showScreen(0);
+
+/* ---------- branch bar, file tree, verdict ---------- */
+let currentFile=0;
+function renderTotals(){
+ $('#pkBranchTotals').innerHTML='<span class="pk-add">+'+TOTAL_ADD+'</span> <span class="pk-del">−'+TOTAL_DEL+'</span> · net +'+(TOTAL_ADD-TOTAL_DEL)+' · 7 files';
+ $('#pkTreeTotals').innerHTML='Total <span class="pk-add">+'+TOTAL_ADD+'</span> <span class="pk-del">−'+TOTAL_DEL+'</span>';
+ const c=sevCounts();
+ $('#pkBlockingPill').textContent=c.blocking?c.blocking+' blocking finding'+(c.blocking>1?'s':'')+' open':'No blocking findings';
+ $('#pkBlockingPill').className='pk-pill '+(c.blocking?'pk-bad':'');
+}
+function renderTree(){
+ $('#pkFileTree').innerHTML=FILES.map((f,i)=>'<button class="pk-file" data-file="'+i+'" aria-current="'+(i===currentFile)+'"><span class="pk-fname">'+f.path+'</span><span class="pk-add">+'+f.add+'</span><span class="pk-del">−'+f.del+'</span></button>').join('');
+ $$('.pk-file').forEach(b=>b.addEventListener('click',()=>{currentFile=+b.dataset.file;renderTree();renderDiff();showScreen(2);}));
+}
+const DIFF_LINES={
+ 'src/checkout/retry.ts':[['hunk','@@ -80,9 +80,14 @@ async function chargeWithRetry(order)'],['ctx','  for (let attempt = 1; attempt <= MAX; attempt++) {'],['minus','-   const res = await pay(order.total);'],['plus','+   const res = await pay(order.total, {'],['plus','+     idempotencyKey: order.id + ":" + attempt,'],['plus','+   });'],['ctx','    if (res.ok) return res;'],['minus','-   await sleep(500 * attempt);'],['plus','+   await sleep(backoff(attempt) + jitter(120));'],['ctx','  }'],['plus','+ throw new RetryExhausted(order.id);']],
+ 'src/api/orders.ts':[['hunk','@@ -36,7 +36,10 @@ router.post("/orders")'],['minus','- const total = req.body.total;'],['plus','+ const total = priceCart(req.body.items);'],['plus','+ if (total !== req.body.total) logMismatch(req);'],['ctx','  const order = await db.orders.insert({ total });']],
+ 'default':[['hunk','@@ changed in PR #1284 @@'],['minus','- previous implementation'],['plus','+ reviewed implementation'],['ctx','  unchanged context line']]};
+let diffComments=[{file:'src/checkout/retry.ts',who:'porakh',text:'Idempotency key must stay stable across attempts — see finding #1.'}];
+let diffMode='unified';
+function renderDiff(){
+ const f=FILES[currentFile];
+ $('#pkDiffFile').textContent=f.path;
+ $('#pkDiffCounts').innerHTML='<span class="pk-add">+'+f.add+'</span> <span class="pk-del">−'+f.del+'</span>';
+ const lines=DIFF_LINES[f.path]||DIFF_LINES['default'];
+ if(diffMode==='unified'){
+  let oldNo=80,newNo=80;
+  $('#pkDiffBody').innerHTML=lines.map(l=>{
+   const gut=l[0]==='plus'?('· '+newNo++):l[0]==='minus'?((oldNo++)+' ·'):l[0]==='hunk'?'@@':(oldNo+++' '+(newNo++));
+   return '<div class="pk-dline pk-'+(l[0]==='ctx'?'ctx':l[0])+'"><span class="pk-gut">'+gut+'</span><span class="pk-code-txt">'+esc(l[1])+'</span></div>'}).join('');
+ }else{
+  const plus=lines.filter(l=>l[0]==='plus').length,minus=lines.filter(l=>l[0]==='minus').length;
+  $('#pkDiffBody').innerHTML='<div class="pk-dline pk-hunk"><span class="pk-gut">split</span><span class="pk-code-txt">Preview hunk: '+plus+' added lines · '+minus+' removed lines · full file +'+f.add+' −'+f.del+'</span></div>'+
+   lines.filter(l=>l[0]==='plus').map(l=>'<div class="pk-dline pk-plus"><span class="pk-gut">new</span><span class="pk-code-txt">'+esc(l[1])+'</span></div>').join('');
+ }
+ $('#pkDiffUnified').setAttribute('aria-pressed',String(diffMode==='unified'));
+ $('#pkDiffSplit').setAttribute('aria-pressed',String(diffMode==='split'));
+ const cs=diffComments.filter(c=>c.file===f.path);
+ $('#pkDiffComments').innerHTML=cs.length?cs.map(c=>'<div class="pk-row"><span class="pk-sev pk-sev-minor">'+esc(c.who)+'</span><span class="pk-grow">'+esc(c.text)+'</span></div>').join(''):'<p style="color:var(--pk-soft)">No comments on this file yet.</p>';
+}
+$('#pkDiffUnified').addEventListener('click',()=>{diffMode='unified';renderDiff()});
+$('#pkDiffSplit').addEventListener('click',()=>{diffMode='split';renderDiff()});
+$('#pkCommentBtn').addEventListener('click',()=>{
+ const v=$('#pkCommentInput').value.trim();
+ if(!v){$('#pkCommentMsg').textContent='Write a comment first — empty comments are not posted.';return}
+ diffComments.push({file:FILES[currentFile].path,who:'you',text:v});
+ $('#pkCommentInput').value='';renderDiff();
+ $('#pkCommentMsg').textContent='Comment posted on '+FILES[currentFile].path+'.';
+});
+function renderVerdict(){
+ const c=sevCounts();
+ const rows=[['Blocking findings open',c.blocking],['Major open',c.major],['Minor + nit open',c.minor+c.nit],['Coverage','87.0%'],['Checks','5 passed · 1 warning'],['Risk score','82 / 100']];
+ $('#pkVerdictChecks').innerHTML=rows.map(r=>'<div class="pk-check"><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>').join('');
+ renderTotals();
+}
+$('#pkApproveBtn').addEventListener('click',()=>{
+ const c=sevCounts(),reason=$('#pkOverrideReason').value.trim();
+ if(c.blocking>0&&!reason){$('#pkVerdictMsg').textContent='Blocked: '+c.blocking+' blocking finding(s) still open. Resolve them, or write an override reason.';return}
+ verdict='Approved'+(c.blocking>0?' (override: '+reason+')':'');
+ $('#pkVerdictState').textContent='Verdict: '+verdict+' — PR #1284.';
+ $('#pkVerdictMsg').textContent='Approved. The author has been notified (demo).';
+ audit('PR #1284 approved'+(c.blocking>0?' with override':''));
+});
+$('#pkRequestBtn').addEventListener('click',()=>{
+ verdict='Changes requested';
+ $('#pkVerdictState').textContent='Verdict: Changes requested — PR #1284.';
+ $('#pkVerdictMsg').textContent='Changes requested. '+sevCounts().open+' open finding(s) sent to the author (demo).';
+ audit('Changes requested on PR #1284');
+});
+
+/* ---------- chat ---------- */
+let streaming=false;
+function addMsg(who,html,user){
+ const d=document.createElement('div');d.className='pk-msg'+(user?' pk-user':'');
+ d.innerHTML='<div class="pk-who">'+who+'</div><div>'+html+'</div>';
+ $('#pkChatLog').appendChild(d);return d;
+}
+const CODE_SAMPLE='const res = await pay(order.total, {\n  idempotencyKey: order.id, // stable across retries\n});';
+function replyFor(q){
+ const s=q.toLowerCase();
+ if(s.includes('double')||s.includes('idempot'))return 'Because each retry sends a fresh payment request with no idempotency key, a timeout after a successful charge looks like a failure — so attempt 2 charges again <span class="pk-cite">[1]</span>. Fix: send one stable key per order <span class="pk-cite">[2]</span>.<div class="pk-code">'+esc(CODE_SAMPLE)+'</div><button class="pk-mini" data-copy="1">Copy fix</button><div style="margin-top:8px;color:var(--pk-soft);font-size:12.5px">[1] src/checkout/retry.ts:88 · [2] Finding #1, blocking</div>';
+ if(s.includes('migration')||s.includes('lock'))return 'Migration 0042 adds a NOT NULL column with a default, which rewrites the orders table and holds a lock for the whole deploy <span class="pk-cite">[1]</span>. Safer: add the column nullable, backfill in batches, then set NOT NULL <span class="pk-cite">[2]</span>.<div style="margin-top:8px;color:var(--pk-soft);font-size:12.5px">[1] db/migrations/0042.sql:9 · [2] Finding #4, major</div>';
+ if(s.includes('coverage')||s.includes('test'))return 'Coverage is 87.0% — 18,420 of 21,180 lines <span class="pk-cite">[1]</span>. The weakest module is db at 81.7%. To reach a 90% gate you need 642 more covered lines <span class="pk-cite">[2]</span>.<div style="margin-top:8px;color:var(--pk-soft);font-size:12.5px">[1] Test coverage screen · [2] 0.90 × 21,180 − 18,420 = 642</div>';
+ if(s.includes('summary')||s.includes('summar'))return 'PR #1284 adds checkout retry with backoff: 7 files, +554 −124 <span class="pk-cite">[1]</span>. Porakh found 14 findings — 2 blocking (double-charge risk, client-trusted total), 3 major, 4 minor, 5 nit <span class="pk-cite">[2]</span>. Verdict so far: '+(verdict||'none yet')+'.<div style="margin-top:8px;color:var(--pk-soft);font-size:12.5px">[1] Branch bar totals · [2] Findings screen</div>';
+ return 'Here is what I see in PR #1284 (+554 −124 across 7 files) <span class="pk-cite">[1]</span>: the riskiest change is the payment retry in src/checkout/retry.ts, and 2 blocking findings are still open <span class="pk-cite">[2]</span>. Ask me about the double-charge risk, the migration lock, or coverage for detail.<div style="margin-top:8px;color:var(--pk-soft);font-size:12.5px">[1] File tree totals · [2] Findings screen</div>';
+}
+function sendChat(text){
+ const q=(text!==undefined?text:$('#pkChatInput').value).trim();
+ if(!q){$('#pkChatMsg').textContent='Type a question first — empty messages are not sent.';return}
+ if(streaming){$('#pkChatMsg').textContent='Porakh is still answering — wait for the stream to finish.';return}
+ addMsg('You',esc(q)+(attachName?'<div style="color:var(--pk-soft);font-size:12.5px;margin-top:6px">Attached: '+esc(attachName)+'</div>':''),true);
+ $('#pkChatInput').value='';attachName='';$('#pkAttachState').textContent='';
+ HISTORY.unshift({id:Date.now(),title:q.slice(0,60),pinned:false});renderHistory();
+ const bubble=addMsg('Porakh','<em>Thinking… reading the diff</em>');
+ streaming=true;$('#pkSendBtn').disabled=true;
+ const full=replyFor(q);
+ setTimeout(()=>{
+  const words=full.split(' ');let i=0;
+  const iv=setInterval(()=>{
+   i+=4;bubble.lastChild.innerHTML=words.slice(0,i).join(' ');
+   if(i>=words.length){clearInterval(iv);bubble.lastChild.innerHTML=full;streaming=false;$('#pkSendBtn').disabled=false;wireCopy(bubble);}
+  },30);
+ },350);
+}
+function wireCopy(scope){scope.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+ const done=()=>{b.textContent='Copied ✓'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(CODE_SAMPLE).then(done).catch(done);else done();
+}));}
+$('#pkSendBtn').addEventListener('click',()=>sendChat());
+$('#pkChatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+const SUGGESTIONS=['Why can retry double-charge?','Explain the migration lock risk','How is test coverage?','Summarise PR #1284'];
+$('#pkSuggest').innerHTML=SUGGESTIONS.map(s=>'<button class="pk-chip">'+s+'</button>').join('');
+$$('#pkSuggest .pk-chip').forEach(b=>b.addEventListener('click',()=>sendChat(b.textContent)));
+$('#pkAttachBtn').addEventListener('click',()=>{attachName='retry.patch (38 KB)';$('#pkAttachState').textContent='Attached: retry.patch (38 KB) — it will ride along with your next message.';});
+$('#pkVoiceBtn').addEventListener('click',()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){const r=new SR();r.lang='en-US';r.onresult=e=>{$('#pkChatInput').value=e.results[0][0].transcript;$('#pkChatMsg').textContent='Voice note transcribed — press Send.'};r.onerror=()=>{$('#pkChatInput').value='Why can retry double-charge?';$('#pkChatMsg').textContent='Microphone unavailable — sample voice note filled in.'};r.start();$('#pkChatMsg').textContent='Listening… speak now.';}
+ else{$('#pkChatInput').value='Why can retry double-charge?';$('#pkChatMsg').textContent='Voice input is not supported in this browser — sample voice note filled in.';}
+});
+function newChat(){ $('#pkChatLog').innerHTML='';addMsg('Porakh','New review chat. Ask me anything about PR #1284 — try “Why can retry double-charge?”');$('#pkChatMsg').textContent='New chat started.'; }
+$('#pkNewChatBtn').addEventListener('click',newChat);
+addMsg('Porakh','PR #1284 is ready: 7 files, +554 −124, 14 findings (2 blocking). Ask me why the retry can double-charge, or pick a suggestion below.');
+
+/* ---------- models ---------- */
+let model=store.get('model','porakh-deep');
+function renderModels(){
+ $('#pkModel').innerHTML=MODELS.map(m=>'<option value="'+m.id+'"'+(m.id===model?' selected':'')+'>'+m.name+'</option>').join('');
+ $('#pkModelPill').textContent='model: '+model;
+ $('#pkModelGrid').innerHTML=MODELS.map(m=>'<div class="pk-tile"><div class="pk-big" style="font-size:20px">'+m.name+'</div><div class="pk-lab">'+m.note+'</div><p style="margin:10px 0"><strong>'+money(m.price)+'</strong> / 1,000 reviews</p><button class="pk-chip" data-model="'+m.id+'" aria-pressed="'+(m.id===model)+'">'+(m.id===model?'Active':'Activate')+'</button></div>').join('');
+ $$('#pkModelGrid [data-model]').forEach(b=>b.addEventListener('click',()=>setModel(b.dataset.model)));
+}
+function setModel(id){model=id;store.set('model',id);renderModels();$('#pkModelMsg').textContent=MODELS.find(m=>m.id===id).name+' activated and saved on this device.';}
+$('#pkModel').addEventListener('change',e=>setModel(e.target.value));
+$('#pkModelCalc').addEventListener('click',()=>{
+ const n=+$('#pkModelReviews').value;
+ if(!n||n<0){$('#pkModelMsg').textContent='Enter reviews per month (1 or more) to estimate cost.';return}
+ const m=MODELS.find(x=>x.id===model);
+ $('#pkModelMsg').textContent=fmt(n)+' reviews × '+money(m.price)+' / 1,000 = '+money(n/1000*m.price)+' per month on '+m.name+'.';
+});
+
+/* ---------- PRs, queue, findings ---------- */
+function renderPrs(){
+ const q=($('#pkPrSearch').value||'').toLowerCase(),st=$('#pkPrStatus').value;
+ const list=PRS.filter(p=>(!st||p.status===st)&&(!q||(p.title+' '+p.author+' '+p.n).toLowerCase().includes(q)));
+ $('#pkPrList').innerHTML=list.length?list.map(p=>'<div class="pk-row"><strong>#'+p.n+'</strong><span class="pk-grow">'+esc(p.title)+'<small>by '+p.author+' · '+p.age+'h old · risk '+p.risk+'/100</small></span><span class="pk-mono"><span class="pk-add">+'+p.add+'</span> <span class="pk-del">−'+p.del+'</span></span><span class="pk-pill'+(p.status==='needs review'?' pk-warn':p.status==='changes requested'?' pk-bad':'')+'">'+p.status+'</span><button class="pk-mini" data-pr="'+p.n+'">Open</button></div>').join(''):'<p style="color:var(--pk-soft)">No pull requests match that filter.</p>';
+ $$('#pkPrList [data-pr]').forEach(b=>b.addEventListener('click',()=>{$('#pkPrMsg').textContent='PR #'+b.dataset.pr+' opened in the diff viewer (demo shows PR #1284 files).';showScreen(2);}));
+ $('#pkPrMsg').textContent=list.length+' of '+PRS.length+' pull requests shown.';
+}
+$('#pkPrSearch').addEventListener('input',renderPrs);
+$('#pkPrStatus').addEventListener('change',renderPrs);
+function renderQueue(){
+ const ages=QUEUE.map(q=>q.age),avg=QUEUE.length?ages.reduce((a,b)=>a+b,0)/QUEUE.length:0;
+ const breaches=QUEUE.filter(q=>q.age>4).length;
+ $('#pkQueueTiles').innerHTML=
+  '<div class="pk-tile"><div class="pk-big">'+QUEUE.length+'</div><div class="pk-lab">PRs waiting</div></div>'+
+  '<div class="pk-tile"><div class="pk-big" id="pkQueueAvg">'+avg.toFixed(2)+'h</div><div class="pk-lab">average wait</div></div>'+
+  '<div class="pk-tile"><div class="pk-big" id="pkQueueBreach">'+breaches+'</div><div class="pk-lab">past 4h SLA</div></div>';
+ $('#pkQueueList').innerHTML=QUEUE.length?QUEUE.map(q=>'<div class="pk-row"><strong>#'+q.n+'</strong><span class="pk-grow">waiting '+q.age+'h</span>'+(q.age>4?'<span class="pk-pill pk-bad">SLA breach</span>':'<span class="pk-pill">within SLA</span>')+'</div>').join(''):'<p style="color:var(--pk-soft)">Queue is empty — every PR has a reviewer. 🎉</p>';
+}
+$('#pkClaimBtn').addEventListener('click',()=>{
+ if(!QUEUE.length){$('#pkQueueMsg').textContent='Nothing to claim — the queue is empty.';return}
+ const next=QUEUE.shift();renderQueue();
+ $('#pkQueueMsg').textContent='You claimed PR #'+next.n+' (waited '+next.age+'h). '+QUEUE.length+' left in queue.';
+ audit('Claimed PR #'+next.n+' from the queue');
+});
+function renderFindings(){
+ const c=sevCounts();
+ $('#pkSevTiles').innerHTML=['blocking','major','minor','nit'].map(s=>'<div class="pk-tile"><div class="pk-big" id="pkSev-'+s+'">'+c[s]+'</div><div class="pk-lab">'+s+' open</div></div>').join('')+
+  '<div class="pk-tile"><div class="pk-big" id="pkSevTotal">'+c.open+'</div><div class="pk-lab">open of '+FINDINGS.length+' total</div></div>';
+ $('#pkFindList').innerHTML=FINDINGS.map(f=>'<div class="pk-row"><span class="pk-sev pk-sev-'+f.sev+'">'+f.sev+'</span><span class="pk-grow">'+esc(f.title)+'<small class="pk-mono">'+f.file+':'+f.line+' · '+f.state+'</small></span>'+
+  (f.state==='open'?'<button class="pk-mini" data-resolve="'+f.id+'">Resolve</button><button class="pk-mini" data-dismiss="'+f.id+'">Dismiss</button>':'<span class="pk-pill">'+f.state+'</span>')+'</div>').join('');
+ $$('#pkFindList [data-resolve]').forEach(b=>b.addEventListener('click',()=>setFinding(+b.dataset.resolve,'resolved')));
+ $$('#pkFindList [data-dismiss]').forEach(b=>b.addEventListener('click',()=>setFinding(+b.dataset.dismiss,'dismissed')));
+ renderVerdict();
+}
+function setFinding(id,state){
+ const f=FINDINGS.find(x=>x.id===id);f.state=state;renderFindings();if(document.querySelector('#pkAppBlocking'))renderApp();
+ $('#pkFindMsg').textContent='Finding #'+id+' '+state+'. '+sevCounts().open+' open, '+sevCounts().blocking+' blocking.';
+ audit('Finding #'+id+' '+state);
+}
+
+/* ---------- rules, security, perf, coverage, lint ---------- */
+function toggleBtn(on,attr){return '<button class="pk-toggle" role="switch" aria-checked="'+on+'" '+attr+'><i></i></button>'}
+function renderRules(){
+ const on=RULES.filter(r=>r.on).length;
+ $('#pkRuleList').innerHTML=RULES.map((r,i)=>'<div class="pk-row"><span class="pk-sev pk-sev-'+r.sev+'">'+r.sev+'</span><span class="pk-grow">'+esc(r.name)+'</span>'+toggleBtn(r.on,'data-rule="'+i+'" aria-label="Toggle '+esc(r.name)+'"')+'</div>').join('')+
+  '<p class="pk-msg-line" id="pkRuleCount">'+on+' of '+RULES.length+' rules enabled.</p>';
+ $$('#pkRuleList [data-rule]').forEach(b=>b.addEventListener('click',()=>{
+  const r=RULES[+b.dataset.rule];r.on=!r.on;store.set('rules',RULES);renderRules();
+  $('#pkRuleMsg').textContent='Rule “'+r.name+'” '+(r.on?'enabled':'disabled')+' and saved.';
+ }));
+}
+$('#pkRuleAdd').addEventListener('click',()=>{
+ const name=$('#pkRuleName').value.trim();
+ if(!name){$('#pkRuleMsg').textContent='Give the rule a name first.';return}
+ if(RULES.some(r=>r.name.toLowerCase()===name.toLowerCase())){$('#pkRuleMsg').textContent='That rule already exists.';return}
+ RULES.push({name,sev:$('#pkRuleSev').value,on:true});store.set('rules',RULES);
+ $('#pkRuleName').value='';renderRules();
+ $('#pkRuleMsg').textContent='Rule “'+name+'” added and enabled.';
+ audit('Rule added: '+name);
+});
+function renderSecurity(){
+ const total=SECURITY.reduce((a,s)=>a+s.count,0);
+ $('#pkSecTiles').innerHTML='<div class="pk-tile"><div class="pk-big" id="pkSecTotal">'+total+'</div><div class="pk-lab">security findings</div></div>'+
+  '<div class="pk-tile"><div class="pk-big">'+SECURITY.filter(s=>s.count===0).length+' / '+SECURITY.length+'</div><div class="pk-lab">categories clean</div></div>';
+ $('#pkSecList').innerHTML=SECURITY.map(s=>'<div class="pk-row"><span class="pk-grow">'+s.cat+'</span>'+(s.count?'<span class="pk-pill pk-warn">'+s.count+' open</span>':'<span class="pk-pill">clean</span>')+'</div>').join('');
+}
+$('#pkRescanBtn').addEventListener('click',()=>{
+ $('#pkSecMsg').textContent='Scanning 7 changed files…';
+ setTimeout(()=>{renderSecurity();$('#pkSecMsg').textContent='Scan complete: '+SECURITY.reduce((a,s)=>a+s.count,0)+' findings, 0 secrets in diff.';audit('Security scan re-run');},600);
+});
+function renderPerf(){
+ const left=PERF.filter(p=>!p.done).reduce((a,p)=>a+p.save,0);
+ const done=PERF.filter(p=>p.done).reduce((a,p)=>a+p.save,0);
+ $('#pkPerfTotal').textContent=left+' ms';$('#pkPerfDone').textContent=done+' ms';
+ $('#pkPerfList').innerHTML=PERF.map((p,i)=>'<div class="pk-row"><span class="pk-grow">'+esc(p.title)+'<small>estimated saving '+p.save+' ms</small></span>'+(p.done?'<span class="pk-pill">applied</span>':'<button class="pk-mini" data-perf="'+i+'">Apply</button>')+'</div>').join('');
+ $$('#pkPerfList [data-perf]').forEach(b=>b.addEventListener('click',()=>{
+  const p=PERF[+b.dataset.perf];p.done=true;renderPerf();
+  $('#pkPerfMsg').textContent='Applied: '+p.title+' (−'+p.save+' ms estimated).';
+ }));
+}
+const COV_COVERED=COVERAGE.reduce((a,c)=>a+c.covered,0),COV_TOTAL=COVERAGE.reduce((a,c)=>a+c.total,0);
+function renderCoverage(){
+ const pct=COV_COVERED/COV_TOTAL*100;
+ $('#pkCovPct').textContent=pct.toFixed(1)+'%';
+ $('#pkCovLines').textContent=fmt(COV_COVERED)+' of '+fmt(COV_TOTAL)+' lines covered';
+ $('#pkCovGateState').textContent=pct>=85?'PASS':'FAIL';
+ $('#pkCovList').innerHTML=COVERAGE.map(c=>{const p=c.covered/c.total*100;return '<div class="pk-row"><span class="pk-grow"><strong>'+c.mod+'</strong><small>'+fmt(c.covered)+' / '+fmt(c.total)+' lines</small></span><span style="flex:0 0 180px"><span class="pk-bar"><i style="width:'+p.toFixed(1)+'%"></i></span></span><strong>'+p.toFixed(1)+'%</strong></div>'}).join('');
+}
+$('#pkCovCalc').addEventListener('click',()=>{
+ const t=+$('#pkCovTarget').value;
+ if(!t||t<1||t>100){$('#pkCovMsg').textContent='Enter a gate target between 1 and 100%.';return}
+ const need=Math.max(0,Math.ceil(t/100*COV_TOTAL)-COV_COVERED);
+ $('#pkCovMsg').textContent=need===0?'Already at or above '+t+'% — gate passes.':'Cover '+fmt(need)+' more lines to reach '+t+'% ('+fmt(Math.ceil(t/100*COV_TOTAL))+' of '+fmt(COV_TOTAL)+').';
+});
+function renderLint(){
+ const total=LINT.reduce((a,l)=>a+l.count,0),fix=LINT.reduce((a,l)=>a+l.fixable,0);
+ $('#pkLintTotal').textContent=total;$('#pkLintFixable').textContent=fix;
+ $('#pkLintList').innerHTML=LINT.map(l=>'<div class="pk-row"><span class="pk-grow pk-mono">'+l.rule+'</span><span>'+l.count+' violations</span>'+(l.fixable?'<span class="pk-pill">'+l.fixable+' autofixable</span>':'<span class="pk-pill pk-warn">manual</span>')+'</div>').join('');
+}
+$('#pkAutofixBtn').addEventListener('click',()=>{
+ const fix=LINT.reduce((a,l)=>a+l.fixable,0);
+ if(!fix){$('#pkLintMsg').textContent='Nothing autofixable left — the rest need a human.';return}
+ LINT.forEach(l=>{l.count-=l.fixable;l.fixable=0});renderLint();
+ $('#pkLintMsg').textContent='Autofix cleared '+fix+' violations. '+LINT.reduce((a,l)=>a+l.count,0)+' remain (manual).';
+});
+
+/* ---------- saved, history, prompts ---------- */
+function renderSaved(){
+ const q=($('#pkSavedSearch').value||'').toLowerCase();
+ const list=SAVED.filter(s=>!q||(s.title+' '+s.verdict).toLowerCase().includes(q));
+ $('#pkSavedList').innerHTML=list.length?list.map(s=>'<div class="pk-row"><span class="pk-grow">'+esc(s.title)+'<small>'+esc(s.verdict)+'</small></span><button class="pk-mini" data-savedel="'+esc(s.title)+'">Delete</button></div>').join(''):'<p style="color:var(--pk-soft)">No saved reviews match.</p>';
+ $$('#pkSavedList [data-savedel]').forEach(b=>b.addEventListener('click',()=>{SAVED=SAVED.filter(s=>s.title!==b.dataset.savedel);renderSaved();$('#pkSavedMsg').textContent='Deleted saved review.';}));
+}
+$('#pkSavedSearch').addEventListener('input',renderSaved);
+$('#pkSaveVerdictBtn').addEventListener('click',()=>{
+ if(!verdict){$('#pkSavedMsg').textContent='No verdict yet — approve or request changes in the verdict panel first.';return}
+ SAVED.unshift({title:'PR #1284 — checkout retry',verdict});renderSaved();
+ $('#pkSavedMsg').textContent='Saved: PR #1284 — '+verdict+'.';
+});
+function renderHistory(){
+ const q=($('#pkHistSearch').value||'').toLowerCase();
+ const list=HISTORY.filter(h=>!q||h.title.toLowerCase().includes(q)).slice().sort((a,b)=>(b.pinned-a.pinned));
+ $('#pkHistList').innerHTML=list.length?list.map(h=>'<div class="pk-row"><span class="pk-grow">'+(h.pinned?'📌 ':'')+esc(h.title)+'</span><button class="pk-mini" data-histopen="'+h.id+'">Open</button><button class="pk-mini" data-histpin="'+h.id+'">'+(h.pinned?'Unpin':'Pin')+'</button><button class="pk-mini" data-histdel="'+h.id+'">Delete</button></div>').join(''):'<p style="color:var(--pk-soft)">No chats match that search.</p>';
+ $$('#pkHistList [data-histpin]').forEach(b=>b.addEventListener('click',()=>{const h=HISTORY.find(x=>x.id==b.dataset.histpin);h.pinned=!h.pinned;renderHistory();}));
+ $$('#pkHistList [data-histdel]').forEach(b=>b.addEventListener('click',()=>{HISTORY=HISTORY.filter(x=>x.id!=b.dataset.histdel);renderHistory();$('#pkHistMsg').textContent='Chat deleted.';}));
+ $$('#pkHistList [data-histopen]').forEach(b=>b.addEventListener('click',()=>{const h=HISTORY.find(x=>x.id==b.dataset.histopen);showScreen(0);sendChat(h.title);}));
+}
+$('#pkHistSearch').addEventListener('input',renderHistory);
+$('#pkHistNew').addEventListener('click',()=>{showScreen(0);newChat();});
+function renderPrompts(){
+ $('#pkPromptList').innerHTML=PROMPTS.length?PROMPTS.map(p=>'<div class="pk-row"><span class="pk-grow">'+esc(p.text)+'</span><button class="pk-mini" data-promptuse="'+p.id+'">Use</button><button class="pk-mini" data-promptdel="'+p.id+'">Delete</button></div>').join(''):'<p style="color:var(--pk-soft)">No prompts saved yet.</p>';
+ $$('#pkPromptList [data-promptuse]').forEach(b=>b.addEventListener('click',()=>{const p=PROMPTS.find(x=>x.id==b.dataset.promptuse);showScreen(0);$('#pkChatInput').value=p.text;$('#pkChatMsg').textContent='Prompt loaded — press Send.';}));
+ $$('#pkPromptList [data-promptdel]').forEach(b=>b.addEventListener('click',()=>{PROMPTS=PROMPTS.filter(x=>x.id!=b.dataset.promptdel);renderPrompts();$('#pkPromptMsg').textContent='Prompt deleted.';}));
+}
+$('#pkPromptAdd').addEventListener('click',()=>{
+ const v=$('#pkPromptInput').value.trim();
+ if(v.length<8){$('#pkPromptMsg').textContent='Write a fuller prompt (at least 8 characters).';return}
+ PROMPTS.push({id:Date.now(),text:v});$('#pkPromptInput').value='';renderPrompts();
+ $('#pkPromptMsg').textContent='Prompt saved to your library.';
+});
+
+/* ---------- repos, team, analytics, usage, billing ---------- */
+function renderRepos(){
+ const on=REPOS.filter(r=>r.on).length;
+ $('#pkRepoList').innerHTML=REPOS.map((r,i)=>'<div class="pk-row"><span class="pk-grow pk-mono">'+esc(r.name)+'</span><span class="pk-pill'+(r.on?'':' pk-warn')+'">'+(r.on?'watching':'paused')+'</span>'+toggleBtn(r.on,'data-repo="'+i+'" aria-label="Toggle '+esc(r.name)+'"')+'</div>').join('')+
+  '<p class="pk-msg-line" id="pkRepoCount">Watching '+on+' of '+REPOS.length+' repositories.</p>';
+ $$('#pkRepoList [data-repo]').forEach(b=>b.addEventListener('click',()=>{const r=REPOS[+b.dataset.repo];r.on=!r.on;renderRepos();$('#pkRepoMsg').textContent=r.name+(r.on?' is now watched by Porakh.':' paused — no new reviews.');}));
+}
+$('#pkRepoAdd').addEventListener('click',()=>{
+ const v=$('#pkRepoInput').value.trim();
+ if(!/^[\w.-]+\/[\w.-]+$/.test(v)){$('#pkRepoMsg').textContent='Use owner/name format, e.g. yourteam/checkout-web.';return}
+ if(REPOS.some(r=>r.name===v)){$('#pkRepoMsg').textContent='That repository is already connected.';return}
+ REPOS.push({name:v,on:true});$('#pkRepoInput').value='';renderRepos();
+ $('#pkRepoMsg').textContent=v+' connected and being watched.';
+});
+function renderTeam(){
+ $('#pkTeamList').innerHTML=TEAM.map((m,i)=>'<div class="pk-row"><span class="pk-grow">'+esc(m.email)+'<small>'+m.role+'</small></span><button class="pk-mini" data-teamdel="'+i+'">Remove</button></div>').join('')+
+  '<p class="pk-msg-line" id="pkTeamCount">'+TEAM.length+' seats in use.</p>';
+ $$('#pkTeamList [data-teamdel]').forEach(b=>b.addEventListener('click',()=>{
+  if(TEAM.length<=1){$('#pkTeamMsg').textContent='Keep at least one seat — the last member cannot be removed.';return}
+  const m=TEAM.splice(+b.dataset.teamdel,1)[0];if(!m)return;seats=TEAM.length;renderTeam();renderBilling();
+  $('#pkTeamMsg').textContent=m.email+' removed. Seats now '+seats+'.';
+ }));
+}
+$('#pkTeamInvite').addEventListener('click',()=>{
+ const email=$('#pkTeamEmail').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('#pkTeamMsg').textContent='Enter a valid email address.';return}
+ if(TEAM.some(m=>m.email.toLowerCase()===email.toLowerCase())){$('#pkTeamMsg').textContent=email+' is already on the team.';return}
+ TEAM.push({email,role:$('#pkTeamRole').value});seats=TEAM.length;
+ $('#pkTeamEmail').value='';renderTeam();renderBilling();
+ $('#pkTeamMsg').textContent='Invite sent to '+email+' (demo). Seats now '+seats+'.';
+ audit('Invited '+email);
+});
+const ANALYTICS={'7':{reviews:96,accepted:71,total:96,days:[12,15,11,18,14,9,17]},'30':{reviews:412,accepted:318,total:412,days:[58,64,71,69,75,75]}};
+let period='7';
+function renderAnalytics(){
+ const a=ANALYTICS[period],rate=(a.accepted/a.total*100).toFixed(1);
+ $('#pkAnalyticsTiles').innerHTML=
+  '<div class="pk-tile"><div class="pk-big">'+a.reviews+'</div><div class="pk-lab">reviews in last '+period+' days</div></div>'+
+  '<div class="pk-tile"><div class="pk-big" id="pkAcceptRate">'+rate+'%</div><div class="pk-lab">suggestions accepted ('+a.accepted+' of '+a.total+')</div></div>'+
+  '<div class="pk-tile"><div class="pk-big">'+(a.reviews/(+period)).toFixed(1)+'</div><div class="pk-lab">reviews per day</div></div>';
+ const max=Math.max(...a.days);
+ $('#pkAnalyticsBars').innerHTML=a.days.map((d,i)=>'<div class="pk-row"><span style="flex:0 0 90px">'+(period==='7'?'Day '+(i+1):'Week '+(i+1))+'</span><span style="flex:1"><span class="pk-bar"><i style="width:'+(d/max*100).toFixed(0)+'%"></i></span></span><strong>'+d+'</strong></div>').join('');
+ $('#pkAnalyticsMsg').textContent='Last '+period+' days: '+a.reviews+' reviews, '+rate+'% of suggestions accepted.';
+}
+$$('[data-period]').forEach(b=>b.addEventListener('click',()=>{period=b.dataset.period;$$('[data-period]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderAnalytics();}));
+function renderUsage(){
+ const used=USAGE.reduce((a,u)=>a+u.n,0),quota=QUOTA+usageTopup,pct=used/quota*100;
+ $('#pkUsageTotal').textContent=fmt(used);
+ $('#pkUsageLab').textContent='of '+fmt(quota)+' reviews this month';
+ $('#pkUsagePct').textContent=pct.toFixed(1)+'%';
+ $('#pkUsageBar').style.width=Math.min(100,pct).toFixed(1)+'%';
+ $('#pkUsageList').innerHTML=USAGE.map(u=>'<div class="pk-row"><span class="pk-grow">'+u.label+'</span><strong>'+fmt(u.n)+'</strong></div>').join('');
+}
+$('#pkTopupBtn').addEventListener('click',()=>{usageTopup+=1000;renderUsage();$('#pkUsageMsg').textContent='Topped up: quota is now '+fmt(QUOTA+usageTopup)+' reviews (demo, no charge).';});
+const SEAT_PRICE=24;
+function renderBilling(){
+ const monthly=seats*SEAT_PRICE,yearly=Math.round(monthly*12*0.8*100)/100;
+ $('#pkSeatCount').textContent=seats;
+ $('#pkBillMonthly').textContent=money(monthly);
+ $('#pkBillYearly').textContent=money(yearly);
+ return{monthly,yearly};
+}
+$('#pkSeatPlus').addEventListener('click',()=>{seats++;const b=renderBilling();$('#pkBillingMsg').textContent=seats+' seats × '+money(SEAT_PRICE)+' = '+money(b.monthly)+'/month.';});
+$('#pkSeatMinus').addEventListener('click',()=>{if(seats<=1){$('#pkBillingMsg').textContent='Minimum 1 seat.';return}seats--;const b=renderBilling();$('#pkBillingMsg').textContent=seats+' seats × '+money(SEAT_PRICE)+' = '+money(b.monthly)+'/month.';});
+$$('[data-billing]').forEach(b=>b.addEventListener('click',()=>{
+ $$('[data-billing]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const bill=renderBilling();
+ if(b.dataset.billing==='yearly')$('#pkBillingMsg').textContent='Yearly: '+money(bill.monthly)+' × 12 = '+money(bill.monthly*12)+', minus 20% = '+money(bill.yearly)+' — you save '+money(bill.monthly*12-bill.yearly)+'.';
+ else $('#pkBillingMsg').textContent='Monthly: '+seats+' seats × '+money(SEAT_PRICE)+' = '+money(bill.monthly)+'/month.';
+}));
+
+/* ---------- keys, notifications, audit ---------- */
+$('#pkKeyGen').addEventListener('click',()=>{
+ apiKey='porakh_live_'+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);
+ $('#pkKeyOut').textContent=apiKey;
+ $('#pkKeyMsg').textContent='New key generated. Store it safely — it is shown in full only here.';
+ audit('API key generated');
+});
+$('#pkKeyCopy').addEventListener('click',()=>{
+ if(!apiKey){$('#pkKeyMsg').textContent='Generate a key first, then copy it.';return}
+ const done=()=>{$('#pkKeyMsg').textContent='Key copied to clipboard.'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(apiKey).then(done).catch(done);else done();
+});
+$('#pkKeyRevoke').addEventListener('click',()=>{
+ if(!apiKey){$('#pkKeyMsg').textContent='No active key to revoke.';return}
+ apiKey=null;$('#pkKeyOut').textContent='Key revoked';
+ $('#pkKeyMsg').textContent='Key revoked — requests using it will now fail.';
+ audit('API key revoked');
+});
+let notifPrefs=store.get('notif',{blocking:true,digest:true,mentions:false});
+function renderNotifs(){
+ const unread=NOTIFS.filter(n=>!n.read).length;
+ $('#pkNotifList').innerHTML=NOTIFS.map((n,i)=>'<div class="pk-row"><span class="pk-grow">'+(n.read?'':'● ')+esc(n.text)+'</span>'+(n.read?'<span class="pk-pill">read</span>':'<button class="pk-mini" data-notif="'+i+'">Mark read</button>')+'</div>').join('')+
+  '<p class="pk-msg-line" id="pkNotifCount">'+unread+' unread notification'+(unread===1?'':'s')+'.</p>';
+ $$('#pkNotifList [data-notif]').forEach(b=>b.addEventListener('click',()=>{NOTIFS[+b.dataset.notif].read=true;renderNotifs();}));
+ const labels={blocking:'Ping me on blocking findings',digest:'Weekly review digest',mentions:'Ping me when mentioned'};
+ $('#pkNotifPrefs').innerHTML=Object.keys(labels).map(k=>'<div class="pk-row"><span class="pk-grow">'+labels[k]+'</span>'+toggleBtn(!!notifPrefs[k],'data-notifpref="'+k+'" aria-label="'+labels[k]+'"')+'</div>').join('');
+ $$('#pkNotifPrefs [data-notifpref]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.notifpref;notifPrefs[k]=!notifPrefs[k];store.set('notif',notifPrefs);renderNotifs();
+  $('#pkNotifMsg').textContent='Preference saved: '+labels[k]+' '+(notifPrefs[k]?'on':'off')+'.';
+ }));
+}
+$('#pkNotifReadAll').addEventListener('click',()=>{NOTIFS.forEach(n=>n.read=true);renderNotifs();$('#pkNotifMsg').textContent='All notifications marked read.';});
+function renderAudit(){
+ const el=$('#pkAuditList');if(!el)return;
+ const q=($('#pkAuditSearch').value||'').toLowerCase();
+ const list=AUDIT.filter(a=>!q||a.what.toLowerCase().includes(q));
+ el.innerHTML=list.length?list.map(a=>'<div class="pk-row"><span class="pk-mono" style="color:var(--pk-soft)">'+a.t+'</span><span class="pk-grow">'+esc(a.what)+'</span></div>').join(''):'<p style="color:var(--pk-soft)">No audit entries match.</p>';
+}
+$('#pkAuditSearch').addEventListener('input',renderAudit);
+
+/* ---------- settings: background, theme, mascot ---------- */
+const BG_PRESETS=[{id:'none',label:'Paper',css:'none',sw:'#FAFBF9'},{id:'mint',label:'Mint',css:'linear-gradient(135deg,#E1F2E8,#FAFBF9)',sw:'#CDEBD9'},{id:'rose',label:'Rose',css:'linear-gradient(135deg,#FBE9E7,#FAFBF9)',sw:'#F6D9D5'},{id:'amber',label:'Amber',css:'linear-gradient(135deg,#FBF0D2,#FAFBF9)',sw:'#F3E2AC'},{id:'sky',label:'Sky',css:'linear-gradient(135deg,#E4EEF5,#FAFBF9)',sw:'#CFE0EE'}];
+let bg=store.get('bg','none'),bgImg=store.get('bgimg','');
+function applyBg(){
+ const p=BG_PRESETS.find(x=>x.id===bg)||BG_PRESETS[0];
+ document.documentElement.style.setProperty('--pk-bg-image',bgImg?'url("'+bgImg+'")':p.css);
+}
+function renderBg(){
+ $('#pkBgPresets').innerHTML=BG_PRESETS.map(p=>'<button class="pk-preset" data-bg="'+p.id+'" style="background:'+p.sw+'" aria-pressed="'+(bg===p.id&&!bgImg)+'">'+p.label+'</button>').join('');
+ $$('#pkBgPresets [data-bg]').forEach(b=>b.addEventListener('click',()=>{
+  bg=b.dataset.bg;bgImg='';store.set('bg',bg);store.set('bgimg','');applyBg();renderBg();
+  $('#pkBgMsg').textContent='Background: '+bg+' (saved on this device).';
+ }));
+}
+$('#pkBgFile').addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{bgImg=String(reader.result);store.set('bgimg',bgImg);applyBg();renderBg();$('#pkBgMsg').textContent='Your photo is now the background (saved on this device).';};
+ reader.readAsDataURL(file);
+});
+$('#pkBgClear').addEventListener('click',()=>{bg='none';bgImg='';store.set('bg','none');store.set('bgimg','');applyBg();renderBg();$('#pkBgMsg').textContent='Background: none — plain paper.';});
+let theme=store.get('theme','light'),mascotOn=store.get('mascot',true);
+function applyTheme(){document.documentElement.dataset.theme=theme;$('#pkThemeBtn').textContent=theme==='dark'?'Light':'Dark';}
+function setTheme(t){theme=t;store.set('theme',t);applyTheme();renderSettingsToggles();}
+$('#pkThemeBtn').addEventListener('click',()=>setTheme(theme==='dark'?'light':'dark'));
+function applyMascot(){$('#pkMascot').style.display=mascotOn?'':'none';}
+function renderSettingsToggles(){
+ $('#pkSettingsToggles').innerHTML=
+  '<div class="pk-row"><span class="pk-grow">Dark mode</span>'+toggleBtn(theme==='dark','id="pkDarkToggle" aria-label="Dark mode"')+'</div>'+
+  '<div class="pk-row"><span class="pk-grow">Crystal mascot</span>'+toggleBtn(mascotOn,'id="pkMascotToggle" aria-label="Crystal mascot"')+'</div>';
+ $('#pkDarkToggle').addEventListener('click',()=>setTheme(theme==='dark'?'light':'dark'));
+ $('#pkMascotToggle').addEventListener('click',()=>{mascotOn=!mascotOn;store.set('mascot',mascotOn);applyMascot();renderSettingsToggles();});
+}
+$('#pkLang').addEventListener('change',e=>{$('#pkLangMsg').textContent='Review language: '+e.target.value+'. Porakh will explain findings in that language.';});
+
+/* ---------- pricing / checkout ---------- */
+$('#pkCouponBtn').addEventListener('click',()=>{
+ const code=$('#pkCoupon').value.trim().toUpperCase();
+ if(couponUsed){$('#pkCouponMsg').textContent='Coupon already applied — PORAKH10 can be used once only.';return}
+ if(code!=='PORAKH10'){$('#pkCouponMsg').textContent='That coupon is not valid for this kit.';return}
+ couponUsed=true;priceNow=Math.round(87.20*0.9*100)/100;
+ $('#pkPriceOut').textContent=money(priceNow);
+ $('#pkPriceSave').textContent=money(109-priceNow);
+ $('#pkCheckoutTotal').textContent=money(priceNow);
+ $('#pkCouponMsg').textContent='PORAKH10 applied: $87.20 − 10% = '+money(priceNow)+'.';
+});
+$('#pkBuyBtn').addEventListener('click',()=>{$('#pkCheckoutTotal').textContent=money(priceNow);$('#pkCheckout').classList.add('pk-open');$('#pkOtpMsg').textContent='';});
+$('#pkCheckoutClose').addEventListener('click',()=>$('#pkCheckout').classList.remove('pk-open'));
+$('#pkPayBtn').addEventListener('click',()=>{
+ if($('#pkOtp').value.trim()!=='451451'){$('#pkOtpMsg').textContent='Wrong code — use the demo code 451451 shown above.';return}
+ $('#pkCheckout').classList.remove('pk-open');
+ $('#pkCouponMsg').textContent='Demo checkout complete at '+money(priceNow)+' — no real payment was taken. Buyer connects their own payment provider.';
+ audit('Demo checkout completed');
+});
+
+/* ---------- palette, web/app switch ---------- */
+function renderPalette(){
+ const q=($('#pkPaletteInput').value||'').toLowerCase();
+ const list=SCREENS.map((s,i)=>({s,i})).filter(x=>!q||x.s.toLowerCase().includes(q));
+ $('#pkPaletteList').innerHTML=list.length?list.map(x=>'<button class="pk-palette-item" data-jump="'+x.i+'">'+(x.i+1)+'. '+x.s+'</button>').join(''):'<p style="color:var(--pk-soft);padding:10px">No screen matches.</p>';
+ $$('#pkPaletteList [data-jump]').forEach(b=>b.addEventListener('click',()=>{showScreen(+b.dataset.jump);closePalette();}));
+}
+function openPalette(){$('#pkPalette').classList.add('pk-open');renderPalette();}
+function closePalette(){$('#pkPalette').classList.remove('pk-open');}
+$('#pkPaletteBtn').addEventListener('click',openPalette);
+$('#pkPaletteClose').addEventListener('click',closePalette);
+$('#pkPaletteInput').addEventListener('input',renderPalette);
+$('#pkPaletteInput').addEventListener('keydown',e=>{if(e.key==='Enter'){const first=$('#pkPaletteList [data-jump]');if(first){showScreen(+first.dataset.jump);closePalette();}}});
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}
+ if(e.key==='Escape'){closePalette();$('#pkCheckout').classList.remove('pk-open');}
+});
+function showApp(app){
+ $('#pkAppWrap').classList.toggle('pk-open',app);
+ $('#pkWebWrap').style.display=app?'none':'';
+ $('#pkShowWeb').setAttribute('aria-pressed',String(!app));
+ $('#pkShowApp').setAttribute('aria-pressed',String(app));
+}
+$('#pkShowWeb').addEventListener('click',()=>showApp(false));
+$('#pkShowApp').addEventListener('click',()=>showApp(true));
+
+/* ---------- app screens ---------- */
+const APP_TABS=['Home','Chat','PRs','Diff','Findings','Alerts','Stats','Profile'];
+const APP_PANES=[
+ '<h3>Review home</h3><p class="pk-sub">PR #1284 · main ← feat/checkout-retry</p><div class="pk-grid"><div class="pk-tile"><div class="pk-big">+554</div><div class="pk-lab">lines added</div></div><div class="pk-tile"><div class="pk-big">−124</div><div class="pk-lab">lines removed</div></div><div class="pk-tile"><div class="pk-big" id="pkAppBlocking">2</div><div class="pk-lab">blocking findings</div></div></div><button class="pk-btn" id="pkAppApprove" style="margin-top:16px">Approve PR #1284</button><p class="pk-msg-line" id="pkAppHomeMsg"></p>',
+ '<h3>Ask Porakh</h3><p class="pk-sub">Chat with the review, on the go.</p><div class="pk-chatlog" id="pkAppChatLog"></div><div class="pk-composer"><input class="pk-input" id="pkAppChatInput" placeholder="Ask about the diff…"><button class="pk-btn" id="pkAppSend">Send</button></div><p class="pk-msg-line" id="pkAppChatMsg"></p>',
+ '<h3>Pull requests</h3><p class="pk-sub">Tap one to see its diff.</p><div id="pkAppPrList"></div>',
+ '<h3>Diff</h3><p class="pk-sub pk-mono">src/checkout/retry.ts · +142 −38</p><div class="pk-diff" id="pkAppDiff"></div><div class="pk-form"><label class="pk-field">Comment<input class="pk-input" id="pkAppComment" placeholder="Comment…"></label><button class="pk-btn" id="pkAppCommentBtn">Post</button></div><p class="pk-msg-line" id="pkAppDiffMsg"></p>',
+ '<h3>Findings</h3><p class="pk-sub" id="pkAppFindSummary"></p><div id="pkAppFindList"></div><p class="pk-msg-line" id="pkAppFindMsg"></p>',
+ '<h3>Alerts</h3><p class="pk-sub" id="pkAppAlertSummary"></p><div id="pkAppAlertList"></div><button class="pk-btn pk-alt" id="pkAppReadAll" style="margin-top:12px">Mark all read</button>',
+ '<h3>Stats</h3><p class="pk-sub">This week at a glance.</p><div class="pk-grid"><div class="pk-tile"><div class="pk-big">87.0%</div><div class="pk-lab">coverage (18,420 / 21,180)</div></div><div class="pk-tile"><div class="pk-big">74.0%</div><div class="pk-lab">suggestions accepted (71 / 96)</div></div></div><button class="pk-btn" id="pkAppStatsBtn" style="margin-top:16px">Refresh stats</button><p class="pk-msg-line" id="pkAppStatsMsg"></p>',
+ '<h3>Profile</h3><p class="pk-sub">Reviewer settings, synced with web.</p><div class="pk-row"><span class="pk-grow">Model</span><strong class="pk-mono" id="pkAppModel"></strong></div><div class="pk-row"><span class="pk-grow">Dark mode</span><button class="pk-toggle" id="pkAppDarkToggle" role="switch" aria-checked="false" aria-label="Dark mode"><i></i></button></div><div class="pk-row"><span class="pk-grow">Crystal mascot</span><button class="pk-toggle" id="pkAppMascotToggle" role="switch" aria-checked="true" aria-label="Crystal mascot"><i></i></button></div><p class="pk-msg-line" id="pkAppProfileMsg"></p>'];
+$('#pkAppScreens').innerHTML=APP_PANES.map(p=>'<section class="pk-screen">'+p+'</section>').join('');
+$('#pkTabbar').innerHTML=APP_TABS.map((t,i)=>'<button class="pk-tabkey" data-tab="'+i+'" aria-current="'+(i===0)+'">'+t+'</button>').join('');
+function showTab(i){$$('.pk-screen').forEach((s,j)=>s.classList.toggle('pk-open',i===j));$$('.pk-tabkey').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));}
+$$('.pk-tabkey').forEach(b=>b.addEventListener('click',()=>showTab(+b.dataset.tab)));
+showTab(0);
+function renderApp(){
+ const c=sevCounts();
+ $('#pkAppBlocking').textContent=c.blocking;
+ $('#pkAppFindSummary').textContent=c.open+' open findings · '+c.blocking+' blocking · '+c.major+' major · '+c.minor+' minor · '+c.nit+' nit';
+ $('#pkAppFindList').innerHTML=FINDINGS.filter(f=>f.state==='open').slice(0,6).map(f=>'<div class="pk-row"><span class="pk-sev pk-sev-'+f.sev+'">'+f.sev+'</span><span class="pk-grow">'+esc(f.title)+'</span><button class="pk-mini" data-appresolve="'+f.id+'">Resolve</button></div>').join('')||'<p style="color:var(--pk-soft)">All findings closed. 🎉</p>';
+ $$('#pkAppFindList [data-appresolve]').forEach(b=>b.addEventListener('click',()=>{setFinding(+b.dataset.appresolve,'resolved');renderApp();$('#pkAppFindMsg').textContent='Finding resolved — web verdict panel updated too.';}));
+ const unread=NOTIFS.filter(n=>!n.read).length;
+ $('#pkAppAlertSummary').textContent=unread+' unread alert'+(unread===1?'':'s');
+ $('#pkAppAlertList').innerHTML=NOTIFS.map(n=>'<div class="pk-row"><span class="pk-grow">'+(n.read?'':'● ')+esc(n.text)+'</span></div>').join('');
+ $('#pkAppModel').textContent=model;
+ $('#pkAppDarkToggle').setAttribute('aria-checked',String(theme==='dark'));
+ $('#pkAppMascotToggle').setAttribute('aria-checked',String(mascotOn));
+}
+$('#pkAppApprove').addEventListener('click',()=>{
+ const c=sevCounts();
+ $('#pkAppHomeMsg').textContent=c.blocking?'Blocked: '+c.blocking+' blocking finding(s) open. Resolve them in Findings first.':'Approved PR #1284 from the app (demo).';
+ if(!c.blocking){verdict='Approved';$('#pkVerdictState').textContent='Verdict: Approved — PR #1284.';}
+});
+function appChat(){
+ const q=$('#pkAppChatInput').value.trim();
+ if(!q){$('#pkAppChatMsg').textContent='Type a question first.';return}
+ const log=$('#pkAppChatLog');
+ log.innerHTML+='<div class="pk-msg pk-user"><div class="pk-who">You</div><div>'+esc(q)+'</div></div>';
+ $('#pkAppChatInput').value='';
+ setTimeout(()=>{log.innerHTML+='<div class="pk-msg"><div class="pk-who">Porakh</div><div>'+replyFor(q)+'</div></div>';wireCopy(log);},400);
+}
+$('#pkAppSend').addEventListener('click',appChat);
+$('#pkAppChatLog').innerHTML='<div class="pk-msg"><div class="pk-who">Porakh</div><div>PR #1284: 14 findings, 2 blocking. Ask me anything.</div></div>';
+$('#pkAppPrList').innerHTML=PRS.map(p=>'<div class="pk-row"><strong>#'+p.n+'</strong><span class="pk-grow">'+esc(p.title)+'<small>risk '+p.risk+'/100 · '+p.status+'</small></span><button class="pk-mini" data-apppr="'+p.n+'">Diff</button></div>').join('');
+$$('#pkAppPrList [data-apppr]').forEach(b=>b.addEventListener('click',()=>showTab(3)));
+$('#pkAppDiff').innerHTML=DIFF_LINES['src/checkout/retry.ts'].map(l=>'<div class="pk-dline pk-'+(l[0]==='ctx'?'ctx':l[0])+'"><span class="pk-gut">'+(l[0]==='plus'?'+':l[0]==='minus'?'−':'·')+'</span><span class="pk-code-txt">'+esc(l[1])+'</span></div>').join('');
+$('#pkAppCommentBtn').addEventListener('click',()=>{
+ const v=$('#pkAppComment').value.trim();
+ if(!v){$('#pkAppDiffMsg').textContent='Write a comment first.';return}
+ $('#pkAppComment').value='';$('#pkAppDiffMsg').textContent='Comment posted on retry.ts (demo).';
+});
+$('#pkAppReadAll').addEventListener('click',()=>{NOTIFS.forEach(n=>n.read=true);renderNotifs();renderApp();});
+$('#pkAppStatsBtn').addEventListener('click',()=>{$('#pkAppStatsMsg').textContent='Refreshed: 96 reviews this week, 74.0% accepted, coverage 87.0%.';});
+$('#pkAppDarkToggle').addEventListener('click',()=>{setTheme(theme==='dark'?'light':'dark');renderApp();$('#pkAppProfileMsg').textContent='Theme: '+theme+' (saved).';});
+$('#pkAppMascotToggle').addEventListener('click',()=>{mascotOn=!mascotOn;store.set('mascot',mascotOn);applyMascot();renderSettingsToggles();renderApp();$('#pkAppProfileMsg').textContent='Mascot '+(mascotOn?'shown':'hidden')+'.';});
+
+/* ---------- init ---------- */
+renderTree();renderDiff();renderVerdict();renderModels();renderPrs();renderQueue();
+renderFindings();renderRules();renderSecurity();renderPerf();renderCoverage();renderLint();
+renderSaved();renderHistory();renderPrompts();renderRepos();renderTeam();renderAnalytics();
+renderUsage();renderBilling();renderNotifs();renderAudit();renderBg();applyBg();
+applyTheme();applyMascot();renderSettingsToggles();renderApp();
+</script>
+</body>
+</html>
