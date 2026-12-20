@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIRMAN নির্মাণ — AI Construction Site Chat UI Kit · Web + App · 32 Screens</title>
+<meta name="description" content="NIRMAN is a premium AI construction site chat UI kit: blueprint-grid site canvas, drawing and spec Q&A with citations, RFI desk, daily site report chat, BOQ checker, snag list, schedule delay analysis and safety toolbox. 24 web screens + 8 mobile app screens, dark and light.">
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/nirman-ai-construction-site-chat-kit.html">
+<meta property="og:title" content="NIRMAN নির্মাণ — AI Construction Site Chat UI Kit">
+<meta property="og:description" content="Ask the drawing. Build with confidence. Site chat, RFIs, BOQ checks, snags and safety — Web + App, 32 screens.">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/nirman-ai-construction-site-chat-kit.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"NIRMAN — AI Construction Site Chat UI Kit","description":"Premium AI construction site chat UI kit with 24 web screens and 8 mobile app screens. Figma file in preparation; HTML/source included.","brand":{"@type":"Brand","name":"Blouver S Software"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"87.20","availability":"https://schema.org/InStock","url":"https://blouvers-softwareusa.vercel.app/kits/nirman-ai-construction-site-chat-kit.html"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* CUSTOMIZE: NIRMAN design tokens — change brand colours, radius and fonts here.
+   Fonts in this build: Plus Jakarta Sans (UI/body), JetBrains Mono (BOQ/IDs/grid refs),
+   Instrument Serif italic (editorial display accent only), Hind Siliguri (Bengali).
+   Buyer guide: every token below drives the web drawing-sheet canvas + mobile app.
+   Demo project, drawings, BOQ rates and people live in the CUSTOMIZE block at the
+   top of the script near the end of this file. Golden rules kept: generous
+   whitespace, premium typography, soft pastel blueprint wash + 1px borders,
+   no heavy shadows, no harsh saturated blocks. */
+:root{
+ --nr-wash:#EDF2F7; --nr-sheet:#FDFCF8; --nr-ink:#1E2A38; --nr-faded:#5E7186;
+ --nr-line:#D5DFEA; --nr-blueprint:#2F6FAD; --nr-bluesoft:#DCE9F4; --nr-blueink:#1E4E7D;
+ --nr-clay:#C4663B; --nr-claysoft:#F6E3D8; --nr-clayink:#8A421F;
+ --nr-sage:#4E8A67; --nr-sagesoft:#DEEEE3; --nr-sageink:#2F5C42;
+ --nr-sandwash:#F6EEDC; --nr-sandink:#7D5E1E; --nr-rosewash:#F7E2E0; --nr-roseink:#8F3B34;
+ --nr-gridline:rgba(47,111,173,.10); --nr-radius:16px;
+ --nr-ui:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;
+ --nr-mono:'JetBrains Mono','Hind Siliguri',monospace; --nr-serif:'Instrument Serif','Hind Siliguri',serif;
+}
+html[data-theme="dark"]{
+ --nr-wash:#101820; --nr-sheet:#18222E; --nr-ink:#EAF1F8; --nr-faded:#9DB2C6;
+ --nr-line:#2C3D4F; --nr-blueprint:#7FB2E0; --nr-bluesoft:#1E3247; --nr-blueink:#B9D6F2;
+ --nr-clay:#E09A6E; --nr-claysoft:#3D2A1E; --nr-clayink:#F2C4A4;
+ --nr-sage:#7FC49B; --nr-sagesoft:#1D3328; --nr-sageink:#B4E2C7;
+ --nr-sandwash:#38301C; --nr-sandink:#EDD49A; --nr-rosewash:#3C2422; --nr-roseink:#F0B8B2;
+ --nr-gridline:rgba(127,178,224,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--nr-ui);background:var(--nr-wash);color:var(--nr-ink);line-height:1.55;background-size:cover;background-position:center;background-attachment:fixed}
+.nr-canvas{max-width:1520px;margin:0 auto;padding:24px 26px 110px}
+.nr-masthead{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:4px 2px 16px}
+.nr-wordmark{font-size:34px;font-weight:800;letter-spacing:.06em}
+.nr-wordmark i{color:var(--nr-clay);font-style:normal}
+.nr-wordmark span{font-family:var(--nr-serif);font-style:italic;font-weight:400;color:var(--nr-faded);font-size:23px;margin-left:10px;letter-spacing:0}
+.nr-mastnote{color:var(--nr-faded);font-size:13px;max-width:520px}
+.nr-masttools{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nr-devswitch{display:flex;border:1px solid var(--nr-line);border-radius:999px;background:var(--nr-sheet);padding:3px}
+.nr-devswitch button{border:0;background:transparent;color:var(--nr-faded);font:700 13px var(--nr-ui);padding:7px 18px;border-radius:999px;cursor:pointer}
+.nr-devswitch button.nr-devon{background:var(--nr-blueprint);color:#fff}
+html[data-theme="dark"] .nr-devswitch button.nr-devon{color:#101820}
+.nr-outlinekey{border:1px solid var(--nr-line);background:var(--nr-sheet);color:var(--nr-ink);font:700 13px var(--nr-ui);padding:9px 16px;border-radius:999px;cursor:pointer}
+.nr-outlinekey:hover{border-color:var(--nr-blueprint)}
+.nr-statpill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--nr-line);background:var(--nr-sheet);border-radius:999px;padding:6px 13px;font:600 12px var(--nr-ui);color:var(--nr-faded)}
+.nr-statpill b{color:var(--nr-ink);font-family:var(--nr-mono);font-weight:600}
+/* drawing-sheet frame with grid bubbles + title block */
+.nr-sheetframe{position:relative;background:var(--nr-sheet);border:1px solid var(--nr-line);border-radius:20px;padding:34px 30px 26px 52px;margin-bottom:20px;background-image:linear-gradient(var(--nr-gridline) 1px,transparent 1px),linear-gradient(90deg,var(--nr-gridline) 1px,transparent 1px);background-size:44px 44px}
+.nr-gridrail-top{position:absolute;top:8px;left:52px;right:30px;display:flex;justify-content:space-between}
+.nr-gridrail-side{position:absolute;left:12px;top:40px;bottom:90px;display:flex;flex-direction:column;justify-content:space-between}
+.nr-gridbubble{width:22px;height:22px;border:1px solid var(--nr-blueprint);border-radius:50%;color:var(--nr-blueink);font:700 11px var(--nr-mono);display:flex;align-items:center;justify-content:center;background:var(--nr-sheet)}
+.nr-sheettop{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.nr-sheetkicker{font:700 11px var(--nr-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--nr-blueink)}
+.nr-sheetheadline{font-family:var(--nr-serif);font-style:italic;font-size:34px;line-height:1.15;margin:2px 0}
+.nr-sheetmeta{margin-left:auto;font:600 12px var(--nr-mono);color:var(--nr-faded);text-align:right}
+.nr-storeyrow{display:grid;grid-template-columns:64px 1fr;gap:18px;margin-top:18px}
+.nr-storeyrail{display:flex;flex-direction:column-reverse;gap:4px}
+.nr-storeyband{border:1px solid var(--nr-line);border-radius:8px;padding:5px 0;text-align:center;font:700 11px var(--nr-mono);color:var(--nr-faded);background:var(--nr-sheet);cursor:pointer}
+.nr-storeyband.nr-storeyon{background:var(--nr-bluesoft);color:var(--nr-blueink);border-color:var(--nr-blueprint)}
+.nr-storeyband.nr-storeydone{background:var(--nr-sagesoft);color:var(--nr-sageink)}
+.nr-plotgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.nr-plotcard{border:1px solid var(--nr-line);border-radius:var(--nr-radius);background:var(--nr-sheet);padding:16px 18px}
+.nr-plotlabel{font:700 11px var(--nr-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--nr-faded)}
+.nr-plotbig{font:800 30px var(--nr-ui);margin:4px 0 2px}
+.nr-plotbig small{font:600 13px var(--nr-mono);color:var(--nr-faded)}
+.nr-plotnote{font-size:13px;color:var(--nr-faded)}
+.nr-plotnote b{color:var(--nr-ink)}
+.nr-revcloud{display:inline-block;border:1px dashed var(--nr-clay);border-radius:999px;padding:2px 10px;font:700 11px var(--nr-mono);color:var(--nr-clayink);background:var(--nr-claysoft)}
+.nr-titleblock{margin-top:18px;border:1px solid var(--nr-line);border-radius:12px;display:grid;grid-template-columns:repeat(5,1fr);overflow:hidden;background:var(--nr-sheet)}
+.nr-titlecell{padding:10px 14px;border-right:1px solid var(--nr-line)}
+.nr-titlecell:last-child{border-right:0}
+.nr-titlecell small{display:block;font:700 10px var(--nr-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--nr-faded)}
+.nr-titlecell b{font:700 14px var(--nr-mono)}
+/* layout: storey nav + pane */
+.nr-workbench{display:grid;grid-template-columns:248px 1fr;gap:20px;align-items:start}
+.nr-sitenav{border:1px solid var(--nr-line);border-radius:20px;background:var(--nr-sheet);padding:14px;position:sticky;top:16px}
+.nr-navgroup{font:700 10px var(--nr-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--nr-faded);margin:14px 6px 6px}
+.nr-navgroup:first-child{margin-top:2px}
+.nr-navkey{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--nr-ink);font:600 13.5px var(--nr-ui);padding:8px 10px;border-radius:10px;cursor:pointer}
+.nr-navkey:hover{background:var(--nr-wash)}
+.nr-navkey.nr-navon{background:var(--nr-bluesoft);color:var(--nr-blueink);border-color:var(--nr-line)}
+.nr-navref{font:700 10px var(--nr-mono);color:var(--nr-faded);border:1px solid var(--nr-line);border-radius:6px;padding:1px 5px;min-width:34px;text-align:center}
+.nr-navkey.nr-navon .nr-navref{color:var(--nr-blueink);border-color:var(--nr-blueprint)}
+.nr-panelet{display:none;border:1px solid var(--nr-line);border-radius:20px;background:var(--nr-sheet);padding:28px 30px;min-height:560px}
+.nr-panelet.nr-paneopen{display:block}
+.nr-panetop{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.nr-paneref{font:700 11px var(--nr-mono);color:var(--nr-blueink);border:1px solid var(--nr-blueprint);border-radius:999px;padding:3px 10px}
+.nr-panetitle{font-size:26px;font-weight:800;margin:0}
+.nr-paneserif{font-family:var(--nr-serif);font-style:italic;color:var(--nr-faded);font-size:19px}
+.nr-panesub{color:var(--nr-faded);font-size:14px;max-width:760px;margin:4px 0 20px}
+.nr-twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nr-threecol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.nr-panelbox{border:1px solid var(--nr-line);border-radius:var(--nr-radius);padding:18px 20px;background:var(--nr-sheet)}
+.nr-panelbox.nr-tintblue{background:var(--nr-bluesoft)}
+.nr-panelbox.nr-tintclay{background:var(--nr-claysoft)}
+.nr-panelbox.nr-tintsage{background:var(--nr-sagesoft)}
+.nr-panelbox.nr-tintsand{background:var(--nr-sandwash)}
+.nr-panelbox.nr-tintrose{background:var(--nr-rosewash)}
+.nr-paneltitle{font-size:16px;font-weight:800;margin:0 0 6px}
+.nr-panelnote{font-size:13.5px;color:var(--nr-faded);margin:0 0 12px}
+.nr-panelnote b{color:var(--nr-ink)}
+.nr-mono{font-family:var(--nr-mono)}
+.nr-chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.nr-tagchip{border:1px solid var(--nr-line);background:var(--nr-sheet);border-radius:999px;padding:4px 12px;font:600 12px var(--nr-ui);color:var(--nr-faded);cursor:pointer}
+.nr-tagchip.nr-chipsel{background:var(--nr-blueprint);color:#fff;border-color:var(--nr-blueprint)}
+html[data-theme="dark"] .nr-tagchip.nr-chipsel{color:#101820}
+.nr-solidkey{border:1px solid var(--nr-blueprint);background:var(--nr-blueprint);color:#fff;font:700 13.5px var(--nr-ui);padding:10px 20px;border-radius:999px;cursor:pointer}
+html[data-theme="dark"] .nr-solidkey{color:#101820}
+.nr-solidkey:hover{opacity:.9}
+.nr-claykey{border:1px solid var(--nr-clay);background:var(--nr-clay);color:#fff;font:700 13.5px var(--nr-ui);padding:10px 20px;border-radius:999px;cursor:pointer}
+.nr-quietkey{border:1px solid var(--nr-line);background:var(--nr-sheet);color:var(--nr-ink);font:700 13px var(--nr-ui);padding:8px 16px;border-radius:999px;cursor:pointer}
+.nr-quietkey:hover{border-color:var(--nr-blueprint)}
+.nr-dangerkey{border:1px solid var(--nr-roseink);background:transparent;color:var(--nr-roseink);font:700 12.5px var(--nr-ui);padding:6px 14px;border-radius:999px;cursor:pointer}
+.nr-fieldlabel{display:block;font:700 12px var(--nr-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--nr-faded);margin:14px 0 6px}
+.nr-textfield,.nr-selectfield,.nr-areafield{width:100%;border:1px solid var(--nr-line);border-radius:12px;background:var(--nr-sheet);color:var(--nr-ink);font:500 14.5px var(--nr-ui);padding:11px 14px}
+.nr-areafield{min-height:84px;resize:vertical}
+.nr-textfield:focus,.nr-selectfield:focus,.nr-areafield:focus{outline:2px solid var(--nr-bluesoft);border-color:var(--nr-blueprint)}
+.nr-feedback{font-size:13px;font-weight:600;margin-top:10px;min-height:20px;color:var(--nr-blueink)}
+.nr-feedback.nr-feedbad{color:var(--nr-roseink)}
+.nr-meter{height:8px;border-radius:999px;background:var(--nr-wash);border:1px solid var(--nr-line);overflow:hidden;margin:8px 0}
+.nr-meterfill{height:100%;background:var(--nr-blueprint);border-radius:999px;transition:width .4s ease}
+.nr-meterfill.nr-fillclay{background:var(--nr-clay)}
+.nr-meterfill.nr-fillsage{background:var(--nr-sage)}
+/* chat */
+.nr-chatlog{display:flex;flex-direction:column;gap:14px;max-height:520px;overflow:auto;padding:6px 2px}
+.nr-bubble{max-width:82%;border:1px solid var(--nr-line);border-radius:18px;padding:14px 18px;font-size:14.5px;background:var(--nr-sheet)}
+.nr-bubble.nr-fromsite{align-self:flex-end;background:var(--nr-bluesoft);border-bottom-right-radius:6px}
+.nr-bubble.nr-fromai{align-self:flex-start;border-bottom-left-radius:6px}
+.nr-bubblewho{font:700 11px var(--nr-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--nr-faded);margin-bottom:4px}
+.nr-thinkbox{border:1px dashed var(--nr-line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--nr-faded);background:var(--nr-wash);margin-bottom:10px}
+.nr-thinkbox summary{cursor:pointer;font-weight:700;color:var(--nr-blueink)}
+.nr-citeline{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nr-citechip{font:700 11px var(--nr-mono);border:1px solid var(--nr-blueprint);color:var(--nr-blueink);border-radius:999px;padding:3px 10px;background:var(--nr-bluesoft)}
+.nr-codeblock{font:600 12.5px var(--nr-mono);background:var(--nr-wash);border:1px solid var(--nr-line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;margin:10px 0}
+.nr-composer{display:flex;gap:10px;margin-top:16px;align-items:flex-end}
+.nr-composer .nr-areafield{min-height:52px}
+.nr-suggestrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nr-suggestkey{border:1px solid var(--nr-line);background:var(--nr-wash);color:var(--nr-ink);font:600 12.5px var(--nr-ui);padding:7px 14px;border-radius:999px;cursor:pointer;text-align:left}
+.nr-suggestkey:hover{border-color:var(--nr-blueprint)}
+.nr-streamcaret{display:inline-block;width:8px;height:15px;background:var(--nr-blueprint);vertical-align:-2px;animation:nrblink 1s steps(1) infinite}
+@keyframes nrblink{50%{opacity:0}}
+/* tables + lists */
+.nr-boqtable{width:100%;border-collapse:collapse;font-size:13.5px}
+.nr-boqtable th{text-align:left;font:700 11px var(--nr-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--nr-faded);padding:10px 12px;border-bottom:1px solid var(--nr-line)}
+.nr-boqtable td{padding:11px 12px;border-bottom:1px solid var(--nr-line);vertical-align:top}
+.nr-boqtable td.nr-numcell,.nr-boqtable th.nr-numcell{text-align:right;font-family:var(--nr-mono);font-weight:600}
+.nr-qtyinput{width:92px;border:1px solid var(--nr-line);border-radius:8px;background:var(--nr-sheet);color:var(--nr-ink);font:600 13px var(--nr-mono);padding:6px 8px;text-align:right}
+.nr-totalrow td{font-weight:800;border-top:2px solid var(--nr-blueprint);border-bottom:0}
+.nr-listrows{display:flex;flex-direction:column}
+.nr-listrow{display:flex;gap:14px;align-items:flex-start;padding:14px 4px;border-bottom:1px solid var(--nr-line)}
+.nr-listrow:last-child{border-bottom:0}
+.nr-rowmain{flex:1;min-width:0}
+.nr-rowtitle{font-weight:700;font-size:14.5px}
+.nr-rowsub{font-size:13px;color:var(--nr-faded)}
+.nr-statuspill{font:700 11px var(--nr-ui);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.nr-pillblue{background:var(--nr-bluesoft);color:var(--nr-blueink)}
+.nr-pillsage{background:var(--nr-sagesoft);color:var(--nr-sageink)}
+.nr-pillsand{background:var(--nr-sandwash);color:var(--nr-sandink)}
+.nr-pillrose{background:var(--nr-rosewash);color:var(--nr-roseink)}
+.nr-pillclay{background:var(--nr-claysoft);color:var(--nr-clayink)}
+.nr-checkrow{display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--nr-line);font-size:14px;cursor:pointer}
+.nr-checkrow:last-child{border-bottom:0}
+.nr-checkrow input{width:18px;height:18px;margin-top:2px;accent-color:var(--nr-sage)}
+.nr-checkrow.nr-checked .nr-rowtitle{text-decoration:line-through;color:var(--nr-faded)}
+/* gantt */
+.nr-gantt{margin-top:8px}
+.nr-ganttrow{display:grid;grid-template-columns:190px 1fr 92px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--nr-line);font-size:13.5px}
+.nr-ganttrow:last-child{border-bottom:0}
+.nr-gantttrack{position:relative;height:22px;background:var(--nr-wash);border:1px solid var(--nr-line);border-radius:8px}
+.nr-ganttbar{position:absolute;top:3px;height:14px;border-radius:6px;background:var(--nr-blueprint);cursor:pointer;border:0;padding:0}
+.nr-ganttbar.nr-barclay{background:var(--nr-clay)}
+.nr-ganttbar.nr-barsage{background:var(--nr-sage)}
+.nr-ganttbar.nr-barsand{background:#D9B45B}
+.nr-rangeslider{width:100%;accent-color:var(--nr-clay)}
+/* drawing viewer */
+.nr-drawingstage{position:relative;border:1px solid var(--nr-line);border-radius:var(--nr-radius);background:var(--nr-sheet);background-image:linear-gradient(var(--nr-gridline) 1px,transparent 1px),linear-gradient(90deg,var(--nr-gridline) 1px,transparent 1px);background-size:36px 36px;min-height:340px;padding:22px;overflow:hidden}
+.nr-planroom{position:absolute;border:1.5px solid var(--nr-blueprint);border-radius:4px;background:rgba(220,233,244,.45);font:700 11px var(--nr-mono);color:var(--nr-blueink);padding:6px 8px;cursor:pointer;text-align:left}
+html[data-theme="dark"] .nr-planroom{background:rgba(30,50,71,.55)}
+.nr-planroom.nr-roomhot{border-color:var(--nr-clay);background:var(--nr-claysoft);color:var(--nr-clayink)}
+.nr-swatchrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.nr-swatch{border:1px solid var(--nr-line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:var(--nr-sheet);text-align:left}
+.nr-swatchface{height:64px}
+.nr-swatchname{font:700 12.5px var(--nr-ui);padding:9px 12px;color:var(--nr-ink)}
+.nr-swatch.nr-swatchon{border-color:var(--nr-blueprint);outline:2px solid var(--nr-bluesoft)}
+.nr-avatarbadge{width:42px;height:42px;border-radius:50%;background:var(--nr-bluesoft);color:var(--nr-blueink);font:800 14px var(--nr-ui);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.nr-avatarbadge img{width:100%;height:100%;object-fit:cover}
+.nr-toggleline{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--nr-line);font-size:14px}
+.nr-toggleline:last-child{border-bottom:0}
+.nr-switch{margin-left:auto;position:relative;width:50px;height:28px;flex:none}
+.nr-switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.nr-switchtrack{position:absolute;inset:0;border-radius:999px;background:var(--nr-wash);border:1px solid var(--nr-line);transition:background .2s}
+.nr-switchtrack::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--nr-sheet);border:1px solid var(--nr-line);transition:left .2s}
+.nr-switch input:checked + .nr-switchtrack{background:var(--nr-sage)}
+.nr-switch input:checked + .nr-switchtrack::after{left:25px}
+.nr-pricebig{font:800 44px var(--nr-ui)}
+.nr-pricewas{text-decoration:line-through;color:var(--nr-faded);font:600 18px var(--nr-mono)}
+/* modal / palette */
+.nr-modalveil{display:none;position:fixed;inset:0;background:rgba(20,30,42,.45);z-index:60;align-items:flex-start;justify-content:center;padding:70px 18px}
+.nr-modalveil.nr-modalopen{display:flex}
+.nr-modalbox{background:var(--nr-sheet);border:1px solid var(--nr-line);border-radius:20px;max-width:560px;width:100%;padding:24px 26px;max-height:78vh;overflow:auto}
+.nr-palettelist{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+.nr-palettekey{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid transparent;background:transparent;color:var(--nr-ink);font:600 14px var(--nr-ui);padding:10px 12px;border-radius:10px;cursor:pointer}
+.nr-palettekey:hover{background:var(--nr-wash);border-color:var(--nr-line)}
+/* app */
+.nr-appwrap{display:none;justify-content:center;padding:10px 0 30px}
+.nr-appwrap.nr-appon{display:flex}
+.nr-phoneframe{width:392px;max-width:94vw;border:1px solid var(--nr-line);border-radius:44px;background:var(--nr-sheet);padding:14px 14px 10px}
+.nr-phonenotch{width:110px;height:22px;border-radius:999px;background:var(--nr-wash);border:1px solid var(--nr-line);margin:0 auto 12px}
+.nr-appscreen{display:none;min-height:600px;padding:6px 8px}
+.nr-appscreen.nr-appscreenon{display:block}
+.nr-apphello{font-family:var(--nr-serif);font-style:italic;font-size:25px;line-height:1.25;margin:6px 0 4px}
+.nr-appsub{color:var(--nr-faded);font-size:13.5px;margin-bottom:16px}
+.nr-appcard{border:1px solid var(--nr-line);border-radius:18px;padding:16px 18px;margin-bottom:12px;background:var(--nr-sheet)}
+.nr-appcard.nr-tintblue{background:var(--nr-bluesoft)}
+.nr-appcard.nr-tintclay{background:var(--nr-claysoft)}
+.nr-appcard.nr-tintsage{background:var(--nr-sagesoft)}
+.nr-appcard.nr-tintsand{background:var(--nr-sandwash)}
+.nr-apptabbar{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;border-top:1px solid var(--nr-line);padding-top:10px;margin-top:8px}
+.nr-apptab{border:0;background:transparent;color:var(--nr-faded);font:700 10px var(--nr-ui);padding:7px 0 5px;border-radius:10px;cursor:pointer}
+.nr-apptab.nr-apptabon{background:var(--nr-bluesoft);color:var(--nr-blueink)}
+.nr-appchatlog{display:flex;flex-direction:column;gap:10px;max-height:400px;overflow:auto}
+.nr-appbubble{max-width:88%;border:1px solid var(--nr-line);border-radius:16px;padding:11px 14px;font-size:13.5px}
+.nr-appbubble.nr-fromsite{align-self:flex-end;background:var(--nr-bluesoft)}
+.nr-appbubble.nr-fromai{align-self:flex-start}
+.nr-footnote{color:var(--nr-faded);font-size:13px;max-width:900px;margin:26px auto 0;text-align:center}
+/* MASCOT: removable crystal signature — delete this block (and the
+   #nrMascot element) or switch it off in Settings to remove it. */
+.nr-mascot{position:fixed;right:22px;bottom:20px;width:46px;height:46px;z-index:50;pointer-events:none;opacity:.92}
+.nr-mascot svg{width:100%;height:100%}
+@media (max-width:1080px){.nr-plotgrid{grid-template-columns:repeat(2,1fr)}.nr-threecol{grid-template-columns:1fr 1fr}.nr-titleblock{grid-template-columns:repeat(3,1fr)}.nr-titlecell{border-bottom:1px solid var(--nr-line)}}
+@media (max-width:820px){.nr-workbench{grid-template-columns:1fr}.nr-sitenav{position:static}.nr-twocol,.nr-threecol{grid-template-columns:1fr}.nr-sheetframe{padding:34px 18px 22px 44px}.nr-storeyrow{grid-template-columns:48px 1fr}.nr-ganttrow{grid-template-columns:120px 1fr 76px}.nr-swatchrow{grid-template-columns:repeat(2,1fr)}.nr-bubble{max-width:94%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="nr-canvas">
+<header class="nr-masthead">
+ <div>
+  <div class="nr-wordmark">NIRMAN<i>.</i><span>নির্মাণ</span></div>
+  <div class="nr-mastnote">AI construction site chat for builders, contractors, site engineers and project managers. Ask the drawing. Build with confidence.</div>
+ </div>
+ <div class="nr-masttools">
+  <span class="nr-statpill">Open RFIs <b id="nrMastRfi">9</b></span>
+  <span class="nr-statpill">Snags open <b id="nrMastSnag">14</b></span>
+  <span class="nr-statpill">Slip <b id="nrMastSlip">2 days</b></span>
+  <div class="nr-devswitch" role="tablist" aria-label="Device">
+   <button type="button" data-mode="web" class="nr-devon">Web</button>
+   <button type="button" data-mode="app">App</button>
+  </div>
+  <button type="button" class="nr-outlinekey" id="nrPaletteBtn">⌘K Jump to sheet</button>
+  <button type="button" class="nr-outlinekey" id="nrThemeBtn">Dark</button>
+ </div>
+</header>
+
+<section class="nr-sheetframe" id="nrSheetFrame" aria-label="Site drawing sheet">
+ <div class="nr-gridrail-top"><span class="nr-gridbubble">A</span><span class="nr-gridbubble">B</span><span class="nr-gridbubble">C</span><span class="nr-gridbubble">D</span><span class="nr-gridbubble">E</span></div>
+ <div class="nr-gridrail-side"><span class="nr-gridbubble">1</span><span class="nr-gridbubble">2</span><span class="nr-gridbubble">3</span><span class="nr-gridbubble">4</span></div>
+ <div class="nr-sheettop">
+  <div>
+   <div class="nr-sheetkicker">Sheet A-100 · Site canvas · Rupayan Skyline Tower, Dhaka</div>
+   <div class="nr-sheetheadline">Ask the drawing. Build with confidence.</div>
+  </div>
+  <div class="nr-sheetmeta">18 storeys · Structure at Level 12<br><span class="nr-revcloud">REV C · issued for construction</span></div>
+ </div>
+ <div class="nr-storeyrow">
+  <div class="nr-storeyrail" id="nrStoreyRail"><button type="button" class="nr-storeyband nr-storeydone" data-storey="1">L1</button><button type="button" class="nr-storeyband nr-storeydone" data-storey="2">L2</button><button type="button" class="nr-storeyband nr-storeydone" data-storey="3">L3</button><button type="button" class="nr-storeyband nr-storeydone" data-storey="4">L4</button><button type="button" class="nr-storeyband nr-storeydone" data-storey="5">L5</button><button type="button" class="nr-storeyband nr-storeydone" data-storey="6">L6</button><button type="button" class="nr-storeyband nr-storeydone" data-storey="7">L7</button><button type="button" class="nr-storeyband nr-storeydone" data-storey="8">L8</button><button type="button" class="nr-storeyband nr-storeydone" data-storey="9">L9</button><button type="button" class="nr-storeyband nr-storeydone" data-storey="10">L10</button><button type="button" class="nr-storeyband nr-storeydone" data-storey="11">L11</button><button type="button" class="nr-storeyband nr-storeyon" data-storey="12">L12</button><button type="button" class="nr-storeyband" data-storey="13">L13</button><button type="button" class="nr-storeyband" data-storey="14">L14</button><button type="button" class="nr-storeyband" data-storey="15">L15</button><button type="button" class="nr-storeyband" data-storey="16">L16</button><button type="button" class="nr-storeyband" data-storey="17">L17</button><button type="button" class="nr-storeyband" data-storey="18">L18</button></div>
+  <div>
+   <div class="nr-plotgrid">
+    <div class="nr-plotcard"><div class="nr-plotlabel">Today's pour</div><div class="nr-plotbig" id="nrHeroPour">148 <small>m³</small></div><div class="nr-plotnote">Level 12 slab at <b>42 m³/h</b> pump rate = <b>3 h 31 min</b> of pumping.</div></div>
+    <div class="nr-plotcard"><div class="nr-plotlabel">Open RFIs</div><div class="nr-plotbig" id="nrHeroRfi">9</div><div class="nr-plotnote">Average consultant reply <b>2.4 days</b>. Oldest: RFI-118, grid C/3 beam pocket.</div></div>
+    <div class="nr-plotcard"><div class="nr-plotlabel">Snags closed</div><div class="nr-plotbig" id="nrHeroSnag">24<small> / 38</small></div><div class="nr-plotnote"><b>63.2%</b> closed, <b>14 open</b> across Levels 4–9 finishes.</div></div>
+    <div class="nr-plotcard"><div class="nr-plotlabel">Programme slip</div><div class="nr-plotbig" id="nrHeroSlip">2 <small>days</small></div><div class="nr-plotnote">4 days lost (rain 3 + crane 1), 2 days float absorbs half. Net slip <b>2 days</b>.</div></div>
+   </div>
+   <div class="nr-titleblock">
+    <div class="nr-titlecell"><small>Project</small><b>RST-DHK-18</b></div>
+    <div class="nr-titlecell"><small>Sheet</small><b>A-100</b></div>
+    <div class="nr-titlecell"><small>Scale</small><b>1:100 @ A1</b></div>
+    <div class="nr-titlecell"><small>Revision</small><b>REV C</b></div>
+    <div class="nr-titlecell"><small>Selected level</small><b id="nrTitleLevel">L12</b></div>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="nr-workbench" id="nrWebWrap">
+<nav class="nr-sitenav" aria-label="Kit screens"><div class="nr-navgroup">Site sheets</div><button type="button" class="nr-navkey" data-nav="Site Overview"><span class="nr-navref">A-100</span>Site Overview</button><button type="button" class="nr-navkey" data-nav="Ask NIRMAN"><span class="nr-navref">A-101</span>Ask NIRMAN</button><button type="button" class="nr-navkey" data-nav="Drawing Q&A"><span class="nr-navref">S-201</span>Drawing Q&A</button><button type="button" class="nr-navkey" data-nav="Spec Library"><span class="nr-navref">S-202</span>Spec Library</button><div class="nr-navgroup">Site control</div><button type="button" class="nr-navkey" data-nav="RFI Desk"><span class="nr-navref">C-301</span>RFI Desk</button><button type="button" class="nr-navkey" data-nav="Daily Site Report"><span class="nr-navref">C-302</span>Daily Site Report</button><button type="button" class="nr-navkey" data-nav="BOQ Checker"><span class="nr-navref">Q-401</span>BOQ Checker</button><button type="button" class="nr-navkey" data-nav="Material Tracker"><span class="nr-navref">Q-402</span>Material Tracker</button><button type="button" class="nr-navkey" data-nav="Snag List"><span class="nr-navref">F-501</span>Snag List</button><button type="button" class="nr-navkey" data-nav="Schedule & Delay"><span class="nr-navref">P-601</span>Schedule & Delay</button><button type="button" class="nr-navkey" data-nav="Safety Toolbox"><span class="nr-navref">H-701</span>Safety Toolbox</button><button type="button" class="nr-navkey" data-nav="Subcontractors"><span class="nr-navref">C-303</span>Subcontractors</button><button type="button" class="nr-navkey" data-nav="Photo Evidence"><span class="nr-navref">F-502</span>Photo Evidence</button><div class="nr-navgroup">Assistant</div><button type="button" class="nr-navkey" data-nav="Prompt Library"><span class="nr-navref">A-102</span>Prompt Library</button><button type="button" class="nr-navkey" data-nav="History"><span class="nr-navref">A-103</span>History</button><button type="button" class="nr-navkey" data-nav="Model & Reasoning"><span class="nr-navref">A-104</span>Model & Reasoning</button><button type="button" class="nr-navkey" data-nav="Voice Site Note"><span class="nr-navref">A-105</span>Voice Site Note</button><div class="nr-navgroup">Workspace</div><button type="button" class="nr-navkey" data-nav="Team & Workspace"><span class="nr-navref">T-801</span>Team & Workspace</button><button type="button" class="nr-navkey" data-nav="Usage & Billing"><span class="nr-navref">B-901</span>Usage & Billing</button><button type="button" class="nr-navkey" data-nav="API Keys"><span class="nr-navref">B-902</span>API Keys</button><button type="button" class="nr-navkey" data-nav="Integrations"><span class="nr-navref">B-903</span>Integrations</button><button type="button" class="nr-navkey" data-nav="Settings & Background"><span class="nr-navref">A-106</span>Settings & Background</button><button type="button" class="nr-navkey" data-nav="Pricing & Checkout"><span class="nr-navref">B-904</span>Pricing & Checkout</button><button type="button" class="nr-navkey" data-nav="Help & Buyer Guide"><span class="nr-navref">A-107</span>Help & Buyer Guide</button></nav>
+<main id="nrPaneHost">
+<section class="nr-panelet" data-pane="Site Overview">
+ <div class="nr-panetop"><span class="nr-paneref">A-100</span><h2 class="nr-panetitle">Site Overview</h2><span class="nr-paneserif">the whole tower on one sheet</span></div>
+ <p class="nr-panesub">One calm canvas for the day: pour plan, open questions, snags and slip — every number below is computed from the same demo data the chat answers from, simulated locally in your browser.</p>
+ <div class="nr-threecol">
+  <article class="nr-panelbox nr-tintblue"><h3 class="nr-paneltitle">Pour plan — Level 12 slab</h3>
+   <p class="nr-panelnote"><b>148 m³</b> of C35 concrete at a pump rate of <b>42 m³/h</b> needs <b>3 h 31 min</b> (148 ÷ 42 = 3.52 h). First truck 07:00, last truck ordered for 10:15 so the pump never starves.</p>
+   <div class="nr-meter"><div class="nr-meterfill" id="nrPourMeter" style="width:0%"></div></div>
+   <p class="nr-panelnote" id="nrPourNote">Poured so far: 0 m³ (0%). Log a truck to update.</p>
+   <button type="button" class="nr-solidkey" id="nrLogTruckBtn">Log truck (+8 m³)</button>
+   <button type="button" class="nr-quietkey" id="nrResetPourBtn">Reset pour</button>
+   <div class="nr-feedback" id="nrPourMsg"></div></article>
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Ask the sheet</h3>
+   <p class="nr-panelnote">Quick question, answered with drawing and spec citations.</p>
+   <label class="nr-fieldlabel" for="nrDeckAsk">Your question</label>
+   <input class="nr-textfield" id="nrDeckAsk" placeholder="e.g. What cover does the Level 12 slab need?">
+   <div style="margin-top:12px"><button type="button" class="nr-solidkey" id="nrDeckAskBtn">Ask NIRMAN</button></div>
+   <div class="nr-chatlog" id="nrDeckChat" style="max-height:300px;margin-top:14px"></div>
+   <div class="nr-feedback" id="nrDeckMsg"></div></article>
+  <article class="nr-panelbox nr-tintsand"><h3 class="nr-paneltitle">Today on site</h3>
+   <div class="nr-listrows">
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Toolbox talk — working at height</div><div class="nr-rowsub">06:45 · Level 12 deck · 46 of 52 attended (88.5%)</div></div><span class="nr-statuspill nr-pillsage">Done</span></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Rebar inspection, grid B–D</div><div class="nr-rowsub">09:30 · consultant engineer · RFI-118 linked</div></div><span class="nr-statuspill nr-pillsand">Booked</span></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Tower crane TC-2 service</div><div class="nr-rowsub">13:00–15:00 · lifts paused, pour finishes before</div></div><span class="nr-statuspill nr-pillblue">Planned</span></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Snag walk, Level 6 flats</div><div class="nr-rowsub">16:00 · finishes subcontractor · 5 open items</div></div><span class="nr-statuspill nr-pillclay">5 open</span></div>
+   </div></article>
+ </div>
+ <div class="nr-twocol" style="margin-top:16px">
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Level progress</h3>
+   <p class="nr-panelnote">Structure complete to <b>Level 11</b> of 18 (61.1%). Level 12 slab pours today; columns L12→L13 start tomorrow if cube results pass.</p>
+   <div class="nr-meter"><div class="nr-meterfill nr-fillsage" style="width:61.1%"></div></div>
+   <p class="nr-panelnote">Tap a storey band on the sheet above — the title block and this note follow your selection: <b id="nrOverviewLevel">Level 12 selected</b>.</p></article>
+  <article class="nr-panelbox nr-tintclay"><h3 class="nr-paneltitle">Needs a decision</h3>
+   <p class="nr-panelnote"><b>RFI-118</b> (beam pocket at grid C/3) has waited <b>4 days</b> — twice the 2.4-day average. The Level 12 pour avoids that bay until the consultant replies.</p>
+   <button type="button" class="nr-claykey" data-goto="RFI Desk">Open RFI Desk</button>
+   <button type="button" class="nr-quietkey" data-goto="Schedule &amp; Delay">See delay impact</button></article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Ask NIRMAN">
+ <div class="nr-panetop"><span class="nr-paneref">A-101</span><h2 class="nr-panetitle">Ask NIRMAN</h2><span class="nr-paneserif">chat that cites the drawing</span></div>
+ <p class="nr-panesub">Streaming answers with a visible thinking panel and citations to drawing sheets and spec sections. Demo answers are simulated locally from the kit's sample project — connect your own AI and document APIs to go live.</p>
+ <div class="nr-twocol" style="grid-template-columns:1.6fr 1fr">
+  <article class="nr-panelbox">
+   <div class="nr-chiprow" style="margin-top:0">
+    <span class="nr-statuspill nr-pillblue" id="nrChatModelTag">Model: Nirman Site Pro</span>
+    <span class="nr-statuspill nr-pillsage">Context: 42 sheets · 18 spec sections</span>
+   </div>
+   <div class="nr-chatlog" id="nrChatLog"></div>
+   <div class="nr-suggestrow" id="nrSuggestRow">
+    <button type="button" class="nr-suggestkey" data-suggest="What concrete cover does the Level 12 slab need?">Slab cover?</button>
+    <button type="button" class="nr-suggestkey" data-suggest="How long will today's 148 cubic metre pour take?">Pour duration?</button>
+    <button type="button" class="nr-suggestkey" data-suggest="Draft an RFI about the beam pocket at grid C3">Draft RFI C/3</button>
+    <button type="button" class="nr-suggestkey" data-suggest="What is the BOQ total for rebar and cement?">BOQ total?</button>
+   </div>
+   <div class="nr-composer">
+    <textarea class="nr-areafield" id="nrChatInput" placeholder="Ask about drawings, specs, BOQ, schedule, safety…"></textarea>
+    <button type="button" class="nr-solidkey" id="nrSendBtn">Send</button>
+   </div>
+   <div class="nr-feedback" id="nrChatMsg"></div>
+  </article>
+  <div>
+   <article class="nr-panelbox nr-tintblue"><h3 class="nr-paneltitle">Model picker</h3>
+    <label class="nr-fieldlabel" for="nrModelSelect">Answering model</label>
+    <select class="nr-selectfield" id="nrModelSelect">
+     <option>Nirman Site Pro</option><option>Nirman Site Fast</option><option>Nirman Deep Spec</option>
+    </select>
+    <p class="nr-panelnote" style="margin-top:10px" id="nrModelNote">Site Pro balances speed and citation depth for daily site questions.</p>
+    <button type="button" class="nr-quietkey" id="nrNewChatBtn">＋ New chat</button></article>
+   <article class="nr-panelbox" style="margin-top:16px"><h3 class="nr-paneltitle">Attach evidence</h3>
+    <p class="nr-panelnote">Photo or PDF state — the file stays in your browser in this demo.</p>
+    <label class="nr-fieldlabel" for="nrChatUpload">Site photo / drawing PDF</label>
+    <input class="nr-textfield" type="file" id="nrChatUpload" accept="image/*,.pdf">
+    <div class="nr-feedback" id="nrUploadMsg"></div>
+    <div id="nrUploadPreview"></div></article>
+  </div>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Drawing Q&A">
+ <div class="nr-panetop"><span class="nr-paneref">S-201</span><h2 class="nr-panetitle">Drawing Q&A</h2><span class="nr-paneserif">tap a room, ask the sheet</span></div>
+ <p class="nr-panesub">A simplified Level 12 plan on the blueprint grid. Select a bay to see its details, then ask NIRMAN about it — answers cite the sheet and revision.</p>
+ <div class="nr-twocol" style="grid-template-columns:1.5fr 1fr">
+  <div class="nr-drawingstage" id="nrPlanStage">
+   <button type="button" class="nr-planroom" data-room="Flat A · 3-bed" style="left:4%;top:8%;width:38%;height:36%">FLAT A<br>grid A–B / 1–2</button>
+   <button type="button" class="nr-planroom" data-room="Flat B · 3-bed" style="left:46%;top:8%;width:38%;height:36%">FLAT B<br>grid C–D / 1–2</button>
+   <button type="button" class="nr-planroom" data-room="Core · lift + stair" style="left:36%;top:48%;width:26%;height:30%">CORE<br>lift + stair</button>
+   <button type="button" class="nr-planroom" data-room="Flat C · 2-bed" style="left:4%;top:52%;width:28%;height:38%">FLAT C<br>grid A–B / 3–4</button>
+   <button type="button" class="nr-planroom nr-roomhot" data-room="Beam pocket bay C/3" style="left:66%;top:52%;width:28%;height:38%">BAY C/3<br>RFI-118 open</button>
+  </div>
+  <article class="nr-panelbox">
+   <h3 class="nr-paneltitle" id="nrRoomTitle">Flat A · 3-bed</h3>
+   <p class="nr-panelnote" id="nrRoomNote">Slab 200 mm, C35 concrete, 25 mm cover to bottom steel. Balcony falls 1:60 to drain at grid A/1.</p>
+   <div class="nr-citeline"><span class="nr-citechip" id="nrRoomCite">Source: S-201 Rev C</span><span class="nr-citechip">Spec 03 30 00</span></div>
+   <label class="nr-fieldlabel" for="nrRoomAsk">Ask about this bay</label>
+   <input class="nr-textfield" id="nrRoomAsk" placeholder="e.g. What slab thickness here?">
+   <div style="margin-top:12px"><button type="button" class="nr-solidkey" id="nrRoomAskBtn">Ask</button></div>
+   <div class="nr-feedback" id="nrRoomMsg"></div>
+   <div class="nr-listrows" style="margin-top:10px">
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle nr-mono">S-201 Rev C</div><div class="nr-rowsub">Level 12 structural plan · issued for construction</div></div><span class="nr-statuspill nr-pillsage">Current</span></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle nr-mono">A-312 Rev B</div><div class="nr-rowsub">Typical floor architectural plan</div></div><span class="nr-statuspill nr-pillsage">Current</span></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle nr-mono">S-201 Rev B</div><div class="nr-rowsub">Superseded — do not build from this revision</div></div><span class="nr-statuspill nr-pillrose">Superseded</span></div>
+   </div>
+  </article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Spec Library">
+ <div class="nr-panetop"><span class="nr-paneref">S-202</span><h2 class="nr-panetitle">Spec Library</h2><span class="nr-paneserif">the clause behind every answer</span></div>
+ <p class="nr-panesub">Search the specification sections NIRMAN cites. Select a section to read its key requirements in plain language.</p>
+ <label class="nr-fieldlabel" for="nrSpecSearch">Search spec sections</label>
+ <input class="nr-textfield" id="nrSpecSearch" placeholder="Try: concrete, waterproofing, rebar…">
+ <div class="nr-twocol" style="margin-top:16px;grid-template-columns:1.3fr 1fr">
+  <article class="nr-panelbox"><div class="nr-listrows" id="nrSpecList"></div></article>
+  <article class="nr-panelbox nr-tintblue"><h3 class="nr-paneltitle" id="nrSpecTitle">03 30 00 — Cast-in-place concrete</h3>
+   <p class="nr-panelnote" id="nrSpecBody">C35 for slabs and beams, C40 for columns to Level 8. Minimum cover 25 mm slabs, 40 mm columns. Cure 7 days minimum; cubes at 7 and 28 days, two sets per 50 m³.</p>
+   <div class="nr-citeline"><span class="nr-citechip" id="nrSpecCite">Source: Spec 03 30 00 §2.4</span></div>
+   <div class="nr-feedback" id="nrSpecMsg"></div></article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="RFI Desk">
+ <div class="nr-panetop"><span class="nr-paneref">C-301</span><h2 class="nr-panetitle">RFI Desk</h2><span class="nr-paneserif">questions that unblock the pour</span></div>
+ <p class="nr-panesub">Raise a request for information and it joins the register below instantly. NIRMAN drafts the wording; the consultant still answers — this demo never pretends otherwise.</p>
+ <div class="nr-plotgrid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+  <div class="nr-plotcard"><div class="nr-plotlabel">Open RFIs</div><div class="nr-plotbig" id="nrRfiOpenStat">9</div><div class="nr-plotnote">Across structure, MEP and finishes.</div></div>
+  <div class="nr-plotcard"><div class="nr-plotlabel">Avg reply</div><div class="nr-plotbig">2.4 <small>days</small></div><div class="nr-plotnote">Last 30 closed RFIs.</div></div>
+  <div class="nr-plotcard"><div class="nr-plotlabel">Overdue</div><div class="nr-plotbig">2</div><div class="nr-plotnote">RFI-118 (4 days) and RFI-121 (3 days).</div></div>
+ </div>
+ <div class="nr-twocol" style="grid-template-columns:1fr 1.4fr">
+  <article class="nr-panelbox">
+   <h3 class="nr-paneltitle">Raise a new RFI</h3>
+   <label class="nr-fieldlabel" for="nrRfiSubject">Subject</label>
+   <input class="nr-textfield" id="nrRfiSubject" placeholder="e.g. Beam pocket depth at grid C/3">
+   <label class="nr-fieldlabel" for="nrRfiTrade">Trade</label>
+   <select class="nr-selectfield" id="nrRfiTrade"><option>Structure</option><option>MEP</option><option>Finishes</option><option>Facade</option></select>
+   <label class="nr-fieldlabel" for="nrRfiDetail">Detail</label>
+   <textarea class="nr-areafield" id="nrRfiDetail" placeholder="What is unclear, which sheet, what happens if we wait?"></textarea>
+   <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+    <button type="button" class="nr-solidkey" id="nrRfiCreateBtn">Create RFI</button>
+    <button type="button" class="nr-quietkey" id="nrRfiDraftBtn">Let NIRMAN draft it</button>
+   </div>
+   <div class="nr-feedback" id="nrRfiMsg"></div>
+  </article>
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">RFI register</h3>
+   <div class="nr-chiprow" id="nrRfiFilters">
+    <button type="button" class="nr-tagchip nr-chipsel" data-rfifilter="All">All</button>
+    <button type="button" class="nr-tagchip" data-rfifilter="Open">Open</button>
+    <button type="button" class="nr-tagchip" data-rfifilter="Answered">Answered</button>
+   </div>
+   <div class="nr-listrows" id="nrRfiList"></div>
+  </article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Daily Site Report">
+ <div class="nr-panetop"><span class="nr-paneref">C-302</span><h2 class="nr-panetitle">Daily Site Report</h2><span class="nr-paneserif">the day, written before dinner</span></div>
+ <p class="nr-panesub">Fill the day's facts; NIRMAN composes a clean report you can copy to the client group. Numbers you type are the numbers it writes — nothing invented.</p>
+ <div class="nr-twocol">
+  <article class="nr-panelbox">
+   <label class="nr-fieldlabel" for="nrRepWeather">Weather</label>
+   <select class="nr-selectfield" id="nrRepWeather"><option>Sunny, 31°C</option><option>Overcast, 29°C</option><option>Rain 2 h, 27°C</option><option>Heavy rain — work stopped</option></select>
+   <label class="nr-fieldlabel" for="nrRepWorkers">Workers on site</label>
+   <input class="nr-textfield" id="nrRepWorkers" type="number" value="128" min="0">
+   <label class="nr-fieldlabel" for="nrRepWork">Work done today</label>
+   <textarea class="nr-areafield" id="nrRepWork">Level 12 slab pour 148 m³; column rebar L12 started grid A–B; Level 6 snag walk.</textarea>
+   <label class="nr-fieldlabel" for="nrRepIssues">Issues / delays</label>
+   <textarea class="nr-areafield" id="nrRepIssues">RFI-118 still open — bay C/3 left unpoured. Crane service 13:00–15:00.</textarea>
+   <div style="margin-top:14px"><button type="button" class="nr-solidkey" id="nrRepBuildBtn">Compose report</button>
+   <button type="button" class="nr-quietkey" id="nrRepCopyBtn">Copy report</button></div>
+   <div class="nr-feedback" id="nrRepMsg"></div>
+  </article>
+  <article class="nr-panelbox nr-tintsand"><h3 class="nr-paneltitle">Composed report</h3>
+   <div class="nr-codeblock" id="nrRepOutput" style="white-space:pre-wrap">Press “Compose report” and today's report appears here, ready to copy.</div>
+   <p class="nr-panelnote">Saved reports this week: <b id="nrRepSaved">4</b> (Mon–Thu). Composing adds today to the count.</p>
+  </article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="BOQ Checker">
+ <div class="nr-panetop"><span class="nr-paneref">Q-401</span><h2 class="nr-panetitle">BOQ Checker</h2><span class="nr-paneserif">quantities that add up</span></div>
+ <p class="nr-panesub">Edit any quantity and line totals recalculate live. Copy the summary or export a CSV — both really work in this demo. Rates are sample Dhaka market rates; replace them in the CUSTOMIZE block.</p>
+ <article class="nr-panelbox" style="overflow-x:auto">
+  <table class="nr-boqtable" id="nrBoqTable">
+   <thead><tr><th>Item</th><th>Unit</th><th class="nr-numcell">Qty</th><th class="nr-numcell">Rate (৳)</th><th class="nr-numcell">Amount (৳)</th></tr></thead>
+   <tbody id="nrBoqBody"></tbody>
+   <tfoot><tr class="nr-totalrow"><td colspan="4">BOQ total (6 items)</td><td class="nr-numcell" id="nrBoqTotal">৳7,355,490</td></tr></tfoot>
+  </table>
+  <p class="nr-panelnote" id="nrBoqNote" style="margin-top:12px">Total ৳7,355,490 ≈ ৳73.55 lakh. Rebar subtotal ৳2,545,240; cement ৳1,335,250.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+   <button type="button" class="nr-solidkey" id="nrBoqCopyBtn">Copy summary</button>
+   <button type="button" class="nr-quietkey" id="nrBoqCsvBtn">Export CSV</button>
+   <button type="button" class="nr-quietkey" id="nrBoqResetBtn">Reset quantities</button>
+  </div>
+  <div class="nr-feedback" id="nrBoqMsg"></div>
+ </article>
+</section>
+<section class="nr-panelet" data-pane="Material Tracker">
+ <div class="nr-panetop"><span class="nr-paneref">Q-402</span><h2 class="nr-panetitle">Material Tracker</h2><span class="nr-paneserif">never run dry mid-pour</span></div>
+ <p class="nr-panesub">Stock versus this week's need. Receive a delivery and the bars move; anything under two days of cover is flagged in clay.</p>
+ <div class="nr-threecol" id="nrMaterialGrid"></div>
+ <article class="nr-panelbox" style="margin-top:16px"><h3 class="nr-paneltitle">Receive delivery</h3>
+  <div class="nr-twocol">
+   <div><label class="nr-fieldlabel" for="nrMatSelect">Material</label>
+   <select class="nr-selectfield" id="nrMatSelect"><option>Cement (bags)</option><option>Rebar 12 mm (t)</option><option>Sand (m³)</option><option>Aggregate (m³)</option><option>Blocks (pcs)</option><option>Tiles (m²)</option></select></div>
+   <div><label class="nr-fieldlabel" for="nrMatQty">Quantity received</label>
+   <input class="nr-textfield" id="nrMatQty" type="number" value="200" min="1"></div>
+  </div>
+  <div style="margin-top:14px"><button type="button" class="nr-solidkey" id="nrMatReceiveBtn">Add to stock</button></div>
+  <div class="nr-feedback" id="nrMatMsg"></div>
+ </article>
+</section>
+<section class="nr-panelet" data-pane="Snag List">
+ <div class="nr-panetop"><span class="nr-paneref">F-501</span><h2 class="nr-panetitle">Snag / Punch List</h2><span class="nr-paneserif">small defects, closed properly</span></div>
+ <p class="nr-panesub">Add a snag, tick it off when the subcontractor fixes it — the closed percentage and the sheet header update everywhere, including the app.</p>
+ <div class="nr-plotgrid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+  <div class="nr-plotcard"><div class="nr-plotlabel">Total snags</div><div class="nr-plotbig" id="nrSnagTotal">38</div><div class="nr-plotnote">Levels 4–9 finishes.</div></div>
+  <div class="nr-plotcard"><div class="nr-plotlabel">Closed</div><div class="nr-plotbig" id="nrSnagClosed">24</div><div class="nr-plotnote" id="nrSnagPct">63.2% closed.</div></div>
+  <div class="nr-plotcard"><div class="nr-plotlabel">Open</div><div class="nr-plotbig" id="nrSnagOpen">14</div><div class="nr-plotnote">Oldest open: 11 days (tile lippage, Flat 6B).</div></div>
+ </div>
+ <div class="nr-twocol" style="grid-template-columns:1fr 1.5fr">
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Add a snag</h3>
+   <label class="nr-fieldlabel" for="nrSnagTitle">Defect</label>
+   <input class="nr-textfield" id="nrSnagTitle" placeholder="e.g. Paint peeling, Flat 7A living room">
+   <label class="nr-fieldlabel" for="nrSnagTrade">Responsible trade</label>
+   <select class="nr-selectfield" id="nrSnagTrade"><option>Finishes</option><option>MEP</option><option>Joinery</option><option>Facade</option></select>
+   <div style="margin-top:14px"><button type="button" class="nr-solidkey" id="nrSnagAddBtn">Add snag</button></div>
+   <div class="nr-feedback" id="nrSnagMsg"></div></article>
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Open &amp; recent snags</h3>
+   <div id="nrSnagList"></div></article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Schedule &amp; Delay">
+ <div class="nr-panetop"><span class="nr-paneref">P-601</span><h2 class="nr-panetitle">Schedule &amp; Delay</h2><span class="nr-paneserif">float, honestly counted</span></div>
+ <p class="nr-panesub">Tap a bar for its story. Drag the rain slider and NIRMAN recomputes the net slip after float — the same maths the chat quotes.</p>
+ <article class="nr-panelbox">
+  <div class="nr-gantt" id="nrGantt"></div>
+  <div class="nr-feedback" id="nrGanttMsg">Structure is the critical path: 4 days lost, 2 days float, net slip 2 days.</div>
+ </article>
+ <div class="nr-twocol" style="margin-top:16px">
+  <article class="nr-panelbox nr-tintclay"><h3 class="nr-paneltitle">Delay what-if</h3>
+   <label class="nr-fieldlabel" for="nrRainRange">Extra rain days: <span id="nrRainVal" class="nr-mono">0</span></label>
+   <input class="nr-rangeslider" type="range" id="nrRainRange" min="0" max="10" value="0">
+   <p class="nr-panelnote" id="nrDelayNote">Base case: 4 days lost − 2 days float = <b>2 days net slip</b>. Handover moves from 14 Mar to 16 Mar.</p></article>
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Recovery options NIRMAN suggests</h3>
+   <div class="nr-listrows">
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Second pump on pour days</div><div class="nr-rowsub">Saves ~1 day per 3 pours; hire cost ৳85,000/day.</div></div><button type="button" class="nr-quietkey" data-recover="Second pump booked for the next 3 pours — recovery plan updated.">Adopt</button></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Overlap MEP first-fix with blockwork</div><div class="nr-rowsub">Recovers 2 days on Levels 7–9 if RFI-121 answers this week.</div></div><button type="button" class="nr-quietkey" data-recover="MEP overlap added to the recovery plan, pending RFI-121.">Adopt</button></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Saturday structure shift</div><div class="nr-rowsub">Recovers 1 day/week; needs client approval for noise.</div></div><button type="button" class="nr-quietkey" data-recover="Saturday shift drafted for client approval — not sent yet.">Adopt</button></div>
+   </div>
+   <div class="nr-feedback" id="nrRecoverMsg"></div></article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Safety Toolbox">
+ <div class="nr-panetop"><span class="nr-paneref">H-701</span><h2 class="nr-panetitle">Safety Toolbox</h2><span class="nr-paneserif">everyone home safe</span></div>
+ <p class="nr-panesub">Today's toolbox talk checklist. Tick each item as the gang confirms it — progress syncs to the app safety screen.</p>
+ <div class="nr-twocol" style="grid-template-columns:1.4fr 1fr">
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Working at height — Level 12 deck</h3>
+   <div id="nrSafetyList"></div>
+   <div class="nr-meter"><div class="nr-meterfill nr-fillsage" id="nrSafetyMeter" style="width:62.5%"></div></div>
+   <p class="nr-panelnote" id="nrSafetyNote">5 of 8 confirmed (62.5%).</p>
+   <div class="nr-feedback" id="nrSafetyMsg"></div></article>
+  <div>
+   <article class="nr-panelbox nr-tintsage"><h3 class="nr-paneltitle">Attendance</h3>
+    <p class="nr-panelnote"><b>46 of 52</b> workers attended (88.5%). The 6 absent are on the Level 6 snag gang — their talk runs at 13:00 after crane service.</p>
+    <button type="button" class="nr-solidkey" id="nrSafetyRemindBtn">Remind absentees</button>
+    <div class="nr-feedback" id="nrSafetyRemindMsg"></div></article>
+   <article class="nr-panelbox" style="margin-top:16px"><h3 class="nr-paneltitle">Near-miss log</h3>
+    <label class="nr-fieldlabel" for="nrNearMiss">What almost happened?</label>
+    <input class="nr-textfield" id="nrNearMiss" placeholder="e.g. Unsecured plank at stair void, L11">
+    <div style="margin-top:12px"><button type="button" class="nr-quietkey" id="nrNearMissBtn">Log near miss</button></div>
+    <div class="nr-feedback" id="nrNearMissMsg"></div>
+    <p class="nr-panelnote">Logged this month: <b id="nrNearMissCount">3</b>. Reporting is praised, never punished.</p></article>
+  </div>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Subcontractors">
+ <div class="nr-panetop"><span class="nr-paneref">C-303</span><h2 class="nr-panetitle">Subcontractor Coordination</h2><span class="nr-paneserif">one thread per trade</span></div>
+ <p class="nr-panesub">Message a trade, chase an RFI, confirm tomorrow's gang size. Messages are composed here and marked sent in the demo — connect your messaging API to deliver for real.</p>
+ <div class="nr-twocol" style="grid-template-columns:1.3fr 1fr">
+  <article class="nr-panelbox"><div class="nr-listrows" id="nrSubList"></div></article>
+  <article class="nr-panelbox nr-tintblue"><h3 class="nr-paneltitle">Message <span id="nrSubTarget">Rahim Steel Fixers</span></h3>
+   <label class="nr-fieldlabel" for="nrSubMsgText">Message</label>
+   <textarea class="nr-areafield" id="nrSubMsgText">Assalamu alaikum — column rebar L12 grid A–B starts tomorrow 07:00. Please confirm gang of 14.</textarea>
+   <div style="margin-top:12px"><button type="button" class="nr-solidkey" id="nrSubSendBtn">Send message</button></div>
+   <div class="nr-feedback" id="nrSubMsg"></div>
+   <p class="nr-panelnote">Sent in this demo session: <b id="nrSubSent">0</b>. Nothing leaves your browser until you connect an API.</p></article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Photo Evidence">
+ <div class="nr-panetop"><span class="nr-paneref">F-502</span><h2 class="nr-panetitle">Photo Evidence</h2><span class="nr-paneserif">proof, pinned to the grid</span></div>
+ <p class="nr-panesub">Attach site photos to a grid reference. Uploads preview instantly and stay in your browser; the register below is the demo log.</p>
+ <div class="nr-twocol" style="grid-template-columns:1fr 1.4fr">
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Add photo</h3>
+   <label class="nr-fieldlabel" for="nrPhotoGrid">Grid reference</label>
+   <select class="nr-selectfield" id="nrPhotoGrid"><option>Grid C/3 · Level 12</option><option>Grid A/1 · Level 12</option><option>Flat 6B · Level 6</option><option>Core · Level 11</option></select>
+   <label class="nr-fieldlabel" for="nrPhotoFile">Photo file</label>
+   <input class="nr-textfield" type="file" id="nrPhotoFile" accept="image/*">
+   <div id="nrPhotoPreview" style="margin-top:12px"></div>
+   <div class="nr-feedback" id="nrPhotoMsg"></div></article>
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Evidence register</h3>
+   <div class="nr-listrows" id="nrPhotoList"></div></article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Prompt Library">
+ <div class="nr-panetop"><span class="nr-paneref">A-102</span><h2 class="nr-panetitle">Prompt Library</h2><span class="nr-paneserif">site-tested questions</span></div>
+ <p class="nr-panesub">Tap a prompt to load it into Ask NIRMAN. Save your own — it persists in this browser.</p>
+ <div class="nr-chiprow" id="nrPromptFilters">
+  <button type="button" class="nr-tagchip nr-chipsel" data-promptfilter="All">All</button>
+  <button type="button" class="nr-tagchip" data-promptfilter="Drawings">Drawings</button>
+  <button type="button" class="nr-tagchip" data-promptfilter="Cost">Cost</button>
+  <button type="button" class="nr-tagchip" data-promptfilter="Safety">Safety</button>
+  <button type="button" class="nr-tagchip" data-promptfilter="Mine">Mine</button>
+ </div>
+ <div class="nr-threecol" id="nrPromptGrid"></div>
+ <article class="nr-panelbox" style="margin-top:16px"><h3 class="nr-paneltitle">Save your own prompt</h3>
+  <label class="nr-fieldlabel" for="nrPromptNew">Prompt text</label>
+  <input class="nr-textfield" id="nrPromptNew" placeholder="e.g. Summarise open RFIs older than 3 days">
+  <div style="margin-top:12px"><button type="button" class="nr-solidkey" id="nrPromptSaveBtn">Save prompt</button></div>
+  <div class="nr-feedback" id="nrPromptMsg"></div></article>
+</section>
+<section class="nr-panelet" data-pane="History">
+ <div class="nr-panetop"><span class="nr-paneref">A-103</span><h2 class="nr-panetitle">Conversation History</h2><span class="nr-paneserif">every question, findable</span></div>
+ <p class="nr-panesub">Search, pin or delete past site conversations. Pins and deletions persist in this browser.</p>
+ <label class="nr-fieldlabel" for="nrHistorySearch">Search conversations</label>
+ <input class="nr-textfield" id="nrHistorySearch" placeholder="Try: cover, BOQ, crane…">
+ <article class="nr-panelbox" style="margin-top:16px"><div class="nr-listrows" id="nrHistoryList"></div>
+ <div class="nr-feedback" id="nrHistoryMsg"></div></article>
+</section>
+<section class="nr-panelet" data-pane="Model &amp; Reasoning">
+ <div class="nr-panetop"><span class="nr-paneref">A-104</span><h2 class="nr-panetitle">Model &amp; Reasoning</h2><span class="nr-paneserif">depth when it matters</span></div>
+ <p class="nr-panesub">Choose how hard NIRMAN thinks. Deep Spec reads every cited clause before answering; Fast keeps the pour moving. The choice syncs to chat and app.</p>
+ <div class="nr-threecol" id="nrModelCards"></div>
+ <article class="nr-panelbox" style="margin-top:16px"><h3 class="nr-paneltitle">Reasoning display</h3>
+  <div class="nr-toggleline"><div class="nr-rowmain"><div class="nr-rowtitle">Show thinking panel</div><div class="nr-rowsub">Expandable reasoning above each answer, with sources checked.</div></div>
+   <label class="nr-switch"><input type="checkbox" id="nrThinkToggle" checked><span class="nr-switchtrack"></span></label></div>
+  <div class="nr-toggleline"><div class="nr-rowmain"><div class="nr-rowtitle">Always cite sheet + revision</div><div class="nr-rowsub">Answers refuse to guess when no current revision covers the question.</div></div>
+   <label class="nr-switch"><input type="checkbox" id="nrCiteToggle" checked><span class="nr-switchtrack"></span></label></div>
+  <div class="nr-toggleline"><div class="nr-rowmain"><div class="nr-rowtitle">Bangla answers</div><div class="nr-rowsub">Reply in Bangla when the question is asked in Bangla.</div></div>
+   <label class="nr-switch"><input type="checkbox" id="nrBanglaToggle" checked><span class="nr-switchtrack"></span></label></div>
+  <div class="nr-feedback" id="nrModelMsg"></div></article>
+</section>
+<section class="nr-panelet" data-pane="Voice Site Note">
+ <div class="nr-panetop"><span class="nr-paneref">A-105</span><h2 class="nr-panetitle">Voice Site Note</h2><span class="nr-paneserif">hands busy, voice works</span></div>
+ <p class="nr-panesub">Tap record and NIRMAN transcribes a demo note (simulated locally — connect a speech API for real transcription), then files it to the right register.</p>
+ <div class="nr-twocol">
+  <article class="nr-panelbox nr-tintblue" style="text-align:center;padding:34px 24px">
+   <button type="button" class="nr-solidkey" id="nrVoiceBtn" style="font-size:16px;padding:16px 34px">● Record site note</button>
+   <p class="nr-panelnote" id="nrVoiceState" style="margin-top:14px">Ready. Gloves on, phone in pocket — just talk.</p>
+   <div class="nr-meter"><div class="nr-meterfill" id="nrVoiceMeter" style="width:0%"></div></div>
+  </article>
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Transcript</h3>
+   <div class="nr-codeblock" id="nrVoiceText">Your transcribed note appears here.</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button type="button" class="nr-quietkey" id="nrVoiceToSnagBtn">File as snag</button>
+    <button type="button" class="nr-quietkey" id="nrVoiceToReportBtn">Add to daily report</button>
+   </div>
+   <div class="nr-feedback" id="nrVoiceMsg"></div></article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Team &amp; Workspace">
+ <div class="nr-panetop"><span class="nr-paneref">T-801</span><h2 class="nr-panetitle">Team &amp; Workspace</h2><span class="nr-paneserif">the right eyes on each sheet</span></div>
+ <p class="nr-panesub">Invite teammates with a role; the invite is recorded here and persists. No email is sent from this demo.</p>
+ <div class="nr-twocol" style="grid-template-columns:1.4fr 1fr">
+  <article class="nr-panelbox"><div class="nr-listrows" id="nrTeamList"></div></article>
+  <article class="nr-panelbox nr-tintsage"><h3 class="nr-paneltitle">Invite teammate</h3>
+   <label class="nr-fieldlabel" for="nrInviteName">Name</label>
+   <input class="nr-textfield" id="nrInviteName" placeholder="e.g. Tanvir Hasan">
+   <label class="nr-fieldlabel" for="nrInviteRole">Role</label>
+   <select class="nr-selectfield" id="nrInviteRole"><option>Site engineer</option><option>Project manager</option><option>Quantity surveyor</option><option>Safety officer</option><option>Viewer</option></select>
+   <div style="margin-top:14px"><button type="button" class="nr-solidkey" id="nrInviteBtn">Send invite</button></div>
+   <div class="nr-feedback" id="nrInviteMsg"></div>
+   <p class="nr-panelnote">Workspace: <b>Rupayan Skyline Tower</b> · 6 seats used of 10.</p></article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Usage &amp; Billing">
+ <div class="nr-panetop"><span class="nr-paneref">B-901</span><h2 class="nr-panetitle">Usage &amp; Billing</h2><span class="nr-paneserif">metered like concrete</span></div>
+ <p class="nr-panesub">This month's assistant usage against plan. Switch plan to see limits and price update — demo only, no charge.</p>
+ <div class="nr-threecol">
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Messages</h3>
+   <div class="nr-plotbig" id="nrUsageMsgs">18,420</div>
+   <div class="nr-meter"><div class="nr-meterfill" id="nrUsageMeter" style="width:73.7%"></div></div>
+   <p class="nr-panelnote" id="nrUsageNote">18,420 of 25,000 messages (73.7%). Resets 1 Jan.</p></article>
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Drawings indexed</h3>
+   <div class="nr-plotbig">42 <small>sheets</small></div>
+   <p class="nr-panelnote">18 spec sections · 3 revisions kept per sheet, superseded ones clearly marked.</p></article>
+  <article class="nr-panelbox nr-tintblue"><h3 class="nr-paneltitle">Current plan</h3>
+   <div class="nr-plotbig" id="nrPlanName">Site Team</div>
+   <p class="nr-panelnote" id="nrPlanNote">$49/month · 25,000 messages · 10 seats.</p>
+   <div class="nr-chiprow" id="nrPlanSwitch">
+    <button type="button" class="nr-tagchip" data-plan="Solo">Solo $19</button>
+    <button type="button" class="nr-tagchip nr-chipsel" data-plan="Site Team">Site Team $49</button>
+    <button type="button" class="nr-tagchip" data-plan="Developer">Developer $119</button>
+   </div>
+   <div class="nr-feedback" id="nrPlanMsg"></div></article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="API Keys">
+ <div class="nr-panetop"><span class="nr-paneref">B-902</span><h2 class="nr-panetitle">API Keys</h2><span class="nr-paneserif">wire NIRMAN into your stack</span></div>
+ <p class="nr-panesub">Generate and revoke keys for your own integrations. Demo keys are random strings made in your browser — they unlock nothing until you deploy the backend.</p>
+ <article class="nr-panelbox">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+   <div style="flex:1;min-width:220px"><label class="nr-fieldlabel" for="nrKeyName">Key name</label>
+   <input class="nr-textfield" id="nrKeyName" placeholder="e.g. Site tablet app"></div>
+   <button type="button" class="nr-solidkey" id="nrKeyGenBtn">Generate key</button>
+  </div>
+  <div class="nr-feedback" id="nrKeyMsg"></div>
+  <div class="nr-listrows" id="nrKeyList" style="margin-top:8px"></div>
+ </article>
+</section>
+<section class="nr-panelet" data-pane="Integrations">
+ <div class="nr-panetop"><span class="nr-paneref">B-903</span><h2 class="nr-panetitle">Integrations</h2><span class="nr-paneserif">your APIs, your data</span></div>
+ <p class="nr-panesub">NIRMAN is a UI kit: connect your own AI model, document store and messaging APIs. Toggles below record your intended setup — no credentials are collected in this demo.</p>
+ <div class="nr-threecol" id="nrIntegrationGrid"></div>
+ <div class="nr-feedback" id="nrIntegrationMsg"></div>
+</section>
+<section class="nr-panelet" data-pane="Settings &amp; Background">
+ <div class="nr-panetop"><span class="nr-paneref">A-106</span><h2 class="nr-panetitle">Settings &amp; Background</h2><span class="nr-paneserif">make the sheet yours</span></div>
+ <p class="nr-panesub">Background customiser: pick a preset wash or upload your own site photo and avatar. Everything persists in this browser (localStorage).</p>
+ <h3 class="nr-paneltitle">Preset backgrounds</h3>
+ <div class="nr-swatchrow" id="nrBgSwatches">
+  <button type="button" class="nr-swatch nr-swatchon" data-bg="blueprint"><span class="nr-swatchface" style="display:block;background:linear-gradient(135deg,#EDF2F7,#DCE9F4)"></span><span class="nr-swatchname">Blueprint wash</span></button>
+  <button type="button" class="nr-swatch" data-bg="sand"><span class="nr-swatchface" style="display:block;background:linear-gradient(135deg,#F6EEDC,#F1E2C4)"></span><span class="nr-swatchname">Site sand</span></button>
+  <button type="button" class="nr-swatch" data-bg="sage"><span class="nr-swatchface" style="display:block;background:linear-gradient(135deg,#DEEEE3,#CBE3D4)"></span><span class="nr-swatchname">Safety sage</span></button>
+  <button type="button" class="nr-swatch" data-bg="clay"><span class="nr-swatchface" style="display:block;background:linear-gradient(135deg,#F6E3D8,#EFD2BF)"></span><span class="nr-swatchname">Brick clay</span></button>
+ </div>
+ <div class="nr-twocol" style="margin-top:18px">
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Your own background photo</h3>
+   <label class="nr-fieldlabel" for="nrBgUpload">Upload photo</label>
+   <input class="nr-textfield" type="file" id="nrBgUpload" accept="image/*">
+   <div style="margin-top:12px"><button type="button" class="nr-quietkey" id="nrBgClearBtn">Clear custom background</button></div>
+   <div class="nr-feedback" id="nrBgMsg"></div></article>
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Profile</h3>
+   <div style="display:flex;gap:14px;align-items:center">
+    <div class="nr-avatarbadge" id="nrAvatarBadge">RH</div>
+    <div><div class="nr-rowtitle" id="nrProfileName">Rafiul Hasan</div><div class="nr-rowsub">Site engineer · Rupayan Skyline Tower</div></div>
+   </div>
+   <label class="nr-fieldlabel" for="nrNameInput">Display name</label>
+   <input class="nr-textfield" id="nrNameInput" value="Rafiul Hasan">
+   <label class="nr-fieldlabel" for="nrAvatarUpload">Avatar photo</label>
+   <input class="nr-textfield" type="file" id="nrAvatarUpload" accept="image/*">
+   <div style="margin-top:12px"><button type="button" class="nr-solidkey" id="nrProfileSaveBtn">Save profile</button></div>
+   <div class="nr-feedback" id="nrProfileMsg"></div></article>
+ </div>
+ <article class="nr-panelbox" style="margin-top:16px"><h3 class="nr-paneltitle">Preferences</h3>
+  <div class="nr-toggleline"><div class="nr-rowmain"><div class="nr-rowtitle">Crystal mascot</div><div class="nr-rowsub">Small Blouver S crystal, bottom corner. Removable here or by deleting its marked code block.</div></div>
+   <label class="nr-switch"><input type="checkbox" id="nrMascotToggle" checked><span class="nr-switchtrack"></span></label></div>
+  <div class="nr-toggleline"><div class="nr-rowmain"><div class="nr-rowtitle">Dark mode</div><div class="nr-rowsub">Blueprint-night palette for evening site cabins.</div></div>
+   <label class="nr-switch"><input type="checkbox" id="nrDarkToggle"><span class="nr-switchtrack"></span></label></div>
+  <div class="nr-feedback" id="nrSettingsMsg"></div></article>
+</section>
+<section class="nr-panelet" data-pane="Pricing &amp; Checkout">
+ <div class="nr-panetop"><span class="nr-paneref">B-904</span><h2 class="nr-panetitle">Pricing &amp; Checkout</h2><span class="nr-paneserif">one kit, whole site team</span></div>
+ <p class="nr-panesub">This UI kit lists at $109 with a launch price of $87.20 (Launch Offer −20%). The coupon field and demo checkout below really validate, locally — no payment is taken.</p>
+ <div class="nr-twocol">
+  <article class="nr-panelbox nr-tintblue"><h3 class="nr-paneltitle">NIRMAN — AI Construction Site Chat UI Kit</h3>
+   <div><span class="nr-pricebig" id="nrPriceNow">$87.20</span> <span class="nr-pricewas">$109</span></div>
+   <p class="nr-panelnote">Launch Offer −20% applied. Web + App, 32 screens, HTML/source included. Figma file in preparation. No fake reviews — this kit earns them after real buyers use it.</p>
+   <div class="nr-listrows">
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">24 web screens + 8 app screens</div><div class="nr-rowsub">Chat, drawings, RFI, BOQ, snags, schedule, safety, billing, API keys.</div></div></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Dark + light, phone + PC</div><div class="nr-rowsub">Background customiser, CUSTOMIZE tokens and demo-data blocks.</div></div></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Honest scope</div><div class="nr-rowsub">Demo data is simulated locally; buyer connects their own AI/project APIs.</div></div></div>
+   </div></article>
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Demo checkout</h3>
+   <label class="nr-fieldlabel" for="nrCouponInput">Coupon code</label>
+   <div style="display:flex;gap:10px"><input class="nr-textfield" id="nrCouponInput" placeholder="Try SITE10"><button type="button" class="nr-quietkey" id="nrCouponBtn">Apply</button></div>
+   <label class="nr-fieldlabel" for="nrCheckoutEmail">Email for delivery</label>
+   <input class="nr-textfield" id="nrCheckoutEmail" placeholder="you@company.com">
+   <div style="margin-top:14px"><button type="button" class="nr-solidkey" id="nrCheckoutBtn">Complete demo checkout</button></div>
+   <div class="nr-feedback" id="nrCheckoutMsg"></div>
+   <p class="nr-panelnote">Email format and coupon-once guards work locally. No payment is taken in this demo.</p></article>
+ </div>
+</section>
+<section class="nr-panelet" data-pane="Help &amp; Buyer Guide">
+ <div class="nr-panetop"><span class="nr-paneref">A-107</span><h2 class="nr-panetitle">Help &amp; Buyer Guide</h2><span class="nr-paneserif">from demo to your site</span></div>
+ <p class="nr-panesub">Everything a buyer needs to turn this kit into a real product — honestly scoped, step by step.</p>
+ <div class="nr-twocol">
+  <article class="nr-panelbox"><h3 class="nr-paneltitle">Customise in minutes</h3>
+   <div class="nr-listrows">
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">1 · Design tokens</div><div class="nr-rowsub">The CUSTOMIZE block at the top of the style section drives every colour, radius and font on web + app.</div></div></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">2 · Demo data</div><div class="nr-rowsub">Project, drawings, BOQ rates, snags and people live in the CUSTOMIZE data block at the top of the script.</div></div></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">3 · Remove the mascot</div><div class="nr-rowsub">Switch it off in Settings, or delete the marked MASCOT code block.</div></div></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">4 · Connect your APIs</div><div class="nr-rowsub">AI model, document store, messaging and billing endpoints are yours to wire; the UI states are ready.</div></div></div>
+   </div></article>
+  <article class="nr-panelbox nr-tintsand"><h3 class="nr-paneltitle">Honest notes</h3>
+   <p class="nr-panelnote">Figma file in preparation — HTML/source is included now. Demo answers, keys and messages are <b>simulated locally</b>; nothing is sent anywhere from this page. Prices shown are the kit price, not a subscription. No fake reviews, no invented claims — the cover and gallery show exactly the screens inside.</p>
+   <button type="button" class="nr-solidkey" data-goto="Pricing &amp; Checkout">See pricing</button>
+   <button type="button" class="nr-quietkey" data-goto="Ask NIRMAN">Try the chat</button></article>
+ </div>
+</section>
+</main>
+</div>
+<div class="nr-appwrap" id="nrAppWrap">
+ <div class="nr-phoneframe">
+  <div class="nr-phonenotch"></div>
+  <section class="nr-appscreen nr-appscreenon" data-app="Home">
+   <div class="nr-apphello">Assalamu alaikum, <span id="nrAppName">Rafiul</span>. Level 12 pours today.</div>
+   <div class="nr-appsub">Rupayan Skyline Tower · Sheet A-100 · REV C</div>
+   <div class="nr-appcard nr-tintblue"><div class="nr-plotlabel">Today's pour</div>
+    <div class="nr-plotbig">148 <small>m³ · 3 h 31 min</small></div>
+    <div class="nr-plotnote">Pump 42 m³/h · first truck 07:00 · bay C/3 held for RFI-118.</div></div>
+   <div class="nr-appcard nr-tintclay"><div class="nr-plotlabel">Needs you</div>
+    <div class="nr-rowtitle" id="nrAppRfiCard">RFI-118 open 4 days — beam pocket grid C/3</div>
+    <div class="nr-plotnote"><span id="nrAppRfiCount">9</span> open RFIs · average reply 2.4 days.</div></div>
+   <div class="nr-appcard nr-tintsage"><div class="nr-plotlabel">Snags</div>
+    <div class="nr-rowtitle" id="nrAppSnagCard">24 of 38 closed (63.2%)</div>
+    <div class="nr-plotnote"><span id="nrAppSnagOpen">14</span> open across Levels 4–9.</div></div>
+   <div class="nr-appcard"><div class="nr-plotlabel">Programme</div>
+    <div class="nr-rowtitle">Net slip 2 days</div>
+    <div class="nr-plotnote">4 lost − 2 float. Handover 16 Mar.</div></div>
+  </section>
+  <section class="nr-appscreen" data-app="Chat">
+   <div class="nr-apphello">Ask NIRMAN</div>
+   <div class="nr-appsub">Model: <b id="nrAppModel">Nirman Site Pro</b> · cites sheet + revision</div>
+   <div class="nr-appchatlog" id="nrAppChatLog"></div>
+   <div class="nr-composer">
+    <input class="nr-textfield" id="nrAppChatInput" placeholder="Ask the drawing…">
+    <button type="button" class="nr-solidkey" id="nrAppSendBtn">Send</button>
+   </div>
+   <div class="nr-feedback" id="nrAppChatMsg"></div>
+  </section>
+  <section class="nr-appscreen" data-app="Drawings">
+   <div class="nr-apphello">Drawings</div>
+   <div class="nr-appsub">42 sheets indexed · superseded revisions marked</div>
+   <div class="nr-listrows" id="nrAppDrawingList"></div>
+   <div class="nr-feedback" id="nrAppDrawingMsg"></div>
+  </section>
+  <section class="nr-appscreen" data-app="RFI">
+   <div class="nr-apphello">RFI Desk</div>
+   <div class="nr-appsub"><span id="nrAppRfiOpen">9</span> open · oldest RFI-118, 4 days</div>
+   <div class="nr-listrows" id="nrAppRfiList"></div>
+   <label class="nr-fieldlabel" for="nrAppRfiSubject">Quick RFI subject</label>
+   <input class="nr-textfield" id="nrAppRfiSubject" placeholder="e.g. Sleeve position, Flat 8A">
+   <div style="margin-top:12px"><button type="button" class="nr-solidkey" id="nrAppRfiBtn">Raise RFI</button></div>
+   <div class="nr-feedback" id="nrAppRfiMsg"></div>
+  </section>
+  <section class="nr-appscreen" data-app="Snag">
+   <div class="nr-apphello">Snag list</div>
+   <div class="nr-appsub" id="nrAppSnagSub">24 of 38 closed (63.2%)</div>
+   <div id="nrAppSnagList"></div>
+   <div class="nr-feedback" id="nrAppSnagMsg"></div>
+  </section>
+  <section class="nr-appscreen" data-app="Safety">
+   <div class="nr-apphello">Safety toolbox</div>
+   <div class="nr-appsub">Working at height · 46 of 52 attended (88.5%)</div>
+   <div id="nrAppSafetyList"></div>
+   <div class="nr-meter"><div class="nr-meterfill nr-fillsage" id="nrAppSafetyMeter" style="width:62.5%"></div></div>
+   <p class="nr-panelnote" id="nrAppSafetyNote">5 of 8 confirmed (62.5%).</p>
+  </section>
+  <section class="nr-appscreen" data-app="Schedule">
+   <div class="nr-apphello">Schedule</div>
+   <div class="nr-appsub">Critical path: structure · net slip 2 days</div>
+   <div class="nr-listrows">
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Structure L12–L18</div><div class="nr-rowsub">4 days lost, 2 float, net 2</div></div><span class="nr-statuspill nr-pillclay">Critical</span></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Blockwork L4–L9</div><div class="nr-rowsub">On plan, 6 days float</div></div><span class="nr-statuspill nr-pillsage">On plan</span></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">MEP first-fix</div><div class="nr-rowsub">Waiting RFI-121</div></div><span class="nr-statuspill nr-pillsand">At risk</span></div>
+    <div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Finishes L4–L6</div><div class="nr-rowsub">Snag walk today 16:00</div></div><span class="nr-statuspill nr-pillblue">Active</span></div>
+   </div>
+   <button type="button" class="nr-solidkey" id="nrAppDelayBtn" style="margin-top:14px">Why 2 days slip?</button>
+   <div class="nr-feedback" id="nrAppDelayMsg"></div>
+  </section>
+  <section class="nr-appscreen" data-app="Profile">
+   <div class="nr-apphello">Profile</div>
+   <div class="nr-appsub">Settings sync with the web sheet</div>
+   <div class="nr-appcard"><div style="display:flex;gap:14px;align-items:center">
+    <div class="nr-avatarbadge" id="nrAppAvatar">RH</div>
+    <div><div class="nr-rowtitle" id="nrAppProfileName">Rafiul Hasan</div><div class="nr-rowsub">Site engineer · Site Team plan</div></div></div></div>
+   <div class="nr-toggleline"><div class="nr-rowmain"><div class="nr-rowtitle">Dark mode</div></div>
+    <label class="nr-switch"><input type="checkbox" id="nrAppDarkToggle"><span class="nr-switchtrack"></span></label></div>
+   <div class="nr-toggleline"><div class="nr-rowmain"><div class="nr-rowtitle">Crystal mascot</div></div>
+    <label class="nr-switch"><input type="checkbox" id="nrAppMascotToggle" checked><span class="nr-switchtrack"></span></label></div>
+   <label class="nr-fieldlabel" for="nrAppBgSelect">Background</label>
+   <select class="nr-selectfield" id="nrAppBgSelect">
+    <option value="blueprint">Blueprint wash</option><option value="sand">Site sand</option>
+    <option value="sage">Safety sage</option><option value="clay">Brick clay</option>
+   </select>
+   <div class="nr-feedback" id="nrAppProfileMsg"></div>
+  </section>
+  <nav class="nr-apptabbar" aria-label="App screens">
+   <button type="button" class="nr-apptab nr-apptabon" data-apptab="Home">Home</button>
+   <button type="button" class="nr-apptab" data-apptab="Chat">Chat</button>
+   <button type="button" class="nr-apptab" data-apptab="Drawings">Drawings</button>
+   <button type="button" class="nr-apptab" data-apptab="RFI">RFI</button>
+   <button type="button" class="nr-apptab" data-apptab="Snag">Snag</button>
+   <button type="button" class="nr-apptab" data-apptab="Safety">Safety</button>
+   <button type="button" class="nr-apptab" data-apptab="Schedule">Schedule</button>
+   <button type="button" class="nr-apptab" data-apptab="Profile">Profile</button>
+  </nav>
+ </div>
+</div>
+<p class="nr-footnote">NIRMAN নির্মাণ — AI construction site chat UI kit by Blouver S Software. Web + App, 32 screens, dark and light. Demo data is simulated locally in your browser; connect your own AI and project APIs to go live. Figma file in preparation; HTML/source included. No fake reviews.</p>
+</div>
+<div class="nr-modalveil" id="nrModalWrap" role="dialog" aria-modal="true" aria-label="Jump to sheet">
+ <div class="nr-modalbox">
+  <h3 class="nr-paneltitle">Jump to sheet</h3>
+  <input class="nr-textfield" id="nrPaletteSearch" placeholder="Search 24 web screens…">
+  <div class="nr-palettelist" id="nrPaletteList"></div>
+  <div style="margin-top:14px"><button type="button" class="nr-quietkey" id="nrPaletteCloseBtn">Close</button></div>
+ </div>
+</div>
+<!-- MASCOT: removable crystal signature — delete this element and its CSS block, or switch off in Settings. -->
+<div class="nr-mascot" id="nrMascot" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,4 86,38 50,96 14,38" fill="#DCE9F4" stroke="#2F6FAD" stroke-width="3"/><polygon points="50,4 86,38 50,44 14,38" fill="#2F6FAD" opacity=".55"/><polygon points="50,44 86,38 50,96" fill="#C4663B" opacity=".45"/></svg></div>
+<script>
+/* CUSTOMIZE: NIRMAN demo data — replace the sample project, drawings, BOQ
+   rates, snags, specs and people with your own. Buyer connects their own
+   AI / document / messaging APIs; everything here is simulated locally. */
+const NR_DATA = {
+ project:{name:"Rupayan Skyline Tower, Dhaka",code:"RST-DHK-18",storeys:18,level:12,pourM3:148,pumpRate:42},
+ boq:[
+  {item:"Rebar 12 mm, cut & bent",unit:"t",qty:8.4,rate:98500},
+  {item:"Rebar 16 mm, cut & bent",unit:"t",qty:11.2,rate:97200},
+  {item:"Rebar 20 mm, cut & bent",unit:"t",qty:6.5,rate:96800},
+  {item:"Cement OPC 53 grade",unit:"bag",qty:2450,rate:545},
+  {item:"Coarse sand, washed",unit:"m³",qty:380,rate:2850},
+  {item:"Stone aggregate 20 mm down",unit:"m³",qty:520,rate:4600}
+ ],
+ specs:[
+  {code:"03 30 00",name:"Cast-in-place concrete",body:"C35 for slabs and beams, C40 for columns to Level 8. Minimum cover 25 mm slabs, 40 mm columns. Cure 7 days minimum; cubes at 7 and 28 days, two sets per 50 m³."},
+  {code:"03 20 00",name:"Concrete reinforcing",body:"Grade 500W rebar. Lap length 40× bar diameter in tension zones unless S-201 notes otherwise. Chairs at 1 m grid; no welding of main bars without engineer approval."},
+  {code:"07 11 00",name:"Waterproofing — wet areas",body:"Two-coat cementitious membrane, 300 mm upturn at walls. Flood test 24 h before tiling; falls 1:60 to drain. Balconies included."},
+  {code:"04 20 00",name:"Blockwork",body:"200 mm external, 100 mm internal hollow blocks, 1:4 mortar. Bed-joint reinforcement every third course at openings over 900 mm."},
+  {code:"09 30 00",name:"Tiling",body:"Porcelain 600×600 living areas, anti-slip R10 in baths. Lippage tolerance 1.5 mm; hollow-sounding tiles are rejected at snag walk."},
+  {code:"26 05 00",name:"Electrical first-fix",body:"Conduits cast in slab only where MEP-210 shows them; no chasing of structural beams. Sleeve positions confirmed by RFI before pour."}
+ ],
+ rfis:[
+  {id:"RFI-118",subject:"Beam pocket depth at grid C/3",trade:"Structure",status:"Open",age:"4 days"},
+  {id:"RFI-121",subject:"MEP sleeve positions, Level 8 slab",trade:"MEP",status:"Open",age:"3 days"},
+  {id:"RFI-124",subject:"Balcony drain fall direction, Flat B",trade:"Finishes",status:"Open",age:"1 day"},
+  {id:"RFI-115",subject:"Column starter lap at Level 11",trade:"Structure",status:"Answered",age:"closed in 2 days"},
+  {id:"RFI-112",subject:"Facade bracket embed plate",trade:"Facade",status:"Answered",age:"closed in 3 days"}
+ ],
+ snags:[
+  {title:"Tile lippage 3 mm, Flat 6B bath",trade:"Finishes",done:false},
+  {title:"Paint peeling, Flat 7A living room",trade:"Finishes",done:false},
+  {title:"Door closer slams, Level 5 corridor",trade:"Joinery",done:false},
+  {title:"Socket dead, Flat 4C kitchen",trade:"MEP",done:false},
+  {title:"Window seal gap, Flat 8A",trade:"Facade",done:false},
+  {title:"Grout cracked, Flat 5B bath",trade:"Finishes",done:true},
+  {title:"Skirting loose, Flat 4A hall",trade:"Joinery",done:true}
+ ],
+ safety:[
+  {label:"Harness inspected and clipped to lifeline",done:true},
+  {label:"Edge protection complete on Level 12 deck",done:true},
+  {label:"Stair void covered and marked",done:true},
+  {label:"Crane load chart briefed to signalman",done:true},
+  {label:"Pour gang knows pump hose whip risk",done:true},
+  {label:"Heat plan: water + shade breaks every hour",done:false},
+  {label:"Electrical leads off wet concrete",done:false},
+  {label:"Emergency route to stair core clear",done:false}
+ ],
+ materials:[
+  {name:"Cement (bags)",stock:1450,need:2450,unit:"bags"},
+  {name:"Rebar 12 mm (t)",stock:6.2,need:8.4,unit:"t"},
+  {name:"Sand (m³)",stock:290,need:380,unit:"m³"},
+  {name:"Aggregate (m³)",stock:470,need:520,unit:"m³"},
+  {name:"Blocks (pcs)",stock:8200,need:12000,unit:"pcs"},
+  {name:"Tiles (m²)",stock:640,need:900,unit:"m²"}
+ ],
+ subs:[
+  {name:"Rahim Steel Fixers",trade:"Rebar",note:"Gang of 14 confirmed for tomorrow",pill:"Confirmed",cls:"nr-pillsage"},
+  {name:"Dhaka Concrete Pumping",trade:"Concrete pump",note:"42 m³/h pump booked 06:30",pill:"Booked",cls:"nr-pillblue"},
+  {name:"City MEP Services",trade:"MEP first-fix",note:"Waiting on RFI-121 sleeves",pill:"Blocked",cls:"nr-pillclay"},
+  {name:"Rupayan Finishes",trade:"Tiles & paint",note:"Snag walk today 16:00, Level 6",pill:"Active",cls:"nr-pillblue"}
+ ],
+ prompts:[
+  {cat:"Drawings",text:"What concrete cover does the Level 12 slab need?"},
+  {cat:"Drawings",text:"Which revision of S-201 is current, and what changed?"},
+  {cat:"Cost",text:"What is the BOQ total for rebar and cement?"},
+  {cat:"Cost",text:"How many cement bags remain after today's pour?"},
+  {cat:"Safety",text:"Write today's toolbox talk for working at height"},
+  {cat:"Safety",text:"What PPE is required for the pump gang?"}
+ ],
+ history:[
+  {title:"Slab cover and cube testing, Level 12",when:"Today 06:52",pinned:true},
+  {title:"BOQ check — rebar tonnage vs drawing",when:"Yesterday",pinned:false},
+  {title:"Crane service window and pour clash",when:"Yesterday",pinned:false},
+  {title:"Waterproofing flood test, Level 6 baths",when:"Mon",pinned:false},
+  {title:"Delay claim — rain days evidence pack",when:"Last week",pinned:false}
+ ],
+ team:[
+  {name:"Rafiul Hasan",role:"Site engineer · you",initials:"RH"},
+  {name:"Sharmin Akter",role:"Project manager",initials:"SA"},
+  {name:"Tanvir Hasan",role:"Quantity surveyor",initials:"TH"},
+  {name:"Mizanur Rahman",role:"Safety officer",initials:"MR"},
+  {name:"Farhana Islam",role:"Architect (consultant)",initials:"FI"},
+  {name:"Arif Chowdhury",role:"MEP coordinator",initials:"AC"}
+ ],
+ drawings:[
+  {ref:"S-201 Rev C",name:"Level 12 structural plan",state:"Current",cls:"nr-pillsage"},
+  {ref:"A-312 Rev B",name:"Typical floor architectural plan",state:"Current",cls:"nr-pillsage"},
+  {ref:"MEP-210 Rev A",name:"Electrical sleeve layout",state:"Current",cls:"nr-pillsage"},
+  {ref:"S-201 Rev B",name:"Level 12 structural plan (old)",state:"Superseded",cls:"nr-pillrose"}
+ ],
+ photos:[
+  {grid:"Grid C/3 · Level 12",note:"Beam pocket before pour — RFI-118 evidence",when:"Today 06:40"},
+  {grid:"Flat 6B · Level 6",note:"Tile lippage 3 mm, snag photo",when:"Yesterday 15:12"},
+  {grid:"Core · Level 11",note:"Stair void cover in place",when:"Yesterday 09:03"}
+ ],
+ gantt:[
+  {name:"Structure L12–L18",left:8,width:52,cls:"nr-barclay",note:"Structure is the critical path: 4 days lost (rain 3 + crane 1), 2 days float, net slip 2 days."},
+  {name:"Blockwork L4–L9",left:18,width:40,cls:"nr-barsage",note:"Blockwork is on plan with 6 days float — it can absorb the structure slip."},
+  {name:"MEP first-fix",left:34,width:38,cls:"nr-barsand",note:"MEP first-fix waits on RFI-121 sleeve positions; 3 days old, at risk."},
+  {name:"Finishes L4–L6",left:52,width:34,cls:"",note:"Finishes run behind snag closure: 24 of 38 closed (63.2%)."},
+  {name:"Facade brackets",left:62,width:28,cls:"nr-barsage",note:"Facade embeds confirmed by RFI-112; brackets start next week."}
+ ],
+ models:[
+  {name:"Nirman Site Fast",note:"Seconds-fast answers for pour-day questions. Citations still attached.",speed:"~1 s"},
+  {name:"Nirman Site Pro",note:"Balanced speed and citation depth for daily site questions.",speed:"~3 s"},
+  {name:"Nirman Deep Spec",note:"Reads every cited clause before answering. For disputes and delay claims.",speed:"~12 s"}
+ ],
+ integrations:[
+  {name:"AI model API",note:"Your LLM endpoint powers chat, drafting and summaries.",on:false},
+  {name:"Document store",note:"Drawings + specs index for cited answers.",on:true},
+  {name:"Messaging",note:"Deliver subcontractor messages and daily reports.",on:false},
+  {name:"Speech-to-text",note:"Real voice-note transcription on site.",on:false},
+  {name:"Accounting export",note:"BOQ and billing sync to your accounts package.",on:false},
+  {name:"Photo storage",note:"Evidence photos pinned to grid references.",on:true}
+ ]
+};
+const NR_KEY="nr460-state";
+let S={theme:"light",mode:"web",pane:"Site Overview",app:"Home",model:"Nirman Site Pro",
+ bg:"blueprint",bgPhoto:"",avatar:"",name:"Rafiul Hasan",mascot:true,think:true,cite:true,bangla:true,
+ poured:0,rfis:null,snags:null,safety:null,materials:null,history:null,prompts:[],teamExtra:[],
+ keys:[{name:"Web dashboard",value:"nr_live_8f42••••••••",live:true}],plan:"Site Team",
+ couponUsed:false,level:12,subSent:0,nearMiss:3,repSaved:4,integrations:null};
+try{const saved=JSON.parse(localStorage.getItem(NR_KEY)||"null");if(saved)S=Object.assign(S,saved);}catch(e){}
+if(!S.rfis)S.rfis=JSON.parse(JSON.stringify(NR_DATA.rfis));
+if(!S.snags)S.snags=JSON.parse(JSON.stringify(NR_DATA.snags));
+if(!S.safety)S.safety=JSON.parse(JSON.stringify(NR_DATA.safety));
+if(!S.materials)S.materials=JSON.parse(JSON.stringify(NR_DATA.materials));
+if(!S.history)S.history=JSON.parse(JSON.stringify(NR_DATA.history));
+if(!S.integrations)S.integrations=NR_DATA.integrations.map(i=>i.on);
+const save=()=>{try{localStorage.setItem(NR_KEY,JSON.stringify(S));}catch(e){}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const taka=n=>"৳"+Math.round(n).toLocaleString("en-US");
+const SNAG_BASE_TOTAL=38,SNAG_BASE_CLOSED=24;
+function snagStats(){const extra=S.snags.length-7;const closedExtra=S.snags.filter(x=>x.done).length-2;
+ const total=SNAG_BASE_TOTAL+extra,closed=SNAG_BASE_CLOSED+closedExtra;
+ return{total,closed,open:total-closed,pct:(closed/total*100).toFixed(1)};}
+function rfiOpen(){return 9+(S.rfis.length-5);}
+function feedback(id,text,bad){const el=$(id);if(!el)return;el.textContent=text;el.classList.toggle("nr-feedbad",!!bad);}
+/* navigation */
+function showPane(name){S.pane=name;save();
+ $$(".nr-navkey").forEach(b=>b.classList.toggle("nr-navon",b.dataset.nav===name));
+ $$(".nr-panelet").forEach(p=>p.classList.toggle("nr-paneopen",p.dataset.pane===name));}
+$$(".nr-navkey").forEach(b=>b.addEventListener("click",()=>showPane(b.dataset.nav)));
+$$("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPane(b.dataset.goto)));
+function showApp(name){S.app=name;save();
+ $$(".nr-apptab").forEach(b=>b.classList.toggle("nr-apptabon",b.dataset.apptab===name));
+ $$(".nr-appscreen").forEach(p=>p.classList.toggle("nr-appscreenon",p.dataset.app===name));}
+$$(".nr-apptab").forEach(b=>b.addEventListener("click",()=>showApp(b.dataset.apptab)));
+function setMode(mode){S.mode=mode;save();
+ $$("[data-mode]").forEach(b=>b.classList.toggle("nr-devon",b.dataset.mode===mode));
+ $("#nrAppWrap").classList.toggle("nr-appon",mode==="app");
+ $("#nrWebWrap").style.display=mode==="app"?"none":"";}
+$$("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+/* theme */
+function setTheme(t){S.theme=t;save();document.documentElement.dataset.theme=t;
+ $("#nrThemeBtn").textContent=t==="dark"?"Light":"Dark";
+ $("#nrDarkToggle").checked=t==="dark";$("#nrAppDarkToggle").checked=t==="dark";}
+$("#nrThemeBtn").addEventListener("click",()=>setTheme(S.theme==="dark"?"light":"dark"));
+$("#nrDarkToggle").addEventListener("change",e=>setTheme(e.target.checked?"dark":"light"));
+$("#nrAppDarkToggle").addEventListener("change",e=>setTheme(e.target.checked?"dark":"light"));
+/* storeys */
+$$("[data-storey]").forEach(b=>b.addEventListener("click",()=>{
+ S.level=+b.dataset.storey;save();
+ $$("[data-storey]").forEach(x=>x.classList.toggle("nr-storeyon",x===b));
+ $("#nrTitleLevel").textContent="L"+S.level;
+ $("#nrOverviewLevel").textContent="Level "+S.level+" selected"+(S.level<12?" — structure complete here":S.level===12?" — slab pours today":" — not reached yet, structure at Level 12");}));
+/* pour */
+function renderPour(){const pct=Math.min(100,S.poured/148*100);
+ $("#nrPourMeter").style.width=pct.toFixed(1)+"%";
+ $("#nrPourNote").textContent="Poured so far: "+S.poured+" m³ ("+pct.toFixed(1)+"% of 148 m³). "+(S.poured>=148?"Pour complete — start curing, cubes booked.":"Log a truck to update.");}
+$("#nrLogTruckBtn").addEventListener("click",()=>{
+ if(S.poured>=148){feedback("#nrPourMsg","Pour already complete at 148 m³ — nothing more to log.",true);return;}
+ S.poured=Math.min(148,S.poured+8);save();renderPour();
+ feedback("#nrPourMsg","Truck logged. "+S.poured+" m³ placed, "+(148-S.poured)+" m³ to go.");});
+$("#nrResetPourBtn").addEventListener("click",()=>{S.poured=0;save();renderPour();feedback("#nrPourMsg","Pour log reset for the next slab.");});
+/* chat brain — simulated locally from demo data */
+function nrAnswer(q){
+ const t=q.toLowerCase();
+ if(/cover/.test(t))return{text:"Level 12 slab needs 25 mm cover to bottom steel and 20 mm at the top face in dry zones. Columns are 40 mm. Use 25 mm chairs at 1 m grid so the mesh does not sag during the pour.",cites:["Source: S-201 Rev C","Spec 03 30 00 §2.4"],think:"Checked S-201 Rev C general notes, then Spec 03 30 00 cover table. Rev B said 20 mm — superseded, ignored."};
+ if(/pour|148|how long|duration/.test(t))return{text:"Today's pour is 148 m³ at a pump rate of 42 m³/h, so pumping takes 148 ÷ 42 = 3.52 h — about 3 h 31 min. First truck 07:00, last truck ordered for 10:15, bay C/3 held until RFI-118 answers.",cites:["Source: Pour plan A-100","Spec 03 30 00 §3.1"],think:"Volume from pour plan, rate from pump booking. Divided and converted 0.52 h to 31 minutes."};
+ if(/rfi|beam pocket|c3|c\/3/.test(t))return{text:"Draft RFI: “Beam pocket depth at grid C/3, Level 12 — S-201 Rev C shows 450 mm, section B-B shows 380 mm. Please confirm which governs before we pour bay C/3. Work held in this bay only.” Raise it from the RFI Desk and it joins the register as the next number.",cites:["Source: S-201 Rev C","RFI-118 (open, 4 days)"],think:"Compared plan callout against section B-B; the two depths conflict, so this needs the consultant, not a guess."};
+ if(/boq|rebar|cement|total|cost/.test(t))return{text:"The 6-item BOQ totals ৳7,355,490 (≈ ৳73.55 lakh). Rebar subtotal is ৳2,545,240 (8.4 t + 11.2 t + 6.5 t) and cement is 2,450 bags × ৳545 = ৳1,335,250. Edit quantities in BOQ Checker and the total moves live.",cites:["Source: BOQ Q-401","Rates: sample Dhaka market"],think:"Summed qty × rate for all six BOQ lines and grouped rebar and cement subtotals."};
+ if(/snag|punch|defect/.test(t))return{text:"Snags: 24 of 38 closed (63.2%), 14 open across Levels 4–9. Oldest open item is tile lippage in Flat 6B at 11 days — tolerance is 1.5 mm, measured 3 mm, so it stays open until re-laid.",cites:["Source: Snag list F-501","Spec 09 30 00"],think:"Counted closed vs total from the snag register and checked the tiling tolerance clause."};
+ if(/delay|slip|rain|schedule|handover/.test(t))return{text:"Structure lost 4 days (rain 3 + crane service 1). Float on the critical path is 2 days, so net slip is 4 − 2 = 2 days. Handover moves from 14 Mar to 16 Mar unless a recovery option is adopted.",cites:["Source: Programme P-601","Daily reports C-302"],think:"Took lost days from daily reports, subtracted remaining float on the critical path."};
+ if(/safety|toolbox|harness|ppe/.test(t))return{text:"Today's toolbox talk is working at height on the Level 12 deck: harness clipped to lifeline, edge protection complete, stair void covered. Attendance was 46 of 52 (88.5%); the snag gang gets the same talk at 13:00.",cites:["Source: Safety H-701","Spec 01 35 00"],think:"Read today's checklist state and attendance before summarising."};
+ if(/cube|strength|c35|c40/.test(t))return{text:"Slabs and beams are C35, columns to Level 8 are C40. Cubes: two sets per 50 m³, tested at 7 and 28 days. For today's 148 m³ that is 3 sets (148 ÷ 50, rounded up).",cites:["Spec 03 30 00 §2.1","Source: S-201 Rev C"],think:"Grade from spec table; cube sets from the per-50 m³ rule, rounded up."};
+ if(/waterproof|flood|bath/.test(t))return{text:"Wet areas get two-coat cementitious membrane with 300 mm wall upturn, falls 1:60 to drain, and a 24 h flood test before tiling. Balconies follow the same detail.",cites:["Spec 07 11 00","Source: A-312 Rev B"],think:"Checked waterproofing section and the typical floor plan drain positions."};
+ return{text:"From the current sheets: structure is at Level 12 of 18, today's pour is 148 m³ (≈3 h 31 min at 42 m³/h), 9 RFIs are open (oldest RFI-118, 4 days), snags are 24 of 38 closed (63.2%), and net programme slip is 2 days. Ask me about cover, BOQ, RFIs, snags, delay or safety for a cited deep-dive.",cites:["Source: Sheet A-100 REV C"],think:"No single clause matched, so I summarised the site canvas instead of guessing."};}
+function bubbleHTML(who,text,cites,think){
+ let h='<div class="nr-bubble '+(who==="You"?"nr-fromsite":"nr-fromai")+'"><div class="nr-bubblewho">'+who+"</div>";
+ if(think&&S.think)h+='<details class="nr-thinkbox"><summary>Thinking · sources checked</summary>'+esc(think)+"</details>";
+ h+="<div>"+esc(text)+"</div>";
+ if(cites&&cites.length&&S.cite)h+='<div class="nr-citeline">'+cites.map(c=>'<span class="nr-citechip">'+esc(c)+"</span>").join("")+"</div>";
+ return h+"</div>";}
+function streamInto(logEl,who,ans,done){
+ const wrap=document.createElement("div");wrap.innerHTML=bubbleHTML(who,"",null,ans.think);
+ const bub=wrap.firstChild;logEl.appendChild(bub);logEl.scrollTop=logEl.scrollHeight;
+ const textEl=bub.querySelector("div:last-of-type")||bub.lastChild;
+ const words=ans.text.split(" ");let i=0;
+ const tick=()=>{i+=3;textEl.innerHTML=esc(words.slice(0,i).join(" "))+(i<words.length?' <span class="nr-streamcaret"></span>':"");
+  logEl.scrollTop=logEl.scrollHeight;
+  if(i<words.length)setTimeout(tick,28);
+  else{if(ans.cites&&S.cite){const c=document.createElement("div");c.className="nr-citeline";
+    c.innerHTML=ans.cites.map(x=>'<span class="nr-citechip">'+esc(x)+"</span>").join("");bub.appendChild(c);}
+   if(done)done();}};
+ tick();}
+function askChat(q){
+ const log=$("#nrChatLog");
+ log.insertAdjacentHTML("beforeend",bubbleHTML("You",q));
+ streamInto(log,"NIRMAN · "+S.model,nrAnswer(q));}
+$("#nrSendBtn").addEventListener("click",()=>{
+ const v=$("#nrChatInput").value.trim();
+ if(!v){feedback("#nrChatMsg","Write a question first — e.g. “What cover does the slab need?”",true);return;}
+ feedback("#nrChatMsg","");$("#nrChatInput").value="";askChat(v);});
+$("#nrChatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))$("#nrSendBtn").click();});
+$$("#nrSuggestRow [data-suggest]").forEach(b=>b.addEventListener("click",()=>{feedback("#nrChatMsg","");askChat(b.dataset.suggest);}));
+$("#nrNewChatBtn").addEventListener("click",()=>{
+ $("#nrChatLog").innerHTML=bubbleHTML("NIRMAN","New chat started. Ask about drawings, specs, BOQ, schedule or safety — answers cite the sheet and revision.");
+ feedback("#nrChatMsg","New chat started.");});
+function setModel(m){S.model=m;save();
+ $("#nrModelSelect").value=m;$("#nrChatModelTag").textContent="Model: "+m;$("#nrAppModel").textContent=m;
+ const info=NR_DATA.models.find(x=>x.name===m);
+ if(info)$("#nrModelNote").textContent=info.note+" Typical reply "+info.speed+".";
+ $$("#nrModelCards [data-model]").forEach(c=>c.style.borderColor=c.dataset.model===m?"var(--nr-blueprint)":"");}
+$("#nrModelSelect").addEventListener("change",e=>{setModel(e.target.value);feedback("#nrChatMsg","Model set to "+e.target.value+" — synced to app.");});
+$("#nrChatUpload").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ feedback("#nrUploadMsg","Attached: "+f.name+" ("+Math.round(f.size/1024)+" KB). It stays in your browser in this demo.");
+ if(f.type.startsWith("image/")){const r=new FileReader();
+  r.onload=()=>{$("#nrUploadPreview").innerHTML='<img alt="Attached site photo" style="max-width:100%;border-radius:12px;border:1px solid var(--nr-line)" src="'+r.result+'">';};
+  r.readAsDataURL(f);}});
+/* overview quick ask */
+$("#nrDeckAskBtn").addEventListener("click",()=>{
+ const v=$("#nrDeckAsk").value.trim();
+ if(!v){feedback("#nrDeckMsg","Write a question first — e.g. “What cover does the slab need?”",true);return;}
+ feedback("#nrDeckMsg","");
+ const log=$("#nrDeckChat");
+ log.insertAdjacentHTML("beforeend",bubbleHTML("You",v));
+ streamInto(log,"NIRMAN",nrAnswer(v));});
+/* drawing rooms */
+const ROOMS={
+ "Flat A · 3-bed":{note:"Slab 200 mm, C35 concrete, 25 mm cover to bottom steel. Balcony falls 1:60 to drain at grid A/1.",cite:"Source: S-201 Rev C"},
+ "Flat B · 3-bed":{note:"Slab 200 mm, C35. Balcony drain direction queried in RFI-124 — do not screed until answered.",cite:"Source: S-201 Rev C"},
+ "Core · lift + stair":{note:"Core walls 250 mm, C40 to Level 8 then C35. Stair void cover must stay until balustrade is fixed.",cite:"Source: S-201 Rev C"},
+ "Flat C · 2-bed":{note:"Slab 200 mm, C35, 25 mm cover. Bath waterproofing flood test passed on Level 11 twin.",cite:"Spec 07 11 00"},
+ "Beam pocket bay C/3":{note:"Beam pocket depth conflict: plan 450 mm vs section 380 mm. RFI-118 open 4 days — bay held from today's pour.",cite:"RFI-118 · S-201 Rev C"}};
+$$("[data-room]").forEach(b=>b.addEventListener("click",()=>{
+ const r=ROOMS[b.dataset.room];
+ $("#nrRoomTitle").textContent=b.dataset.room;$("#nrRoomNote").textContent=r.note;$("#nrRoomCite").textContent=r.cite;
+ $$("[data-room]").forEach(x=>x.classList.toggle("nr-roomhot",x===b));
+ feedback("#nrRoomMsg","Selected "+b.dataset.room+".");}));
+$("#nrRoomAskBtn").addEventListener("click",()=>{
+ const v=$("#nrRoomAsk").value.trim();
+ if(!v){feedback("#nrRoomMsg","Write a question about "+$("#nrRoomTitle").textContent+" first.",true);return;}
+ const a=nrAnswer(v+" "+$("#nrRoomTitle").textContent);
+ feedback("#nrRoomMsg",a.text+" ["+a.cites.join(" · ")+"]");});
+/* specs */
+function renderSpecs(filter){
+ const list=NR_DATA.specs.filter(s=>!filter||(s.code+" "+s.name+" "+s.body).toLowerCase().includes(filter.toLowerCase()));
+ $("#nrSpecList").innerHTML=list.length?list.map(s=>
+  '<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle"><span class="nr-mono">'+s.code+"</span> — "+esc(s.name)+'</div><div class="nr-rowsub">'+esc(s.body)+'</div></div><button type="button" class="nr-quietkey" data-spec="'+s.code+'">Read</button></div>').join("")
+  :'<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">No section matches</div><div class="nr-rowsub">Try “concrete”, “rebar” or “waterproofing”.</div></div></div>';
+ $$("#nrSpecList [data-spec]").forEach(b=>b.addEventListener("click",()=>{
+  const s=NR_DATA.specs.find(x=>x.code===b.dataset.spec);
+  $("#nrSpecTitle").textContent=s.code+" — "+s.name;$("#nrSpecBody").textContent=s.body;
+  $("#nrSpecCite").textContent="Source: Spec "+s.code;
+  feedback("#nrSpecMsg","Showing Spec "+s.code+". Chat answers cite this section.");}));}
+$("#nrSpecSearch").addEventListener("input",e=>renderSpecs(e.target.value));
+/* RFI */
+let rfiFilter="All";
+function renderRfis(){
+ const list=S.rfis.filter(r=>rfiFilter==="All"||r.status===rfiFilter);
+ $("#nrRfiList").innerHTML=list.map(r=>
+  '<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle"><span class="nr-mono">'+r.id+"</span> · "+esc(r.subject)+'</div><div class="nr-rowsub">'+esc(r.trade)+" · "+esc(r.age)+'</div></div><span class="nr-statuspill '+(r.status==="Open"?"nr-pillclay":"nr-pillsage")+'">'+r.status+"</span></div>").join("")
+  ||'<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">Nothing here</div><div class="nr-rowsub">No RFIs with this status.</div></div></div>';
+ $("#nrRfiOpenStat").textContent=rfiOpen();$("#nrMastRfi").textContent=rfiOpen();$("#nrHeroRfi").textContent=rfiOpen();
+ $("#nrAppRfiCount").textContent=rfiOpen();$("#nrAppRfiOpen").textContent=rfiOpen();
+ $("#nrAppRfiList").innerHTML=S.rfis.slice(0,4).map(r=>
+  '<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle"><span class="nr-mono">'+r.id+"</span> · "+esc(r.subject)+'</div><div class="nr-rowsub">'+esc(r.trade)+" · "+esc(r.age)+'</div></div><span class="nr-statuspill '+(r.status==="Open"?"nr-pillclay":"nr-pillsage")+'">'+r.status+"</span></div>").join("");}
+$$("#nrRfiFilters [data-rfifilter]").forEach(b=>b.addEventListener("click",()=>{
+ rfiFilter=b.dataset.rfifilter;
+ $$("#nrRfiFilters [data-rfifilter]").forEach(x=>x.classList.toggle("nr-chipsel",x===b));renderRfis();}));
+function createRfi(subject,trade,msgId){
+ if(!subject.trim()){feedback(msgId,"Write the RFI subject first — what is unclear, and where?",true);return null;}
+ const id="RFI-"+(125+S.rfis.length-5);
+ S.rfis.unshift({id,subject:subject.trim(),trade,status:"Open",age:"just now"});save();renderRfis();
+ feedback(msgId,id+" created and added to the register. Open RFIs now "+rfiOpen()+".");
+ return id;}
+$("#nrRfiCreateBtn").addEventListener("click",()=>{
+ if(createRfi($("#nrRfiSubject").value,$("#nrRfiTrade").value,"#nrRfiMsg")){
+  $("#nrRfiSubject").value="";$("#nrRfiDetail").value="";}});
+$("#nrRfiDraftBtn").addEventListener("click",()=>{
+ const subj=$("#nrRfiSubject").value.trim()||"Beam pocket depth at grid C/3";
+ $("#nrRfiSubject").value=subj;
+ $("#nrRfiDetail").value="Drawing S-201 Rev C and its section appear to conflict on: "+subj+". Please confirm which governs, and whether work in the affected bay may proceed. Needed before the next pour.";
+ feedback("#nrRfiMsg","NIRMAN drafted the detail — edit freely, then Create RFI.");});
+$("#nrAppRfiBtn").addEventListener("click",()=>{
+ if(createRfi($("#nrAppRfiSubject").value,"Structure","#nrAppRfiMsg"))$("#nrAppRfiSubject").value="";});
+/* daily report */
+$("#nrRepBuildBtn").addEventListener("click",()=>{
+ const workers=+$("#nrRepWorkers").value||0;
+ if(workers<=0){feedback("#nrRepMsg","Enter workers on site — the report only writes numbers you give it.",true);return;}
+ const st=snagStats();
+ $("#nrRepOutput").textContent=
+ "DAILY SITE REPORT — Rupayan Skyline Tower (RST-DHK-18)\n"+
+ "Weather: "+$("#nrRepWeather").value+" · Workers on site: "+workers+"\n"+
+ "Work done: "+$("#nrRepWork").value+"\n"+
+ "Issues: "+$("#nrRepIssues").value+"\n"+
+ "Open RFIs: "+rfiOpen()+" · Snags: "+st.closed+" of "+st.total+" closed ("+st.pct+"%) · Net slip: 2 days\n"+
+ "— "+S.name+", Site Engineer (via NIRMAN)";
+ S.repSaved=Math.max(S.repSaved,4)+ (S.repSaved===4?1:0);save();
+ $("#nrRepSaved").textContent=S.repSaved;
+ feedback("#nrRepMsg","Report composed from your inputs. Copy it to the client group.");});
+$("#nrRepCopyBtn").addEventListener("click",async()=>{
+ const txt=$("#nrRepOutput").textContent;
+ if(txt.startsWith("Press")){feedback("#nrRepMsg","Compose the report first, then copy.",true);return;}
+ try{await navigator.clipboard.writeText(txt);feedback("#nrRepMsg","Report copied to clipboard.");}
+ catch(e){feedback("#nrRepMsg","Clipboard blocked here — select the report text and copy manually.");}});
+/* BOQ */
+let boqQty=NR_DATA.boq.map(b=>b.qty);
+function boqTotal(){return NR_DATA.boq.reduce((a,b,i)=>a+boqQty[i]*b.rate,0);}
+function renderBoq(){
+ $("#nrBoqBody").innerHTML=NR_DATA.boq.map((b,i)=>
+  "<tr><td>"+esc(b.item)+'</td><td class="nr-mono">'+b.unit+'</td><td class="nr-numcell"><input class="nr-qtyinput" type="number" step="any" min="0" data-boq="'+i+'" value="'+boqQty[i]+'" aria-label="Quantity '+esc(b.item)+'"></td><td class="nr-numcell">'+b.rate.toLocaleString("en-IN")+'</td><td class="nr-numcell" id="nrBoqAmt'+i+'">'+taka(boqQty[i]*b.rate)+"</td></tr>").join("");
+ $$("#nrBoqBody [data-boq]").forEach(inp=>inp.addEventListener("input",()=>{
+  boqQty[+inp.dataset.boq]=Math.max(0,+inp.value||0);
+  $("#nrBoqAmt"+inp.dataset.boq).textContent=taka(boqQty[+inp.dataset.boq]*NR_DATA.boq[+inp.dataset.boq].rate);
+  renderBoqTotal();}));
+ renderBoqTotal();}
+function renderBoqTotal(){const t=boqTotal();
+ $("#nrBoqTotal").textContent=taka(t);
+ const rebar=[0,1,2].reduce((a,i)=>a+boqQty[i]*NR_DATA.boq[i].rate,0);
+ $("#nrBoqNote").textContent="Total "+taka(t)+" ≈ ৳"+(t/100000).toFixed(2)+" lakh. Rebar subtotal "+taka(rebar)+"; cement "+taka(boqQty[3]*NR_DATA.boq[3].rate)+".";}
+$("#nrBoqCopyBtn").addEventListener("click",async()=>{
+ const txt="BOQ summary — "+NR_DATA.boq.map((b,i)=>b.item+": "+boqQty[i]+" "+b.unit+" = "+taka(boqQty[i]*b.rate)).join("; ")+". Total "+taka(boqTotal())+".";
+ try{await navigator.clipboard.writeText(txt);feedback("#nrBoqMsg","BOQ summary copied — total "+taka(boqTotal())+".");}
+ catch(e){feedback("#nrBoqMsg","Clipboard blocked here. Total is "+taka(boqTotal())+" — copy from the table.");}});
+$("#nrBoqCsvBtn").addEventListener("click",()=>{
+ const csv="Item,Unit,Qty,Rate BDT,Amount BDT\n"+NR_DATA.boq.map((b,i)=>
+  '"'+b.item+'",'+b.unit+","+boqQty[i]+","+b.rate+","+Math.round(boqQty[i]*b.rate)).join("\n")+
+  "\nTotal,,,,"+Math.round(boqTotal());
+ if(!URL.createObjectURL){feedback("#nrBoqMsg","CSV ready (total "+taka(boqTotal())+") — download needs a real browser.");return;}
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="nirman-boq.csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ feedback("#nrBoqMsg","CSV exported: nirman-boq.csv with total "+taka(boqTotal())+".");});
+$("#nrBoqResetBtn").addEventListener("click",()=>{boqQty=NR_DATA.boq.map(b=>b.qty);renderBoq();
+ feedback("#nrBoqMsg","Quantities reset. Total back to ৳7,355,490.");});
+/* materials */
+function renderMaterials(){
+ $("#nrMaterialGrid").innerHTML=S.materials.map(m=>{
+  const pct=Math.min(100,m.stock/m.need*100),low=pct<70;
+  return '<article class="nr-panelbox"><h3 class="nr-paneltitle">'+esc(m.name)+'</h3>'+
+   '<div class="nr-plotbig" style="font-size:24px">'+m.stock.toLocaleString("en-IN")+' <small>/ '+m.need.toLocaleString("en-IN")+" "+m.unit+"</small></div>"+
+   '<div class="nr-meter"><div class="nr-meterfill '+(low?"nr-fillclay":"nr-fillsage")+'" style="width:'+pct.toFixed(1)+'%"></div></div>'+
+   '<p class="nr-panelnote">'+pct.toFixed(1)+"% of this week's need"+(low?" — <b>order soon</b>.":".")+"</p></article>";}).join("");}
+$("#nrMatReceiveBtn").addEventListener("click",()=>{
+ const name=$("#nrMatSelect").value,qty=+$("#nrMatQty").value||0;
+ if(qty<=0){feedback("#nrMatMsg","Enter a quantity greater than zero.",true);return;}
+ const m=S.materials.find(x=>x.name===name);m.stock=Math.round((m.stock+qty)*10)/10;save();renderMaterials();
+ feedback("#nrMatMsg","Received "+qty+" "+m.unit+" of "+name+". Stock now "+m.stock.toLocaleString("en-IN")+" "+m.unit+".");});
+/* snags */
+function renderSnags(){
+ const st=snagStats();
+ $("#nrSnagTotal").textContent=st.total;$("#nrSnagClosed").textContent=st.closed;$("#nrSnagOpen").textContent=st.open;
+ $("#nrSnagPct").textContent=st.pct+"% closed.";
+ $("#nrMastSnag").textContent=st.open;
+ $("#nrHeroSnag").innerHTML=st.closed+"<small> / "+st.total+"</small>";
+ $("#nrAppSnagCard").textContent=st.closed+" of "+st.total+" closed ("+st.pct+"%)";
+ $("#nrAppSnagOpen").textContent=st.open;
+ $("#nrAppSnagSub").textContent=st.closed+" of "+st.total+" closed ("+st.pct+"%)";
+ const row=(s,i,prefix)=>'<label class="nr-checkrow '+(s.done?"nr-checked":"")+'"><input type="checkbox" data-snag="'+i+'" '+(s.done?"checked":"")+'><span class="nr-rowmain"><span class="nr-rowtitle">'+esc(s.title)+'</span><br><span class="nr-rowsub">'+esc(s.trade)+" · "+(s.done?"closed":"open")+"</span></span></label>";
+ $("#nrSnagList").innerHTML=S.snags.map((s,i)=>row(s,i)).join("");
+ $("#nrAppSnagList").innerHTML=S.snags.slice(0,5).map((s,i)=>row(s,i)).join("");
+ $$("[data-snag]").forEach(cb=>cb.addEventListener("change",()=>{
+  S.snags[+cb.dataset.snag].done=cb.checked;save();renderSnags();
+  const st2=snagStats();
+  feedback("#nrSnagMsg",(cb.checked?"Snag closed. ":"Snag reopened. ")+st2.closed+" of "+st2.total+" closed ("+st2.pct+"%).");
+  feedback("#nrAppSnagMsg",st2.closed+" of "+st2.total+" closed ("+st2.pct+"%).");}));}
+$("#nrSnagAddBtn").addEventListener("click",()=>{
+ const v=$("#nrSnagTitle").value.trim();
+ if(!v){feedback("#nrSnagMsg","Describe the defect first — where, and what is wrong?",true);return;}
+ S.snags.unshift({title:v,trade:$("#nrSnagTrade").value,done:false});save();renderSnags();
+ $("#nrSnagTitle").value="";
+ const st=snagStats();
+ feedback("#nrSnagMsg","Snag added. Now "+st.open+" open of "+st.total+" ("+st.pct+"% closed).");});
+/* gantt + delay */
+function renderGantt(){
+ $("#nrGantt").innerHTML=NR_DATA.gantt.map((g,i)=>
+  '<div class="nr-ganttrow"><div><b>'+esc(g.name)+'</b></div><div class="nr-gantttrack"><button type="button" class="nr-ganttbar '+g.cls+'" data-gantt="'+i+'" style="left:'+g.left+"%;width:"+g.width+'%" aria-label="'+esc(g.name)+'"></button></div><div class="nr-mono" style="text-align:right">'+(i===0?"net +2d":i===1?"float 6d":i===2?"at risk":i===3?"63.2%":"ready")+"</div></div>").join("");
+ $$("#nrGantt [data-gantt]").forEach(b=>b.addEventListener("click",()=>{
+  feedback("#nrGanttMsg",NR_DATA.gantt[+b.dataset.gantt].note);}));}
+$("#nrRainRange").addEventListener("input",e=>{
+ const extra=+e.target.value;$("#nrRainVal").textContent=extra;
+ const lost=4+extra,net=Math.max(0,lost-2);
+ const day=14+net;
+ $("#nrDelayNote").innerHTML="With "+extra+" extra rain day(s): "+lost+" days lost − 2 days float = <b>"+net+" days net slip</b>. Handover moves to "+day+" Mar.";
+ $("#nrMastSlip").textContent=net+" days";$("#nrHeroSlip").innerHTML=net+" <small>days</small>";});
+$$("[data-recover]").forEach(b=>b.addEventListener("click",()=>feedback("#nrRecoverMsg",b.dataset.recover)));
+/* safety */
+function renderSafety(){
+ const done=S.safety.filter(x=>x.done).length,pct=(done/S.safety.length*100).toFixed(1);
+ const row=(s,i)=>'<label class="nr-checkrow '+(s.done?"nr-checked":"")+'"><input type="checkbox" data-safety="'+i+'" '+(s.done?"checked":"")+'><span class="nr-rowmain"><span class="nr-rowtitle">'+esc(s.label)+"</span></span></label>";
+ $("#nrSafetyList").innerHTML=S.safety.map(row).join("");
+ $("#nrAppSafetyList").innerHTML=S.safety.map(row).join("");
+ $("#nrSafetyMeter").style.width=pct+"%";$("#nrAppSafetyMeter").style.width=pct+"%";
+ $("#nrSafetyNote").textContent=done+" of "+S.safety.length+" confirmed ("+pct+"%).";
+ $("#nrAppSafetyNote").textContent=done+" of "+S.safety.length+" confirmed ("+pct+"%).";
+ $$("[data-safety]").forEach(cb=>cb.addEventListener("change",()=>{
+  S.safety[+cb.dataset.safety].done=cb.checked;save();renderSafety();
+  const d=S.safety.filter(x=>x.done).length;
+  feedback("#nrSafetyMsg",d===S.safety.length?"All 8 confirmed — gang cleared for the deck. Stay safe.":d+" of 8 confirmed. Deck work waits for the full list.");}));}
+$("#nrSafetyRemindBtn").addEventListener("click",()=>
+ feedback("#nrSafetyRemindMsg","Reminder drafted for the 6 absentees — 13:00 talk after crane service. (Demo: nothing sent.)"));
+$("#nrNearMissBtn").addEventListener("click",()=>{
+ const v=$("#nrNearMiss").value.trim();
+ if(!v){feedback("#nrNearMissMsg","Describe the near miss first.",true);return;}
+ S.nearMiss++;save();$("#nrNearMissCount").textContent=S.nearMiss;$("#nrNearMiss").value="";
+ feedback("#nrNearMissMsg","Near miss logged ("+S.nearMiss+" this month). Thank you — reporting keeps everyone safe.");});
+/* subcontractors */
+function renderSubs(){
+ $("#nrSubList").innerHTML=NR_DATA.subs.map(s=>
+  '<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">'+esc(s.name)+'</div><div class="nr-rowsub">'+esc(s.trade)+" · "+esc(s.note)+'</div></div><span class="nr-statuspill '+s.cls+'">'+s.pill+'</span><button type="button" class="nr-quietkey" data-sub="'+esc(s.name)+'">Message</button></div>').join("");
+ $$("#nrSubList [data-sub]").forEach(b=>b.addEventListener("click",()=>{
+  $("#nrSubTarget").textContent=b.dataset.sub;
+  feedback("#nrSubMsg","Composing to "+b.dataset.sub+".");}));}
+$("#nrSubSendBtn").addEventListener("click",()=>{
+ const v=$("#nrSubMsgText").value.trim();
+ if(!v){feedback("#nrSubMsg","Write the message first.",true);return;}
+ S.subSent++;save();$("#nrSubSent").textContent=S.subSent;
+ feedback("#nrSubMsg","Message to "+$("#nrSubTarget").textContent+" marked sent in this demo ("+S.subSent+" this session). Connect a messaging API to deliver for real.");});
+/* photos */
+let photoCount=NR_DATA.photos.length;
+function renderPhotos(extra){
+ const rows=(extra?[extra]:[]).concat(NR_DATA.photos);
+ $("#nrPhotoList").innerHTML=rows.map(p=>
+  '<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">'+esc(p.grid)+'</div><div class="nr-rowsub">'+esc(p.note)+" · "+esc(p.when)+'</div></div><span class="nr-statuspill nr-pillblue">Pinned</span></div>').join("");}
+$("#nrPhotoFile").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ const grid=$("#nrPhotoGrid").value;photoCount++;
+ renderPhotos({grid,note:f.name,when:"just now"});
+ feedback("#nrPhotoMsg","Photo pinned to "+grid+" ("+photoCount+" in register). It stays in your browser in this demo.");
+ const r=new FileReader();
+ r.onload=()=>{$("#nrPhotoPreview").innerHTML='<img alt="Site evidence photo" style="max-width:100%;border-radius:12px;border:1px solid var(--nr-line)" src="'+r.result+'">';};
+ r.readAsDataURL(f);});
+/* prompts */
+let promptFilter="All";
+function renderPrompts(){
+ const mine=S.prompts.map(t=>({cat:"Mine",text:t}));
+ const all=NR_DATA.prompts.concat(mine).filter(p=>promptFilter==="All"||p.cat===promptFilter);
+ $("#nrPromptGrid").innerHTML=all.length?all.map(p=>
+  '<article class="nr-panelbox"><span class="nr-statuspill nr-pillblue">'+p.cat+'</span><p class="nr-panelnote" style="margin-top:10px"><b>'+esc(p.text)+'</b></p><button type="button" class="nr-quietkey" data-prompt="'+esc(p.text)+'">Use in chat</button></article>').join("")
+  :'<article class="nr-panelbox"><p class="nr-panelnote">No prompts here yet — save your own below.</p></article>';
+ $$("#nrPromptGrid [data-prompt]").forEach(b=>b.addEventListener("click",()=>{
+  showPane("Ask NIRMAN");feedback("#nrChatMsg","");askChat(b.dataset.prompt);}));}
+$$("#nrPromptFilters [data-promptfilter]").forEach(b=>b.addEventListener("click",()=>{
+ promptFilter=b.dataset.promptfilter;
+ $$("#nrPromptFilters [data-promptfilter]").forEach(x=>x.classList.toggle("nr-chipsel",x===b));renderPrompts();}));
+$("#nrPromptSaveBtn").addEventListener("click",()=>{
+ const v=$("#nrPromptNew").value.trim();
+ if(!v){feedback("#nrPromptMsg","Write the prompt first.",true);return;}
+ S.prompts.push(v);save();$("#nrPromptNew").value="";promptFilter="Mine";
+ $$("#nrPromptFilters [data-promptfilter]").forEach(x=>x.classList.toggle("nr-chipsel",x.dataset.promptfilter==="Mine"));
+ renderPrompts();feedback("#nrPromptMsg","Prompt saved under Mine ("+S.prompts.length+" saved). It persists in this browser.");});
+/* history */
+function renderHistory(filter){
+ const list=S.history.map((h,i)=>({h,i})).filter(({h})=>!filter||h.title.toLowerCase().includes(filter.toLowerCase()));
+ list.sort((a,b)=>(b.h.pinned?1:0)-(a.h.pinned?1:0));
+ $("#nrHistoryList").innerHTML=list.length?list.map(({h,i})=>
+  '<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">'+(h.pinned?"📌 ":"")+esc(h.title)+'</div><div class="nr-rowsub">'+esc(h.when)+'</div></div><button type="button" class="nr-quietkey" data-hist-pin="'+i+'">'+(h.pinned?"Unpin":"Pin")+'</button><button type="button" class="nr-dangerkey" data-hist-del="'+i+'">Delete</button></div>').join("")
+  :'<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">No conversations match</div><div class="nr-rowsub">Clear the search to see all.</div></div></div>';
+ $$("#nrHistoryList [data-hist-pin]").forEach(b=>b.addEventListener("click",()=>{
+  const h=S.history[+b.dataset.histPin];if(!h)return;h.pinned=!h.pinned;save();renderHistory($("#nrHistorySearch").value);
+  feedback("#nrHistoryMsg",(h.pinned?"Pinned: ":"Unpinned: ")+h.title);}));
+ $$("#nrHistoryList [data-hist-del]").forEach(b=>b.addEventListener("click",()=>{
+  const h=S.history.splice(+b.dataset.histDel,1)[0];if(!h)return;save();renderHistory($("#nrHistorySearch").value);
+  feedback("#nrHistoryMsg","Deleted: "+h.title+" ("+S.history.length+" conversations left).");}));}
+$("#nrHistorySearch").addEventListener("input",e=>renderHistory(e.target.value));
+/* models + toggles */
+function renderModels(){
+ $("#nrModelCards").innerHTML=NR_DATA.models.map(m=>
+  '<article class="nr-panelbox" data-model="'+m.name+'"><h3 class="nr-paneltitle">'+m.name+'</h3><p class="nr-panelnote">'+esc(m.note)+'</p><p class="nr-panelnote">Typical reply <b>'+m.speed+'</b></p><button type="button" class="nr-quietkey" data-modelpick="'+m.name+'">Use this model</button></article>').join("");
+ $$("#nrModelCards [data-modelpick]").forEach(b=>b.addEventListener("click",()=>{
+  setModel(b.dataset.modelpick);feedback("#nrModelMsg","Model set to "+b.dataset.modelpick+" — synced to chat and app.");}));}
+$("#nrThinkToggle").addEventListener("change",e=>{S.think=e.target.checked;save();
+ feedback("#nrModelMsg","Thinking panel "+(S.think?"shown above answers.":"hidden — answers stay cited."));});
+$("#nrCiteToggle").addEventListener("change",e=>{S.cite=e.target.checked;save();
+ feedback("#nrModelMsg","Citations "+(S.cite?"always attached (sheet + revision).":"optional — NIRMAN still prefers to cite."));});
+$("#nrBanglaToggle").addEventListener("change",e=>{S.bangla=e.target.checked;save();
+ feedback("#nrModelMsg","Bangla answers "+(S.bangla?"on — জিজ্ঞেস করলেই বাংলায় উত্তর।":"off — answers stay in English."));});
+/* voice */
+let voiceTimer=null,voiceTranscript="";
+$("#nrVoiceBtn").addEventListener("click",()=>{
+ if(voiceTimer)return;
+ $("#nrVoiceState").textContent="Listening… (simulated) speak your site note.";
+ let p=0;$("#nrVoiceMeter").style.width="0%";
+ voiceTimer=setInterval(()=>{p+=20;$("#nrVoiceMeter").style.width=p+"%";
+  if(p>=100){clearInterval(voiceTimer);voiceTimer=null;
+   voiceTranscript="Level 12 pour going well, 96 cubic metres placed. Bay C/3 still held for RFI-118. Snag gang needs tiles for Flat 6B tomorrow.";
+   $("#nrVoiceText").textContent=voiceTranscript;
+   $("#nrVoiceState").textContent="Transcribed (simulated locally). File it where it belongs.";
+   feedback("#nrVoiceMsg","Note ready — file as snag or add to the daily report.");}},260);});
+$("#nrVoiceToSnagBtn").addEventListener("click",()=>{
+ if(!voiceTranscript){feedback("#nrVoiceMsg","Record a note first.",true);return;}
+ S.snags.unshift({title:"Tiles needed, Flat 6B (voice note)",trade:"Finishes",done:false});save();renderSnags();
+ feedback("#nrVoiceMsg","Filed as a snag. Open snags now "+snagStats().open+".");});
+$("#nrVoiceToReportBtn").addEventListener("click",()=>{
+ if(!voiceTranscript){feedback("#nrVoiceMsg","Record a note first.",true);return;}
+ $("#nrRepWork").value=voiceTranscript;
+ feedback("#nrVoiceMsg","Added to the Daily Site Report work-done field — open that sheet to compose.");});
+/* team */
+function renderTeam(){
+ const all=NR_DATA.team.concat(S.teamExtra);
+ $("#nrTeamList").innerHTML=all.map(t=>
+  '<div class="nr-listrow"><div class="nr-avatarbadge">'+esc(t.initials)+'</div><div class="nr-rowmain"><div class="nr-rowtitle">'+esc(t.name)+'</div><div class="nr-rowsub">'+esc(t.role)+'</div></div><span class="nr-statuspill nr-pillsage">Active</span></div>').join("");}
+$("#nrInviteBtn").addEventListener("click",()=>{
+ const name=$("#nrInviteName").value.trim();
+ if(!name){feedback("#nrInviteMsg","Enter the teammate's name first.",true);return;}
+ const initials=name.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+ S.teamExtra.push({name,role:$("#nrInviteRole").value+" · invited",initials});save();renderTeam();
+ $("#nrInviteName").value="";
+ feedback("#nrInviteMsg","Invite recorded for "+name+" ("+$("#nrInviteRole").value+"). Demo: no email sent. Seats used: "+(6+S.teamExtra.length)+" of 10.");});
+/* billing */
+const PLANS={"Solo":{price:19,msgs:5000,seats:1},"Site Team":{price:49,msgs:25000,seats:10},"Developer":{price:119,msgs:100000,seats:50}};
+function setPlan(name){S.plan=name;save();const p=PLANS[name];
+ $("#nrPlanName").textContent=name;
+ $("#nrPlanNote").textContent="$"+p.price+"/month · "+p.msgs.toLocaleString("en-IN")+" messages · "+p.seats+" seats.";
+ const pct=Math.min(100,18420/p.msgs*100);
+ $("#nrUsageMeter").style.width=pct.toFixed(1)+"%";
+ $("#nrUsageNote").textContent="18,420 of "+p.msgs.toLocaleString("en-IN")+" messages ("+pct.toFixed(1)+"%). Resets 1 Jan.";
+ $$("#nrPlanSwitch [data-plan]").forEach(b=>b.classList.toggle("nr-chipsel",b.dataset.plan===name));}
+$$("#nrPlanSwitch [data-plan]").forEach(b=>b.addEventListener("click",()=>{
+ setPlan(b.dataset.plan);
+ feedback("#nrPlanMsg","Plan switched to "+b.dataset.plan+" in this demo — no charge made.");}));
+/* api keys */
+function renderKeys(){
+ $("#nrKeyList").innerHTML=S.keys.length?S.keys.map((k,i)=>
+  '<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">'+esc(k.name)+'</div><div class="nr-rowsub nr-mono">'+esc(k.value)+'</div></div><span class="nr-statuspill '+(k.live?"nr-pillsage":"nr-pillrose")+'">'+(k.live?"Live":"Revoked")+'</span>'+(k.live?'<button type="button" class="nr-dangerkey" data-key-revoke="'+i+'">Revoke</button>':"")+"</div>").join("")
+  :'<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle">No keys yet</div><div class="nr-rowsub">Generate one above.</div></div></div>';
+ $$("#nrKeyList [data-key-revoke]").forEach(b=>b.addEventListener("click",()=>{
+  const k=S.keys[+b.dataset.keyRevoke];k.live=false;save();renderKeys();
+  feedback("#nrKeyMsg","Key “"+k.name+"” revoked. It stops working immediately in a real deployment.");}));}
+$("#nrKeyGenBtn").addEventListener("click",()=>{
+ const name=$("#nrKeyName").value.trim()||"Untitled key";
+ const rand=Math.random().toString(16).slice(2,6);
+ S.keys.unshift({name,value:"nr_live_"+rand+"••••••••",live:true});save();renderKeys();
+ $("#nrKeyName").value="";
+ feedback("#nrKeyMsg","Key generated for “"+name+"” (demo string, unlocks nothing). Copy it now — full keys are shown once in production.");});
+/* integrations */
+function renderIntegrations(){
+ $("#nrIntegrationGrid").innerHTML=NR_DATA.integrations.map((g,i)=>
+  '<article class="nr-panelbox"><h3 class="nr-paneltitle">'+esc(g.name)+'</h3><p class="nr-panelnote">'+esc(g.note)+'</p><div class="nr-toggleline" style="border:0;padding:4px 0"><span class="nr-statuspill '+(S.integrations[i]?"nr-pillsage":"nr-pillsand")+'">'+(S.integrations[i]?"Connected (demo)":"Not connected")+'</span><label class="nr-switch"><input type="checkbox" data-integration="'+i+'" '+(S.integrations[i]?"checked":"")+'><span class="nr-switchtrack"></span></label></div></article>').join("");
+ $$("#nrIntegrationGrid [data-integration]").forEach(cb=>cb.addEventListener("change",()=>{
+  S.integrations[+cb.dataset.integration]=cb.checked;save();renderIntegrations();
+  feedback("#nrIntegrationMsg",NR_DATA.integrations[+cb.dataset.integration].name+(cb.checked?" marked connected — wire your endpoint to go live.":" disconnected in this demo setup."));}));}
+/* background customiser */
+const BGS={blueprint:"linear-gradient(160deg,#EDF2F7,#DCE9F4)",sand:"linear-gradient(160deg,#F6EEDC,#F1E2C4)",
+ sage:"linear-gradient(160deg,#DEEEE3,#CBE3D4)",clay:"linear-gradient(160deg,#F6E3D8,#EFD2BF)"};
+function applyBg(){
+ if(S.bgPhoto){document.body.style.backgroundImage="url("+S.bgPhoto+")";}
+ else{document.body.style.backgroundImage=BGS[S.bg]||BGS.blueprint;}
+ $$("#nrBgSwatches [data-bg]").forEach(b=>b.classList.toggle("nr-swatchon",b.dataset.bg===S.bg&&!S.bgPhoto));
+ $("#nrAppBgSelect").value=S.bg;}
+$$("#nrBgSwatches [data-bg]").forEach(b=>b.addEventListener("click",()=>{
+ S.bg=b.dataset.bg;S.bgPhoto="";save();applyBg();
+ feedback("#nrBgMsg","Background set to "+b.textContent.trim()+" — saved in this browser.");}));
+$("#nrAppBgSelect").addEventListener("change",e=>{
+ S.bg=e.target.value;S.bgPhoto="";save();applyBg();
+ feedback("#nrAppProfileMsg","Background updated and synced to web.");});
+$("#nrBgUpload").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{S.bgPhoto=r.result;save();applyBg();
+  feedback("#nrBgMsg","Your photo is now the background — persisted in this browser.");};
+ r.readAsDataURL(f);});
+$("#nrBgClearBtn").addEventListener("click",()=>{
+ S.bgPhoto="";S.bg="blueprint";save();applyBg();
+ feedback("#nrBgMsg","Custom background cleared — back to Blueprint wash.");});
+/* profile + mascot */
+function initials(name){return name.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"NR";}
+function renderProfile(){
+ $("#nrProfileName").textContent=S.name;$("#nrAppProfileName").textContent=S.name;
+ $("#nrAppName").textContent=S.name.split(" ")[0];
+ $("#nrNameInput").value=S.name;
+ const html=S.avatar?'<img alt="Your avatar" src="'+S.avatar+'">':esc(initials(S.name));
+ $("#nrAvatarBadge").innerHTML=html;$("#nrAppAvatar").innerHTML=html;}
+$("#nrProfileSaveBtn").addEventListener("click",()=>{
+ const name=$("#nrNameInput").value.trim();
+ if(!name){feedback("#nrProfileMsg","Display name cannot be empty.",true);return;}
+ S.name=name;save();renderProfile();
+ feedback("#nrProfileMsg","Profile saved — app greeting now says “Assalamu alaikum, "+name.split(" ")[0]+".”");});
+$("#nrAvatarUpload").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{S.avatar=r.result;save();renderProfile();
+  feedback("#nrProfileMsg","Avatar updated and persisted in this browser.");};
+ r.readAsDataURL(f);});
+function setMascot(on){S.mascot=on;save();
+ $("#nrMascot").style.display=on?"":"none";
+ $("#nrMascotToggle").checked=on;$("#nrAppMascotToggle").checked=on;}
+$("#nrMascotToggle").addEventListener("change",e=>{setMascot(e.target.checked);
+ feedback("#nrSettingsMsg","Crystal mascot "+(e.target.checked?"shown.":"hidden — or delete its marked MASCOT code block to remove for good."));});
+$("#nrAppMascotToggle").addEventListener("change",e=>{setMascot(e.target.checked);
+ feedback("#nrAppProfileMsg","Mascot "+(e.target.checked?"shown.":"hidden."));});
+/* checkout */
+$("#nrCouponBtn").addEventListener("click",()=>{
+ const code=$("#nrCouponInput").value.trim().toUpperCase();
+ if(S.couponUsed){feedback("#nrCheckoutMsg","Coupon already applied once — demo guard working.",true);return;}
+ if(code==="SITE10"){S.couponUsed=true;save();
+  $("#nrPriceNow").textContent="$78.48";
+  feedback("#nrCheckoutMsg","SITE10 applied: extra 10% off $87.20 = $78.48. Launch Offer −20% already included.");}
+ else feedback("#nrCheckoutMsg","That coupon is not valid. Try SITE10 in this demo.",true);});
+$("#nrCheckoutBtn").addEventListener("click",()=>{
+ const email=$("#nrCheckoutEmail").value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  feedback("#nrCheckoutMsg","Enter a valid delivery email, e.g. you@company.com.",true);return;}
+ feedback("#nrCheckoutMsg","Demo checkout complete for "+email+" at "+$("#nrPriceNow").textContent+". No payment taken — in production the HTML/source kit is delivered to this email.");});
+/* palette */
+function renderPalette(){
+ $("#nrPaletteList").innerHTML=$$(".nr-navkey").map(b=>
+  '<button type="button" class="nr-palettekey" data-palette="'+esc(b.dataset.nav)+'"><span class="nr-navref">'+esc(b.querySelector(".nr-navref").textContent)+"</span>"+esc(b.dataset.nav)+"</button>").join("");
+ $$("#nrPaletteList [data-palette]").forEach(b=>b.addEventListener("click",()=>{
+  setMode("web");showPane(b.dataset.palette);closePalette();}));}
+function openPalette(){renderPalette();$("#nrPaletteSearch").value="";
+ $$("#nrPaletteList [data-palette]").forEach(b=>b.style.display="");
+ $("#nrModalWrap").classList.add("nr-modalopen");$("#nrPaletteSearch").focus();}
+function closePalette(){$("#nrModalWrap").classList.remove("nr-modalopen");}
+$("#nrPaletteBtn").addEventListener("click",openPalette);
+$("#nrPaletteCloseBtn").addEventListener("click",closePalette);
+$("#nrModalWrap").addEventListener("click",e=>{if(e.target.id==="nrModalWrap")closePalette();});
+$("#nrPaletteSearch").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase();
+ $$("#nrPaletteList [data-palette]").forEach(b=>
+  b.style.display=b.dataset.palette.toLowerCase().includes(q)?"":"none");});
+document.addEventListener("keydown",e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette();}
+ if(e.key==="Escape")closePalette();});
+/* app chat + drawings + delay */
+function appBubble(who,text){return '<div class="nr-appbubble '+(who==="You"?"nr-fromsite":"nr-fromai")+'"><div class="nr-bubblewho">'+who+"</div>"+esc(text)+"</div>";}
+$("#nrAppSendBtn").addEventListener("click",()=>{
+ const v=$("#nrAppChatInput").value.trim();
+ if(!v){feedback("#nrAppChatMsg","Write a question first — e.g. “Slab cover?”",true);return;}
+ feedback("#nrAppChatMsg","");$("#nrAppChatInput").value="";
+ const log=$("#nrAppChatLog");
+ log.insertAdjacentHTML("beforeend",appBubble("You",v));
+ const a=nrAnswer(v);
+ setTimeout(()=>{log.insertAdjacentHTML("beforeend",appBubble("NIRMAN",a.text+" ["+a.cites.join(" · ")+"]"));
+  log.scrollTop=log.scrollHeight;},350);});
+function renderAppDrawings(){
+ $("#nrAppDrawingList").innerHTML=NR_DATA.drawings.map(d=>
+  '<div class="nr-listrow"><div class="nr-rowmain"><div class="nr-rowtitle nr-mono">'+d.ref+'</div><div class="nr-rowsub">'+esc(d.name)+'</div></div><span class="nr-statuspill '+d.cls+'">'+d.state+'</span><button type="button" class="nr-quietkey" data-drawing="'+d.ref+'">Ask</button></div>').join("");
+ $$("#nrAppDrawingList [data-drawing]").forEach(b=>b.addEventListener("click",()=>{
+  const d=NR_DATA.drawings.find(x=>x.ref===b.dataset.drawing);
+  feedback("#nrAppDrawingMsg",d.state==="Superseded"
+   ?d.ref+" is superseded — do not build from it. Current revision is S-201 Rev C."
+   :d.ref+" ("+d.name+") is current. Ask in Chat and answers will cite it.");}));}
+$("#nrAppDelayBtn").addEventListener("click",()=>
+ feedback("#nrAppDelayMsg","4 days lost (rain 3 + crane 1) − 2 days float = 2 days net slip. Handover 14 Mar → 16 Mar. [Source: Programme P-601]"));
+/* init */
+$("#nrChatLog").innerHTML=
+ bubbleHTML("You","What concrete cover does the Level 12 slab need, and how long is today's pour?")+
+ bubbleHTML("NIRMAN · "+S.model,"Level 12 slab: 25 mm cover to bottom steel (S-201 Rev C, Spec 03 30 00 §2.4). Today's pour is 148 m³ at 42 m³/h = 3 h 31 min of pumping; bay C/3 stays held until RFI-118 answers.",["Source: S-201 Rev C","Spec 03 30 00 §2.4","RFI-118 open"],"Checked current revision first — Rev B cover note is superseded — then divided pour volume by pump rate.");
+$("#nrAppChatLog").innerHTML=
+ appBubble("You","Slab cover for Level 12?")+
+ appBubble("NIRMAN","25 mm cover to bottom steel, 25 mm chairs at 1 m grid. [Source: S-201 Rev C · Spec 03 30 00 §2.4]");
+$("#nrThinkToggle").checked=S.think;$("#nrCiteToggle").checked=S.cite;$("#nrBanglaToggle").checked=S.bangla;
+$("#nrNearMissCount").textContent=S.nearMiss;$("#nrRepSaved").textContent=S.repSaved;$("#nrSubSent").textContent=S.subSent;
+if(S.couponUsed)$("#nrPriceNow").textContent="$78.48";
+renderSpecs("");renderRfis();renderBoq();renderMaterials();renderSnags();renderGantt();
+renderSafety();renderSubs();renderPhotos();renderPrompts();renderHistory("");renderModels();
+renderTeam();setPlan(S.plan);renderKeys();renderIntegrations();renderAppDrawings();
+setModel(S.model);applyBg();renderProfile();setMascot(S.mascot);renderPour();
+setTheme(S.theme);showPane(S.pane||"Site Overview");showApp(S.app||"Home");setMode(S.mode||"web");
+</script>
+</body>
+</html>
