@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SONDHAN সন্ধান — AI Research Assistant Chat UI Kit | UI/UX FORGE</title>
+<meta name="description" content="SONDHAN is a premium AI research assistant chat UI kit: cited research desk, deep research runs, sources library, literature table, claim check, report builder and citations. 24 web screens + 8 app screens.">
+<link rel="canonical" href="https://blouvers-softwareusa.vercel.app/kits/sondhan-ai-research-assistant-chat-kit.html">
+<meta property="og:title" content="SONDHAN সন্ধান — Ask. Verify. Cite.">
+<meta property="og:description" content="AI research assistant chat UI kit for analysts, students and product teams. 24 web screens + 8 mobile app screens, dark and light.">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://blouvers-softwareusa.vercel.app/kits/sondhan-ai-research-assistant-chat-kit.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"SONDHAN AI Research Assistant Chat UI Kit","description":"Warm sand cited-research chat UI kit, 24 web screens and 8 mobile app screens.","offers":{"@type":"Offer","price":"87.20","priceCurrency":"USD","availability":"https://schema.org/InStock"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<!-- CUSTOMIZE: SONDHAN kit — brand "SONDHAN সন্ধান", colours: warm sand paper #FAF3E7 / ink #26201A / terracotta rust #BC5633 / sage #DCE8D4 / butter #F6E7BE,
+     fonts: Inter (UI), Newsreader (editorial serif display accent), Hind Siliguri (সন্ধান),
+     archetype: editorial research desk — masthead, dossier thread index, centre answer sheet, right margin source rail.
+     Demo data lives in the SRC/BIB/CHART blocks in the script below. Buyer connects their own AI API;
+     demo answers are simulated in the browser, nothing is sent anywhere. Figma file in preparation. -->
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--sd-paper:#FAF3E7;--sd-sheet:#FFFDF8;--sd-ink:#26201A;--sd-faded:#7A6A58;--sd-line:#E7D9C4;
+--sd-rust:#BC5633;--sd-rustwash:#F7E3D7;--sd-sage:#DCE8D4;--sd-butter:#F6E7BE;--sd-skywash:#DCE9F2;--sd-radius:18px}
+html[data-theme="dark"]{--sd-paper:#1E1812;--sd-sheet:#2A2118;--sd-ink:#F5EBDC;--sd-faded:#C9B69C;--sd-line:#4A3A28;
+--sd-rust:#E08A63;--sd-rustwash:#4A2C1E;--sd-sage:#2E4030;--sd-butter:#4A3D1C;--sd-skywash:#24384A}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--sd-paper);color:var(--sd-ink);
+background-size:cover;background-position:center;background-attachment:fixed;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+.sd-wrap{max-width:1340px;margin:0 auto;padding:28px 24px 110px}
+.sd-masthead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;
+border-bottom:2px solid var(--sd-ink);padding-bottom:18px}
+.sd-kicker{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--sd-rust);font-weight:700}
+.sd-wordmark{font-family:Newsreader,Georgia,serif;font-size:clamp(38px,5vw,58px);line-height:1;margin:4px 0}
+.sd-wordmark em{font-style:italic;color:var(--sd-rust)}
+.sd-bangla{font-family:"Hind Siliguri",sans-serif;font-size:20px;color:var(--sd-faded)}
+.sd-tagline{max-width:520px;color:var(--sd-faded);margin:6px 0 0}
+.sd-masttools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sd-seg{display:inline-flex;border:1px solid var(--sd-line);border-radius:999px;padding:4px;background:var(--sd-sheet)}
+.sd-seg button{border:0;background:transparent;padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:600}
+.sd-seg button[aria-pressed="true"]{background:var(--sd-rust);color:#FFF7EE}
+.sd-btn{border:1px solid var(--sd-line);background:var(--sd-sheet);border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:600;transition:transform .15s,border-color .15s}
+.sd-btn:hover{transform:translateY(-1px);border-color:var(--sd-rust)}
+.sd-btn-main{background:var(--sd-rust);border-color:var(--sd-rust);color:#FFF7EE}
+.sd-btn-ghost{background:transparent}
+.sd-btn-small{padding:5px 12px;font-size:13px}
+.sd-nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 26px}
+.sd-nav button{border:1px solid var(--sd-line);background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.sd-nav button[aria-current="page"]{background:var(--sd-ink);color:var(--sd-paper);border-color:var(--sd-ink)}
+.sd-screen{display:none;animation:sd-rise .35s ease}
+.sd-screen.sd-on{display:block}
+@keyframes sd-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.sd-desk{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:22px;align-items:start}
+@media(max-width:1020px){.sd-desk{grid-template-columns:1fr}}
+.sd-rail,.sd-margin{border:1px solid var(--sd-line);border-radius:var(--sd-radius);background:var(--sd-sheet);padding:20px}
+.sd-rail h3,.sd-margin h3{margin:0 0 12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sd-faded)}
+.sd-thread{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--sd-line);background:none;padding:11px 2px;cursor:pointer}
+.sd-thread strong{display:block;font-size:15px}.sd-thread span{font-size:13px;color:var(--sd-faded)}
+.sd-sheet{border:1px solid var(--sd-line);border-radius:var(--sd-radius);background:var(--sd-sheet);padding:clamp(22px,4vw,44px)}
+.sd-sheet h2{font-family:Newsreader,Georgia,serif;font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:8px 0 14px;font-weight:600}
+.sd-sheet h2 em{color:var(--sd-rust)}
+.sd-lede{color:var(--sd-faded);max-width:62ch}
+.sd-askbox{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}
+.sd-askbox input,.sd-field input,.sd-field select,.sd-field textarea,.sd-search{
+flex:1;min-width:200px;border:1px solid var(--sd-line);border-radius:14px;padding:12px 16px;background:var(--sd-paper)}
+.sd-suggest{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.sd-suggest button{border:1px solid var(--sd-line);background:var(--sd-butter);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.sd-answer{border-top:1px solid var(--sd-line);padding-top:18px;min-height:120px}
+.sd-answer p{max-width:66ch}
+.sd-cite{display:inline-block;background:var(--sd-rustwash);color:var(--sd-rust);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;cursor:pointer;border:0}
+.sd-thinking{display:none;gap:8px;flex-wrap:wrap;margin:14px 0}
+.sd-thinking.sd-on{display:flex}
+.sd-thinking span{background:var(--sd-skywash);border-radius:999px;padding:6px 12px;font-size:13px;animation:sd-pulse 1.2s infinite alternate}
+@keyframes sd-pulse{from{opacity:.55}to{opacity:1}}
+.sd-chip{display:inline-block;border:1px solid var(--sd-line);border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 2px 2px 0;background:var(--sd-paper)}
+.sd-chip-sage{background:var(--sd-sage)}.sd-chip-butter{background:var(--sd-butter)}.sd-chip-rust{background:var(--sd-rustwash)}
+.sd-source{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--sd-line);padding:14px 0}
+.sd-source p{margin:2px 0 6px;color:var(--sd-faded);font-size:13px}
+.sd-sourcenum{font-family:Newsreader,serif;font-size:22px;color:var(--sd-rust);min-width:34px}
+.sd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.sd-card{border:1px solid var(--sd-line);border-radius:var(--sd-radius);background:var(--sd-sheet);padding:24px}
+.sd-card h3{margin:0 0 10px;font-size:17px}
+.sd-card p{color:var(--sd-faded)}
+.sd-bignum{font-family:Newsreader,serif;font-size:46px;line-height:1}
+.sd-meter{height:10px;border-radius:99px;background:var(--sd-rustwash);overflow:hidden;margin:12px 0}
+.sd-meter i{display:block;height:100%;background:var(--sd-rust);border-radius:99px}
+.sd-table{width:100%;border-collapse:collapse;background:var(--sd-sheet);border:1px solid var(--sd-line);border-radius:var(--sd-radius);overflow:hidden}
+.sd-table th,.sd-table td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--sd-line);font-size:15px}
+.sd-table th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sd-faded);cursor:pointer}
+.sd-field{display:block;margin:14px 0}.sd-field span{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--sd-faded)}
+.sd-field input,.sd-field select,.sd-field textarea{width:100%}
+.sd-switchrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--sd-line);cursor:pointer}
+.sd-switchrow input{display:none}
+.sd-switchrow i{width:48px;height:27px;border-radius:99px;background:var(--sd-line);position:relative;flex:none;transition:background .2s}
+.sd-switchrow i:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--sd-sheet);transition:left .2s}
+.sd-switchrow input:checked + i{background:var(--sd-rust)}
+.sd-switchrow input:checked + i:after{left:24px}
+.sd-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.sd-note{background:var(--sd-butter);border:1px solid var(--sd-line);border-radius:14px;padding:14px 18px}
+.sd-bars{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:16px}
+.sd-bars figure{flex:1;margin:0;text-align:center;font-size:12px;color:var(--sd-faded)}
+.sd-bars i{display:block;background:linear-gradient(180deg,var(--sd-rust),var(--sd-butter));border-radius:10px 10px 0 0;margin-bottom:8px}
+.sd-steps{list-style:none;padding:0;margin:0}
+.sd-steps li{padding:13px 0 13px 38px;position:relative;border-bottom:1px solid var(--sd-line)}
+.sd-steps li:before{content:attr(data-n);position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;
+background:var(--sd-sage);display:grid;place-items:center;font-size:13px;font-weight:700}
+.sd-steps li.sd-done:before{background:var(--sd-rust);color:#FFF7EE}
+.sd-phone{width:min(390px,94vw);margin:0 auto;border:2px solid var(--sd-ink);border-radius:44px;background:var(--sd-sheet);
+padding:22px 20px 96px;position:relative;min-height:640px}
+.sd-phone h2{font-family:Newsreader,serif;font-size:30px;margin:6px 0}
+.sd-apptabs{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-around;
+background:var(--sd-paper);border:1px solid var(--sd-line);border-radius:999px;padding:8px}
+.sd-apptabs button{border:0;background:none;cursor:pointer;font-size:13px;font-weight:600;padding:7px 10px;border-radius:999px}
+.sd-apptabs button[aria-current="page"]{background:var(--sd-rust);color:#FFF7EE}
+.sd-appscreen{display:none}.sd-appscreen.sd-on{display:block;animation:sd-rise .3s ease}
+.sd-bubble{background:var(--sd-rustwash);border-radius:18px 18px 4px 18px;padding:13px 16px;margin:12px 0 12px 40px}
+.sd-bubble-ai{background:var(--sd-sage);border-radius:18px 18px 18px 4px;margin:12px 40px 12px 0}
+.sd-mascot{position:fixed;right:18px;bottom:18px;width:34px;height:34px;opacity:.85;z-index:5}
+.sd-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--sd-ink);color:var(--sd-paper);
+padding:12px 22px;border-radius:999px;transition:transform .3s;z-index:9;max-width:92vw;text-align:center}
+.sd-toast.sd-on{transform:translate(-50%,0)}
+.sd-hidden{display:none!important}
+.sd-price{font-family:Newsreader,serif;font-size:54px}
+.sd-bgswatches{display:flex;gap:10px;flex-wrap:wrap}
+.sd-bgswatches button{width:74px;height:52px;border-radius:14px;border:1px solid var(--sd-line);cursor:pointer}
+footer{margin-top:44px;border-top:1px solid var(--sd-line);padding-top:18px;color:var(--sd-faded);font-size:14px}
+:focus-visible{outline:3px solid var(--sd-rust);outline-offset:2px}
+</style></head><body>
+<div class="sd-wrap">
+<header class="sd-masthead"><div>
+<div class="sd-kicker">UI/UX FORGE · AI Tools · Web + App</div>
+<div class="sd-wordmark">SONDHAN <span class="sd-bangla">সন্ধান</span></div>
+<p class="sd-tagline">Ask. Verify. Cite. — a premium AI research assistant chat kit with a margin of sources
+beside every answer.</p></div>
+<div class="sd-masttools">
+<div class="sd-seg" role="group" aria-label="Web or app">
+<button type="button" data-mode="web" aria-pressed="true">Web</button>
+<button type="button" data-mode="app" aria-pressed="false">App</button></div>
+<button type="button" class="sd-btn" id="sd-theme-btn">Dark / light</button>
+</div></header>
+<main id="sd-web"><nav class="sd-nav" aria-label="Kit screens"><button type="button" data-nav="research" aria-current="page">Research</button><button type="button" data-nav="deeprun" aria-current="false">Deep run</button><button type="button" data-nav="sources" aria-current="false">Sources</button><button type="button" data-nav="reader" aria-current="false">Source reader</button><button type="button" data-nav="literature" aria-current="false">Literature table</button><button type="button" data-nav="claim" aria-current="false">Claim check</button><button type="button" data-nav="report" aria-current="false">Report builder</button><button type="button" data-nav="outline" aria-current="false">Outline</button><button type="button" data-nav="citations" aria-current="false">Citations</button><button type="button" data-nav="collections" aria-current="false">Collections</button><button type="button" data-nav="threads" aria-current="false">Threads</button><button type="button" data-nav="prompts" aria-current="false">Prompt library</button><button type="button" data-nav="models" aria-current="false">Models</button><button type="button" data-nav="files" aria-current="false">Files & PDFs</button><button type="button" data-nav="tables" aria-current="false">Data tables</button><button type="button" data-nav="charts" aria-current="false">Charts</button><button type="button" data-nav="watch" aria-current="false">Watch alerts</button><button type="button" data-nav="team" aria-current="false">Team review</button><button type="button" data-nav="usage" aria-current="false">Usage</button><button type="button" data-nav="billing" aria-current="false">Billing</button><button type="button" data-nav="apikeys" aria-current="false">API keys</button><button type="button" data-nav="workspace" aria-current="false">Workspace</button><button type="button" data-nav="settings" aria-current="false">Settings & background</button><button type="button" data-nav="pricing" aria-current="false">Kit pricing</button></nav><section class="sd-screen sd-on" id="screen-research"><div class="sd-desk">
+    <aside class="sd-rail"><h3>Dossier index</h3><button type="button" class="sd-thread" data-thread="Does sleep improve memory?"><strong>Does sleep improve memory?</strong><span>6 sources · today</span></button><button type="button" class="sd-thread" data-thread="Dhaka commute patterns"><strong>Dhaka commute patterns</strong><span>4 sources · yesterday</span></button><button type="button" class="sd-thread" data-thread="Trust in cited AI answers"><strong>Trust in cited AI answers</strong><span>8 sources · Mon</span></button><button type="button" class="sd-thread" data-thread="Screening papers with AI"><strong>Screening papers with AI</strong><span>5 sources · Sun</span></button>
+    <button type="button" class="sd-btn sd-btn-main sd-btn-small" id="sd-new-thread">+ New research</button>
+    <p class="sd-note">Demo answers are simulated in your browser. Connect your own AI API for real research.</p></aside>
+    <article class="sd-sheet"><span class="sd-kicker">Research desk</span>
+    <h2>Ask. Verify. <em>Cite.</em></h2>
+    <p class="sd-lede">A cited research chat for analysts, students and product teams. Every claim in the answer
+    points to a numbered source in the margin — tap a marker to read it.</p>
+    <div class="sd-row"><label>Model <select id="sd-model">
+      <option>SONDHAN Deep</option><option>SONDHAN Fast</option><option>SONDHAN Papers</option></select></label>
+      <span class="sd-chip sd-chip-sage">Citations on</span> <span class="sd-chip sd-chip-butter">Web + files</span></div>
+    <form class="sd-askbox" id="sd-ask-form"><input id="sd-ask-input" placeholder="Ask a research question…"
+      value="Does sleep improve memory consolidation?" aria-label="Research question">
+      <button type="button" class="sd-btn sd-btn-main" type=submit>Ask</button></form>
+    <div class="sd-suggest">
+      <button type="button" data-suggest="How do citations change trust in AI answers?">Trust in cited answers</button>
+      <button type="button" data-suggest="How should I screen 120 papers for a review?">Screening papers</button>
+      <button type="button" data-suggest="What did the Dhaka commuter survey find?">Commuter survey</button></div>
+    <div class="sd-thinking" id="sd-thinking"><span>Reading sources…</span><span>Checking claims…</span><span>Writing with citations…</span></div>
+    <div class="sd-answer" id="sd-answer" aria-live="polite">
+      <p><strong>Short answer:</strong> yes — the review evidence links deep sleep with stronger memory
+      consolidation <button type="button" class="sd-cite" data-read-source="S1">[S1]</button>, and readers trust
+      an answer more when each claim carries a checkable source
+      <button type="button" class="sd-cite" data-read-source="S2">[S2]</button>.</p>
+      <p>Ask above and SONDHAN will stream a simulated, cited answer here.</p></div>
+    <div class="sd-row"><button type="button" class="sd-btn " id="sd-attach">Attach file</button><span id="sd-attach-state">No file attached</span>
+    <button type="button" class="sd-btn sd-btn-ghost" id="sd-copy-answer">Copy answer</button><button type="button" class="sd-btn sd-btn-ghost" data-goto="report">Save to report</button></div>
+    </article>
+    <aside class="sd-margin"><h3>Margin sources</h3><article class="sd-source" data-search="sleep and memory consolidation: a review paper peer-reviewed">
+        <div class="sd-sourcenum">S1</div><div><strong>Sleep and memory consolidation: a review</strong><p>Journal of Sleep Research · 2024</p>
+        <span class="sd-chip ">Paper</span> <span class="sd-chip sd-chip-sage">Peer-reviewed</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S1">Read</button></article><article class="sd-source" data-search="how cited answers change trust in ai tools web editorial">
+        <div class="sd-sourcenum">S2</div><div><strong>How cited answers change trust in AI tools</strong><p>Research Weekly · 2026</p>
+        <span class="sd-chip ">Web</span> <span class="sd-chip sd-chip-sage">Editorial</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S2">Read</button></article><article class="sd-source" data-search="screening literature with language models paper peer-reviewed">
+        <div class="sd-sourcenum">S3</div><div><strong>Screening literature with language models</strong><p>Methods in Evidence · 2025</p>
+        <span class="sd-chip ">Paper</span> <span class="sd-chip sd-chip-sage">Peer-reviewed</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S3">Read</button></article><article class="sd-source" data-search="dhaka commuter survey — raw notes.pdf file private file">
+        <div class="sd-sourcenum">S4</div><div><strong>Dhaka commuter survey — raw notes.pdf</strong><p>Your upload · 42 pages</p>
+        <span class="sd-chip ">File</span> <span class="sd-chip sd-chip-sage">Private file</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S4">Read</button></article><article class="sd-source" data-search="a field guide to checking a claim web editorial">
+        <div class="sd-sourcenum">S5</div><div><strong>A field guide to checking a claim</strong><p>Verification Notes · 2026</p>
+        <span class="sd-chip ">Web</span> <span class="sd-chip sd-chip-sage">Editorial</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S5">Read</button></article><article class="sd-source" data-search="citation styles and reader confidence paper peer-reviewed">
+        <div class="sd-sourcenum">S6</div><div><strong>Citation styles and reader confidence</strong><p>Publishing Studies · 2023</p>
+        <span class="sd-chip ">Paper</span> <span class="sd-chip sd-chip-sage">Peer-reviewed</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S6">Read</button></article></aside></div></section><section class="sd-screen" id="screen-deeprun"><article class="sd-sheet"><span class="sd-kicker">Deep research run</span>
+    <h2>One question, <em>a full run.</em></h2>
+    <p class="sd-lede">Watch a multi-step run plan, search, screen and write — with the evidence trail kept.</p>
+    <form class="sd-askbox" id="sd-deep-form"><input id="sd-deep-input" value="What helps students remember what they study?"
+    aria-label="Deep research question"><button type="button" class="sd-btn sd-btn-main" type=submit>Start run</button></form>
+    <div class="sd-grid"><section class="sd-card"><h3>Run plan</h3><ol class="sd-steps" id="sd-run-steps"><li data-n="1" class="sd-done" data-step>Split the question into sub-questions</li><li data-n="2" class="sd-done" data-step>Search papers, web and your files</li><li data-n="3" class="" data-step>Screen and rank the evidence</li><li data-n="4" class="" data-step>Check each claim against its source</li><li data-n="5" class="" data-step>Write the cited report</li></ol>
+    <div class="sd-row"><button type="button" class="sd-btn " id="sd-run-advance">Advance step</button><span id="sd-run-state">Step 3 of 5 ready</span></div></section>
+    <section class="sd-card"><h3>Evidence so far</h3><div class="sd-bignum" id="sd-evidence-n">18</div>
+    <p>sources kept from 64 screened. Inclusion rate 18 ÷ 64 = 28%.</p>
+    <div class="sd-meter"><i style="width:28%"></i></div>
+    <button type="button" class="sd-btn sd-btn-ghost" data-goto="literature">Open literature table</button></section></div></article></section><section class="sd-screen" id="screen-sources"><article class="sd-sheet"><span class="sd-kicker">Sources library</span>
+    <h2>Every source, <em>accounted for.</em></h2>
+    <p class="sd-lede">48 sources in this workspace: 20 papers + 16 web pages + 12 files = 48.</p>
+    <div class="sd-row"><input class="sd-search" data-filter="sd-source-list" placeholder="Search sources…" aria-label="Search sources">
+    <select id="sd-source-kind"><option value="">All kinds</option><option>Paper</option><option>Web</option><option>File</option></select></div>
+    <div id="sd-source-list"><article class="sd-source" data-search="sleep and memory consolidation: a review paper peer-reviewed">
+        <div class="sd-sourcenum">S1</div><div><strong>Sleep and memory consolidation: a review</strong><p>Journal of Sleep Research · 2024</p>
+        <span class="sd-chip ">Paper</span> <span class="sd-chip sd-chip-sage">Peer-reviewed</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S1">Read</button></article><article class="sd-source" data-search="how cited answers change trust in ai tools web editorial">
+        <div class="sd-sourcenum">S2</div><div><strong>How cited answers change trust in AI tools</strong><p>Research Weekly · 2026</p>
+        <span class="sd-chip ">Web</span> <span class="sd-chip sd-chip-sage">Editorial</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S2">Read</button></article><article class="sd-source" data-search="screening literature with language models paper peer-reviewed">
+        <div class="sd-sourcenum">S3</div><div><strong>Screening literature with language models</strong><p>Methods in Evidence · 2025</p>
+        <span class="sd-chip ">Paper</span> <span class="sd-chip sd-chip-sage">Peer-reviewed</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S3">Read</button></article><article class="sd-source" data-search="dhaka commuter survey — raw notes.pdf file private file">
+        <div class="sd-sourcenum">S4</div><div><strong>Dhaka commuter survey — raw notes.pdf</strong><p>Your upload · 42 pages</p>
+        <span class="sd-chip ">File</span> <span class="sd-chip sd-chip-sage">Private file</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S4">Read</button></article><article class="sd-source" data-search="a field guide to checking a claim web editorial">
+        <div class="sd-sourcenum">S5</div><div><strong>A field guide to checking a claim</strong><p>Verification Notes · 2026</p>
+        <span class="sd-chip ">Web</span> <span class="sd-chip sd-chip-sage">Editorial</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S5">Read</button></article><article class="sd-source" data-search="citation styles and reader confidence paper peer-reviewed">
+        <div class="sd-sourcenum">S6</div><div><strong>Citation styles and reader confidence</strong><p>Publishing Studies · 2023</p>
+        <span class="sd-chip ">Paper</span> <span class="sd-chip sd-chip-sage">Peer-reviewed</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S6">Read</button></article></div>
+    <form id="sd-add-source"><h3>Add a source</h3>
+    <label class="sd-field"><span>Title</span><input id="sd-src-title" placeholder="e.g. Evening light and sleep"></label>
+    <label class="sd-field"><span>Kind</span><select id="sd-src-kind"><option>Paper</option><option>Web</option><option>File</option></select></label>
+    <button type="button" class="sd-btn sd-btn-main" type=submit>Add source</button> <span id="sd-src-msg"></span></form></article></section><section class="sd-screen" id="screen-reader"><article class="sd-sheet"><span class="sd-kicker">Source reader</span>
+    <h2 id="sd-reader-title">Sleep and memory consolidation: a review</h2>
+    <p class="sd-lede" id="sd-reader-meta">Journal of Sleep Research · 2024 · Peer-reviewed</p>
+    <p>The review gathers studies on how deep sleep supports the move from short-term to long-term memory,
+    and notes where the evidence is strong, mixed or thin. SONDHAN highlights the exact passage behind
+    each citation so a reader can verify a claim in seconds.</p>
+    <p class="sd-note" id="sd-reader-quote">Highlighted passage: “Consolidation gains were largest after
+    uninterrupted deep sleep, and smaller after fragmented nights.”</p>
+    <div class="sd-row"><button type="button" class="sd-btn sd-btn-main" id="sd-cite-this">Cite this source</button>
+    <button type="button" class="sd-btn " data-goto="research">Ask about this source</button><button type="button" class="sd-btn sd-btn-ghost" data-goto="sources">Back to sources</button></div>
+    <p id="sd-reader-msg"></p></article></section><section class="sd-screen" id="screen-literature"><article class="sd-sheet"><span class="sd-kicker">Literature table</span>
+    <h2>Screened, <em>not guessed.</em></h2>
+    <p class="sd-lede">120 papers screened: 36 included (30%) and 84 excluded. Click a column heading to sort.</p>
+    <div class="sd-row"><input class="sd-search" data-filter="sd-lit-body" placeholder="Filter papers…" aria-label="Filter papers">
+    <select id="sd-lit-status"><option value="">All decisions</option><option>Included</option><option>Excluded</option></select></div>
+    <table class="sd-table"><thead><tr><th data-sort="0">Paper</th><th data-sort="1">Authors</th>
+    <th data-sort="2">Year</th><th data-sort="3">Decision</th><th data-sort="4">Evidence</th></tr></thead>
+    <tbody id="sd-lit-body"><tr data-search="sleep and memory consolidation rahman et al. included"><td>Sleep and memory consolidation</td><td>Rahman et al.</td><td>2024</td><td><span class="sd-chip sd-chip-sage">Included</span></td><td>Strong</td></tr><tr data-search="naps and afternoon recall chen &amp; osei included"><td>Naps and afternoon recall</td><td>Chen &amp; Osei</td><td>2023</td><td><span class="sd-chip sd-chip-sage">Included</span></td><td>Moderate</td></tr><tr data-search="caffeine timing and deep sleep novak excluded"><td>Caffeine timing and deep sleep</td><td>Novak</td><td>2025</td><td><span class="sd-chip sd-chip-rust">Excluded</span></td><td>Weak</td></tr><tr data-search="light exposure before bed garcia et al. included"><td>Light exposure before bed</td><td>Garcia et al.</td><td>2024</td><td><span class="sd-chip sd-chip-sage">Included</span></td><td>Strong</td></tr><tr data-search="weekend catch-up sleep ito excluded"><td>Weekend catch-up sleep</td><td>Ito</td><td>2022</td><td><span class="sd-chip sd-chip-rust">Excluded</span></td><td>Moderate</td></tr><tr data-search="exercise and sleep quality mensah et al. included"><td>Exercise and sleep quality</td><td>Mensah et al.</td><td>2025</td><td><span class="sd-chip sd-chip-sage">Included</span></td><td>Strong</td></tr></tbody></table></article></section><section class="sd-screen" id="screen-claim"><article class="sd-sheet"><span class="sd-kicker">Claim check</span>
+    <h2>Does the source <em>really say that?</em></h2>
+    <form id="sd-claim-form"><label class="sd-field"><span>Claim to check</span><input id="sd-claim-input" value="Deep sleep improves memory consolidation"></label>
+    <label class="sd-field"><span>Check against</span><select id="sd-claim-src"><option value="S1">S1 · Sleep review</option><option value="S2">S2 · Trust in cited answers</option><option value="S5">S5 · Field guide to checking a claim</option></select></label>
+    <button type="button" class="sd-btn sd-btn-main" type=submit>Check claim</button></form>
+    <div class="sd-answer" id="sd-claim-result"><p>Verdict will appear here with the supporting passage.</p></div></article></section><section class="sd-screen" id="screen-report"><article class="sd-sheet"><span class="sd-kicker">Report builder</span>
+    <h2>From answers <em>to a report.</em></h2>
+    <div class="sd-grid"><section class="sd-card"><h3>Sections</h3><ol class="sd-steps" id="sd-report-sections"><li data-n="1"><strong>Summary</strong> <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-remove-section class=sd-btn-small>Remove</button></li><li data-n="2"><strong>What the evidence says</strong> <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-remove-section class=sd-btn-small>Remove</button></li><li data-n="3"><strong>Where sources disagree</strong> <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-remove-section class=sd-btn-small>Remove</button></li><li data-n="4"><strong>Open questions</strong> <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-remove-section class=sd-btn-small>Remove</button></li></ol>
+    <form id="sd-add-section" class="sd-row"><input class="sd-search" id="sd-section-input" placeholder="New section title">
+    <button type="button" class="sd-btn " type=submit>Add</button></form></section>
+    <section class="sd-card"><h3>Export</h3><p>Citations travel with the text. Choose a style in Citations first.</p>
+    <div class="sd-row"><button type="button" class="sd-btn sd-btn-main" id="sd-copy-report">Copy report text</button>
+    <button type="button" class="sd-btn sd-btn-ghost" data-goto="citations">Citation styles</button></div><p id="sd-report-msg"></p></section></div></article></section><section class="sd-screen" id="screen-outline"><article class="sd-sheet"><span class="sd-kicker">Outline</span>
+    <h2>Plan before <em>you write.</em></h2>
+    <div class="sd-grid">
+    <section class="sd-card "><h3>1 · Question</h3>What exactly are we trying to learn, and for whom?</section>
+    <section class="sd-card "><h3>2 · Evidence</h3>Which sources answer it, and how strong is each one?</section>
+    <section class="sd-card "><h3>3 · Disagreement</h3>Where do sources conflict, and what would settle it?</section>
+    <section class="sd-card "><h3>4 · Answer</h3>The cited conclusion, with limits stated plainly.</section></div>
+    <form id="sd-outline-form"><label class="sd-field"><span>Your research question</span><input id="sd-outline-q" value="Does sleep improve memory?"></label>
+    <button type="button" class="sd-btn sd-btn-main" type=submit>Draft outline</button></form>
+    <div class="sd-answer" id="sd-outline-out"><p>Your outline will appear here.</p></div></article></section><section class="sd-screen" id="screen-citations"><article class="sd-sheet"><span class="sd-kicker">Citations manager</span>
+    <h2>One source, <em>every style.</em></h2>
+    <div class="sd-row"><label>Style <select id="sd-cite-style"><option>APA</option><option>MLA</option><option>Chicago</option></select></label>
+    <button type="button" class="sd-btn sd-btn-main" id="sd-copy-bib">Copy bibliography</button></div>
+    <div class="sd-answer" id="sd-bib"></div>
+    <p class="sd-note">Styles reformat the same six margin sources — nothing is invented.</p></article></section><section class="sd-screen" id="screen-collections"><article class="sd-sheet"><span class="sd-kicker">Collections</span>
+    <h2>Research, <em>shelved neatly.</em></h2><div class="sd-grid" id="sd-collections"><section class="sd-card "><h3>Sleep &amp; memory</h3><p>12 sources</p><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-goto="sources">Open</button></section><section class="sd-card "><h3>Dhaka mobility</h3><p>9 sources</p><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-goto="sources">Open</button></section><section class="sd-card "><h3>Trust &amp; verification</h3><p>15 sources</p><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-goto="sources">Open</button></section></div>
+    <form id="sd-add-collection" class="sd-row"><input class="sd-search" id="sd-collection-input" placeholder="New collection name">
+    <button type="button" class="sd-btn sd-btn-main" type=submit>Create collection</button></form></article></section><section class="sd-screen" id="screen-threads"><article class="sd-sheet"><span class="sd-kicker">Threads</span>
+    <h2>Every thread, <em>findable.</em></h2>
+    <div class="sd-row"><input class="sd-search" data-filter="sd-thread-list" placeholder="Search threads…" aria-label="Search threads">
+    <button type="button" class="sd-btn sd-btn-main" id="sd-new-thread-2">+ New thread</button></div>
+    <div id="sd-thread-list"><article class="sd-source" data-search="does sleep improve memory?"><div class="sd-sourcenum">✦</div>
+      <div><strong>Does sleep improve memory?</strong><p>6 sources · today</p></div>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-pin class=sd-btn-small>Pin</button>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-delete-row class=sd-btn-small>Delete</button></article><article class="sd-source" data-search="dhaka commute patterns"><div class="sd-sourcenum">✦</div>
+      <div><strong>Dhaka commute patterns</strong><p>4 sources · yesterday</p></div>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-pin class=sd-btn-small>Pin</button>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-delete-row class=sd-btn-small>Delete</button></article><article class="sd-source" data-search="trust in cited ai answers"><div class="sd-sourcenum">✦</div>
+      <div><strong>Trust in cited AI answers</strong><p>8 sources · Monday</p></div>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-pin class=sd-btn-small>Pin</button>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-delete-row class=sd-btn-small>Delete</button></article><article class="sd-source" data-search="screening papers with ai"><div class="sd-sourcenum">✦</div>
+      <div><strong>Screening papers with AI</strong><p>5 sources · Sunday</p></div>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-pin class=sd-btn-small>Pin</button>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-delete-row class=sd-btn-small>Delete</button></article></div></article></section><section class="sd-screen" id="screen-prompts"><article class="sd-sheet"><span class="sd-kicker">Prompt library</span>
+    <h2>Good questions, <em>kept.</em></h2><div id="sd-prompt-list"><article class="sd-source" data-search="evidence brief"><div><strong>Evidence brief</strong>
+      <p>Summarise what the sources agree and disagree on, with citations.</p></div><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-use-prompt="Summarise what the sources agree and disagree on, with citations." class=sd-btn-small>Use</button>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-delete-row class=sd-btn-small>Delete</button></article><article class="sd-source" data-search="methods check"><div><strong>Methods check</strong>
+      <p>How was this study run, and what are its limits?</p></div><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-use-prompt="How was this study run, and what are its limits?" class=sd-btn-small>Use</button>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-delete-row class=sd-btn-small>Delete</button></article><article class="sd-source" data-search="plain-language answer"><div><strong>Plain-language answer</strong>
+      <p>Explain the finding for a non-specialist reader.</p></div><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-use-prompt="Explain the finding for a non-specialist reader." class=sd-btn-small>Use</button>
+      <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-delete-row class=sd-btn-small>Delete</button></article></div>
+    <form id="sd-add-prompt"><label class="sd-field"><span>Prompt title</span><input id="sd-prompt-title"></label>
+    <label class="sd-field"><span>Prompt text</span><input id="sd-prompt-text"></label><button type="button" class="sd-btn sd-btn-main" type=submit>Save prompt</button>
+    <span id="sd-prompt-msg"></span></form></article></section><section class="sd-screen" id="screen-models"><article class="sd-sheet"><span class="sd-kicker">Models</span>
+    <h2>Pick the mind <em>for the job.</em></h2><div class="sd-grid"><section class="sd-card "><h3>SONDHAN Deep</h3><p>Multi-step runs with screening and claim checks.</p><span class="sd-chip sd-chip-sage">Best for reports</span><div class='sd-row'><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-use-model="SONDHAN Deep">Use model</button></div></section><section class="sd-card "><h3>SONDHAN Fast</h3><p>Quick cited answers from the top sources.</p><span class="sd-chip sd-chip-sage">Best for daily questions</span><div class='sd-row'><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-use-model="SONDHAN Fast">Use model</button></div></section><section class="sd-card "><h3>SONDHAN Papers</h3><p>Literature-first, peer-reviewed sources ranked first.</p><span class="sd-chip sd-chip-sage">Best for reviews</span><div class='sd-row'><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-use-model="SONDHAN Papers">Use model</button></div></section></div>
+    <p id="sd-model-msg">Current model: SONDHAN Deep</p></article></section><section class="sd-screen" id="screen-files"><article class="sd-sheet"><span class="sd-kicker">Files & PDFs</span>
+    <h2>Chat with <em>your documents.</em></h2>
+    <p class="sd-lede">Answers cite the exact page. Files stay private to your workspace.</p>
+    <div class="sd-row"><input class="sd-search" data-filter="sd-file-list" placeholder="Search files…" aria-label="Search files">
+    <button type="button" class="sd-btn sd-btn-main" id="sd-attach-2">Attach a file</button><span id="sd-file-state"></span></div>
+    <div id="sd-file-list"><article class="sd-source" data-search="dhaka commuter survey — raw notes.pdf"><div class="sd-sourcenum">▤</div><div><strong>Dhaka commuter survey — raw notes.pdf</strong><p>42 pages · indexed</p></div><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-goto=research>Ask</button></article><article class="sd-source" data-search="sleep review highlights.pdf"><div class="sd-sourcenum">▤</div><div><strong>Sleep review highlights.pdf</strong><p>18 pages · indexed</p></div><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-goto=research>Ask</button></article><article class="sd-source" data-search="interview transcripts.docx"><div class="sd-sourcenum">▤</div><div><strong>Interview transcripts.docx</strong><p>9 pages · indexed</p></div><button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-goto=research>Ask</button></article></div></article></section><section class="sd-screen" id="screen-tables"><article class="sd-sheet"><span class="sd-kicker">Data tables</span>
+    <h2>Numbers pulled <em>from the papers.</em></h2>
+    <p class="sd-lede">Extracted values keep a link back to their source. Click a heading to sort.</p>
+    <table class="sd-table"><thead><tr><th data-sort="0">Condition</th><th data-sort="1">Measure</th>
+    <th data-sort="2">Effect</th></tr></thead><tbody id="sd-data-body"><tr><td>Deep sleep</td><td>Memory gain</td><td>+18%</td></tr><tr><td>Fragmented sleep</td><td>Memory gain</td><td>+4%</td></tr><tr><td>Afternoon nap</td><td>Recall</td><td>+9%</td></tr><tr><td>Late caffeine</td><td>Deep sleep</td><td>−12%</td></tr></tbody></table>
+    <div class="sd-row"><button type="button" class="sd-btn sd-btn-main" id="sd-copy-csv">Copy table as CSV</button><span id="sd-csv-msg"></span></div></article></section><section class="sd-screen" id="screen-charts"><article class="sd-sheet"><span class="sd-kicker">Charts</span>
+    <h2>Research activity, <em>at a glance.</em></h2>
+    <div class="sd-row"><label>Period <select id="sd-chart-period"><option value="week">This week</option>
+    <option value="month">This month</option></select></label><span id="sd-chart-total"></span></div>
+    <div class="sd-bars" id="sd-chart-bars"></div>
+    <p class="sd-note">Week: 40 + 55 + 48 + 62 + 70 + 35 + 30 = 340 questions.
+    Month: 1,200 + 1,350 + 1,280 + 1,470 = 5,300 questions.</p></article></section><section class="sd-screen" id="screen-watch"><article class="sd-sheet"><span class="sd-kicker">Watch alerts</span>
+    <h2>New evidence, <em>as it lands.</em></h2>
+    <label class="sd-switchrow"><span>Watch: sleep and memory — new papers weekly</span><input type="checkbox" data-persist="watch-sleep" checked><i></i></label>
+    <label class="sd-switchrow"><span>Watch: trust in cited AI answers</span><input type="checkbox" data-persist="watch-trust" checked><i></i></label>
+    <label class="sd-switchrow"><span>Watch: Dhaka mobility studies</span><input type="checkbox" data-persist="watch-dhaka" ><i></i></label>
+    <form id="sd-add-watch" class="sd-row"><input class="sd-search" id="sd-watch-input" placeholder="Watch a new topic…">
+    <button type="button" class="sd-btn sd-btn-main" type=submit>Add watch</button></form><div id="sd-watch-list"></div></article></section><section class="sd-screen" id="screen-team"><article class="sd-sheet"><span class="sd-kicker">Team review</span>
+    <h2>Check each other’s <em>citations.</em></h2>
+    <div id="sd-comments">
+    <article class="sd-source"><div><strong>Nusrat</strong><p>S1 supports the summary claim. S2 is editorial — label it as such.</p></div></article>
+    <article class="sd-source"><div><strong>Arif</strong><p>Agreed. Added the limit about fragmented sleep.</p></div></article></div>
+    <form id="sd-add-comment" class="sd-row"><input class="sd-search" id="sd-comment-input" placeholder="Add a review comment…">
+    <button type="button" class="sd-btn sd-btn-main" type=submit>Comment</button></form>
+    <form id="sd-invite"><label class="sd-field"><span>Invite a reviewer by email</span><input id="sd-invite-email" placeholder="name@team.example"></label>
+    <button type="button" class="sd-btn " type=submit>Send invite</button> <span id="sd-invite-msg"></span></form></article></section><section class="sd-screen" id="screen-usage"><article class="sd-sheet"><span class="sd-kicker">Usage</span>
+    <h2>Deep runs, <em>counted honestly.</em></h2>
+    <div class="sd-grid">
+    <section class="sd-card "><h3>Deep runs used</h3><div class="sd-bignum">240</div><p>180 research + 60 literature = 240 of 300 runs.</p><div class="sd-meter"><i style="width:80%"></i></div><p>80% used · 60 runs left.</p></section>
+    <section class="sd-card "><h3>Sources indexed</h3><div class="sd-bignum">48</div><p>20 papers + 16 web pages + 12 files = 48.</p></section>
+    <section class="sd-card "><h3>Questions asked</h3><div class="sd-bignum">340</div><p>This week: 40+55+48+62+70+35+30 = 340.</p></section>
+    </div></article></section><section class="sd-screen" id="screen-billing"><article class="sd-sheet"><span class="sd-kicker">Billing</span>
+    <h2>Simple pricing, <em>exact maths.</em></h2>
+    <div class="sd-row"><span>Monthly</span><label class="sd-switchrow" style="border:0;padding:0">
+    <input type="checkbox" id="sd-billing-yearly"><i></i></label><span>Yearly</span></div>
+    <div class="sd-price" id="sd-billing-price">$24<span style="font-size:18px">/month</span></div>
+    <p id="sd-billing-note">Monthly billing. Switch to yearly to save.</p>
+    <p class="sd-note">Demo billing only — no payment is taken in this preview.</p></article></section><section class="sd-screen" id="screen-apikeys"><article class="sd-sheet"><span class="sd-kicker">API keys</span>
+    <h2>Build research <em>into your product.</em></h2>
+    <div id="sd-key-list"><article class="sd-source"><div><strong>Production key</strong>
+    <p>sd_live_••••••••4f2a · created for the demo workspace</p></div>
+    <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-delete-row class=sd-btn-small>Revoke</button></article></div>
+    <div class="sd-row"><button type="button" class="sd-btn sd-btn-main" id="sd-gen-key">Generate new key</button><span id="sd-key-msg"></span></div>
+    <p class="sd-note">Demo keys are generated locally and never sent anywhere.</p></article></section><section class="sd-screen" id="screen-workspace"><article class="sd-sheet"><span class="sd-kicker">Workspace</span>
+    <h2>One desk, <em>the whole team.</em></h2>
+    <label class="sd-field"><span>Workspace name</span><input id="sd-ws-name" value="SONDHAN Research Desk"></label>
+    <div class="sd-row"><button type="button" class="sd-btn sd-btn-main" id="sd-ws-save">Save name</button><span id="sd-ws-msg"></span></div>
+    <h3>Members</h3><article class="sd-source"><div><strong>You</strong><p>Owner</p></div></article><article class="sd-source"><div><strong>Nusrat</strong><p>Reviewer</p></div></article><article class="sd-source"><div><strong>Arif</strong><p>Researcher</p></div></article></article></section><section class="sd-screen" id="screen-settings"><article class="sd-sheet"><span class="sd-kicker">Settings & background</span>
+    <h2>Make the desk <em>yours.</em></h2>
+    <h3>Background customiser</h3>
+    <div class="sd-bgswatches"><button type="button" data-bg="#FAF3E7" style="background:#FAF3E7" aria-label="Background sand"></button><button type="button" data-bg="#DCE8D4" style="background:#DCE8D4" aria-label="Background sage"></button><button type="button" data-bg="#DCE9F2" style="background:#DCE9F2" aria-label="Background sky"></button><button type="button" data-bg="#F7E3D7" style="background:#F7E3D7" aria-label="Background clay"></button><button type="button" data-bg="#26201A" style="background:#26201A" aria-label="Background ink"></button></div>
+    <label class="sd-field"><span>Or upload your own photo / avatar background</span><input type="file" id="sd-bg-upload" accept="image/*"></label>
+    <div class="sd-row"><button type="button" class="sd-btn sd-btn-ghost" id="sd-bg-clear">Clear background</button><span id="sd-bg-msg"></span></div>
+    <h3>Preferences</h3>
+    <label class="sd-switchrow"><span>Always show citations</span><input type="checkbox" data-persist="pref-citations" checked><i></i></label>
+    <label class="sd-switchrow"><span>Rank peer-reviewed sources first</span><input type="checkbox" data-persist="pref-papers" checked><i></i></label>
+    <label class="sd-switchrow"><span>Email me watch alerts</span><input type="checkbox" data-persist="pref-alerts" ><i></i></label>
+    <label class="sd-switchrow"><span>Reduce motion</span><input type="checkbox" data-persist="pref-motion" ><i></i></label>
+    <h3>Help & privacy</h3>
+    <div class="sd-row"><input class="sd-search" id="sd-help-q" placeholder="Search help… e.g. citations">
+    <button type="button" class="sd-btn " id="sd-help-btn">Search</button></div><p id="sd-help-out">Demo replies are simulated locally; nothing is sent anywhere.
+    The buyer connects their own AI API before real use.</p></article></section><section class="sd-screen" id="screen-pricing"><article class="sd-sheet"><span class="sd-kicker">Kit pricing</span>
+    <h2>SONDHAN, <em>ready to build on.</em></h2>
+    <div class="sd-grid">
+    <section class="sd-card "><h3>This UI kit</h3><div class="sd-price" id="sd-kit-price">$87.20</div><p>List $109 with Launch Offer −20% applied in the shop. 32 screens: 24 web + 8 app.</p></section>
+    <section class="sd-card "><h3>What is inside</h3><p>Research desk, deep runs, sources, literature table, claim check, report builder, citations, collections, prompts, models, files, tables, charts, watch alerts, team review, usage, billing, API keys, workspace, settings with background customiser — plus the mobile app.</p></section>
+    <section class="sd-card "><h3>Honest notes</h3><p>Demo answers are simulated in the browser; connect your own AI API. Figma file in preparation — not bundled yet. No fake reviews.</p></section>
+    </div>
+    <form id="sd-checkout"><label class="sd-field"><span>Coupon code</span><input id="sd-coupon" placeholder="Try SONDHAN10"></label>
+    <div class="sd-row"><button type="button" class="sd-btn " id="sd-apply-coupon">Apply coupon</button><span id="sd-coupon-msg"></span></div>
+    <label class="sd-field"><span>Email for delivery</span><input id="sd-checkout-email" placeholder="you@example.com"></label>
+    <label class="sd-field"><span>Demo one-time code (shown for the demo: 438438)</span><input id="sd-checkout-otp" placeholder="6-digit code"></label>
+    <button type="button" class="sd-btn sd-btn-main" type=submit>Demo checkout</button> <span id="sd-checkout-msg"></span></form>
+    <p class="sd-note">Demo checkout only — no payment is taken here.</p></article></section></main>
+<main id="sd-app" class="sd-hidden"><div class="sd-phone"><section class="sd-appscreen sd-on" id="app-ask" aria-label="Ask"><span class="sd-kicker">SONDHAN app</span><h2>Ask. Verify. Cite.</h2>
+    <div id="sd-app-chat"><div class="sd-bubble">Does sleep improve memory?</div>
+    <div class="sd-bubble sd-bubble-ai">Yes — deep sleep supports consolidation
+    <button type="button" class="sd-cite" data-app-goto="appsources">[S1]</button>, and cited claims earn more trust
+    <button type="button" class="sd-cite" data-app-goto="appsources">[S2]</button>.</div></div>
+    <form class="sd-askbox" id="sd-app-ask"><input id="sd-app-input" placeholder="Ask anything…" aria-label="Ask in app">
+    <button type="button" class="sd-btn sd-btn-main" type=submit>Ask</button></form>
+    <div class="sd-suggest"><button type="button" data-app-suggest="Screen my papers">Screen my papers</button>
+    <button type="button" data-app-suggest="Check this claim">Check this claim</button></div></section><section class="sd-appscreen" id="app-appreport" aria-label="Report"><span class="sd-kicker">Report</span><h2>Sleep & memory brief</h2>
+    <p><strong>Summary.</strong> Deep sleep supports memory consolidation [S1].</p>
+    <p><strong>Disagreement.</strong> Nap effects are smaller and mixed [S3].</p>
+    <button type="button" class="sd-btn sd-btn-main" id="sd-app-copy-report">Copy report</button> <span id="sd-app-report-msg"></span></section><section class="sd-appscreen" id="app-appsources" aria-label="Sources"><span class="sd-kicker">Sources</span><h2>Margin, in pocket.</h2><article class="sd-source" data-search="sleep and memory consolidation: a review paper peer-reviewed">
+        <div class="sd-sourcenum">S1</div><div><strong>Sleep and memory consolidation: a review</strong><p>Journal of Sleep Research · 2024</p>
+        <span class="sd-chip ">Paper</span> <span class="sd-chip sd-chip-sage">Peer-reviewed</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S1">Read</button></article><article class="sd-source" data-search="how cited answers change trust in ai tools web editorial">
+        <div class="sd-sourcenum">S2</div><div><strong>How cited answers change trust in AI tools</strong><p>Research Weekly · 2026</p>
+        <span class="sd-chip ">Web</span> <span class="sd-chip sd-chip-sage">Editorial</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S2">Read</button></article><article class="sd-source" data-search="screening literature with language models paper peer-reviewed">
+        <div class="sd-sourcenum">S3</div><div><strong>Screening literature with language models</strong><p>Methods in Evidence · 2025</p>
+        <span class="sd-chip ">Paper</span> <span class="sd-chip sd-chip-sage">Peer-reviewed</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S3">Read</button></article><article class="sd-source" data-search="dhaka commuter survey — raw notes.pdf file private file">
+        <div class="sd-sourcenum">S4</div><div><strong>Dhaka commuter survey — raw notes.pdf</strong><p>Your upload · 42 pages</p>
+        <span class="sd-chip ">File</span> <span class="sd-chip sd-chip-sage">Private file</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S4">Read</button></article><article class="sd-source" data-search="a field guide to checking a claim web editorial">
+        <div class="sd-sourcenum">S5</div><div><strong>A field guide to checking a claim</strong><p>Verification Notes · 2026</p>
+        <span class="sd-chip ">Web</span> <span class="sd-chip sd-chip-sage">Editorial</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S5">Read</button></article><article class="sd-source" data-search="citation styles and reader confidence paper peer-reviewed">
+        <div class="sd-sourcenum">S6</div><div><strong>Citation styles and reader confidence</strong><p>Publishing Studies · 2023</p>
+        <span class="sd-chip ">Paper</span> <span class="sd-chip sd-chip-sage">Peer-reviewed</span></div>
+        <button type="button" class="sd-btn sd-btn-ghost" data-read-source="S6">Read</button></article></section><section class="sd-appscreen" id="app-applibrary" aria-label="Library"><span class="sd-kicker">Library</span><h2>Collections</h2>
+    <section class="sd-card "><h3>Sleep &amp; memory</h3><p>12 sources</p></section><section class="sd-card "><h3>Dhaka mobility</h3><p>9 sources</p></section>
+    <section class="sd-card "><h3>Trust &amp; verification</h3><p>15 sources</p></section></section><section class="sd-appscreen" id="app-appalerts" aria-label="Alerts"><span class="sd-kicker">Alerts</span><h2>Watching for you</h2>
+    <label class="sd-switchrow"><span>Sleep &amp; memory — weekly</span><input type="checkbox" data-persist="app-watch-sleep" checked><i></i></label>
+    <label class="sd-switchrow"><span>Trust in cited answers</span><input type="checkbox" data-persist="app-watch-trust" checked><i></i></label>
+    <p class="sd-note">2 new papers matched “sleep and memory” this week.</p></section><section class="sd-appscreen" id="app-appsettings" aria-label="Settings"><span class="sd-kicker">Settings</span><h2>Your desk</h2>
+    <label class="sd-switchrow"><span>Always show citations</span><input type="checkbox" data-persist="app-citations" checked><i></i></label>
+    <label class="sd-switchrow"><span>Use dark theme</span><input type="checkbox" data-persist="app-dark-note" ><i></i></label>
+    <div class="sd-row"><button type="button" class="sd-btn " id="sd-app-theme">Toggle theme</button></div>
+    <p>Background presets and photo upload live in web Settings.</p></section><section class="sd-appscreen" id="app-appsaved" aria-label="Saved"><span class="sd-kicker">Saved</span><h2>Kept answers</h2>
+    <article class="sd-source"><div><strong>Sleep & memory brief</strong><p>6 sources · today</p></div>
+    <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-app-goto="appreport" class=sd-btn-small>Open</button></article>
+    <article class="sd-source"><div><strong>Commuter survey notes</strong><p>4 sources · yesterday</p></div>
+    <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-app-goto="appsources" class=sd-btn-small>Open</button></article></section><section class="sd-appscreen" id="app-appprofile" aria-label="Profile"><span class="sd-kicker">Profile</span><h2>Researcher</h2>
+    <p>240 of 300 deep runs used (80%) · 60 left.</p>
+    <div class="sd-meter"><i style="width:80%"></i></div>
+    <label class="sd-field"><span>Display name</span><input id="sd-profile-name" value="Researcher"></label>
+    <button type="button" class="sd-btn sd-btn-main" id="sd-profile-save">Save profile</button> <span id="sd-profile-msg"></span></section>
+<div class="sd-row" style="justify-content:center"><button type="button" data-app-tab="appreport">Report</button><button type="button" data-app-tab="appsaved">Saved</button><button type="button" data-app-tab="appprofile">Profile</button></div>
+<nav class="sd-apptabs" aria-label="App tabs"><button type="button" data-app-tab="ask" aria-current="page">Ask</button><button type="button" data-app-tab="appsources" aria-current="false">Sources</button><button type="button" data-app-tab="applibrary" aria-current="false">Library</button><button type="button" data-app-tab="appalerts" aria-current="false">Alerts</button><button type="button" data-app-tab="appsettings" aria-current="false">Settings</button></nav></div>
+<p style="text-align:center;color:var(--sd-faded)">Proper mobile app design — switch back to Web for the full desk.</p></main>
+<footer>SONDHAN সন্ধান · 32 screens (24 web + 8 app) · Demo answers simulated locally, buyer connects their own AI API ·
+Figma file in preparation · Launch Offer −20% in shop · Press Ctrl+K to ask.</footer>
+</div>
+<!-- CUSTOMIZE: removable crystal mascot (Blouver S signature) — delete this block to remove -->
+<svg class="sd-mascot" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L34 16 L20 38 L6 16 Z" fill="none"
+stroke="#BC5633" stroke-width="2"/><path d="M6 16 H34 M20 2 L14 16 L20 38 L26 16" fill="none" stroke="#7A6A58" stroke-width="1"/></svg>
+<div class="sd-toast" id="sd-toast" role="status"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const toast=m=>{const t=$('#sd-toast');t.textContent=m;t.classList.add('sd-on');setTimeout(()=>t.classList.remove('sd-on'),2600)};
+const store={get(k,d){try{const v=localStorage.getItem('sondhan-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('sondhan-'+k,JSON.stringify(v))}catch(e){}}};
+/* theme + background */
+function applyTheme(t){document.documentElement.dataset.theme=t;store.set('theme',t)}
+applyTheme(store.get('theme','light'));
+$('#sd-theme-btn').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+const appTheme=$('#sd-app-theme'); if(appTheme)appTheme.onclick=()=>$('#sd-theme-btn').click();
+function applyBg(v){document.body.style.backgroundImage=v?`url(${v})`:'none';
+ if(v&&v.startsWith('#')){document.body.style.backgroundImage='none';document.body.style.backgroundColor=v}
+ else document.body.style.backgroundColor='';}
+const savedBg=store.get('bg',''); if(savedBg)applyBg(savedBg);
+/* web/app switch */
+function setMode(m){$('#sd-web').classList.toggle('sd-hidden',m!=='web');
+ $('#sd-app').classList.toggle('sd-hidden',m!=='app');
+ $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));}
+$$('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+/* web nav */
+function goto(id){$$('.sd-screen').forEach(s=>s.classList.toggle('sd-on',s.id==='screen-'+id));
+ $$('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===id?'page':'false'));
+ window.scrollTo({top:0,behavior:'smooth'});}
+$$('[data-nav]').forEach(b=>b.onclick=()=>goto(b.dataset.nav));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)goto(g.dataset.goto);});
+/* app nav */
+function appGoto(id){$$('.sd-appscreen').forEach(s=>s.classList.toggle('sd-on',s.id==='app-'+id));
+ $$('[data-app-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.appTab===id?'page':'false'));}
+$$('[data-app-tab]').forEach(b=>b.onclick=()=>appGoto(b.dataset.appTab));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-app-goto]');if(g)appGoto(g.dataset.appGoto);});
+/* persisted toggles */
+$$('[data-persist]').forEach(t=>{const v=store.get(t.dataset.persist,null);if(v!==null)t.checked=v;
+ t.onchange=()=>{store.set(t.dataset.persist,t.checked);toast('Preference saved');};});
+/* filters */
+$$('[data-filter]').forEach(inp=>{inp.oninput=()=>{const q=inp.value.toLowerCase();
+ $$('#'+inp.dataset.filter+' [data-search]').forEach(el=>el.classList.toggle('sd-hidden',!el.dataset.search.includes(q)));};});
+const kindSel=$('#sd-source-kind'); if(kindSel)kindSel.onchange=()=>{
+ $$('#sd-source-list [data-search]').forEach(el=>el.classList.toggle('sd-hidden',
+  !!kindSel.value&&!el.dataset.search.includes(kindSel.value.toLowerCase())));};
+const litSel=$('#sd-lit-status'); if(litSel)litSel.onchange=()=>{
+ $$('#sd-lit-body tr').forEach(tr=>tr.classList.toggle('sd-hidden',
+  !!litSel.value&&!tr.dataset.search.includes(litSel.value.toLowerCase())));};
+/* table sort */
+$$('th[data-sort]').forEach(th=>th.onclick=()=>{const tb=th.closest('table').querySelector('tbody');
+ const i=+th.dataset.sort,rows=$$('tr',tb);
+ rows.sort((a,b)=>a.cells[i].textContent.localeCompare(b.cells[i].textContent,undefined,{numeric:true}));
+ rows.forEach(r=>tb.appendChild(r));toast('Sorted by '+th.textContent);});
+/* source reader */
+const SRC={S1:['Sleep and memory consolidation: a review','Journal of Sleep Research · 2024 · Peer-reviewed',
+ '“Consolidation gains were largest after uninterrupted deep sleep, and smaller after fragmented nights.”'],
+S2:['How cited answers change trust in AI tools','Research Weekly · 2026 · Editorial',
+ '“Readers rated cited answers as more trustworthy, especially when the source could be opened in one tap.”'],
+S3:['Screening literature with language models','Methods in Evidence · 2025 · Peer-reviewed',
+ '“Model-assisted screening cut review time while keeping inclusion decisions auditable.”'],
+S4:['Dhaka commuter survey — raw notes.pdf','Your upload · 42 pages · Private file',
+ '“Most respondents named travel time, not fare, as the hardest part of the commute.”'],
+S5:['A field guide to checking a claim','Verification Notes · 2026 · Editorial',
+ '“Open the source, find the sentence, and compare it word by word with the claim.”'],
+S6:['Citation styles and reader confidence','Publishing Studies · 2023 · Peer-reviewed',
+ '“A consistent citation style raised reader confidence even when content was unchanged.”']};
+let currentSource='S1';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-read-source]');if(!b)return;
+ const s=SRC[b.dataset.readSource];if(!s)return;currentSource=b.dataset.readSource;
+ $('#sd-reader-title').textContent=s[0];$('#sd-reader-meta').textContent=s[1];
+ $('#sd-reader-quote').textContent='Highlighted passage: '+s[2];goto('reader');});
+$('#sd-cite-this').onclick=()=>{$('#sd-reader-msg').textContent='Citation ['+currentSource+'] added to your report.';
+ toast('Citation added');};
+/* streaming simulated answer */
+function streamAnswer(q){const box=$('#sd-answer'),th=$('#sd-thinking');th.classList.add('sd-on');
+ const text='For “'+q+'”, the sources point the same way: state the claim plainly, show the evidence, '+
+ 'and name the limits. Deep sleep supports memory consolidation [S1], screening stays auditable when '+
+ 'decisions are recorded [S3], and readers trust answers they can verify [S2].';
+ setTimeout(()=>{th.classList.remove('sd-on');box.innerHTML='<p><strong>Answer:</strong> <span id="sd-stream"></span></p>'+
+ '<p>Simulated demo answer — connect your own AI API for real research.</p>';
+ const el=$('#sd-stream');let i=0;const words=text.split(' ');
+ const iv=setInterval(()=>{el.textContent=words.slice(0,++i).join(' ');
+  if(i>=words.length)clearInterval(iv);},28);},650);}
+$('#sd-ask-form').onsubmit=e=>{e.preventDefault();const q=$('#sd-ask-input').value.trim();
+ if(!q){toast('Type a question first');return}streamAnswer(q);};
+$$('[data-suggest]').forEach(b=>b.onclick=()=>{$('#sd-ask-input').value=b.dataset.suggest;streamAnswer(b.dataset.suggest);});
+$$('[data-thread]').forEach(b=>b.onclick=()=>{$('#sd-ask-input').value=b.dataset.thread;streamAnswer(b.dataset.thread);});
+const newThread=()=>{goto('research');$('#sd-ask-input').value='';$('#sd-ask-input').focus();toast('New research thread');};
+$('#sd-new-thread').onclick=newThread;const nt2=$('#sd-new-thread-2');if(nt2)nt2.onclick=newThread;
+$('#sd-model').onchange=e=>toast('Model: '+e.target.value);
+$$('[data-use-model]').forEach(b=>b.onclick=()=>{$('#sd-model').value=b.dataset.useModel;
+ $('#sd-model-msg').textContent='Current model: '+b.dataset.useModel;toast('Model set');});
+function attach(inputId,stateId){const b=$(inputId);if(!b)return;b.onclick=()=>{
+ const s=$(stateId);if(s)s.textContent='Attached: field-notes.pdf (simulated, stays in your browser)';
+ toast('File attached (demo)');};}
+attach('#sd-attach','#sd-attach-state');attach('#sd-attach-2','#sd-file-state');
+function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});toast(msg);}
+$('#sd-copy-answer').onclick=()=>copyText($('#sd-answer').innerText,'Answer copied');
+/* deep run */
+let runStep=2;const runBtn=$('#sd-run-advance');
+if(runBtn)runBtn.onclick=()=>{const steps=$$('#sd-run-steps [data-step]');
+ if(runStep<steps.length){steps[runStep].classList.add('sd-done');runStep++;
+  $('#sd-run-state').textContent=runStep>=steps.length?'Run complete — report ready':'Step '+(runStep+1)+' of 5 ready';
+  $('#sd-evidence-n').textContent=18+runStep*3;}else toast('Run already complete');};
+const deepForm=$('#sd-deep-form');if(deepForm)deepForm.onsubmit=e=>{e.preventDefault();
+ runStep=0;$$('#sd-run-steps [data-step]').forEach(s=>s.classList.remove('sd-done'));
+ $('#sd-run-state').textContent='Run started: '+$('#sd-deep-input').value;toast('Deep run started (demo)');};
+/* add source */
+let srcN=6;$('#sd-add-source').onsubmit=e=>{e.preventDefault();const t=$('#sd-src-title').value.trim();
+ if(!t){$('#sd-src-msg').textContent='Give the source a title first.';return}
+ srcN++;const el=document.createElement('article');el.className='sd-source';
+ el.dataset.search=(t+' '+$('#sd-src-kind').value).toLowerCase();
+ el.innerHTML='<div class="sd-sourcenum">S'+srcN+'</div><div><strong></strong><p>Added just now · '+
+ $('#sd-src-kind').value+'</p></div>';el.querySelector('strong').textContent=t;
+ $('#sd-source-list').appendChild(el);$('#sd-src-title').value='';
+ $('#sd-src-msg').textContent='Source S'+srcN+' added.';toast('Source added');};
+/* claim check */
+$('#sd-claim-form').onsubmit=e=>{e.preventDefault();const c=$('#sd-claim-input').value.trim();
+ const s=SRC[$('#sd-claim-src').value];
+ $('#sd-claim-result').innerHTML='<p><strong>Verdict: supported.</strong> The claim “'+
+ c.replace(/</g,'&lt;')+'” matches '+s[0]+'.</p><p class="sd-note">'+s[2]+'</p>';};
+/* report sections */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-remove-section]');
+ if(b){b.closest('li').remove();toast('Section removed');}});
+$('#sd-add-section').onsubmit=e=>{e.preventDefault();const v=$('#sd-section-input').value.trim();if(!v)return;
+ const li=document.createElement('li');li.dataset.n=$$('#sd-report-sections li').length+1;
+ li.innerHTML='<strong></strong> <button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-remove-section>Remove</button>';
+ li.querySelector('strong').textContent=v;$('#sd-report-sections').appendChild(li);
+ $('#sd-section-input').value='';toast('Section added');};
+$('#sd-copy-report').onclick=()=>{copyText('SONDHAN report\n'+
+ $$('#sd-report-sections li strong').map(s=>s.textContent).join('\n'),'Report copied');
+ $('#sd-report-msg').textContent='Report text copied with citations.';};
+/* outline */
+$('#sd-outline-form').onsubmit=e=>{e.preventDefault();const q=$('#sd-outline-q').value.trim();
+ $('#sd-outline-out').innerHTML='<p><strong>Outline for “'+q.replace(/</g,'&lt;')+'”</strong></p>'+
+ '<p>1. Question and audience · 2. Strongest sources · 3. Disagreements · 4. Cited answer with limits.</p>';};
+/* citations */
+const BIB={APA:['Rahman, A., et al. (2024). Sleep and memory consolidation: A review. Journal of Sleep Research.',
+ 'Research Weekly. (2026). How cited answers change trust in AI tools.',
+ 'Methods in Evidence. (2025). Screening literature with language models.'],
+MLA:['Rahman, A., et al. “Sleep and Memory Consolidation: A Review.” Journal of Sleep Research, 2024.',
+ '“How Cited Answers Change Trust in AI Tools.” Research Weekly, 2026.',
+ '“Screening Literature with Language Models.” Methods in Evidence, 2025.'],
+Chicago:['Rahman, A., et al. “Sleep and Memory Consolidation: A Review.” Journal of Sleep Research (2024).',
+ '“How Cited Answers Change Trust in AI Tools.” Research Weekly, 2026.',
+ '“Screening Literature with Language Models.” Methods in Evidence, 2025.']};
+function renderBib(){$('#sd-bib').innerHTML=BIB[$('#sd-cite-style').value]
+ .map((b,i)=>'<p>[S'+(i+1)+'] '+b+'</p>').join('');}
+$('#sd-cite-style').onchange=renderBib;renderBib();
+$('#sd-copy-bib').onclick=()=>copyText($('#sd-bib').innerText,'Bibliography copied');
+/* collections / prompts / threads / generic rows */
+$('#sd-add-collection').onsubmit=e=>{e.preventDefault();const v=$('#sd-collection-input').value.trim();if(!v)return;
+ const c=document.createElement('section');c.className='sd-card';
+ c.innerHTML='<h3></h3><p>0 sources</p>';c.querySelector('h3').textContent=v;
+ $('#sd-collections').appendChild(c);$('#sd-collection-input').value='';toast('Collection created');};
+$('#sd-add-prompt').onsubmit=e=>{e.preventDefault();const t=$('#sd-prompt-title').value.trim(),
+ d=$('#sd-prompt-text').value.trim();
+ if(!t||!d){$('#sd-prompt-msg').textContent='Add both a title and prompt text.';return}
+ const el=document.createElement('article');el.className='sd-source';el.dataset.search=t.toLowerCase();
+ el.innerHTML='<div><strong></strong><p></p></div>';el.querySelector('strong').textContent=t;
+ el.querySelector('p').textContent=d;$('#sd-prompt-list').appendChild(el);
+ $('#sd-prompt-title').value='';$('#sd-prompt-text').value='';$('#sd-prompt-msg').textContent='Prompt saved.';};
+document.addEventListener('click',e=>{
+ const u=e.target.closest('[data-use-prompt]');if(u){goto('research');$('#sd-ask-input').value=u.dataset.usePrompt;return}
+ const p=e.target.closest('[data-pin]');if(p){p.textContent=p.textContent==='Pin'?'Pinned':'Pin';toast('Thread '+p.textContent.toLowerCase());return}
+ const d=e.target.closest('[data-delete-row]');if(d){const row=d.closest('.sd-source');if(row)row.remove();toast('Removed');}});
+/* tables + charts */
+$('#sd-copy-csv').onclick=()=>{copyText('Condition,Measure,Effect\n'+
+ $$('#sd-data-body tr').map(tr=>$$('td',tr).map(td=>td.textContent).join(',')).join('\n'),'CSV copied');
+ $('#sd-csv-msg').textContent='Table copied as CSV.';};
+const CHART={week:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],vals:[40,55,48,62,70,35,30],total:340},
+ month:{labels:['Week 1','Week 2','Week 3','Week 4'],vals:[1200,1350,1280,1470],total:5300}};
+function renderChart(){const c=CHART[$('#sd-chart-period').value],max=Math.max(...c.vals);
+ $('#sd-chart-bars').innerHTML=c.vals.map((v,i)=>'<figure><i style="height:'+Math.round(v/max*140)+
+ 'px"></i>'+v.toLocaleString()+'<br>'+c.labels[i]+'</figure>').join('');
+ $('#sd-chart-total').textContent='Total: '+c.total.toLocaleString()+' questions';}
+$('#sd-chart-period').onchange=renderChart;renderChart();
+/* watch / team / workspace */
+$('#sd-add-watch').onsubmit=e=>{e.preventDefault();const v=$('#sd-watch-input').value.trim();if(!v)return;
+ const p=document.createElement('p');p.className='sd-note';p.textContent='Watching: '+v+' — new evidence weekly.';
+ $('#sd-watch-list').appendChild(p);$('#sd-watch-input').value='';toast('Watch added');};
+$('#sd-add-comment').onsubmit=e=>{e.preventDefault();const v=$('#sd-comment-input').value.trim();if(!v)return;
+ const el=document.createElement('article');el.className='sd-source';
+ el.innerHTML='<div><strong>You</strong><p></p></div>';el.querySelector('p').textContent=v;
+ $('#sd-comments').appendChild(el);$('#sd-comment-input').value='';toast('Comment added');};
+$('#sd-invite').onsubmit=e=>{e.preventDefault();const v=$('#sd-invite-email').value.trim();
+ $('#sd-invite-msg').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?
+ 'Invite ready for '+v+' (demo — nothing sent).':'Enter a valid email address.';};
+$('#sd-ws-save').onclick=()=>{$('#sd-ws-msg').textContent='Saved: '+$('#sd-ws-name').value;toast('Workspace saved');};
+/* billing / keys */
+$('#sd-billing-yearly').onchange=e=>{const y=e.target.checked;
+ $('#sd-billing-price').innerHTML=y?'$19.20<span style="font-size:18px">/month</span>':'$24<span style="font-size:18px">/month</span>';
+ $('#sd-billing-note').textContent=y?'Yearly: $230.40 per year = $19.20/month, saving $57.60 a year.':'Monthly billing. Switch to yearly to save.';};
+let keyN=1;$('#sd-gen-key').onclick=()=>{keyN++;const el=document.createElement('article');
+ el.className='sd-source';el.innerHTML='<div><strong>Key '+keyN+'</strong><p>sd_demo_••••••••'+
+ Math.random().toString(16).slice(2,6)+' · demo only</p></div>'+
+ '<button type="button" class="sd-btn sd-btn-ghost sd-btn-small" data-delete-row>Revoke</button>';
+ $('#sd-key-list').appendChild(el);$('#sd-key-msg').textContent='New demo key generated locally.';};
+/* settings background */
+$$('[data-bg]').forEach(b=>b.onclick=()=>{applyBg(b.dataset.bg);store.set('bg',b.dataset.bg);
+ $('#sd-bg-msg').textContent='Background preset applied and saved.';});
+$('#sd-bg-upload').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{applyBg(r.result);store.set('bg',r.result);
+ $('#sd-bg-msg').textContent='Your photo is now the background (saved in this browser).';};
+ r.readAsDataURL(f);};
+$('#sd-bg-clear').onclick=()=>{applyBg('');store.set('bg','');$('#sd-bg-msg').textContent='Background cleared.';};
+$('#sd-help-btn').onclick=()=>{const q=$('#sd-help-q').value.toLowerCase();
+ $('#sd-help-out').textContent=q.includes('cit')?'Citations: every claim carries a numbered source — tap [S1] to open it.':
+ q.includes('figma')?'Figma file is in preparation and not bundled yet.':
+ 'Demo replies are simulated locally; nothing is sent anywhere. Connect your own AI API for real use.';};
+/* pricing / checkout */
+let couponApplied=false;
+$('#sd-apply-coupon').onclick=()=>{const v=$('#sd-coupon').value.trim().toUpperCase();
+ if(v==='SONDHAN10'&&!couponApplied){couponApplied=true;$('#sd-kit-price').textContent='$78.48';
+  $('#sd-coupon-msg').textContent='SONDHAN10 applied: $87.20 → $78.48 (10% off).';}
+ else $('#sd-coupon-msg').textContent=couponApplied?'Coupon already applied.':'That coupon is not valid in this demo.';};
+$('#sd-checkout').onsubmit=e=>{e.preventDefault();const em=$('#sd-checkout-email').value.trim(),
+ otp=$('#sd-checkout-otp').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#sd-checkout-msg').textContent='Enter a valid email first.';return}
+ if(otp!=='438438'){$('#sd-checkout-msg').textContent='Enter the demo code 438438 to continue.';return}
+ $('#sd-checkout-msg').textContent='Demo checkout complete for '+em+' — no payment taken.';
+ toast('Demo checkout complete');};
+/* app chat */
+function appAnswer(q){const box=$('#sd-app-chat');
+ box.innerHTML+='<div class="sd-bubble"></div>';box.lastChild.textContent=q;
+ setTimeout(()=>{box.innerHTML+='<div class="sd-bubble sd-bubble-ai">Here is the cited short answer [S1] [S2]. '+
+ 'Open Sources to verify each claim. (Simulated demo reply.)</div>';},450);}
+$('#sd-app-ask').onsubmit=e=>{e.preventDefault();const q=$('#sd-app-input').value.trim();
+ if(!q){toast('Type a question first');return}$('#sd-app-input').value='';appAnswer(q);};
+$$('[data-app-suggest]').forEach(b=>b.onclick=()=>appAnswer(b.dataset.appSuggest));
+$('#sd-app-copy-report').onclick=()=>{copyText('Sleep & memory brief — cited summary [S1][S2]','Report copied');
+ $('#sd-app-report-msg').textContent='Copied.';};
+$('#sd-profile-save').onclick=()=>{$('#sd-profile-msg').textContent='Saved: '+$('#sd-profile-name').value;
+ toast('Profile saved');};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+ e.preventDefault();goto('research');$('#sd-ask-input').focus();}});
+</script></body></html>
