@@ -239,6 +239,15 @@ body[data-view="app"] .mn-shellwrap{display:none}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<style id="forge-crystal-mode">
+/* CRYSTAL MODE (Blouver S signature): transparent crystal / glass aurora theme.
+   Toggle cycles Light -> Dark -> Crystal and persists. CUSTOMIZE: edit the
+   crystal variables below to re-tint the glass for your brand. */
+html[data-theme="crystal"]{--mn-sheet:rgba(255,255,255,.55);--mn-ink:#1D1845;--mn-faded:#514B7E;--mn-line:rgba(108,92,231,.30);--mn-apricotink:#1D1845;--mn-sageink:#1D1845;--mn-roseink:#1D1845}
+html[data-theme="crystal"] body{background:linear-gradient(125deg,#E7E2FF 0%,#CFE9FF 32%,#FFE3F1 58%,#D9FFF3 82%,#FFF3D6 100%) fixed !important}
+html[data-theme="crystal"] [class*="card"],html[data-theme="crystal"] [class*="panel"],html[data-theme="crystal"] [class*="sheet"]{backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 18px 50px rgba(80,64,200,.16),inset 0 1px 0 rgba(255,255,255,.75)}
+@media (prefers-reduced-motion:reduce){html[data-theme="crystal"] body{background-attachment:scroll}}
+</style>
 </head>
 <body data-view="web" data-bg="porcelain">
 <div class="mn-rulerstrip" aria-hidden="true"><div class="mn-rulernums"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div></div>
@@ -1909,6 +1918,19 @@ renderAudit();renderIntegrations();renderKeys();renderTeam();renderUsage();
 renderAppDefects();renderAppStations();
 if(S.handover)$("#mnHandoverNote").value=S.handover;
 })();
+</script>
+<script id="forge-crystal-cycle">
+/* Crystal mode cycle: Light -> Dark -> Crystal, persisted (CUSTOMIZE: themes) */
+(function(){var KEY='forge-theme-cycle',order=['light','dark','crystal'];
+function cur(){return document.documentElement.getAttribute('data-theme')||'light'}
+function set(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(KEY,t)}catch(e){}
+ document.querySelectorAll('button').forEach(function(b){if(/theme|dark|light|crystal/i.test(b.id+' '+b.textContent)&&!/mascot/i.test(b.id+b.textContent)){b.setAttribute('aria-label','Theme: '+t+' (tap to cycle Light, Dark, Crystal)')}})}
+try{var saved=localStorage.getItem(KEY);if(saved&&order.indexOf(saved)>-1)set(saved)}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(/mascot/i.test(b.id+' '+b.textContent))return;
+ if(!/theme|dark|light|crystal/i.test(b.id+' '+b.textContent))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ var next=order[(order.indexOf(cur())+1)%order.length];set(next);},true);})();
 </script>
 </body>
 </html>
