@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pane — Liquid Glass interfaces you can read through</title>
+<meta name="description" content="Pane is a design studio building refractive liquid glass interfaces. Explore the material, tune it live, and request a walkthrough.">
+<meta name="theme-color" content="#06070d">
+<meta property="og:title" content="Pane — Liquid Glass">
+<meta property="og:description" content="Refractive, legible glass interfaces. Tune the material live.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Pane Studio","description":"Design studio for refractive liquid glass interfaces."}</script>
+<style>/* ═══ CUSTOMIZE: brand colours, glass material, fonts ═══ */
+
+:root{
+  --ink:#f2f4ff;--muted:#b3bcd4;--accent:#8fd3ff;--danger:#ffb3c6;
+  --blur:22px;--refract:0.6;--tint:0.10;--radius:28px;
+  --mx:50%;--my:0%;
+  --display:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;background:#06070d;color:var(--ink);
+  font-family:var(--sans);line-height:1.55;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;padding:10px 16px;border-radius:12px;background:#fff;color:#06070d;font-weight:600;transition:top .2s}
+.skip:focus{top:16px}
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.8;will-change:transform}
+.orb:nth-child(1){width:48vmax;height:48vmax;background:#5b4bff;top:-18%;left:-12%}
+.orb:nth-child(2){width:40vmax;height:40vmax;background:#00b8ff;bottom:-16%;right:-10%}
+.orb:nth-child(3){width:30vmax;height:30vmax;background:#ff6fae;top:38%;left:42%;opacity:.55}
+html.js .orb{animation:drift 24s ease-in-out infinite alternate}
+html.js .orb:nth-child(2){animation-delay:-9s}
+html.js .orb:nth-child(3){animation-delay:-16s}
+@keyframes drift{to{transform:translate3d(6vw,-5vh,0) scale(1.14)}}
+.glass{
+  position:relative;isolation:isolate;border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(255,255,255,calc(var(--tint)*2.2)),rgba(255,255,255,calc(var(--tint)*.4)) 55%,rgba(255,255,255,calc(var(--tint)*1.4)));
+  border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(var(--blur)) saturate(180%);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 60px rgba(255,255,255,.04),0 40px 90px -30px rgba(0,0,0,.7);
+  transform-style:preserve-3d;
+  transition:transform .6s var(--ease),box-shadow .6s;
+}
+@supports (backdrop-filter:url(#refract)){
+  .glass{backdrop-filter:url(#refract) blur(var(--blur)) saturate(180%)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:linear-gradient(135deg,rgba(38,44,68,.92),rgba(20,24,40,.88))}
+}
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,255,255,.28),transparent 42%);
+  mix-blend-mode:soft-light;opacity:0;transition:opacity .5s;
+}
+.glass:hover::after{opacity:1}
+.glass::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:1;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),transparent 28%,transparent 72%,rgba(143,211,255,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;opacity:.7;
+}
+.nav{
+  position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;z-index:50;
+  display:flex;align-items:center;gap:20px;padding:8px 8px 8px 20px;border-radius:999px;
+  width:min(94vw,760px);
+}
+.logo{font-family:var(--display);font-size:1.25rem;margin-right:auto;padding:4px 0}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav ul a{display:block;padding:8px 14px;border-radius:999px;color:var(--muted);font-size:.92rem;transition:color .3s,background .3s}
+.nav ul a:hover,.nav ul a[aria-current="true"]{color:var(--ink);background:rgba(255,255,255,.1)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;
+  font:600 .95rem var(--sans);color:#0a0d18;background:linear-gradient(180deg,#e9f7ff,#a9dcff);
+  box-shadow:inset 0 1px 0 #fff,0 12px 30px -10px rgba(120,200,255,.6);
+  transition:transform .4s var(--ease),box-shadow .4s,opacity .3s;
+}
+.btn:hover{box-shadow:inset 0 1px 0 #fff,0 18px 40px -10px rgba(120,200,255,.8)}
+.btn:disabled{opacity:.6;cursor:progress}
+.btn.ghost{color:var(--ink);background:rgba(255,255,255,.08);box-shadow:none}
+.magnetic{will-change:transform}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+  padding:140px clamp(20px,6vw,96px) 80px;max-width:1280px;margin:0 auto}
+.eyebrow{color:var(--accent);font-size:.95rem;margin-bottom:18px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.9rem,7.4vw,6.4rem);line-height:.98;letter-spacing:-.03em}
+h1 em{font-style:italic;color:#cfe9ff}
+.lede{color:var(--muted);font-size:1.12rem;max-width:34ch;margin:26px 0 36px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.stage{perspective:1400px;height:min(560px,72vw);position:relative}
+.stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+.layer{position:absolute;inset:8% 6%;transform:translateZ(calc(var(--z) * 1px)) translate3d(var(--dx,0),var(--dy,0),0);display:flex;flex-direction:column;justify-content:flex-end;padding:26px;gap:6px}
+.layer.l1{--z:0;--dx:-10%;--dy:12%}
+.layer.l2{--z:70;--dx:6%;--dy:-4%;inset:12% 2% 20% 14%}
+.layer.l3{--z:150;--dx:-4%;--dy:-16%;inset:4% 16% 48% 8%}
+.layer h3{font-family:var(--display);font-weight:400;font-size:1.6rem}
+.layer p{color:var(--muted);font-size:.92rem}
+.meter{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#8fd3ff,#c9b8ff);border-radius:inherit}
+html.js .meter i{animation:fill 3s var(--ease) both}
+@keyframes fill{from{width:0}}
+.wrap{max-width:1280px;margin:0 auto;padding:40px clamp(20px,6vw,96px) 120px;scroll-margin-top:90px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.02em;max-width:18ch;line-height:1.05}
+.section-head p{color:var(--muted);max-width:40ch}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{padding:32px;display:flex;flex-direction:column;gap:12px;min-height:240px;contain:layout paint}
+html.js .card{opacity:0;translate:0 40px;transition:opacity .9s var(--ease),translate .9s var(--ease),transform .6s var(--ease)}
+html.js .card.in{opacity:1;translate:0 0}
+.card:hover{transform:translateY(-6px) rotateX(2deg)}
+.card h3{font-family:var(--display);font-weight:400;font-size:1.5rem}
+.card p{color:var(--muted);font-size:.96rem;max-width:42ch}
+.card .big{font-family:var(--display);font-size:clamp(2.8rem,6vw,4.6rem);line-height:1;margin-top:auto;letter-spacing:-.03em}
+.span-4{grid-column:span 4}.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-6{grid-column:span 6}
+.swatches{display:flex;gap:10px;margin-top:auto}
+.swatch{width:54px;height:54px;border-radius:18px;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:clamp(24px,4vw,56px)}
+.lab-preview{position:relative;height:340px;border-radius:calc(var(--radius) - 8px);overflow:hidden;contain:paint;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23ff6fae'/><stop offset='.5' stop-color='%2367e8ff'/><stop offset='1' stop-color='%23ffd36e'/></linearGradient></defs><rect width='400' height='300' fill='url(%23g)'/><g fill='%23fff' opacity='.85'><circle cx='70' cy='80' r='18'/><circle cx='300' cy='220' r='30'/><rect x='200' y='40' width='120' height='18' rx='9'/><rect x='40' y='210' width='150' height='14' rx='7'/></g></svg>") center/cover}
+.lab-preview .glass{position:absolute;inset:22% 18%;display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;border-radius:24px}
+.controls{display:grid;gap:22px}
+.control label{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted);margin-bottom:8px}
+.control output{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:6px;border-radius:6px;background:rgba(255,255,255,.14);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#fff,#b9e4ff);box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:grab}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#dff3ff;cursor:grab}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.form-card{padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start;min-height:0}
+.form-card h2{font-size:clamp(2rem,4vw,3.2rem)}
+.form-card .lede-small{color:var(--muted);margin-top:18px;max-width:40ch}
+form{display:grid;gap:18px}
+.field{display:grid;gap:6px}
+.field label{font-size:.92rem;color:var(--muted)}
+.field .req{color:var(--accent)}
+.field input,.field select,.field textarea{
+  width:100%;min-height:48px;padding:12px 16px;border-radius:16px;font:inherit;color:var(--ink);
+  background:rgba(6,8,16,.45);border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.35);transition:border-color .2s,box-shadow .2s;
+}
+.field textarea{min-height:110px;resize:vertical}
+.field select option{background:#101422;color:var(--ink)}
+.field input::placeholder,.field textarea::placeholder{color:#7d87a3}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(143,211,255,.25)}
+.field [aria-invalid="true"]{border-color:var(--danger)}
+.error{color:var(--danger);font-size:.88rem;min-height:0}
+.error:empty{display:none}
+.hint{color:#7d87a3;font-size:.85rem}
+.status{font-size:.95rem;min-height:1.5em}
+.status.ok{color:#b8f0d0}
+.status.bad{color:var(--danger)}
+.hp{position:absolute;left:-9999px}
+footer{max-width:1280px;margin:0 auto;padding:0 clamp(20px,6vw,96px) 56px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:150px}
+  .stage{height:440px}
+  .bento{grid-template-columns:1fr}
+  .span-4,.span-2,.span-3,.span-6{grid-column:auto}
+  .lab,.form-card{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .nav{gap:8px;padding-left:14px}
+  .nav ul a{padding:8px 10px;font-size:.86rem}
+  .nav .btn{display:none}
+  .lab-preview{height:260px}
+  .layer{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  html.js .card{opacity:1;translate:none}
+  .stack{transform:none!important}
+  .magnetic{transform:none!important}
+}
+
+/* ══════════ FLAGSHIP: THEMES ══════════ */
+html[data-theme="light"]{--ink:#101827;--muted:#4b5872;--accent:#0369a1;--danger:#be123c}
+html[data-theme="light"] body{background:#eef3fa}
+html[data-theme="light"] .ambient{opacity:.55}
+html[data-theme="light"] .glass{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.38) 55%,rgba(255,255,255,.58));border-color:rgba(16,24,39,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 70px -30px rgba(30,50,90,.35)}
+html[data-theme="light"] .field input,html[data-theme="light"] .field select,html[data-theme="light"] .field textarea{background:rgba(255,255,255,.65);border-color:rgba(16,24,39,.16)}
+html[data-theme="light"] .field select option{background:#fff;color:#101827}
+html[data-theme="crystal"]{--ink:#eafff7;--muted:#a9d8c8;--accent:#5eead4}
+html[data-theme="crystal"] body{background:#02120e}
+html[data-theme="crystal"] .orb:nth-child(1){background:#0d9488}
+html[data-theme="crystal"] .orb:nth-child(2){background:#14b8a6}
+html[data-theme="crystal"] .orb:nth-child(3){background:#a7f3d0;opacity:.35}
+html[data-theme="crystal"] .glass{border-color:rgba(94,234,212,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 0 70px rgba(45,212,191,.10),0 40px 90px -30px rgba(0,0,0,.8)}
+.theme-btn{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--ink);font:600 .9rem var(--sans);cursor:pointer}
+html[data-theme="light"] .theme-btn{border-color:rgba(16,24,39,.16);background:rgba(255,255,255,.6)}
+/* presets + system */
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.preset{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--ink);font:600 .9rem var(--sans);cursor:pointer}
+.preset[aria-pressed="true"]{background:linear-gradient(180deg,#e9f7ff,#a9dcff);color:#0a0d18}
+.lab-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.sys-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sys-card{padding:28px;display:grid;gap:16px;align-content:start;min-height:0}
+.sys-card h3{font-family:var(--display);font-weight:400;font-size:1.4rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.badge{padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:650;border:1px solid rgba(255,255,255,.22)}
+.badge.ok{color:#86efac}.badge.warn{color:#fde68a}.badge.info{color:var(--accent)}
+html[data-theme="light"] .badge.ok{color:#15803d}html[data-theme="light"] .badge.warn{color:#b45309}
+.switch{position:relative;width:56px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#fff,#b9e4ff);transition:left .3s var(--ease)}
+.switch[aria-checked="true"]{background:rgba(94,234,212,.45)}
+.switch[aria-checked="true"]::after{left:27px}
+.progress{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+.progress i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--accent),#c9b8ff);border-radius:inherit;transition:width .6s var(--ease)}
+.faq{display:grid;gap:14px}
+.faq-item{padding:0;overflow:hidden;min-height:0}
+.faq-q{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 26px;background:none;border:0;color:var(--ink);font:600 1rem var(--sans);text-align:left;cursor:pointer;min-height:44px}
+.faq-a{padding:0 26px 22px;color:var(--muted)}
+.faq-a[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 20px;z-index:90;padding:14px 22px;border-radius:999px;background:rgba(10,14,24,.88);color:#eaf6ff;border:1px solid rgba(255,255,255,.22);font-weight:600;opacity:0;pointer-events:none;transition:.35s var(--ease);backdrop-filter:blur(14px)}
+.toast.show{opacity:1;translate:-50% 0}
+.ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);animation:rip .65s ease-out forwards;z-index:3}
+@keyframes rip{from{width:0;height:0;opacity:.9}to{width:260px;height:260px;opacity:0}}
+@media(max-width:900px){.sys-grid{grid-template-columns:1fr}.nav{gap:10px}.nav ul{display:none}}
+@media(max-width:560px){.nav .btn{display:inline-flex;padding:10px 14px}.theme-btn{padding:10px 12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="2" result="soft"/>
+    <feDisplacementMap id="refract-map" in="SourceGraphic" in2="soft" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="ambient" aria-hidden="true"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="glass nav">
+  <a class="logo" href="#top" id="top" aria-label="Pane, back to top">Pane</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#features">Material</a></li>
+      <li><a href="#lab">Lab</a></li>
+      <li><a href="#system">System</a></li>
+      <li><a href="#studio">Walkthrough</a></li>
+    </ul>
+  </nav>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">◐ <span id="themeName">Dark</span></button>
+  <a class="btn magnetic" href="#lab">Try the lab</a>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">A design studio for transparent interfaces</p>
+      <h1 id="hero-title">Light that <em>bends</em>, not blurs.</h1>
+      <p class="lede">Pane builds glass you can read through. Every panel refracts what sits beneath it, so depth stays legible and nothing gets lost behind the frost.</p>
+      <div class="actions">
+        <a class="btn magnetic" href="#lab">Explore the material</a>
+        <a class="btn ghost magnetic" href="#features">See the system</a>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="stack" id="stack">
+        <div class="layer l1 glass"><h3>Ambient</h3><p>Depth from the background, softened by blur.</p><div class="meter"><i style="--w:72%"></i></div></div>
+        <div class="layer l2 glass"><h3>Surface</h3><p>Refraction at the rim, specular light that follows the cursor.</p><div class="meter"><i style="--w:88%"></i></div></div>
+        <div class="layer l3 glass"><h3>Signal</h3><p>Your focus, first.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" id="features" aria-labelledby="features-title">
+    <div class="section-head">
+      <h2 id="features-title">Four properties of a convincing surface.</h2>
+      <p>Each card is built from the same material. The differences are in light, thickness and motion.</p>
+    </div>
+    <div class="bento">
+      <article class="glass card span-4">
+        <h3>Refraction</h3>
+        <p>Edges bend the backdrop with a noise-driven displacement, so content behind the rim shifts the way it would through thick glass.</p>
+        <div class="big" data-live="refract">0.6</div>
+      </article>
+      <article class="glass card span-2">
+        <h3>Specular</h3>
+        <p>A soft-light sheen tracks your pointer across the surface.</p>
+        <div class="swatches" aria-hidden="true">
+          <span class="swatch" style="background:linear-gradient(135deg,#fff,#8fd3ff)"></span>
+          <span class="swatch" style="background:linear-gradient(135deg,#c9b8ff,#fff)"></span>
+          <span class="swatch" style="background:linear-gradient(135deg,#ffd36e,#fff)"></span>
+        </div>
+      </article>
+      <article class="glass card span-3">
+        <h3>Thickness</h3>
+        <p>Inner shadows and a bright top rim suggest a slab with mass, not a flat tint.</p>
+        <div class="big">2 px</div>
+      </article>
+      <article class="glass card span-3">
+        <h3>Depth</h3>
+        <p>Layers sit at different heights. Move the pointer over the hero to see parallax between them.</p>
+        <div class="big">150 z</div>
+      </article>
+      <article class="glass card span-6">
+        <h3>Motion with a reason</h3>
+        <p>Nothing animates for decoration. Panels respond to hover, pointer position and entry, and every motion turns off when the system asks for less.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap" id="lab" aria-labelledby="lab-title">
+    <div class="section-head">
+      <h2 id="lab-title">Tune the material yourself.</h2>
+      <p>The preview and every glass surface on this page read the same settings. Change one and the page responds.</p>
+    </div>
+    <div class="glass lab">
+      <div class="lab-preview" role="img" aria-label="Colorful sample backdrop behind a glass panel that reads Clear view">
+        <div class="glass">Clear view</div>
+      </div>
+      <form class="controls" aria-label="Material settings" onsubmit="return false">
+        <div class="control">
+          <label for="blur">Blur <output id="blur-out" for="blur">22px</output></label>
+          <input id="blur" type="range" min="0" max="48" value="22" data-var="--blur" data-unit="px" data-out="blur-out">
+        </div>
+        <div class="control">
+          <label for="refract-range">Refraction <output id="refract-out" for="refract-range">0.6</output></label>
+          <input id="refract-range" type="range" min="0" max="1" step="0.05" value="0.6" data-var="--refract" data-out="refract-out" data-refract="true">
+        </div>
+        <div class="control">
+          <label for="tint">Tint <output id="tint-out" for="tint">0.10</output></label>
+          <input id="tint" type="range" min="0" max="0.3" step="0.01" value="0.10" data-var="--tint" data-out="tint-out">
+        </div>
+        <div class="control">
+          <label for="radius">Corner radius <output id="radius-out" for="radius">28px</output></label>
+          <input id="radius" type="range" min="0" max="64" value="28" data-var="--radius" data-unit="px" data-out="radius-out">
+        </div>
+      </form>
+      <div class="presets" role="group" aria-label="Material presets">
+        <button class="preset" type="button" data-preset="obsidian" aria-pressed="true">Obsidian Mint</button>
+        <button class="preset" type="button" data-preset="ice" aria-pressed="false">Crystal Ice</button>
+        <button class="preset" type="button" data-preset="prism" aria-pressed="false">Prismatic</button>
+        <button class="preset" type="button" data-preset="porcelain" aria-pressed="false">Porcelain</button>
+      </div>
+      <div class="lab-actions">
+        <button class="btn magnetic" type="button" id="copyTokens">Copy CSS tokens</button>
+        <button class="btn ghost magnetic" type="button" id="resetLab">Reset material</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="system" aria-labelledby="system-title">
+    <div class="section-head">
+      <h2 id="system-title">One material, a whole system.</h2>
+      <p>Buttons, badges, switches and progress — every state built from the same glass tokens you tuned above.</p>
+    </div>
+    <div class="sys-grid">
+      <article class="glass card sys-card">
+        <h3>Actions</h3>
+        <div class="row"><button class="btn magnetic" type="button" data-toast="Primary action">Primary</button>
+        <button class="btn ghost magnetic" type="button" data-toast="Ghost action">Ghost</button></div>
+        <div class="row"><span class="badge ok">● Live</span><span class="badge warn">● Review</span><span class="badge info">● New</span></div>
+      </article>
+      <article class="glass card sys-card">
+        <h3>Controls</h3>
+        <div class="row"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Refraction" data-switch></button><span>Refraction</span></div>
+        <div class="row"><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Specular light" data-switch></button><span>Specular light</span></div>
+        <div class="progress" aria-hidden="true"><i id="sysProgress"></i></div>
+        <button class="btn ghost" type="button" id="progressBtn">Animate progress</button>
+      </article>
+      <article class="glass card sys-card">
+        <h3>Answers</h3>
+        <div class="faq">
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Does it work on phones?<span>+</span></button><p class="faq-a" hidden>Yes — tap specular, lighter blur, 44px targets, safe-area padding.</p></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Can I rebrand it?<span>+</span></button><p class="faq-a" hidden>Change the CUSTOMIZE tokens in style.css — colours, glass, fonts in one place.</p></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is Figma included?<span>+</span></button><p class="faq-a" hidden>Figma version is upcoming / in preparation — this kit is production HTML/CSS/JS.</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap" id="studio" aria-labelledby="studio-title" style="padding-bottom:60px">
+    <div class="glass card form-card">
+      <div>
+        <h2 id="studio-title">Start with a panel. Build a whole interface.</h2>
+        <p class="lede-small">Tell us what you are building. We reply within two working days to arrange a walkthrough.</p>
+      </div>
+      <form id="walkthrough" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field">
+          <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="e-name">
+          <p class="error" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Work email <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="e-email">
+          <p class="error" id="e-email"></p>
+        </div>
+        <div class="field">
+          <label for="f-team">Team size <span class="req" aria-hidden="true">*</span></label>
+          <select id="f-team" name="team" required aria-describedby="e-team">
+            <option value="">Choose one</option>
+            <option value="solo">Just me</option>
+            <option value="2-10">2 to 10</option>
+            <option value="11-50">11 to 50</option>
+            <option value="51+">51 or more</option>
+          </select>
+          <p class="error" id="e-team"></p>
+        </div>
+        <div class="field">
+          <label for="f-msg">What are you building? <span class="hint">(optional)</span></label>
+          <textarea id="f-msg" name="message" maxlength="500" aria-describedby="f-msg-hint"></textarea>
+          <p class="hint" id="f-msg-hint"><span id="msg-count">0</span> / 500</p>
+        </div>
+        <div class="actions">
+          <button class="btn magnetic" type="submit" id="submit-btn">Request a walkthrough</button>
+        </div>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer>
+  <span>© Pane Studio</span>
+  <span>Built with backdrop-filter, SVG displacement and 3D transforms.</span>
+</footer>
+<script>/* ═══ CUSTOMIZE: form endpoint (data-endpoint), presets, themes ═══ */
+(() => {
+  "use strict";
+  const doc = document;
+  const root = doc.documentElement;
+  root.classList.add("js");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const refractMap = doc.getElementById("refract-map");
+  const refractBig = doc.querySelector('[data-live="refract"]');
+  doc.querySelectorAll("input[data-var]").forEach(input => {
+    const apply = () => {
+      const unit = input.dataset.unit || "";
+      root.style.setProperty(input.dataset.var, input.value + unit);
+      const out = doc.getElementById(input.dataset.out);
+      if (out) out.textContent = input.value + unit;
+      if (input.dataset.refract) {
+        refractMap.setAttribute("scale", String(Math.round(Number(input.value) * 40)));
+        if (refractBig) refractBig.textContent = Number(input.value).toFixed(1);
+      }
+    };
+    input.addEventListener("input", apply);
+    apply();
+  });
+  if (finePointer && !reduce) {
+    doc.querySelectorAll(".glass").forEach(el => {
+      el.addEventListener("pointermove", e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        el.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+  const stage = doc.getElementById("stage");
+  const stack = doc.getElementById("stack");
+  if (stage && finePointer && !reduce) {
+    stage.addEventListener("pointermove", e => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      stack.style.setProperty("--ry", (x * 16).toFixed(2) + "deg");
+      stack.style.setProperty("--rx", (-y * 12).toFixed(2) + "deg");
+    });
+    stage.addEventListener("pointerleave", () => {
+      stack.style.setProperty("--rx", "0deg");
+      stack.style.setProperty("--ry", "0deg");
+    });
+  }
+  if (finePointer && !reduce) {
+    doc.querySelectorAll(".magnetic").forEach(btn => {
+      btn.addEventListener("pointermove", e => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
+        btn.style.transform = `translate3d(${dx}px,${dy}px,0)`;
+      });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+    });
+  }
+  const cards = doc.querySelectorAll(".card");
+  if ("IntersectionObserver" in window && !reduce) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(c => io.observe(c));
+  } else {
+    cards.forEach(c => c.classList.add("in"));
+  }
+  const navLinks = [...doc.querySelectorAll(".nav ul a")];
+  if ("IntersectionObserver" in window) {
+    const sectionIo = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + entry.target.id ? "true" : "false"));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    navLinks.forEach(a => {
+      const t = doc.querySelector(a.getAttribute("href"));
+      if (t) sectionIo.observe(t);
+    });
+  }
+  const form = doc.getElementById("walkthrough");
+  const status = doc.getElementById("form-status");
+  const submitBtn = doc.getElementById("submit-btn");
+  const msg = doc.getElementById("f-msg");
+  const msgCount = doc.getElementById("msg-count");
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const ENDPOINT = form.dataset.endpoint || "";
+  const rules = {
+    name: v => !v.trim() ? "Enter your name." : v.trim().length < 2 ? "Name needs at least 2 characters." : "",
+    email: v => !v.trim() ? "Enter your work email." : !EMAIL.test(v.trim()) ? "Enter an email like name@company.com." : "",
+    team: v => !v ? "Choose a team size." : ""
+  };
+  const setError = (input, text) => {
+    const err = doc.getElementById("e-" + input.name);
+    err.textContent = text;
+    input.setAttribute("aria-invalid", text ? "true" : "false");
+  };
+  const validateAll = () => {
+    let first = null;
+    Object.keys(rules).forEach(key => {
+      const input = form.elements[key];
+      const text = rules[key](input.value);
+      setError(input, text);
+      if (text && !first) first = input;
+    });
+    return first;
+  };
+  Object.keys(rules).forEach(key => {
+    const input = form.elements[key];
+    input.addEventListener("blur", () => {
+      if (input.value || input.getAttribute("aria-invalid") === "true") setError(input, rules[key](input.value));
+    });
+    input.addEventListener("input", () => {
+      if (input.getAttribute("aria-invalid") === "true") setError(input, rules[key](input.value));
+    });
+  });
+  msg.addEventListener("input", () => { msgCount.textContent = msg.value.length; });
+  const setStatus = (text, kind) => {
+    status.textContent = text;
+    status.className = "status " + (kind || "");
+  };
+  const saveLocally = payload => {
+    try {
+      const list = JSON.parse(localStorage.getItem("pane-requests") || "[]");
+      list.push(payload);
+      localStorage.setItem("pane-requests", JSON.stringify(list));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  };
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    setStatus("");
+    if (form.elements.website.value) return;
+    const first = validateAll();
+    if (first) {
+      first.focus();
+      setStatus("Fix the highlighted fields and try again.", "bad");
+      return;
+    }
+    const payload = {
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      team: form.elements.team.value,
+      message: msg.value.trim(),
+      submittedAt: new Date().toISOString()
+    };
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    try {
+      if (ENDPOINT) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setStatus("Thanks, " + payload.name.split(" ")[0] + ". We will be in touch within two working days.", "ok");
+        form.reset();
+        msgCount.textContent = "0";
+      } else {
+        if (saveLocally(payload)) {
+          setStatus("Saved on this device only. This page has no server connected yet, so Pane has not received it.", "bad");
+        } else {
+          setStatus("Your browser blocked local storage, so the request could not be saved. Please email hello@pane.studio.", "bad");
+        }
+      }
+    } catch (err) {
+      const timedOut = err && err.name === "AbortError";
+      setStatus(timedOut
+        ? "The request timed out. Check your connection and try again."
+        : "We could not send your request. Your details are still filled in, so you can try again.", "bad");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Request a walkthrough";
+    }
+  });
+
+  /* ---- FLAGSHIP: themes, presets, tokens, system ---- */
+  const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+  const toastEl=doc.getElementById("toast");let toastTimer;
+  const toast=msg=>{toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("show"),2400);};
+  const THEMES=["dark","light","crystal"];let theme=store.get("pane-theme")||"dark";if(!THEMES.includes(theme))theme="dark";
+  const themeBtn=doc.getElementById("themeBtn"),themeName=doc.getElementById("themeName");
+  const applyTheme=()=>{root.dataset.theme=theme;themeName.textContent=theme[0].toUpperCase()+theme.slice(1);store.set("pane-theme",theme);};
+  themeBtn.addEventListener("click",()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%THEMES.length];applyTheme();toast(themeName.textContent+" theme");});
+  applyTheme();
+  const PRESETS={obsidian:{blur:22,refract:.6,tint:.10,radius:28},ice:{blur:16,refract:.85,tint:.06,radius:36},prism:{blur:10,refract:1,tint:.04,radius:20},porcelain:{blur:30,refract:.3,tint:.22,radius:32}};
+  const setSlider=(id,val)=>{const el=doc.getElementById(id);el.value=val;el.dispatchEvent(new Event("input",{bubbles:true}));};
+  doc.querySelectorAll("[data-preset]").forEach(btn=>btn.addEventListener("click",()=>{
+    const p=PRESETS[btn.dataset.preset];setSlider("blur",p.blur);setSlider("refract-range",p.refract);setSlider("tint",p.tint);setSlider("radius",p.radius);
+    doc.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));toast(btn.textContent+" preset");
+  }));
+  doc.getElementById("resetLab").addEventListener("click",()=>doc.querySelector('[data-preset="obsidian"]').click());
+  doc.getElementById("copyTokens").addEventListener("click",async()=>{
+    const cs=getComputedStyle(root);
+    const css=":root{\n  --blur:"+cs.getPropertyValue("--blur").trim()+";\n  --refract:"+cs.getPropertyValue("--refract").trim()+";\n  --tint:"+cs.getPropertyValue("--tint").trim()+";\n  --radius:"+cs.getPropertyValue("--radius").trim()+";\n}";
+    try{await navigator.clipboard.writeText(css);toast("CSS tokens copied");}catch(_){toast(css);}
+  });
+  doc.querySelectorAll("[data-toast]").forEach(b=>b.addEventListener("click",()=>toast(b.dataset.toast)));
+  doc.querySelectorAll("[data-switch]").forEach(sw=>sw.addEventListener("click",()=>{
+    const on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",String(on));toast(sw.getAttribute("aria-label")+(on?" on":" off"));
+  }));
+  let prog=68;doc.getElementById("progressBtn").addEventListener("click",()=>{
+    prog=prog>=100?24:Math.min(100,prog+16);doc.getElementById("sysProgress").style.width=prog+"%";toast("Progress "+prog+"%");
+  });
+  doc.querySelectorAll(".faq-q").forEach(q=>q.addEventListener("click",()=>{
+    const a=q.nextElementSibling,open=a.hidden;a.hidden=!open;q.setAttribute("aria-expanded",String(open));q.querySelector("span").textContent=open?"−":"+";
+  }));
+  /* touch specular + ripple */
+  doc.querySelectorAll(".glass").forEach(el=>el.addEventListener("pointerdown",e=>{
+    const r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px");
+    if(reduce)return;const rip=doc.createElement("span");rip.className="ripple";rip.style.left=(e.clientX-r.left)+"px";rip.style.top=(e.clientY-r.top)+"px";el.appendChild(rip);setTimeout(()=>rip.remove(),700);
+  }));
+
+})();
+</script>
+</body>
+</html>
